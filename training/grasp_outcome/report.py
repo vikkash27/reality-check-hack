@@ -21,6 +21,11 @@ def metrics(rows):
     return {
         "episodes": len(rows),
         "covered": len(pairs),
+        "total_closes": sum(r["attempts"] for r in rows),
+        "total_verified": sum(len(r["pairs"]) for r in rows),
+        "verified_retries_acquired": sum(
+            p["acquired"] for r in rows for p in r["pairs"] if p["attempt"] > 1
+        ),
         "occupied": len(occupied),
         "empty": len(empty),
         "retry_on_occupied": sum(p["decision"] == "retry" for p in occupied),
@@ -43,7 +48,7 @@ def metrics(rows):
     }
 
 
-def summarize(root, out):
+def summarize(root, out, *, opening_replay=False):
     freeze = json.loads((HERE / "evidence/freeze.json").read_text())
     for f, expected in freeze["files"].items():
         if sha256(root / f) != expected:
@@ -57,12 +62,17 @@ def summarize(root, out):
         observation(window, arrays[window["file"]], "cpu")
     model = json.loads((root / "frozen/model.json").read_text())
     arms = ("executor", "handcrafted", "student")
+    if opening_replay:
+        arms += ("opening_only",)
+    identical = 0
     physical, paired = [], []
     for seed, room, cond in cases("test"):
         rows = []
         for arm in arms:
             folder, r = load_row(root, "test", arm, seed, cond)
-            if r["room"] != room or (arm == "student" and r["retries"] > 1):
+            if r["room"] != room or (
+                arm in {"student", "opening_only"} and r["retries"] > 1
+            ):
                 raise ValueError("Protocol mismatch")
             first = [p for p in r["pairs"] if p["attempt"] == 1]
             if len(first) > 1:
@@ -75,10 +85,15 @@ def summarize(root, out):
                 retry_already_used = any(
                     t < first[0]["post_step"] and s == "retry" for t, s in r["stages"]
                 )
-                mismatch = (first[0]["paired_p"] >= 0.5) != (
+                p_key = "opening_p" if arm == "opening_only" else "paired_p"
+                mismatch = (first[0][p_key] >= 0.5) != (
                     first[0]["decision"] == "transfer"
                 )
-                if arm == "student" and not retry_already_used and mismatch:
+                if (
+                    arm in {"student", "opening_only"}
+                    and not retry_already_used
+                    and mismatch
+                ):
                     raise ValueError("Offline/online decisions disagree")
             rows.append(r)
 
@@ -103,6 +118,19 @@ def summarize(root, out):
 
         if any(key(r) != key(rows[0]) for r in rows[1:]):
             raise ValueError(f"Unmatched verification inputs: {seed}/{cond}")
+        if opening_replay:
+            student, opening = rows[-2:]
+            identical += all(
+                student[k] == opening[k]
+                for k in (
+                    "issued_applied_sha256",
+                    "applied_sha256",
+                    "end",
+                    "score",
+                    "steps",
+                    "stages",
+                )
+            )
         physical.extend(rows)
         paired.append(
             {
@@ -150,6 +178,11 @@ def summarize(root, out):
         "first_attempt_test_controls": controls,
         "flux_windows": dict(Counter(f"{w['split']}/{w['decision']}" for w in windows)),
     }
+    if opening_replay:
+        data["posthoc_opening_replay"] = {
+            "matched_trials": len(paired),
+            "identical_full_command_streams_and_terminals": identical,
+        }
     out.mkdir(parents=True, exist_ok=True)
     (out / "physical.jsonl").write_text(
         "".join(json.dumps(r, sort_keys=True) + "\n" for r in physical)
@@ -164,5 +197,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root", type=Path)
     p.add_argument("out", type=Path)
+    p.add_argument("--opening-replay", action="store_true")
     a = p.parse_args()
-    summarize(a.root, a.out)
+    summarize(a.root, a.out, opening_replay=a.opening_replay)
