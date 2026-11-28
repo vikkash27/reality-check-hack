@@ -10,6 +10,7 @@ import tempfile
 import unittest
 
 from evaluation import compare as ev
+from evaluation import run_bank
 
 SMOKE = Path(__file__).parent / "fixtures/native_practice_smoke.json"
 CONFIG, _ = ev.read_object(ev.ROOT / "configs/evaluation.json")
@@ -164,6 +165,42 @@ class PairedResultsTests(unittest.TestCase):
         self.assertEqual(result.stdout, "")
         self.assertIn("duplicate JSON field total", result.stderr)
 
+    def test_bank_bundle_refuses_existing_directory(self):
+        before = (self.baseline / "report.json").read_bytes()
+        result = subprocess.run(
+            [sys.executable, "-m", "evaluation.run_bank", "--mode", "native", "--bank", "quick",
+             "--engine", "http://127.0.0.1:1", "--weights", str(self.candidate),
+             "--output", str(self.baseline)],
+            cwd=ev.ROOT, capture_output=True, text=True,
+        )
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("cannot reserve new bundle", result.stderr)
+        self.assertEqual((self.baseline / "report.json").read_bytes(), before)
+        self.assertFalse((self.baseline / "run.json").exists())
+
+    def test_seed_limited_bundle_validates_only_selected_cases(self):
+        self.candidate.mkdir()
+        raw = SMOKE.read_bytes()
+        (self.candidate / "report.json").write_bytes(raw)
+        selected = {(task, 0) for task in CONFIG["public_tasks"]}
+        run_bank.finish_bundle(self.candidate, self.context, selected, CONFIG, PACK, RELEASE, RELEASE_HASH)
+        context, _ = ev.read_object(self.candidate / "context.json")
+        self.assertEqual(context["report_sha256"], hashlib.sha256(raw).hexdigest())
+        with self.assertRaisesRegex(ValueError, "case coverage mismatch"):
+            ev.compare(self.baseline, self.candidate, "quick")
+
+    def test_incomplete_stdout_and_logs_survive_failed_bundle(self):
+        self.candidate.mkdir()
+        command = [sys.executable, "-c", 'import sys; print("{"); print("runner stopped", file=sys.stderr); sys.exit(2)']
+        code = run_bank.run_launcher(command, ev.ROOT, os.environ, self.candidate, {})
+        self.assertEqual(code, 2)
+        with self.assertRaises(ValueError):
+            run_bank.finish_bundle(self.candidate, self.context, ev.public_cases(CONFIG, "quick"),
+                                   CONFIG, PACK, RELEASE, RELEASE_HASH)
+        self.assertEqual((self.candidate / "report.json").read_text(), "{\n")
+        self.assertEqual((self.candidate / "practice.log").read_text(), "runner stopped\n")
+        self.assertFalse((self.candidate / "context.json").exists())
+
     @unittest.skipUnless(os.environ.get("RC_TEST_OFFICIAL_WRITER"), "requires participant pack runner environment")
     def test_current_pack_writer_and_aggregator(self):
         from practice.cli import _score_json
@@ -196,6 +233,23 @@ class PairedResultsTests(unittest.TestCase):
                 "image_manifest_digest": image["manifest_digest"],
                 "image_platform_digest": image["platform_digests"]["linux/arm64"]}
         self.context.update(execution_mode="official-image", platform="linux/arm64")
-        self.report = json.loads(_score_json(self.report, prov, "PRACTICE RESULT"))
+        payload = _score_json(self.report, prov, "PRACTICE RESULT")
+        self.report = json.loads(payload)
         self.save(self.baseline, self.report, self.context)
-        self.assertEqual(self.compare()["official_total_delta"], 0)
+        generated = self.candidate.with_name("generated")
+        generated.mkdir()
+        fixture = generated / "official-writer.json"
+        fixture.write_text(payload + "\n")
+        cmd = [sys.executable, "-c",
+               'from pathlib import Path; import sys; sys.stdout.write(Path(sys.argv[1]).read_text()); '
+               'print("writer log", file=sys.stderr)', str(fixture)]
+        self.assertEqual(run_bank.run_launcher(cmd, ev.ROOT, os.environ, generated, {}), 0)
+        run_bank.finish_bundle(generated, self.context, ev.public_cases(CONFIG, "quick"),
+                               CONFIG, PACK, RELEASE, RELEASE_HASH)
+        result = ev.compare(self.baseline, generated, "quick")
+        self.assertEqual(result["official_total_delta"], 0)
+        context = result["candidate"]["context"]
+        self.assertEqual(context["image_platform_digest"], prov["image_platform_digest"])
+        self.assertEqual(context["settings_sha256"], run_bank.digest(self.context["settings"]))
+        self.assertEqual(context["report_sha256"], hashlib.sha256((payload + "\n").encode()).hexdigest())
+        self.assertEqual((generated / "practice.log").read_text(), "writer log\n")

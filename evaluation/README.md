@@ -22,8 +22,58 @@ latency tails, clamps, held steps, startup and memory. Hand the first material
 failure and case evidence to data and learning.
 
 Compare candidates on identical cases. Keep the champion until a challenger
-improves outcomes without material difficult-case/deployment regressions. The paired-results CLI below aggregates public practice reports.
-Scheduling and Rerun logging remain separate workstream tasks.
+improves outcomes without material difficult-case/deployment regressions. The
+bank runner captures public practice reports for the paired-results CLI.
+
+## Run a bank
+
+Prepare the participant pack and a dedicated public engine as described in
+[local practice](../docs/PRACTICE_LOCAL.md). Use a clean committed policy
+checkout and a complete, immutable local weights directory. The output path
+must be new, and must be Git-ignored or outside the checkout.
+
+For a native run with an engine built from the imported pack:
+
+```sh
+pack=.local/contestant-pack
+python3 -m evaluation.run_bank --bank quick --mode native \
+  --engine http://127.0.0.1:8090 --engine-revision "$(cat "$pack/PUBLISHED_FROM")" \
+  --weights /absolute/path/to/export --output .local/runs/challenger-quick
+```
+
+Native mode starts and stops its own SDK policy. Use `--policy-python` to select
+the Python environment that has the policy dependencies. On Linux, choose
+`--mode image` to use the official policy image and pass `--gpus all` or the
+allocated NVIDIA device IDs for a GPU snapshot. On macOS, choose
+`--mode desktop` to run the official launcher inside the Docker Desktop VM on
+CPU. Desktop mode uses the existing helper and the pack imported in this
+checkout. The other modes accept `--pack /absolute/path/to/prepared-pack`.
+
+For a local Docker engine, also pass `--engine-container rc-engine` to inspect
+the running engine image and configuration. A container built with
+`--build-arg RC_ENGINE_REVISION=<source SHA>` supplies the revision
+automatically. Otherwise, pass the actual source SHA with `--engine-revision`.
+The engine reports its renderer, JPEG configuration, safety mode and library
+versions in `/readyz`. Supply the revision from the engine you launched, since
+that endpoint does not identify its source commit. Use the default cell and
+camera settings for standard comparisons.
+
+- `report.json` preserves the official launcher's stdout byte for byte.
+- `context.json` binds the report to the bank, Git SHA, pack, release, engine
+  facts, actual policy image digests or native inventory, hardware, settings
+  and the shared snapshot-manifest hash. Native runs include `runtime.json`.
+- `practice.log` and `journals/` preserve the launcher's stderr and official
+  episode journals. Native runs include `policy.log`.
+- `run.json` records the commands, run status and any error. A failed launch
+  retains its available logs, journals and stdout, including partial output.
+  The runner writes `context.json` only after a successful exit and report
+  validation.
+
+Use `--max-steps` to cap episodes or `--seed-limit` to select the first N seeds
+per task for diagnostics. Capped runs are labelled modified public scenarios.
+Seed-limited reports fail the comparator's full-bank coverage check. Leave
+both flags out for standard bank runs and reserve `final_untouched` for
+candidate selection.
 
 ## Compare two saved runs
 
@@ -47,60 +97,12 @@ calls against the clock too, so a row's delivered-call total can understate
 charged time. Keep stderr and journals for resource and failure review. Peak
 memory is a launcher log measurement when available.
 
-## Runtime handoff
+## Report interpretation
 
-The runtime owner saves two files per run.
-
-1. **report.json** contains the raw stdout JSON from `python -m practice run`
-   (official image) or `python -m rc_runner.practice` (native).
-   Capture the origin CLI's JSON separately from wrapper command echoes and logs.
-2. **context.json** records the effective launch settings and pins omitted by the
-   report. Capture these alongside the run. Bind the sidecar to the exact saved
-   report bytes using SHA256. The CLI checks those bytes and the pinned pack and
-   release against this checkout. The operator supplies hardware, native
-   environment and engine identity.
-
-Example sidecar structure (replace bracketed values with measured identities)
-
-```json
-{
-  "bank": "quick",
-  "execution_mode": "official-image",
-  "report_sha256": "<64 hex from report.json>",
-  "release_sha256": "<64 hex from runtime/release.json>",
-  "pack_revision": "<40 hex from PUBLISHED_FROM>",
-  "engine_revision": "<40 hex from the actual engine source>",
-  "git_sha": "<40 hex from the executed policy checkout>",
-  "platform": "linux/arm64",
-  "hardware": "<host CPU and allocated accelerator model/count, or CPU-only>",
-  "weights_manifest_sha256": "sha256:<64 hex from the mounted local weights>",
-  "settings": {
-    "judged": true,
-    "scenario_seconds": 60,
-    "max_steps": null,
-    "camera_configuration": "three_view",
-    "room": null,
-    "act_timeout": 10,
-    "warmup_acts": 3,
-    "safety_stop": "measure"
-  }
-}
-```
-
-- Use `shasum -a 256` for file checksums. For local snapshots, including
-  `--model` combined with `--weights-dir`, record
-  `rc_checks.snapshot_manifest(weights_path)["manifest_sha256"]` from the pack.
-  Use a materialized snapshot with regular files. For image runs downloaded
-  directly by HF revision, the raw report's HF repo and immutable SHA identify
-  the weights. The comparison checks image digests against the platform entry
-  in the pinned release and retains the executed submission tree hash.
-- Native context uses `execution_mode: "native"`, a local weights digest and
-  `runtime_revision` set to `sha256:<64 hex>` of the executed native environment
-  inventory (interpreter, installed packages and platform). Capture the policy
-  Git SHA from the clean source used to start it. Both sides must use the same
-  execution mode, runtime, platform, hardware, engine revision and settings.
-  Include additional settings that differ from the launcher defaults, e.g. memory
-  limits, renderer or engine options. The entire settings object is compared.
+- Both sides must use the same execution mode, runtime, platform, hardware,
+  engine revision and settings. Use the same bank command and launch setup
+  when changing the candidate. The comparison checks the report bytes and
+  resolves the policy image digest against the platform's pinned release.
 - The pack writes `act_budget_s: 90` for its published budget on every report.
   The effective budget comes from `--judged --scenario-seconds` and must match the
   team's 60-second gate. A matched step cap, fixed native room, or enforced
