@@ -63,6 +63,17 @@ make model-check WEIGHTS=/abs/path/to/snapshot
 
 The training plug reads `labels.npz`, `episode_manifest.json` and `audit_report.json` from DATA-01's output folder (`index_dir`). Set `source_root` to the matching pinned dataset with video shards. It selects contiguous train-only, usable labels and decodes 17 RGB frames at their source video timestamps for a horizon of 16. The baseline uses three current cameras. The archived example goal frames need visual review before use in a separate goal-conditioned experiment.
 
+### Bounded single-window GPU experiment
+
+Export one audited window with `python -m training.pilot_window --help` in the video environment. Its output includes the three RGB streams and train-only quantiles. From the repository root, use a Python environment with the Modal client to stage the gated base once and run the pilot:
+
+```sh
+python -m infra.modal.stage_flux --token-file /path/to/protected-token-file
+python -m infra.modal.flux_pilot --upstream /path/to/flux-action --window /path/to/window.npz
+```
+
+The staging worker verifies each file against the pinned Hub revision on CPU. Only per-file download links reach the worker. The GPU run uses the official amd64 image, one RTX PRO 6000, offline local weights, a ten-minute timeout, and one transition from the 16-action source window. It trains the seven-channel output projection and records stage timings, memory and a reload test. The projection is an experimental overlay, and a deployable export requires the rest of the matching model configuration and components.
+
 ## Awaiting actual weights and rollout evidence
 
 - Real FLUX.3 Action weight load, `flex-fna` VAE encoding, and forward/backward
