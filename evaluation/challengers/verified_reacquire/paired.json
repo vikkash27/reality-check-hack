@@ -1,0 +1,4577 @@
+{
+  "input": "b53b91fca9254a34f7662fe79738d073516f79d0",
+  "baseline": "7dc723c6ce81fac35d72a179f6be42bc5663d0c3",
+  "candidate": "c0e6445480d16ca1310c7e282e6b905e0245e746",
+  "source_hash": {
+    "baseline": "1ee38c56b9e1aae564e0fcf9da127f89eb442a9913f310bb00b7f7f58cfea187",
+    "candidate": "d6a49fe8b7cee05bcc306bd98a417b240dab8c47712c4a2496e12ef99289c257"
+  },
+  "pairs": [
+    {
+      "seed": 831521,
+      "condition": "fixture",
+      "room": "industrial_bay",
+      "target": "small_bolt",
+      "instruction": "Insert the bolt nearer the tray into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+      "initial_state": "860f00e3a743646b15060eed5581c8d269f3ceaff23db831849e2100139ff155",
+      "initial_images": "06034f479550204c1033ca95145e4127ce60b95e8a309750aa63ef73cfa86871",
+      "injected_steps": [],
+      "baseline": {
+        "elapsed_s": 7.576,
+        "success": true,
+        "end": "done",
+        "score": 73.46838871605209,
+        "steps": 1108,
+        "hold": 6,
+        "calls": 168,
+        "http_total_s": 0.6359,
+        "http_p95_s": 0.0163,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 37.518104177127825,
+          "momentum_kg_m_s": 4.416488046550777,
+          "power_w": 29.42491799374136
+        },
+        "actions": "c08d9209e23a42ccfe12d868a31d3770a33c62de6803f40ee7b734dea0a87f4f",
+        "applied_commands": "12360e2ab46c4bcfdc533a9f198e8bc34bf10a6c9f3cd8ddd1a54b4e618cc977",
+        "stages": [
+          [
+            0,
+            "smaller_bolt_to_hole/approach"
+          ],
+          [
+            66,
+            "smaller_bolt_to_hole/descend"
+          ],
+          [
+            84,
+            "smaller_bolt_to_hole/close"
+          ],
+          [
+            114,
+            "smaller_bolt_to_hole/lift"
+          ],
+          [
+            144,
+            "smaller_bolt_to_hole/carry_out"
+          ],
+          [
+            168,
+            "smaller_bolt_to_hole/lay_flat"
+          ],
+          [
+            264,
+            "smaller_bolt_to_hole/drop"
+          ],
+          [
+            288,
+            "smaller_bolt_to_hole/reobserve"
+          ],
+          [
+            330,
+            "smaller_bolt_to_hole/approach"
+          ],
+          [
+            342,
+            "smaller_bolt_to_hole/descend"
+          ],
+          [
+            360,
+            "smaller_bolt_to_hole/close"
+          ],
+          [
+            390,
+            "smaller_bolt_to_hole/lift"
+          ],
+          [
+            420,
+            "smaller_bolt_to_hole/orient"
+          ],
+          [
+            522,
+            "smaller_bolt_to_hole/pivot"
+          ],
+          [
+            612,
+            "smaller_bolt_to_hole/align"
+          ],
+          [
+            636,
+            "smaller_bolt_to_hole/insert"
+          ],
+          [
+            654,
+            "smaller_bolt_to_hole/open"
+          ],
+          [
+            684,
+            "smaller_bolt_to_hole/retreat"
+          ],
+          [
+            702,
+            "smaller_bolt_to_hole/finished"
+          ],
+          [
+            708,
+            "nut_to_pocket/observe"
+          ],
+          [
+            788,
+            "nut_to_pocket/push_approach"
+          ],
+          [
+            820,
+            "nut_to_pocket/push_down"
+          ],
+          [
+            844,
+            "nut_to_pocket/push_across"
+          ],
+          [
+            868,
+            "nut_to_pocket/push_up"
+          ],
+          [
+            900,
+            "nut_to_pocket/reobserve"
+          ],
+          [
+            924,
+            "nut_to_pocket/orient"
+          ],
+          [
+            948,
+            "nut_to_pocket/descend"
+          ],
+          [
+            972,
+            "nut_to_pocket/close"
+          ],
+          [
+            1004,
+            "nut_to_pocket/lift"
+          ],
+          [
+            1036,
+            "nut_to_pocket/transfer"
+          ],
+          [
+            1068,
+            "nut_to_pocket/lower"
+          ],
+          [
+            1092,
+            "nut_to_pocket/release"
+          ]
+        ],
+        "attempts": 3,
+        "close_checks": [
+          {
+            "step": 84,
+            "nearest": "small_bolt",
+            "xy_error_m": 0.017848575849896346,
+            "near_wrong_part": false
+          },
+          {
+            "step": 360,
+            "nearest": "small_bolt",
+            "xy_error_m": 0.020073987587207305,
+            "near_wrong_part": false
+          },
+          {
+            "step": 972,
+            "nearest": "nut",
+            "xy_error_m": 0.0004579156993952744,
+            "near_wrong_part": false
+          }
+        ],
+        "placement": {
+          "small_bolt": {
+            "step": 669,
+            "lost": false,
+            "max_drift_m": 0.00010448840987706712
+          },
+          "nut": {
+            "step": 1108,
+            "lost": false,
+            "max_drift_m": 0.0
+          }
+        },
+        "before_first_retry": null,
+        "verification": [],
+        "contact_steps": {
+          "small_bolt": 466,
+          "nut": 125
+        },
+        "contact_lift_m": {
+          "small_bolt": 0.26457109447595395,
+          "nut": 0.17674785493195574
+        },
+        "max_displacement_m": {
+          "small_bolt": 0.3108084601450575,
+          "large_bolt": 0.0008696247594302235,
+          "nut": 0.2420978938439416,
+          "clutter2": 2.4987840536329555e-07
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [],
+        "load_s": 0.0006
+      },
+      "candidate": {
+        "elapsed_s": 8.209,
+        "success": true,
+        "end": "done",
+        "score": 73.46838871605209,
+        "steps": 1108,
+        "hold": 6,
+        "calls": 168,
+        "http_total_s": 0.6746,
+        "http_p95_s": 0.017,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 37.518104177127825,
+          "momentum_kg_m_s": 4.416488046550777,
+          "power_w": 29.42491799374136
+        },
+        "actions": "c08d9209e23a42ccfe12d868a31d3770a33c62de6803f40ee7b734dea0a87f4f",
+        "applied_commands": "12360e2ab46c4bcfdc533a9f198e8bc34bf10a6c9f3cd8ddd1a54b4e618cc977",
+        "stages": [
+          [
+            0,
+            "smaller_bolt_to_hole/approach"
+          ],
+          [
+            66,
+            "smaller_bolt_to_hole/descend"
+          ],
+          [
+            84,
+            "smaller_bolt_to_hole/close"
+          ],
+          [
+            114,
+            "smaller_bolt_to_hole/lift"
+          ],
+          [
+            144,
+            "smaller_bolt_to_hole/carry_out"
+          ],
+          [
+            168,
+            "smaller_bolt_to_hole/lay_flat"
+          ],
+          [
+            264,
+            "smaller_bolt_to_hole/drop"
+          ],
+          [
+            288,
+            "smaller_bolt_to_hole/reobserve"
+          ],
+          [
+            330,
+            "smaller_bolt_to_hole/approach"
+          ],
+          [
+            342,
+            "smaller_bolt_to_hole/descend"
+          ],
+          [
+            360,
+            "smaller_bolt_to_hole/close"
+          ],
+          [
+            390,
+            "smaller_bolt_to_hole/lift"
+          ],
+          [
+            420,
+            "smaller_bolt_to_hole/orient"
+          ],
+          [
+            522,
+            "smaller_bolt_to_hole/pivot"
+          ],
+          [
+            612,
+            "smaller_bolt_to_hole/align"
+          ],
+          [
+            636,
+            "smaller_bolt_to_hole/insert"
+          ],
+          [
+            654,
+            "smaller_bolt_to_hole/open"
+          ],
+          [
+            684,
+            "smaller_bolt_to_hole/retreat"
+          ],
+          [
+            702,
+            "smaller_bolt_to_hole/finished"
+          ],
+          [
+            708,
+            "nut_to_pocket/observe"
+          ],
+          [
+            788,
+            "nut_to_pocket/push_approach"
+          ],
+          [
+            820,
+            "nut_to_pocket/push_down"
+          ],
+          [
+            844,
+            "nut_to_pocket/push_across"
+          ],
+          [
+            868,
+            "nut_to_pocket/push_up"
+          ],
+          [
+            900,
+            "nut_to_pocket/reobserve"
+          ],
+          [
+            924,
+            "nut_to_pocket/orient"
+          ],
+          [
+            948,
+            "nut_to_pocket/descend"
+          ],
+          [
+            972,
+            "nut_to_pocket/close"
+          ],
+          [
+            1004,
+            "nut_to_pocket/lift"
+          ],
+          [
+            1036,
+            "nut_to_pocket/transfer"
+          ],
+          [
+            1068,
+            "nut_to_pocket/lower"
+          ],
+          [
+            1092,
+            "nut_to_pocket/release"
+          ]
+        ],
+        "attempts": 3,
+        "close_checks": [
+          {
+            "step": 84,
+            "nearest": "small_bolt",
+            "xy_error_m": 0.017848575849896346,
+            "near_wrong_part": false
+          },
+          {
+            "step": 360,
+            "nearest": "small_bolt",
+            "xy_error_m": 0.020073987587207305,
+            "near_wrong_part": false
+          },
+          {
+            "step": 972,
+            "nearest": "nut",
+            "xy_error_m": 0.0004579156993952744,
+            "near_wrong_part": false
+          }
+        ],
+        "placement": {
+          "small_bolt": {
+            "step": 669,
+            "lost": false,
+            "max_drift_m": 0.00010448840987706712
+          },
+          "nut": {
+            "step": 1108,
+            "lost": false,
+            "max_drift_m": 0.0
+          }
+        },
+        "before_first_retry": null,
+        "verification": [],
+        "contact_steps": {
+          "small_bolt": 466,
+          "nut": 125
+        },
+        "contact_lift_m": {
+          "small_bolt": 0.26457109447595395,
+          "nut": 0.17674785493195574
+        },
+        "max_displacement_m": {
+          "small_bolt": 0.3108084601450575,
+          "large_bolt": 0.0008696247594302235,
+          "nut": 0.2420978938439416,
+          "clutter2": 2.4987840536329555e-07
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [],
+        "load_s": 0.0012
+      }
+    },
+    {
+      "seed": 861400,
+      "condition": "ambiguous",
+      "room": "office",
+      "target": "bolt",
+      "instruction": "Put the bolt in the tray.",
+      "initial_state": "777abce9a1a72068bebc4a9a3821f2b8c7766307a7f55e0e283218906130d6c1",
+      "initial_images": "924221aaa8921169acb7337fe4a3f535243fa7858c80ed4c63ebb84ba1dcb309",
+      "injected_steps": [
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95
+      ],
+      "baseline": {
+        "elapsed_s": 4.158,
+        "success": false,
+        "end": "step_limit",
+        "score": 0.0,
+        "steps": 1200,
+        "hold": 0,
+        "calls": 97,
+        "http_total_s": 0.3001,
+        "http_p95_s": 0.008,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 37.045666652995706,
+          "momentum_kg_m_s": 4.187101022379322,
+          "power_w": 20.24805027565603
+        },
+        "actions": "64440c4d5bd8e24f3a83814b184d6e4d3d46099f0fcc126663559207f642f1a5",
+        "applied_commands": "676dd5fdec20c41c3b9368e7aff0b45dc9a74a689e253cfe2d851b1a66515b31",
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            60,
+            "close"
+          ],
+          [
+            84,
+            "lift"
+          ],
+          [
+            108,
+            "transfer"
+          ],
+          [
+            150,
+            "lower"
+          ],
+          [
+            168,
+            "release"
+          ],
+          [
+            186,
+            "retreat"
+          ],
+          [
+            204,
+            "finished"
+          ]
+        ],
+        "attempts": 1,
+        "close_checks": [
+          {
+            "step": 60,
+            "nearest": "bolt",
+            "xy_error_m": 0.013642418983667625,
+            "near_wrong_part": false
+          }
+        ],
+        "placement": {},
+        "before_first_retry": null,
+        "verification": [],
+        "contact_steps": {},
+        "contact_lift_m": {},
+        "max_displacement_m": {
+          "bolt": 0.0008597198691455394
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [
+          90,
+          96,
+          102,
+          108,
+          114,
+          120,
+          126,
+          132,
+          138,
+          144,
+          150
+        ],
+        "load_s": 0.0009
+      },
+      "candidate": {
+        "elapsed_s": 3.74,
+        "success": false,
+        "end": "step_limit",
+        "score": 0.0,
+        "steps": 1200,
+        "hold": 0,
+        "calls": 87,
+        "http_total_s": 0.2403,
+        "http_p95_s": 0.0076,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 0.0,
+          "momentum_kg_m_s": 4.187101022379322,
+          "power_w": 20.24805027565603
+        },
+        "actions": "6950684e6ae1e8ecc0c749f96c2c8625b8e782dae5d8ceda847050b18c6b726e",
+        "applied_commands": "4910bcdd2a1699161e8454f9691be4e964c4fa03e5f1c2bc3f78f0e37a2577bc",
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            60,
+            "close"
+          ],
+          [
+            84,
+            "lift"
+          ],
+          [
+            108,
+            "recovery_hold"
+          ]
+        ],
+        "attempts": 1,
+        "close_checks": [
+          {
+            "step": 60,
+            "nearest": "bolt",
+            "xy_error_m": 0.013642418983667625,
+            "near_wrong_part": false
+          }
+        ],
+        "placement": {},
+        "before_first_retry": null,
+        "verification": [
+          {
+            "step": 108,
+            "gripper": 0.07302720562171516,
+            "palm_rise_m": 0.15838158713371625,
+            "source_fraction": 0.0,
+            "background_fraction": 0.0,
+            "decision": "stop_ambiguous"
+          }
+        ],
+        "contact_steps": {},
+        "contact_lift_m": {},
+        "max_displacement_m": {
+          "bolt": 0.0008597198691455394
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [
+          90,
+          96,
+          102,
+          108
+        ],
+        "load_s": 0.001
+      }
+    },
+    {
+      "seed": 861400,
+      "condition": "clean",
+      "room": "office",
+      "target": "bolt",
+      "instruction": "Put the bolt in the tray.",
+      "initial_state": "777abce9a1a72068bebc4a9a3821f2b8c7766307a7f55e0e283218906130d6c1",
+      "initial_images": "924221aaa8921169acb7337fe4a3f535243fa7858c80ed4c63ebb84ba1dcb309",
+      "injected_steps": [],
+      "baseline": {
+        "elapsed_s": 1.253,
+        "success": true,
+        "end": "done",
+        "score": 102.05256734438868,
+        "steps": 184,
+        "hold": 6,
+        "calls": 31,
+        "http_total_s": 0.1754,
+        "http_p95_s": 0.0083,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 44.3540088697103,
+          "momentum_kg_m_s": 4.187101022379322,
+          "power_w": 19.28784455738397
+        },
+        "actions": "0ec1fe5a953891d38404e18ae8765205dfc6a58ca828327fd460ab9799f79ba4",
+        "applied_commands": "fcc2d71476035a3d695733b6cd88a4af7398535a420c797ae7f889850b7cb503",
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            60,
+            "close"
+          ],
+          [
+            84,
+            "lift"
+          ],
+          [
+            108,
+            "transfer"
+          ],
+          [
+            150,
+            "lower"
+          ],
+          [
+            168,
+            "release"
+          ]
+        ],
+        "attempts": 1,
+        "close_checks": [
+          {
+            "step": 60,
+            "nearest": "bolt",
+            "xy_error_m": 0.013642418983667625,
+            "near_wrong_part": false
+          }
+        ],
+        "placement": {
+          "bolt": {
+            "step": 184,
+            "lost": false,
+            "max_drift_m": 0.0
+          }
+        },
+        "before_first_retry": null,
+        "verification": [],
+        "contact_steps": {
+          "bolt": 102
+        },
+        "contact_lift_m": {
+          "bolt": 0.15558546343274138
+        },
+        "max_displacement_m": {
+          "bolt": 0.4862307762779042
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [],
+        "load_s": 0.0015
+      },
+      "candidate": {
+        "elapsed_s": 1.204,
+        "success": true,
+        "end": "done",
+        "score": 102.05256734438868,
+        "steps": 184,
+        "hold": 6,
+        "calls": 31,
+        "http_total_s": 0.1622,
+        "http_p95_s": 0.008,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 44.3540088697103,
+          "momentum_kg_m_s": 4.187101022379322,
+          "power_w": 19.28784455738397
+        },
+        "actions": "0ec1fe5a953891d38404e18ae8765205dfc6a58ca828327fd460ab9799f79ba4",
+        "applied_commands": "fcc2d71476035a3d695733b6cd88a4af7398535a420c797ae7f889850b7cb503",
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            60,
+            "close"
+          ],
+          [
+            84,
+            "lift"
+          ],
+          [
+            108,
+            "transfer"
+          ],
+          [
+            150,
+            "lower"
+          ],
+          [
+            168,
+            "release"
+          ]
+        ],
+        "attempts": 1,
+        "close_checks": [
+          {
+            "step": 60,
+            "nearest": "bolt",
+            "xy_error_m": 0.013642418983667625,
+            "near_wrong_part": false
+          }
+        ],
+        "placement": {
+          "bolt": {
+            "step": 184,
+            "lost": false,
+            "max_drift_m": 0.0
+          }
+        },
+        "before_first_retry": null,
+        "verification": [
+          {
+            "step": 108,
+            "gripper": 0.2554514604952396,
+            "palm_rise_m": 0.15019606373406308,
+            "source_fraction": 0.0,
+            "background_fraction": 1.0,
+            "decision": "preserve"
+          }
+        ],
+        "contact_steps": {
+          "bolt": 102
+        },
+        "contact_lift_m": {
+          "bolt": 0.15558546343274138
+        },
+        "max_displacement_m": {
+          "bolt": 0.4862307762779042
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [],
+        "load_s": 0.0015
+      }
+    },
+    {
+      "seed": 861400,
+      "condition": "miss",
+      "room": "office",
+      "target": "bolt",
+      "instruction": "Put the bolt in the tray.",
+      "initial_state": "777abce9a1a72068bebc4a9a3821f2b8c7766307a7f55e0e283218906130d6c1",
+      "initial_images": "924221aaa8921169acb7337fe4a3f535243fa7858c80ed4c63ebb84ba1dcb309",
+      "injected_steps": [
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95
+      ],
+      "baseline": {
+        "elapsed_s": 3.893,
+        "success": false,
+        "end": "step_limit",
+        "score": 0.0,
+        "steps": 1200,
+        "hold": 0,
+        "calls": 97,
+        "http_total_s": 0.2492,
+        "http_p95_s": 0.0077,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 37.045666652995706,
+          "momentum_kg_m_s": 4.187101022379322,
+          "power_w": 20.24805027565603
+        },
+        "actions": "64440c4d5bd8e24f3a83814b184d6e4d3d46099f0fcc126663559207f642f1a5",
+        "applied_commands": "676dd5fdec20c41c3b9368e7aff0b45dc9a74a689e253cfe2d851b1a66515b31",
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            60,
+            "close"
+          ],
+          [
+            84,
+            "lift"
+          ],
+          [
+            108,
+            "transfer"
+          ],
+          [
+            150,
+            "lower"
+          ],
+          [
+            168,
+            "release"
+          ],
+          [
+            186,
+            "retreat"
+          ],
+          [
+            204,
+            "finished"
+          ]
+        ],
+        "attempts": 1,
+        "close_checks": [
+          {
+            "step": 60,
+            "nearest": "bolt",
+            "xy_error_m": 0.013642418983667625,
+            "near_wrong_part": false
+          }
+        ],
+        "placement": {},
+        "before_first_retry": null,
+        "verification": [],
+        "contact_steps": {},
+        "contact_lift_m": {},
+        "max_displacement_m": {
+          "bolt": 0.0008597198691455394
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [],
+        "load_s": 0.0009
+      },
+      "candidate": {
+        "elapsed_s": 1.822,
+        "success": true,
+        "end": "done",
+        "score": 95.99535673550915,
+        "steps": 280,
+        "hold": 6,
+        "calls": 47,
+        "http_total_s": 0.2142,
+        "http_p95_s": 0.0078,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 43.44769974160852,
+          "momentum_kg_m_s": 4.187101022379322,
+          "power_w": 20.24805027565603
+        },
+        "actions": "5a833697737c87773f6edd084dbc94a5accccdb2c1fa62989aee13b8b29593f3",
+        "applied_commands": "d34d8de210987551e3d8433b45a61cfb01b24b993af429d72a6fe07cce8f9a3f",
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            60,
+            "close"
+          ],
+          [
+            84,
+            "lift"
+          ],
+          [
+            108,
+            "retry"
+          ],
+          [
+            120,
+            "approach"
+          ],
+          [
+            138,
+            "descend"
+          ],
+          [
+            156,
+            "close"
+          ],
+          [
+            180,
+            "lift"
+          ],
+          [
+            204,
+            "transfer"
+          ],
+          [
+            246,
+            "lower"
+          ],
+          [
+            264,
+            "release"
+          ]
+        ],
+        "attempts": 2,
+        "close_checks": [
+          {
+            "step": 60,
+            "nearest": "bolt",
+            "xy_error_m": 0.013642418983667625,
+            "near_wrong_part": false
+          },
+          {
+            "step": 156,
+            "nearest": "bolt",
+            "xy_error_m": 0.013752086837657244,
+            "near_wrong_part": false
+          }
+        ],
+        "placement": {
+          "bolt": {
+            "step": 280,
+            "lost": false,
+            "max_drift_m": 0.0
+          }
+        },
+        "before_first_retry": {
+          "step": 108,
+          "contacts": {},
+          "contact_lift_m": {}
+        },
+        "verification": [
+          {
+            "step": 108,
+            "gripper": 0.07302720562171516,
+            "palm_rise_m": 0.15838158713371625,
+            "source_fraction": 0.9399606299212598,
+            "background_fraction": 0.006889763779527559,
+            "decision": "reacquire_at_source"
+          },
+          {
+            "step": 204,
+            "gripper": 0.2554507047687386,
+            "palm_rise_m": 0.1502056579959774,
+            "source_fraction": 0.0,
+            "background_fraction": 1.0,
+            "decision": "preserve"
+          }
+        ],
+        "contact_steps": {
+          "bolt": 102
+        },
+        "contact_lift_m": {
+          "bolt": 0.15543558111440386
+        },
+        "max_displacement_m": {
+          "bolt": 0.4863280191209949
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [],
+        "load_s": 0.0011
+      }
+    },
+    {
+      "seed": 934216,
+      "condition": "ambiguous",
+      "room": "workshop",
+      "target": "bolt",
+      "instruction": "Pick up the bolt and put it in the tray.",
+      "initial_state": "b2b4e79dc9c6f0305441f11bc3a288aeb0f3fbd6c681d002e4f79bbddb917cec",
+      "initial_images": "9a1924408eff545eae8c98ad6ac13e59ce454e6ff756b9a0612b581aa9a1d39b",
+      "injected_steps": [
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137
+      ],
+      "baseline": {
+        "elapsed_s": 4.091,
+        "success": false,
+        "end": "step_limit",
+        "score": 0.0,
+        "steps": 1200,
+        "hold": 0,
+        "calls": 102,
+        "http_total_s": 0.2677,
+        "http_p95_s": 0.0077,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 32.90231967726511,
+          "momentum_kg_m_s": 4.2806809577914455,
+          "power_w": 26.587089688753384
+        },
+        "actions": "246129d38a36b96d1f7480db768523eac761b92b6de583bcf7395c3ee8b6db56",
+        "applied_commands": "ab3a3149ad3f2020309962dd35599412c8d250ffeea570d65bb6a2927f27c415",
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            72,
+            "descend"
+          ],
+          [
+            102,
+            "close"
+          ],
+          [
+            126,
+            "lift"
+          ],
+          [
+            150,
+            "transfer"
+          ],
+          [
+            192,
+            "lower"
+          ],
+          [
+            210,
+            "release"
+          ],
+          [
+            228,
+            "retreat"
+          ],
+          [
+            246,
+            "finished"
+          ]
+        ],
+        "attempts": 1,
+        "close_checks": [
+          {
+            "step": 102,
+            "nearest": "bolt",
+            "xy_error_m": 0.035157949552293066,
+            "near_wrong_part": false
+          }
+        ],
+        "placement": {},
+        "before_first_retry": null,
+        "verification": [],
+        "contact_steps": {
+          "bolt": 30
+        },
+        "contact_lift_m": {
+          "bolt": 0
+        },
+        "max_displacement_m": {
+          "bolt": 0.00784455350203823
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [
+          132,
+          138,
+          144,
+          150,
+          156,
+          162,
+          168,
+          174,
+          180,
+          186,
+          192
+        ],
+        "load_s": 0.0007
+      },
+      "candidate": {
+        "elapsed_s": 4.062,
+        "success": false,
+        "end": "step_limit",
+        "score": 0.0,
+        "steps": 1200,
+        "hold": 0,
+        "calls": 92,
+        "http_total_s": 0.305,
+        "http_p95_s": 0.0082,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 2.0847145933753692,
+          "momentum_kg_m_s": 4.2806809577914455,
+          "power_w": 20.705952249980797
+        },
+        "actions": "7f1a914e3264234b46843940d432e458157a1e4726c9576cc1ce45f7f47f2941",
+        "applied_commands": "5dac1a67e738c9461666d65fa825088a63f859edd708f9e0de8ff5722c3e0bf5",
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            72,
+            "descend"
+          ],
+          [
+            102,
+            "close"
+          ],
+          [
+            126,
+            "lift"
+          ],
+          [
+            150,
+            "recovery_hold"
+          ]
+        ],
+        "attempts": 1,
+        "close_checks": [
+          {
+            "step": 102,
+            "nearest": "bolt",
+            "xy_error_m": 0.035157949552293066,
+            "near_wrong_part": false
+          }
+        ],
+        "placement": {},
+        "before_first_retry": null,
+        "verification": [
+          {
+            "step": 150,
+            "gripper": 0.07302445628130705,
+            "palm_rise_m": 0.15837683267235164,
+            "source_fraction": 0.0,
+            "background_fraction": 0.0,
+            "decision": "stop_ambiguous"
+          }
+        ],
+        "contact_steps": {
+          "bolt": 30
+        },
+        "contact_lift_m": {
+          "bolt": 0
+        },
+        "max_displacement_m": {
+          "bolt": 0.00784455350203823
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [
+          132,
+          138,
+          144,
+          150
+        ],
+        "load_s": 0.0011
+      }
+    },
+    {
+      "seed": 934216,
+      "condition": "clean",
+      "room": "workshop",
+      "target": "bolt",
+      "instruction": "Pick up the bolt and put it in the tray.",
+      "initial_state": "b2b4e79dc9c6f0305441f11bc3a288aeb0f3fbd6c681d002e4f79bbddb917cec",
+      "initial_images": "9a1924408eff545eae8c98ad6ac13e59ce454e6ff756b9a0612b581aa9a1d39b",
+      "injected_steps": [],
+      "baseline": {
+        "elapsed_s": 3.991,
+        "success": false,
+        "end": "step_limit",
+        "score": 3.400933758205299,
+        "steps": 1200,
+        "hold": 0,
+        "calls": 102,
+        "http_total_s": 0.28,
+        "http_p95_s": 0.0079,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 42.22218699259826,
+          "momentum_kg_m_s": 4.246045556695354,
+          "power_w": 26.704625975411933
+        },
+        "actions": "d49ee013d749d7ef9473eadd021347a5ced0be4cc974ceb9efcb5f007fcc95ed",
+        "applied_commands": "56168adac13fd0a2304804895c651861aebf68c25b67f5b2d6a8f7f5bc3ac47b",
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            72,
+            "descend"
+          ],
+          [
+            102,
+            "close"
+          ],
+          [
+            126,
+            "lift"
+          ],
+          [
+            150,
+            "transfer"
+          ],
+          [
+            192,
+            "lower"
+          ],
+          [
+            216,
+            "release"
+          ],
+          [
+            234,
+            "retreat"
+          ],
+          [
+            252,
+            "finished"
+          ]
+        ],
+        "attempts": 1,
+        "close_checks": [
+          {
+            "step": 102,
+            "nearest": "bolt",
+            "xy_error_m": 0.035157949552293066,
+            "near_wrong_part": false
+          }
+        ],
+        "placement": {},
+        "before_first_retry": null,
+        "verification": [],
+        "contact_steps": {
+          "bolt": 103
+        },
+        "contact_lift_m": {
+          "bolt": 0.161597199161336
+        },
+        "max_displacement_m": {
+          "bolt": 0.6277210134601403
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [],
+        "load_s": 0.0009
+      },
+      "candidate": {
+        "elapsed_s": 4.404,
+        "success": false,
+        "end": "step_limit",
+        "score": 3.400933758205299,
+        "steps": 1200,
+        "hold": 0,
+        "calls": 102,
+        "http_total_s": 0.304,
+        "http_p95_s": 0.0076,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 42.22218699259826,
+          "momentum_kg_m_s": 4.246045556695354,
+          "power_w": 26.704625975411933
+        },
+        "actions": "d49ee013d749d7ef9473eadd021347a5ced0be4cc974ceb9efcb5f007fcc95ed",
+        "applied_commands": "56168adac13fd0a2304804895c651861aebf68c25b67f5b2d6a8f7f5bc3ac47b",
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            72,
+            "descend"
+          ],
+          [
+            102,
+            "close"
+          ],
+          [
+            126,
+            "lift"
+          ],
+          [
+            150,
+            "transfer"
+          ],
+          [
+            192,
+            "lower"
+          ],
+          [
+            216,
+            "release"
+          ],
+          [
+            234,
+            "retreat"
+          ],
+          [
+            252,
+            "finished"
+          ]
+        ],
+        "attempts": 1,
+        "close_checks": [
+          {
+            "step": 102,
+            "nearest": "bolt",
+            "xy_error_m": 0.035157949552293066,
+            "near_wrong_part": false
+          }
+        ],
+        "placement": {},
+        "before_first_retry": null,
+        "verification": [
+          {
+            "step": 150,
+            "gripper": 0.19300352898094467,
+            "palm_rise_m": 0.15016633286947126,
+            "source_fraction": 0.0,
+            "background_fraction": 1.0,
+            "decision": "preserve"
+          }
+        ],
+        "contact_steps": {
+          "bolt": 103
+        },
+        "contact_lift_m": {
+          "bolt": 0.161597199161336
+        },
+        "max_displacement_m": {
+          "bolt": 0.6277210134601403
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [],
+        "load_s": 0.001
+      }
+    },
+    {
+      "seed": 934216,
+      "condition": "miss",
+      "room": "workshop",
+      "target": "bolt",
+      "instruction": "Pick up the bolt and put it in the tray.",
+      "initial_state": "b2b4e79dc9c6f0305441f11bc3a288aeb0f3fbd6c681d002e4f79bbddb917cec",
+      "initial_images": "9a1924408eff545eae8c98ad6ac13e59ce454e6ff756b9a0612b581aa9a1d39b",
+      "injected_steps": [
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137
+      ],
+      "baseline": {
+        "elapsed_s": 3.995,
+        "success": false,
+        "end": "step_limit",
+        "score": 0.0,
+        "steps": 1200,
+        "hold": 0,
+        "calls": 102,
+        "http_total_s": 0.2744,
+        "http_p95_s": 0.0077,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 32.90231967726511,
+          "momentum_kg_m_s": 4.2806809577914455,
+          "power_w": 26.587089688753384
+        },
+        "actions": "246129d38a36b96d1f7480db768523eac761b92b6de583bcf7395c3ee8b6db56",
+        "applied_commands": "ab3a3149ad3f2020309962dd35599412c8d250ffeea570d65bb6a2927f27c415",
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            72,
+            "descend"
+          ],
+          [
+            102,
+            "close"
+          ],
+          [
+            126,
+            "lift"
+          ],
+          [
+            150,
+            "transfer"
+          ],
+          [
+            192,
+            "lower"
+          ],
+          [
+            210,
+            "release"
+          ],
+          [
+            228,
+            "retreat"
+          ],
+          [
+            246,
+            "finished"
+          ]
+        ],
+        "attempts": 1,
+        "close_checks": [
+          {
+            "step": 102,
+            "nearest": "bolt",
+            "xy_error_m": 0.035157949552293066,
+            "near_wrong_part": false
+          }
+        ],
+        "placement": {},
+        "before_first_retry": null,
+        "verification": [],
+        "contact_steps": {
+          "bolt": 30
+        },
+        "contact_lift_m": {
+          "bolt": 0
+        },
+        "max_displacement_m": {
+          "bolt": 0.00784455350203823
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [],
+        "load_s": 0.0007
+      },
+      "candidate": {
+        "elapsed_s": 3.85,
+        "success": false,
+        "end": "step_limit",
+        "score": 0.0,
+        "steps": 1200,
+        "hold": 0,
+        "calls": 92,
+        "http_total_s": 0.2488,
+        "http_p95_s": 0.0076,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 2.0847145933753692,
+          "momentum_kg_m_s": 4.2806809577914455,
+          "power_w": 20.705952249980797
+        },
+        "actions": "7f1a914e3264234b46843940d432e458157a1e4726c9576cc1ce45f7f47f2941",
+        "applied_commands": "5dac1a67e738c9461666d65fa825088a63f859edd708f9e0de8ff5722c3e0bf5",
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            72,
+            "descend"
+          ],
+          [
+            102,
+            "close"
+          ],
+          [
+            126,
+            "lift"
+          ],
+          [
+            150,
+            "recovery_hold"
+          ]
+        ],
+        "attempts": 1,
+        "close_checks": [
+          {
+            "step": 102,
+            "nearest": "bolt",
+            "xy_error_m": 0.035157949552293066,
+            "near_wrong_part": false
+          }
+        ],
+        "placement": {},
+        "before_first_retry": null,
+        "verification": [
+          {
+            "step": 150,
+            "gripper": 0.07302445628130705,
+            "palm_rise_m": 0.15837683267235164,
+            "source_fraction": 0.5576354679802956,
+            "background_fraction": 0.24334975369458128,
+            "decision": "stop_ambiguous"
+          }
+        ],
+        "contact_steps": {
+          "bolt": 30
+        },
+        "contact_lift_m": {
+          "bolt": 0
+        },
+        "max_displacement_m": {
+          "bolt": 0.00784455350203823
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [],
+        "load_s": 0.0012
+      }
+    },
+    {
+      "seed": 934217,
+      "condition": "ambiguous",
+      "room": "office",
+      "target": "washer",
+      "instruction": "Carry the washer over to the tray.",
+      "initial_state": "0dd4c308120367f3ed38779af514c2b13268bb3258d520a96c0a3193415b55ae",
+      "initial_images": "7c7e3796b5e8e86db80ff8f94fde3f898957a3ec5cf5a3ba4fded7731938caa8",
+      "injected_steps": [
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107
+      ],
+      "baseline": {
+        "elapsed_s": 2.363,
+        "success": true,
+        "end": "done",
+        "score": 90.63482773310704,
+        "steps": 406,
+        "hold": 6,
+        "calls": 67,
+        "http_total_s": 0.2754,
+        "http_p95_s": 0.0101,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 36.52200799168044,
+          "momentum_kg_m_s": 4.384302643097035,
+          "power_w": 20.387998986521353
+        },
+        "actions": "3fc8aed37887a56441165dc4250fb999ea34c2d337965779d0c75d4011de1444",
+        "applied_commands": "3ff2a5af75f7074802fa03c4bb82a698c1e440b1b98e140a1c09c7348e07f7e3",
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            96,
+            "lift"
+          ],
+          [
+            120,
+            "retry"
+          ],
+          [
+            138,
+            "approach"
+          ],
+          [
+            150,
+            "descend"
+          ],
+          [
+            174,
+            "close"
+          ],
+          [
+            204,
+            "lift"
+          ],
+          [
+            228,
+            "transfer"
+          ],
+          [
+            270,
+            "release"
+          ],
+          [
+            390,
+            "missing"
+          ]
+        ],
+        "attempts": 2,
+        "close_checks": [
+          {
+            "step": 66,
+            "nearest": "washer",
+            "xy_error_m": 0.0015266966796274927,
+            "near_wrong_part": false
+          },
+          {
+            "step": 174,
+            "nearest": "washer",
+            "xy_error_m": 0.0015782908948972466,
+            "near_wrong_part": false
+          }
+        ],
+        "placement": {
+          "washer": {
+            "step": 406,
+            "lost": false,
+            "max_drift_m": 0.0
+          }
+        },
+        "before_first_retry": {
+          "step": 120,
+          "contacts": {},
+          "contact_lift_m": {}
+        },
+        "verification": [],
+        "contact_steps": {
+          "washer": 216
+        },
+        "contact_lift_m": {
+          "washer": 0.19201191397670087
+        },
+        "max_displacement_m": {
+          "washer": 0.520672674695583
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [
+          102,
+          108,
+          114,
+          120,
+          210,
+          216,
+          222,
+          228,
+          234,
+          240,
+          246,
+          252,
+          258,
+          264,
+          270
+        ],
+        "load_s": 0.0006
+      },
+      "candidate": {
+        "elapsed_s": 2.707,
+        "success": true,
+        "end": "done",
+        "score": 90.63482773310704,
+        "steps": 406,
+        "hold": 6,
+        "calls": 67,
+        "http_total_s": 0.312,
+        "http_p95_s": 0.0106,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 36.52200799168044,
+          "momentum_kg_m_s": 4.384302643097035,
+          "power_w": 20.387998986521353
+        },
+        "actions": "3fc8aed37887a56441165dc4250fb999ea34c2d337965779d0c75d4011de1444",
+        "applied_commands": "3ff2a5af75f7074802fa03c4bb82a698c1e440b1b98e140a1c09c7348e07f7e3",
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            96,
+            "lift"
+          ],
+          [
+            120,
+            "retry"
+          ],
+          [
+            138,
+            "approach"
+          ],
+          [
+            150,
+            "descend"
+          ],
+          [
+            174,
+            "close"
+          ],
+          [
+            204,
+            "lift"
+          ],
+          [
+            228,
+            "transfer"
+          ],
+          [
+            270,
+            "release"
+          ],
+          [
+            390,
+            "missing"
+          ]
+        ],
+        "attempts": 2,
+        "close_checks": [
+          {
+            "step": 66,
+            "nearest": "washer",
+            "xy_error_m": 0.0015266966796274927,
+            "near_wrong_part": false
+          },
+          {
+            "step": 174,
+            "nearest": "washer",
+            "xy_error_m": 0.0015782908948972466,
+            "near_wrong_part": false
+          }
+        ],
+        "placement": {
+          "washer": {
+            "step": 406,
+            "lost": false,
+            "max_drift_m": 0.0
+          }
+        },
+        "before_first_retry": {
+          "step": 120,
+          "contacts": {},
+          "contact_lift_m": {}
+        },
+        "verification": [
+          {
+            "step": 120,
+            "gripper": 0.07302425775770463,
+            "palm_rise_m": 0.1825584405905399,
+            "source_fraction": 0.0,
+            "background_fraction": 0.0,
+            "decision": "preserve"
+          },
+          {
+            "step": 228,
+            "gripper": 0.4447860608888388,
+            "palm_rise_m": 0.18255400493492588,
+            "source_fraction": 0.0,
+            "background_fraction": 0.0,
+            "decision": "preserve"
+          }
+        ],
+        "contact_steps": {
+          "washer": 216
+        },
+        "contact_lift_m": {
+          "washer": 0.19201191397670087
+        },
+        "max_displacement_m": {
+          "washer": 0.520672674695583
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [
+          102,
+          108,
+          114,
+          120,
+          210,
+          216,
+          222,
+          228,
+          234,
+          240,
+          246,
+          252,
+          258,
+          264,
+          270
+        ],
+        "load_s": 0.001
+      }
+    },
+    {
+      "seed": 934217,
+      "condition": "clean",
+      "room": "office",
+      "target": "washer",
+      "instruction": "Carry the washer over to the tray.",
+      "initial_state": "0dd4c308120367f3ed38779af514c2b13268bb3258d520a96c0a3193415b55ae",
+      "initial_images": "7c7e3796b5e8e86db80ff8f94fde3f898957a3ec5cf5a3ba4fded7731938caa8",
+      "injected_steps": [],
+      "baseline": {
+        "elapsed_s": 2.026,
+        "success": true,
+        "end": "done",
+        "score": 95.0965017003372,
+        "steps": 298,
+        "hold": 6,
+        "calls": 49,
+        "http_total_s": 0.2146,
+        "http_p95_s": 0.0104,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 36.595223751341514,
+          "momentum_kg_m_s": 4.384302643097035,
+          "power_w": 20.388831473022226
+        },
+        "actions": "33a604108ab4e58bd18f719b87cf6685ed6b352eebca1e917797f90e46f6925d",
+        "applied_commands": "800b4e59594cb767ca423fa8713341818063593b77b35119db5726943239f11a",
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            96,
+            "lift"
+          ],
+          [
+            120,
+            "transfer"
+          ],
+          [
+            162,
+            "release"
+          ],
+          [
+            282,
+            "missing"
+          ]
+        ],
+        "attempts": 1,
+        "close_checks": [
+          {
+            "step": 66,
+            "nearest": "washer",
+            "xy_error_m": 0.0015266966796274927,
+            "near_wrong_part": false
+          }
+        ],
+        "placement": {
+          "washer": {
+            "step": 298,
+            "lost": false,
+            "max_drift_m": 0.0
+          }
+        },
+        "before_first_retry": null,
+        "verification": [],
+        "contact_steps": {
+          "washer": 216
+        },
+        "contact_lift_m": {
+          "washer": 0.19108739604715994
+        },
+        "max_displacement_m": {
+          "washer": 0.520329541762844
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [],
+        "load_s": 0.0006
+      },
+      "candidate": {
+        "elapsed_s": 1.963,
+        "success": true,
+        "end": "done",
+        "score": 95.0965017003372,
+        "steps": 298,
+        "hold": 6,
+        "calls": 49,
+        "http_total_s": 0.2214,
+        "http_p95_s": 0.0105,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 36.595223751341514,
+          "momentum_kg_m_s": 4.384302643097035,
+          "power_w": 20.388831473022226
+        },
+        "actions": "33a604108ab4e58bd18f719b87cf6685ed6b352eebca1e917797f90e46f6925d",
+        "applied_commands": "800b4e59594cb767ca423fa8713341818063593b77b35119db5726943239f11a",
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            96,
+            "lift"
+          ],
+          [
+            120,
+            "transfer"
+          ],
+          [
+            162,
+            "release"
+          ],
+          [
+            282,
+            "missing"
+          ]
+        ],
+        "attempts": 1,
+        "close_checks": [
+          {
+            "step": 66,
+            "nearest": "washer",
+            "xy_error_m": 0.0015266966796274927,
+            "near_wrong_part": false
+          }
+        ],
+        "placement": {
+          "washer": {
+            "step": 298,
+            "lost": false,
+            "max_drift_m": 0.0
+          }
+        },
+        "before_first_retry": null,
+        "verification": [
+          {
+            "step": 120,
+            "gripper": 0.44499947943772883,
+            "palm_rise_m": 0.18255393971972952,
+            "source_fraction": 0.0,
+            "background_fraction": 1.0,
+            "decision": "preserve"
+          }
+        ],
+        "contact_steps": {
+          "washer": 216
+        },
+        "contact_lift_m": {
+          "washer": 0.19108739604715994
+        },
+        "max_displacement_m": {
+          "washer": 0.520329541762844
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [],
+        "load_s": 0.001
+      }
+    },
+    {
+      "seed": 934217,
+      "condition": "miss",
+      "room": "office",
+      "target": "washer",
+      "instruction": "Carry the washer over to the tray.",
+      "initial_state": "0dd4c308120367f3ed38779af514c2b13268bb3258d520a96c0a3193415b55ae",
+      "initial_images": "7c7e3796b5e8e86db80ff8f94fde3f898957a3ec5cf5a3ba4fded7731938caa8",
+      "injected_steps": [
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107
+      ],
+      "baseline": {
+        "elapsed_s": 2.491,
+        "success": true,
+        "end": "done",
+        "score": 90.63482773310704,
+        "steps": 406,
+        "hold": 6,
+        "calls": 67,
+        "http_total_s": 0.2898,
+        "http_p95_s": 0.0106,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 36.52200799168044,
+          "momentum_kg_m_s": 4.384302643097035,
+          "power_w": 20.387998986521353
+        },
+        "actions": "3fc8aed37887a56441165dc4250fb999ea34c2d337965779d0c75d4011de1444",
+        "applied_commands": "3ff2a5af75f7074802fa03c4bb82a698c1e440b1b98e140a1c09c7348e07f7e3",
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            96,
+            "lift"
+          ],
+          [
+            120,
+            "retry"
+          ],
+          [
+            138,
+            "approach"
+          ],
+          [
+            150,
+            "descend"
+          ],
+          [
+            174,
+            "close"
+          ],
+          [
+            204,
+            "lift"
+          ],
+          [
+            228,
+            "transfer"
+          ],
+          [
+            270,
+            "release"
+          ],
+          [
+            390,
+            "missing"
+          ]
+        ],
+        "attempts": 2,
+        "close_checks": [
+          {
+            "step": 66,
+            "nearest": "washer",
+            "xy_error_m": 0.0015266966796274927,
+            "near_wrong_part": false
+          },
+          {
+            "step": 174,
+            "nearest": "washer",
+            "xy_error_m": 0.0015782908948972466,
+            "near_wrong_part": false
+          }
+        ],
+        "placement": {
+          "washer": {
+            "step": 406,
+            "lost": false,
+            "max_drift_m": 0.0
+          }
+        },
+        "before_first_retry": {
+          "step": 120,
+          "contacts": {},
+          "contact_lift_m": {}
+        },
+        "verification": [],
+        "contact_steps": {
+          "washer": 216
+        },
+        "contact_lift_m": {
+          "washer": 0.19201191397670087
+        },
+        "max_displacement_m": {
+          "washer": 0.520672674695583
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [],
+        "load_s": 0.0006
+      },
+      "candidate": {
+        "elapsed_s": 2.817,
+        "success": true,
+        "end": "done",
+        "score": 90.63482773310704,
+        "steps": 406,
+        "hold": 6,
+        "calls": 67,
+        "http_total_s": 0.3089,
+        "http_p95_s": 0.0105,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 36.52200799168044,
+          "momentum_kg_m_s": 4.384302643097035,
+          "power_w": 20.387998986521353
+        },
+        "actions": "3fc8aed37887a56441165dc4250fb999ea34c2d337965779d0c75d4011de1444",
+        "applied_commands": "3ff2a5af75f7074802fa03c4bb82a698c1e440b1b98e140a1c09c7348e07f7e3",
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            96,
+            "lift"
+          ],
+          [
+            120,
+            "retry"
+          ],
+          [
+            138,
+            "approach"
+          ],
+          [
+            150,
+            "descend"
+          ],
+          [
+            174,
+            "close"
+          ],
+          [
+            204,
+            "lift"
+          ],
+          [
+            228,
+            "transfer"
+          ],
+          [
+            270,
+            "release"
+          ],
+          [
+            390,
+            "missing"
+          ]
+        ],
+        "attempts": 2,
+        "close_checks": [
+          {
+            "step": 66,
+            "nearest": "washer",
+            "xy_error_m": 0.0015266966796274927,
+            "near_wrong_part": false
+          },
+          {
+            "step": 174,
+            "nearest": "washer",
+            "xy_error_m": 0.0015782908948972466,
+            "near_wrong_part": false
+          }
+        ],
+        "placement": {
+          "washer": {
+            "step": 406,
+            "lost": false,
+            "max_drift_m": 0.0
+          }
+        },
+        "before_first_retry": {
+          "step": 120,
+          "contacts": {},
+          "contact_lift_m": {}
+        },
+        "verification": [
+          {
+            "step": 120,
+            "gripper": 0.07302425775770463,
+            "palm_rise_m": 0.1825584405905399,
+            "source_fraction": 1.0,
+            "background_fraction": 0.0,
+            "decision": "confirm_native_retry"
+          },
+          {
+            "step": 228,
+            "gripper": 0.4447860608888388,
+            "palm_rise_m": 0.18255400493492588,
+            "source_fraction": 0.0,
+            "background_fraction": 1.0,
+            "decision": "preserve"
+          }
+        ],
+        "contact_steps": {
+          "washer": 216
+        },
+        "contact_lift_m": {
+          "washer": 0.19201191397670087
+        },
+        "max_displacement_m": {
+          "washer": 0.520672674695583
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [],
+        "load_s": 0.0012
+      }
+    },
+    {
+      "seed": 934217,
+      "condition": "seated",
+      "room": "office",
+      "target": "washer",
+      "instruction": "Carry the washer over to the tray.",
+      "initial_state": "c633558c55ed83840ec512dcc171514a5d416383913937ad4d438c782466fd58",
+      "initial_images": "f761befa845ca6042ac719645d7b818265bedc11d080ab068c64b222b8bb35c5",
+      "injected_steps": [],
+      "baseline": {
+        "elapsed_s": 0.025,
+        "success": true,
+        "end": "done",
+        "score": 151.43856189774726,
+        "steps": 6,
+        "hold": 6,
+        "calls": 1,
+        "http_total_s": 0.0135,
+        "http_p95_s": 0.0135,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 0.0,
+          "momentum_kg_m_s": 5.221654799534526e-07,
+          "power_w": 9.863373871565503e-13
+        },
+        "actions": "5ae8acb3b39703a2cf6e4fa7db5518062fc6cbd3989621f47b73f6d0f50648c1",
+        "applied_commands": "9b9e8cb8e44cfc3aabab2e7f6e6b7f62cbbde8cb8a66cfbd8e6ed01469764254",
+        "stages": [
+          [
+            0,
+            "missing"
+          ]
+        ],
+        "attempts": 0,
+        "close_checks": [],
+        "placement": {
+          "washer": {
+            "step": 6,
+            "lost": false,
+            "max_drift_m": 0.0
+          }
+        },
+        "before_first_retry": null,
+        "verification": [],
+        "contact_steps": {},
+        "contact_lift_m": {},
+        "max_displacement_m": {
+          "washer": 5.367046418983312e-13
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [],
+        "load_s": 0.0007
+      },
+      "candidate": {
+        "elapsed_s": 0.026,
+        "success": true,
+        "end": "done",
+        "score": 151.43856189774726,
+        "steps": 6,
+        "hold": 6,
+        "calls": 1,
+        "http_total_s": 0.0139,
+        "http_p95_s": 0.0139,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 0.0,
+          "momentum_kg_m_s": 5.221654799534526e-07,
+          "power_w": 9.863373871565503e-13
+        },
+        "actions": "5ae8acb3b39703a2cf6e4fa7db5518062fc6cbd3989621f47b73f6d0f50648c1",
+        "applied_commands": "9b9e8cb8e44cfc3aabab2e7f6e6b7f62cbbde8cb8a66cfbd8e6ed01469764254",
+        "stages": [
+          [
+            0,
+            "missing"
+          ]
+        ],
+        "attempts": 0,
+        "close_checks": [],
+        "placement": {
+          "washer": {
+            "step": 6,
+            "lost": false,
+            "max_drift_m": 0.0
+          }
+        },
+        "before_first_retry": null,
+        "verification": [],
+        "contact_steps": {},
+        "contact_lift_m": {},
+        "max_displacement_m": {
+          "washer": 5.367046418983312e-13
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [],
+        "load_s": 0.0011
+      }
+    },
+    {
+      "seed": 934218,
+      "condition": "ambiguous",
+      "room": "industrial_bay",
+      "target": "bolt",
+      "instruction": "Pick up the bolt and place it in the tray.",
+      "initial_state": "84164084cfc7b03828d725703c5bb1e7b54794ec65de08de816af138067414f2",
+      "initial_images": "e86a35dfb800fee5149f7cc3010c8b1e87654cc26dbc870d668ea97e9cb336e3",
+      "injected_steps": [
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101
+      ],
+      "baseline": {
+        "elapsed_s": 4.028,
+        "success": false,
+        "end": "step_limit",
+        "score": 0.0,
+        "steps": 1200,
+        "hold": 0,
+        "calls": 100,
+        "http_total_s": 0.2473,
+        "http_p95_s": 0.0076,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 32.44861363221166,
+          "momentum_kg_m_s": 3.9067450341453736,
+          "power_w": 19.99188336905175
+        },
+        "actions": "c02bf2fa4ec6811fc6dfcd065b93ced1fb61745371f3ca24c1127662e929fc12",
+        "applied_commands": "40edeba8126eb9dd130c89af184434714261b5b6bde0afb9c05339c5c59c400a",
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            48,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            90,
+            "lift"
+          ],
+          [
+            114,
+            "transfer"
+          ],
+          [
+            180,
+            "lower"
+          ],
+          [
+            198,
+            "release"
+          ],
+          [
+            216,
+            "retreat"
+          ],
+          [
+            234,
+            "finished"
+          ]
+        ],
+        "attempts": 1,
+        "close_checks": [
+          {
+            "step": 66,
+            "nearest": "bolt",
+            "xy_error_m": 0.019976716673126532,
+            "near_wrong_part": false
+          }
+        ],
+        "placement": {},
+        "before_first_retry": null,
+        "verification": [],
+        "contact_steps": {},
+        "contact_lift_m": {},
+        "max_displacement_m": {
+          "bolt": 0.0008597197823568799,
+          "clutter0": 5.57685523986972e-07
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [
+          96,
+          102,
+          108,
+          114,
+          120,
+          126,
+          132,
+          138,
+          144,
+          150,
+          156,
+          162,
+          168,
+          174,
+          180
+        ],
+        "load_s": 0.0007
+      },
+      "candidate": {
+        "elapsed_s": 3.722,
+        "success": false,
+        "end": "step_limit",
+        "score": 0.0,
+        "steps": 1200,
+        "hold": 0,
+        "calls": 88,
+        "http_total_s": 0.2406,
+        "http_p95_s": 0.0079,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 0.0,
+          "momentum_kg_m_s": 3.9067450341453736,
+          "power_w": 19.99188336905175
+        },
+        "actions": "a32758cbe098e87c2a417e70c27d4bbb281d722fe2e14629ace1f88789172de9",
+        "applied_commands": "35d3c4c288ca51d8540e9f0367d9faa601c8db5eba41e7b7046aee740ad62013",
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            48,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            90,
+            "lift"
+          ],
+          [
+            114,
+            "recovery_hold"
+          ]
+        ],
+        "attempts": 1,
+        "close_checks": [
+          {
+            "step": 66,
+            "nearest": "bolt",
+            "xy_error_m": 0.019976716673126532,
+            "near_wrong_part": false
+          }
+        ],
+        "placement": {},
+        "before_first_retry": null,
+        "verification": [
+          {
+            "step": 114,
+            "gripper": 0.0730236702547149,
+            "palm_rise_m": 0.15820951377764925,
+            "source_fraction": 0.0,
+            "background_fraction": 0.0,
+            "decision": "stop_ambiguous"
+          }
+        ],
+        "contact_steps": {},
+        "contact_lift_m": {},
+        "max_displacement_m": {
+          "bolt": 0.0008597197823642422,
+          "clutter0": 5.57685523986972e-07
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [
+          96,
+          102,
+          108,
+          114
+        ],
+        "load_s": 0.0011
+      }
+    },
+    {
+      "seed": 934218,
+      "condition": "clean",
+      "room": "industrial_bay",
+      "target": "bolt",
+      "instruction": "Pick up the bolt and place it in the tray.",
+      "initial_state": "84164084cfc7b03828d725703c5bb1e7b54794ec65de08de816af138067414f2",
+      "initial_images": "e86a35dfb800fee5149f7cc3010c8b1e87654cc26dbc870d668ea97e9cb336e3",
+      "injected_steps": [],
+      "baseline": {
+        "elapsed_s": 1.375,
+        "success": true,
+        "end": "done",
+        "score": 99.87351704094733,
+        "steps": 214,
+        "hold": 6,
+        "calls": 36,
+        "http_total_s": 0.1545,
+        "http_p95_s": 0.0085,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 44.71839771037717,
+          "momentum_kg_m_s": 3.858100568548754,
+          "power_w": 14.342042927320477
+        },
+        "actions": "4fbf85fa10b53aa954d3fec08c894d14d9d3511a1836113e63ed5e5e9cb95e81",
+        "applied_commands": "e58fc9de464dbc7dbcb54abc774342382bf3cd5e2731981c5f4b02f02e00ef29",
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            48,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            90,
+            "lift"
+          ],
+          [
+            114,
+            "transfer"
+          ],
+          [
+            180,
+            "lower"
+          ],
+          [
+            198,
+            "release"
+          ]
+        ],
+        "attempts": 1,
+        "close_checks": [
+          {
+            "step": 66,
+            "nearest": "bolt",
+            "xy_error_m": 0.019976716673126532,
+            "near_wrong_part": false
+          }
+        ],
+        "placement": {
+          "bolt": {
+            "step": 214,
+            "lost": false,
+            "max_drift_m": 0.0
+          }
+        },
+        "before_first_retry": null,
+        "verification": [],
+        "contact_steps": {
+          "bolt": 127
+        },
+        "contact_lift_m": {
+          "bolt": 0.15494370661994283
+        },
+        "max_displacement_m": {
+          "bolt": 0.5216768438244601,
+          "clutter0": 5.57685523986972e-07
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [],
+        "load_s": 0.0011
+      },
+      "candidate": {
+        "elapsed_s": 1.401,
+        "success": true,
+        "end": "done",
+        "score": 99.87351704094733,
+        "steps": 214,
+        "hold": 6,
+        "calls": 36,
+        "http_total_s": 0.1552,
+        "http_p95_s": 0.0081,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 44.71839771037717,
+          "momentum_kg_m_s": 3.858100568548754,
+          "power_w": 14.342042927320477
+        },
+        "actions": "4fbf85fa10b53aa954d3fec08c894d14d9d3511a1836113e63ed5e5e9cb95e81",
+        "applied_commands": "e58fc9de464dbc7dbcb54abc774342382bf3cd5e2731981c5f4b02f02e00ef29",
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            48,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            90,
+            "lift"
+          ],
+          [
+            114,
+            "transfer"
+          ],
+          [
+            180,
+            "lower"
+          ],
+          [
+            198,
+            "release"
+          ]
+        ],
+        "attempts": 1,
+        "close_checks": [
+          {
+            "step": 66,
+            "nearest": "bolt",
+            "xy_error_m": 0.019976716673126532,
+            "near_wrong_part": false
+          }
+        ],
+        "placement": {
+          "bolt": {
+            "step": 214,
+            "lost": false,
+            "max_drift_m": 0.0
+          }
+        },
+        "before_first_retry": null,
+        "verification": [
+          {
+            "step": 114,
+            "gripper": 0.2554676755982632,
+            "palm_rise_m": 0.15016320271877062,
+            "source_fraction": 0.0,
+            "background_fraction": 0.9122098890010091,
+            "decision": "preserve"
+          }
+        ],
+        "contact_steps": {
+          "bolt": 127
+        },
+        "contact_lift_m": {
+          "bolt": 0.15494370661994283
+        },
+        "max_displacement_m": {
+          "bolt": 0.5216768438244601,
+          "clutter0": 5.57685523986972e-07
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [],
+        "load_s": 0.0011
+      }
+    },
+    {
+      "seed": 934218,
+      "condition": "miss",
+      "room": "industrial_bay",
+      "target": "bolt",
+      "instruction": "Pick up the bolt and place it in the tray.",
+      "initial_state": "84164084cfc7b03828d725703c5bb1e7b54794ec65de08de816af138067414f2",
+      "initial_images": "e86a35dfb800fee5149f7cc3010c8b1e87654cc26dbc870d668ea97e9cb336e3",
+      "injected_steps": [
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101
+      ],
+      "baseline": {
+        "elapsed_s": 4.037,
+        "success": false,
+        "end": "step_limit",
+        "score": 0.0,
+        "steps": 1200,
+        "hold": 0,
+        "calls": 100,
+        "http_total_s": 0.2679,
+        "http_p95_s": 0.0078,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 32.44861363221166,
+          "momentum_kg_m_s": 3.9067450341453736,
+          "power_w": 19.99188336905175
+        },
+        "actions": "c02bf2fa4ec6811fc6dfcd065b93ced1fb61745371f3ca24c1127662e929fc12",
+        "applied_commands": "40edeba8126eb9dd130c89af184434714261b5b6bde0afb9c05339c5c59c400a",
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            48,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            90,
+            "lift"
+          ],
+          [
+            114,
+            "transfer"
+          ],
+          [
+            180,
+            "lower"
+          ],
+          [
+            198,
+            "release"
+          ],
+          [
+            216,
+            "retreat"
+          ],
+          [
+            234,
+            "finished"
+          ]
+        ],
+        "attempts": 1,
+        "close_checks": [
+          {
+            "step": 66,
+            "nearest": "bolt",
+            "xy_error_m": 0.019976716673126532,
+            "near_wrong_part": false
+          }
+        ],
+        "placement": {},
+        "before_first_retry": null,
+        "verification": [],
+        "contact_steps": {},
+        "contact_lift_m": {},
+        "max_displacement_m": {
+          "bolt": 0.0008597197823568799,
+          "clutter0": 5.57685523986972e-07
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [],
+        "load_s": 0.0007
+      },
+      "candidate": {
+        "elapsed_s": 1.883,
+        "success": true,
+        "end": "done",
+        "score": 94.8564470702293,
+        "steps": 303,
+        "hold": 6,
+        "calls": 51,
+        "http_total_s": 0.1947,
+        "http_p95_s": 0.0083,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 40.61762386212591,
+          "momentum_kg_m_s": 3.9067450341453736,
+          "power_w": 19.99188336905175
+        },
+        "actions": "ac6d0f976d469b5d24fdd25d19d6ca0185cd361086bd055b516fbf4e54c7ea7f",
+        "applied_commands": "d71237a01b36b5e3e4d259b0b0ab7fbe75bb3ea0a92bb49386bb433c2763e372",
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            48,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            90,
+            "lift"
+          ],
+          [
+            114,
+            "retry"
+          ],
+          [
+            126,
+            "approach"
+          ],
+          [
+            138,
+            "descend"
+          ],
+          [
+            156,
+            "close"
+          ],
+          [
+            180,
+            "lift"
+          ],
+          [
+            204,
+            "transfer"
+          ],
+          [
+            270,
+            "lower"
+          ],
+          [
+            288,
+            "release"
+          ]
+        ],
+        "attempts": 2,
+        "close_checks": [
+          {
+            "step": 66,
+            "nearest": "bolt",
+            "xy_error_m": 0.019976716673126532,
+            "near_wrong_part": false
+          },
+          {
+            "step": 156,
+            "nearest": "bolt",
+            "xy_error_m": 0.020233325378302514,
+            "near_wrong_part": false
+          }
+        ],
+        "placement": {
+          "bolt": {
+            "step": 303,
+            "lost": false,
+            "max_drift_m": 0.0
+          }
+        },
+        "before_first_retry": {
+          "step": 114,
+          "contacts": {},
+          "contact_lift_m": {}
+        },
+        "verification": [
+          {
+            "step": 114,
+            "gripper": 0.0730236702547149,
+            "palm_rise_m": 0.15820951377764925,
+            "source_fraction": 0.9889001009081736,
+            "background_fraction": 0.0030272452068617556,
+            "decision": "reacquire_at_source"
+          },
+          {
+            "step": 204,
+            "gripper": 0.2554642461596371,
+            "palm_rise_m": 0.1500284714672702,
+            "source_fraction": 0.0,
+            "background_fraction": 0.922300706357215,
+            "decision": "preserve"
+          }
+        ],
+        "contact_steps": {
+          "bolt": 128
+        },
+        "contact_lift_m": {
+          "bolt": 0.15421884323289442
+        },
+        "max_displacement_m": {
+          "bolt": 0.5216453226794183,
+          "clutter0": 5.57685523986972e-07
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [],
+        "load_s": 0.0013
+      }
+    },
+    {
+      "seed": 935604,
+      "condition": "ambiguous",
+      "room": "real_cell",
+      "target": "bolt",
+      "instruction": "Set the bolt down in the tray.",
+      "initial_state": "2fc1f4f16b9581a9560d3a880d666a16cea2eafc50418e427740ee838f057f44",
+      "initial_images": "2c4063e9dd932f7973ffe66dc1a2e2c01c3c8f6d2997ab9b19ea714681d1bb5c",
+      "injected_steps": [
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101
+      ],
+      "baseline": {
+        "elapsed_s": 3.966,
+        "success": false,
+        "end": "step_limit",
+        "score": 0.0,
+        "steps": 1200,
+        "hold": 0,
+        "calls": 100,
+        "http_total_s": 0.247,
+        "http_p95_s": 0.0077,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 32.18385925074866,
+          "momentum_kg_m_s": 4.303594332986024,
+          "power_w": 21.115059375926403
+        },
+        "actions": "3ad731f4cf88d1387f9fb84cbc5e8ce905f943d01dc5ef37488abdb278e70c6d",
+        "applied_commands": "d0e8284b067be9005720096074a9f2a2c904547163fb93b5ac22a5eb05be713e",
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            48,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            90,
+            "lift"
+          ],
+          [
+            114,
+            "transfer"
+          ],
+          [
+            180,
+            "lower"
+          ],
+          [
+            198,
+            "release"
+          ],
+          [
+            216,
+            "retreat"
+          ],
+          [
+            234,
+            "finished"
+          ]
+        ],
+        "attempts": 1,
+        "close_checks": [
+          {
+            "step": 66,
+            "nearest": "bolt",
+            "xy_error_m": 0.011739826614337876,
+            "near_wrong_part": false
+          }
+        ],
+        "placement": {},
+        "before_first_retry": null,
+        "verification": [],
+        "contact_steps": {},
+        "contact_lift_m": {},
+        "max_displacement_m": {
+          "bolt": 0.0008597196449389469,
+          "clutter3": 5.003073951287473e-08
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [
+          96,
+          102,
+          108,
+          114,
+          120,
+          126,
+          132,
+          138,
+          144,
+          150,
+          156,
+          162,
+          168,
+          174,
+          180
+        ],
+        "load_s": 0.0007
+      },
+      "candidate": {
+        "elapsed_s": 3.677,
+        "success": false,
+        "end": "step_limit",
+        "score": 0.0,
+        "steps": 1200,
+        "hold": 0,
+        "calls": 88,
+        "http_total_s": 0.2271,
+        "http_p95_s": 0.0075,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 0.0,
+          "momentum_kg_m_s": 4.303594332986024,
+          "power_w": 21.115059375926403
+        },
+        "actions": "d3f910ed305ff6c96dd8f964f7ad375117fa82210abe44bed997e56151651259",
+        "applied_commands": "d348d9d14c68af731887220b16fb9be5c42a4ad3a439ce4e77851530c8d29269",
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            48,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            90,
+            "lift"
+          ],
+          [
+            114,
+            "recovery_hold"
+          ]
+        ],
+        "attempts": 1,
+        "close_checks": [
+          {
+            "step": 66,
+            "nearest": "bolt",
+            "xy_error_m": 0.011739826614337876,
+            "near_wrong_part": false
+          }
+        ],
+        "placement": {},
+        "before_first_retry": null,
+        "verification": [
+          {
+            "step": 114,
+            "gripper": 0.07302383817918492,
+            "palm_rise_m": 0.1589861616211709,
+            "source_fraction": 0.0,
+            "background_fraction": 0.0,
+            "decision": "stop_ambiguous"
+          }
+        ],
+        "contact_steps": {},
+        "contact_lift_m": {},
+        "max_displacement_m": {
+          "bolt": 0.0008597196449389469,
+          "clutter3": 5.003073951287473e-08
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [
+          96,
+          102,
+          108,
+          114
+        ],
+        "load_s": 0.0008
+      }
+    },
+    {
+      "seed": 935604,
+      "condition": "clean",
+      "room": "real_cell",
+      "target": "bolt",
+      "instruction": "Set the bolt down in the tray.",
+      "initial_state": "2fc1f4f16b9581a9560d3a880d666a16cea2eafc50418e427740ee838f057f44",
+      "initial_images": "2c4063e9dd932f7973ffe66dc1a2e2c01c3c8f6d2997ab9b19ea714681d1bb5c",
+      "injected_steps": [],
+      "baseline": {
+        "elapsed_s": 1.343,
+        "success": true,
+        "end": "done",
+        "score": 99.87351704094733,
+        "steps": 214,
+        "hold": 6,
+        "calls": 36,
+        "http_total_s": 0.1507,
+        "http_p95_s": 0.008,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 28.655218642343918,
+          "momentum_kg_m_s": 4.267217968221465,
+          "power_w": 16.31679255957456
+        },
+        "actions": "a8e20cb05ddd0afa17ba4cade29b4b603c09a260c26a31b16be65b428278b01f",
+        "applied_commands": "15fee461e6be0a99dccdd8cfe53c5dde3dded03e1499baa3d138377ac13b17e2",
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            48,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            90,
+            "lift"
+          ],
+          [
+            114,
+            "transfer"
+          ],
+          [
+            180,
+            "lower"
+          ],
+          [
+            198,
+            "release"
+          ]
+        ],
+        "attempts": 1,
+        "close_checks": [
+          {
+            "step": 66,
+            "nearest": "bolt",
+            "xy_error_m": 0.011739826614337876,
+            "near_wrong_part": false
+          }
+        ],
+        "placement": {
+          "bolt": {
+            "step": 214,
+            "lost": false,
+            "max_drift_m": 0.0
+          }
+        },
+        "before_first_retry": null,
+        "verification": [],
+        "contact_steps": {
+          "bolt": 127
+        },
+        "contact_lift_m": {
+          "bolt": 0.15516795045049825
+        },
+        "max_displacement_m": {
+          "bolt": 0.5121500334968837,
+          "clutter3": 3.042330214200736e-08
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [],
+        "load_s": 0.0011
+      },
+      "candidate": {
+        "elapsed_s": 1.343,
+        "success": true,
+        "end": "done",
+        "score": 99.87351704094733,
+        "steps": 214,
+        "hold": 6,
+        "calls": 36,
+        "http_total_s": 0.1547,
+        "http_p95_s": 0.008,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 28.655218642343918,
+          "momentum_kg_m_s": 4.267217968221465,
+          "power_w": 16.31679255957456
+        },
+        "actions": "a8e20cb05ddd0afa17ba4cade29b4b603c09a260c26a31b16be65b428278b01f",
+        "applied_commands": "15fee461e6be0a99dccdd8cfe53c5dde3dded03e1499baa3d138377ac13b17e2",
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            48,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            90,
+            "lift"
+          ],
+          [
+            114,
+            "transfer"
+          ],
+          [
+            180,
+            "lower"
+          ],
+          [
+            198,
+            "release"
+          ]
+        ],
+        "attempts": 1,
+        "close_checks": [
+          {
+            "step": 66,
+            "nearest": "bolt",
+            "xy_error_m": 0.011739826614337876,
+            "near_wrong_part": false
+          }
+        ],
+        "placement": {
+          "bolt": {
+            "step": 214,
+            "lost": false,
+            "max_drift_m": 0.0
+          }
+        },
+        "before_first_retry": null,
+        "verification": [
+          {
+            "step": 114,
+            "gripper": 0.2554661832553882,
+            "palm_rise_m": 0.15071177727547955,
+            "source_fraction": 0.0,
+            "background_fraction": 1.0,
+            "decision": "preserve"
+          }
+        ],
+        "contact_steps": {
+          "bolt": 127
+        },
+        "contact_lift_m": {
+          "bolt": 0.15516795045049825
+        },
+        "max_displacement_m": {
+          "bolt": 0.5121500334968837,
+          "clutter3": 3.042330214200736e-08
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [],
+        "load_s": 0.0014
+      }
+    },
+    {
+      "seed": 935604,
+      "condition": "miss",
+      "room": "real_cell",
+      "target": "bolt",
+      "instruction": "Set the bolt down in the tray.",
+      "initial_state": "2fc1f4f16b9581a9560d3a880d666a16cea2eafc50418e427740ee838f057f44",
+      "initial_images": "2c4063e9dd932f7973ffe66dc1a2e2c01c3c8f6d2997ab9b19ea714681d1bb5c",
+      "injected_steps": [
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101
+      ],
+      "baseline": {
+        "elapsed_s": 3.879,
+        "success": false,
+        "end": "step_limit",
+        "score": 0.0,
+        "steps": 1200,
+        "hold": 0,
+        "calls": 100,
+        "http_total_s": 0.244,
+        "http_p95_s": 0.0077,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 32.18385925074866,
+          "momentum_kg_m_s": 4.303594332986024,
+          "power_w": 21.115059375926403
+        },
+        "actions": "3ad731f4cf88d1387f9fb84cbc5e8ce905f943d01dc5ef37488abdb278e70c6d",
+        "applied_commands": "d0e8284b067be9005720096074a9f2a2c904547163fb93b5ac22a5eb05be713e",
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            48,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            90,
+            "lift"
+          ],
+          [
+            114,
+            "transfer"
+          ],
+          [
+            180,
+            "lower"
+          ],
+          [
+            198,
+            "release"
+          ],
+          [
+            216,
+            "retreat"
+          ],
+          [
+            234,
+            "finished"
+          ]
+        ],
+        "attempts": 1,
+        "close_checks": [
+          {
+            "step": 66,
+            "nearest": "bolt",
+            "xy_error_m": 0.011739826614337876,
+            "near_wrong_part": false
+          }
+        ],
+        "placement": {},
+        "before_first_retry": null,
+        "verification": [],
+        "contact_steps": {},
+        "contact_lift_m": {},
+        "max_displacement_m": {
+          "bolt": 0.0008597196449389469,
+          "clutter3": 5.003073951287473e-08
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [],
+        "load_s": 0.0008
+      },
+      "candidate": {
+        "elapsed_s": 1.812,
+        "success": true,
+        "end": "done",
+        "score": 94.80891177052295,
+        "steps": 304,
+        "hold": 6,
+        "calls": 51,
+        "http_total_s": 0.1824,
+        "http_p95_s": 0.0078,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 28.77568468632952,
+          "momentum_kg_m_s": 4.303594332986024,
+          "power_w": 21.115059375926403
+        },
+        "actions": "72c0eda2922ab9851f8537917a9ff3ded989ae6b1f453679d74c29bd1fec5a68",
+        "applied_commands": "c1282b1d6e8cd665b362d4f24e2aa210bbb9af598e793f356f1cc6d455e6e747",
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            48,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            90,
+            "lift"
+          ],
+          [
+            114,
+            "retry"
+          ],
+          [
+            126,
+            "approach"
+          ],
+          [
+            138,
+            "descend"
+          ],
+          [
+            156,
+            "close"
+          ],
+          [
+            180,
+            "lift"
+          ],
+          [
+            204,
+            "transfer"
+          ],
+          [
+            270,
+            "lower"
+          ],
+          [
+            288,
+            "release"
+          ]
+        ],
+        "attempts": 2,
+        "close_checks": [
+          {
+            "step": 66,
+            "nearest": "bolt",
+            "xy_error_m": 0.011739826614337876,
+            "near_wrong_part": false
+          },
+          {
+            "step": 156,
+            "nearest": "bolt",
+            "xy_error_m": 0.012937819488100574,
+            "near_wrong_part": false
+          }
+        ],
+        "placement": {
+          "bolt": {
+            "step": 304,
+            "lost": false,
+            "max_drift_m": 0.0
+          }
+        },
+        "before_first_retry": {
+          "step": 114,
+          "contacts": {},
+          "contact_lift_m": {}
+        },
+        "verification": [
+          {
+            "step": 114,
+            "gripper": 0.07302383817918492,
+            "palm_rise_m": 0.1589861616211709,
+            "source_fraction": 0.988997555012225,
+            "background_fraction": 0.0018337408312958435,
+            "decision": "reacquire_at_source"
+          },
+          {
+            "step": 204,
+            "gripper": 0.2554668692247762,
+            "palm_rise_m": 0.15071639660702135,
+            "source_fraction": 0.0,
+            "background_fraction": 1.0,
+            "decision": "preserve"
+          }
+        ],
+        "contact_steps": {
+          "bolt": 127
+        },
+        "contact_lift_m": {
+          "bolt": 0.15523827557116826
+        },
+        "max_displacement_m": {
+          "bolt": 0.5126240422773125,
+          "clutter3": 3.136677730330621e-08
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [],
+        "load_s": 0.0011
+      }
+    },
+    {
+      "seed": 935606,
+      "condition": "ambiguous",
+      "room": "workshop",
+      "target": "bolt",
+      "instruction": "Pick up the bolt and place it in the tray.",
+      "initial_state": "aebcd65b130e5d0ce5bfcdd2920f39e7a1ec5c9d20377c033c60cb2830068852",
+      "initial_images": "bf70c6b438a5facb2c545a488b712eb197ab01eda43bb9a88d729aeb37d603ec",
+      "injected_steps": [
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95
+      ],
+      "baseline": {
+        "elapsed_s": 3.417,
+        "success": false,
+        "end": "step_limit",
+        "score": 0.0,
+        "steps": 1200,
+        "hold": 0,
+        "calls": 98,
+        "http_total_s": 0.2137,
+        "http_p95_s": 0.0075,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 34.99277532944973,
+          "momentum_kg_m_s": 4.339963890323741,
+          "power_w": 23.108757734873155
+        },
+        "actions": "a8729b129098ab5c17f5b327da0b1df9b537269890dda7fe5bf581ab5fc15a55",
+        "applied_commands": "7b83cb96f0197c1a9d5a42f76fe474609e7918f00a28d86db7d20789ba4c5dfd",
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            60,
+            "close"
+          ],
+          [
+            84,
+            "lift"
+          ],
+          [
+            108,
+            "transfer"
+          ],
+          [
+            150,
+            "lower"
+          ],
+          [
+            174,
+            "release"
+          ],
+          [
+            192,
+            "retreat"
+          ],
+          [
+            210,
+            "finished"
+          ]
+        ],
+        "attempts": 1,
+        "close_checks": [
+          {
+            "step": 60,
+            "nearest": "bolt",
+            "xy_error_m": 0.022198602887797687,
+            "near_wrong_part": false
+          }
+        ],
+        "placement": {},
+        "before_first_retry": null,
+        "verification": [],
+        "contact_steps": {},
+        "contact_lift_m": {},
+        "max_displacement_m": {
+          "bolt": 0.0008597196148479117,
+          "clutter3": 5.003078324296539e-08
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [
+          90,
+          96,
+          102,
+          108,
+          114,
+          120,
+          126,
+          132,
+          138,
+          144,
+          150
+        ],
+        "load_s": 0.0008
+      },
+      "candidate": {
+        "elapsed_s": 3.652,
+        "success": false,
+        "end": "step_limit",
+        "score": 0.0,
+        "steps": 1200,
+        "hold": 0,
+        "calls": 87,
+        "http_total_s": 0.211,
+        "http_p95_s": 0.0078,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 0.0,
+          "momentum_kg_m_s": 4.339963890323741,
+          "power_w": 19.524945089717846
+        },
+        "actions": "d9797ebddf535a2ddfcd2fc1f09722031ec4a75993c8054d4dcc80d18308be60",
+        "applied_commands": "1f516c9da7f512db0e7f36a1913252ccdd87729c6607aa603cbd647586c28d70",
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            60,
+            "close"
+          ],
+          [
+            84,
+            "lift"
+          ],
+          [
+            108,
+            "recovery_hold"
+          ]
+        ],
+        "attempts": 1,
+        "close_checks": [
+          {
+            "step": 60,
+            "nearest": "bolt",
+            "xy_error_m": 0.022198602887797687,
+            "near_wrong_part": false
+          }
+        ],
+        "placement": {},
+        "before_first_retry": null,
+        "verification": [
+          {
+            "step": 108,
+            "gripper": 0.07304975277840714,
+            "palm_rise_m": 0.15789972382524614,
+            "source_fraction": 0.0,
+            "background_fraction": 0.0,
+            "decision": "stop_ambiguous"
+          }
+        ],
+        "contact_steps": {},
+        "contact_lift_m": {},
+        "max_displacement_m": {
+          "bolt": 0.0008597196148479117,
+          "clutter3": 5.003078324296539e-08
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [
+          90,
+          96,
+          102,
+          108
+        ],
+        "load_s": 0.0008
+      }
+    },
+    {
+      "seed": 935606,
+      "condition": "clean",
+      "room": "workshop",
+      "target": "bolt",
+      "instruction": "Pick up the bolt and place it in the tray.",
+      "initial_state": "aebcd65b130e5d0ce5bfcdd2920f39e7a1ec5c9d20377c033c60cb2830068852",
+      "initial_images": "bf70c6b438a5facb2c545a488b712eb197ab01eda43bb9a88d729aeb37d603ec",
+      "injected_steps": [],
+      "baseline": {
+        "elapsed_s": 1.209,
+        "success": true,
+        "end": "done",
+        "score": 101.66576266274808,
+        "steps": 189,
+        "hold": 6,
+        "calls": 32,
+        "http_total_s": 0.1277,
+        "http_p95_s": 0.0078,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 50.354349625002484,
+          "momentum_kg_m_s": 4.339963890323741,
+          "power_w": 23.20882294195525
+        },
+        "actions": "5f779a0d0a4985c1023c7a47098f7e55731bb299cf39a7c336d597ac913f0460",
+        "applied_commands": "af3c9056ec9cbad5b1e3d0529bfd1b359d59f12ec5a08001293a52c4fe2ecb77",
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            60,
+            "close"
+          ],
+          [
+            84,
+            "lift"
+          ],
+          [
+            108,
+            "transfer"
+          ],
+          [
+            150,
+            "lower"
+          ],
+          [
+            174,
+            "release"
+          ]
+        ],
+        "attempts": 1,
+        "close_checks": [
+          {
+            "step": 60,
+            "nearest": "bolt",
+            "xy_error_m": 0.022198602887797687,
+            "near_wrong_part": false
+          }
+        ],
+        "placement": {
+          "bolt": {
+            "step": 189,
+            "lost": false,
+            "max_drift_m": 0.0
+          }
+        },
+        "before_first_retry": null,
+        "verification": [],
+        "contact_steps": {
+          "bolt": 108
+        },
+        "contact_lift_m": {
+          "bolt": 0.1551199908703859
+        },
+        "max_displacement_m": {
+          "bolt": 0.4934900612693402,
+          "clutter3": 3.020659877572705e-08
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [],
+        "load_s": 0.0008
+      },
+      "candidate": {
+        "elapsed_s": 1.103,
+        "success": true,
+        "end": "done",
+        "score": 101.66576266274808,
+        "steps": 189,
+        "hold": 6,
+        "calls": 32,
+        "http_total_s": 0.1324,
+        "http_p95_s": 0.0078,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 50.354349625002484,
+          "momentum_kg_m_s": 4.339963890323741,
+          "power_w": 23.20882294195525
+        },
+        "actions": "5f779a0d0a4985c1023c7a47098f7e55731bb299cf39a7c336d597ac913f0460",
+        "applied_commands": "af3c9056ec9cbad5b1e3d0529bfd1b359d59f12ec5a08001293a52c4fe2ecb77",
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            60,
+            "close"
+          ],
+          [
+            84,
+            "lift"
+          ],
+          [
+            108,
+            "transfer"
+          ],
+          [
+            150,
+            "lower"
+          ],
+          [
+            174,
+            "release"
+          ]
+        ],
+        "attempts": 1,
+        "close_checks": [
+          {
+            "step": 60,
+            "nearest": "bolt",
+            "xy_error_m": 0.022198602887797687,
+            "near_wrong_part": false
+          }
+        ],
+        "placement": {
+          "bolt": {
+            "step": 189,
+            "lost": false,
+            "max_drift_m": 0.0
+          }
+        },
+        "before_first_retry": null,
+        "verification": [
+          {
+            "step": 108,
+            "gripper": 0.25544561831270074,
+            "palm_rise_m": 0.14971337940807006,
+            "source_fraction": 0.0,
+            "background_fraction": 0.4838709677419355,
+            "decision": "preserve"
+          }
+        ],
+        "contact_steps": {
+          "bolt": 108
+        },
+        "contact_lift_m": {
+          "bolt": 0.1551199908703859
+        },
+        "max_displacement_m": {
+          "bolt": 0.4934900612693402,
+          "clutter3": 3.020659877572705e-08
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [],
+        "load_s": 0.0008
+      }
+    },
+    {
+      "seed": 935606,
+      "condition": "miss",
+      "room": "workshop",
+      "target": "bolt",
+      "instruction": "Pick up the bolt and place it in the tray.",
+      "initial_state": "aebcd65b130e5d0ce5bfcdd2920f39e7a1ec5c9d20377c033c60cb2830068852",
+      "initial_images": "bf70c6b438a5facb2c545a488b712eb197ab01eda43bb9a88d729aeb37d603ec",
+      "injected_steps": [
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95
+      ],
+      "baseline": {
+        "elapsed_s": 3.924,
+        "success": false,
+        "end": "step_limit",
+        "score": 0.0,
+        "steps": 1200,
+        "hold": 0,
+        "calls": 98,
+        "http_total_s": 0.22,
+        "http_p95_s": 0.0077,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 34.99277532944973,
+          "momentum_kg_m_s": 4.339963890323741,
+          "power_w": 23.108757734873155
+        },
+        "actions": "a8729b129098ab5c17f5b327da0b1df9b537269890dda7fe5bf581ab5fc15a55",
+        "applied_commands": "7b83cb96f0197c1a9d5a42f76fe474609e7918f00a28d86db7d20789ba4c5dfd",
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            60,
+            "close"
+          ],
+          [
+            84,
+            "lift"
+          ],
+          [
+            108,
+            "transfer"
+          ],
+          [
+            150,
+            "lower"
+          ],
+          [
+            174,
+            "release"
+          ],
+          [
+            192,
+            "retreat"
+          ],
+          [
+            210,
+            "finished"
+          ]
+        ],
+        "attempts": 1,
+        "close_checks": [
+          {
+            "step": 60,
+            "nearest": "bolt",
+            "xy_error_m": 0.022198602887797687,
+            "near_wrong_part": false
+          }
+        ],
+        "placement": {},
+        "before_first_retry": null,
+        "verification": [],
+        "contact_steps": {},
+        "contact_lift_m": {},
+        "max_displacement_m": {
+          "bolt": 0.0008597196148479117,
+          "clutter3": 5.003078324296539e-08
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [],
+        "load_s": 0.0008
+      },
+      "candidate": {
+        "elapsed_s": 1.701,
+        "success": true,
+        "end": "done",
+        "score": 96.04697378666694,
+        "steps": 279,
+        "hold": 6,
+        "calls": 47,
+        "http_total_s": 0.1647,
+        "http_p95_s": 0.0078,
+        "protective_stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 55.10049215110645,
+          "momentum_kg_m_s": 4.339963890323741,
+          "power_w": 22.13749002146745
+        },
+        "actions": "184859131ecbba9876cd11ab8dd6b3381c4a942a656354134cae61f9028bd8c6",
+        "applied_commands": "1efb34b9dadc9f25372c2e433531fea3f922544ea5fa58c15e5390fbee7be19f",
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            60,
+            "close"
+          ],
+          [
+            84,
+            "lift"
+          ],
+          [
+            108,
+            "retry"
+          ],
+          [
+            120,
+            "approach"
+          ],
+          [
+            132,
+            "descend"
+          ],
+          [
+            150,
+            "close"
+          ],
+          [
+            174,
+            "lift"
+          ],
+          [
+            198,
+            "transfer"
+          ],
+          [
+            240,
+            "lower"
+          ],
+          [
+            264,
+            "release"
+          ]
+        ],
+        "attempts": 2,
+        "close_checks": [
+          {
+            "step": 60,
+            "nearest": "bolt",
+            "xy_error_m": 0.022198602887797687,
+            "near_wrong_part": false
+          },
+          {
+            "step": 150,
+            "nearest": "bolt",
+            "xy_error_m": 0.03319633494653079,
+            "near_wrong_part": false
+          }
+        ],
+        "placement": {
+          "bolt": {
+            "step": 279,
+            "lost": false,
+            "max_drift_m": 0.0
+          }
+        },
+        "before_first_retry": {
+          "step": 108,
+          "contacts": {},
+          "contact_lift_m": {}
+        },
+        "verification": [
+          {
+            "step": 108,
+            "gripper": 0.07304975277840714,
+            "palm_rise_m": 0.15789972382524614,
+            "source_fraction": 0.7732718894009216,
+            "background_fraction": 0.16866359447004609,
+            "decision": "reacquire_at_source"
+          },
+          {
+            "step": 198,
+            "gripper": 0.2554341123925997,
+            "palm_rise_m": 0.1495943712391437,
+            "source_fraction": 0.0,
+            "background_fraction": 0.5004608294930876,
+            "decision": "preserve"
+          }
+        ],
+        "contact_steps": {
+          "bolt": 108
+        },
+        "contact_lift_m": {
+          "bolt": 0.15470542637578205
+        },
+        "max_displacement_m": {
+          "bolt": 0.4932174094353717,
+          "clutter3": 3.107979706417952e-08
+        },
+        "wrong_parts_touched": [],
+        "wrong_parts_moved": [],
+        "violations": [],
+        "obscured_calls": [],
+        "load_s": 0.001
+      }
+    }
+  ],
+  "engine": {
+    "bundle_published_from": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+    "engine_image_id": "sha256:099424b5ca365e5f197f37301ebe0935b0f8a232a02c7ec01eb13351a9b43d17",
+    "engine_uv_lock_sha256": "127c8fa9b70ff84d1aff4c0008c981c83edce80c09a38ee6774e608cbea01e2a",
+    "mujoco": "4.0.1",
+    "numpy": "2.4.6",
+    "python": "3.11.15",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "mujoco_gl": "cgl"
+  },
+  "calibration_npz_sha256": "a52fd0e9b106abe1fd365b623806644de684725c87555915fe491c435ce78060"
+}
