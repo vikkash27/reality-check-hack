@@ -1,4 +1,29 @@
-# Encord review queue for the two fixture failures
+# Encord review of development clips and fixture failures
+
+## Automatic first pass for the blind development clips
+
+The separate development-v2 batch contains four fresh clips. The Encord project routes them through **Development clip pre-label** into **Review 1**. A reviewer can approve the draft or send it back to **Annotate 1** for correction. [Live Encord workflow](https://app.encord.com/projects/view/56cf9a2a-b5a3-4bd9-8b4f-f2a4b57db541/workflow)
+
+Open a clip in **Review 1** and inspect the `Frame ·` classifications on the timeline. Each marker sits at the last sampled frame of an observation window. Its observation note records the proposed events, inclusive frame intervals, source steps, cameras, confidence and model. Multiple proposals can share a marker. Use the surrounding frames to locate the actual transition and check visibility before accepting a placement or failure.
+
+The worker runs on demand for the four enrolled data units. It takes the goal image and 16 sampled wrist/left/right views per clip. To reproduce inference, use an authenticated Codex CLI with GPT-6.2 Sol, Python with OpenCV and Pillow, and a new output directory. To deliver a frozen prediction revision, use Python 3.12 with `encord==0.2.3` and `encord-agents==0.2.12` plus an Encord SDK identity for this project.
+
+```sh
+review_artifacts=.local/encord-review
+python -m evaluation.encord_review.prelabel_video \
+    --packet "$review_artifacts/development-v2/upload" \
+    --output "$review_artifacts/auto-predictions/reproduction"
+
+# Verify and deliver the frozen v1 batch. ENCORD_SSH_KEY_FILE points to the SDK key.
+python -m evaluation.encord_review.encord_agent \
+    --media-root "$review_artifacts/development-v2/upload" \
+    --predictions "$review_artifacts/auto-predictions/v1/predictions.json" \
+    --enrollment "$review_artifacts/auto-predictions/v1/enrollment.json" --apply
+```
+
+The enrollment ties each source SHA-256 to its Encord data ID and the human review pathway. Keep predictions, adjudicated labels and scorer outcomes distinct when evaluating a policy.
+
+## Original fixture review packet
 
 Encord fits between closed-loop evaluation and collection of corrective demonstrations. A reviewer can mark the first visible change in the wrist and side cameras, compare it with a successful run, and return the source step and confidence to the controls or data owner. The official scorer establishes the outcome. The human label establishes what can be seen in the public observations. Both failure clips and their controls remain evaluation material.
 
