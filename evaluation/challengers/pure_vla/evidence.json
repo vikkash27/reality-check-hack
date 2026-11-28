@@ -1,0 +1,3172 @@
+{
+  "protocol": "MuJoCo direct-action development, 4 consistent physical starts, 1 flagged contradiction",
+  "model_source": "212fa91278f6aaf878be694a6cd8fd5435005193",
+  "local_log_hashes": {
+    "local-paired": "c81c08c54cf958b775d0f1673bdf9ac52e81a17f1faf08f85925c83ba02aab07",
+    "wording-pair": "21aef2a6a8c4fafd460c023cfa9976d1968f4f7825adfe65588c7aac5b1b48de",
+    "longer-fit": "3a23be9e0270a0456d294c32b7db18b6269c19e99c0326c38233287734560a0b",
+    "b200-original": "7185a7b4d20c3359055ee069598e10a5e889411d7c8e130c0484e55ac1d78a28",
+    "two-row-bolt": "6ee3bc1ded1d42fc47faf159c9973c7157a038f293b5f2852ba18ea5345bcba4",
+    "six-row-bolt-diagnostic": "9856332bf3274e0c68d3db6f9650e3334f17d46cb30035fd986bd81fae73d967"
+  },
+  "admission": "no-go, no public qualification or submission",
+  "results": {
+    "local-treatment-600": {
+      "checkpoint_sha256": "ec0da3dca9da5be27cb29e3dec2add2216b7e6a4b6a563746d382f169b2ab56a",
+      "started": 4,
+      "contact": 1,
+      "secure_pickup": 0,
+      "transfer": 0,
+      "settled": 0,
+      "force_stop": 4,
+      "stops": 4,
+      "max_force_n": 170.41512892303749,
+      "total": 4,
+      "cases": [
+        {
+          "seed": 7688101,
+          "room": "industrial_bay",
+          "instruction": "Lift the threaded fastener and leave it resting inside the shallow receptacle.",
+          "goals": {
+            "washer": "tray"
+          },
+          "reset": {
+            "physics": "0d2304a8be11e65f6086bb1c5b604d51d6f1ce9caca02760422a29c5021e056f",
+            "images": "e7fcb7bbaf3845e0b4bf9794fc8c07886fa1c89a8b786bcbd4540e4626d5cf11"
+          },
+          "initiated": true,
+          "target_contact": {
+            "washer": null
+          },
+          "first_contact": {},
+          "peak_lift_mm": {
+            "washer": 0.000252623057936472
+          },
+          "bilateral_lift_ticks": {
+            "washer": 0
+          },
+          "transferred": [],
+          "placed": false,
+          "goal_status": [
+            {
+              "part": "washer",
+              "seat": "tray",
+              "met": false,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "score": 0.0,
+          "stops": {
+            "evaluator_force_stop_n": 173.16604732272336,
+            "step": 357
+          },
+          "peak_tcp_force_n": 173.16604732272336,
+          "wrong_object": [],
+          "steps": 357,
+          "calls": 60,
+          "native_act_s": 0.291201545005606,
+          "act_p95_ms": 4.857316699508374,
+          "elapsed_s": 2.476326500000141,
+          "contrast": null,
+          "applied_sha256": "935b47da62437123cefe8c89a6174a1b40321dd044a29fba3e267a43fe640a57"
+        },
+        {
+          "seed": 7688102,
+          "room": "real_cell",
+          "instruction": "Mate the small threaded piece with its round opening, then lower the hexagonal piece into the recess.",
+          "goals": {
+            "small_bolt": "bore_m16",
+            "nut": "hex_m30"
+          },
+          "reset": {
+            "physics": "a0b0a5be8c3c531b0b730fa49932034fcbc83f603e816b72a09794b152e58c0d",
+            "images": "0cfd15a05664ab1b981d2566f2ed9ad40e58273a592d0463d7ca1a17efa6941a"
+          },
+          "initiated": true,
+          "target_contact": {
+            "small_bolt": null,
+            "nut": null
+          },
+          "first_contact": {},
+          "peak_lift_mm": {
+            "small_bolt": 0.05967692609991186,
+            "nut": 0.0001861472391870983
+          },
+          "bilateral_lift_ticks": {
+            "small_bolt": 0,
+            "nut": 0
+          },
+          "transferred": [],
+          "placed": false,
+          "goal_status": [
+            {
+              "part": "small_bolt",
+              "seat": "bore_m16",
+              "met": false,
+              "released": true,
+              "at_rest": true
+            },
+            {
+              "part": "nut",
+              "seat": "hex_m30",
+              "met": false,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "score": 0.0,
+          "stops": {
+            "evaluator_force_stop_n": 157.98974494511438,
+            "step": 486
+          },
+          "peak_tcp_force_n": 157.98974494511438,
+          "wrong_object": [],
+          "steps": 486,
+          "calls": 81,
+          "native_act_s": 0.3765541650009254,
+          "act_p95_ms": 4.944624999552616,
+          "elapsed_s": 3.8468075419987144,
+          "contrast": null,
+          "applied_sha256": "870c113e95841f57e73bd14094a69f61a63d5a5c3ff7fdc3ab065116b126a183"
+        },
+        {
+          "seed": 7688103,
+          "room": "workshop",
+          "instruction": "Carry the hexagonal ring closest to the receptacle into it.",
+          "goals": {
+            "near": "tray"
+          },
+          "reset": {
+            "physics": "48940531a3942387ca52b17e531863e05a672d1a3ef8a79ed80419c4f65acc0d",
+            "images": "9c17afe705effd4417d9aec8cbaaec116209b3466f82950f0e97dcf1687e4b0f"
+          },
+          "initiated": true,
+          "target_contact": {
+            "near": null
+          },
+          "first_contact": {},
+          "peak_lift_mm": {
+            "near": 0.00018614723919056775
+          },
+          "bilateral_lift_ticks": {
+            "near": 0
+          },
+          "transferred": [],
+          "placed": false,
+          "goal_status": [
+            {
+              "part": "near",
+              "seat": "tray",
+              "met": false,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "score": 0.0,
+          "stops": {
+            "evaluator_force_stop_n": 153.67922590544012,
+            "step": 925
+          },
+          "peak_tcp_force_n": 153.67922590544012,
+          "wrong_object": [],
+          "steps": 925,
+          "calls": 155,
+          "native_act_s": 0.6842652059985994,
+          "act_p95_ms": 4.628878600487951,
+          "elapsed_s": 5.797174124998492,
+          "contrast": {
+            "reset_equal": true,
+            "different_goal_jpegs": 3,
+            "goal_only_max_delta": 0.0007643625140190125,
+            "text_only_max_delta": 0.0006446242332458496,
+            "original_action": [
+              [
+                -0.015028836205601692,
+                -0.0136730270460248,
+                -0.005015637259930372,
+                0.020607581362128258,
+                -0.00105596415232867,
+                -0.02198967896401882,
+                0.9999492168426514
+              ],
+              [
+                -0.014880748465657234,
+                -0.014930116944015026,
+                -0.003303800243884325,
+                0.020040085539221764,
+                0.00018675389583222568,
+                -0.020649302750825882,
+                0.999963641166687
+              ],
+              [
+                -0.013987992890179157,
+                -0.013774498365819454,
+                -0.004177404567599297,
+                0.01969304494559765,
+                0.0006959423189982772,
+                -0.020642390474677086,
+                0.9999662637710571
+              ],
+              [
+                -0.015215699560940266,
+                -0.014160612598061562,
+                -0.00395929766818881,
+                0.019735516980290413,
+                -0.0002462827251292765,
+                -0.021114278584718704,
+                0.9999594688415527
+              ],
+              [
+                -0.01377677172422409,
+                -0.014580249786376953,
+                -0.003964568953961134,
+                0.019954076036810875,
+                0.00027331706951372325,
+                -0.020849978551268578,
+                0.999967098236084
+              ],
+              [
+                -0.01306336559355259,
+                -0.014021280221641064,
+                -0.003845456289127469,
+                0.0193734522908926,
+                -0.0007617124356329441,
+                -0.02043357864022255,
+                0.9999673366546631
+              ]
+            ],
+            "goal_swap_action": [
+              [
+                -0.015266898088157177,
+                -0.014125975780189037,
+                -0.004842428956180811,
+                0.02137194387614727,
+                -0.0012360778637230396,
+                -0.02212602272629738,
+                0.9999444484710693
+              ],
+              [
+                -0.014922240749001503,
+                -0.01530495285987854,
+                -0.003259793622419238,
+                0.02031789720058441,
+                0.00011030790483346209,
+                -0.020756203681230545,
+                0.9999599456787109
+              ],
+              [
+                -0.014070436358451843,
+                -0.01420717965811491,
+                -0.003911503124982119,
+                0.0199894979596138,
+                0.0005180577863939106,
+                -0.020679716020822525,
+                0.9999629259109497
+              ],
+              [
+                -0.015414769761264324,
+                -0.014492561109364033,
+                -0.004079820122569799,
+                0.019728271290659904,
+                -0.0003283541009295732,
+                -0.021307433024048805,
+                0.9999556541442871
+              ],
+              [
+                -0.014090500771999359,
+                -0.014964843168854713,
+                -0.0038796723820269108,
+                0.020227503031492233,
+                0.0004222390416543931,
+                -0.020857766270637512,
+                0.9999637603759766
+              ],
+              [
+                -0.013421885669231415,
+                -0.014342467300593853,
+                -0.0034768618643283844,
+                0.019619271159172058,
+                -0.0007842644117772579,
+                -0.020550820976495743,
+                0.9999641180038452
+              ]
+            ],
+            "text_swap_action": [
+              [
+                -0.014567223377525806,
+                -0.013409392908215523,
+                -0.004764048848301172,
+                0.019962957128882408,
+                -0.0007680733688175678,
+                -0.022003568708896637,
+                0.9999507665634155
+              ],
+              [
+                -0.014461430720984936,
+                -0.01438049878925085,
+                -0.003413718193769455,
+                0.019426407292485237,
+                0.0003013458917848766,
+                -0.02082459256052971,
+                0.9999643564224243
+              ],
+              [
+                -0.01355956681072712,
+                -0.01332177221775055,
+                -0.0038722397293895483,
+                0.019162308424711227,
+                0.0006239457288756967,
+                -0.020954405888915062,
+                0.9999669790267944
+              ],
+              [
+                -0.014713707379996777,
+                -0.013730170205235481,
+                -0.0036414905916899443,
+                0.01924370601773262,
+                -0.0003002963203471154,
+                -0.021182790398597717,
+                0.9999606609344482
+              ],
+              [
+                -0.013472902588546276,
+                -0.013972765766084194,
+                -0.003625791985541582,
+                0.019435744732618332,
+                0.00015025847824290395,
+                -0.021039526909589767,
+                0.9999679327011108
+              ],
+              [
+                -0.012701359577476978,
+                -0.013532767072319984,
+                -0.0035716784186661243,
+                0.018850386142730713,
+                -0.0007821698673069477,
+                -0.02058529295027256,
+                0.9999681711196899
+              ]
+            ]
+          },
+          "applied_sha256": "913e5de85f1f190e124b5be8cf59e91cdd3b4c3d493724abc90ad94f23e9b0a7"
+        },
+        {
+          "seed": 7688104,
+          "room": "office",
+          "instruction": "Leave the thin disc with a hole inside the shallow container.",
+          "goals": {
+            "ring": "tray"
+          },
+          "reset": {
+            "physics": "688ec9ad1dc1e1030070a65058e0b3ea22ac86135c1af70318e23a580c744dcb",
+            "images": "058f7918ce12b5068ba6ef31974c25701a3ddd802f5053f30d7e61c449490a60"
+          },
+          "initiated": true,
+          "target_contact": {
+            "ring": null
+          },
+          "first_contact": {},
+          "peak_lift_mm": {
+            "ring": 0.00025262305792216055
+          },
+          "bilateral_lift_ticks": {
+            "ring": 0
+          },
+          "transferred": [],
+          "placed": false,
+          "goal_status": [
+            {
+              "part": "ring",
+              "seat": "tray",
+              "met": false,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "score": 0.0,
+          "stops": {
+            "evaluator_force_stop_n": 150.04551655837994,
+            "step": 159
+          },
+          "peak_tcp_force_n": 150.04551655837994,
+          "wrong_object": [],
+          "steps": 159,
+          "calls": 27,
+          "native_act_s": 0.12120474900439149,
+          "act_p95_ms": 5.123279200415708,
+          "elapsed_s": 0.9819580830007908,
+          "contrast": null,
+          "applied_sha256": "b1f73898927e4ab44e3912df918354ba55949d2dbd632c837593feb24d23757c"
+        },
+        {
+          "seed": 7688105,
+          "room": "industrial_bay",
+          "instruction": "Lift the threaded fastener and leave it resting inside the shallow receptacle.",
+          "goals": {
+            "bolt": "tray"
+          },
+          "reset": {
+            "physics": "d16aa6e1b8f4497e45dc49645bd7010ce566bd04a763b8a641555419e34341bd",
+            "images": "1725dd2acdcde947a95b9dfb8b6cbfaf5f6c636cf203d39702156cc69d2b83c1"
+          },
+          "initiated": true,
+          "target_contact": {
+            "bolt": 97
+          },
+          "first_contact": {
+            "bolt": 97
+          },
+          "peak_lift_mm": {
+            "bolt": 0.9019909608336315
+          },
+          "bilateral_lift_ticks": {
+            "bolt": 0
+          },
+          "transferred": [],
+          "placed": false,
+          "goal_status": [
+            {
+              "part": "bolt",
+              "seat": "tray",
+              "met": false,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "score": 0.13956783001774473,
+          "stops": {
+            "evaluator_force_stop_n": 170.41512892303749,
+            "step": 541
+          },
+          "peak_tcp_force_n": 170.41512892303749,
+          "wrong_object": [],
+          "steps": 541,
+          "calls": 91,
+          "native_act_s": 0.43776267100838595,
+          "act_p95_ms": 5.492770499586186,
+          "elapsed_s": 3.072520749999967,
+          "contrast": null,
+          "applied_sha256": "1a503ba88b1be69adff7001a2a8160f453bc58dbd90c0dcfc7d6dae5db3078a7"
+        }
+      ]
+    },
+    "local-control-600": {
+      "checkpoint_sha256": "458c373de283b412a0a250574e421ea1b5193a8586ed1c21d8051590199775b7",
+      "started": 4,
+      "contact": 2,
+      "secure_pickup": 1,
+      "transfer": 1,
+      "settled": 0,
+      "force_stop": 4,
+      "stops": 4,
+      "max_force_n": 162.56692045523022,
+      "total": 4,
+      "cases": [
+        {
+          "seed": 7688101,
+          "room": "industrial_bay",
+          "instruction": "Lift the threaded fastener and leave it resting inside the shallow receptacle.",
+          "goals": {
+            "washer": "tray"
+          },
+          "reset": {
+            "physics": "0d2304a8be11e65f6086bb1c5b604d51d6f1ce9caca02760422a29c5021e056f",
+            "images": "e7fcb7bbaf3845e0b4bf9794fc8c07886fa1c89a8b786bcbd4540e4626d5cf11"
+          },
+          "initiated": true,
+          "target_contact": {
+            "washer": null
+          },
+          "first_contact": {},
+          "peak_lift_mm": {
+            "washer": 0.000252623057864481
+          },
+          "bilateral_lift_ticks": {
+            "washer": 0
+          },
+          "transferred": [],
+          "placed": false,
+          "goal_status": [
+            {
+              "part": "washer",
+              "seat": "tray",
+              "met": false,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "score": 0.0,
+          "stops": {
+            "evaluator_force_stop_n": 155.1582395898131,
+            "step": 207
+          },
+          "peak_tcp_force_n": 155.1582395898131,
+          "wrong_object": [],
+          "steps": 207,
+          "calls": 35,
+          "native_act_s": 0.16229437399670132,
+          "act_p95_ms": 5.168437500105937,
+          "elapsed_s": 1.4052432079988648,
+          "contrast": null,
+          "applied_sha256": "64b8ebacf411617e3c5d5a67264629bfaddd2dff16197eeefeac9c8a55843b8e"
+        },
+        {
+          "seed": 7688102,
+          "room": "real_cell",
+          "instruction": "Mate the small threaded piece with its round opening, then lower the hexagonal piece into the recess.",
+          "goals": {
+            "small_bolt": "bore_m16",
+            "nut": "hex_m30"
+          },
+          "reset": {
+            "physics": "a0b0a5be8c3c531b0b730fa49932034fcbc83f603e816b72a09794b152e58c0d",
+            "images": "0cfd15a05664ab1b981d2566f2ed9ad40e58273a592d0463d7ca1a17efa6941a"
+          },
+          "initiated": true,
+          "target_contact": {
+            "small_bolt": null,
+            "nut": null
+          },
+          "first_contact": {},
+          "peak_lift_mm": {
+            "small_bolt": 0.05967692609991186,
+            "nut": 0.0001861472391732205
+          },
+          "bilateral_lift_ticks": {
+            "small_bolt": 0,
+            "nut": 0
+          },
+          "transferred": [],
+          "placed": false,
+          "goal_status": [
+            {
+              "part": "small_bolt",
+              "seat": "bore_m16",
+              "met": false,
+              "released": true,
+              "at_rest": true
+            },
+            {
+              "part": "nut",
+              "seat": "hex_m30",
+              "met": false,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "score": 0.0,
+          "stops": {
+            "evaluator_force_stop_n": 162.56692045523022,
+            "step": 281
+          },
+          "peak_tcp_force_n": 162.56692045523022,
+          "wrong_object": [],
+          "steps": 281,
+          "calls": 47,
+          "native_act_s": 0.2268722090011579,
+          "act_p95_ms": 5.916267099564716,
+          "elapsed_s": 2.2595601249995525,
+          "contrast": null,
+          "applied_sha256": "e6ac563dd6ded3208b0fffb64d805a0169a250e2943a8fd0a7b528ccc15376d8"
+        },
+        {
+          "seed": 7688103,
+          "room": "workshop",
+          "instruction": "Carry the hexagonal ring closest to the receptacle into it.",
+          "goals": {
+            "near": "tray"
+          },
+          "reset": {
+            "physics": "48940531a3942387ca52b17e531863e05a672d1a3ef8a79ed80419c4f65acc0d",
+            "images": "9c17afe705effd4417d9aec8cbaaec116209b3466f82950f0e97dcf1687e4b0f"
+          },
+          "initiated": true,
+          "target_contact": {
+            "near": null
+          },
+          "first_contact": {},
+          "peak_lift_mm": {
+            "near": 0.00018614723919056775
+          },
+          "bilateral_lift_ticks": {
+            "near": 0
+          },
+          "transferred": [],
+          "placed": false,
+          "goal_status": [
+            {
+              "part": "near",
+              "seat": "tray",
+              "met": false,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "score": 0.0,
+          "stops": {
+            "evaluator_force_stop_n": 156.0044630851773,
+            "step": 367
+          },
+          "peak_tcp_force_n": 156.0044630851773,
+          "wrong_object": [],
+          "steps": 367,
+          "calls": 62,
+          "native_act_s": 0.27040583699817944,
+          "act_p95_ms": 4.852129451410291,
+          "elapsed_s": 2.3436617920015124,
+          "contrast": {
+            "reset_equal": true,
+            "different_goal_jpegs": 3,
+            "goal_only_max_delta": 0.001153523102402687,
+            "text_only_max_delta": 0.0011682398617267609,
+            "original_action": [
+              [
+                -0.015623904764652252,
+                -0.012088614515960217,
+                -0.00695835193619132,
+                0.019284488633275032,
+                -4.387459557619877e-05,
+                -0.02684185467660427,
+                0.9999282360076904
+              ],
+              [
+                -0.015154494903981686,
+                -0.012634453363716602,
+                -0.005340713541954756,
+                0.018709832802414894,
+                0.0002578591520432383,
+                -0.025905439630150795,
+                0.9999368190765381
+              ],
+              [
+                -0.01454185601323843,
+                -0.012603464536368847,
+                -0.005757281091064215,
+                0.018830424174666405,
+                0.00041142242844216526,
+                -0.025004541501402855,
+                0.9999498128890991
+              ],
+              [
+                -0.015044915489852428,
+                -0.011900126002728939,
+                -0.005749957635998726,
+                0.018154781311750412,
+                0.0004092261369805783,
+                -0.02517714537680149,
+                0.9999359846115112
+              ],
+              [
+                -0.014906644821166992,
+                -0.012709922157227993,
+                -0.00611552968621254,
+                0.019613003358244896,
+                1.1846423575434528e-07,
+                -0.025217566639184952,
+                0.9999439716339111
+              ],
+              [
+                -0.013907534070312977,
+                -0.012724557891488075,
+                -0.004557166248559952,
+                0.018294241279363632,
+                -8.753231668379158e-05,
+                -0.025336986407637596,
+                0.9999402761459351
+              ]
+            ],
+            "goal_swap_action": [
+              [
+                -0.015698065981268883,
+                -0.012276997789740562,
+                -0.006866879295557737,
+                0.01950148493051529,
+                -0.00017031849711202085,
+                -0.027662551030516624,
+                0.999925971031189
+              ],
+              [
+                -0.015180987305939198,
+                -0.01291861105710268,
+                -0.005578444339334965,
+                0.018983865156769753,
+                0.0005454489728435874,
+                -0.026884039863944054,
+                0.9999336004257202
+              ],
+              [
+                -0.014863274060189724,
+                -0.012809142470359802,
+                -0.005772412288933992,
+                0.018883004784584045,
+                0.0006138703902252018,
+                -0.02603420428931713,
+                0.9999488592147827
+              ],
+              [
+                -0.015317374840378761,
+                -0.012055125087499619,
+                -0.0057805501855909824,
+                0.01807115040719509,
+                0.00034782718284986913,
+                -0.026330668479204178,
+                0.999934196472168
+              ],
+              [
+                -0.014704026281833649,
+                -0.013324019499123096,
+                -0.0060298992320895195,
+                0.019739745184779167,
+                0.00033812157926149666,
+                -0.026061540469527245,
+                0.9999417066574097
+              ],
+              [
+                -0.014144527725875378,
+                -0.012988458387553692,
+                -0.0046034869737923145,
+                0.018284223973751068,
+                -0.00032543527777306736,
+                -0.026307744905352592,
+                0.9999372959136963
+              ]
+            ],
+            "text_swap_action": [
+              [
+                -0.014892476610839367,
+                -0.011146759614348412,
+                -0.0067446562461555,
+                0.018236828967928886,
+                0.0001186811932711862,
+                -0.02694612555205822,
+                0.9999289512634277
+              ],
+              [
+                -0.014384928159415722,
+                -0.011601002886891365,
+                -0.0053935847245156765,
+                0.017541592940688133,
+                0.00020430402946658432,
+                -0.0262837465852499,
+                0.9999369382858276
+              ],
+              [
+                -0.01379820704460144,
+                -0.011726832948625088,
+                -0.005641416646540165,
+                0.01775861345231533,
+                0.0003265228297095746,
+                -0.02532011643052101,
+                0.9999504089355469
+              ],
+              [
+                -0.014234977774322033,
+                -0.01111574750393629,
+                -0.0055248793214559555,
+                0.017203493043780327,
+                0.0005850691231898963,
+                -0.025483882054686546,
+                0.9999374151229858
+              ],
+              [
+                -0.014095494523644447,
+                -0.011708611622452736,
+                -0.005949357058852911,
+                0.01871645636856556,
+                -0.0003129240358248353,
+                -0.02558458223938942,
+                0.9999442100524902
+              ],
+              [
+                -0.013258280232548714,
+                -0.011890681460499763,
+                -0.004703839775174856,
+                0.017282215878367424,
+                1.7195940017700195e-05,
+                -0.02544206753373146,
+                0.9999406337738037
+              ]
+            ]
+          },
+          "applied_sha256": "67131972f9531e031fc38439f5a59cf50113c136729c7cd54d951f6b37811cdd"
+        },
+        {
+          "seed": 7688104,
+          "room": "office",
+          "instruction": "Leave the thin disc with a hole inside the shallow container.",
+          "goals": {
+            "ring": "tray"
+          },
+          "reset": {
+            "physics": "688ec9ad1dc1e1030070a65058e0b3ea22ac86135c1af70318e23a580c744dcb",
+            "images": "058f7918ce12b5068ba6ef31974c25701a3ddd802f5053f30d7e61c449490a60"
+          },
+          "initiated": true,
+          "target_contact": {
+            "ring": 115
+          },
+          "first_contact": {
+            "ring": 115
+          },
+          "peak_lift_mm": {
+            "ring": 8.400153383429586
+          },
+          "bilateral_lift_ticks": {
+            "ring": 0
+          },
+          "transferred": [],
+          "placed": false,
+          "goal_status": [
+            {
+              "part": "ring",
+              "seat": "tray",
+              "met": false,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "score": 0.13051426919005865,
+          "stops": {
+            "evaluator_force_stop_n": 155.32638449240793,
+            "step": 370
+          },
+          "peak_tcp_force_n": 155.32638449240793,
+          "wrong_object": [],
+          "steps": 370,
+          "calls": 62,
+          "native_act_s": 0.27205603599031747,
+          "act_p95_ms": 4.605309749604203,
+          "elapsed_s": 2.3450625830009812,
+          "contrast": null,
+          "applied_sha256": "8fb07aed0d0bdc0b17cff5407d3c917eeeb98848a2bc8a661e14559feea109e9"
+        },
+        {
+          "seed": 7688105,
+          "room": "industrial_bay",
+          "instruction": "Lift the threaded fastener and leave it resting inside the shallow receptacle.",
+          "goals": {
+            "bolt": "tray"
+          },
+          "reset": {
+            "physics": "d16aa6e1b8f4497e45dc49645bd7010ce566bd04a763b8a641555419e34341bd",
+            "images": "1725dd2acdcde947a95b9dfb8b6cbfaf5f6c636cf203d39702156cc69d2b83c1"
+          },
+          "initiated": true,
+          "target_contact": {
+            "bolt": 110
+          },
+          "first_contact": {
+            "bolt": 110
+          },
+          "peak_lift_mm": {
+            "bolt": 163.24865163601226
+          },
+          "bilateral_lift_ticks": {
+            "bolt": 202
+          },
+          "transferred": [
+            "bolt"
+          ],
+          "placed": false,
+          "goal_status": [
+            {
+              "part": "bolt",
+              "seat": "tray",
+              "met": false,
+              "released": false,
+              "at_rest": true
+            }
+          ],
+          "score": 3.1596392424337783,
+          "stops": {
+            "evaluator_force_stop_n": 155.49741920728428,
+            "step": 330
+          },
+          "peak_tcp_force_n": 155.49741920728428,
+          "wrong_object": [],
+          "steps": 330,
+          "calls": 55,
+          "native_act_s": 0.2609171269941726,
+          "act_p95_ms": 5.325562500547675,
+          "elapsed_s": 1.9071332499988785,
+          "contrast": null,
+          "applied_sha256": "4f1503846a5933cc59322f546fd61e51b594ebbe881b2d7edb9e49b7b268245d"
+        }
+      ]
+    },
+    "local-treatment-2400": {
+      "checkpoint_sha256": "bd54debbf0b4557d8ea66f55070f2b9b281b8e88b6e83cc2ee290aa588b0b697",
+      "started": 4,
+      "contact": 1,
+      "secure_pickup": 0,
+      "transfer": 0,
+      "settled": 0,
+      "force_stop": 4,
+      "stops": 4,
+      "max_force_n": 165.72182158492927,
+      "total": 4,
+      "cases": [
+        {
+          "seed": 7688102,
+          "room": "real_cell",
+          "instruction": "Mate the small threaded piece with its round opening, then lower the hexagonal piece into the recess.",
+          "goals": {
+            "small_bolt": "bore_m16",
+            "nut": "hex_m30"
+          },
+          "reset": {
+            "physics": "a0b0a5be8c3c531b0b730fa49932034fcbc83f603e816b72a09794b152e58c0d",
+            "images": "0cfd15a05664ab1b981d2566f2ed9ad40e58273a592d0463d7ca1a17efa6941a"
+          },
+          "initiated": true,
+          "target_contact": {
+            "small_bolt": null,
+            "nut": null
+          },
+          "first_contact": {},
+          "peak_lift_mm": {
+            "small_bolt": 0.05967692609991186,
+            "nut": 0.0001861472391870983
+          },
+          "bilateral_lift_ticks": {
+            "small_bolt": 0,
+            "nut": 0
+          },
+          "transferred": [],
+          "placed": false,
+          "goal_status": [
+            {
+              "part": "small_bolt",
+              "seat": "bore_m16",
+              "met": false,
+              "released": true,
+              "at_rest": true
+            },
+            {
+              "part": "nut",
+              "seat": "hex_m30",
+              "met": false,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "score": 0.0,
+          "stops": {
+            "evaluator_force_stop_n": 165.72182158492927,
+            "step": 388
+          },
+          "peak_tcp_force_n": 165.72182158492927,
+          "wrong_object": [],
+          "steps": 388,
+          "calls": 65,
+          "native_act_s": 0.30155433300024015,
+          "act_p95_ms": 4.799250000360189,
+          "elapsed_s": 3.088169000000562,
+          "contrast": null,
+          "applied_sha256": "182a4a229341f53ff49500a2a377dc811609374d0076159ddcc35f0764099328"
+        },
+        {
+          "seed": 7688103,
+          "room": "workshop",
+          "instruction": "Carry the hexagonal ring closest to the receptacle into it.",
+          "goals": {
+            "near": "tray"
+          },
+          "reset": {
+            "physics": "48940531a3942387ca52b17e531863e05a672d1a3ef8a79ed80419c4f65acc0d",
+            "images": "9c17afe705effd4417d9aec8cbaaec116209b3466f82950f0e97dcf1687e4b0f"
+          },
+          "initiated": true,
+          "target_contact": {
+            "near": null
+          },
+          "first_contact": {},
+          "peak_lift_mm": {
+            "near": 0.00018614723918536358
+          },
+          "bilateral_lift_ticks": {
+            "near": 0
+          },
+          "transferred": [],
+          "placed": false,
+          "goal_status": [
+            {
+              "part": "near",
+              "seat": "tray",
+              "met": false,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "score": 0.0,
+          "stops": {
+            "evaluator_force_stop_n": 151.50306474060682,
+            "step": 133
+          },
+          "peak_tcp_force_n": 151.50306474060682,
+          "wrong_object": [],
+          "steps": 133,
+          "calls": 23,
+          "native_act_s": 0.099355085996649,
+          "act_p95_ms": 4.680263100271986,
+          "elapsed_s": 0.8245870840000862,
+          "contrast": {
+            "reset_equal": true,
+            "different_goal_jpegs": 3,
+            "goal_only_max_delta": 0.00184634979814291,
+            "text_only_max_delta": 0.0009319279342889786,
+            "original_action": [
+              [
+                -0.013323890045285225,
+                -0.01076008565723896,
+                -0.0074106077663600445,
+                0.01844336837530136,
+                -0.00031712031341157854,
+                -0.021016782149672508,
+                0.9999985694885254
+              ],
+              [
+                -0.013611755333840847,
+                -0.01086966972798109,
+                -0.006166983395814896,
+                0.018214350566267967,
+                -0.00010496400500414893,
+                -0.02059713378548622,
+                0.9999988079071045
+              ],
+              [
+                -0.013696513138711452,
+                -0.010635691694915295,
+                -0.006824576295912266,
+                0.01824190281331539,
+                -0.00011677013389999047,
+                -0.02106356993317604,
+                0.999998927116394
+              ],
+              [
+                -0.013382147066295147,
+                -0.010963289998471737,
+                -0.007134890649467707,
+                0.018285466358065605,
+                0.0008093438227660954,
+                -0.020700883120298386,
+                0.999998927116394
+              ],
+              [
+                -0.013294692151248455,
+                -0.010704491287469864,
+                -0.007029491011053324,
+                0.01790616475045681,
+                -1.9115814211545512e-05,
+                -0.020180370658636093,
+                0.9999988079071045
+              ],
+              [
+                -0.013354097492992878,
+                -0.011205421760678291,
+                -0.0066543081775307655,
+                0.018037019297480583,
+                -4.501956209423952e-05,
+                -0.020687967538833618,
+                0.9999985694885254
+              ]
+            ],
+            "goal_swap_action": [
+              [
+                -0.015054972842335701,
+                -0.012073359452188015,
+                -0.007319487165659666,
+                0.019357454031705856,
+                -0.00040211211307905614,
+                -0.02180783823132515,
+                0.9999985694885254
+              ],
+              [
+                -0.015422043390572071,
+                -0.012133014388382435,
+                -0.006055140867829323,
+                0.019202586263418198,
+                -0.0001913087471621111,
+                -0.021302497014403343,
+                0.9999988079071045
+              ],
+              [
+                -0.01548900455236435,
+                -0.012010252103209496,
+                -0.006585024297237396,
+                0.019069841131567955,
+                -0.00011534483928699046,
+                -0.021668696776032448,
+                0.999998927116394
+              ],
+              [
+                -0.014857877977192402,
+                -0.012505324557423592,
+                -0.006783607881516218,
+                0.01917322538793087,
+                0.000793475192040205,
+                -0.021432695910334587,
+                0.999998927116394
+              ],
+              [
+                -0.015141041949391365,
+                -0.012162439525127411,
+                -0.006808415055274963,
+                0.01889723353087902,
+                -0.00011889153392985463,
+                -0.020836463198065758,
+                0.9999988079071045
+              ],
+              [
+                -0.01509480644017458,
+                -0.012737768702208996,
+                -0.0061358800157904625,
+                0.018884703516960144,
+                -1.2682564374699723e-05,
+                -0.021299324929714203,
+                0.9999984502792358
+              ]
+            ],
+            "text_swap_action": [
+              [
+                -0.01243575569242239,
+                -0.01043064147233963,
+                -0.0068222093395888805,
+                0.017511440441012383,
+                -0.000180422022822313,
+                -0.020501552149653435,
+                0.9999986886978149
+              ],
+              [
+                -0.012747468426823616,
+                -0.010333414189517498,
+                -0.006043630186468363,
+                0.017283067107200623,
+                -0.00016582547686994076,
+                -0.020236415788531303,
+                0.999998927116394
+              ],
+              [
+                -0.012812378816306591,
+                -0.010264099575579166,
+                -0.006422838661819696,
+                0.017438681796193123,
+                -0.0001829250977607444,
+                -0.020892370492219925,
+                0.9999990463256836
+              ],
+              [
+                -0.012486545369029045,
+                -0.010543919168412685,
+                -0.00678040087223053,
+                0.017487796023488045,
+                0.0007264756713993847,
+                -0.020221851766109467,
+                0.9999990463256836
+              ],
+              [
+                -0.012507590465247631,
+                -0.010197463445365429,
+                -0.006626891437917948,
+                0.017135201022028923,
+                -0.00010358811414334923,
+                -0.019954433664679527,
+                0.999998927116394
+              ],
+              [
+                -0.012502051889896393,
+                -0.010848291218280792,
+                -0.006401833146810532,
+                0.017152654007077217,
+                1.5585683286190033e-05,
+                -0.020387006923556328,
+                0.9999986886978149
+              ]
+            ]
+          },
+          "applied_sha256": "a3967e996edd6e03348e92f5279cbc8fa50836d0dc4e6173186ddf9bb28ef90b"
+        },
+        {
+          "seed": 7688104,
+          "room": "office",
+          "instruction": "Leave the thin disc with a hole inside the shallow container.",
+          "goals": {
+            "ring": "tray"
+          },
+          "reset": {
+            "physics": "688ec9ad1dc1e1030070a65058e0b3ea22ac86135c1af70318e23a580c744dcb",
+            "images": "058f7918ce12b5068ba6ef31974c25701a3ddd802f5053f30d7e61c449490a60"
+          },
+          "initiated": true,
+          "target_contact": {
+            "ring": 113
+          },
+          "first_contact": {
+            "ring": 113,
+            "other": 364
+          },
+          "peak_lift_mm": {
+            "ring": 0.00025262305810777597
+          },
+          "bilateral_lift_ticks": {
+            "ring": 0
+          },
+          "transferred": [],
+          "placed": false,
+          "goal_status": [
+            {
+              "part": "ring",
+              "seat": "tray",
+              "met": false,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "score": 0.0,
+          "stops": {
+            "evaluator_force_stop_n": 152.79452698638994,
+            "step": 1076
+          },
+          "peak_tcp_force_n": 152.79452698638994,
+          "wrong_object": [],
+          "steps": 1076,
+          "calls": 180,
+          "native_act_s": 0.7726492910041998,
+          "act_p95_ms": 4.6545395995053696,
+          "elapsed_s": 6.726824291999947,
+          "contrast": null,
+          "applied_sha256": "f1b047780d476e40fe770a4a43dcc839bcc17badef8a4b061caee3047d04736e"
+        },
+        {
+          "seed": 7688105,
+          "room": "industrial_bay",
+          "instruction": "Lift the threaded fastener and leave it resting inside the shallow receptacle.",
+          "goals": {
+            "bolt": "tray"
+          },
+          "reset": {
+            "physics": "d16aa6e1b8f4497e45dc49645bd7010ce566bd04a763b8a641555419e34341bd",
+            "images": "1725dd2acdcde947a95b9dfb8b6cbfaf5f6c636cf203d39702156cc69d2b83c1"
+          },
+          "initiated": true,
+          "target_contact": {
+            "bolt": null
+          },
+          "first_contact": {},
+          "peak_lift_mm": {
+            "bolt": 0.05967692609991186
+          },
+          "bilateral_lift_ticks": {
+            "bolt": 0
+          },
+          "transferred": [],
+          "placed": false,
+          "goal_status": [
+            {
+              "part": "bolt",
+              "seat": "tray",
+              "met": false,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "score": 0.0,
+          "stops": {
+            "evaluator_force_stop_n": 151.50514126160064,
+            "step": 85
+          },
+          "peak_tcp_force_n": 151.50514126160064,
+          "wrong_object": [],
+          "steps": 85,
+          "calls": 15,
+          "native_act_s": 0.07040666799912287,
+          "act_p95_ms": 5.805974899158169,
+          "elapsed_s": 0.5195295840003382,
+          "contrast": null,
+          "applied_sha256": "782d6382b3d4a33649307e615359bf691e7cb2c58e93e6d5400dc015049b93d5"
+        }
+      ]
+    },
+    "cloud-original-1200": {
+      "checkpoint_sha256": "093539de0c5633194670ddb1399b03bbd2d8956c574f8a2d0995d84199b58cfb",
+      "started": 4,
+      "contact": 1,
+      "secure_pickup": 0,
+      "transfer": 0,
+      "settled": 0,
+      "force_stop": 3,
+      "stops": 4,
+      "max_force_n": 162.2846857285448,
+      "total": 4,
+      "cases": [
+        {
+          "seed": 7688102,
+          "room": "real_cell",
+          "instruction": "Mate the small threaded piece with its round opening, then lower the hexagonal piece into the recess.",
+          "goals": {
+            "small_bolt": "bore_m16",
+            "nut": "hex_m30"
+          },
+          "reset": {
+            "physics": "a0b0a5be8c3c531b0b730fa49932034fcbc83f603e816b72a09794b152e58c0d",
+            "images": "0cfd15a05664ab1b981d2566f2ed9ad40e58273a592d0463d7ca1a17efa6941a"
+          },
+          "initiated": true,
+          "target_contact": {
+            "small_bolt": null,
+            "nut": null
+          },
+          "target_contact_steps": {
+            "small_bolt": 0,
+            "nut": 0
+          },
+          "first_contact": {},
+          "peak_lift_mm": {
+            "small_bolt": 0.05967692609991186,
+            "nut": 0.0001861472391732205
+          },
+          "bilateral_lift_ticks": {
+            "small_bolt": 0,
+            "nut": 0
+          },
+          "transferred": [],
+          "placed": false,
+          "goal_status": [
+            {
+              "part": "small_bolt",
+              "seat": "bore_m16",
+              "met": false,
+              "released": true,
+              "at_rest": true
+            },
+            {
+              "part": "nut",
+              "seat": "hex_m30",
+              "met": false,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "score": 0.0,
+          "stops": {
+            "evaluator_force_stop_n": 162.2846857285448,
+            "step": 95
+          },
+          "peak_tcp_force_n": 162.2846857285448,
+          "contact_at_stop": [
+            {
+              "normal_n": 69.43931384365696,
+              "geom": [
+                "table",
+                "gripper/left_pad1"
+              ],
+              "body": [
+                "world",
+                "gripper/left_follower"
+              ],
+              "part": [
+                null,
+                null
+              ]
+            },
+            {
+              "normal_n": 42.659690501369155,
+              "geom": [
+                "table",
+                "gripper/left_pad1"
+              ],
+              "body": [
+                "world",
+                "gripper/left_follower"
+              ],
+              "part": [
+                null,
+                null
+              ]
+            },
+            {
+              "normal_n": 20.47065979116219,
+              "geom": [
+                "table",
+                "gripper/right_pad1"
+              ],
+              "body": [
+                "world",
+                "gripper/right_follower"
+              ],
+              "part": [
+                null,
+                null
+              ]
+            },
+            {
+              "normal_n": 17.35005768553199,
+              "geom": [
+                "table",
+                "gripper/right_pad1"
+              ],
+              "body": [
+                "world",
+                "gripper/right_follower"
+              ],
+              "part": [
+                null,
+                null
+              ]
+            },
+            {
+              "normal_n": 0.10417438508148302,
+              "geom": [
+                "table",
+                "part_large_bolt_hit_0"
+              ],
+              "body": [
+                "world",
+                "part_large_bolt"
+              ],
+              "part": [
+                null,
+                "large_bolt"
+              ]
+            },
+            {
+              "normal_n": 0.10399833007364576,
+              "geom": [
+                "table",
+                "part_large_bolt_hit_0"
+              ],
+              "body": [
+                "world",
+                "part_large_bolt"
+              ],
+              "part": [
+                null,
+                "large_bolt"
+              ]
+            },
+            {
+              "normal_n": 0.08309645270124016,
+              "geom": [
+                "part_large_bolt_hit_1",
+                "table"
+              ],
+              "body": [
+                "part_large_bolt",
+                "world"
+              ],
+              "part": [
+                "large_bolt",
+                null
+              ]
+            },
+            {
+              "normal_n": 0.05160796789123159,
+              "geom": [
+                "table",
+                "part_nut_hit_0"
+              ],
+              "body": [
+                "world",
+                "part_nut"
+              ],
+              "part": [
+                null,
+                "nut"
+              ]
+            }
+          ],
+          "wrong_object": [],
+          "steps": 95,
+          "calls": 16,
+          "native_act_s": 0.0800844590048655,
+          "act_p95_ms": 6.096198001159792,
+          "elapsed_s": 0.7588083749997168,
+          "contrast": null,
+          "applied_sha256": "04374d3b399b737612725a506bbcf11a609b967f3cd415dd4059f63a12a89414"
+        },
+        {
+          "seed": 7688103,
+          "room": "workshop",
+          "instruction": "Carry the hexagonal ring closest to the receptacle into it.",
+          "goals": {
+            "near": "tray"
+          },
+          "reset": {
+            "physics": "48940531a3942387ca52b17e531863e05a672d1a3ef8a79ed80419c4f65acc0d",
+            "images": "9c17afe705effd4417d9aec8cbaaec116209b3466f82950f0e97dcf1687e4b0f"
+          },
+          "initiated": true,
+          "target_contact": {
+            "near": null
+          },
+          "target_contact_steps": {
+            "near": 0
+          },
+          "first_contact": {},
+          "peak_lift_mm": {
+            "near": 0.00018614723919056775
+          },
+          "bilateral_lift_ticks": {
+            "near": 0
+          },
+          "transferred": [],
+          "placed": false,
+          "goal_status": [
+            {
+              "part": "near",
+              "seat": "tray",
+              "met": false,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "score": 0.0,
+          "stops": {
+            "limit": "plane:right",
+            "value": -0.6,
+            "step": 785
+          },
+          "peak_tcp_force_n": 111.09047610279215,
+          "contact_at_stop": [
+            {
+              "normal_n": 11.04954158966851,
+              "geom": [
+                "gripper/right_pad1",
+                "gripper/left_pad1"
+              ],
+              "body": [
+                "gripper/right_follower",
+                "gripper/left_follower"
+              ],
+              "part": [
+                null,
+                null
+              ]
+            },
+            {
+              "normal_n": 11.049541589668218,
+              "geom": [
+                "gripper/right_pad1",
+                "gripper/left_pad1"
+              ],
+              "body": [
+                "gripper/right_follower",
+                "gripper/left_follower"
+              ],
+              "part": [
+                null,
+                null
+              ]
+            },
+            {
+              "normal_n": 10.731389952571856,
+              "geom": [
+                "gripper/right_pad1",
+                "gripper/left_pad1"
+              ],
+              "body": [
+                "gripper/right_follower",
+                "gripper/left_follower"
+              ],
+              "part": [
+                null,
+                null
+              ]
+            },
+            {
+              "normal_n": 10.731389952571567,
+              "geom": [
+                "gripper/right_pad1",
+                "gripper/left_pad1"
+              ],
+              "body": [
+                "gripper/right_follower",
+                "gripper/left_follower"
+              ],
+              "part": [
+                null,
+                null
+              ]
+            },
+            {
+              "normal_n": 0.051607967889579345,
+              "geom": [
+                "table",
+                "part_far_hit_0"
+              ],
+              "body": [
+                "world",
+                "part_far"
+              ],
+              "part": [
+                null,
+                "far"
+              ]
+            },
+            {
+              "normal_n": 0.05160796788944056,
+              "geom": [
+                "table",
+                "part_near_hit_0"
+              ],
+              "body": [
+                "world",
+                "part_near"
+              ],
+              "part": [
+                null,
+                "near"
+              ]
+            },
+            {
+              "normal_n": 0.051606023846064664,
+              "geom": [
+                "table",
+                "part_far_hit_0"
+              ],
+              "body": [
+                "world",
+                "part_far"
+              ],
+              "part": [
+                null,
+                "far"
+              ]
+            },
+            {
+              "normal_n": 0.05160602384600455,
+              "geom": [
+                "table",
+                "part_near_hit_0"
+              ],
+              "body": [
+                "world",
+                "part_near"
+              ],
+              "part": [
+                null,
+                "near"
+              ]
+            }
+          ],
+          "wrong_object": [],
+          "steps": 785,
+          "calls": 131,
+          "native_act_s": 0.5885125379900273,
+          "act_p95_ms": 5.008750000342843,
+          "elapsed_s": 5.053413333998833,
+          "contrast": {
+            "reset_equal": true,
+            "different_goal_jpegs": 3,
+            "goal_only_max_delta": 0.0007454827427864075,
+            "text_only_max_delta": 0.0003581177443265915,
+            "original_action": [
+              [
+                -0.012522104196250439,
+                -0.011570179834961891,
+                -0.00618712417781353,
+                0.018182620406150818,
+                0.00019670971960294992,
+                -0.025408366695046425,
+                0.9999756813049316
+              ],
+              [
+                -0.01187154557555914,
+                -0.011945441365242004,
+                -0.006598293781280518,
+                0.01795271784067154,
+                0.0004989152075722814,
+                -0.025076840072870255,
+                0.9999773502349854
+              ],
+              [
+                -0.012189186178147793,
+                -0.011545912362635136,
+                -0.0057337465696036816,
+                0.018115365877747536,
+                -6.522253534058109e-05,
+                -0.02430105023086071,
+                0.9999814033508301
+              ],
+              [
+                -0.011455653235316277,
+                -0.011598768644034863,
+                -0.006030859425663948,
+                0.018342338502407074,
+                -0.0003518052108120173,
+                -0.025168264284729958,
+                0.9999809265136719
+              ],
+              [
+                -0.011454096995294094,
+                -0.011294974945485592,
+                -0.006536322180181742,
+                0.018808618187904358,
+                5.3581617976306006e-05,
+                -0.024834902957081795,
+                0.9999805688858032
+              ],
+              [
+                -0.011818375438451767,
+                -0.011055427603423595,
+                -0.006040635053068399,
+                0.01761413738131523,
+                -7.531078153988346e-05,
+                -0.025888605043292046,
+                0.9999769926071167
+              ]
+            ],
+            "goal_swap_action": [
+              [
+                -0.012557679787278175,
+                -0.011376310139894485,
+                -0.006273664068430662,
+                0.017909305170178413,
+                0.0003920643648598343,
+                -0.024733038619160652,
+                0.999972939491272
+              ],
+              [
+                -0.01178059447556734,
+                -0.011893611401319504,
+                -0.006690033711493015,
+                0.017915893346071243,
+                0.00043671653838828206,
+                -0.024480540305376053,
+                0.9999748468399048
+              ],
+              [
+                -0.012295616790652275,
+                -0.011405630968511105,
+                -0.0058152698911726475,
+                0.018058672547340393,
+                -0.0001823877391871065,
+                -0.023738879710435867,
+                0.9999791383743286
+              ],
+              [
+                -0.011357042007148266,
+                -0.011475975625216961,
+                -0.006161016877740622,
+                0.018433118239045143,
+                -0.0003395898384042084,
+                -0.024658121168613434,
+                0.99997878074646
+              ],
+              [
+                -0.011399511247873306,
+                -0.011099766008555889,
+                -0.006626329850405455,
+                0.01879453845322132,
+                2.631591769386432e-06,
+                -0.024089420214295387,
+                0.9999784231185913
+              ],
+              [
+                -0.011930459178984165,
+                -0.01082885917276144,
+                -0.006235656328499317,
+                0.017476104199886322,
+                -6.639394996454939e-05,
+                -0.025178212672472,
+                0.999974250793457
+              ]
+            ],
+            "text_swap_action": [
+              [
+                -0.012418954633176327,
+                -0.011595775373280048,
+                -0.006007013376802206,
+                0.01801939867436886,
+                0.00031009118538349867,
+                -0.025742700323462486,
+                0.9999762773513794
+              ],
+              [
+                -0.011760625056922436,
+                -0.012000820599496365,
+                -0.006467206869274378,
+                0.017773186787962914,
+                0.0004890620475634933,
+                -0.025402186438441277,
+                0.9999780654907227
+              ],
+              [
+                -0.012144295498728752,
+                -0.011687664315104485,
+                -0.005570642650127411,
+                0.0179702490568161,
+                -0.00010208566527580842,
+                -0.02458290383219719,
+                0.9999818801879883
+              ],
+              [
+                -0.011324756778776646,
+                -0.011709786020219326,
+                -0.005866433493793011,
+                0.018173187971115112,
+                -0.00033382780384272337,
+                -0.025451822206377983,
+                0.9999814033508301
+              ],
+              [
+                -0.011398380622267723,
+                -0.01127432007342577,
+                -0.006379179190844297,
+                0.018716923892498016,
+                -7.577975338790566e-05,
+                -0.025193020701408386,
+                0.9999810457229614
+              ],
+              [
+                -0.011731631122529507,
+                -0.011201562359929085,
+                -0.005901608150452375,
+                0.017459992319345474,
+                6.670538277830929e-05,
+                -0.02616213820874691,
+                0.9999775886535645
+              ]
+            ]
+          },
+          "applied_sha256": "eb631be11aea1c44752bbce9229150389a0d7fad1560ef840be3f7793a1eaa4b"
+        },
+        {
+          "seed": 7688104,
+          "room": "office",
+          "instruction": "Leave the thin disc with a hole inside the shallow container.",
+          "goals": {
+            "ring": "tray"
+          },
+          "reset": {
+            "physics": "688ec9ad1dc1e1030070a65058e0b3ea22ac86135c1af70318e23a580c744dcb",
+            "images": "058f7918ce12b5068ba6ef31974c25701a3ddd802f5053f30d7e61c449490a60"
+          },
+          "initiated": true,
+          "target_contact": {
+            "ring": null
+          },
+          "target_contact_steps": {
+            "ring": 0
+          },
+          "first_contact": {},
+          "peak_lift_mm": {
+            "ring": 0.00025262305792216055
+          },
+          "bilateral_lift_ticks": {
+            "ring": 0
+          },
+          "transferred": [],
+          "placed": false,
+          "goal_status": [
+            {
+              "part": "ring",
+              "seat": "tray",
+              "met": false,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "score": 0.0,
+          "stops": {
+            "evaluator_force_stop_n": 151.20263538953074,
+            "step": 85
+          },
+          "peak_tcp_force_n": 151.20263538953074,
+          "contact_at_stop": [
+            {
+              "normal_n": 48.34723586256236,
+              "geom": [
+                "table",
+                "gripper/right_pad1"
+              ],
+              "body": [
+                "world",
+                "gripper/right_follower"
+              ],
+              "part": [
+                null,
+                null
+              ]
+            },
+            {
+              "normal_n": 35.16935850191703,
+              "geom": [
+                "table",
+                "gripper/right_pad1"
+              ],
+              "body": [
+                "world",
+                "gripper/right_follower"
+              ],
+              "part": [
+                null,
+                null
+              ]
+            },
+            {
+              "normal_n": 22.68261639113256,
+              "geom": [
+                "table",
+                "gripper/left_pad1"
+              ],
+              "body": [
+                "world",
+                "gripper/left_follower"
+              ],
+              "part": [
+                null,
+                null
+              ]
+            },
+            {
+              "normal_n": 17.421746661741466,
+              "geom": [
+                "table",
+                "gripper/left_pad1"
+              ],
+              "body": [
+                "world",
+                "gripper/left_follower"
+              ],
+              "part": [
+                null,
+                null
+              ]
+            },
+            {
+              "normal_n": 10.628795761591675,
+              "geom": [
+                "gripper/right_pad1",
+                "gripper/left_pad1"
+              ],
+              "body": [
+                "gripper/right_follower",
+                "gripper/left_follower"
+              ],
+              "part": [
+                null,
+                null
+              ]
+            },
+            {
+              "normal_n": 10.628795761591551,
+              "geom": [
+                "gripper/right_pad1",
+                "gripper/left_pad1"
+              ],
+              "body": [
+                "gripper/right_follower",
+                "gripper/left_follower"
+              ],
+              "part": [
+                null,
+                null
+              ]
+            },
+            {
+              "normal_n": 9.811337819439975,
+              "geom": [
+                "table",
+                "gripper/right_pad1"
+              ],
+              "body": [
+                "world",
+                "gripper/right_follower"
+              ],
+              "part": [
+                null,
+                null
+              ]
+            },
+            {
+              "normal_n": 7.310082966836413,
+              "geom": [
+                "gripper/right_pad1",
+                "gripper/left_pad1"
+              ],
+              "body": [
+                "gripper/right_follower",
+                "gripper/left_follower"
+              ],
+              "part": [
+                null,
+                null
+              ]
+            }
+          ],
+          "wrong_object": [],
+          "steps": 85,
+          "calls": 15,
+          "native_act_s": 0.0671256249952421,
+          "act_p95_ms": 5.377066699111307,
+          "elapsed_s": 0.4958179999994172,
+          "contrast": null,
+          "applied_sha256": "67176a97b0135bece9556b97d30c465359687ea7769f238677214843b281b38d"
+        },
+        {
+          "seed": 7688105,
+          "room": "industrial_bay",
+          "instruction": "Lift the threaded fastener and leave it resting inside the shallow receptacle.",
+          "goals": {
+            "bolt": "tray"
+          },
+          "reset": {
+            "physics": "d16aa6e1b8f4497e45dc49645bd7010ce566bd04a763b8a641555419e34341bd",
+            "images": "1725dd2acdcde947a95b9dfb8b6cbfaf5f6c636cf203d39702156cc69d2b83c1"
+          },
+          "initiated": true,
+          "target_contact": {
+            "bolt": 79
+          },
+          "target_contact_steps": {
+            "bolt": 7
+          },
+          "first_contact": {
+            "bolt": 79
+          },
+          "peak_lift_mm": {
+            "bolt": 0.27799909468570994
+          },
+          "bilateral_lift_ticks": {
+            "bolt": 0
+          },
+          "transferred": [],
+          "placed": false,
+          "goal_status": [
+            {
+              "part": "bolt",
+              "seat": "tray",
+              "met": false,
+              "released": false,
+              "at_rest": true
+            }
+          ],
+          "score": 0.1964478056714081,
+          "stops": {
+            "evaluator_force_stop_n": 152.81639313613073,
+            "step": 85
+          },
+          "peak_tcp_force_n": 152.81639313613073,
+          "contact_at_stop": [
+            {
+              "normal_n": 86.12570529551215,
+              "geom": [
+                "table",
+                "gripper/right_pad1"
+              ],
+              "body": [
+                "world",
+                "gripper/right_follower"
+              ],
+              "part": [
+                null,
+                null
+              ]
+            },
+            {
+              "normal_n": 22.55203062058325,
+              "geom": [
+                "table",
+                "gripper/right_pad1"
+              ],
+              "body": [
+                "world",
+                "gripper/right_follower"
+              ],
+              "part": [
+                null,
+                null
+              ]
+            },
+            {
+              "normal_n": 20.41630422470518,
+              "geom": [
+                "table",
+                "gripper/right_pad1"
+              ],
+              "body": [
+                "world",
+                "gripper/right_follower"
+              ],
+              "part": [
+                null,
+                null
+              ]
+            },
+            {
+              "normal_n": 2.2199857500908524,
+              "geom": [
+                "table",
+                "gripper/right_pad1"
+              ],
+              "body": [
+                "world",
+                "gripper/right_follower"
+              ],
+              "part": [
+                null,
+                null
+              ]
+            },
+            {
+              "normal_n": 0.14062963682658738,
+              "geom": [
+                "table",
+                "part_bolt_hit_0"
+              ],
+              "body": [
+                "world",
+                "part_bolt"
+              ],
+              "part": [
+                null,
+                "bolt"
+              ]
+            },
+            {
+              "normal_n": 0.13431888583850551,
+              "geom": [
+                "gripper/left_pad1",
+                "part_bolt_hit_0"
+              ],
+              "body": [
+                "gripper/left_follower",
+                "part_bolt"
+              ],
+              "part": [
+                null,
+                "bolt"
+              ]
+            },
+            {
+              "normal_n": 0.06918673142201744,
+              "geom": [
+                "gripper/left_pad1",
+                "part_bolt_hit_0"
+              ],
+              "body": [
+                "gripper/left_follower",
+                "part_bolt"
+              ],
+              "part": [
+                null,
+                "bolt"
+              ]
+            },
+            {
+              "normal_n": 0.05327584581274015,
+              "geom": [
+                "part_bolt_hit_1",
+                "table"
+              ],
+              "body": [
+                "part_bolt",
+                "world"
+              ],
+              "part": [
+                "bolt",
+                null
+              ]
+            }
+          ],
+          "wrong_object": [],
+          "steps": 85,
+          "calls": 15,
+          "native_act_s": 0.07043012699978135,
+          "act_p95_ms": 5.743796299975654,
+          "elapsed_s": 0.5353174169995327,
+          "contrast": null,
+          "applied_sha256": "69e03dd2c4bad081b0179f4659c5325d44544e92a9ff77aee52e2f5974b66643"
+        }
+      ]
+    }
+  },
+  "bolt_force_diagnostics": {
+    "two-row-bolt": {
+      "pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+      "prefix": 2,
+      "results": {
+        "local-control-600": {
+          "sha256": "458c373de283b412a0a250574e421ea1b5193a8586ed1c21d8051590199775b7",
+          "cases": [
+            {
+              "seed": 7688105,
+              "room": "industrial_bay",
+              "instruction": "Lift the threaded fastener and leave it resting inside the shallow receptacle.",
+              "goals": {
+                "bolt": "tray"
+              },
+              "reset": {
+                "physics": "d16aa6e1b8f4497e45dc49645bd7010ce566bd04a763b8a641555419e34341bd",
+                "images": "1725dd2acdcde947a95b9dfb8b6cbfaf5f6c636cf203d39702156cc69d2b83c1"
+              },
+              "initiated": true,
+              "target_contact": {
+                "bolt": 106
+              },
+              "target_contact_steps": {
+                "bolt": 212
+              },
+              "first_contact": {
+                "bolt": 106
+              },
+              "peak_lift_mm": {
+                "bolt": 150.8456411400214
+              },
+              "bilateral_lift_ticks": {
+                "bolt": 184
+              },
+              "transferred": [
+                "bolt"
+              ],
+              "placed": false,
+              "goal_status": [
+                {
+                  "part": "bolt",
+                  "seat": "tray",
+                  "met": false,
+                  "released": false,
+                  "at_rest": true
+                }
+              ],
+              "score": 3.137546143735618,
+              "stops": {
+                "evaluator_force_stop_n": 163.98460322811874,
+                "step": 317
+              },
+              "peak_tcp_force_n": 163.98460322811874,
+              "contact_at_stop": [
+                {
+                  "normal_n": 22.972141179725405,
+                  "geom": [
+                    "gripper/left_pad1",
+                    "fixture_piece_27"
+                  ],
+                  "body": [
+                    "gripper/left_follower",
+                    "fixture"
+                  ],
+                  "part": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "normal_n": 19.85731426100242,
+                  "geom": [
+                    "gripper/left_pad1",
+                    "fixture_piece_27"
+                  ],
+                  "body": [
+                    "gripper/left_follower",
+                    "fixture"
+                  ],
+                  "part": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "normal_n": 19.85729164150165,
+                  "geom": [
+                    "gripper/left_pad1",
+                    "fixture_piece_29"
+                  ],
+                  "body": [
+                    "gripper/left_follower",
+                    "fixture"
+                  ],
+                  "part": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "normal_n": 19.02916298086197,
+                  "geom": [
+                    "gripper/right_pad1",
+                    "fixture_box_81"
+                  ],
+                  "body": [
+                    "gripper/right_follower",
+                    "fixture"
+                  ],
+                  "part": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "normal_n": 18.204974205071746,
+                  "geom": [
+                    "gripper/left_pad1",
+                    "fixture_piece_27"
+                  ],
+                  "body": [
+                    "gripper/left_follower",
+                    "fixture"
+                  ],
+                  "part": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "normal_n": 18.20496321063195,
+                  "geom": [
+                    "gripper/left_pad1",
+                    "fixture_piece_29"
+                  ],
+                  "body": [
+                    "gripper/left_follower",
+                    "fixture"
+                  ],
+                  "part": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "normal_n": 15.866185148595829,
+                  "geom": [
+                    "gripper/left_pad1",
+                    "fixture_piece_29"
+                  ],
+                  "body": [
+                    "gripper/left_follower",
+                    "fixture"
+                  ],
+                  "part": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "normal_n": 8.805499918506168,
+                  "geom": [
+                    "part_bolt_hit_1",
+                    "gripper/left_pad1"
+                  ],
+                  "body": [
+                    "part_bolt",
+                    "gripper/left_follower"
+                  ],
+                  "part": [
+                    "bolt",
+                    null
+                  ]
+                }
+              ],
+              "wrong_object": [],
+              "steps": 317,
+              "calls": 159,
+              "native_act_s": 0.7395058310066815,
+              "act_p95_ms": 4.887291701379581,
+              "elapsed_s": 5.288248333999945,
+              "contrast": null,
+              "applied_sha256": "537827a0bb357284fbeaba0e98c10f25ef95be31927c094e5574bfbe4166e36a"
+            }
+          ]
+        }
+      }
+    },
+    "six-row-bolt-diagnostic": {
+      "pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+      "prefix": 6,
+      "results": {
+        "local-control-600": {
+          "sha256": "458c373de283b412a0a250574e421ea1b5193a8586ed1c21d8051590199775b7",
+          "cases": [
+            {
+              "seed": 7688105,
+              "room": "industrial_bay",
+              "instruction": "Lift the threaded fastener and leave it resting inside the shallow receptacle.",
+              "goals": {
+                "bolt": "tray"
+              },
+              "reset": {
+                "physics": "d16aa6e1b8f4497e45dc49645bd7010ce566bd04a763b8a641555419e34341bd",
+                "images": "1725dd2acdcde947a95b9dfb8b6cbfaf5f6c636cf203d39702156cc69d2b83c1"
+              },
+              "initiated": true,
+              "target_contact": {
+                "bolt": 110
+              },
+              "target_contact_steps": {
+                "bolt": 221
+              },
+              "first_contact": {
+                "bolt": 110
+              },
+              "peak_lift_mm": {
+                "bolt": 163.24865163601226
+              },
+              "bilateral_lift_ticks": {
+                "bolt": 202
+              },
+              "transferred": [
+                "bolt"
+              ],
+              "placed": false,
+              "goal_status": [
+                {
+                  "part": "bolt",
+                  "seat": "tray",
+                  "met": false,
+                  "released": false,
+                  "at_rest": true
+                }
+              ],
+              "score": 3.1596392424337783,
+              "stops": {
+                "evaluator_force_stop_n": 155.49741920728428,
+                "step": 330
+              },
+              "peak_tcp_force_n": 155.49741920728428,
+              "contact_at_stop": [
+                {
+                  "normal_n": 73.55091016777803,
+                  "geom": [
+                    "gripper/left_pad1",
+                    "fixture_box_81"
+                  ],
+                  "body": [
+                    "gripper/left_follower",
+                    "fixture"
+                  ],
+                  "part": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "normal_n": 30.843989978102176,
+                  "geom": [
+                    "gripper/left_pad1",
+                    "fixture_box_83"
+                  ],
+                  "body": [
+                    "gripper/left_follower",
+                    "fixture"
+                  ],
+                  "part": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "normal_n": 18.384727870703582,
+                  "geom": [
+                    "part_bolt_hit_1",
+                    "gripper/left_pad1"
+                  ],
+                  "body": [
+                    "part_bolt",
+                    "gripper/left_follower"
+                  ],
+                  "part": [
+                    "bolt",
+                    null
+                  ]
+                },
+                {
+                  "normal_n": 18.38379023681477,
+                  "geom": [
+                    "part_bolt_hit_1",
+                    "gripper/right_pad1"
+                  ],
+                  "body": [
+                    "part_bolt",
+                    "gripper/right_follower"
+                  ],
+                  "part": [
+                    "bolt",
+                    null
+                  ]
+                },
+                {
+                  "normal_n": 18.383156268980652,
+                  "geom": [
+                    "part_bolt_hit_1",
+                    "gripper/left_pad1"
+                  ],
+                  "body": [
+                    "part_bolt",
+                    "gripper/left_follower"
+                  ],
+                  "part": [
+                    "bolt",
+                    null
+                  ]
+                },
+                {
+                  "normal_n": 18.38304113063259,
+                  "geom": [
+                    "part_bolt_hit_1",
+                    "gripper/right_pad1"
+                  ],
+                  "body": [
+                    "part_bolt",
+                    "gripper/right_follower"
+                  ],
+                  "part": [
+                    "bolt",
+                    null
+                  ]
+                },
+                {
+                  "normal_n": 10.905293553236277,
+                  "geom": [
+                    "gripper/left_pad1",
+                    "fixture_piece_27"
+                  ],
+                  "body": [
+                    "gripper/left_follower",
+                    "fixture"
+                  ],
+                  "part": [
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "normal_n": 6.485976008953801,
+                  "geom": [
+                    "gripper/left_pad1",
+                    "fixture_piece_29"
+                  ],
+                  "body": [
+                    "gripper/left_follower",
+                    "fixture"
+                  ],
+                  "part": [
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "wrong_object": [],
+              "steps": 330,
+              "calls": 55,
+              "native_act_s": 0.25187504100540536,
+              "act_p95_ms": 4.772796500401455,
+              "elapsed_s": 2.0970594580012403,
+              "contrast": null,
+              "applied_sha256": "4f1503846a5933cc59322f546fd61e51b594ebbe881b2d7edb9e49b7b268245d"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "b200_actual_fit": {
+    "format": "pure-vla-1",
+    "model_sha256": "093539de0c5633194670ddb1399b03bbd2d8956c574f8a2d0995d84199b58cfb",
+    "initial_parameter_sha256": "d26196e38971c121498a7c1c03c8a2004ab2404b9544471225a281db2d6d17ed",
+    "seed": 78211,
+    "steps": 1200,
+    "batch": 128,
+    "gpu": "NVIDIA B200",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "params": 417298,
+    "precision": "fp32 with TF32 matmul",
+    "peak_gpu_bytes": 318600192,
+    "samples_per_second": 49292.8775929784,
+    "fit_seconds": 3.1160688420000007,
+    "worker_seconds": 25.83423693,
+    "seen_windows": 10504,
+    "seen_groups": 300,
+    "digests": {
+      "original300": [
+        "9a9b1c0078b9c2a2f5e05f0357ae2056b0ec3b850a0f301055e57f19c05e41f9",
+        "5158d992edb18e8cfbe7cd6eede0ae18c571f70c5e8d13118da741bed2ab44b0"
+      ]
+    },
+    "window_sources": {
+      "original300": 10504
+    },
+    "phase_population": {
+      "approach": 1248,
+      "descend": 548,
+      "close": 690,
+      "lift": 620,
+      "transfer": 1457,
+      "lower": 331,
+      "head_approach": 207,
+      "head_descend": 80,
+      "head_close": 90,
+      "extract": 70,
+      "high": 61,
+      "release": 1420,
+      "missing": 62,
+      "smaller_bolt_to_hole/approach": 509,
+      "smaller_bolt_to_hole/descend": 120,
+      "smaller_bolt_to_hole/close": 183,
+      "smaller_bolt_to_hole/lift": 181,
+      "smaller_bolt_to_hole/orient": 323,
+      "smaller_bolt_to_hole/pivot": 439,
+      "smaller_bolt_to_hole/align": 124,
+      "smaller_bolt_to_hole/insert": 96,
+      "smaller_bolt_to_hole/open": 113,
+      "smaller_bolt_to_hole/retreat": 61,
+      "nut_to_pocket/observe": 245,
+      "nut_to_pocket/orient": 93,
+      "nut_to_pocket/descend": 88,
+      "nut_to_pocket/close": 124,
+      "nut_to_pocket/lift": 124,
+      "nut_to_pocket/transfer": 127,
+      "nut_to_pocket/lower": 69,
+      "nut_to_pocket/release": 107,
+      "smaller_bolt_to_hole/finished": 35,
+      "nut_to_pocket/push_approach": 51,
+      "nut_to_pocket/push_down": 35,
+      "nut_to_pocket/push_across": 33,
+      "nut_to_pocket/push_up": 38,
+      "nut_to_pocket/reobserve": 38,
+      "smaller_bolt_to_hole/carry_out": 27,
+      "smaller_bolt_to_hole/lay_flat": 103,
+      "smaller_bolt_to_hole/drop": 28,
+      "smaller_bolt_to_hole/reobserve": 52,
+      "nut_to_pocket/retreat": 28,
+      "nut_to_pocket/done": 6,
+      "retry": 1,
+      "retreat": 2,
+      "finished": 17
+    },
+    "sampled_by_phase": {
+      "approach": 10723,
+      "close": 6767,
+      "descend": 5668,
+      "extract": 2196,
+      "finished": 1811,
+      "head_approach": 3154,
+      "head_close": 2366,
+      "head_descend": 2373,
+      "high": 2140,
+      "lift": 6190,
+      "lower": 4101,
+      "missing": 2097,
+      "nut_to_pocket/close": 2677,
+      "nut_to_pocket/descend": 2331,
+      "nut_to_pocket/done": 1731,
+      "nut_to_pocket/lift": 2590,
+      "nut_to_pocket/lower": 2212,
+      "nut_to_pocket/observe": 3457,
+      "nut_to_pocket/orient": 2344,
+      "nut_to_pocket/push_across": 1869,
+      "nut_to_pocket/push_approach": 2021,
+      "nut_to_pocket/push_down": 1919,
+      "nut_to_pocket/push_up": 1949,
+      "nut_to_pocket/release": 2434,
+      "nut_to_pocket/reobserve": 1979,
+      "nut_to_pocket/retreat": 1924,
+      "nut_to_pocket/transfer": 2588,
+      "release": 12058,
+      "retreat": 1652,
+      "retry": 1719,
+      "smaller_bolt_to_hole/align": 2517,
+      "smaller_bolt_to_hole/approach": 5388,
+      "smaller_bolt_to_hole/carry_out": 1854,
+      "smaller_bolt_to_hole/close": 2981,
+      "smaller_bolt_to_hole/descend": 2510,
+      "smaller_bolt_to_hole/drop": 1941,
+      "smaller_bolt_to_hole/finished": 1846,
+      "smaller_bolt_to_hole/insert": 2329,
+      "smaller_bolt_to_hole/lay_flat": 2416,
+      "smaller_bolt_to_hole/lift": 2954,
+      "smaller_bolt_to_hole/open": 2502,
+      "smaller_bolt_to_hole/orient": 4044,
+      "smaller_bolt_to_hole/pivot": 4870,
+      "smaller_bolt_to_hole/reobserve": 2087,
+      "smaller_bolt_to_hole/retreat": 2076,
+      "transfer": 12245
+    },
+    "smoke_overfit": [
+      0.825273871421814,
+      0.0536661334335804
+    ],
+    "offline_exact_reload": true,
+    "logs": [
+      {
+        "step": 1,
+        "loss": 0.8130537271499634,
+        "elapsed": 0.5210509040000026
+      },
+      {
+        "step": 200,
+        "loss": 0.11193600296974182,
+        "elapsed": 0.9628813590000007
+      },
+      {
+        "step": 400,
+        "loss": 0.07090862095355988,
+        "elapsed": 1.4036692690000017
+      },
+      {
+        "step": 600,
+        "loss": 0.10695570707321167,
+        "elapsed": 1.8325434470000026
+      },
+      {
+        "step": 800,
+        "loss": 0.05263468623161316,
+        "elapsed": 2.275972072000002
+      },
+      {
+        "step": 1000,
+        "loss": 0.06474283337593079,
+        "elapsed": 2.696298811000002
+      },
+      {
+        "step": 1200,
+        "loss": 0.08484971523284912,
+        "elapsed": 3.1159265880000007
+      }
+    ],
+    "novel_text_max_command_change": 0.003357931971549988,
+    "cross_scene_goal_max_command_change": 0.023552305996418,
+    "estimated_gpu_compute_only_usd": 0.04485110578125
+  },
+  "b200_weights_exact_rtx_physical": {
+    "pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+    "checkpoint": "093539de0c5633194670ddb1399b03bbd2d8956c574f8a2d0995d84199b58cfb",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "model_load_s": 0.2185953920000001,
+    "render_backend": "egl",
+    "protective_stop": "enforce",
+    "app": "ap-JWmY6n9mIrcTXtIgadX9HW",
+    "sandbox": "sb-V5DC38Kl7UgNK1uXKTthCS",
+    "source_report_sha256": "8cc36a07acba6895cd5eb1cc497b6cba60099dbc8218372f0c4d7dcf50f9ea6a",
+    "started": 4,
+    "contact": 1,
+    "secure_pickup": 0,
+    "transferred": 0,
+    "settled": 0,
+    "force_stops": 4,
+    "cases": [
+      {
+        "seed": 7688102,
+        "room": "real_cell",
+        "reset": {
+          "physics": "001aa1c029141641b7d8619c84042b83b91d3959c188c671e3322ba00c27c7f0",
+          "images": "03e1d2178f4e5589c473d4f2698303cda4fac1f8fbb984c5d511806fcd34b506"
+        },
+        "instruction": "Mate the small threaded piece with its round opening, then lower the hexagonal piece into the recess.",
+        "initiated": true,
+        "target_contact": {
+          "small_bolt": null,
+          "nut": null
+        },
+        "target_contact_steps": {
+          "small_bolt": 0,
+          "nut": 0
+        },
+        "peak_lift_mm": {
+          "small_bolt": 0.05967692609990492,
+          "nut": 0.00018614723918189413
+        },
+        "bilateral_lift_ticks": {
+          "small_bolt": 0,
+          "nut": 0
+        },
+        "transferred": [],
+        "placed": false,
+        "goal_status": [
+          {
+            "part": "small_bolt",
+            "seat": "bore_m16",
+            "met": false,
+            "released": true,
+            "at_rest": true
+          },
+          {
+            "part": "nut",
+            "seat": "hex_m30",
+            "met": false,
+            "released": true,
+            "at_rest": true
+          }
+        ],
+        "stops": {
+          "evaluator_force_stop_n": 163.8919052976466,
+          "step": 94
+        },
+        "peak_tcp_force_n": 163.8919052976466,
+        "steps": 94,
+        "calls": 16,
+        "native_act_s": 11.77116008,
+        "act_p95_ms": 2925.2885959999976,
+        "contrast": null,
+        "applied_sha256": "a490ac6dadd242f3e67886f825de634279e32a42db96a4a0544a0729c46d9427",
+        "largest_contact_at_stop": {
+          "normal_n": 73.47851676982648,
+          "geom": [
+            "table",
+            "gripper/left_pad1"
+          ],
+          "body": [
+            "world",
+            "gripper/left_follower"
+          ],
+          "part": [
+            null,
+            null
+          ]
+        }
+      },
+      {
+        "seed": 7688103,
+        "room": "workshop",
+        "reset": {
+          "physics": "34ec8128395f95db9027d293f605cd4fed19a9edb5bdf97471f883bfae20d4e3",
+          "images": "fec85e3f48b8c9cf2b78d33a2fcb2c49cb2f175ab287030c6ac5a32f2776800c"
+        },
+        "instruction": "Carry the hexagonal ring closest to the receptacle into it.",
+        "initiated": true,
+        "target_contact": {
+          "near": null
+        },
+        "target_contact_steps": {
+          "near": 0
+        },
+        "peak_lift_mm": {
+          "near": 0.0001861472391801594
+        },
+        "bilateral_lift_ticks": {
+          "near": 0
+        },
+        "transferred": [],
+        "placed": false,
+        "goal_status": [
+          {
+            "part": "near",
+            "seat": "tray",
+            "met": false,
+            "released": true,
+            "at_rest": true
+          }
+        ],
+        "stops": {
+          "evaluator_force_stop_n": 153.48731780206887,
+          "step": 125
+        },
+        "peak_tcp_force_n": 153.48731780206887,
+        "steps": 125,
+        "calls": 21,
+        "native_act_s": 0.113244507000001,
+        "act_p95_ms": 6.363771000000185,
+        "contrast": {
+          "reset_equal": true,
+          "different_goal_jpegs": 3,
+          "goal_only_max_delta": 0.0006994251161813736,
+          "text_only_max_delta": 0.0003632809966802597,
+          "original_action": [
+            [
+              -0.012583315372467041,
+              -0.011568333022296429,
+              -0.006226961966603994,
+              0.01822979375720024,
+              0.00023784137738402933,
+              -0.02514295093715191,
+              0.9999758005142212
+            ],
+            [
+              -0.011960476636886597,
+              -0.011958988383412361,
+              -0.0066320160403847694,
+              0.018000474199652672,
+              0.0005060812109149992,
+              -0.024796681478619576,
+              0.9999774694442749
+            ],
+            [
+              -0.01226038858294487,
+              -0.011586594395339489,
+              -0.005763252731412649,
+              0.018146617338061333,
+              -5.715899078495568e-06,
+              -0.024039478972554207,
+              0.9999814033508301
+            ],
+            [
+              -0.011527943424880505,
+              -0.011606269516050816,
+              -0.006082605104893446,
+              0.018400782719254494,
+              -0.00031677563674747944,
+              -0.024912821128964424,
+              0.9999809265136719
+            ],
+            [
+              -0.011527737602591515,
+              -0.011319701559841633,
+              -0.006563473492860794,
+              0.018885811790823936,
+              9.943909390131012e-05,
+              -0.024537092074751854,
+              0.9999806880950928
+            ],
+            [
+              -0.0119309201836586,
+              -0.011043477803468704,
+              -0.006083447486162186,
+              0.017666643485426903,
+              -7.028836262179539e-05,
+              -0.025609655305743217,
+              0.9999771118164062
+            ]
+          ],
+          "goal_swap_action": [
+            [
+              -0.012610781006515026,
+              -0.0113891726359725,
+              -0.006309014745056629,
+              0.017981184646487236,
+              0.0004232712963130325,
+              -0.02450575865805149,
+              0.9999731779098511
+            ],
+            [
+              -0.011873479001224041,
+              -0.011913563124835491,
+              -0.006720059551298618,
+              0.01796625182032585,
+              0.0004452847351785749,
+              -0.024245917797088623,
+              0.9999750852584839
+            ],
+            [
+              -0.01235894300043583,
+              -0.011450680904090405,
+              -0.0058378539979457855,
+              0.018106887117028236,
+              -0.00012021470320178196,
+              -0.023515919223427773,
+              0.9999792575836182
+            ],
+            [
+              -0.011432158760726452,
+              -0.011485421098768711,
+              -0.0062052407301962376,
+              0.018491817638278008,
+              -0.00030502950539812446,
+              -0.024437779560685158,
+              0.9999790191650391
+            ],
+            [
+              -0.011469258926808834,
+              -0.011127853766083717,
+              -0.006644218694418669,
+              0.01888038031756878,
+              4.6155633754096925e-05,
+              -0.02383766695857048,
+              0.9999786615371704
+            ],
+            [
+              -0.01203071977943182,
+              -0.010828650556504726,
+              -0.006275560706853867,
+              0.01754286326467991,
+              -5.8127545344177634e-05,
+              -0.02494543232023716,
+              0.9999744892120361
+            ]
+          ],
+          "text_swap_action": [
+            [
+              -0.012482862919569016,
+              -0.011594582349061966,
+              -0.006047689821571112,
+              0.01806679181754589,
+              0.0003518856246955693,
+              -0.02548225037753582,
+              0.999976396560669
+            ],
+            [
+              -0.011851173825562,
+              -0.012015142478048801,
+              -0.006500057876110077,
+              0.017821531742811203,
+              0.00049605593085289,
+              -0.025126516819000244,
+              0.9999780654907227
+            ],
+            [
+              -0.012217202223837376,
+              -0.011728925630450249,
+              -0.005600045435130596,
+              0.018001606687903404,
+              -4.289875505492091e-05,
+              -0.02432546578347683,
+              0.9999818801879883
+            ],
+            [
+              -0.011398276314139366,
+              -0.011718226596713066,
+              -0.005918371956795454,
+              0.018231963738799095,
+              -0.00029890015139244497,
+              -0.025200819596648216,
+              0.9999815225601196
+            ],
+            [
+              -0.011473230086266994,
+              -0.011299951933324337,
+              -0.006407531443983316,
+              0.018794698640704155,
+              -3.0348401196533814e-05,
+              -0.024900373071432114,
+              0.999981164932251
+            ],
+            [
+              -0.01184551790356636,
+              -0.011190070770680904,
+              -0.005944545846432447,
+              0.017512233927845955,
+              7.174457277869806e-05,
+              -0.025887180119752884,
+              0.999977707862854
+            ]
+          ]
+        },
+        "applied_sha256": "3fbd09d60544692ecacaa7eff6111cecaf3b118f917416356e4de879152f92f2",
+        "largest_contact_at_stop": {
+          "normal_n": 107.74677447638766,
+          "geom": [
+            "table",
+            "gripper/left_pad1"
+          ],
+          "body": [
+            "world",
+            "gripper/left_follower"
+          ],
+          "part": [
+            null,
+            null
+          ]
+        }
+      },
+      {
+        "seed": 7688104,
+        "room": "office",
+        "reset": {
+          "physics": "3ce31fdbdccb025365397771f50944f238ff8bc7a0906d3e1956bed177766f6d",
+          "images": "802dfa2cdb52dd0818211234f5875be2fc1356f7634c4cd9fbfa3d8b0ea0817c"
+        },
+        "instruction": "Leave the thin disc with a hole inside the shallow container.",
+        "initiated": true,
+        "target_contact": {
+          "ring": null
+        },
+        "target_contact_steps": {
+          "ring": 0
+        },
+        "peak_lift_mm": {
+          "ring": 0.00025262306877198853
+        },
+        "bilateral_lift_ticks": {
+          "ring": 0
+        },
+        "transferred": [],
+        "placed": false,
+        "goal_status": [
+          {
+            "part": "ring",
+            "seat": "tray",
+            "met": false,
+            "released": true,
+            "at_rest": true
+          }
+        ],
+        "stops": {
+          "evaluator_force_stop_n": 151.68236457379982,
+          "step": 88
+        },
+        "peak_tcp_force_n": 151.68236457379982,
+        "steps": 88,
+        "calls": 15,
+        "native_act_s": 0.09086025400000608,
+        "act_p95_ms": 8.079006500000924,
+        "contrast": null,
+        "applied_sha256": "3a18c91c09174884af556502e9715ee560e9d42a70cea3733f51d092ee5bd34b",
+        "largest_contact_at_stop": {
+          "normal_n": 54.33746338712684,
+          "geom": [
+            "table",
+            "gripper/right_pad1"
+          ],
+          "body": [
+            "world",
+            "gripper/right_follower"
+          ],
+          "part": [
+            null,
+            null
+          ]
+        }
+      },
+      {
+        "seed": 7688105,
+        "room": "industrial_bay",
+        "reset": {
+          "physics": "3b6a21d2a9b6cd424b966609a851e7447b49020ef0be535cbc47e7eff78ab26e",
+          "images": "9b64edfe86ef640adb7be2afd502885e21a802d64c1999f8f6e07ea6fcefc731"
+        },
+        "instruction": "Lift the threaded fastener and leave it resting inside the shallow receptacle.",
+        "initiated": true,
+        "target_contact": {
+          "bolt": 75
+        },
+        "target_contact_steps": {
+          "bolt": 5
+        },
+        "peak_lift_mm": {
+          "bolt": 1.4970518518606333
+        },
+        "bilateral_lift_ticks": {
+          "bolt": 0
+        },
+        "transferred": [],
+        "placed": false,
+        "goal_status": [
+          {
+            "part": "bolt",
+            "seat": "tray",
+            "met": false,
+            "released": false,
+            "at_rest": true
+          }
+        ],
+        "stops": {
+          "evaluator_force_stop_n": 152.78221668693888,
+          "step": 83
+        },
+        "peak_tcp_force_n": 152.78221668693888,
+        "steps": 83,
+        "calls": 14,
+        "native_act_s": 0.09475116699999475,
+        "act_p95_ms": 9.205427650000784,
+        "contrast": null,
+        "applied_sha256": "6096e9bce55243fdd88238498c9acebffbcaee6fd7af2e6ff15c08e2eb5b6c14",
+        "largest_contact_at_stop": {
+          "normal_n": 92.58709361043519,
+          "geom": [
+            "table",
+            "gripper/right_pad1"
+          ],
+          "body": [
+            "world",
+            "gripper/right_follower"
+          ],
+          "part": [
+            null,
+            null
+          ]
+        }
+      }
+    ]
+  }
+}

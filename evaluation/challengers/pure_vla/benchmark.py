@@ -97,7 +97,8 @@ def pair_evidence(policy, env, payload, other, seed, room):
             raise ValueError("Goal contrast must change goal pixels only")
         actual = run_action(policy,payload)
         goal_pair = run_action(policy,{**payload,"goal":alternate["goal"]})
-        text_pair = run_action(policy,{**payload,"instruction":FAR})
+        alternate_text = FAR if payload["instruction"] == NEAR else NEAR
+        text_pair = run_action(policy,{**payload,"instruction":alternate_text})
         return dict(reset_equal=True,different_goal_jpegs=sum(payload["goal"][v]!=alternate["goal"][v] for v in VIEWS),
                     goal_only_max_delta=float(np.max(np.abs(actual-goal_pair))),
                     text_only_max_delta=float(np.max(np.abs(actual-text_pair))),
@@ -126,7 +127,24 @@ def finger_contacts(env, targets):
     return pads
 
 
-def simulate(policy, case):
+
+def contact_diagnostics(env):
+    """Describe the largest active contact normals at the recorded stop."""
+    readings=[]
+    wrench=np.empty(6)
+    for index in range(env.data.ncon):
+        contact=env.data.contact[index]
+        mujoco.mj_contactForce(env.model,env.data,index,wrench)
+        if wrench[0]<=.001:
+            continue
+        geoms=(int(contact.geom1),int(contact.geom2))
+        bodies=[env.model.body(int(env.model.geom_bodyid[g])).name for g in geoms]
+        readings.append(dict(normal_n=float(wrench[0]),geom=[env.model.geom(g).name for g in geoms],
+                             body=bodies,part=[env._geom_part.get(g) for g in geoms]))
+    return sorted(readings,key=lambda row:row["normal_n"],reverse=True)[:8]
+
+
+def simulate(policy, case, prefix):
     seed,room,task,text,other=case
     env=reset(task,seed,room)
     try:
@@ -151,7 +169,7 @@ def simulate(policy, case):
         started=perf_counter()
         while True:
             began=perf_counter()
-            values=run_action(policy,payload)
+            values=run_action(policy,payload)[:prefix]
             moments.append(perf_counter()-began)
             if sum(moments)>=60:
                 raise RuntimeError("Native act budget exceeded")
@@ -190,10 +208,12 @@ def simulate(policy, case):
         return dict(seed=seed,room=room,instruction=text,goals=goals,
             reset=dict(physics=reset_hash,images=rgb_digest),initiated=initiated,
             target_contact={part:first_contact.get(part) for part in goals},
+            target_contact_steps={part:contacts.get(part,0) for part in goals},
             first_contact=first_contact,peak_lift_mm={k:1000*v for k,v in peak_lift.items()},
             bilateral_lift_ticks=secure,transferred=sorted(transferred),
             placed=bool(result.success and not halt),goal_status=final,score=result.score,
             stops=halt or env.protective_stop,peak_tcp_force_n=env.safety_peaks["tcp_force_n"],
+            contact_at_stop=contact_diagnostics(env) if halt or env.protective_stop else [],
             wrong_object=[part for part,move in max_move.items() if part not in goals and move>.01],
             steps=env.step_count,calls=len(moments),native_act_s=sum(moments),
             act_p95_ms=float(np.percentile(moments,95)*1000),elapsed_s=perf_counter()-started,
@@ -211,6 +231,8 @@ def main():
     parser.add_argument("checkpoint",type=Path,nargs="+")
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--case",type=int,action="append")
+    parser.add_argument("--prefix",type=int,choices=range(1,17),default=6)
+    parser.add_argument("--coherent-twin-swap",action="store_true")
     args=parser.parse_args()
     if os.environ.get("RC_SAFETY_STOP")!="enforce" or (args.pack/"PUBLISHED_FROM").read_text().strip()!=PACK:
         raise ValueError("Use the pinned engine and enforce protective stops")
@@ -224,12 +246,20 @@ def main():
         records=[]
         result[checkpoint.parent.name]=dict(sha256=sha256(checkpoint.read_bytes()).hexdigest(),cases=records)
         for case in cases:
-            outcome=simulate(policy,case)
+            outcome=simulate(policy,case,args.prefix)
             records.append(outcome)
             print(checkpoint.parent.name,case[0],outcome["initiated"],outcome["target_contact"],
                   outcome["peak_lift_mm"],outcome["placed"],outcome["stops"],flush=True)
+            seed,room,task,text,alternative=case
+            if args.coherent_twin_swap and alternative:
+                swapped_task = {**alternative,"instructions":[FAR]}
+                reverse = simulate(policy,(seed,room,swapped_task,FAR,task),args.prefix)
+                if reverse["reset"] != outcome["reset"]:
+                    raise ValueError("Twin swap must preserve the initial proprioception and current RGB")
+                result[checkpoint.parent.name]["coherent_twin_swap"] = reverse
+                print(checkpoint.parent.name,seed,"far",reverse["target_contact"],reverse["placed"],flush=True)
             scratch=args.output.with_suffix(".tmp")
-            scratch.write_text(json.dumps(dict(pack=PACK,results=result),indent=2,allow_nan=False)+"\n")
+            scratch.write_text(json.dumps(dict(pack=PACK,prefix=args.prefix,results=result),indent=2,allow_nan=False)+"\n")
             scratch.replace(args.output)
     if len(result)>1:
         first,*rest=result.values()
