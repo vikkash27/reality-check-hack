@@ -1,0 +1,159 @@
+{
+  "status": "corrected_job_unallocated",
+  "reason": "Modal reported no started task for the corrected frozen scene on either permitted accelerator within the allocated queue windows; no corrected Isaac Lab transfer measurement was collected.",
+  "runs": [
+    {
+      "requested_gpu": "L40S",
+      "image": "nvcr.io/nvidia/isaac-lab@sha256:88f1d5c1b588299897eeddc5c7f6376d11d1bfb8224896ae288ea13bf6e8f1e2",
+      "cap_seconds": 360,
+      "sandbox": "sb-AsuRji4Kih9uIM1Ye0ljaE",
+      "app": "ap-E7DbjSi5UzJ2cNaRji3Apv",
+      "input_manifest_sha256": "32f6272f31ca8c596141efe1258e82e5cf9e730f8f95e255c8709dad0a87e426",
+      "provider_snapshot": {
+        "sandbox": "sb-AsuRji4Kih9uIM1Ye0ljaE",
+        "app": "ap-E7DbjSi5UzJ2cNaRji3Apv",
+        "created": 1795907003.743292,
+        "checked": 1795907607.565025,
+        "started": 0.0,
+        "finished": 0.0,
+        "gpu_seconds": 0.0,
+        "queue_seconds": 603.8217329978943
+      },
+      "started": false,
+      "actual_device": null,
+      "actual_isaac_envs_stepped": 0
+    },
+    {
+      "requested_gpu": "L4",
+      "image": "nvcr.io/nvidia/isaac-lab@sha256:88f1d5c1b588299897eeddc5c7f6376d11d1bfb8224896ae288ea13bf6e8f1e2",
+      "cap_seconds": 240,
+      "sandbox": "sb-HfeH9tzQWPePuXosMHY5Bh",
+      "app": "ap-XW4ymuV3b64NSR6amdV92n",
+      "input_manifest_sha256": "32f6272f31ca8c596141efe1258e82e5cf9e730f8f95e255c8709dad0a87e426",
+      "provider_snapshot": {
+        "sandbox": "sb-HfeH9tzQWPePuXosMHY5Bh",
+        "app": "ap-XW4ymuV3b64NSR6amdV92n",
+        "created": 1795907666.637863,
+        "checked": 1795908155.280874,
+        "started": 0.0,
+        "finished": 0.0,
+        "gpu_seconds": 0.0,
+        "queue_seconds": 488.64301109313965
+      },
+      "started": false,
+      "actual_device": null,
+      "actual_isaac_envs_stepped": 0
+    }
+  ],
+  "original_executed": {
+    "status": "invalid_reset",
+    "reason": "Four fixed-body joints had nonfinite orientations; the physics pad centers failed to align with native at the first frame.",
+    "app": "ap-rwyKPyVGLxpUOCyZElO47c",
+    "sandbox": "sb-XK32yWI1I6kISiW1XmN71S",
+    "image": "nvcr.io/nvidia/isaac-lab@sha256:88f1d5c1b588299897eeddc5c7f6376d11d1bfb8224896ae288ea13bf6e8f1e2",
+    "accounting": {
+      "app_id": "ap-rwyKPyVGLxpUOCyZElO47c",
+      "sandbox_id": "sb-XK32yWI1I6kISiW1XmN71S",
+      "gpu": "L40S",
+      "created_at": 1795906906.648345,
+      "started_at": 1795906937.903774,
+      "finished_at": 1795906969.192794,
+      "queue_s": 31.25542902946472,
+      "completed": true,
+      "gpu_seconds": 27.999256849,
+      "cpu_core_seconds": 167.995541095,
+      "memory_gib_seconds": 895.976219177,
+      "estimated_compute_usd": 0.027761263165882913
+    },
+    "frozen_manifest": "d847a90845772df2d3ce8e8e6a8488e9640e5fff5602b2b360fdf4634b930090",
+    "trace": "4a4272fbd8787b610adf4cb5eb4be14e1f8c80414a2d639bac79a72e14983450",
+    "env_count": 3,
+    "dofs": [
+      "j0",
+      "j1",
+      "j2",
+      "j3",
+      "j4",
+      "j5",
+      "j6",
+      "j8",
+      "j10",
+      "j12",
+      "j7",
+      "j9",
+      "j11",
+      "j13"
+    ],
+    "rows": [
+      {
+        "asset": "nut_shallow_chamfer",
+        "seed": 13717011,
+        "first_pad_error_mm": [
+          318.9651965685453,
+          470.4732528644195
+        ],
+        "physically_integrated_steps": 1080,
+        "arm_range_deg": [
+          0.0067141609979818285,
+          7.0106993837494045,
+          0.4950180974591821,
+          7.554743748017346,
+          0.1425607488931375,
+          0.034936492643314596
+        ],
+        "fingers_range_deg": [
+          45.83662954952879,
+          45.83662498717586
+        ],
+        "training_eligible": false
+      },
+      {
+        "asset": "nut_deep_chamfer",
+        "seed": 13717012,
+        "first_pad_error_mm": [
+          3761.950443625236,
+          3534.8920659242676
+        ],
+        "physically_integrated_steps": 1080,
+        "arm_range_deg": [
+          0.0034748162704245477,
+          7.050663694367116,
+          0.5043971923109173,
+          7.612533851852795,
+          0.0800845549877813,
+          0.012190576992523633
+        ],
+        "fingers_range_deg": [
+          45.83662790868256,
+          45.836640795328535
+        ],
+        "training_eligible": false
+      },
+      {
+        "asset": "washer_narrow_rim",
+        "seed": 13717013,
+        "first_pad_error_mm": [
+          3357.500136691491,
+          3387.9296241448087
+        ],
+        "physically_integrated_steps": 1080,
+        "arm_range_deg": [
+          0.004137895060041844,
+          6.836008417814429,
+          0.4755243677939305,
+          7.344962458437799,
+          0.15321623753464747,
+          0.022263640262364597
+        ],
+        "fingers_range_deg": [
+          45.836626241155905,
+          45.83662881581706
+        ],
+        "training_eligible": false
+      }
+    ]
+  },
+  "native": "vector_lab_native-v1.json",
+  "training_windows": 0,
+  "release_or_submission_changes": 0
+}

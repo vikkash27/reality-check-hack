@@ -18,9 +18,13 @@ Each of the three environments contains a fixed-base UR12e and Robotiq 2F-140 wi
 
 The first sandbox, `sb-XK32yWI1I6kISiW1XmN71S` in app `ap-rwyKPyVGLxpUOCyZElO47c`, registered all three 14-DOF articulations. Its fixed-joint frames were invalid, displacing the pads before actuation. Its contact results are excluded. It used 28.00 L40S seconds, with estimated combined compute of $0.02776. The corrected exporter rejects unnormalised or nonfinite joint frames. The original device, per-joint motion and first-step pad errors are preserved. [Rejected run receipt](vector_lab_rejected-v1.json)
 
+The first corrected Modal request, `ap-E7DbjSi5UzJ2cNaRji3Apv` / `sb-AsuRji4Kih9uIM1Ye0ljaE`, was still unallocated after 603.82 s and reported zero GPU seconds. The app was stopped before the L4 fallback was requested. The fallback used the same pack hash, 6 CPU cores, 32 GiB and CPU PhysX. Modal also reported no started task and zero GPU seconds for L4 app `ap-XW4ymuV3b64NSR6amdV92n` / sandbox `sb-HfeH9tzQWPePuXosMHY5Bh` at 488.64 s. Both requests were stopped. The corrected physics comparison remains blocked by allocation. The only actual Lab device for this experiment was the initial L40S. Total recorded sandbox usage across the three requests was 28.00 L40S seconds, 168.00 CPU-core seconds and 895.98 GiB-seconds. Estimated combined compute was $0.02776. [Provider receipts](vector_lab_provider-v1.json) · [Modal pricing](https://modal.com/pricing)
+
 ## Reproduction and scope
 
 DATA-03, simulation/data lane, input commit `14a9bc0e1d552dc79e16c80a8580e5ff4b7f4672`. Inputs and raw traces are in `.local/isaac-fasteners/vector-lab-v1/`. `pack2/manifest.json` identifies the native trace and corrected USD. The seed bank is reserved for simulator comparison. Keep it out of policy training and scored holdout selection.
+
+The private Modal volume `reality-check-flux3-pilot` holds the inputs and receipts at `/isaac-fasteners/20261128T2227/contact/articulated-lab-v1.tar.gz`. SHA-256 `fb58f533b0ab626079aa3997f32b64f7fe65600f50eba17be0c120c34f2af3eb`. The 23:21 London provider billing snapshot attributed approximately $0.95 across the documented perception, contact and articulated apps. Workspace billed cost was $0.
 
 ```sh
 python -m data_pipeline.isaac_fasteners.vector_lab_prepare \
