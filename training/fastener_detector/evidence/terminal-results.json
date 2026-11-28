@@ -1,0 +1,993 @@
+{
+  "adaptive": "c11228afb56e525935cc41873a57bb8172a947c1",
+  "calibration": "3aa6a607cc642162ffb4c6c0946070bb4abf1fed",
+  "pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+  "detector": "c81dc194c86421b5f79bd73244b13772b13f5ef5f2df6360a5b40f8f53571929",
+  "post_filter": {
+    "split": "dev",
+    "frames": 36,
+    "rules": {
+      "bolt": [
+        0.55,
+        52
+      ],
+      "nut": [
+        0.75,
+        16
+      ],
+      "washer": [
+        0.55,
+        16
+      ]
+    },
+    "report": {
+      "bolt": {
+        "target_matched": 11,
+        "matched": 33,
+        "false": 1,
+        "false_per_frame": 0.027777777777777776,
+        "total_initial": 37
+      },
+      "nut": {
+        "target_matched": 11,
+        "matched": 33,
+        "false": 1,
+        "false_per_frame": 0.027777777777777776,
+        "total_initial": 40
+      },
+      "washer": {
+        "target_matched": 9,
+        "matched": 29,
+        "false": 0,
+        "false_per_frame": 0.0,
+        "total_initial": 29
+      }
+    },
+    "max_false_per_family_per_frame": 0.16,
+    "checkpoint": "c81dc194c86421b5f79bd73244b13772b13f5ef5f2df6360a5b40f8f53571929",
+    "manifest": "0dc90478246d3d2feaf029ccb22d216cf836a2c774bad41900951fecc1c9a2ec"
+  },
+  "wall_s": 95.5545197499996,
+  "arms": {
+    "baseline": {
+      "complete": 13,
+      "total": 18,
+      "twin_complete": 11,
+      "public_complete": 2,
+      "wrong_object": 0,
+      "protective_stops": 0,
+      "max_native_act_s": 0.36944783600756637,
+      "max_force_n": 52.2199704942617,
+      "cases": [
+        {
+          "seed": 7684100,
+          "target": "a",
+          "success": true,
+          "hold": 6,
+          "score": 97.23194141302002,
+          "steps": 257,
+          "goals": [
+            {
+              "part": "a",
+              "seat": "tray",
+              "met": true,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "wrong_object": [],
+          "protective_stop": null,
+          "force_n": 33.20675406109837,
+          "motion": "aafd110c10a0d759d06560b35b6b4e0d6bb34c70efa4bfeded63d3363a9c7e0c",
+          "reset": {
+            "physics": "633afa01619794614f7410a1620c1241fcf1735e644936d5bb195598f61f7a9a",
+            "wire": "dcaa1381a92a805f8caf173bf06626f6ae2d52bf081ada6f1a417e76e22209db"
+          }
+        },
+        {
+          "seed": 7684100,
+          "target": "b",
+          "success": true,
+          "hold": 6,
+          "score": 90.52861657554132,
+          "steps": 409,
+          "goals": [
+            {
+              "part": "b",
+              "seat": "tray",
+              "met": true,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "wrong_object": [],
+          "protective_stop": null,
+          "force_n": 42.470599520554494,
+          "motion": "6c5fa7423bf3d5e49d002c0c1fdaa324f096ed9d0505d7ceb85f565a3ff101bd",
+          "reset": {
+            "physics": "633afa01619794614f7410a1620c1241fcf1735e644936d5bb195598f61f7a9a",
+            "wire": "0167fa9e72f5025cc4e167d66f3b6e003901e4cd0f827b56032ae0fe670fb9c1"
+          }
+        },
+        {
+          "seed": 7684101,
+          "target": "b",
+          "success": true,
+          "hold": 6,
+          "score": 97.688167584278,
+          "steps": 249,
+          "goals": [
+            {
+              "part": "b",
+              "seat": "tray",
+              "met": true,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "wrong_object": [],
+          "protective_stop": null,
+          "force_n": 39.690045364441275,
+          "motion": "c92fba9cc61fa06d72887a476b4d60c77496bfdc9a19543b36a7c8ab8087c4e8",
+          "reset": {
+            "physics": "e3c411ee3c7862cf855d0fa9c15a6d29a89f52621966c8f621f974db20880acd",
+            "wire": "8fa86dc97fae6fe2410dfbd2d0e6bfea1f54b4abf5920594924b6e5a8945531d"
+          }
+        },
+        {
+          "seed": 7684101,
+          "target": "a",
+          "success": true,
+          "hold": 6,
+          "score": 97.23194141302002,
+          "steps": 257,
+          "goals": [
+            {
+              "part": "a",
+              "seat": "tray",
+              "met": true,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "wrong_object": [],
+          "protective_stop": null,
+          "force_n": 50.86547006452314,
+          "motion": "988c8d32d9308b75d4cfa1a7b39f2a6481b3d479bb17f5e85098065bb1de024d",
+          "reset": {
+            "physics": "e3c411ee3c7862cf855d0fa9c15a6d29a89f52621966c8f621f974db20880acd",
+            "wire": "5d5757fc9aadba9351d23bbd04d1b8cd7b1d8059297f731263fcbce64acc3c01"
+          }
+        },
+        {
+          "seed": 7684102,
+          "target": "a",
+          "success": false,
+          "hold": 0,
+          "score": 0.0,
+          "steps": 1200,
+          "goals": [
+            {
+              "part": "a",
+              "seat": "tray",
+              "met": false,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "wrong_object": [],
+          "protective_stop": null,
+          "force_n": 0.0,
+          "motion": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+          "reset": {
+            "physics": "cadf282e080aed0095fcf31c0e2a02c5136268f3429a063c352743f1b20abd32",
+            "wire": "2f6d59b65d91d838f96723d02fbbe7c6ef06378b24f5eef27c164c5104014e60"
+          }
+        },
+        {
+          "seed": 7684102,
+          "target": "b",
+          "success": false,
+          "hold": 0,
+          "score": 0.0,
+          "steps": 1200,
+          "goals": [
+            {
+              "part": "b",
+              "seat": "tray",
+              "met": false,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "wrong_object": [],
+          "protective_stop": null,
+          "force_n": 0.0,
+          "motion": "46a12c628cea88804ba9fe4aa7e532337b22b6c2e7e020dc7ccff30f5b43c2b6",
+          "reset": {
+            "physics": "cadf282e080aed0095fcf31c0e2a02c5136268f3429a063c352743f1b20abd32",
+            "wire": "b3ae07dc40b5b59b49e629f587e6413a04f35db2b34eb8b7a15235312d3f2202"
+          }
+        },
+        {
+          "seed": 7684103,
+          "target": "b",
+          "success": true,
+          "hold": 6,
+          "score": 97.23194141302002,
+          "steps": 257,
+          "goals": [
+            {
+              "part": "b",
+              "seat": "tray",
+              "met": true,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "wrong_object": [],
+          "protective_stop": null,
+          "force_n": 34.78426226602615,
+          "motion": "0f555079150c7360fabdd167634ad2ab99fb8cc2aa06f7853f9b00b516422264",
+          "reset": {
+            "physics": "d3f0aa908c71519cb5003f1a745c7bc10fc2aa1ebc3f16840e6aeb83ea86a812",
+            "wire": "6aa4c7faf9b2c69232728dfe66ab758c13fec479463676f476c433d513b61b99"
+          }
+        },
+        {
+          "seed": 7684103,
+          "target": "a",
+          "success": true,
+          "hold": 6,
+          "score": 97.23194141302002,
+          "steps": 257,
+          "goals": [
+            {
+              "part": "a",
+              "seat": "tray",
+              "met": true,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "wrong_object": [],
+          "protective_stop": null,
+          "force_n": 52.2199704942617,
+          "motion": "25393828ec027bfc6f39fffe77115e2f198a92ec6dec5d7415ed4148a5a9c4ca",
+          "reset": {
+            "physics": "d3f0aa908c71519cb5003f1a745c7bc10fc2aa1ebc3f16840e6aeb83ea86a812",
+            "wire": "384c7c438f31cc146ea3161a7fc67a0f7ab5ddd442c75cb2882b8ed22780f367"
+          }
+        },
+        {
+          "seed": 7684104,
+          "target": "a",
+          "success": true,
+          "hold": 6,
+          "score": 98.15929354265919,
+          "steps": 241,
+          "goals": [
+            {
+              "part": "a",
+              "seat": "tray",
+              "met": true,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "wrong_object": [],
+          "protective_stop": null,
+          "force_n": 39.609663666633786,
+          "motion": "739a537b7c3fb0e57a512aa248cfcbce47c6768324f13fb06aed149c4e0900f3",
+          "reset": {
+            "physics": "f3256a2fe75d0792525ff1c6543fd15a5839564ea803ea9e7ec87cfa72e2ac52",
+            "wire": "65ad3d362a6b25a173c22073e36da2bb6799081e7d91cba5e7e50d8154894613"
+          }
+        },
+        {
+          "seed": 7684104,
+          "target": "b",
+          "success": true,
+          "hold": 6,
+          "score": 91.40104054913617,
+          "steps": 385,
+          "goals": [
+            {
+              "part": "b",
+              "seat": "tray",
+              "met": true,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "wrong_object": [],
+          "protective_stop": null,
+          "force_n": 45.30650316253117,
+          "motion": "c149e8e39fb17a2f82357a9e6a146e5be1c223ce2eabdf288f5c3d7819514bdb",
+          "reset": {
+            "physics": "f3256a2fe75d0792525ff1c6543fd15a5839564ea803ea9e7ec87cfa72e2ac52",
+            "wire": "24f7847a27e99e1e839638184e322ece0b3420b33f60baeeedbc6d11a628c678"
+          }
+        },
+        {
+          "seed": 7684105,
+          "target": "b",
+          "success": true,
+          "hold": 6,
+          "score": 98.646325458416,
+          "steps": 233,
+          "goals": [
+            {
+              "part": "b",
+              "seat": "tray",
+              "met": true,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "wrong_object": [],
+          "protective_stop": null,
+          "force_n": 45.396342853800085,
+          "motion": "f4079159927dce43c3f36fa09bc05daa677e6b1c77d6cc3f932c0049f4d1474f",
+          "reset": {
+            "physics": "94d3438e244c2bc6466f61e50d566518e71eb4625e2058036f139e62f13899af",
+            "wire": "046ef6ed80337eebcd956383a1bb7bfbb312602bfe661b0cbd4b5704b19c1773"
+          }
+        },
+        {
+          "seed": 7684105,
+          "target": "a",
+          "success": false,
+          "hold": 0,
+          "score": 0.0,
+          "steps": 1200,
+          "goals": [
+            {
+              "part": "a",
+              "seat": "tray",
+              "met": false,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "wrong_object": [],
+          "protective_stop": null,
+          "force_n": 0.0,
+          "motion": "ad1deff2587a475e715c9d1c7646671903d834a5de226d756692c28860ae296b",
+          "reset": {
+            "physics": "94d3438e244c2bc6466f61e50d566518e71eb4625e2058036f139e62f13899af",
+            "wire": "6b9bd0e99126c2170cbb59922efb3ac792d824e421a330b5787ea4d4bb0db030"
+          }
+        },
+        {
+          "seed": 7684106,
+          "target": "a",
+          "success": false,
+          "hold": 0,
+          "score": 0.0,
+          "steps": 1200,
+          "goals": [
+            {
+              "part": "a",
+              "seat": "tray",
+              "met": false,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "wrong_object": [],
+          "protective_stop": null,
+          "force_n": 0.0,
+          "motion": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+          "reset": {
+            "physics": "d867695e4e2bb7c247fe83720b0b7e84ef3bee919f562f11bc2a968fe56f9dfa",
+            "wire": "d24c73f92da2aaf6b98d129071ba88a10811115a84ef473f636a05e72b36528c"
+          }
+        },
+        {
+          "seed": 7684106,
+          "target": "b",
+          "success": false,
+          "hold": 0,
+          "score": 0.0,
+          "steps": 1200,
+          "goals": [
+            {
+              "part": "b",
+              "seat": "tray",
+              "met": false,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "wrong_object": [],
+          "protective_stop": null,
+          "force_n": 0.0,
+          "motion": "97b012d1a8e63f90ce8d399122dffa0ffb2a87f03af02056ad763afae5ec00fb",
+          "reset": {
+            "physics": "d867695e4e2bb7c247fe83720b0b7e84ef3bee919f562f11bc2a968fe56f9dfa",
+            "wire": "2e6e08352a4d4e9b0dae419fc66f40f759b4004411464c8b6ca941a924fedd3a"
+          }
+        },
+        {
+          "seed": 7684107,
+          "target": "b",
+          "success": true,
+          "hold": 6,
+          "score": 97.688167584278,
+          "steps": 249,
+          "goals": [
+            {
+              "part": "b",
+              "seat": "tray",
+              "met": true,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "wrong_object": [],
+          "protective_stop": null,
+          "force_n": 39.778650130370586,
+          "motion": "10f65cfe294c41ec7fab3b244240f40cba49630db7755040e9bacafa142a81df",
+          "reset": {
+            "physics": "d02bb672d874b32ef402a5aeca16c9d533896c6d6be797e0cb4047bcdb55c376",
+            "wire": "0d16ef7e14d3496bd5c71959a81efcbafb36d9aac219e5b7ca524d70ffd454d6"
+          }
+        },
+        {
+          "seed": 7684107,
+          "target": "a",
+          "success": true,
+          "hold": 6,
+          "score": 91.10433188237275,
+          "steps": 393,
+          "goals": [
+            {
+              "part": "a",
+              "seat": "tray",
+              "met": true,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "wrong_object": [],
+          "protective_stop": null,
+          "force_n": 49.131540006613534,
+          "motion": "18410428ce9d06f42fff84d8b57adba43af9b1757fddd801c666650a7455fb05",
+          "reset": {
+            "physics": "d02bb672d874b32ef402a5aeca16c9d533896c6d6be797e0cb4047bcdb55c376",
+            "wire": "54c6e3baaf0d3fee69ec9848286841a8f2dc113a97ca9e3a7c12f231881d8bba"
+          }
+        },
+        {
+          "seed": 7684150,
+          "target": null,
+          "success": true,
+          "hold": 6,
+          "score": 95.79071570991198,
+          "steps": 284,
+          "goals": [
+            {
+              "part": "bolt",
+              "seat": "tray",
+              "met": true,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "wrong_object": [],
+          "protective_stop": null,
+          "force_n": 31.688589688442,
+          "motion": "0e678ed18cfd2b70c1ad9556657030ce2685049e93bcff0463de714592a66a37",
+          "reset": {
+            "physics": "d23dd3bcaec5fa5e328232863967dac2937220d1351e701e30c53447df9ca526",
+            "wire": "894697ed0004124447e2d1c82ef556d1b6fcc8a4308cf725144a96de08d6a16d"
+          }
+        },
+        {
+          "seed": 7684151,
+          "target": null,
+          "success": true,
+          "hold": 6,
+          "score": 75.21119943467104,
+          "steps": 716,
+          "goals": [
+            {
+              "part": "small_bolt",
+              "seat": "bore_m16",
+              "met": true,
+              "released": true,
+              "at_rest": true
+            },
+            {
+              "part": "nut",
+              "seat": "hex_m30",
+              "met": true,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "wrong_object": [],
+          "protective_stop": null,
+          "force_n": 38.97496848768842,
+          "motion": "37834d599a7fcef859d2528a2d99de78abee0fccb1c31b44971f1b9cbb213c93",
+          "reset": {
+            "physics": "7a4f55b8b1b329875c5360d8115be340b5eca710513daf166776a6b93ef2cc8d",
+            "wire": "fb88e9cdc5aea017a9b657e560855e925c306a4692adb657d4b5ee925b28fc2c"
+          }
+        }
+      ]
+    },
+    "candidate": {
+      "complete": 15,
+      "total": 18,
+      "twin_complete": 13,
+      "public_complete": 2,
+      "wrong_object": 0,
+      "protective_stops": 0,
+      "max_native_act_s": 0.3491609109987621,
+      "max_force_n": 84.5533318626157,
+      "cases": [
+        {
+          "seed": 7684100,
+          "target": "a",
+          "success": true,
+          "hold": 6,
+          "score": 97.23194141302002,
+          "steps": 257,
+          "goals": [
+            {
+              "part": "a",
+              "seat": "tray",
+              "met": true,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "wrong_object": [],
+          "protective_stop": null,
+          "force_n": 33.20675406109837,
+          "motion": "aafd110c10a0d759d06560b35b6b4e0d6bb34c70efa4bfeded63d3363a9c7e0c",
+          "reset": {
+            "physics": "633afa01619794614f7410a1620c1241fcf1735e644936d5bb195598f61f7a9a",
+            "wire": "dcaa1381a92a805f8caf173bf06626f6ae2d52bf081ada6f1a417e76e22209db"
+          }
+        },
+        {
+          "seed": 7684100,
+          "target": "b",
+          "success": true,
+          "hold": 6,
+          "score": 90.52861657554132,
+          "steps": 409,
+          "goals": [
+            {
+              "part": "b",
+              "seat": "tray",
+              "met": true,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "wrong_object": [],
+          "protective_stop": null,
+          "force_n": 42.470599520554494,
+          "motion": "6c5fa7423bf3d5e49d002c0c1fdaa324f096ed9d0505d7ceb85f565a3ff101bd",
+          "reset": {
+            "physics": "633afa01619794614f7410a1620c1241fcf1735e644936d5bb195598f61f7a9a",
+            "wire": "0167fa9e72f5025cc4e167d66f3b6e003901e4cd0f827b56032ae0fe670fb9c1"
+          }
+        },
+        {
+          "seed": 7684101,
+          "target": "b",
+          "success": true,
+          "hold": 6,
+          "score": 97.688167584278,
+          "steps": 249,
+          "goals": [
+            {
+              "part": "b",
+              "seat": "tray",
+              "met": true,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "wrong_object": [],
+          "protective_stop": null,
+          "force_n": 39.690045364441275,
+          "motion": "c92fba9cc61fa06d72887a476b4d60c77496bfdc9a19543b36a7c8ab8087c4e8",
+          "reset": {
+            "physics": "e3c411ee3c7862cf855d0fa9c15a6d29a89f52621966c8f621f974db20880acd",
+            "wire": "8fa86dc97fae6fe2410dfbd2d0e6bfea1f54b4abf5920594924b6e5a8945531d"
+          }
+        },
+        {
+          "seed": 7684101,
+          "target": "a",
+          "success": true,
+          "hold": 6,
+          "score": 97.23194141302002,
+          "steps": 257,
+          "goals": [
+            {
+              "part": "a",
+              "seat": "tray",
+              "met": true,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "wrong_object": [],
+          "protective_stop": null,
+          "force_n": 50.86547006452314,
+          "motion": "988c8d32d9308b75d4cfa1a7b39f2a6481b3d479bb17f5e85098065bb1de024d",
+          "reset": {
+            "physics": "e3c411ee3c7862cf855d0fa9c15a6d29a89f52621966c8f621f974db20880acd",
+            "wire": "5d5757fc9aadba9351d23bbd04d1b8cd7b1d8059297f731263fcbce64acc3c01"
+          }
+        },
+        {
+          "seed": 7684102,
+          "target": "a",
+          "success": true,
+          "hold": 6,
+          "score": 93.71266685877798,
+          "steps": 328,
+          "goals": [
+            {
+              "part": "a",
+              "seat": "tray",
+              "met": true,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "wrong_object": [],
+          "protective_stop": null,
+          "force_n": 84.5533318626157,
+          "motion": "859642251f1f922707b8685a1fe61b690c4a133f11ca24101735a405da1cb67f",
+          "reset": {
+            "physics": "cadf282e080aed0095fcf31c0e2a02c5136268f3429a063c352743f1b20abd32",
+            "wire": "2f6d59b65d91d838f96723d02fbbe7c6ef06378b24f5eef27c164c5104014e60"
+          }
+        },
+        {
+          "seed": 7684102,
+          "target": "b",
+          "success": false,
+          "hold": 0,
+          "score": 0.0,
+          "steps": 1200,
+          "goals": [
+            {
+              "part": "b",
+              "seat": "tray",
+              "met": false,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "wrong_object": [],
+          "protective_stop": null,
+          "force_n": 0.0,
+          "motion": "46a12c628cea88804ba9fe4aa7e532337b22b6c2e7e020dc7ccff30f5b43c2b6",
+          "reset": {
+            "physics": "cadf282e080aed0095fcf31c0e2a02c5136268f3429a063c352743f1b20abd32",
+            "wire": "b3ae07dc40b5b59b49e629f587e6413a04f35db2b34eb8b7a15235312d3f2202"
+          }
+        },
+        {
+          "seed": 7684103,
+          "target": "b",
+          "success": true,
+          "hold": 6,
+          "score": 97.23194141302002,
+          "steps": 257,
+          "goals": [
+            {
+              "part": "b",
+              "seat": "tray",
+              "met": true,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "wrong_object": [],
+          "protective_stop": null,
+          "force_n": 34.78426226602615,
+          "motion": "0f555079150c7360fabdd167634ad2ab99fb8cc2aa06f7853f9b00b516422264",
+          "reset": {
+            "physics": "d3f0aa908c71519cb5003f1a745c7bc10fc2aa1ebc3f16840e6aeb83ea86a812",
+            "wire": "6aa4c7faf9b2c69232728dfe66ab758c13fec479463676f476c433d513b61b99"
+          }
+        },
+        {
+          "seed": 7684103,
+          "target": "a",
+          "success": true,
+          "hold": 6,
+          "score": 97.23194141302002,
+          "steps": 257,
+          "goals": [
+            {
+              "part": "a",
+              "seat": "tray",
+              "met": true,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "wrong_object": [],
+          "protective_stop": null,
+          "force_n": 52.2199704942617,
+          "motion": "25393828ec027bfc6f39fffe77115e2f198a92ec6dec5d7415ed4148a5a9c4ca",
+          "reset": {
+            "physics": "d3f0aa908c71519cb5003f1a745c7bc10fc2aa1ebc3f16840e6aeb83ea86a812",
+            "wire": "384c7c438f31cc146ea3161a7fc67a0f7ab5ddd442c75cb2882b8ed22780f367"
+          }
+        },
+        {
+          "seed": 7684104,
+          "target": "a",
+          "success": true,
+          "hold": 6,
+          "score": 98.15929354265919,
+          "steps": 241,
+          "goals": [
+            {
+              "part": "a",
+              "seat": "tray",
+              "met": true,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "wrong_object": [],
+          "protective_stop": null,
+          "force_n": 39.609663666633786,
+          "motion": "739a537b7c3fb0e57a512aa248cfcbce47c6768324f13fb06aed149c4e0900f3",
+          "reset": {
+            "physics": "f3256a2fe75d0792525ff1c6543fd15a5839564ea803ea9e7ec87cfa72e2ac52",
+            "wire": "65ad3d362a6b25a173c22073e36da2bb6799081e7d91cba5e7e50d8154894613"
+          }
+        },
+        {
+          "seed": 7684104,
+          "target": "b",
+          "success": true,
+          "hold": 6,
+          "score": 91.40104054913617,
+          "steps": 385,
+          "goals": [
+            {
+              "part": "b",
+              "seat": "tray",
+              "met": true,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "wrong_object": [],
+          "protective_stop": null,
+          "force_n": 45.30650316253117,
+          "motion": "c149e8e39fb17a2f82357a9e6a146e5be1c223ce2eabdf288f5c3d7819514bdb",
+          "reset": {
+            "physics": "f3256a2fe75d0792525ff1c6543fd15a5839564ea803ea9e7ec87cfa72e2ac52",
+            "wire": "24f7847a27e99e1e839638184e322ece0b3420b33f60baeeedbc6d11a628c678"
+          }
+        },
+        {
+          "seed": 7684105,
+          "target": "b",
+          "success": true,
+          "hold": 6,
+          "score": 98.646325458416,
+          "steps": 233,
+          "goals": [
+            {
+              "part": "b",
+              "seat": "tray",
+              "met": true,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "wrong_object": [],
+          "protective_stop": null,
+          "force_n": 45.396342853800085,
+          "motion": "f4079159927dce43c3f36fa09bc05daa677e6b1c77d6cc3f932c0049f4d1474f",
+          "reset": {
+            "physics": "94d3438e244c2bc6466f61e50d566518e71eb4625e2058036f139e62f13899af",
+            "wire": "046ef6ed80337eebcd956383a1bb7bfbb312602bfe661b0cbd4b5704b19c1773"
+          }
+        },
+        {
+          "seed": 7684105,
+          "target": "a",
+          "success": false,
+          "hold": 0,
+          "score": 0.0,
+          "steps": 1200,
+          "goals": [
+            {
+              "part": "a",
+              "seat": "tray",
+              "met": false,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "wrong_object": [],
+          "protective_stop": null,
+          "force_n": 0.0,
+          "motion": "ad1deff2587a475e715c9d1c7646671903d834a5de226d756692c28860ae296b",
+          "reset": {
+            "physics": "94d3438e244c2bc6466f61e50d566518e71eb4625e2058036f139e62f13899af",
+            "wire": "6b9bd0e99126c2170cbb59922efb3ac792d824e421a330b5787ea4d4bb0db030"
+          }
+        },
+        {
+          "seed": 7684106,
+          "target": "a",
+          "success": true,
+          "hold": 6,
+          "score": 97.23194141302002,
+          "steps": 257,
+          "goals": [
+            {
+              "part": "a",
+              "seat": "tray",
+              "met": true,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "wrong_object": [],
+          "protective_stop": null,
+          "force_n": 38.84528014975658,
+          "motion": "812a244a395c12e42eb9bc0bdc24e426c45296829eef1b54877e5cccdfe23a6d",
+          "reset": {
+            "physics": "d867695e4e2bb7c247fe83720b0b7e84ef3bee919f562f11bc2a968fe56f9dfa",
+            "wire": "d24c73f92da2aaf6b98d129071ba88a10811115a84ef473f636a05e72b36528c"
+          }
+        },
+        {
+          "seed": 7684106,
+          "target": "b",
+          "success": false,
+          "hold": 0,
+          "score": 0.0,
+          "steps": 1200,
+          "goals": [
+            {
+              "part": "b",
+              "seat": "tray",
+              "met": false,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "wrong_object": [],
+          "protective_stop": null,
+          "force_n": 0.0,
+          "motion": "97b012d1a8e63f90ce8d399122dffa0ffb2a87f03af02056ad763afae5ec00fb",
+          "reset": {
+            "physics": "d867695e4e2bb7c247fe83720b0b7e84ef3bee919f562f11bc2a968fe56f9dfa",
+            "wire": "2e6e08352a4d4e9b0dae419fc66f40f759b4004411464c8b6ca941a924fedd3a"
+          }
+        },
+        {
+          "seed": 7684107,
+          "target": "b",
+          "success": true,
+          "hold": 6,
+          "score": 97.688167584278,
+          "steps": 249,
+          "goals": [
+            {
+              "part": "b",
+              "seat": "tray",
+              "met": true,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "wrong_object": [],
+          "protective_stop": null,
+          "force_n": 39.778650130370586,
+          "motion": "10f65cfe294c41ec7fab3b244240f40cba49630db7755040e9bacafa142a81df",
+          "reset": {
+            "physics": "d02bb672d874b32ef402a5aeca16c9d533896c6d6be797e0cb4047bcdb55c376",
+            "wire": "0d16ef7e14d3496bd5c71959a81efcbafb36d9aac219e5b7ca524d70ffd454d6"
+          }
+        },
+        {
+          "seed": 7684107,
+          "target": "a",
+          "success": true,
+          "hold": 6,
+          "score": 91.10433188237275,
+          "steps": 393,
+          "goals": [
+            {
+              "part": "a",
+              "seat": "tray",
+              "met": true,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "wrong_object": [],
+          "protective_stop": null,
+          "force_n": 49.131540006613534,
+          "motion": "18410428ce9d06f42fff84d8b57adba43af9b1757fddd801c666650a7455fb05",
+          "reset": {
+            "physics": "d02bb672d874b32ef402a5aeca16c9d533896c6d6be797e0cb4047bcdb55c376",
+            "wire": "54c6e3baaf0d3fee69ec9848286841a8f2dc113a97ca9e3a7c12f231881d8bba"
+          }
+        },
+        {
+          "seed": 7684150,
+          "target": null,
+          "success": true,
+          "hold": 6,
+          "score": 95.79071570991198,
+          "steps": 284,
+          "goals": [
+            {
+              "part": "bolt",
+              "seat": "tray",
+              "met": true,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "wrong_object": [],
+          "protective_stop": null,
+          "force_n": 31.688589688442,
+          "motion": "0e678ed18cfd2b70c1ad9556657030ce2685049e93bcff0463de714592a66a37",
+          "reset": {
+            "physics": "d23dd3bcaec5fa5e328232863967dac2937220d1351e701e30c53447df9ca526",
+            "wire": "894697ed0004124447e2d1c82ef556d1b6fcc8a4308cf725144a96de08d6a16d"
+          }
+        },
+        {
+          "seed": 7684151,
+          "target": null,
+          "success": true,
+          "hold": 6,
+          "score": 75.21119943467104,
+          "steps": 716,
+          "goals": [
+            {
+              "part": "small_bolt",
+              "seat": "bore_m16",
+              "met": true,
+              "released": true,
+              "at_rest": true
+            },
+            {
+              "part": "nut",
+              "seat": "hex_m30",
+              "met": true,
+              "released": true,
+              "at_rest": true
+            }
+          ],
+          "wrong_object": [],
+          "protective_stop": null,
+          "force_n": 38.97496848768842,
+          "motion": "37834d599a7fcef859d2528a2d99de78abee0fccb1c31b44971f1b9cbb213c93",
+          "reset": {
+            "physics": "7a4f55b8b1b329875c5360d8115be340b5eca710513daf166776a6b93ef2cc8d",
+            "wire": "fb88e9cdc5aea017a9b657e560855e925c306a4692adb657d4b5ee925b28fc2c"
+          }
+        }
+      ]
+    }
+  },
+  "replay_motion_and_reset_hashes_identical": 36,
+  "raw_replay_sha256": "9a744f2c957be1cf616a727657e525a018943317d4e860ea567bc376abe07bce"
+}

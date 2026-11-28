@@ -1,6 +1,7 @@
 """Paired practice trials with the identical adaptive motor executor."""
 
 import argparse
+from collections import Counter
 from hashlib import sha256
 import importlib
 import json
@@ -123,6 +124,8 @@ def simulate(constructor,seed,room,desired,spec):
             if desired != order[selector]:
                 raise ValueError(f"Wrong authored relative binding at {seed}")
         moved = dict.fromkeys(positions,0.)
+        lift = dict.fromkeys(positions,0.)
+        clamps = Counter()
         violations = set()
         first_contact = {}
         applied = sha256()
@@ -140,11 +143,14 @@ def simulate(constructor,seed,room,desired,spec):
                 env.render = False
                 target = env.target.copy()
                 result = env.step(cmd)
+                clamps.update(result.limits["speed_scaled"])
                 applied.update(np.asarray([*(env.target-target),cmd.gripper],dtype="<f8").tobytes())
                 for name in env._contact_parts():
                     first_contact.setdefault(name,env.step_count)
                 for name,p in positions.items():
-                    moved[name] = max(moved[name],float(np.linalg.norm(env.part_pose(name)[0]-p)))
+                    delta = env.part_pose(name)[0]-p
+                    moved[name] = max(moved[name],float(np.linalg.norm(delta)))
+                    lift[name] = max(lift[name],float(delta[2]))
                 violations.update(env.last_eval.violations)
                 if result.done:
                     break
@@ -152,11 +158,15 @@ def simulate(constructor,seed,room,desired,spec):
                 break
             env.render = True
             obs = observe(env)
+        settled = [dict(part=g.goal.part,seat=g.goal.seat,met=g.met,released=g.released,at_rest=g.at_rest)
+                   for g in env.last_eval.goals]
         return dict(seed=seed,room=room,requested=desired,task=env.task.task_id,reset=key,goals=goals,
                     success=result.success,score=result.score,steps=env.step_count,hold=env.hold,
                     wrong_object=[n for n in moved if n not in goals and moved[n]>.01],
                     first_contact=first_contact,stop=env.protective_stop,
                     violations=sorted(violations),max_move_mm={n:1000*v for n,v in moved.items()},
+                    final_goals=settled,max_lift_mm={n:1000*v for n,v in lift.items()},
+                    safety_peaks=env.safety_peaks,clamps=dict(clamps),
                     initial=planned,final=policy.diagnostics(),native_act_s=sum(timings)/1000,
                     native_p95_ms=float(np.percentile(timings,95)),motion=applied.hexdigest())
     finally:

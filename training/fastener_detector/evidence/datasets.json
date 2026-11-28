@@ -1,0 +1,299 @@
+{
+  "splits": {
+    "train": {
+      "parents": 144,
+      "augs": {
+        "home": 144,
+        "parked": 36
+      },
+      "views": 540,
+      "asset_combos": [
+        [
+          "bolt_m16x50",
+          "nut_m24",
+          "washer_m33"
+        ],
+        [
+          "bolt_m16x50",
+          "nut_m36",
+          "washer_m20"
+        ],
+        [
+          "bolt_m24x70",
+          "nut_m24",
+          "washer_m20"
+        ],
+        [
+          "bolt_m24x70",
+          "nut_m30",
+          "washer_m33"
+        ],
+        [
+          "bolt_m30x100",
+          "nut_m30",
+          "washer_m20"
+        ],
+        [
+          "bolt_m30x100",
+          "nut_m36",
+          "washer_m33"
+        ]
+      ],
+      "room_counts": {
+        "office": 72,
+        "workshop": 72
+      },
+      "finishes": {
+        "cool": 23,
+        "neutral": 66,
+        "warm": 31,
+        "dark": 24
+      },
+      "requested_poses": {
+        "lying": 264,
+        "on_edge": 72,
+        "standing": 48,
+        "leaning": 48
+      },
+      "visible_per_camera": {
+        "right": 482,
+        "left": 459,
+        "wrist": 326
+      },
+      "filtered_lt_16_pixels": {
+        "right": 58,
+        "left": 81,
+        "wrist": 214
+      },
+      "manifest_sha256": "9a6c4908a254c016a66b9eb8258789ce56030592b55c8f28d66bb419c1ffcd10",
+      "replayed_seed": 7681100,
+      "verified_replay_files": 18,
+      "samples": [
+        "train-right.jpg",
+        "train-left.jpg",
+        "train-wrist.jpg"
+      ]
+    },
+    "dev": {
+      "parents": 36,
+      "augs": {
+        "home": 36,
+        "parked": 10
+      },
+      "views": 138,
+      "asset_combos": [
+        [
+          "bolt_m16x50",
+          "nut_m24",
+          "washer_m33"
+        ],
+        [
+          "bolt_m16x50",
+          "nut_m36",
+          "washer_m20"
+        ],
+        [
+          "bolt_m24x70",
+          "nut_m24",
+          "washer_m20"
+        ],
+        [
+          "bolt_m24x70",
+          "nut_m30",
+          "washer_m33"
+        ],
+        [
+          "bolt_m30x100",
+          "nut_m30",
+          "washer_m20"
+        ],
+        [
+          "bolt_m30x100",
+          "nut_m36",
+          "washer_m33"
+        ]
+      ],
+      "room_counts": {
+        "office": 18,
+        "workshop": 18
+      },
+      "finishes": {
+        "dark": 9,
+        "warm": 9,
+        "neutral": 11,
+        "cool": 7
+      },
+      "requested_poses": {
+        "lying": 66,
+        "on_edge": 18,
+        "standing": 12,
+        "leaning": 12
+      },
+      "visible_per_camera": {
+        "right": 124,
+        "left": 118,
+        "wrist": 80
+      },
+      "filtered_lt_16_pixels": {
+        "right": 14,
+        "left": 20,
+        "wrist": 58
+      },
+      "manifest_sha256": "0dc90478246d3d2feaf029ccb22d216cf836a2c774bad41900951fecc1c9a2ec",
+      "replayed_seed": 7682100,
+      "verified_replay_files": 18,
+      "samples": [
+        "dev-right.jpg",
+        "dev-left.jpg",
+        "dev-wrist.jpg"
+      ]
+    },
+    "final": {
+      "parents": 48,
+      "augs": {
+        "home": 48,
+        "parked": 12
+      },
+      "views": 180,
+      "asset_combos": [
+        [
+          "bolt_m16x50",
+          "nut_m24",
+          "washer_m20",
+          "washer_m33"
+        ],
+        [
+          "bolt_m16x50",
+          "nut_m30",
+          "washer_m33",
+          "nut_m30"
+        ],
+        [
+          "bolt_m24x70",
+          "nut_m30",
+          "washer_m20",
+          "nut_m36"
+        ],
+        [
+          "bolt_m24x70",
+          "nut_m36",
+          "washer_m20",
+          "bolt_m30x100"
+        ],
+        [
+          "bolt_m30x100",
+          "nut_m24",
+          "washer_m33",
+          "bolt_m24x70"
+        ],
+        [
+          "bolt_m30x100",
+          "nut_m36",
+          "washer_m20",
+          "washer_m33"
+        ]
+      ],
+      "room_counts": {
+        "industrial_bay": 24,
+        "real_cell": 24
+      },
+      "finishes": {
+        "neutral": 25,
+        "bronze": 10,
+        "graphite": 13
+      },
+      "requested_poses": {
+        "lying": 123,
+        "on_edge": 32,
+        "standing": 21,
+        "leaning": 16
+      },
+      "visible_per_camera": {
+        "right": 214,
+        "left": 207,
+        "wrist": 128
+      },
+      "filtered_lt_16_pixels": {
+        "right": 26,
+        "left": 33,
+        "wrist": 112
+      },
+      "manifest_sha256": "574d6a025fbee9545573fc19e9f0a21e71c73afb5e0b546eb3019a8b3f1ab956",
+      "replayed_seed": 7683100,
+      "verified_replay_files": 18,
+      "samples": [
+        "final-right.jpg",
+        "final-left.jpg",
+        "final-wrist.jpg"
+      ]
+    },
+    "confirm": {
+      "parents": 48,
+      "views": 180,
+      "asset_combos": [
+        [
+          "bolt_m16x50",
+          "nut_m24",
+          "washer_m20",
+          "nut_m24"
+        ],
+        [
+          "bolt_m16x50",
+          "nut_m36",
+          "washer_m33",
+          "bolt_m24x70"
+        ],
+        [
+          "bolt_m24x70",
+          "nut_m24",
+          "washer_m33",
+          "nut_m30"
+        ],
+        [
+          "bolt_m24x70",
+          "nut_m36",
+          "washer_m33",
+          "nut_m36"
+        ],
+        [
+          "bolt_m30x100",
+          "nut_m24",
+          "washer_m20",
+          "washer_m33"
+        ],
+        [
+          "bolt_m30x100",
+          "nut_m30",
+          "washer_m33",
+          "nut_m36"
+        ]
+      ],
+      "finishes": {
+        "neutral": 22,
+        "bronze": 14,
+        "graphite": 12
+      },
+      "room_counts": {
+        "industrial_bay": 24,
+        "real_cell": 24
+      },
+      "manifest_sha256": "7cade83b1b87e0c19abb0bb6691fba8f250f3ecec679739c8e606bca981d7234"
+    }
+  },
+  "pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+  "mujoco": "4.0.1",
+  "archives": {
+    "rc-fastener-detector-panel-v1": {
+      "bytes": 100666835,
+      "sha256": "deec383be1f0b0c7695e60399aab0f68538f452a9624585b73421379fa2d4d6d",
+      "volume": "reality-check-flux3-pilot",
+      "path": "/experiments/fastener-detector/rc-fastener-detector-panel-v1-deec383be1f0.tar.gz"
+    },
+    "rc-fastener-detector-confirm-v1": {
+      "bytes": 22948744,
+      "sha256": "98d64701e312dcaa94be904eae575ad33138d8630e4e279450f87c53748e03fa",
+      "volume": "reality-check-flux3-pilot",
+      "path": "/experiments/fastener-detector/rc-fastener-detector-confirm-v1-98d64701e312.tar.gz"
+    }
+  }
+}
