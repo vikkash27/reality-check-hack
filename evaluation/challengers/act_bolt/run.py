@@ -113,6 +113,24 @@ def trial(job):
                     "count": len(commands),
                 }
             )
+            calls[-1].update(
+                measured_gripper=packet["proprio"]["gripper"],
+                palm_xyz=packet["proprio"]["ee_pos"],
+                sent_gripper=[c.gripper for c in commands],
+            )
+            capture = os.environ.get("ACT_CAPTURE_DIR")
+            if capture and case["seed"] == int(os.environ["ACT_CAPTURE_SEED"]):
+                capture_dir = Path(capture) / f"{case['seed']}-{arm}"
+                capture_dir.mkdir(parents=True, exist_ok=True)
+                for role, wire_jpeg in packet["images"].items():
+                    (capture_dir / f"{step}-{role}.jpg").write_bytes(
+                        base64.b64decode(wire_jpeg)
+                    )
+                if step == 0:
+                    for role, wire_jpeg in packet["goal"].items():
+                        (capture_dir / f"goal-{role}.jpg").write_bytes(
+                            base64.b64decode(wire_jpeg)
+                        )
             for j, command in enumerate(commands):
                 before = env.target.copy()
                 env.render = j == len(commands) - 1
@@ -151,6 +169,10 @@ def trial(job):
                         bool(goal.met),
                         bool(goal.at_rest),
                         bool(goal.released),
+                        (
+                            env.data.geom_xpos[sorted(pads)].mean(axis=0)
+                            - env.part_pose(name)[0]
+                        ).tolist(),
                     ]
                 )
                 if result.done:

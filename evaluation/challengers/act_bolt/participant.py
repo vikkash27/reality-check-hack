@@ -39,6 +39,7 @@ class PickupAndTransport(Policy):
         self.expected = 0
         self.closed_at = None
         self.close_floor = None
+        self.last_grip_ceiling = 1.0
         self.executor = None
         self.stage = "act_pickup"
         self.tray = detect_tray(
@@ -58,6 +59,9 @@ class PickupAndTransport(Policy):
             and self.close_floor <= TABLE_Z + 0.240
             and palm_z - self.close_floor >= 0.035
             and 0.12 <= obs["proprio"]["gripper"] <= 0.82
+            # An empty gripper tracks a partial-close request. Require a
+            # measured obstruction beyond every grip setpoint of the last chunk.
+            and obs["proprio"]["gripper"] - self.last_grip_ceiling >= 0.10
         )
 
     def _take_transport(self, obs):
@@ -116,6 +120,7 @@ class PickupAndTransport(Policy):
                 elif self.closed_at is None:
                     self.closed_at = obs["step"] + i
                     self.close_floor = obs["proprio"]["ee_pos"][2]
+        self.last_grip_ceiling = max(row["gripper"] for row in sent)
         if self.executor is not None:
             self.executor.command = self.target.copy()
         return {"type": "action_chunk", "actions": sent}

@@ -78,6 +78,14 @@ class HandoffTests(unittest.TestCase):
             )
         self.assertIsNone(self.policy.executor)
 
+    def test_matching_partial_close_is_not_obstruction(self):
+        self.model.grip = 0.19
+        for step in (0, 4, 8, 12, 16):
+            self.policy.act(
+                observation(step, z=0.23 if step >= 12 else 0.17, opening=0.184)
+            )
+        self.assertIsNone(self.policy.executor)
+
     def test_open_command_resets_close_reference(self):
         for step in (0, 4, 8):
             self.policy.act(observation(step))
