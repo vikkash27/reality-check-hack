@@ -11,7 +11,7 @@ git archive 2a25ef7 data_pipeline/scale_public | tar -x -C "$FIT/src"
 "$SCALE_PY" -m training.scale_public_fit.data "$SCALE_ROOT/index.json" "$FIT/cache" --loader "$FIT/src/data_pipeline" --watch
 ```
 
-Run the rolling driver in a second process with the same environment. It freezes each usable index, fits the nested cohorts, reloads the hybrid with the official self-test and evaluates the four development resets. Only the frozen 1,000-parent model can enter the 32-case panel. Use one rolling driver per output directory.
+Run the rolling driver in a second process with the same environment. It freezes each usable index, fits the nested cohorts, reloads the hybrid with the official self-test and evaluates the four development resets. Vikkash capped this run at 300. The current driver stops there, and the 32-case sealed panel remains reserved. Use one rolling driver per output directory.
 
 ```sh
 "$SCALE_PY" -m training.scale_public_fit.rolling "$FIT" "$SCALE_ROOT/index.json" "$TRAIN_PY" --device mps --workers 2

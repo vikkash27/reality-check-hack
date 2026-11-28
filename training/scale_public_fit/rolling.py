@@ -8,7 +8,7 @@ import subprocess
 import sys
 import time
 
-MILESTONES = {100: (34, 33, 33), 300: (100, 100, 100), 1000: (334, 333, 333)}
+MILESTONES = {100: (34, 33, 33), 300: (100, 100, 100)}
 
 
 def go(work, source, train_python, sim_python, device, workers, start_at):
@@ -64,7 +64,7 @@ def go(work, source, train_python, sim_python, device, workers, start_at):
             ],
             check=True,
         )
-        for panel in ("development", "sealed") if n == 1000 else ("development",):
+        for panel in ("development",):
             subprocess.run(
                 [
                     sim_python,

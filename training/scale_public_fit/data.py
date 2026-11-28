@@ -101,7 +101,13 @@ def cache(index, out, loader):
 
     doc = load.index(str(index))
     out.mkdir(parents=True, exist_ok=True)
+    counts = {family: 0 for family in FAMILIES}
     for shard in doc["shards"]:
+        if min(counts.values()) >= 100:
+            break
+        for ep in shard["episodes"]:
+            if ep["split"] == "train":
+                counts[ep["family"]] += 1
         receipt = out / (shard["sha256"] + ".json")
         if receipt.is_file():
             continue
@@ -148,7 +154,7 @@ def cache(index, out, loader):
         tmp.write_text(json.dumps(eps))
         tmp.replace(receipt)
         print("Verified cache", shard["sha256"], len(eps), flush=True)
-    return sum(doc["train_counts"].values())
+    return min(counts.values()) >= 100
 
 
 if __name__ == "__main__":
@@ -162,7 +168,7 @@ if __name__ == "__main__":
         stock(a.source, a.out)
     else:
         while True:
-            count = cache(a.source, a.out, a.loader)
-            if count >= 1000 or not a.watch:
+            complete = cache(a.source, a.out, a.loader)
+            if complete or not a.watch:
                 break
             time.sleep(10)
