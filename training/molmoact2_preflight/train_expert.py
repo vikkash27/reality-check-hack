@@ -9,7 +9,7 @@ import time
 
 import numpy as np
 from PIL import Image
-from safetensors.torch import save_file
+from safetensors.torch import save_file, load_file
 import torch
 from transformers import AutoModelForImageTextToText, AutoProcessor
 
@@ -21,6 +21,7 @@ def main():
     parser.add_argument("data", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--updates", type=int, default=96)
+    parser.add_argument("--init-expert", type=Path)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
     started = time.monotonic()
@@ -53,6 +54,8 @@ def main():
     model.requires_grad_(False)
     code = importlib.import_module(model.__class__.__module__)
     expert = model.model._require_action_expert().float()
+    if args.init_expert:
+        expert.load_state_dict(load_file(args.init_expert, device="cuda"), strict=True)
     expert.requires_grad_(True)
     layers = sum(p.numel() for p in expert.parameters())
     limits = np.array(
@@ -79,7 +82,7 @@ def main():
             sample = json.loads(path.read_text())
             assert (
                 sample["success"]
-                and sample["frame"] == 0
+                and sample["frame"] >= 0
                 and sample["partition"] == split
             )
             actions = np.asarray(sample["actions"], np.float32)
@@ -259,7 +262,8 @@ def main():
         total_s=time.monotonic() - started,
         peak_gpu_bytes=torch.cuda.max_memory_allocated(),
         host_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
-        note="Initial 16-step prefixes from successful episodes only. Closed-loop transfer remains unmeasured.",
+        note="16-step windows from successful training parents only. Phase coverage and consumed frames are recorded in the dataset manifest.",
+        initialization=str(args.init_expert) if args.init_expert else MODEL_SHA,
     )
 
 

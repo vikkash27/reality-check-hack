@@ -226,8 +226,26 @@ def main():
         warmup_call_s=candidate.calls.copy(),
         paired=[],
     )
-    for index, (seed, room, asset, seat, instruction) in enumerate(CASES):
-        task = case_task(index, asset, seat, instruction)
+    if os.environ.get("MOLMO_CONFIRMATION") == "1":
+        from confirmation import scenarios
+
+        selected = [
+            (row["seed"], row["room"], None, None, row["group"], row["task"])
+            for row in scenarios()
+        ]
+    else:
+        selected = [
+            (
+                seed,
+                room,
+                asset,
+                seat,
+                instruction,
+                case_task(index, asset, seat, instruction),
+            )
+            for index, (seed, room, asset, seat, instruction) in enumerate(CASES)
+        ]
+    for seed, room, asset, seat, group, task in selected:
         control = TransferDispatchPolicy()
         control.load()
         base = rollout(control, seed, room, task)
@@ -240,6 +258,7 @@ def main():
                 room=room,
                 asset=asset,
                 seat=seat,
+                group=group,
                 adaptive=base,
                 learned=learned,
             )

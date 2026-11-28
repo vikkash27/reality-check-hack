@@ -138,6 +138,9 @@ class MolmoPolicy:
             raise ValueError("Action adapter violated UR12e boundaries")
         torch.cuda.synchronize()
         self.calls.append(time.monotonic() - started)
+        actions = actions[
+            : int(__import__("os").environ.get("MOLMO_EXECUTE_PREFIX", HORIZON))
+        ]
         return dict(
             type="action_chunk",
             actions=[

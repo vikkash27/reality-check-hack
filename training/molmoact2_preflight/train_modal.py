@@ -12,6 +12,8 @@ from .constants import IMAGE, MODEL_SHA, VOLUME
 parser = argparse.ArgumentParser()
 parser.add_argument("data", type=Path)
 parser.add_argument("out", type=Path)
+parser.add_argument("--updates", type=int, default=96)
+parser.add_argument("--init-run")
 args = parser.parse_args()
 source = Path(__file__).parent
 run = "molmoact2-fit-" + uuid.uuid4().hex[:12]
@@ -89,12 +91,23 @@ with modal.enable_output(), app.run(environment_name="main"):
             raise RuntimeError("No GPU assignment")
         record["assigned_request"] = device
         (args.out / "launch.json").write_text(json.dumps(record, indent=2) + "\n")
+        continuation = (
+            [
+                "--init-expert",
+                "/artifacts/runs/" + args.init_run + "/action-expert.safetensors",
+            ]
+            if args.init_run
+            else []
+        )
         process = box.exec(
             "python",
             "-u",
             "/probe/train_expert.py",
             "/inputs/data",
             "/artifacts/" + remote,
+            "--updates",
+            str(args.updates),
+            *continuation,
             timeout=900,
         )
         with (args.out / "stdout.log").open("w") as file:

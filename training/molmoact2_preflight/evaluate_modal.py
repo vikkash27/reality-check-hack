@@ -16,6 +16,7 @@ parser.add_argument("calibration", type=Path)
 parser.add_argument("sample", type=Path)
 parser.add_argument("out", type=Path)
 parser.add_argument("--fit-run", required=True)
+parser.add_argument("--confirmation", action="store_true")
 args = parser.parse_args()
 if not args.fit_run.startswith("molmoact2-fit-") or "/" in args.fit_run:
     parser.error("Expected the immutable fit run ID")
@@ -33,7 +34,7 @@ image = (
     .add_local_dir(args.calibration, "/calibration")
     .add_local_dir(args.sample, "/inputs/sample")
 )
-for name in ("constants.py", "runtime.py", "evaluate.py"):
+for name in ("constants.py", "runtime.py", "evaluate.py", "confirmation.py"):
     image = image.add_local_file(source / name, "/probe/" + name)
 weights = modal.Volume.from_name(VOLUME, environment_name="main").read_only()
 candidate = modal.Volume.from_name(
@@ -58,6 +59,8 @@ with modal.enable_output(), app.run(environment_name="main"):
             "HF_HUB_OFFLINE": "1",
             "TRANSFORMERS_OFFLINE": "1",
             "NVIDIA_DRIVER_CAPABILITIES": "all",
+            "MOLMO_CONFIRMATION": "1" if args.confirmation else "0",
+            "MOLMO_EXECUTE_PREFIX": "8" if args.confirmation else "16",
         },
         volumes={"/weights": weights, "/candidate": candidate},
     )
