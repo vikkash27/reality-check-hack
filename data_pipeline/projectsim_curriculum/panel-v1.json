@@ -1,0 +1,1587 @@
+{
+  "split": "transfer_only_heldout",
+  "training_eligible": false,
+  "stock_demo_count": 0,
+  "policy_revision": "7dc723c6ce81fac35d72a179f6be42bc5663d0c3",
+  "policy_digest": "89af0a077bef7774df19ccc9b65c1721236b2fda49b2a0c2b17ca6ed2edd18f6",
+  "weights_digest": "85e21066286a3c1c6a48f8fffec07c144d89fa162c1d1a4134a7e614fefb2a77",
+  "runtime": {
+    "engine_dir": "/Users/vikkash/.t3/projects/reality-check-hack/.local/contestant-pack/engine",
+    "bundle_published_from": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+    "engine_image_id": "sha256:099424b5ca365e5f197f37301ebe0935b0f8a232a02c7ec01eb13351a9b43d17",
+    "engine_uv_lock_sha256": "127c8fa9b70ff84d1aff4c0008c981c83edce80c09a38ee6774e608cbea01e2a",
+    "mujoco": "4.0.1",
+    "numpy": "2.4.6",
+    "python": "3.11.15",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "mujoco_gl": "cgl"
+  },
+  "opencv": "4.13.0",
+  "safety": "enforce",
+  "assets_sha256": "230331a2268827449bdc22839d546282135febc97055f33d81dc7ca2f0102487",
+  "rows": [
+    {
+      "seed": 8172400,
+      "room": "workshop",
+      "instruction": "Place the washer in the tray.",
+      "initial_state": "bade1ecb31199eec71755df9f42e79c3b11b453e19f0f9f58e3f55b05eba8ff8",
+      "initial_images": "d25175d8a6df09120fb47ee83f23f86e895beaf832dac0f7c1af2398f943274a",
+      "action_hash": "3e604b5014eb4260690d77f9a12ba97e4eac7e97512e436d0e573986997e045a",
+      "calls": 93,
+      "in_process_act_s": 17.5172,
+      "steps": 1200,
+      "success": false,
+      "score": 1.1630329903304168,
+      "selected": [],
+      "inventory": [],
+      "reason": "target_missing_or_retries_exhausted",
+      "finished": [],
+      "stages": [
+        [
+          0,
+          "approach"
+        ],
+        [
+          42,
+          "descend"
+        ],
+        [
+          66,
+          "close"
+        ],
+        [
+          96,
+          "lift"
+        ],
+        [
+          126,
+          "retry"
+        ],
+        [
+          150,
+          "approach"
+        ],
+        [
+          162,
+          "missing"
+        ]
+      ],
+      "first_contact": {
+        "washer": 74
+      },
+      "max_contact_lift_mm": {
+        "washer": 179.7,
+        "decoy": 0.0
+      },
+      "scorer_events": [
+        {
+          "step": 1,
+          "met": [],
+          "violations": [],
+          "wrong_seats": [
+            null
+          ],
+          "poses_ok": [
+            false
+          ]
+        }
+      ],
+      "final": {
+        "goals": {
+          "washer": {
+            "met": false,
+            "pose_ok": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.30236,
+            "quality": 0.0
+          }
+        },
+        "violations": []
+      },
+      "asset": "washer_wide_rim",
+      "block": "washer",
+      "start": {
+        "washer": {
+          "xyz_m": [
+            0.6463182932834697,
+            -0.38707370728324875,
+            0.0012459054610770004
+          ],
+          "axis_z": [
+            -3.071194759900484e-08,
+            1.3978050501040251e-08,
+            1.0000000000000007
+          ]
+        },
+        "decoy": {
+          "xyz_m": [
+            0.4561391013805278,
+            -0.4222740624462617,
+            0.010688828037630623
+          ],
+          "axis_z": [
+            1.91885572883894e-06,
+            -2.9837111251930332e-06,
+            0.9999999999937077
+          ]
+        }
+      },
+      "final_poses": {
+        "washer": {
+          "xyz_m": [
+            0.6684252517103754,
+            -0.266420896085081,
+            0.0012461573935668151
+          ],
+          "axis_z": [
+            9.284575784821573e-12,
+            2.362184879083992e-12,
+            0.9999999999999993
+          ]
+        },
+        "decoy": {
+          "xyz_m": [
+            0.4561391233663094,
+            -0.4222740965906122,
+            0.010688798816650058
+          ],
+          "axis_z": [
+            1.8199369225441298e-06,
+            -2.829910576863982e-06,
+            0.9999999999943395
+          ]
+        }
+      },
+      "mass_g": 3.522070876934874,
+      "collider_count": 16,
+      "rgba": [
+        0.574579119682312,
+        0.5849729180335999,
+        0.6000416278839111,
+        1.0
+      ],
+      "inertia_kg_m2": [
+        2.007188448929264e-06,
+        1.0054286402879932e-06,
+        1.0054286324714116e-06
+      ],
+      "pinch_steps": {
+        "washer": 43
+      },
+      "pinch_lift_mm": {
+        "washer": 179.71
+      },
+      "hold": 0,
+      "stop": null,
+      "decoys_clear": true,
+      "journal": "washer_wide_rim-8172400.jsonl.gz",
+      "journal_sha256": "5be5b975096a8ee835ad6559dbd5623a949d06bde042502ae2d3ba625d93effb"
+    },
+    {
+      "seed": 8172401,
+      "room": "office",
+      "instruction": "Place the washer in the tray.",
+      "initial_state": "5289f1aec252e9fe6167926d04de58c7db7a76d4f7372ff6392da9c14fcd25a8",
+      "initial_images": "da0fe6124e10b0c75ccbbebd412a1fa70c599da11527c9cc56326a79c1e23134",
+      "action_hash": "15d383254ce9703151177ceeb18365dfac569492531f0b79ea81feb9549f1b81",
+      "calls": 102,
+      "in_process_act_s": 32.9219,
+      "steps": 1200,
+      "success": false,
+      "score": 0.0,
+      "selected": [],
+      "inventory": [],
+      "reason": "placement_unverified",
+      "finished": [],
+      "stages": [
+        [
+          0,
+          "approach"
+        ],
+        [
+          42,
+          "descend"
+        ],
+        [
+          66,
+          "close"
+        ],
+        [
+          96,
+          "lift"
+        ],
+        [
+          126,
+          "transfer"
+        ],
+        [
+          174,
+          "release"
+        ],
+        [
+          204,
+          "open"
+        ],
+        [
+          228,
+          "retreat"
+        ],
+        [
+          246,
+          "finished"
+        ]
+      ],
+      "first_contact": {
+        "washer": 74
+      },
+      "max_contact_lift_mm": {
+        "washer": 190.1,
+        "decoy": 0.0
+      },
+      "scorer_events": [
+        {
+          "step": 1,
+          "met": [],
+          "violations": [],
+          "wrong_seats": [
+            null
+          ],
+          "poses_ok": [
+            false
+          ]
+        },
+        {
+          "step": 978,
+          "met": [],
+          "violations": [],
+          "wrong_seats": [
+            "hex_m36"
+          ],
+          "poses_ok": [
+            false
+          ]
+        }
+      ],
+      "final": {
+        "goals": {
+          "washer": {
+            "met": false,
+            "pose_ok": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": "hex_m36",
+            "distance_m": 0.15315,
+            "quality": 0.0
+          }
+        },
+        "violations": []
+      },
+      "asset": "washer_wide_rim",
+      "block": "washer",
+      "start": {
+        "washer": {
+          "xyz_m": [
+            0.4901177560710032,
+            -0.4262500249338338,
+            0.0012459054610772459
+          ],
+          "axis_z": [
+            -4.8178113549069285e-08,
+            8.288140540742618e-08,
+            0.9999999999999972
+          ]
+        },
+        "decoy": {
+          "xyz_m": [
+            0.6422740408184726,
+            -0.3818073688626455,
+            0.010688828037630629
+          ],
+          "axis_z": [
+            2.230726055478066e-06,
+            -2.7583329480395395e-06,
+            0.9999999999937079
+          ]
+        }
+      },
+      "final_poses": {
+        "washer": {
+          "xyz_m": [
+            0.5721773982416981,
+            -0.07089079136101399,
+            0.11298138468116946
+          ],
+          "axis_z": [
+            0.2650110892789909,
+            0.08092251774947386,
+            0.9608437275021615
+          ]
+        },
+        "decoy": {
+          "xyz_m": [
+            0.6422740663730793,
+            -0.3818074004249064,
+            0.010688798816650073
+          ],
+          "axis_z": [
+            2.1157313994288528e-06,
+            -2.616150782548465e-06,
+            0.9999999999943412
+          ]
+        }
+      },
+      "mass_g": 3.522070876934874,
+      "collider_count": 16,
+      "rgba": [
+        0.6114014387130737,
+        0.6086323261260986,
+        0.627769410610199,
+        1.0
+      ],
+      "inertia_kg_m2": [
+        2.007188448929264e-06,
+        1.0054286402879932e-06,
+        1.0054286324714116e-06
+      ],
+      "pinch_steps": {
+        "washer": 77
+      },
+      "pinch_lift_mm": {
+        "washer": 190.12
+      },
+      "hold": 0,
+      "stop": null,
+      "decoys_clear": true,
+      "journal": "washer_wide_rim-8172401.jsonl.gz",
+      "journal_sha256": "63d2a5d0a64785cc04337bec5855a8f08e807b9b32a3d850210d71111d43830c"
+    },
+    {
+      "seed": 8172400,
+      "room": "workshop",
+      "instruction": "Place the washer in the tray.",
+      "initial_state": "940c213f449633dd63fff69340934654ae6c36b9c46aa5cb3bc37cddb140bd83",
+      "initial_images": "c897413e7f464560333aea5f613b14a05df7e7ccaaf88cd84255174769c72bd4",
+      "action_hash": "dc61d0bfadc2bd73bad8a8c1601a2a4107d560188cd062873fa57fb33e82714d",
+      "calls": 101,
+      "in_process_act_s": 14.2555,
+      "steps": 1200,
+      "success": false,
+      "score": 2.0024144864131834,
+      "selected": [],
+      "inventory": [],
+      "reason": "placement_unverified",
+      "finished": [],
+      "stages": [
+        [
+          0,
+          "approach"
+        ],
+        [
+          42,
+          "descend"
+        ],
+        [
+          66,
+          "close"
+        ],
+        [
+          96,
+          "lift"
+        ],
+        [
+          126,
+          "transfer"
+        ],
+        [
+          168,
+          "release"
+        ],
+        [
+          198,
+          "open"
+        ],
+        [
+          222,
+          "retreat"
+        ],
+        [
+          240,
+          "finished"
+        ]
+      ],
+      "first_contact": {
+        "washer": 74
+      },
+      "max_contact_lift_mm": {
+        "washer": 189.8,
+        "decoy": 0.0
+      },
+      "scorer_events": [
+        {
+          "step": 1,
+          "met": [],
+          "violations": [],
+          "wrong_seats": [
+            null
+          ],
+          "poses_ok": [
+            false
+          ]
+        }
+      ],
+      "final": {
+        "goals": {
+          "washer": {
+            "met": false,
+            "pose_ok": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.22108,
+            "quality": 0.0
+          }
+        },
+        "violations": []
+      },
+      "asset": "washer_narrow_rim",
+      "block": "washer",
+      "start": {
+        "washer": {
+          "xyz_m": [
+            0.6463184213404733,
+            -0.3870737631678292,
+            0.0016961592193943562
+          ],
+          "axis_z": [
+            3.5345532157070877e-06,
+            -8.339977410567888e-07,
+            0.9999999999934057
+          ]
+        },
+        "decoy": {
+          "xyz_m": [
+            0.4561391013805278,
+            -0.4222740624462617,
+            0.010688828037630623
+          ],
+          "axis_z": [
+            1.91885572883894e-06,
+            -2.9837111251930332e-06,
+            0.9999999999937077
+          ]
+        }
+      },
+      "final_poses": {
+        "washer": {
+          "xyz_m": [
+            0.6770987441553945,
+            -0.18495545236057584,
+            0.0016961573935668152
+          ],
+          "axis_z": [
+            7.50480280194093e-13,
+            6.2251346358833825e-12,
+            0.9999999999999999
+          ]
+        },
+        "decoy": {
+          "xyz_m": [
+            0.4561391233663072,
+            -0.42227409659061355,
+            0.01068879881665007
+          ],
+          "axis_z": [
+            1.8199369229588797e-06,
+            -2.829910576188692e-06,
+            0.9999999999943411
+          ]
+        }
+      },
+      "mass_g": 3.7536013522081246,
+      "collider_count": 16,
+      "rgba": [
+        0.574579119682312,
+        0.5849729180335999,
+        0.6000416278839111,
+        1.0
+      ],
+      "inertia_kg_m2": [
+        2.185566677919992e-06,
+        1.0963993116801354e-06,
+        1.0963993048451115e-06
+      ],
+      "pinch_steps": {
+        "washer": 59
+      },
+      "pinch_lift_mm": {
+        "washer": 189.84
+      },
+      "hold": 0,
+      "stop": null,
+      "decoys_clear": true,
+      "journal": "washer_narrow_rim-8172400.jsonl.gz",
+      "journal_sha256": "f35605596404289cbc2ec781c1e0352bcb16586a1a2f71b0abac4d0a9478e7f2"
+    },
+    {
+      "seed": 8172401,
+      "room": "office",
+      "instruction": "Place the washer in the tray.",
+      "initial_state": "7735cc49511f6363ce6618ef49e2374ea27e30c3802767c530782cf265e8dd5f",
+      "initial_images": "b4f863d8350ad503a5fee1b94cbb2e7201397f878a83c0dc4cc190019e5bc216",
+      "action_hash": "11d6e1e0cdff17543b72e96dc905bc318e6027808a6b298d9d958d5fa21ad882",
+      "calls": 102,
+      "in_process_act_s": 6.2305,
+      "steps": 1200,
+      "success": false,
+      "score": 3.951096780690186,
+      "selected": [],
+      "inventory": [],
+      "reason": "placement_unverified",
+      "finished": [],
+      "stages": [
+        [
+          0,
+          "approach"
+        ],
+        [
+          42,
+          "descend"
+        ],
+        [
+          66,
+          "close"
+        ],
+        [
+          96,
+          "lift"
+        ],
+        [
+          126,
+          "transfer"
+        ],
+        [
+          174,
+          "release"
+        ],
+        [
+          204,
+          "open"
+        ],
+        [
+          228,
+          "retreat"
+        ],
+        [
+          246,
+          "finished"
+        ]
+      ],
+      "first_contact": {
+        "washer": 74
+      },
+      "max_contact_lift_mm": {
+        "washer": 190.1,
+        "decoy": 0.0
+      },
+      "scorer_events": [
+        {
+          "step": 1,
+          "met": [],
+          "violations": [],
+          "wrong_seats": [
+            null
+          ],
+          "poses_ok": [
+            false
+          ]
+        }
+      ],
+      "final": {
+        "goals": {
+          "washer": {
+            "met": false,
+            "pose_ok": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.03619,
+            "quality": 0.0
+          }
+        },
+        "violations": []
+      },
+      "asset": "washer_narrow_rim",
+      "block": "washer",
+      "start": {
+        "washer": {
+          "xyz_m": [
+            0.4901180084132814,
+            -0.42625044654766964,
+            0.0016961592193943567
+          ],
+          "axis_z": [
+            3.266507995500451e-06,
+            -1.5869921808094995e-06,
+            0.9999999999934053
+          ]
+        },
+        "decoy": {
+          "xyz_m": [
+            0.6422740408184726,
+            -0.3818073688626455,
+            0.010688828037630629
+          ],
+          "axis_z": [
+            2.230726055478066e-06,
+            -2.7583329480395395e-06,
+            0.9999999999937079
+          ]
+        }
+      },
+      "final_poses": {
+        "washer": {
+          "xyz_m": [
+            0.643581818786675,
+            0.15853287071668035,
+            0.0016961573935668182
+          ],
+          "axis_z": [
+            9.787221194742781e-13,
+            4.5877526509038495e-12,
+            1.0000000000000002
+          ]
+        },
+        "decoy": {
+          "xyz_m": [
+            0.6422740663730793,
+            -0.3818074004249064,
+            0.010688798816650073
+          ],
+          "axis_z": [
+            2.1157313994288528e-06,
+            -2.616150782548465e-06,
+            0.9999999999943412
+          ]
+        }
+      },
+      "mass_g": 3.7536013522081246,
+      "collider_count": 16,
+      "rgba": [
+        0.6114014387130737,
+        0.6086323261260986,
+        0.627769410610199,
+        1.0
+      ],
+      "inertia_kg_m2": [
+        2.185566677919992e-06,
+        1.0963993116801354e-06,
+        1.0963993048451115e-06
+      ],
+      "pinch_steps": {
+        "washer": 114
+      },
+      "pinch_lift_mm": {
+        "washer": 190.11
+      },
+      "hold": 0,
+      "stop": null,
+      "decoys_clear": true,
+      "journal": "washer_narrow_rim-8172401.jsonl.gz",
+      "journal_sha256": "af90fc908cd2dcc12106022eb2514db70cc304ac41d910a6055812e54579cd40"
+    },
+    {
+      "seed": 8172410,
+      "room": "workshop",
+      "instruction": "Seat the M24 nut in its matching hex pocket.",
+      "initial_state": "2127f47b5a04cfc9c150abbb2012bc7f279a2f543eb167c938aaed02e5b262b6",
+      "initial_images": "d05f9e2fcfba589b34178054d5a790660943518d66804f0c98a43bca9725476e",
+      "action_hash": "83c942a51f59e3d74a55b6bd78fbdce23b42c7f86e0f15963d1523d2c5549c6d",
+      "calls": 96,
+      "in_process_act_s": 16.6108,
+      "steps": 1200,
+      "success": false,
+      "score": 0.0,
+      "selected": [
+        {
+          "kind": "nut",
+          "seat": "hex_m24",
+          "source_xy": [
+            0.64809,
+            -0.3782
+          ],
+          "target_xy": [
+            0.46047,
+            -0.08074
+          ],
+          "pose": "on_edge",
+          "size": 24,
+          "nearest": "nut",
+          "source_error_mm": 8.01,
+          "seat_error_mm": 0.84
+        }
+      ],
+      "inventory": [
+        {
+          "kind": "nut",
+          "size": 24,
+          "xy": [
+            0.64809,
+            -0.3782
+          ],
+          "length_mm": 58.7,
+          "changed": 0.974,
+          "left_support": 0.199,
+          "error_px": 1.25
+        },
+        {
+          "kind": "washer",
+          "size": 33,
+          "xy": [
+            0.47877,
+            -0.43039
+          ],
+          "length_mm": 68.8,
+          "changed": 0.0,
+          "left_support": 0.0,
+          "error_px": 0.89
+        },
+        {
+          "kind": "bolt",
+          "size": 24,
+          "xy": [
+            0.72591,
+            -0.09712
+          ],
+          "length_mm": 54.2,
+          "changed": 0.0,
+          "left_support": 0.0,
+          "error_px": 1.23
+        }
+      ],
+      "reason": null,
+      "finished": [
+        {
+          "skill": "nut_to_hex_m24",
+          "step": 328,
+          "stage": "failed",
+          "reason": "edge nut remained upright after two pushes",
+          "done": false
+        }
+      ],
+      "stages": [
+        [
+          0,
+          "nut_to_hex_m24/observe"
+        ],
+        [
+          40,
+          "nut_to_hex_m24/push_approach"
+        ],
+        [
+          80,
+          "nut_to_hex_m24/push_down"
+        ],
+        [
+          104,
+          "nut_to_hex_m24/push_across"
+        ],
+        [
+          128,
+          "nut_to_hex_m24/push_up"
+        ],
+        [
+          160,
+          "nut_to_hex_m24/reobserve"
+        ],
+        [
+          184,
+          "nut_to_hex_m24/push_approach"
+        ],
+        [
+          216,
+          "nut_to_hex_m24/push_down"
+        ],
+        [
+          240,
+          "nut_to_hex_m24/push_across"
+        ],
+        [
+          264,
+          "nut_to_hex_m24/push_up"
+        ],
+        [
+          296,
+          "nut_to_hex_m24/reobserve"
+        ],
+        [
+          320,
+          "nut_to_hex_m24/failed"
+        ],
+        [
+          328,
+          "await_score"
+        ]
+      ],
+      "first_contact": {
+        "nut": 116
+      },
+      "max_contact_lift_mm": {
+        "nut": 0.0,
+        "decoy": 0.0
+      },
+      "scorer_events": [
+        {
+          "step": 1,
+          "met": [],
+          "violations": [],
+          "wrong_seats": [
+            null
+          ],
+          "poses_ok": [
+            false
+          ]
+        }
+      ],
+      "final": {
+        "goals": {
+          "nut": {
+            "met": false,
+            "pose_ok": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.38936,
+            "quality": 0.0
+          }
+        },
+        "violations": []
+      },
+      "asset": "nut_shallow_chamfer",
+      "block": "nut",
+      "start": {
+        "nut": {
+          "xyz_m": [
+            0.6401038714076016,
+            -0.377547718083142,
+            0.017437882849834357
+          ],
+          "axis_z": [
+            0.9167604485121306,
+            -0.3994373821788306,
+            -0.00024033718205990207
+          ]
+        },
+        "decoy": {
+          "xyz_m": [
+            0.47495062298004387,
+            -0.4275068345571776,
+            0.0024959047705092278
+          ],
+          "axis_z": [
+            -6.272587614680025e-08,
+            -2.0406818768377064e-08,
+            0.9999999999999978
+          ]
+        }
+      },
+      "final_poses": {
+        "nut": {
+          "xyz_m": [
+            0.664605935914071,
+            -0.39563299604967056,
+            0.008794930960113415
+          ],
+          "axis_z": [
+            0.0005033471672832314,
+            0.0020727508991092002,
+            -0.9999977251700818
+          ]
+        },
+        "decoy": {
+          "xyz_m": [
+            0.47495062313853703,
+            -0.4275068345054864,
+            0.0024961573935668208
+          ],
+          "axis_z": [
+            6.964450322266099e-13,
+            2.316763184748792e-13,
+            1.0000000000000007
+          ]
+        }
+      },
+      "mass_g": 9.38650079088101,
+      "collider_count": 1,
+      "rgba": [
+        0.6277210712432861,
+        0.6328248381614685,
+        0.63758385181427,
+        1.0
+      ],
+      "inertia_kg_m2": [
+        2.146009196993931e-06,
+        1.3821250272390432e-06,
+        1.3820850368427792e-06
+      ],
+      "pinch_steps": {},
+      "pinch_lift_mm": {},
+      "hold": 0,
+      "stop": null,
+      "decoys_clear": true,
+      "journal": "nut_shallow_chamfer-8172410.jsonl.gz",
+      "journal_sha256": "e6a8720b52786ad699f968437747ea85f847ed048ef7cb5fd634dd4b790c5317"
+    },
+    {
+      "seed": 8172411,
+      "room": "office",
+      "instruction": "Seat the M24 nut in its matching hex pocket.",
+      "initial_state": "01f01249831546f11e5ad53de88ee485858753a7202015017a99dbe6023299d9",
+      "initial_images": "e60698ef5a8cae0de6fa452a9b33fd757ddca00d45679da22830505b62ef36e6",
+      "action_hash": "109ca54d410c7e83611684c8bf3638d8492235faebabb96fff94b405c36e90e0",
+      "calls": 96,
+      "in_process_act_s": 11.0015,
+      "steps": 1200,
+      "success": false,
+      "score": 0.0,
+      "selected": [
+        {
+          "kind": "nut",
+          "seat": "hex_m24",
+          "source_xy": [
+            0.45569,
+            -0.43244
+          ],
+          "target_xy": [
+            0.53616,
+            -0.02131
+          ],
+          "pose": "on_edge",
+          "size": 24,
+          "nearest": "nut",
+          "source_error_mm": 11.32,
+          "seat_error_mm": 2.04
+        }
+      ],
+      "inventory": [
+        {
+          "kind": "nut",
+          "size": 24,
+          "xy": [
+            0.45569,
+            -0.43244
+          ],
+          "length_mm": 66.6,
+          "changed": 0.988,
+          "left_support": 0.081,
+          "error_px": 1.24
+        },
+        {
+          "kind": "nut",
+          "size": 16,
+          "xy": [
+            0.44437,
+            -0.09096
+          ],
+          "length_mm": 48.7,
+          "changed": 0.0,
+          "left_support": 0.0,
+          "error_px": 0.93
+        },
+        {
+          "kind": "washer",
+          "size": 33,
+          "xy": [
+            0.6454,
+            -0.39017
+          ],
+          "length_mm": 67.5,
+          "changed": 0.0,
+          "left_support": 0.0,
+          "error_px": 0.87
+        }
+      ],
+      "reason": null,
+      "finished": [
+        {
+          "skill": "nut_to_hex_m24",
+          "step": 336,
+          "stage": "failed",
+          "reason": "no local wrist refinement",
+          "done": false
+        }
+      ],
+      "stages": [
+        [
+          0,
+          "nut_to_hex_m24/observe"
+        ],
+        [
+          40,
+          "nut_to_hex_m24/push_approach"
+        ],
+        [
+          72,
+          "nut_to_hex_m24/push_down"
+        ],
+        [
+          96,
+          "nut_to_hex_m24/push_across"
+        ],
+        [
+          120,
+          "nut_to_hex_m24/push_up"
+        ],
+        [
+          152,
+          "nut_to_hex_m24/reobserve"
+        ],
+        [
+          176,
+          "nut_to_hex_m24/push_approach"
+        ],
+        [
+          224,
+          "nut_to_hex_m24/push_down"
+        ],
+        [
+          248,
+          "nut_to_hex_m24/push_across"
+        ],
+        [
+          272,
+          "nut_to_hex_m24/push_up"
+        ],
+        [
+          304,
+          "nut_to_hex_m24/reobserve"
+        ],
+        [
+          328,
+          "nut_to_hex_m24/failed"
+        ],
+        [
+          336,
+          "await_score"
+        ]
+      ],
+      "first_contact": {
+        "nut": 109
+      },
+      "max_contact_lift_mm": {
+        "nut": 2.5,
+        "decoy": 0.0
+      },
+      "scorer_events": [
+        {
+          "step": 1,
+          "met": [],
+          "violations": [],
+          "wrong_seats": [
+            null
+          ],
+          "poses_ok": [
+            false
+          ]
+        }
+      ],
+      "final": {
+        "goals": {
+          "nut": {
+            "met": false,
+            "pose_ok": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.44652,
+            "quality": 0.0
+          }
+        },
+        "violations": []
+      },
+      "asset": "nut_shallow_chamfer",
+      "block": "nut",
+      "start": {
+        "nut": {
+          "xyz_m": [
+            0.4644149518055599,
+            -0.42523394525244135,
+            0.017437882849834354
+          ],
+          "axis_z": [
+            0.6168335435032872,
+            -0.7870935915424654,
+            -0.00024033718206240007
+          ]
+        },
+        "decoy": {
+          "xyz_m": [
+            0.6469624887518458,
+            -0.38353022700484996,
+            0.0024959047705092443
+          ],
+          "axis_z": [
+            5.5439118705476644e-08,
+            6.112468004300253e-08,
+            0.9999999999999964
+          ]
+        }
+      },
+      "final_poses": {
+        "nut": {
+          "xyz_m": [
+            0.5023976072245218,
+            -0.4552884064441926,
+            0.009786854256345897
+          ],
+          "axis_z": [
+            0.005735927923027691,
+            0.004180064765092271,
+            -0.9999748127775125
+          ]
+        },
+        "decoy": {
+          "xyz_m": [
+            0.6469624886295917,
+            -0.38353022713970186,
+            0.0024961573935668776
+          ],
+          "axis_z": [
+            -4.676915617998074e-12,
+            -5.113500044314439e-12,
+            0.9999999999999991
+          ]
+        }
+      },
+      "mass_g": 9.38650079088101,
+      "collider_count": 1,
+      "rgba": [
+        0.6098854541778564,
+        0.6158496141433716,
+        0.6213794350624084,
+        1.0
+      ],
+      "inertia_kg_m2": [
+        2.146009196993931e-06,
+        1.3821250272390432e-06,
+        1.3820850368427792e-06
+      ],
+      "pinch_steps": {},
+      "pinch_lift_mm": {},
+      "hold": 0,
+      "stop": null,
+      "decoys_clear": true,
+      "journal": "nut_shallow_chamfer-8172411.jsonl.gz",
+      "journal_sha256": "413be2a83f392dde1dddbcb1a3debfe7511bcd6443c7f99eb5edfa783146c6eb"
+    },
+    {
+      "seed": 8172410,
+      "room": "workshop",
+      "instruction": "Seat the M24 nut in its matching hex pocket.",
+      "initial_state": "d699dfa269111895764867878ee02409fa11d719bd608a41c2c2cd11d2136bea",
+      "initial_images": "7bdc142369a0333b03ee9e973e529227e9c5093f13c03340b4208cae0b10d616",
+      "action_hash": "c6fa256ea7439229b8fbc1206cf5032f5395430070316686c308667a1c2ab6aa",
+      "calls": 75,
+      "in_process_act_s": 8.9962,
+      "steps": 1200,
+      "success": false,
+      "score": 0.0,
+      "selected": [],
+      "inventory": [
+        {
+          "kind": "bolt",
+          "size": 24,
+          "xy": [
+            0.67479,
+            -0.36934
+          ],
+          "length_mm": 68.1,
+          "changed": 0.969,
+          "left_support": 0.009,
+          "error_px": 1.63
+        },
+        {
+          "kind": "washer",
+          "size": 33,
+          "xy": [
+            0.47877,
+            -0.43039
+          ],
+          "length_mm": 68.8,
+          "changed": 0.0,
+          "left_support": 0.0,
+          "error_px": 0.89
+        },
+        {
+          "kind": "bolt",
+          "size": 24,
+          "xy": [
+            0.72591,
+            -0.09712
+          ],
+          "length_mm": 54.2,
+          "changed": 0.0,
+          "left_support": 0.0,
+          "error_px": 1.23
+        }
+      ],
+      "reason": "nut size or position unresolved",
+      "finished": [],
+      "stages": [
+        [
+          0,
+          "hold"
+        ]
+      ],
+      "first_contact": {},
+      "max_contact_lift_mm": {
+        "nut": 0.0,
+        "decoy": 0.0
+      },
+      "scorer_events": [
+        {
+          "step": 1,
+          "met": [],
+          "violations": [],
+          "wrong_seats": [
+            null
+          ],
+          "poses_ok": [
+            false
+          ]
+        }
+      ],
+      "final": {
+        "goals": {
+          "nut": {
+            "met": false,
+            "pose_ok": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.35985,
+            "quality": 0.0
+          }
+        },
+        "violations": []
+      },
+      "asset": "nut_deep_chamfer",
+      "block": "nut",
+      "start": {
+        "nut": {
+          "xyz_m": [
+            0.6401034562356501,
+            -0.37763645505528537,
+            0.01791938743059136
+          ],
+          "axis_z": [
+            0.916763852235799,
+            -0.39942357842025866,
+            -0.0022009624562923658
+          ]
+        },
+        "decoy": {
+          "xyz_m": [
+            0.47495062298004387,
+            -0.4275068345571776,
+            0.0024959047705092278
+          ],
+          "axis_z": [
+            -6.272587614680025e-08,
+            -2.0406818768377064e-08,
+            0.9999999999999978
+          ]
+        }
+      },
+      "final_poses": {
+        "nut": {
+          "xyz_m": [
+            0.6400969231295778,
+            -0.3776938311043759,
+            0.017918544482124595
+          ],
+          "axis_z": [
+            0.9167989470024523,
+            -0.39934413604038466,
+            -0.0019879097951385205
+          ]
+        },
+        "decoy": {
+          "xyz_m": [
+            0.47495062313853703,
+            -0.4275068345054864,
+            0.0024961573935668208
+          ],
+          "axis_z": [
+            6.964450322266099e-13,
+            2.316763184748792e-13,
+            1.0000000000000007
+          ]
+        }
+      },
+      "mass_g": 10.331647745262144,
+      "collider_count": 1,
+      "rgba": [
+        0.6277210712432861,
+        0.6328248381614685,
+        0.63758385181427,
+        1.0
+      ],
+      "inertia_kg_m2": [
+        2.4978062092996028e-06,
+        1.6179362028170815e-06,
+        1.617893341300717e-06
+      ],
+      "pinch_steps": {},
+      "pinch_lift_mm": {},
+      "hold": 0,
+      "stop": null,
+      "decoys_clear": true,
+      "journal": "nut_deep_chamfer-8172410.jsonl.gz",
+      "journal_sha256": "b7c69ce01a35f69c54b94682e609e253102f9729043c2bf1412c308fad02f502"
+    },
+    {
+      "seed": 8172411,
+      "room": "office",
+      "instruction": "Seat the M24 nut in its matching hex pocket.",
+      "initial_state": "a878134a04d9ec1caa5cd77f66b1bdb9e796d6c8d2f9b4915dcdfbec034decb7",
+      "initial_images": "849f3550db38591ecc57900e9f9a60c3435b1a47033a97bb281a89eaf43f6f33",
+      "action_hash": "f20faca6953cb132ed6423287128dc16aa9988c92cfb486bab5540a36c20a40a",
+      "calls": 96,
+      "in_process_act_s": 15.7178,
+      "steps": 1200,
+      "success": false,
+      "score": 0.0,
+      "selected": [
+        {
+          "kind": "nut",
+          "seat": "hex_m24",
+          "source_xy": [
+            0.45357,
+            -0.43343
+          ],
+          "target_xy": [
+            0.53616,
+            -0.02131
+          ],
+          "pose": "on_edge",
+          "size": 24,
+          "nearest": "nut",
+          "source_error_mm": 13.51,
+          "seat_error_mm": 2.04
+        }
+      ],
+      "inventory": [
+        {
+          "kind": "nut",
+          "size": 24,
+          "xy": [
+            0.45357,
+            -0.43343
+          ],
+          "length_mm": 66.5,
+          "changed": 0.966,
+          "left_support": 0.085,
+          "error_px": 0.91
+        },
+        {
+          "kind": "nut",
+          "size": 16,
+          "xy": [
+            0.44437,
+            -0.09096
+          ],
+          "length_mm": 48.7,
+          "changed": 0.0,
+          "left_support": 0.0,
+          "error_px": 0.93
+        },
+        {
+          "kind": "washer",
+          "size": 33,
+          "xy": [
+            0.6454,
+            -0.39017
+          ],
+          "length_mm": 67.5,
+          "changed": 0.0,
+          "left_support": 0.0,
+          "error_px": 0.87
+        }
+      ],
+      "reason": null,
+      "finished": [
+        {
+          "skill": "nut_to_hex_m24",
+          "step": 328,
+          "stage": "failed",
+          "reason": "edge nut remained upright after two pushes",
+          "done": false
+        }
+      ],
+      "stages": [
+        [
+          0,
+          "nut_to_hex_m24/observe"
+        ],
+        [
+          40,
+          "nut_to_hex_m24/push_approach"
+        ],
+        [
+          80,
+          "nut_to_hex_m24/push_down"
+        ],
+        [
+          104,
+          "nut_to_hex_m24/push_across"
+        ],
+        [
+          128,
+          "nut_to_hex_m24/push_up"
+        ],
+        [
+          160,
+          "nut_to_hex_m24/reobserve"
+        ],
+        [
+          184,
+          "nut_to_hex_m24/push_approach"
+        ],
+        [
+          216,
+          "nut_to_hex_m24/push_down"
+        ],
+        [
+          240,
+          "nut_to_hex_m24/push_across"
+        ],
+        [
+          264,
+          "nut_to_hex_m24/push_up"
+        ],
+        [
+          296,
+          "nut_to_hex_m24/reobserve"
+        ],
+        [
+          320,
+          "nut_to_hex_m24/failed"
+        ],
+        [
+          328,
+          "await_score"
+        ]
+      ],
+      "first_contact": {
+        "nut": 117
+      },
+      "max_contact_lift_mm": {
+        "nut": 2.5,
+        "decoy": 0.0
+      },
+      "scorer_events": [
+        {
+          "step": 1,
+          "met": [],
+          "violations": [],
+          "wrong_seats": [
+            null
+          ],
+          "poses_ok": [
+            false
+          ]
+        }
+      ],
+      "final": {
+        "goals": {
+          "nut": {
+            "met": false,
+            "pose_ok": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.45888,
+            "quality": 0.0
+          }
+        },
+        "violations": []
+      },
+      "asset": "nut_deep_chamfer",
+      "block": "nut",
+      "start": {
+        "nut": {
+          "xyz_m": [
+            0.4643724195874963,
+            -0.4253118261424258,
+            0.017919387430591384
+          ],
+          "axis_z": [
+            0.6168430977914396,
+            -0.7870830632603697,
+            -0.002200962456281319
+          ]
+        },
+        "decoy": {
+          "xyz_m": [
+            0.6469624887518458,
+            -0.38353022700484996,
+            0.0024959047705092443
+          ],
+          "axis_z": [
+            5.5439118705476644e-08,
+            6.112468004300253e-08,
+            0.9999999999999964
+          ]
+        }
+      },
+      "final_poses": {
+        "nut": {
+          "xyz_m": [
+            0.4976401389662102,
+            -0.4676945643120803,
+            0.010434207878497413
+          ],
+          "axis_z": [
+            -0.0007389885150240063,
+            0.0004174463509102241,
+            -0.999999639817194
+          ]
+        },
+        "decoy": {
+          "xyz_m": [
+            0.6469624886295917,
+            -0.38353022713970186,
+            0.0024961573935668776
+          ],
+          "axis_z": [
+            -4.676915617998074e-12,
+            -5.113500044314439e-12,
+            0.9999999999999991
+          ]
+        }
+      },
+      "mass_g": 10.331647745262144,
+      "collider_count": 1,
+      "rgba": [
+        0.6098854541778564,
+        0.6158496141433716,
+        0.6213794350624084,
+        1.0
+      ],
+      "inertia_kg_m2": [
+        2.4978062092996028e-06,
+        1.6179362028170815e-06,
+        1.617893341300717e-06
+      ],
+      "pinch_steps": {},
+      "pinch_lift_mm": {},
+      "hold": 0,
+      "stop": null,
+      "decoys_clear": true,
+      "journal": "nut_deep_chamfer-8172411.jsonl.gz",
+      "journal_sha256": "eab6805a0002c95b047e87c62a0073564d79b7bbfc3b80c8435d66d6c0a98e95"
+    }
+  ]
+}
