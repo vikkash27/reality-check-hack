@@ -55,41 +55,41 @@ def collect(volume, output):
         with (
             path.open("rb") as f,
             zstandard.ZstdDecompressor().stream_reader(f) as stream,
+            tarfile.open(fileobj=stream, mode="r|") as shard,
         ):
-            with tarfile.open(fileobj=stream, mode="r|") as shard:
-                for member in shard:
-                    ep = wanted.pop(member.name, None)
-                    if ep is None:
-                        continue
-                    dest = root / str(ep["seed"])
-                    dest.mkdir()
-                    with tarfile.open(
-                        fileobj=io.BytesIO(shard.extractfile(member).read())
-                    ) as src:
+            for member in shard:
+                ep = wanted.pop(member.name, None)
+                if ep is None:
+                    continue
+                dest = root / str(ep["seed"])
+                dest.mkdir()
+                with tarfile.open(
+                    fileobj=io.BytesIO(shard.extractfile(member).read())
+                ) as src:
 
-                        def get(filename):
-                            return src.extractfile(f"{ep['seed']}/{filename}").read()
+                    def get(filename, prefix=ep["seed"]):
+                        return src.extractfile(f"{prefix}/{filename}").read()
 
-                        metadata = get("episode.json")
-                        meta = json.loads(metadata)
-                        if any(
-                            meta[k] != ep[k]
-                            for k in (
-                                "parent",
-                                "split",
-                                "initial_hash",
-                                "trajectory_sha256",
-                            )
-                        ):
-                            raise ValueError("Parent mismatch")
-                        (dest / "episode.json").write_bytes(metadata)
-                        (dest / "trajectory.npz").write_bytes(get("trajectory.npz"))
-                        if digest(dest / "trajectory.npz") != ep["trajectory_sha256"]:
-                            raise ValueError("Journal mismatch")
-                        for t in decision_pair(meta["calls"]):
-                            for role in ROLES:
-                                name = f"{t}-{role}.jpg"
-                                (dest / name).write_bytes(get(name))
+                    metadata = get("episode.json")
+                    meta = json.loads(metadata)
+                    if any(
+                        meta[k] != ep[k]
+                        for k in (
+                            "parent",
+                            "split",
+                            "initial_hash",
+                            "trajectory_sha256",
+                        )
+                    ):
+                        raise ValueError("Parent mismatch")
+                    (dest / "episode.json").write_bytes(metadata)
+                    (dest / "trajectory.npz").write_bytes(get("trajectory.npz"))
+                    if digest(dest / "trajectory.npz") != ep["trajectory_sha256"]:
+                        raise ValueError("Journal mismatch")
+                    for t in decision_pair(meta["calls"]):
+                        for role in ROLES:
+                            name = f"{t}-{role}.jpg"
+                            (dest / name).write_bytes(get(name))
         if wanted:
             raise ValueError("Missing parent")
     with tarfile.open(output / "samples.tar", "x") as tar:
@@ -97,8 +97,10 @@ def collect(volume, output):
 
 
 def encode(volume, output):
-    import numpy as np
     import time
+
+    import numpy as np
+
     from training.nut_perception.native import Encoder
 
     encoder = Encoder(volume / "models" / BASE)

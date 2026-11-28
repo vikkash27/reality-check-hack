@@ -3,9 +3,9 @@
 import argparse
 import hashlib
 import json
+import time
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import time
 
 import modal
 

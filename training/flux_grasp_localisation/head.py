@@ -14,8 +14,9 @@ def centres(height, width):
 
 
 def rgb_grid(jpeg):
-    from PIL import Image
     import io
+
+    from PIL import Image
 
     with Image.open(io.BytesIO(jpeg)) as img:
         pixels = np.asarray(img.convert("RGB"))
@@ -41,7 +42,7 @@ class Detector:
 
     @classmethod
     def fit(cls, grids, coords):
-        n, h, w, c = grids.shape
+        _n, h, w, c = grids.shape
         pitch = 640 / w
         delta = (coords[:, None, None, :] - centres(h, w)) / pitch
         delta = np.nan_to_num(delta, nan=1000).reshape(-1, 2)
@@ -127,7 +128,7 @@ def projection(points, camera):
 
 
 @lru_cache(maxsize=1)
-def fixed_projections():
+def fixed_cameras():
     # Nominal values from the public pack's cell.json; episode jitter is unknown.
     from kinematics import right_camera
 
@@ -138,7 +139,12 @@ def fixed_projections():
         np.column_stack((x, y, -np.cross(x, y))),
         180 / np.tan(np.deg2rad(54.9 / 2)),
     )
-    return tuple(projection(workspace(), c) for c in (left, right_camera()))
+    return left, right_camera()
+
+
+@lru_cache(maxsize=1)
+def fixed_projections():
+    return tuple(projection(workspace(), c) for c in fixed_cameras())
 
 
 def locate(detectors, grids, ee, quat):

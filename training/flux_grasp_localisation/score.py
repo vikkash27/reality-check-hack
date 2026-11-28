@@ -28,13 +28,9 @@ def conformal(radii):
 
 
 def load_rows(root):
-    rows = sum(
-        (
-            json.loads((root / f"labels-{p}.json").read_bytes())
-            for p in ("mac", "linux")
-        ),
-        [],
-    )
+    rows = []
+    for platform in ("mac", "linux"):
+        rows.extend(json.loads((root / f"labels-{platform}.json").read_bytes()))
     rows.sort(key=lambda r: (r["seed"], r["frame"]))
     keys = {(r["seed"], r["stage"]) for r in rows}
     if (
@@ -105,24 +101,24 @@ def predict(rows, root, mode):
                 )
                 errors = np.linalg.norm(peaks - pixels[idx], axis=1)
                 scored.append(
-                    dict(
-                        index=int(idx),
-                        parent=row["parent"],
-                        stage=row["stage"],
-                        split=row["split"],
-                        posture=row["posture"],
-                        room=row["room"],
-                        model="zero" if zero else mode,
-                        held=held,
-                        matched=row["registration_matched"],
-                        wrist_matched=row["wrist_matched"],
-                        offset_mm=offset.tolist(),
-                        error_mm=float(np.linalg.norm(offset - row["offset_mm"])),
-                        pixel_errors=[
+                    {
+                        "index": int(idx),
+                        "parent": row["parent"],
+                        "stage": row["stage"],
+                        "split": row["split"],
+                        "posture": row["posture"],
+                        "room": row["room"],
+                        "model": "zero" if zero else mode,
+                        "held": held,
+                        "matched": row["registration_matched"],
+                        "wrist_matched": row["wrist_matched"],
+                        "offset_mm": offset.tolist(),
+                        "error_mm": float(np.linalg.norm(offset - row["offset_mm"])),
+                        "pixel_errors": [
                             float(e) if vis else None for e, vis in zip(errors, in_view)
                         ],
-                        readout_ms=1000 * elapsed,
-                    )
+                        "readout_ms": 1000 * elapsed,
+                    }
                 )
             cal_scores = {}
             for r in scored:
@@ -146,12 +142,12 @@ def describe(rows):
             for x in np.percentile([r[name] for r in rows], [50, 90, 95])
         ]
 
-    result = dict(
-        rows=len(rows),
-        parents=len({r["parent"] for r in rows}),
-        error_mm_p50_p90_p95=quant("error_mm"),
-        within_8mm=sum(r["error_mm"] <= 8 for r in rows),
-    )
+    result = {
+        "rows": len(rows),
+        "parents": len({r["parent"] for r in rows}),
+        "error_mm_p50_p90_p95": quant("error_mm"),
+        "within_8mm": sum(r["error_mm"] <= 8 for r in rows),
+    }
     if "radius_mm" in rows[0]:
         parents = {}
         for r in rows:
@@ -167,10 +163,10 @@ def describe(rows):
             vals = [
                 r["pixel_errors"][i] for r in rows if r["pixel_errors"][i] is not None
             ]
-            px[role] = dict(
-                visible=len(vals),
-                median_px=round(float(np.median(vals)), 3) if vals else None,
-            )
+            px[role] = {
+                "visible": len(vals),
+                "median_px": round(float(np.median(vals)), 3) if vals else None,
+            }
         result["target_pixel_error"] = px
     return result
 
@@ -180,35 +176,35 @@ def report(rows, records):
         for name, key in (("rigid", "classic_offset_mm"), ("wrist", "wrist_offset_mm")):
             if r[key] is not None:
                 records.append(
-                    dict(
-                        index=i,
-                        parent=r["parent"],
-                        stage=r["stage"],
-                        posture=r["posture"],
-                        room=r["room"],
-                        split=r["split"],
-                        model=name,
-                        matched=r["registration_matched"],
-                        wrist_matched=r["wrist_matched"],
-                        error_mm=float(
+                    {
+                        "index": i,
+                        "parent": r["parent"],
+                        "stage": r["stage"],
+                        "posture": r["posture"],
+                        "room": r["room"],
+                        "split": r["split"],
+                        "model": name,
+                        "matched": r["registration_matched"],
+                        "wrist_matched": r["wrist_matched"],
+                        "error_mm": float(
                             np.linalg.norm(np.array(r[key]) - r["offset_mm"])
                         ),
-                    )
+                    }
                 )
     results = {}
     for model in sorted({r["model"] for r in records}):
         results[model] = {}
         for split in ("train", "validation"):
             sel = [r for r in records if r["model"] == model and r["split"] == split]
-            groups = dict(
-                all=sel,
-                early=[r for r in sel if r["stage"] == "early"],
-                late=[r for r in sel if r["stage"] == "late"],
-                registered=[r for r in sel if r["matched"]],
-                unresolved_registration=[r for r in sel if not r["matched"]],
-                wrist_match=[r for r in sel if r["wrist_matched"]],
-                unresolved_wrist=[r for r in sel if not r["wrist_matched"]],
-            )
+            groups = {
+                "all": sel,
+                "early": [r for r in sel if r["stage"] == "early"],
+                "late": [r for r in sel if r["stage"] == "late"],
+                "registered": [r for r in sel if r["matched"]],
+                "unresolved_registration": [r for r in sel if not r["matched"]],
+                "wrist_match": [r for r in sel if r["wrist_matched"]],
+                "unresolved_wrist": [r for r in sel if not r["wrist_matched"]],
+            }
             for key in ("posture", "room"):
                 for val in sorted({r[key] for r in sel}):
                     groups[val] = [r for r in sel if r[key] == val]
@@ -223,13 +219,9 @@ if __name__ == "__main__":
     a = p.parse_args()
     rows = load_rows(a.root)
     if a.mode == "report":
-        records = sum(
-            [
-                json.loads(f.read_bytes())
-                for f in sorted(a.root.glob("predictions-*.json"))
-            ],
-            [],
-        )
+        records = []
+        for path in sorted(a.root.glob("predictions-*.json")):
+            records.extend(json.loads(path.read_bytes()))
         output = report(rows, records)
         path = a.root / "summary.json"
     else:

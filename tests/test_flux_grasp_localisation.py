@@ -1,14 +1,17 @@
 import unittest
+from importlib.util import find_spec
+
 import numpy as np
+
 from training.flux_grasp_localisation.frames import decision_pair
-from training.flux_grasp_localisation.head import centres, Detector
+from training.flux_grasp_localisation.head import Detector, centres
 from training.flux_grasp_localisation.score import assigned_folds, conformal
 
 
 class GraspLocalisationTests(unittest.TestCase):
     def test_first_attempt_only(self):
         calls = [
-            dict(frame=i * 6, phase=s)
+            {"frame": i * 6, "phase": s}
             for i, s in enumerate(
                 [
                     "head_approach",
@@ -30,8 +33,8 @@ class GraspLocalisationTests(unittest.TestCase):
         self.assertAlmostEqual(float(centres(5, 6)[0, 0, 0]), 640 / 12 - 0.5, places=4)
 
     def test_paired_fold_and_parent_error_radius(self):
-        rows = [dict(parent=str(i), split="train") for i in range(101)] * 2
-        folds = assigned_folds(rows + [dict(parent="val", split="validation")])
+        rows = [{"parent": str(i), "split": "train"} for i in range(101)] * 2
+        folds = assigned_folds(rows + [{"parent": "val", "split": "validation"}])
         self.assertEqual(len(folds), 101)
         self.assertEqual(folds, assigned_folds(rows[::-1]))
         self.assertEqual(conformal(range(20)), 18)
@@ -47,9 +50,7 @@ class GraspLocalisationTests(unittest.TestCase):
         head = Detector.fit(grids, np.array(coordinates))
         features = np.zeros_like(grids[0])
         features[6, 13] = 1
-        try:
-            import cv2
-        except ImportError:
+        if find_spec("cv2") is None:
             self.skipTest("OpenCV required to accumulate votes")
         _, peak = head.heat(features)
         self.assertLess(np.linalg.norm(np.asarray(peak) - centres(12, 20)[6, 13]), 5)

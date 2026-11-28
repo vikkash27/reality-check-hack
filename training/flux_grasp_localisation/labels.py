@@ -26,11 +26,12 @@ def project(env, point, role):
 
 
 def replay(folder):
+    from bolt_transport.pose import estimate
+    from vision import decode, side_target, wrist_target
+
     from data_pipeline.public_curriculum.collect import make_env, reset
     from data_pipeline.sim import engine
     from data_pipeline.sim.replay import wire_action
-    from bolt_transport.pose import estimate
-    from vision import decode, side_target, wrist_target
 
     eng = engine.load()
     if (
@@ -91,28 +92,28 @@ def replay(folder):
                         ) * np.cos(pitch)
                         rigid_xy = fit["body_xy"] + (0.04065 - 0.016) * axis
                     rows.append(
-                        dict(
-                            seed=meta["seed"],
-                            parent=meta["parent"],
-                            split=meta["split"],
-                            room=meta["room"],
-                            posture=meta["scene"]["parts"]["bolt"]["posture"],
-                            frame=step,
-                            stage="early" if step == frames[0] else "late",
-                            ee=obs.ee_pos.tolist(),
-                            quat=obs.ee_quat.tolist(),
-                            offset_mm=((target[:2] - palm) * 1000).tolist(),
+                        {
+                            "seed": meta["seed"],
+                            "parent": meta["parent"],
+                            "split": meta["split"],
+                            "room": meta["room"],
+                            "posture": meta["scene"]["parts"]["bolt"]["posture"],
+                            "frame": step,
+                            "stage": "early" if step == frames[0] else "late",
+                            "ee": obs.ee_pos.tolist(),
+                            "quat": obs.ee_quat.tolist(),
+                            "offset_mm": ((target[:2] - palm) * 1000).tolist(),
                             # Auxiliary projections of the same labelled point for spatial supervision.
-                            pixels=[project(env, target, r) for r in ROLES],
-                            registration_matched=fit is not None,
-                            wrist_matched=rgb_fit is not None,
-                            classic_offset_mm=None
+                            "pixels": [project(env, target, r) for r in ROLES],
+                            "registration_matched": fit is not None,
+                            "wrist_matched": rgb_fit is not None,
+                            "classic_offset_mm": None
                             if rigid_xy is None
                             else ((rigid_xy - palm) * 1000).tolist(),
-                            wrist_offset_mm=None
+                            "wrist_offset_mm": None
                             if rgb_fit is None
                             else ((rgb_fit[0] - palm) * 1000).tolist(),
-                        )
+                        }
                     )
                 if step == frames[-1]:
                     break
