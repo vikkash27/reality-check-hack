@@ -1,0 +1,244 @@
+{
+  "split": "external_probe_only",
+  "solo": false,
+  "runtime": {
+    "engine_dir": "/Users/vikkash/Downloads/reality-check-practice/engine",
+    "bundle_published_from": "f864e36a1fd1d948222db176a43043a7e3b8db03",
+    "engine_image_id": "sha256:1d180a3cf031c755bc3b64f88d189ae85237a1baee856ac895958ffbbb96ae45",
+    "engine_uv_lock_sha256": "127c8fa9b70ff84d1aff4c0008c981c83edce80c09a38ee6774e608cbea01e2a",
+    "mujoco": "4.0.1",
+    "numpy": "2.4.6",
+    "python": "3.11.15",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "mujoco_gl": "cgl"
+  },
+  "matching_reset": {
+    "initial_current_sha256": true,
+    "initial_proprio": true,
+    "initial_state_hash": true
+  },
+  "goals_differ": {
+    "wrist": true,
+    "left": true,
+    "right": true
+  },
+  "paired_run_source_sha256": "42a3a267dbda9385bcb4c88893c3024a72b6feb7738d613e1ce366ddf69c8aa0",
+  "runs": [
+    {
+      "seed": 93100,
+      "instruction": "Place the bolt in the tray.",
+      "steps": 1200,
+      "success": false,
+      "score": 0.0,
+      "quality": 0.0,
+      "policy_s": 0.1483,
+      "action_sha256": "0112882eab3b70050b53437b9f1bdd2b4376e4089689cb727b7a5bd320fa007b",
+      "initial_state_hash": "167f366009882c00631a78a08b7cb9e87d04897d40a528b3d3da922a44004271",
+      "first_met_at_chunk_end": {},
+      "final": {
+        "goals": {
+          "bolt": {
+            "met": false,
+            "pose_ok": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.36225,
+            "quality": 0.0
+          }
+        },
+        "violations": []
+      },
+      "stage_trace": [
+        [
+          0,
+          "approach"
+        ],
+        [
+          126,
+          "descend"
+        ],
+        [
+          150,
+          "close"
+        ],
+        [
+          174,
+          "lift"
+        ],
+        [
+          204,
+          "transfer"
+        ],
+        [
+          282,
+          "lower"
+        ],
+        [
+          306,
+          "release"
+        ],
+        [
+          324,
+          "retreat"
+        ],
+        [
+          348,
+          "finished"
+        ]
+      ],
+      "target": "bolt",
+      "decoy": "washer",
+      "start_xyz_m": [
+        0.7083692900196974,
+        -0.2805045603486764,
+        0.017595071370466817
+      ],
+      "initial_current_sha256": {
+        "wrist": "b4169714ecacfa955929c9aac2d31547e0e5345eb26ce2afb95dca630cba202c",
+        "left": "d6a7592a37ae0b82fe852c7185cbafcb7e18378cdc1593f78b32f9f80352bf47",
+        "right": "f0a316add8fb83e97caced151747b7dfea366b21eb220431bb4173da0be5407a"
+      },
+      "goal_sha256": {
+        "wrist": "529fec3069daae3bdafe81128b3c22266cadfe8ad10ccc1b58e7ab13a62cdd77",
+        "left": "8ee5ad51ff5e497cf32a107af01d01130da15caee8fcb5e83158c850dce6f3dc",
+        "right": "467999df4d9bd16b79effab3077ae7891158e06465f7326dc2cd3819257aee9d"
+      },
+      "initial_proprio": {
+        "joint_pos": [
+          -2.9320279878138145,
+          -1.2789594204432009,
+          -2.0761594414730618,
+          -1.3655259247614349,
+          1.5704740055981032,
+          0.6151733069579489
+        ],
+        "joint_vel": [
+          4.5663346062648853e-07,
+          4.05467657749281e-06,
+          1.5701697281967633e-05,
+          6.805549742426559e-06,
+          1.1893476575208689e-07,
+          -3.045910064747028e-09
+        ],
+        "gripper": 0.9967845165201435,
+        "ee_pos": [
+          0.5253923983081917,
+          -0.06638272943044018,
+          0.3974465777057528
+        ],
+        "ee_quat": [
+          -0.003997409131984875,
+          0.006454014603195057,
+          0.9999706396870081,
+          -0.001042199447949905
+        ]
+      },
+      "image": "bolt.jpg",
+      "final_xyz_m": {
+        "bolt": [
+          0.70745188805159,
+          -0.28078838749983076,
+          0.01759612137815881
+        ],
+        "washer": [
+          0.5199997313182487,
+          -0.25999962782132313,
+          0.001996157393567018
+        ]
+      }
+    },
+    {
+      "seed": 93100,
+      "instruction": "Place the washer in the tray.",
+      "steps": 1200,
+      "success": false,
+      "score": 0.0,
+      "quality": 0.0,
+      "policy_s": 0.0214,
+      "action_sha256": "d6e46a1135ffd8aa60d56296bbd02e097c6c64116c33da35f9a1034d735e4a9d",
+      "initial_state_hash": "167f366009882c00631a78a08b7cb9e87d04897d40a528b3d3da922a44004271",
+      "first_met_at_chunk_end": {},
+      "final": {
+        "goals": {
+          "washer": {
+            "met": false,
+            "pose_ok": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.31028,
+            "quality": 0.0
+          }
+        },
+        "violations": []
+      },
+      "stage_trace": [
+        [
+          0,
+          "missing"
+        ]
+      ],
+      "target": "washer",
+      "decoy": "bolt",
+      "start_xyz_m": [
+        0.5199997313196021,
+        -0.25999962783248837,
+        0.001995904050919635
+      ],
+      "initial_current_sha256": {
+        "wrist": "b4169714ecacfa955929c9aac2d31547e0e5345eb26ce2afb95dca630cba202c",
+        "left": "d6a7592a37ae0b82fe852c7185cbafcb7e18378cdc1593f78b32f9f80352bf47",
+        "right": "f0a316add8fb83e97caced151747b7dfea366b21eb220431bb4173da0be5407a"
+      },
+      "goal_sha256": {
+        "wrist": "87985f2d09104c7eb4d2deff46aede8794bab7170313bc9f8f98ec4fc87b0f2c",
+        "left": "8c558cb90d89e3f43e951af98558718f0cee4ba72d91dca96122cec01c2e43c6",
+        "right": "bdad8aa960b45709ebd5125f6f244b99c2745f360ac0ed0c8502b17e180069f7"
+      },
+      "initial_proprio": {
+        "joint_pos": [
+          -2.9320279878138145,
+          -1.2789594204432009,
+          -2.0761594414730618,
+          -1.3655259247614349,
+          1.5704740055981032,
+          0.6151733069579489
+        ],
+        "joint_vel": [
+          4.5663346062648853e-07,
+          4.05467657749281e-06,
+          1.5701697281967633e-05,
+          6.805549742426559e-06,
+          1.1893476575208689e-07,
+          -3.045910064747028e-09
+        ],
+        "gripper": 0.9967845165201435,
+        "ee_pos": [
+          0.5253923983081917,
+          -0.06638272943044018,
+          0.3974465777057528
+        ],
+        "ee_quat": [
+          -0.003997409131984875,
+          0.006454014603195057,
+          0.9999706396870081,
+          -0.001042199447949905
+        ]
+      },
+      "image": "washer.jpg",
+      "final_xyz_m": {
+        "bolt": [
+          0.7074518880542813,
+          -0.28078838750858337,
+          0.017596121378158844
+        ],
+        "washer": [
+          0.5199997313202834,
+          -0.25999962782982206,
+          0.0019961573935666278
+        ]
+      }
+    }
+  ]
+}

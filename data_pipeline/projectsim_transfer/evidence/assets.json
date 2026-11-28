@@ -1,0 +1,182 @@
+{
+  "revision": "827f45cdffe63ae699351fdba58c50de73e4d40a",
+  "sha256": {
+    "catalog.json": "701b943a5e741965f710f189f9c09f456b49ae8e3aeba67fedcd3c3a0c62e1fe",
+    "packages/bolt_iso4017_m27x3_l80_aluminum/simready_usd/bolt_iso4017_m27x3_l80_aluminum.json": "f982b01783361ce5b5789a5c1b3b395ae6faf1934b7732eb265f8a5735c64786",
+    "packages/bolt_iso4017_m27x3_l80_aluminum/simready_usd/bolt_iso4017_m27x3_l80_aluminum.usd": "325a02b2181ed33ef704bcc20e806f1ece84bc3c3bc33beb1f5d1e609ab06b90",
+    "packages/bolt_iso4017_m27x3_l80_aluminum/simready_usd/geometry/bolt_iso4017_m27x3_l80.usdc": "3979ea718afb801f4687dbf43d1a1375d2ab88f3d18165cf4c7e06cdc9843715",
+    "packages/bolt_iso4017_m27x3_l80_aluminum/simready_usd/materials/aluminum.usda": "51264ce51921c3190916b7fbdbbcaceee858773dffcbc33bddb9e4b555f0eb51",
+    "packages/washer_iso7089_m30_brass/simready_usd/washer_iso7089_m30_brass.json": "a0ca67d01ddb74049b8c359f548032622acf82254f48147f7077ba44a54ffee8",
+    "packages/washer_iso7089_m30_brass/simready_usd/washer_iso7089_m30_brass.usd": "585bf2b5608ec97fcce80be088d7a4d2d5a1c7d24e4552696c3e906ad5f65835",
+    "packages/washer_iso7089_m30_brass/simready_usd/geometry/washer_iso7089_m30.usdc": "104f117c82d772e9946517e78f6655395331bd1404bd99e22b72f0da37bfbd90",
+    "packages/washer_iso7089_m30_brass/simready_usd/materials/brass.usda": "4e4fc9696713d4a1171169ade90d1e9325a5f33704b6c74be0cdefc370774419"
+  },
+  "parts": [
+    {
+      "key": "bolt_iso4017_m27x3_l80_aluminum",
+      "unit_scale_m": 1.0,
+      "bounds_source_m": [
+        [
+          -0.023671362549066544,
+          -0.020500505343079567,
+          -0.08000015467405319
+        ],
+        [
+          0.023671362549066544,
+          0.02050045132637024,
+          0.017000306397676468
+        ]
+      ],
+      "source_center_m": [
+        0.0,
+        -2.7008354663848877e-08,
+        -0.03149992413818836
+      ],
+      "body_rotation": [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "vertices": 10513,
+      "triangles": 21022,
+      "obj_sha256": "980f44efe7b63ae5e26efc742dd894cd016a1b1a9a7d9b8f2a6b125a3b5e2cd2",
+      "sidecar": {
+        "part": {
+          "diameter_mm": 27,
+          "key": "(M27)",
+          "pitch_mm": 3.0,
+          "hand": "right",
+          "kind": "bolt",
+          "standard": "ISO4017",
+          "length_mm": 80,
+          "height_mm": 97.0,
+          "flats_mm": 41.0,
+          "stem": "bolt_ISO4017_M27x3_L80",
+          "source": "https://github.com/shaise/FreeCAD_FastenersWB/blob/375a73d9706a30072c132fb061e7636e8ed99f82/FsData/iso4017head.csv"
+        },
+        "material": "aluminum",
+        "grade": "6061-T6",
+        "library_preset": "aluminium",
+        "density_kg_m3": 2700,
+        "contact_reference": "Dry contact on steel, estimated from SimReady class metal_aluminum",
+        "static_friction": 0.45,
+        "sliding_friction": 0.35,
+        "restitution": 0.25,
+        "volume_m3": 6.430042232652301e-05,
+        "mass_kg": 0.17361114028161215,
+        "center_of_mass_m": [
+          -7.339128441014876e-06,
+          4.963259619721204e-07,
+          -0.02125760350881922
+        ],
+        "principal_inertia_kg_m2": [
+          2.397215845458542e-05,
+          0.00016616874154123205,
+          0.00016617200491194227
+        ],
+        "principal_axes_wxyz": [
+          0.14606882712688188,
+          -0.6918431682288092,
+          -0.14616646632123925,
+          -0.6918470151992151
+        ],
+        "fasteners_wb_revision": "375a73d9706a30072c132fb061e7636e8ed99f82",
+        "collision_use": "rigid handling and clearance; cosmetic threads"
+      }
+    },
+    {
+      "key": "washer_iso7089_m30_brass",
+      "unit_scale_m": 1.0,
+      "bounds_source_m": [
+        [
+          -0.02800000086426735,
+          -0.027991296723484993,
+          0.0
+        ],
+        [
+          0.02800000086426735,
+          0.027991296723484993,
+          0.004000000189989805
+        ]
+      ],
+      "source_center_m": [
+        0.0,
+        0.0,
+        0.0020000000949949026
+      ],
+      "body_rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "vertices": 504,
+      "triangles": 1008,
+      "obj_sha256": "c245fe05d59e93b63306e64a5645d575ae5ea4bbb5ab08185b2f3fbd44bb7775",
+      "sidecar": {
+        "part": {
+          "diameter_mm": 30,
+          "key": "M30",
+          "kind": "washer",
+          "standard": "ISO7089",
+          "bore_mm": 31.0,
+          "outside_mm": 56.0,
+          "height_mm": 4.0,
+          "stem": "washer_ISO7089_M30",
+          "source": "https://github.com/shaise/FreeCAD_FastenersWB/blob/375a73d9706a30072c132fb061e7636e8ed99f82/FsData/iso7089def.csv"
+        },
+        "material": "brass",
+        "grade": "C36000",
+        "library_preset": "brass",
+        "density_kg_m3": 8500,
+        "contact_reference": "Dry contact on steel, estimated from SimReady class metal_copper",
+        "static_friction": 0.5,
+        "sliding_friction": 0.4,
+        "restitution": 0.25,
+        "volume_m3": 6.830132412785727e-06,
+        "mass_kg": 0.058056125508678676,
+        "center_of_mass_m": [
+          -7.821529364112928e-20,
+          -1.386192618452312e-18,
+          0.0020000000000000026
+        ],
+        "principal_inertia_kg_m2": [
+          1.4937244685872029e-05,
+          1.4937245069412584e-05,
+          2.9719673420594788e-05
+        ],
+        "principal_axes_wxyz": [
+          1.0,
+          2.135656158312873e-17,
+          0.0,
+          0.0
+        ],
+        "fasteners_wb_revision": "375a73d9706a30072c132fb061e7636e8ed99f82",
+        "collision_use": "rigid handling and clearance; cosmetic threads"
+      }
+    }
+  ]
+}
