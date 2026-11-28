@@ -1,0 +1,28 @@
+{
+  "gr00t": {
+    "model": "nvidia/GR00T-N1.7-3B",
+    "sha": "373d34e2723d928870157d07dc216a19a624b5bb",
+    "gated": false,
+    "card_license": "nvidia-open-model-license",
+    "license_file_sha256": "5e434ef2817a53e71d0c65c409ee3db0c4d1333f4e49589ec4fd4cf9dd9f44b4"
+  },
+  "upstream_source": {
+    "repository": "https://github.com/NVIDIA/Isaac-GR00T",
+    "sha": "708617f5716c63fc0a327391492ea2b91977ae90",
+    "license": "Apache-2.0"
+  },
+  "cosmos_dependency": {
+    "model": "nvidia/Cosmos-Reason2-2B",
+    "sha": "9ce19a195e423419c349abfc86fd07178b230561",
+    "gated": "auto",
+    "normal_authenticated_fetch": "Access denied. This repository requires approval.",
+    "asset_status": "not downloaded"
+  },
+  "public_processor": {
+    "model": "Qwen/Qwen3-VL-2B-Instruct",
+    "sha": "89644892e4d85e24eaac8bacfd4f463576704203",
+    "gated": false,
+    "license": "apache-2.0",
+    "adapter_status": "Public Qwen config and processor; no Qwen weights loaded"
+  }
+}

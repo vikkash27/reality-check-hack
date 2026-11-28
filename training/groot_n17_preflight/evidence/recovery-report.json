@@ -1,0 +1,54 @@
+{
+  "model_load_s": 11.568446386000002,
+  "inference": [
+    {
+      "case": "cold",
+      "seconds": 10.217553539999997,
+      "shape": [
+        1,
+        40,
+        132
+      ],
+      "finite": true,
+      "min": -3.84375,
+      "max": 3.9375
+    },
+    {
+      "case": "warm",
+      "seconds": 0.05150132800000051,
+      "shape": [
+        1,
+        40,
+        132
+      ],
+      "finite": true,
+      "min": -3.84375,
+      "max": 3.9375
+    },
+    {
+      "case": "goal_swap",
+      "seconds": 0.05491715900000571,
+      "shape": [
+        1,
+        40,
+        132
+      ],
+      "finite": true,
+      "min": -3.84375,
+      "max": 3.9375
+    }
+  ],
+  "repeat_identical": true,
+  "goal_swap_l2": 0.14601652324199677,
+  "update": {
+    "loss": 1.3324040174484253,
+    "changed_values": 7,
+    "l2": 0.000415404443629086,
+    "seconds": 0.3821375849999953
+  },
+  "trained_parameter": "action_head.action_decoder.layer2.b",
+  "trainable_parameter_count": 4224,
+  "peak_cuda_bytes": 16459366912,
+  "peak_host_kib": 10726952,
+  "semantic_status": "Custom UR12e slot adapter and public Qwen processor uncalibrated; no robot execution"
+}
