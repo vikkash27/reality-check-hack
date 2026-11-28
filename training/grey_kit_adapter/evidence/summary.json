@@ -1,0 +1,195 @@
+{
+  "sizes": {
+    "2": 8,
+    "10": 35,
+    "31": 112
+  },
+  "validation_parents": 12,
+  "validation_windows": 44,
+  "moving_windows": 44,
+  "moving_parents": 12,
+  "large_vs_small_moving_parent_mae_deltas": {
+    "bolt_and_nut_to_fixture:861500": 0.004620986990630627,
+    "bolt_and_nut_to_fixture:861503": -0.007532178424298763,
+    "bolt_and_nut_to_fixture:861513": -0.0033504310995340347,
+    "bolt_and_nut_to_fixture:861515": -0.006453445414081216,
+    "bolt_and_nut_to_fixture:861516": -0.0024791741743683815,
+    "bolt_to_tray:861403": -0.00999088166281581,
+    "bolt_to_tray:861408": -0.0077672842890024185,
+    "bolt_to_tray:861409": -0.006762251257896423,
+    "bolt_to_tray:861415": -0.005579025484621525,
+    "lab_nut_sort:861601": -0.007487844675779343,
+    "lab_nut_sort:861606": -0.006292149890214205,
+    "lab_nut_sort:861608": -0.004710201174020767
+  },
+  "large_better_parents": 11,
+  "offline": {
+    "flux2": {
+      "mae": 0.012135368073359132,
+      "moving_mae": 0.012135368073359132,
+      "moving_cos": 0.2520684401194255
+    },
+    "flux2_shuffled": {
+      "mae": 0.011663872360562285,
+      "moving_mae": 0.011663872360562285,
+      "moving_cos": 0.27511171748240787
+    },
+    "state2": {
+      "mae": 0.011499394371639937,
+      "moving_mae": 0.011499394371639937,
+      "moving_cos": 0.41687677924831706
+    },
+    "flux10": {
+      "mae": 0.007900064966330925,
+      "moving_mae": 0.007900064966330925,
+      "moving_cos": 0.6676606436570486
+    },
+    "flux10_shuffled": {
+      "mae": 0.007973226951435208,
+      "moving_mae": 0.007973226951435208,
+      "moving_cos": 0.4726948142051697
+    },
+    "state10": {
+      "mae": 0.0035845702417039624,
+      "moving_mae": 0.0035845702417039624,
+      "moving_cos": 0.9142348567644755
+    },
+    "flux31": {
+      "mae": 0.006820044693692277,
+      "moving_mae": 0.006820044693692277,
+      "moving_cos": 0.693135085205237
+    },
+    "flux31_shuffled": {
+      "mae": 0.007823268747112403,
+      "moving_mae": 0.007823268747112403,
+      "moving_cos": 0.5707908508678278
+    },
+    "state31": {
+      "mae": 0.003650320189384123,
+      "moving_mae": 0.003650320189384123,
+      "moving_cos": 0.9123193174600601
+    },
+    "hold": {
+      "mae": 0.011849681536356607,
+      "moving_mae": 0.011849681536356607,
+      "moving_cos": 0.0
+    }
+  },
+  "matched": {
+    "bolt_to_tray:861408": {
+      "classical": {
+        "success": true,
+        "score": 102.61213140412883,
+        "steps": 177,
+        "stop": null,
+        "first_close": 60,
+        "first_contact": 68,
+        "policy_s": 0.17935635599999955
+      },
+      "flux31": {
+        "success": true,
+        "score": 100.77766999316952,
+        "steps": 201,
+        "stop": null,
+        "first_close": 84,
+        "first_contact": 92,
+        "policy_s": 0.939453558000011
+      },
+      "flux2": {
+        "success": true,
+        "score": 100.35331732996556,
+        "steps": 207,
+        "stop": null,
+        "first_close": 90,
+        "first_contact": 98,
+        "policy_s": 0.9598932549999688
+      }
+    },
+    "bolt_and_nut_to_fixture:861500": {
+      "classical": {
+        "success": true,
+        "score": 75.66570884747848,
+        "steps": 676,
+        "stop": null,
+        "first_close": 114,
+        "first_contact": 120,
+        "policy_s": 0.4932876499999992
+      },
+      "flux31": {
+        "success": true,
+        "score": 75.38571821785756,
+        "steps": 706,
+        "stop": null,
+        "first_close": 144,
+        "first_contact": 150,
+        "policy_s": 1.231174263000085
+      },
+      "flux2": {
+        "success": true,
+        "score": 75.55581241212053,
+        "steps": 688,
+        "stop": null,
+        "first_close": 126,
+        "first_contact": 132,
+        "policy_s": 1.1587251239999858
+      }
+    },
+    "bolt_to_tray:861403": {
+      "classical": {
+        "success": false,
+        "score": 3.881337110013645,
+        "steps": 1200,
+        "stop": null,
+        "first_close": 72,
+        "first_contact": 74,
+        "policy_s": 0.28388544899993917
+      },
+      "flux31": {
+        "success": false,
+        "score": 3.882255584824727,
+        "steps": 1200,
+        "stop": null,
+        "first_close": 78,
+        "first_contact": 80,
+        "policy_s": 0.9619246379999851
+      },
+      "flux2": {
+        "success": false,
+        "score": 3.8215437252019466,
+        "steps": 1200,
+        "stop": null,
+        "first_close": 90,
+        "first_contact": 92,
+        "policy_s": 1.0047650229998908
+      }
+    }
+  },
+  "physical": {
+    "classical": {
+      "completed": 2,
+      "cases": 3,
+      "mean_score": 60.71972578720699,
+      "max_policy_s": 0.4932876499999992
+    },
+    "flux2": {
+      "completed": 2,
+      "cases": 3,
+      "mean_score": 59.91022448909602,
+      "max_policy_s": 1.1587251239999858
+    },
+    "flux31": {
+      "completed": 2,
+      "cases": 3,
+      "mean_score": 60.01521459861727,
+      "max_policy_s": 1.231174263000085
+    }
+  },
+  "gates": {
+    "complete": true,
+    "selftest": true,
+    "moving_mae": false,
+    "physical": false,
+    "stops": true
+  },
+  "advance": false
+}
