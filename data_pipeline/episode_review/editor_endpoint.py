@@ -21,6 +21,15 @@ image = modal.Image.debian_slim(python_version="3.12").pip_install(
     "numpy",
     "opencv-python-headless",
 )
+# Modal reimports the declarations inside the image. Preserve reference names so
+# the local and remote function dependency lists have the same length.
+references = {
+    key: os.environ[key]
+    for key in ("RC_ENCORD_MODAL_SECRET", "RC_ENCORD_SDK_MODAL_SECRET")
+    if os.environ.get(key)
+}
+if references:
+    image = image.env(references)
 for name in (
     "data_pipeline/episode_review/encord.py",
     "data_pipeline/episode_review/store.py",
