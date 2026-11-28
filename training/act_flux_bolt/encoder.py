@@ -1,9 +1,9 @@
 import io
 
 import numpy as np
-from PIL import Image
 import torch
 from native_flux_reference import Encoder
+from PIL import Image
 
 
 class SpatialEncoder(Encoder):

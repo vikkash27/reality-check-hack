@@ -6,7 +6,9 @@ from pathlib import Path
 
 import numpy as np
 import torch
+
 from training.act_bolt.model import sha
+
 from .encoder import SpatialEncoder
 from .spec import BASE, DATA, ROLES, RUN
 
@@ -76,15 +78,15 @@ def prepare():
             )
     if rows != {"train": 3942, "validation": 161}:
         raise ValueError("Window totals differ")
-    record = dict(
-        source=DATA,
-        base=BASE,
-        files=sums,
-        rows=rows,
-        seconds=time.monotonic() - start,
-        gpu=torch.cuda.get_device_name(),
-        peak_bytes=torch.cuda.max_memory_allocated(),
-    )
+    record = {
+        "source": DATA,
+        "base": BASE,
+        "files": sums,
+        "rows": rows,
+        "seconds": time.monotonic() - start,
+        "gpu": torch.cuda.get_device_name(),
+        "peak_bytes": torch.cuda.max_memory_allocated(),
+    }
     (cache / "complete.json").write_text(json.dumps(record, indent=2))
 
 

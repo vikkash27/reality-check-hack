@@ -10,6 +10,7 @@ import time
 from pathlib import Path
 
 import modal
+
 from .spec import GUARD, NATIVE, PLAIN
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -78,11 +79,11 @@ def stage(folder, native_source, bundle):
     shutil.copytree(ROOT / "scripts/sample_obs", folder / "scripts/sample_obs")
     (folder / "manifest.json").write_text(
         json.dumps(
-            dict(
-                schema_version=3,
-                contract="v0",
-                entry_point="training.act_flux_bolt.participant:Participant",
-            )
+            {
+                "schema_version": 3,
+                "contract": "v0",
+                "entry_point": "training.act_flux_bolt.participant:Participant",
+            }
         )
     )
 
@@ -126,15 +127,15 @@ def launch(args):
                 "PYTHONDONTWRITEBYTECODE": "1",
             },
         )
-        receipt = dict(
-            app=app.app_id,
-            sandbox=sb.object_id,
-            image=IMAGE,
-            modal_image=image.object_id,
-            code=code,
-            stage=args.stage,
-            started=time.time(),
-        )
+        receipt = {
+            "app": app.app_id,
+            "sandbox": sb.object_id,
+            "image": IMAGE,
+            "modal_image": image.object_id,
+            "code": code,
+            "stage": args.stage,
+            "started": time.time(),
+        }
         (evidence / "launch.json").write_text(json.dumps(receipt, indent=2))
         print(receipt, flush=True)
         for line in sb.stdout:
