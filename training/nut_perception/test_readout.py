@@ -1,4 +1,3 @@
-import hashlib
 import unittest
 
 import numpy as np
