@@ -10,8 +10,12 @@ import shutil
 import sys
 import time
 
-root=Path("/scratch")
-root.mkdir(exist_ok=True)
+root=Path(sys.argv[3]) if len(sys.argv)>3 else Path("/scratch")
+root.mkdir(parents=True,exist_ok=True)
+if len(sys.argv)>3:
+    cache=root/"cuda-cache"
+    cache.mkdir()
+    os.environ["CUDA_CACHE_PATH"]=str(cache)
 egl=root/"egl.json"
 egl.write_text(json.dumps({"file_format_version":"1.0.0","ICD":{"library_path":"libEGL_nvidia.so.0"}}))
 os.environ.update(MUJOCO_GL="egl",PYOPENGL_PLATFORM="egl",RC_RENDER_OFFSAMPLES="0",
