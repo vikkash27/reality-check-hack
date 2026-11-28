@@ -67,3 +67,9 @@ RC_SAFETY_STOP=enforce RC_ENGINE_DIR=/path/to/contestant-pack/engine python -m d
 ```
 
 The replay checks every measured state, applied increment, gripper command, physics hash, terminal outcome and fresh encoded JPEG against the exported reference parent.
+
+## Verified handoff
+
+DEX-12 data owner, Teammate 3 simulation/data, core lane. The starting integration commit was `75ad4f5`. Revision `2fd00a2` contains the source used for the publication. The private image reader checked all 218 file hashes and compared 210 first/last windows across all 105 parents, including six decoded camera tensors, state, and eight successive action labels. A three-camera ACT training forward pass consumed the batch and returned a finite loss. The reference simulator replay matched all 249 physics hashes and applied actions and reproduced every fresh JPEG byte. No policies were trained or scored in this data task. [LeRobot and ACT readback](evidence/readback.json) · [Simulator replay](evidence/replay.json) · [CPU metering](evidence/compute.json)
+
+`make check` under the pinned engine environment ran 294 tests with 16 skips. The training owner can use this immutable release for model fitting and the four development parents for validation.

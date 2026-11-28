@@ -39,3 +39,38 @@ class ExportTests(unittest.TestCase):
 
         calls = np.array([0, 4, 10, 14])
         np.testing.assert_array_equal(starts(calls, 18, 8), [0, 4, 10])
+
+
+class ReleaseTests(unittest.TestCase):
+    def test_content_address_and_disjoint_parents(self):
+        import hashlib
+        import json
+        from pathlib import Path
+
+        manifest = (
+            Path(__file__).resolve().parents[1]
+            / "data_pipeline/act_bolt/evidence/manifest.json"
+        )
+        content = manifest.read_bytes()
+        self.assertEqual(
+            hashlib.sha256(content).hexdigest(),
+            "328b1e53fc911c77afd38cdc4b3d067e8ea899b7f8ef49f7e287db4f2b49d4f3",
+        )
+        release = json.loads(content)
+        parents = release["parents"]
+        for key in ("parent", "seed", "initial_hash", "trajectory_sha256"):
+            self.assertEqual(len({ep[key] for ep in parents}), 105)
+        self.assertEqual(
+            {k: len(v) for k, v in release["splits"].items()},
+            {"train": 101, "validation": 4},
+        )
+        self.assertEqual(
+            release["cross_split_identical_jpeg_counts"], {"current": 0, "goal": 0}
+        )
+        self.assertEqual(
+            release["files"]["lerobot/train/meta/stats.json"],
+            release["files"]["lerobot/validation/meta/stats.json"],
+        )
+        for ep in parents:
+            self.assertIn(ep["seed"], release["splits"][ep["split"]])
+            self.assertEqual(release["files"][ep["raw"]], ep["raw_sha256"])
