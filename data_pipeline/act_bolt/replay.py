@@ -1,0 +1,65 @@
+"""Independently replay one selected frozen parent with its original collector environment."""
+
+import argparse
+import base64
+import io
+import json
+from pathlib import Path
+import tarfile
+
+import numpy as np
+
+from .raw import ROLES, digest, require
+
+
+def replay(source, raw_tar):
+    from data_pipeline.scale_public.protocol import stock
+    from data_pipeline.sim.replay import wire_action
+
+    mod = stock()
+    eng, _ = mod.runtime()
+    meta = json.loads((source / "episode.json").read_text())
+    env = mod.make_env(eng, meta)
+    try:
+        env.render = True
+        obs = mod.reset(env, meta)
+        require(env.state_hash() == meta["initial_hash"], "Reset diverged")
+        with np.load(source / "trajectory.npz", allow_pickle=False) as journal, tarfile.open(raw_tar) as tar:
+            with np.load(io.BytesIO(tar.extractfile("trajectory.npz").read())) as data:
+                calls = set(data["call_step"].tolist())
+                np.testing.assert_array_equal(data["phase"], [c["phase"] for c in meta["calls"]])
+                jpeg_count = 0
+                for step, row in enumerate(journal["requested"]):
+                    measured = [*obs.joint_pos, obs.gripper]
+                    np.testing.assert_array_equal(measured, journal["state"][step])
+                    np.testing.assert_array_equal(np.float32(measured), data["state"][step])
+                    if step in calls:
+                        packet = eng.schema.encode_obs(env.spec, step, obs, 90)
+                        for role in ROLES:
+                            require(base64.b64decode(packet["images"][role]) == tar.extractfile(f"{step}-{role}.jpg").read(), "Current JPEG divergence")
+                            require(base64.b64decode(packet["goal"][role]) == tar.extractfile(f"goal-{role}.jpg").read(), "Goal JPEG divergence")
+                            jpeg_count += 1
+                    (act,) = eng.schema.parse_action(wire_action(row))
+                    before = env.target.copy()
+                    env.render = (step + 1) in calls or step == meta["steps"] - 1
+                    result = env.step(act)
+                    applied = np.r_[env.target - before, act.gripper]
+                    np.testing.assert_array_equal(applied, journal["action"][step])
+                    np.testing.assert_array_equal(applied.astype("float32"), data["action"][step])
+                    require(env.state_hash() == journal["hashes"][step], "Physics divergence")
+                    require(result.done == (step + 1 == meta["steps"]), "Terminal mismatch")
+                    obs = result.obs
+        require(result.success and result.score == meta["score"] and not env.protective_stop, "Outcome diverged")
+        return dict(seed=meta["seed"], steps=meta["steps"], calls=len(calls), current_jpegs=jpeg_count,
+                    goals=3, trajectory_sha256=digest((source / "trajectory.npz").read_bytes()),
+                    final_state_hash=env.state_hash(), score=float(result.score))
+    finally:
+        env.close()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path)
+    parser.add_argument("raw_tar", type=Path)
+    args = parser.parse_args()
+    print(json.dumps(replay(args.source, args.raw_tar)))
