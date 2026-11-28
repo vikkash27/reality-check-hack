@@ -1,0 +1,1467 @@
+{
+  "task": "WAS-99",
+  "base_commit": "ad4bc7f720c2ff439be5422057dfddc02774d215",
+  "purpose": "Privileged passive fit diagnostics. Zero policy attempts and zero training labels.",
+  "provenance": {
+    "bundle_published_from": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+    "engine_image_id": "sha256:099424b5ca365e5f197f37301ebe0935b0f8a232a02c7ec01eb13351a9b43d17",
+    "engine_uv_lock_sha256": "127c8fa9b70ff84d1aff4c0008c981c83edce80c09a38ee6774e608cbea01e2a",
+    "mujoco": "4.0.1",
+    "numpy": "2.4.6",
+    "python": "3.12.13",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "mujoco_gl": "cgl"
+  },
+  "engine_tree_sha256": "ca154939daf7f9841adffde639f1cafae994fe7a9436fc07d19b83db13d8202b",
+  "source_files": {
+    "rc_engine/assets/fasteners/manifest.json": "cdb48a9481a2f98987830fb924e753708b259a97521ee1e995b461c01996b4db",
+    "rc_engine/assets/fixture/fixture_v3.json": "14e668507c68a6ae8d18ebea1c829b699db37c90c32d09b12749ec8e22b3da65",
+    "rc_engine/assets/tasks/bolt_to_tray.json": "af801371214d176e4479d105e781e424f59ba02dabdc89e7099e2d9977fc5e35",
+    "rc_engine/tasks/tabletop.py": "b5918ec7241f84ee1de0040b4545984ee46cc8664e31ae70bb84c11bca735231"
+  },
+  "stock_target": {
+    "kit_id": "washer_m33",
+    "mesh": "washer_m33.obj",
+    "mesh_sha256": "14609b70108d134854dd2a807d614d9e1f36e351c2fae0c103e81701323777c8",
+    "standard": "DIN 125-A",
+    "nominal_od_bore_thickness_mm": [
+      60.0,
+      34.0,
+      5.0
+    ],
+    "mesh_vertex_od_bore_thickness_mm": [
+      60.00098375860182,
+      33.99894874845398,
+      5.0
+    ],
+    "xyz_span_mm": [
+      60.0,
+      59.982,
+      5.0
+    ],
+    "vertex_count": 504
+  },
+  "clutter_cad": [
+    {
+      "kit_id": "washer_m12",
+      "mesh": "washer_m12.obj",
+      "mesh_sha256": "0b0a1b93c119d3c5abf766111bfe972ba73137eff592587f5de6d70fb0a7c452",
+      "standard": "ISO 7089",
+      "nominal_od_bore_thickness_mm": [
+        24.0,
+        13.000000000000002,
+        2.5
+      ],
+      "mesh_vertex_od_bore_thickness_mm": [
+        24.001072642696617,
+        12.998990268478549,
+        2.5
+      ],
+      "xyz_span_mm": [
+        24.0,
+        23.992,
+        2.5
+      ],
+      "vertex_count": 504
+    },
+    {
+      "kit_id": "washer_m16",
+      "mesh": "washer_m16.obj",
+      "mesh_sha256": "03fee0ecf02d94956837ce8a5f2e2c0bb1fdb311892ff5114efe5791a5b15b38",
+      "standard": "ISO 7089",
+      "nominal_od_bore_thickness_mm": [
+        30.0,
+        17.0,
+        3.0
+      ],
+      "mesh_vertex_od_bore_thickness_mm": [
+        30.000915719357636,
+        16.99891396530967,
+        3.0
+      ],
+      "xyz_span_mm": [
+        30.0,
+        29.99,
+        3.0
+      ],
+      "vertex_count": 504
+    },
+    {
+      "kit_id": "washer_m20",
+      "mesh": "washer_m20.obj",
+      "mesh_sha256": "09ca586893a1167a4526bfb1ad4c91e15cf959296c5108409ed4b00b32b05afa",
+      "standard": "ISO 7089",
+      "nominal_od_bore_thickness_mm": [
+        37.0,
+        21.0,
+        3.0
+      ],
+      "mesh_vertex_od_bore_thickness_mm": [
+        37.0011136048633,
+        20.998938068388124,
+        3.0
+      ],
+      "xyz_span_mm": [
+        37.0,
+        36.988,
+        3.0
+      ],
+      "vertex_count": 504
+    }
+  ],
+  "public_reset_test": [
+    {
+      "seed": 13844701,
+      "reset_hash": "73f0b8a95d072be2fd35a05de0f50a12922ab57bb45fa1606eb4097559cae83e",
+      "target": "washer_m33",
+      "pose": {
+        "xyz_mm": [
+          691.4477160613586,
+          -403.7500746219686,
+          2.4959047705093966
+        ],
+        "axis_z": [
+          -5.408291357480321e-08,
+          -1.7092191138754354e-07,
+          0.9999999999999847
+        ],
+        "mass_g": 6.523640064113637
+      },
+      "contacts": [
+        "table"
+      ],
+      "goal_seat": "tray"
+    },
+    {
+      "seed": 13844703,
+      "reset_hash": "d996cdeea45f82402e2e7f0e047843a7cbd770c9f205f3eaba1944a23a1163a0",
+      "target": "washer_m33",
+      "pose": {
+        "xyz_mm": [
+          705.7643019556768,
+          -408.2671130176551,
+          2.4959047705110127
+        ],
+        "axis_z": [
+          -2.1023177152960662e-07,
+          -5.172220126230107e-07,
+          0.9999999999998442
+        ],
+        "mass_g": 6.523640064113637
+      },
+      "contacts": [
+        "table"
+      ],
+      "goal_seat": "tray"
+    },
+    {
+      "seed": 13844705,
+      "reset_hash": "dc14d6e887231c47f76342953bfe610c6872e861c1f9e2a0534b5a280fca5325",
+      "target": "washer_m33",
+      "pose": {
+        "xyz_mm": [
+          705.1628571235826,
+          -420.86031262966094,
+          2.4959047705092297
+        ],
+        "axis_z": [
+          5.240313218800661e-08,
+          -2.4979389780315136e-08,
+          0.9999999999999983
+        ],
+        "mass_g": 6.523640064113637
+      },
+      "contacts": [
+        "table"
+      ],
+      "goal_seat": "tray"
+    }
+  ],
+  "native_allowed_washer_spawn_poses": [
+    "lying"
+  ],
+  "active_stock_contact_boxes": [
+    {
+      "name": "part_washer_hit_0",
+      "position_m": [
+        0.0235,
+        0.0,
+        0.0
+      ],
+      "quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "half_size_m": [
+        0.006499999999999999,
+        0.005967371021389739,
+        0.0025
+      ],
+      "type": 6,
+      "friction": [
+        1.2,
+        0.04,
+        0.001
+      ]
+    },
+    {
+      "name": "part_washer_hit_1",
+      "position_m": [
+        0.02171116901401524,
+        0.00899306066057961,
+        0.0
+      ],
+      "quaternion_wxyz": [
+        0.9807852804032304,
+        0.0,
+        0.0,
+        0.19509032201612825
+      ],
+      "half_size_m": [
+        0.006499999999999999,
+        0.005967371021389739,
+        0.0025
+      ],
+      "type": 6,
+      "friction": [
+        1.2,
+        0.04,
+        0.001
+      ]
+    },
+    {
+      "name": "part_washer_hit_2",
+      "position_m": [
+        0.016617009357883867,
+        0.016617009357883867,
+        0.0
+      ],
+      "quaternion_wxyz": [
+        0.9238795325112867,
+        0.0,
+        0.0,
+        0.3826834323650898
+      ],
+      "half_size_m": [
+        0.006499999999999999,
+        0.005967371021389739,
+        0.0025
+      ],
+      "type": 6,
+      "friction": [
+        1.2,
+        0.04,
+        0.001
+      ]
+    },
+    {
+      "name": "part_washer_hit_3",
+      "position_m": [
+        0.00899306066057961,
+        0.02171116901401524,
+        0.0
+      ],
+      "quaternion_wxyz": [
+        0.8314696123025452,
+        0.0,
+        0.0,
+        0.5555702330196022
+      ],
+      "half_size_m": [
+        0.006499999999999999,
+        0.005967371021389739,
+        0.0025
+      ],
+      "type": 6,
+      "friction": [
+        1.2,
+        0.04,
+        0.001
+      ]
+    },
+    {
+      "name": "part_washer_hit_4",
+      "position_m": [
+        1.4389599889981401e-18,
+        0.0235,
+        0.0
+      ],
+      "quaternion_wxyz": [
+        0.7071067811865476,
+        0.0,
+        0.0,
+        0.7071067811865475
+      ],
+      "half_size_m": [
+        0.006499999999999999,
+        0.005967371021389739,
+        0.0025
+      ],
+      "type": 6,
+      "friction": [
+        1.2,
+        0.04,
+        0.001
+      ]
+    },
+    {
+      "name": "part_washer_hit_5",
+      "position_m": [
+        -0.008993060660579609,
+        0.02171116901401524,
+        0.0
+      ],
+      "quaternion_wxyz": [
+        0.5555702330196023,
+        0.0,
+        0.0,
+        0.8314696123025452
+      ],
+      "half_size_m": [
+        0.006499999999999999,
+        0.005967371021389739,
+        0.0025
+      ],
+      "type": 6,
+      "friction": [
+        1.2,
+        0.04,
+        0.001
+      ]
+    },
+    {
+      "name": "part_washer_hit_6",
+      "position_m": [
+        -0.016617009357883867,
+        0.016617009357883867,
+        0.0
+      ],
+      "quaternion_wxyz": [
+        0.38268343236508984,
+        0.0,
+        0.0,
+        0.9238795325112867
+      ],
+      "half_size_m": [
+        0.006499999999999999,
+        0.005967371021389739,
+        0.0025
+      ],
+      "type": 6,
+      "friction": [
+        1.2,
+        0.04,
+        0.001
+      ]
+    },
+    {
+      "name": "part_washer_hit_7",
+      "position_m": [
+        -0.02171116901401524,
+        0.008993060660579612,
+        0.0
+      ],
+      "quaternion_wxyz": [
+        0.19509032201612833,
+        0.0,
+        0.0,
+        0.9807852804032304
+      ],
+      "half_size_m": [
+        0.006499999999999999,
+        0.005967371021389739,
+        0.0025
+      ],
+      "type": 6,
+      "friction": [
+        1.2,
+        0.04,
+        0.001
+      ]
+    },
+    {
+      "name": "part_washer_hit_8",
+      "position_m": [
+        -0.0235,
+        2.8779199779962802e-18,
+        0.0
+      ],
+      "quaternion_wxyz": [
+        6.123233995736766e-17,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "half_size_m": [
+        0.006499999999999999,
+        0.005967371021389739,
+        0.0025
+      ],
+      "type": 6,
+      "friction": [
+        1.2,
+        0.04,
+        0.001
+      ]
+    },
+    {
+      "name": "part_washer_hit_9",
+      "position_m": [
+        -0.021711169014015243,
+        -0.008993060660579607,
+        0.0
+      ],
+      "quaternion_wxyz": [
+        -0.1950903220161282,
+        0.0,
+        0.0,
+        0.9807852804032304
+      ],
+      "half_size_m": [
+        0.006499999999999999,
+        0.005967371021389739,
+        0.0025
+      ],
+      "type": 6,
+      "friction": [
+        1.2,
+        0.04,
+        0.001
+      ]
+    },
+    {
+      "name": "part_washer_hit_10",
+      "position_m": [
+        -0.01661700935788387,
+        -0.016617009357883867,
+        0.0
+      ],
+      "quaternion_wxyz": [
+        -0.3826834323650897,
+        0.0,
+        0.0,
+        0.9238795325112867
+      ],
+      "half_size_m": [
+        0.006499999999999999,
+        0.005967371021389739,
+        0.0025
+      ],
+      "type": 6,
+      "friction": [
+        1.2,
+        0.04,
+        0.001
+      ]
+    },
+    {
+      "name": "part_washer_hit_11",
+      "position_m": [
+        -0.008993060660579623,
+        -0.021711169014015232,
+        0.0
+      ],
+      "quaternion_wxyz": [
+        -0.555570233019602,
+        0.0,
+        0.0,
+        0.8314696123025453
+      ],
+      "half_size_m": [
+        0.006499999999999999,
+        0.005967371021389739,
+        0.0025
+      ],
+      "type": 6,
+      "friction": [
+        1.2,
+        0.04,
+        0.001
+      ]
+    },
+    {
+      "name": "part_washer_hit_12",
+      "position_m": [
+        -4.31687996699442e-18,
+        -0.0235,
+        0.0
+      ],
+      "quaternion_wxyz": [
+        -0.7071067811865475,
+        0.0,
+        0.0,
+        0.7071067811865476
+      ],
+      "half_size_m": [
+        0.006499999999999999,
+        0.005967371021389739,
+        0.0025
+      ],
+      "type": 6,
+      "friction": [
+        1.2,
+        0.04,
+        0.001
+      ]
+    },
+    {
+      "name": "part_washer_hit_13",
+      "position_m": [
+        0.008993060660579616,
+        -0.021711169014015236,
+        0.0
+      ],
+      "quaternion_wxyz": [
+        -0.8314696123025453,
+        0.0,
+        0.0,
+        0.5555702330196022
+      ],
+      "half_size_m": [
+        0.006499999999999999,
+        0.005967371021389739,
+        0.0025
+      ],
+      "type": 6,
+      "friction": [
+        1.2,
+        0.04,
+        0.001
+      ]
+    },
+    {
+      "name": "part_washer_hit_14",
+      "position_m": [
+        0.016617009357883863,
+        -0.01661700935788387,
+        0.0
+      ],
+      "quaternion_wxyz": [
+        -0.9238795325112867,
+        0.0,
+        0.0,
+        0.3826834323650899
+      ],
+      "half_size_m": [
+        0.006499999999999999,
+        0.005967371021389739,
+        0.0025
+      ],
+      "type": 6,
+      "friction": [
+        1.2,
+        0.04,
+        0.001
+      ]
+    },
+    {
+      "name": "part_washer_hit_15",
+      "position_m": [
+        0.021711169014015232,
+        -0.008993060660579625,
+        0.0
+      ],
+      "quaternion_wxyz": [
+        -0.9807852804032304,
+        0.0,
+        0.0,
+        0.1950903220161286
+      ],
+      "half_size_m": [
+        0.006499999999999999,
+        0.005967371021389739,
+        0.0025
+      ],
+      "type": 6,
+      "friction": [
+        1.2,
+        0.04,
+        0.001
+      ]
+    }
+  ],
+  "native_ring_density_kg_m3": 680.0,
+  "axial_method": "Copied all 16 measured stock body-frame contact boxes into an isolated fixed-ring model. One gravity-driven cylinder on a z-only slide falls for 180ms; no lateral escape or tilt.",
+  "axial_pin_trials": [
+    {
+      "diameter_mm": 16.0,
+      "offset_x_mm": 0,
+      "pin_length_mm": 12,
+      "duration_s": 0.18000000000000013,
+      "first_contact_s": null,
+      "min_center_z_mm": -138.48055,
+      "cleared_entire_thickness": true
+    },
+    {
+      "diameter_mm": 24.0,
+      "offset_x_mm": 0,
+      "pin_length_mm": 12,
+      "duration_s": 0.18000000000000013,
+      "first_contact_s": null,
+      "min_center_z_mm": -138.48055,
+      "cleared_entire_thickness": true
+    },
+    {
+      "diameter_mm": 30.0,
+      "offset_x_mm": 0,
+      "pin_length_mm": 12,
+      "duration_s": 0.18000000000000013,
+      "first_contact_s": null,
+      "min_center_z_mm": -138.48055,
+      "cleared_entire_thickness": true
+    },
+    {
+      "diameter_mm": 33.0,
+      "offset_x_mm": 0.0,
+      "pin_length_mm": 12,
+      "duration_s": 0.18000000000000013,
+      "first_contact_s": null,
+      "min_center_z_mm": -138.48055,
+      "cleared_entire_thickness": true
+    },
+    {
+      "diameter_mm": 35.0,
+      "offset_x_mm": 0.0,
+      "pin_length_mm": 12,
+      "duration_s": 0.18000000000000013,
+      "first_contact_s": 0.04900000000000004,
+      "min_center_z_mm": 3.970858303443219,
+      "cleared_entire_thickness": false
+    },
+    {
+      "diameter_mm": 36.0,
+      "offset_x_mm": 0.0,
+      "pin_length_mm": 12,
+      "duration_s": 0.18000000000000013,
+      "first_contact_s": 0.04900000000000004,
+      "min_center_z_mm": 4.035060453547599,
+      "cleared_entire_thickness": false
+    },
+    {
+      "diameter_mm": 30.0,
+      "offset_x_mm": 2.5,
+      "pin_length_mm": 12,
+      "duration_s": 0.18000000000000013,
+      "first_contact_s": 0.04900000000000004,
+      "min_center_z_mm": 3.416301002693682,
+      "cleared_entire_thickness": false
+    }
+  ],
+  "stock_bolts": [
+    {
+      "id": "bolt_m16x50",
+      "shank_mm": 16.0,
+      "across_flats_mm": 24.0,
+      "length_under_head_mm": 50.0
+    },
+    {
+      "id": "bolt_m24x70",
+      "shank_mm": 24.0,
+      "across_flats_mm": 36.00000000000001,
+      "length_under_head_mm": 70.0
+    },
+    {
+      "id": "bolt_m30x100",
+      "shank_mm": 30.0,
+      "across_flats_mm": 46.0,
+      "length_under_head_mm": 100.0
+    }
+  ],
+  "bores": [
+    {
+      "id": "bore_m24",
+      "diameter_mm": 28.0,
+      "mouth_diameter_mm": 44.0
+    },
+    {
+      "id": "bore_m16",
+      "diameter_mm": 20.0,
+      "mouth_diameter_mm": 36.00000000000001
+    },
+    {
+      "id": "bore_m30",
+      "diameter_mm": 35.0,
+      "mouth_diameter_mm": 51.00000000000001
+    }
+  ],
+  "native_passive_score_tests": [
+    {
+      "goals": [
+        {
+          "part": "ring",
+          "seat": "tray"
+        }
+      ],
+      "bolt": null,
+      "parser_accepts": true,
+      "reset_hash": "33c6f4963104007f8cc07ce9d5f894bde78b39deff6fd668e28f8d794d510c73",
+      "native_reset_ring": {
+        "xyz_mm": [
+          664.0000008159545,
+          -371.00003832835455,
+          2.495904770509213
+        ],
+        "axis_z": [
+          6.685391166863372e-10,
+          -3.1405482172618774e-08,
+          1.0000000000000007
+        ],
+        "mass_g": 6.523640064113637
+      },
+      "release_centroid": {
+        "xyz_mm": [
+          606.962976040701,
+          59.534459480138906,
+          16.5
+        ],
+        "axis_z": [
+          0.0,
+          -0.0,
+          1.0
+        ],
+        "mass_g": 6.523640064113637
+      },
+      "ring_drop_height_above_seated_mm": 10.0,
+      "final": {
+        "xyz_mm": [
+          606.9629760497631,
+          59.53445948142659,
+          6.498291142735347
+        ],
+        "axis_z": [
+          -2.438694893475035e-13,
+          -3.67191468262962e-14,
+          1.0
+        ],
+        "mass_g": 6.523640064113637
+      },
+      "ring_contacts": [
+        "fixture_box_0"
+      ],
+      "goal_released": [
+        true
+      ],
+      "goal_pose_ok": [
+        true
+      ],
+      "goal_at_rest": [
+        true
+      ],
+      "steps": 6,
+      "required_hold": 6,
+      "held_steps": 6,
+      "scored_hold": true,
+      "practice_score": 151.43856189774726,
+      "protective_stop": null
+    },
+    {
+      "goals": [
+        {
+          "part": "ring",
+          "seat": "bore_m24"
+        }
+      ],
+      "bolt": null,
+      "parser_accepts": true,
+      "reset_hash": "33c6f4963104007f8cc07ce9d5f894bde78b39deff6fd668e28f8d794d510c73",
+      "native_reset_ring": {
+        "xyz_mm": [
+          664.0000008159545,
+          -371.00003832835455,
+          2.495904770509213
+        ],
+        "axis_z": [
+          6.685391166863372e-10,
+          -3.1405482172618774e-08,
+          1.0000000000000007
+        ],
+        "mass_g": 6.523640064113637
+      },
+      "release_centroid": {
+        "xyz_mm": [
+          708.6953192802174,
+          -0.1230659378436208,
+          127.5
+        ],
+        "axis_z": [
+          0.0,
+          -0.0,
+          1.0
+        ],
+        "mass_g": 6.523640064113637
+      },
+      "ring_drop_height_above_seated_mm": 9.999999999999995,
+      "final": {
+        "xyz_mm": [
+          708.6953198111772,
+          -0.12306558943775701,
+          117.49961622782412
+        ],
+        "axis_z": [
+          -3.5363764947270905e-07,
+          7.755421980210331e-07,
+          0.999999999999637
+        ],
+        "mass_g": 6.523640064113637
+      },
+      "ring_contacts": [
+        "fixture_box_100",
+        "fixture_box_81",
+        "fixture_box_83",
+        "fixture_box_89",
+        "fixture_box_90",
+        "fixture_box_95",
+        "fixture_box_98",
+        "fixture_piece_1",
+        "fixture_piece_11",
+        "fixture_piece_13",
+        "fixture_piece_15",
+        "fixture_piece_17",
+        "fixture_piece_19",
+        "fixture_piece_21",
+        "fixture_piece_23",
+        "fixture_piece_25",
+        "fixture_piece_27",
+        "fixture_piece_29",
+        "fixture_piece_3",
+        "fixture_piece_31",
+        "fixture_piece_33",
+        "fixture_piece_35",
+        "fixture_piece_37",
+        "fixture_piece_39",
+        "fixture_piece_41",
+        "fixture_piece_43",
+        "fixture_piece_45",
+        "fixture_piece_47",
+        "fixture_piece_5",
+        "fixture_piece_7",
+        "fixture_piece_9"
+      ],
+      "goal_released": [
+        true
+      ],
+      "goal_pose_ok": [
+        true
+      ],
+      "goal_at_rest": [
+        true
+      ],
+      "steps": 6,
+      "required_hold": 6,
+      "held_steps": 6,
+      "scored_hold": true,
+      "practice_score": 145.32607788789784,
+      "protective_stop": null
+    },
+    {
+      "goals": [
+        {
+          "part": "ring",
+          "seat": "bore_m16"
+        }
+      ],
+      "bolt": null,
+      "parser_accepts": true,
+      "reset_hash": "33c6f4963104007f8cc07ce9d5f894bde78b39deff6fd668e28f8d794d510c73",
+      "native_reset_ring": {
+        "xyz_mm": [
+          664.0000008159545,
+          -371.00003832835455,
+          2.495904770509213
+        ],
+        "axis_z": [
+          6.685391166863372e-10,
+          -3.1405482172618774e-08,
+          1.0000000000000007
+        ],
+        "mass_g": 6.523640064113637
+      },
+      "release_centroid": {
+        "xyz_mm": [
+          628.2425983064854,
+          -18.38805123547866,
+          127.5
+        ],
+        "axis_z": [
+          0.0,
+          -0.0,
+          1.0
+        ],
+        "mass_g": 6.523640064113637
+      },
+      "ring_drop_height_above_seated_mm": 9.999999999999995,
+      "final": {
+        "xyz_mm": [
+          628.3706022771426,
+          -18.95188710001709,
+          117.4996751299338
+        ],
+        "axis_z": [
+          -4.1871654111545777e-07,
+          1.6807995489339992e-06,
+          0.9999999999985001
+        ],
+        "mass_g": 6.523640064113637
+      },
+      "ring_contacts": [
+        "fixture_box_83",
+        "fixture_box_85",
+        "fixture_box_88",
+        "fixture_box_89",
+        "fixture_box_92",
+        "fixture_box_95",
+        "fixture_piece_161",
+        "fixture_piece_163",
+        "fixture_piece_49",
+        "fixture_piece_51",
+        "fixture_piece_53",
+        "fixture_piece_55",
+        "fixture_piece_57",
+        "fixture_piece_59",
+        "fixture_piece_61",
+        "fixture_piece_63",
+        "fixture_piece_65",
+        "fixture_piece_67",
+        "fixture_piece_69",
+        "fixture_piece_71",
+        "fixture_piece_73",
+        "fixture_piece_75",
+        "fixture_piece_77",
+        "fixture_piece_79",
+        "fixture_piece_81",
+        "fixture_piece_83",
+        "fixture_piece_85",
+        "fixture_piece_87",
+        "fixture_piece_89",
+        "fixture_piece_91",
+        "fixture_piece_93",
+        "fixture_piece_95"
+      ],
+      "goal_released": [
+        true
+      ],
+      "goal_pose_ok": [
+        true
+      ],
+      "goal_at_rest": [
+        true
+      ],
+      "steps": 7,
+      "required_hold": 6,
+      "held_steps": 6,
+      "scored_hold": true,
+      "practice_score": 149.21463768438278,
+      "protective_stop": null
+    },
+    {
+      "goals": [
+        {
+          "part": "ring",
+          "seat": "bore_m30"
+        }
+      ],
+      "bolt": null,
+      "parser_accepts": true,
+      "reset_hash": "33c6f4963104007f8cc07ce9d5f894bde78b39deff6fd668e28f8d794d510c73",
+      "native_reset_ring": {
+        "xyz_mm": [
+          664.0000008159545,
+          -371.00003832835455,
+          2.495904770509213
+        ],
+        "axis_z": [
+          6.685391166863372e-10,
+          -3.1405482172618774e-08,
+          1.0000000000000007
+        ],
+        "mass_g": 6.523640064113637
+      },
+      "release_centroid": {
+        "xyz_mm": [
+          544.3767315944739,
+          -37.42791469725579,
+          127.5
+        ],
+        "axis_z": [
+          0.0,
+          -0.0,
+          1.0
+        ],
+        "mass_g": 6.523640064113637
+      },
+      "ring_drop_height_above_seated_mm": 9.999999999999995,
+      "final": {
+        "xyz_mm": [
+          544.3767315170657,
+          -37.4279147147715,
+          117.49945411554631
+        ],
+        "axis_z": [
+          8.80550327051532e-09,
+          1.999999379255261e-09,
+          0.9999999999999989
+        ],
+        "mass_g": 6.523640064113637
+      },
+      "ring_contacts": [
+        "fixture_box_81",
+        "fixture_box_87",
+        "fixture_box_88",
+        "fixture_box_99",
+        "fixture_piece_101",
+        "fixture_piece_103",
+        "fixture_piece_105",
+        "fixture_piece_107",
+        "fixture_piece_109",
+        "fixture_piece_111",
+        "fixture_piece_113",
+        "fixture_piece_115",
+        "fixture_piece_117",
+        "fixture_piece_119",
+        "fixture_piece_121",
+        "fixture_piece_123",
+        "fixture_piece_125",
+        "fixture_piece_127",
+        "fixture_piece_129",
+        "fixture_piece_131",
+        "fixture_piece_133",
+        "fixture_piece_135",
+        "fixture_piece_137",
+        "fixture_piece_139",
+        "fixture_piece_141",
+        "fixture_piece_143",
+        "fixture_piece_97",
+        "fixture_piece_99"
+      ],
+      "goal_released": [
+        true
+      ],
+      "goal_pose_ok": [
+        true
+      ],
+      "goal_at_rest": [
+        true
+      ],
+      "steps": 6,
+      "required_hold": 6,
+      "held_steps": 6,
+      "scored_hold": true,
+      "practice_score": 144.96905110442873,
+      "protective_stop": null
+    },
+    {
+      "bolt": null,
+      "goals": [
+        {
+          "part": "ring",
+          "seat": "hex_m30"
+        }
+      ],
+      "parser_accepts": false,
+      "reason": "hex_m30 takes a nut, not washer_m33"
+    },
+    {
+      "bolt": null,
+      "goals": [
+        {
+          "part": "ring",
+          "seat": "hex_m36"
+        }
+      ],
+      "parser_accepts": false,
+      "reason": "hex_m36 takes a nut, not washer_m33"
+    },
+    {
+      "bolt": null,
+      "goals": [
+        {
+          "part": "ring",
+          "seat": "hex_m24"
+        }
+      ],
+      "parser_accepts": false,
+      "reason": "hex_m24 takes a nut, not washer_m33"
+    },
+    {
+      "bolt": "bolt_m16x50",
+      "goals": [
+        {
+          "part": "ring",
+          "on": "pin"
+        }
+      ],
+      "parser_accepts": false,
+      "reason": "washer_m33 does not fit over bolt_m16x50's shank under its head"
+    },
+    {
+      "goals": [
+        {
+          "part": "ring",
+          "on": "pin"
+        }
+      ],
+      "bolt": "bolt_m24x70",
+      "parser_accepts": true,
+      "reset_hash": "db1ebde975718ae706aabd8776464377b18a3018ec895078cb1f035cfe84152c",
+      "native_reset_ring": {
+        "xyz_mm": [
+          664.0000008159545,
+          -371.00003832835455,
+          2.495904770509213
+        ],
+        "axis_z": [
+          6.685391166863372e-10,
+          -3.1405482172618774e-08,
+          1.0000000000000007
+        ],
+        "mass_g": 6.523640064113637
+      },
+      "release_centroid": {
+        "xyz_mm": [
+          464.0058698155448,
+          -441.0073107365581,
+          95.43550527896541
+        ],
+        "axis_z": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "mass_g": 6.523640064113637
+      },
+      "ring_drop_height_above_seated_mm": 77.99998560857189,
+      "final": {
+        "xyz_mm": [
+          464.0133500911148,
+          -441.0190856381242,
+          17.418829822157175
+        ],
+        "axis_z": [
+          0.0005376278314916848,
+          -0.0004754820233435231,
+          0.9999997424365473
+        ],
+        "mass_g": 6.523640064113637
+      },
+      "ring_contacts": [
+        "part_pin_hit_0"
+      ],
+      "goal_released": [
+        true
+      ],
+      "goal_pose_ok": [
+        true
+      ],
+      "goal_at_rest": [
+        true
+      ],
+      "steps": 8,
+      "required_hold": 6,
+      "held_steps": 6,
+      "scored_hold": true,
+      "practice_score": 147.28818690495882,
+      "protective_stop": null
+    },
+    {
+      "goals": [
+        {
+          "part": "ring",
+          "on": "pin"
+        }
+      ],
+      "bolt": "bolt_m30x100",
+      "parser_accepts": true,
+      "reset_hash": "889a5adfa319d082b60006221bf86233dc4afdf355316740e460ec70b6066db4",
+      "native_reset_ring": {
+        "xyz_mm": [
+          664.0000008159545,
+          -371.00003832835455,
+          2.495904770509213
+        ],
+        "axis_z": [
+          6.685391166863372e-10,
+          -3.1405482172618774e-08,
+          1.0000000000000007
+        ],
+        "mass_g": 6.523640064113637
+      },
+      "release_centroid": {
+        "xyz_mm": [
+          464.0098464905348,
+          -441.00571222844434,
+          129.13491511951196
+        ],
+        "axis_z": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "mass_g": 6.523640064113637
+      },
+      "ring_drop_height_above_seated_mm": 107.9999809937008,
+      "final": {
+        "xyz_mm": [
+          464.05979378731325,
+          -441.03719804410605,
+          21.12471765258158
+        ],
+        "axis_z": [
+          0.0004092522399978593,
+          -0.000163696965177115,
+          0.9999999028579488
+        ],
+        "mass_g": 6.523640064113637
+      },
+      "ring_contacts": [
+        "part_pin_hit_0"
+      ],
+      "goal_released": [
+        true
+      ],
+      "goal_pose_ok": [
+        true
+      ],
+      "goal_at_rest": [
+        true
+      ],
+      "steps": 9,
+      "required_hold": 6,
+      "held_steps": 6,
+      "scored_hold": true,
+      "practice_score": 145.5889368905357,
+      "protective_stop": null
+    },
+    {
+      "bolt": "bolt_m16x50",
+      "goals": [
+        {
+          "part": "ring",
+          "seat": "bore_m16"
+        },
+        {
+          "part": "pin",
+          "seat": "bore_m16",
+          "on": "ring"
+        }
+      ],
+      "parser_accepts": false,
+      "reason": "washer_m33 does not fit over bolt_m16x50's shank under its head"
+    },
+    {
+      "goals": [
+        {
+          "part": "ring",
+          "seat": "bore_m24"
+        },
+        {
+          "part": "pin",
+          "seat": "bore_m24",
+          "on": "ring"
+        }
+      ],
+      "bolt": "bolt_m24x70",
+      "parser_accepts": true,
+      "reset_hash": "db1ebde975718ae706aabd8776464377b18a3018ec895078cb1f035cfe84152c",
+      "native_reset_ring": {
+        "xyz_mm": [
+          664.0000008159545,
+          -371.00003832835455,
+          2.495904770509213
+        ],
+        "axis_z": [
+          6.685391166863372e-10,
+          -3.1405482172618774e-08,
+          1.0000000000000007
+        ],
+        "mass_g": 6.523640064113637
+      },
+      "release_centroid": {
+        "xyz_mm": [
+          708.6953192802174,
+          -0.1230659378436208,
+          127.5
+        ],
+        "axis_z": [
+          0.0,
+          -0.0,
+          1.0
+        ],
+        "mass_g": 6.523640064113637
+      },
+      "ring_drop_height_above_seated_mm": 9.999999999999995,
+      "final": {
+        "xyz_mm": [
+          708.6953016215009,
+          -0.12302540758668935,
+          117.49787103382663
+        ],
+        "axis_z": [
+          -2.5816614617610295e-06,
+          5.6939339583663955e-06,
+          0.999999999980458
+        ],
+        "mass_g": 6.523640064113637
+      },
+      "ring_contacts": [
+        "fixture_box_100",
+        "fixture_box_81",
+        "fixture_box_83",
+        "fixture_box_89",
+        "fixture_box_90",
+        "fixture_box_95",
+        "fixture_box_98",
+        "fixture_piece_1",
+        "fixture_piece_11",
+        "fixture_piece_13",
+        "fixture_piece_15",
+        "fixture_piece_17",
+        "fixture_piece_19",
+        "fixture_piece_21",
+        "fixture_piece_23",
+        "fixture_piece_25",
+        "fixture_piece_27",
+        "fixture_piece_29",
+        "fixture_piece_3",
+        "fixture_piece_31",
+        "fixture_piece_33",
+        "fixture_piece_35",
+        "fixture_piece_37",
+        "fixture_piece_39",
+        "fixture_piece_41",
+        "fixture_piece_43",
+        "fixture_piece_45",
+        "fixture_piece_47",
+        "fixture_piece_5",
+        "fixture_piece_7",
+        "fixture_piece_9",
+        "part_pin_hit_0"
+      ],
+      "goal_released": [
+        true,
+        true
+      ],
+      "goal_pose_ok": [
+        true,
+        true
+      ],
+      "goal_at_rest": [
+        true,
+        true
+      ],
+      "steps": 7,
+      "required_hold": 6,
+      "held_steps": 6,
+      "scored_hold": true,
+      "practice_score": 149.21463768438278,
+      "protective_stop": null
+    },
+    {
+      "goals": [
+        {
+          "part": "ring",
+          "seat": "bore_m30"
+        },
+        {
+          "part": "pin",
+          "seat": "bore_m30",
+          "on": "ring"
+        }
+      ],
+      "bolt": "bolt_m30x100",
+      "parser_accepts": true,
+      "reset_hash": "889a5adfa319d082b60006221bf86233dc4afdf355316740e460ec70b6066db4",
+      "native_reset_ring": {
+        "xyz_mm": [
+          664.0000008159545,
+          -371.00003832835455,
+          2.495904770509213
+        ],
+        "axis_z": [
+          6.685391166863372e-10,
+          -3.1405482172618774e-08,
+          1.0000000000000007
+        ],
+        "mass_g": 6.523640064113637
+      },
+      "release_centroid": {
+        "xyz_mm": [
+          544.3767315944739,
+          -37.42791469725579,
+          127.5
+        ],
+        "axis_z": [
+          0.0,
+          -0.0,
+          1.0
+        ],
+        "mass_g": 6.523640064113637
+      },
+      "ring_drop_height_above_seated_mm": 9.999999999999995,
+      "final": {
+        "xyz_mm": [
+          544.3767316970611,
+          -37.427914887402366,
+          117.49404901520275
+        ],
+        "axis_z": [
+          9.295928330606092e-08,
+          -8.640583438240772e-08,
+          0.999999999999992
+        ],
+        "mass_g": 6.523640064113637
+      },
+      "ring_contacts": [
+        "fixture_box_81",
+        "fixture_box_87",
+        "fixture_box_88",
+        "fixture_box_99",
+        "fixture_piece_101",
+        "fixture_piece_103",
+        "fixture_piece_105",
+        "fixture_piece_107",
+        "fixture_piece_109",
+        "fixture_piece_111",
+        "fixture_piece_113",
+        "fixture_piece_115",
+        "fixture_piece_117",
+        "fixture_piece_119",
+        "fixture_piece_121",
+        "fixture_piece_123",
+        "fixture_piece_125",
+        "fixture_piece_127",
+        "fixture_piece_129",
+        "fixture_piece_131",
+        "fixture_piece_133",
+        "fixture_piece_135",
+        "fixture_piece_137",
+        "fixture_piece_139",
+        "fixture_piece_141",
+        "fixture_piece_143",
+        "fixture_piece_97",
+        "fixture_piece_99",
+        "part_pin_hit_0"
+      ],
+      "goal_released": [
+        true,
+        true
+      ],
+      "goal_pose_ok": [
+        true,
+        true
+      ],
+      "goal_at_rest": [
+        true,
+        true
+      ],
+      "steps": 7,
+      "required_hold": 6,
+      "held_steps": 6,
+      "scored_hold": true,
+      "practice_score": 149.21463768438278,
+      "protective_stop": null
+    }
+  ],
+  "interpretation": "A centred shank may pass through a washer whose bore cannot rest on that bolt head. A fixture-over-hole goal supports the washer on the top face. The public odd-seed goal uses tray containment and release. Scores here arise from hand-set starts and subsequent unforced settling."
+}
