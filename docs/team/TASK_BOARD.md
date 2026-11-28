@@ -10,6 +10,22 @@ Status values: `READY`, `WAITING`, `ACTIVE`, `VERIFY`, `DONE`, `BLOCKED`. A scaf
 
 The existing camera/IK prototype completed zero placements across three capped native episodes and lifted one bolt. Its package manifest selects `challenger:VisionIK` when the challenger directory is exported as the policy root. The repository root manifest still selects `TeamPolicy`. Kazy must verify the actual submission entry point with the chosen code snapshot.
 
+Kazy can reproduce the camera/IK packaging check below from the team checkout. At `c19452efecee822d84b6e32a4c5d4dbef91060e7`, the official arm64 v13 image loaded the four exported files offline and returned six valid actions on the supplied step-zero observation. All ten self-test checks passed. The scripts directory is mounted as test tooling. Judged amd64 practice and dashboard acceptance of a public model snapshot for this weight-free controller are still unverified.
+
+```sh
+stage=$(mktemp -d)
+mkdir -p "$stage/code" "$stage/weights"
+git archive c19452efecee822d84b6e32a4c5d4dbef91060e7:evaluation/challengers/vision_ik \
+  manifest.json challenger.py kinematics.py vision.py | tar -x -C "$stage/code"
+git archive c19452efecee822d84b6e32a4c5d4dbef91060e7 scripts | tar -x -C "$stage/code"
+docker run --rm --platform linux/arm64 --network none --entrypoint python \
+  -e PYTHONDONTWRITEBYTECODE=1 -v "$stage/code:/submission:ro" -v "$stage/weights:/weights:ro" \
+  ghcr.io/lucasucal/rc-policy@sha256:44c732f59be0be553e9ed6a1b2094f01d6065a0394280f4b6038f02816a40375 \
+  /submission/scripts/selftest.py --weights /weights
+```
+
+The official practice launcher's shared checks rejected an empty local snapshot (`snapshot_empty`) and accepted a README describing the weight-free controller as the sole snapshot file. Vikkash can repeat the [local camera and scripted policy tests](../PRACTICE_LOCAL.md#docker-desktop-on-apple-silicon) while Kazy prepares the release.
+
 The dashboard requires a **public GitHub code repo** and a **team-owned public, ungated Hugging Face model repo**, including for this pipeline exercise. The shared development repository was private at the last check. Pin both revisions and record the acceptance timestamp, run ID, outcome and earliest next submission here. First submission status: awaiting Kazy's run. [Official submission guide](../competition/contestants/SUBMIT.md)
 
 ## Core work

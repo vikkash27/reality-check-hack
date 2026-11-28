@@ -75,13 +75,36 @@ The runtime owner implements launchers under `infra/modal/`. Use the digest in `
 
 ## Docker Desktop on Apple silicon
 
-If the policy container logs `[rc_runtime] ready` while the macOS launcher times out waiting for readiness, the launcher may be unable to reach Docker's internal policy bridge. Run the official launcher inside Docker's Linux VM. The policy keeps the image, isolated network and read-only mounts selected by the participant pack. Only the launcher container receives the Docker socket.
+From the team checkout, start Docker Desktop and run the following. The engine builds from the imported participant pack, listens on loopback port 18091, and reports ready before Make returns. This uses local CPU compute. Each local practice run is independent of the team's EngineExchange cooldown.
 
-After importing the pack, starting the engine on port 8090 and committing the intended policy, run a short functional check:
+```sh
+make pack PACK_ZIP="$HOME/Downloads/reality-check-contestant-pack.zip"
+make local-engine
+curl -fsS http://127.0.0.1:18091/readyz
+```
+
+To test the live API with Playwright, run `uv run tools/check_engine_playwright.py`. It checks health, readiness and the task catalog, then decodes all six public goal JPEGs and verifies their dimensions and checksums. It uses HTTP GETs, so it can run while a teammate is using the engine. Episodes share engine state; run only one rollout at a time per engine.
+
+Run a 16-step check from a clean checkout to verify the policy server, simulator and scorer together:
 
 ```sh
 make smoke-weights
-tools/practice_desktop.sh .local/weights/contract-smoke --seeds 0 --max-steps 16
+tools/practice_desktop.sh .local/weights/contract-smoke \
+  --engine http://127.0.0.1:18091 --seeds 0 --max-steps 16
 ```
 
-The script prints its run directory on stderr. It saves the official stdout JSON to `report.json`, stderr to `practice.log`, and per-episode journals under `journals/`. Pass `--engine http://127.0.0.1:PORT` for a different published engine port. Omit `--max-steps` to run full-length episodes. This uses the arm64 release on CPU. Judging uses the amd64 release on the RTX PRO 6000.
+For a full run of the camera/IK practice candidate, pin the source commit and select the directory containing its manifest. The controller has no learned parameters. The official practice checks require a nonempty snapshot, so mount the [model card](../evaluation/fixtures/vision_ik_snapshot/README.md) as the snapshot's sole file:
+
+```sh
+tools/practice_desktop.sh evaluation/fixtures/vision_ik_snapshot \
+  --policy-revision 9e4192158ff564f372e09e57379057ffc400d86c \
+  --policy-subdir evaluation/challengers/vision_ik \
+  --engine http://127.0.0.1:18091 \
+  --tasks bolt_to_tray,bolt_and_nut_to_fixture --seeds 0
+```
+
+For Kazy's release, pass `--policy-repo /path/to/checkout --policy-revision COMMIT`. Omit `--policy-subdir` when the manifest is already at the root, and supply the weights directory that belongs to that candidate. The launcher stages committed files in an independent Git checkout. The Docker Desktop helper runs the official launcher inside Docker's Linux VM so it can reach the policy bridge.
+
+The launcher prints the run directory on stderr. Read `report.json` for per-task scores, steps, failures and clamps, `source.json` for the source and staged revisions, and `journals/` for per-episode evidence. A seed-0 run exercises both tasks. Use the [evaluation bank](../evaluation/README.md#run-a-bank) for paired promotion decisions. Judging uses amd64 and an RTX PRO 6000.
+
+Run `make local-engine-stop` when finished. To use another port, start the engine with `make local-engine LOCAL_ENGINE_PORT=18092` and pass the same port in `--engine`.

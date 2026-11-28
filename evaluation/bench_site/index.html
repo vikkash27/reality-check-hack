@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f5f0" />
+    <meta
+      name="description"
+      content="Run and review Reality Check robot practice benchmarks, compare public-task outcomes and inspect rollout evidence."
+    />
+    <title>Reality Check · Practice console</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to results</a>
+    <aside class="rail">
+      <a href="#" class="brand" aria-label="Reality Check home"
+        ><span class="brand-mark" aria-hidden="true">rc</span
+        ><span>reality<br />check<span class="brand-period">.</span></span></a
+      >
+      <nav aria-label="Console sections">
+        <a class="nav-link active" href="#main"
+          ><svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 4h14v12H3zM3 8h14M8 8v8" /></svg
+          >Practice console</a
+        >
+        <a class="nav-link" href="#history"
+          ><svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 5h12M4 10h12M4 15h12" />
+            <circle cx="4" cy="5" r=".5" /></svg
+          >Run history</a
+        >
+        <a class="nav-link" href="#protocol"
+          ><svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 3h10v14H5zM8 7h4M8 10h4M8 13h2" /></svg
+          >Test protocol</a
+        >
+      </nav>
+      <div class="rail-foot">
+        <span class="status-dot" id="rail-dot"></span
+        ><span id="rail-mode">Connecting</span
+        ><small>Reality Check team workspace</small>
+      </div>
+    </aside>
+    <main id="main">
+      <header class="page-head">
+        <div>
+          <h1>Practice console</h1>
+          <p>Run local benchmarks and review saved public-task evidence.</p>
+        </div>
+        <label class="button secondary import-button" for="report-file"
+          ><svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 13V3M6 7l4-4 4 4M3 12v5h14v-5" /></svg
+          >Import report<input
+            id="report-file"
+            type="file"
+            accept=".json,application/json"
+            multiple
+        /></label>
+      </header>
+      <div id="notice" class="notice" role="status" hidden></div>
+      <div class="workspace-grid">
+        <section class="scene" aria-labelledby="scene-title">
+          <div class="section-bar">
+            <h2 id="scene-title">Public simulation</h2>
+            <span class="caption">MuJoCo · UR12e</span>
+          </div>
+          <div class="scene-image">
+            <img
+              id="scene-frame"
+              src="assets/0-right.jpg"
+              alt="Right-camera goal view of the supplied public MuJoCo workbench with bolt and tray"
+              width="640"
+              height="360"
+            /><span class="frame-label"
+              >Goal image · <span id="camera-name">right</span> camera</span
+            >
+          </div>
+          <div class="scene-controls">
+            <label class="task-select"
+              ><span class="sr-only">Preview public task</span
+              ><select id="scene-task">
+                <option value="0">Bolt to tray</option>
+                <option value="1">Bolt and nut to fixture</option>
+              </select></label
+            >
+            <div class="camera-tabs" role="group" aria-label="Camera view">
+              <button type="button" data-camera="left" aria-pressed="false">
+                Left</button
+              ><button
+                type="button"
+                class="selected"
+                data-camera="right"
+                aria-pressed="true"
+              >
+                Right</button
+              ><button type="button" data-camera="wrist" aria-pressed="false">
+                Wrist
+              </button>
+            </div>
+          </div>
+          <p class="scene-note">
+            Goal frames from the supplied public environment. Each rollout uses
+            its own seeded scene.
+          </p>
+        </section>
+        <section class="launch-panel" aria-labelledby="launch-title">
+          <div class="section-bar">
+            <h2 id="launch-title">Run a benchmark</h2>
+            <span class="connection" id="connection">Connecting</span>
+          </div>
+          <form id="run-form">
+            <label for="candidate">Policy candidate</label
+            ><select id="candidate">
+              <option value="vision_ik">Camera + IK scripted policy</option>
+              <option value="hold">Hold · environment check</option>
+            </select>
+            <label for="suite">Test suite</label
+            ><select id="suite">
+              <option value="">Loading available suites…</option>
+            </select>
+            <p id="suite-description" class="suite-description">
+              Checking the local runner.
+            </p>
+            <div class="run-properties">
+              <span>Execution<span id="execution-mode">Local runner</span></span
+              ><span>Cases<span id="suite-cases">—</span></span>
+            </div>
+            <button
+              id="run-button"
+              class="button primary"
+              type="submit"
+              disabled
+            >
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="m7 4 9 6-9 6V4z" /></svg
+              ><span>Start benchmark</span>
+            </button>
+            <p class="runner-note" id="runner-note">
+              Checking local runner availability.
+            </p>
+          </form>
+        </section>
+      </div>
+      <section class="results" aria-labelledby="results-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="results-title">Run results</h2>
+            <p id="run-subtitle">
+              Select a saved run or import an official report.
+            </p>
+          </div>
+          <a
+            id="download-report"
+            class="text-link"
+            hidden
+            download="report.json"
+            >Download JSON <span aria-hidden="true">↗</span></a
+          >
+        </div>
+        <div id="run-state" class="run-state" hidden></div>
+        <div id="empty-results" class="empty">
+          <span class="empty-symbol" aria-hidden="true"
+            ><svg viewBox="0 0 40 40" fill="none">
+              <path d="M8 31V9h24v22H8zM13 25l5-6 5 3 5-8" /></svg
+          ></span>
+          <h3>Your next run starts here</h3>
+          <p>
+            Load an official practice report to inspect task outcomes, policy
+            timing and deployment provenance.
+          </p>
+        </div>
+        <div id="report-content" hidden>
+          <div class="metrics" id="metrics"></div>
+          <div id="diagnostic-context" class="diagnostic-context" hidden></div>
+          <div class="score-heading">
+            <h3>Task scores</h3>
+            <label for="compare-run"
+              >Compare with
+              <select id="compare-run">
+                <option value="">No comparison</option>
+              </select></label
+            >
+          </div>
+          <div
+            id="score-chart"
+            class="score-chart"
+            aria-label="Mean score by task"
+          ></div>
+          <p id="comparison-note" class="comparison-note" hidden>
+            Score deltas are descriptive. Verify identical cases, rollout limits
+            and runtime settings before promoting a policy.
+          </p>
+          <div class="table-scroll">
+            <table>
+              <caption class="sr-only">
+                Episode results from the selected official report
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Task</th>
+                  <th scope="col">Seed</th>
+                  <th scope="col">Outcome</th>
+                  <th scope="col">Score</th>
+                  <th scope="col">Steps</th>
+                  <th scope="col">Act calls</th>
+                  <th scope="col">Act time</th>
+                  <th scope="col">Clamps</th>
+                </tr>
+              </thead>
+              <tbody id="episode-rows"></tbody>
+            </table>
+          </div>
+          <details class="provenance">
+            <summary>Runtime provenance</summary>
+            <dl id="provenance-values"></dl>
+            <p id="report-label"></p>
+          </details>
+        </div>
+        <details class="job-log" id="job-log" hidden>
+          <summary>Runner log</summary>
+          <pre id="log-output"></pre>
+        </details>
+      </section>
+      <div class="bottom-grid">
+        <section id="history" class="history" aria-labelledby="history-title">
+          <div class="section-heading">
+            <h2 id="history-title">Run history</h2>
+            <span id="history-count" class="caption">0 saved runs</span>
+          </div>
+          <div id="history-list">
+            <p class="muted">Saved runs will appear here.</p>
+          </div>
+        </section>
+        <section
+          id="protocol"
+          class="protocol"
+          aria-labelledby="protocol-title"
+        >
+          <h2 id="protocol-title">Read the result in context</h2>
+          <p>
+            Public practice measures the two supplied tasks. Seed banks keep
+            candidate comparisons repeatable.
+          </p>
+          <dl>
+            <div>
+              <dt>Environment checks</dt>
+              <dd>
+                Short runs verify startup, cameras and the action contract.
+              </dd>
+            </div>
+            <div>
+              <dt>Full public runs</dt>
+              <dd>Up to 1,200 control steps per episode at 20 Hz.</dd>
+            </div>
+            <div>
+              <dt>Pressure tests</dt>
+              <dd>
+                Additional public seeds and stricter local gates exercise
+                robustness. Results depend on their stated conditions.
+              </dd>
+            </div>
+          </dl>
+          <p>A simulator teacher placed the bolt in the tray on seed 10002 in 299 steps, scoring 95.05. It used privileged object poses for demonstration generation. Candidate scores above use the submitted policy interface.</p>
+          <p class="protocol-foot">
+            Official hidden tasks carry 75% of the final weighting. Local public
+            scores cover the evidence available here.
+          </p>
+        </section>
+      </div>
+      <footer>
+        <span>Reality Check · <a href="credits.html">Asset credits</a></span
+        ><span id="last-sync">Reports stay in this browser when imported.</span>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,1092 @@
+{
+  "schema_version": 1,
+  "id": "pressure",
+  "label": "Public hard-pose diagnostics",
+  "case_count": 64,
+  "pack_revision": "f864e36a1fd1d948222db176a43043a7e3b8db03",
+  "profile": "public",
+  "camera_configuration": "three_view",
+  "scenario_seconds": 60,
+  "max_steps": null,
+  "act_timeout": 10,
+  "warmup_acts": 3,
+  "rooms": [
+    "workshop",
+    "office",
+    "industrial_bay",
+    "real_cell"
+  ],
+  "selection": "First seeds >=2000 satisfying four washer cases plus two leaning-bolt and two standing-bolt cases in each room; every corresponding fixture case has a leaning small bolt or edge-standing nut. Selection uses public seed streams and actual layout generation only, without policy outcomes.",
+  "purpose": "Development diagnostics; keep seeds out of training and demonstration generation. This suite has been inspected and is separate from final_untouched.",
+  "strata": {
+    "tray_leaning_bolt": 8,
+    "tray_standing_bolt": 8,
+    "tray_washer": 16,
+    "fixture_leaning_small_bolt_only": 16,
+    "fixture_edge_nut_only": 10,
+    "fixture_both_hard_poses": 6,
+    "per_task_per_room": 8
+  },
+  "source_sha256": {
+    "rc_engine/tasks/tabletop.py": "18223ef899f9d1bdd0c8d9df331008c5797f8da9a1c75840a4b477d132618658",
+    "rc_engine/tasks/variation.py": "c0a06bb448065385840b6b00eb0e1cbbe3acac3a2b52f02fca71406c59bfa301",
+    "rc_engine/tasks/rooms.py": "8b4e2d3c7085ce47c439631c0298874929907997bf237641bd719731fd6b72f3",
+    "rc_engine/assets/variation/public.json": "6955b2692e1768effa1455be218bd9ce3d3ffbb976cc73d0d1626c9757659f46",
+    "rc_engine/assets/tasks/bolt_to_tray.json": "af801371214d176e4479d105e781e424f59ba02dabdc89e7099e2d9977fc5e35",
+    "rc_engine/assets/tasks/bolt_and_nut_to_fixture.json": "d69d9d41a0994271fc98f0dc4a9132803c9dda83091f50073003040450d5bedd"
+  },
+  "asset_audit": {
+    "source": "projectsim/simready-hardware",
+    "revision": "827f45cdffe63ae699351fdba58c50de73e4d40a",
+    "licence": "CC-BY-4.0",
+    "simready_rooms": [
+      "workshop",
+      "office",
+      "industrial_bay"
+    ],
+    "real_cell_source": "Organiser venue scans from 2026-11-27",
+    "compiled_room_geoms": 60,
+    "verified": "All four room manifests loaded and their combined MuJoCo scene compiled; all 64 public layouts sampled in an independent process without resetting a running engine. Rendering and policy success require a rollout."
+  },
+  "strict_gates": {
+    "require_success": true,
+    "max_clamps": 0,
+    "max_held_steps": 0,
+    "max_act_seconds": 60.0,
+    "require_no_failure": true
+  },
+  "cases": [
+    {
+      "task_id": "bolt_to_tray",
+      "seed": 2166,
+      "room": "workshop",
+      "instruction": "Drop the bolt into the tray.",
+      "poses": {
+        "bolt": "leaning"
+      },
+      "clutter_count": 0,
+      "fixture_xy_m": [
+        0.6054712958906739,
+        0.029246058596263468
+      ],
+      "fixture_yaw_rad": -1.630395324019232
+    },
+    {
+      "task_id": "bolt_to_tray",
+      "seed": 2224,
+      "room": "workshop",
+      "instruction": "Put the bolt in the tray.",
+      "poses": {
+        "bolt": "leaning"
+      },
+      "clutter_count": 0,
+      "fixture_xy_m": [
+        0.5574063411362755,
+        -0.019423034462819955
+      ],
+      "fixture_yaw_rad": -1.712611548411134
+    },
+    {
+      "task_id": "bolt_to_tray",
+      "seed": 2058,
+      "room": "workshop",
+      "instruction": "Put the bolt in the tray.",
+      "poses": {
+        "bolt": "standing"
+      },
+      "clutter_count": 1,
+      "fixture_xy_m": [
+        0.5914635695245511,
+        -0.001324537934496094
+      ],
+      "fixture_yaw_rad": -1.3123758103501975
+    },
+    {
+      "task_id": "bolt_to_tray",
+      "seed": 2060,
+      "room": "workshop",
+      "instruction": "Set the bolt down in the tray.",
+      "poses": {
+        "bolt": "standing"
+      },
+      "clutter_count": 1,
+      "fixture_xy_m": [
+        0.5816172941758534,
+        0.02779696663247632
+      ],
+      "fixture_yaw_rad": -1.7138313439322337
+    },
+    {
+      "task_id": "bolt_to_tray",
+      "seed": 2007,
+      "room": "workshop",
+      "instruction": "Move the washer to the tray.",
+      "poses": {
+        "washer": "lying"
+      },
+      "clutter_count": 2,
+      "fixture_xy_m": [
+        0.5809116148629935,
+        -0.023979243578216
+      ],
+      "fixture_yaw_rad": -1.8259883094644613
+    },
+    {
+      "task_id": "bolt_to_tray",
+      "seed": 2017,
+      "room": "workshop",
+      "instruction": "Drop the washer into the tray.",
+      "poses": {
+        "washer": "lying"
+      },
+      "clutter_count": 0,
+      "fixture_xy_m": [
+        0.6236874721323513,
+        -0.007181807959095595
+      ],
+      "fixture_yaw_rad": -1.3703866587090712
+    },
+    {
+      "task_id": "bolt_to_tray",
+      "seed": 2031,
+      "room": "workshop",
+      "instruction": "Carry the washer over to the tray.",
+      "poses": {
+        "washer": "lying"
+      },
+      "clutter_count": 2,
+      "fixture_xy_m": [
+        0.6029651526833092,
+        0.042525680444150255
+      ],
+      "fixture_yaw_rad": -1.4470194119383977
+    },
+    {
+      "task_id": "bolt_to_tray",
+      "seed": 2075,
+      "room": "workshop",
+      "instruction": "Pick up the washer and put it in the tray.",
+      "poses": {
+        "washer": "lying"
+      },
+      "clutter_count": 2,
+      "fixture_xy_m": [
+        0.6151114960520412,
+        0.018294194616966512
+      ],
+      "fixture_yaw_rad": -1.713095028072495
+    },
+    {
+      "task_id": "bolt_to_tray",
+      "seed": 2084,
+      "room": "office",
+      "instruction": "Set the bolt down in the tray.",
+      "poses": {
+        "bolt": "leaning"
+      },
+      "clutter_count": 1,
+      "fixture_xy_m": [
+        0.6202598539519714,
+        -0.018506277122702974
+      ],
+      "fixture_yaw_rad": -1.3402585272938157
+    },
+    {
+      "task_id": "bolt_to_tray",
+      "seed": 2142,
+      "room": "office",
+      "instruction": "Pick up the bolt and place it in the tray.",
+      "poses": {
+        "bolt": "leaning"
+      },
+      "clutter_count": 2,
+      "fixture_xy_m": [
+        0.6266532869864042,
+        -0.00901292124972714
+      ],
+      "fixture_yaw_rad": -1.3349744551249967
+    },
+    {
+      "task_id": "bolt_to_tray",
+      "seed": 2012,
+      "room": "office",
+      "instruction": "Move the bolt to the tray.",
+      "poses": {
+        "bolt": "standing"
+      },
+      "clutter_count": 0,
+      "fixture_xy_m": [
+        0.577724709991262,
+        0.04693042638110348
+      ],
+      "fixture_yaw_rad": -1.4845754968554405
+    },
+    {
+      "task_id": "bolt_to_tray",
+      "seed": 2046,
+      "room": "office",
+      "instruction": "Move the bolt to the tray.",
+      "poses": {
+        "bolt": "standing"
+      },
+      "clutter_count": 0,
+      "fixture_xy_m": [
+        0.5801436852428634,
+        -0.02138094644862088
+      ],
+      "fixture_yaw_rad": -1.4162539409162613
+    },
+    {
+      "task_id": "bolt_to_tray",
+      "seed": 2005,
+      "room": "office",
+      "instruction": "Carry the washer over to the tray.",
+      "poses": {
+        "washer": "lying"
+      },
+      "clutter_count": 2,
+      "fixture_xy_m": [
+        0.6042406958825538,
+        -0.02067458624546549
+      ],
+      "fixture_yaw_rad": -1.633381136707095
+    },
+    {
+      "task_id": "bolt_to_tray",
+      "seed": 2009,
+      "room": "office",
+      "instruction": "Carry the washer over to the tray.",
+      "poses": {
+        "washer": "lying"
+      },
+      "clutter_count": 2,
+      "fixture_xy_m": [
+        0.5742820350811096,
+        0.034414941513526684
+      ],
+      "fixture_yaw_rad": -1.350312111571582
+    },
+    {
+      "task_id": "bolt_to_tray",
+      "seed": 2039,
+      "room": "office",
+      "instruction": "Move the washer to the tray.",
+      "poses": {
+        "washer": "lying"
+      },
+      "clutter_count": 0,
+      "fixture_xy_m": [
+        0.6206874646707304,
+        -0.018467618256004743
+      ],
+      "fixture_yaw_rad": -1.586410134779328
+    },
+    {
+      "task_id": "bolt_to_tray",
+      "seed": 2041,
+      "room": "office",
+      "instruction": "Drop the washer into the tray.",
+      "poses": {
+        "washer": "lying"
+      },
+      "clutter_count": 1,
+      "fixture_xy_m": [
+        0.6222755659930653,
+        0.03738225540597048
+      ],
+      "fixture_yaw_rad": -1.6223694251590062
+    },
+    {
+      "task_id": "bolt_to_tray",
+      "seed": 2026,
+      "room": "industrial_bay",
+      "instruction": "Place the bolt in the tray.",
+      "poses": {
+        "bolt": "leaning"
+      },
+      "clutter_count": 1,
+      "fixture_xy_m": [
+        0.6192114292672849,
+        0.041598363865650134
+      ],
+      "fixture_yaw_rad": -1.6696805738285059
+    },
+    {
+      "task_id": "bolt_to_tray",
+      "seed": 2120,
+      "room": "industrial_bay",
+      "instruction": "Pick up the bolt and put it in the tray.",
+      "poses": {
+        "bolt": "leaning"
+      },
+      "clutter_count": 2,
+      "fixture_xy_m": [
+        0.596884040856982,
+        0.04642390307238617
+      ],
+      "fixture_yaw_rad": -1.6543031623025155
+    },
+    {
+      "task_id": "bolt_to_tray",
+      "seed": 2000,
+      "room": "industrial_bay",
+      "instruction": "Drop the bolt into the tray.",
+      "poses": {
+        "bolt": "standing"
+      },
+      "clutter_count": 0,
+      "fixture_xy_m": [
+        0.5833981291230276,
+        0.012572779056838857
+      ],
+      "fixture_yaw_rad": -1.6378052948993493
+    },
+    {
+      "task_id": "bolt_to_tray",
+      "seed": 2048,
+      "room": "industrial_bay",
+      "instruction": "Put the bolt in the tray.",
+      "poses": {
+        "bolt": "standing"
+      },
+      "clutter_count": 1,
+      "fixture_xy_m": [
+        0.5665900081384555,
+        0.02164833615031668
+      ],
+      "fixture_yaw_rad": -1.5219642813260703
+    },
+    {
+      "task_id": "bolt_to_tray",
+      "seed": 2029,
+      "room": "industrial_bay",
+      "instruction": "Set the washer down in the tray.",
+      "poses": {
+        "washer": "lying"
+      },
+      "clutter_count": 0,
+      "fixture_xy_m": [
+        0.6282024793671431,
+        -0.0180850721328972
+      ],
+      "fixture_yaw_rad": -1.7384067536123777
+    },
+    {
+      "task_id": "bolt_to_tray",
+      "seed": 2035,
+      "room": "industrial_bay",
+      "instruction": "Move the washer to the tray.",
+      "poses": {
+        "washer": "lying"
+      },
+      "clutter_count": 1,
+      "fixture_xy_m": [
+        0.6042624408500753,
+        0.02823847891771821
+      ],
+      "fixture_yaw_rad": -1.5574572441267824
+    },
+    {
+      "task_id": "bolt_to_tray",
+      "seed": 2047,
+      "room": "industrial_bay",
+      "instruction": "Drop the washer into the tray.",
+      "poses": {
+        "washer": "lying"
+      },
+      "clutter_count": 2,
+      "fixture_xy_m": [
+        0.5644225121311689,
+        -0.0019841061996335226
+      ],
+      "fixture_yaw_rad": -1.4151624453626814
+    },
+    {
+      "task_id": "bolt_to_tray",
+      "seed": 2053,
+      "room": "industrial_bay",
+      "instruction": "Pick up the washer and place it in the tray.",
+      "poses": {
+        "washer": "lying"
+      },
+      "clutter_count": 2,
+      "fixture_xy_m": [
+        0.6051359274682167,
+        0.011951061847064444
+      ],
+      "fixture_yaw_rad": -1.4219676024584844
+    },
+    {
+      "task_id": "bolt_to_tray",
+      "seed": 2014,
+      "room": "real_cell",
+      "instruction": "Set the bolt down in the tray.",
+      "poses": {
+        "bolt": "leaning"
+      },
+      "clutter_count": 1,
+      "fixture_xy_m": [
+        0.6076949906925451,
+        0.03989182132354274
+      ],
+      "fixture_yaw_rad": -1.5215536176853828
+    },
+    {
+      "task_id": "bolt_to_tray",
+      "seed": 2086,
+      "room": "real_cell",
+      "instruction": "Move the bolt to the tray.",
+      "poses": {
+        "bolt": "leaning"
+      },
+      "clutter_count": 2,
+      "fixture_xy_m": [
+        0.5953592160207064,
+        0.0367973385043914
+      ],
+      "fixture_yaw_rad": -1.7218767242976487
+    },
+    {
+      "task_id": "bolt_to_tray",
+      "seed": 2002,
+      "room": "real_cell",
+      "instruction": "Place the bolt in the tray.",
+      "poses": {
+        "bolt": "standing"
+      },
+      "clutter_count": 1,
+      "fixture_xy_m": [
+        0.5656961493491769,
+        0.022881246307650156
+      ],
+      "fixture_yaw_rad": -1.6319479360954863
+    },
+    {
+      "task_id": "bolt_to_tray",
+      "seed": 2024,
+      "room": "real_cell",
+      "instruction": "Pick up the bolt and put it in the tray.",
+      "poses": {
+        "bolt": "standing"
+      },
+      "clutter_count": 1,
+      "fixture_xy_m": [
+        0.5875432053838368,
+        0.022580984802731012
+      ],
+      "fixture_yaw_rad": -1.482213008105331
+    },
+    {
+      "task_id": "bolt_to_tray",
+      "seed": 2001,
+      "room": "real_cell",
+      "instruction": "Put the washer in the tray.",
+      "poses": {
+        "washer": "lying"
+      },
+      "clutter_count": 1,
+      "fixture_xy_m": [
+        0.615072895770628,
+        0.04351375687910629
+      ],
+      "fixture_yaw_rad": -1.3438045589477872
+    },
+    {
+      "task_id": "bolt_to_tray",
+      "seed": 2013,
+      "room": "real_cell",
+      "instruction": "Pick up the washer and place it in the tray.",
+      "poses": {
+        "washer": "lying"
+      },
+      "clutter_count": 0,
+      "fixture_xy_m": [
+        0.6330672943569625,
+        0.01819887190298143
+      ],
+      "fixture_yaw_rad": -1.5132225900563383
+    },
+    {
+      "task_id": "bolt_to_tray",
+      "seed": 2019,
+      "room": "real_cell",
+      "instruction": "Place the washer in the tray.",
+      "poses": {
+        "washer": "lying"
+      },
+      "clutter_count": 2,
+      "fixture_xy_m": [
+        0.5779473750309106,
+        0.006992790017663819
+      ],
+      "fixture_yaw_rad": -1.5722658742703877
+    },
+    {
+      "task_id": "bolt_to_tray",
+      "seed": 2043,
+      "room": "real_cell",
+      "instruction": "Move the washer to the tray.",
+      "poses": {
+        "washer": "lying"
+      },
+      "clutter_count": 0,
+      "fixture_xy_m": [
+        0.5779181975529729,
+        0.04023473012961554
+      ],
+      "fixture_yaw_rad": -1.522939627815989
+    },
+    {
+      "task_id": "bolt_and_nut_to_fixture",
+      "seed": 2166,
+      "room": "workshop",
+      "instruction": "Insert the bolt nearer the tray into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+      "poses": {
+        "small_bolt": "lying",
+        "large_bolt": "lying",
+        "nut": "on_edge"
+      },
+      "clutter_count": 0,
+      "fixture_xy_m": [
+        0.6054712958906739,
+        0.029246058596263468
+      ],
+      "fixture_yaw_rad": -1.630395324019232
+    },
+    {
+      "task_id": "bolt_and_nut_to_fixture",
+      "seed": 2224,
+      "room": "workshop",
+      "instruction": "Put the smaller bolt in the hole that matches its size and the nut in the hex pocket that matches its size.",
+      "poses": {
+        "small_bolt": "leaning",
+        "large_bolt": "lying",
+        "nut": "lying"
+      },
+      "clutter_count": 0,
+      "fixture_xy_m": [
+        0.5574063411362755,
+        -0.019423034462819955
+      ],
+      "fixture_yaw_rad": -1.712611548411134
+    },
+    {
+      "task_id": "bolt_and_nut_to_fixture",
+      "seed": 2058,
+      "room": "workshop",
+      "instruction": "Put the smaller bolt in the hole that matches its size and the nut in the hex pocket that matches its size.",
+      "poses": {
+        "small_bolt": "leaning",
+        "large_bolt": "lying",
+        "nut": "lying"
+      },
+      "clutter_count": 1,
+      "fixture_xy_m": [
+        0.5914635695245511,
+        -0.001324537934496094
+      ],
+      "fixture_yaw_rad": -1.3123758103501975
+    },
+    {
+      "task_id": "bolt_and_nut_to_fixture",
+      "seed": 2060,
+      "room": "workshop",
+      "instruction": "Seat the nut in its hex pocket and the smaller bolt in its hole.",
+      "poses": {
+        "small_bolt": "leaning",
+        "large_bolt": "lying",
+        "nut": "on_edge"
+      },
+      "clutter_count": 1,
+      "fixture_xy_m": [
+        0.5816172941758534,
+        0.02779696663247632
+      ],
+      "fixture_yaw_rad": -1.7138313439322337
+    },
+    {
+      "task_id": "bolt_and_nut_to_fixture",
+      "seed": 2007,
+      "room": "workshop",
+      "instruction": "Place the nut in the hex pocket that matches its size and the smaller bolt in the hole that matches its size.",
+      "poses": {
+        "small_bolt": "leaning",
+        "large_bolt": "lying",
+        "nut": "lying"
+      },
+      "clutter_count": 2,
+      "fixture_xy_m": [
+        0.5809116148629935,
+        -0.023979243578216
+      ],
+      "fixture_yaw_rad": -1.8259883094644613
+    },
+    {
+      "task_id": "bolt_and_nut_to_fixture",
+      "seed": 2017,
+      "room": "workshop",
+      "instruction": "Place the nut in the hex pocket that matches its size and the smaller bolt in the hole that matches its size.",
+      "poses": {
+        "small_bolt": "leaning",
+        "large_bolt": "lying",
+        "nut": "lying"
+      },
+      "clutter_count": 0,
+      "fixture_xy_m": [
+        0.6236874721323513,
+        -0.007181807959095595
+      ],
+      "fixture_yaw_rad": -1.3703866587090712
+    },
+    {
+      "task_id": "bolt_and_nut_to_fixture",
+      "seed": 2031,
+      "room": "workshop",
+      "instruction": "Put the smaller bolt in the hole that matches its size and the nut in the hex pocket that matches its size.",
+      "poses": {
+        "small_bolt": "leaning",
+        "large_bolt": "lying",
+        "nut": "on_edge"
+      },
+      "clutter_count": 2,
+      "fixture_xy_m": [
+        0.6029651526833092,
+        0.042525680444150255
+      ],
+      "fixture_yaw_rad": -1.4470194119383977
+    },
+    {
+      "task_id": "bolt_and_nut_to_fixture",
+      "seed": 2075,
+      "room": "workshop",
+      "instruction": "Place the nut in the hex pocket that matches its size and the smaller bolt in the hole that matches its size.",
+      "poses": {
+        "small_bolt": "leaning",
+        "large_bolt": "lying",
+        "nut": "lying"
+      },
+      "clutter_count": 2,
+      "fixture_xy_m": [
+        0.6151114960520412,
+        0.018294194616966512
+      ],
+      "fixture_yaw_rad": -1.713095028072495
+    },
+    {
+      "task_id": "bolt_and_nut_to_fixture",
+      "seed": 2084,
+      "room": "office",
+      "instruction": "Insert the bolt nearer the tray into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+      "poses": {
+        "small_bolt": "leaning",
+        "large_bolt": "lying",
+        "nut": "lying"
+      },
+      "clutter_count": 1,
+      "fixture_xy_m": [
+        0.6202598539519714,
+        -0.018506277122702974
+      ],
+      "fixture_yaw_rad": -1.3402585272938157
+    },
+    {
+      "task_id": "bolt_and_nut_to_fixture",
+      "seed": 2142,
+      "room": "office",
+      "instruction": "Seat the nut in its hex pocket and the smaller bolt in its hole.",
+      "poses": {
+        "small_bolt": "leaning",
+        "large_bolt": "lying",
+        "nut": "lying"
+      },
+      "clutter_count": 2,
+      "fixture_xy_m": [
+        0.6266532869864042,
+        -0.00901292124972714
+      ],
+      "fixture_yaw_rad": -1.3349744551249967
+    },
+    {
+      "task_id": "bolt_and_nut_to_fixture",
+      "seed": 2012,
+      "room": "office",
+      "instruction": "Insert the shorter bolt into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+      "poses": {
+        "small_bolt": "leaning",
+        "large_bolt": "lying",
+        "nut": "lying"
+      },
+      "clutter_count": 0,
+      "fixture_xy_m": [
+        0.577724709991262,
+        0.04693042638110348
+      ],
+      "fixture_yaw_rad": -1.4845754968554405
+    },
+    {
+      "task_id": "bolt_and_nut_to_fixture",
+      "seed": 2046,
+      "room": "office",
+      "instruction": "Insert the shorter bolt into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+      "poses": {
+        "small_bolt": "leaning",
+        "large_bolt": "lying",
+        "nut": "lying"
+      },
+      "clutter_count": 0,
+      "fixture_xy_m": [
+        0.5801436852428634,
+        -0.02138094644862088
+      ],
+      "fixture_yaw_rad": -1.4162539409162613
+    },
+    {
+      "task_id": "bolt_and_nut_to_fixture",
+      "seed": 2005,
+      "room": "office",
+      "instruction": "Insert the shorter bolt into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+      "poses": {
+        "small_bolt": "leaning",
+        "large_bolt": "lying",
+        "nut": "on_edge"
+      },
+      "clutter_count": 2,
+      "fixture_xy_m": [
+        0.6042406958825538,
+        -0.02067458624546549
+      ],
+      "fixture_yaw_rad": -1.633381136707095
+    },
+    {
+      "task_id": "bolt_and_nut_to_fixture",
+      "seed": 2009,
+      "room": "office",
+      "instruction": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+      "poses": {
+        "small_bolt": "lying",
+        "large_bolt": "lying",
+        "nut": "on_edge"
+      },
+      "clutter_count": 2,
+      "fixture_xy_m": [
+        0.5742820350811096,
+        0.034414941513526684
+      ],
+      "fixture_yaw_rad": -1.350312111571582
+    },
+    {
+      "task_id": "bolt_and_nut_to_fixture",
+      "seed": 2039,
+      "room": "office",
+      "instruction": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+      "poses": {
+        "small_bolt": "lying",
+        "large_bolt": "lying",
+        "nut": "on_edge"
+      },
+      "clutter_count": 0,
+      "fixture_xy_m": [
+        0.6206874646707304,
+        -0.018467618256004743
+      ],
+      "fixture_yaw_rad": -1.586410134779328
+    },
+    {
+      "task_id": "bolt_and_nut_to_fixture",
+      "seed": 2041,
+      "room": "office",
+      "instruction": "Insert the smaller bolt into its hole and seat the nut in its hex pocket.",
+      "poses": {
+        "small_bolt": "leaning",
+        "large_bolt": "lying",
+        "nut": "lying"
+      },
+      "clutter_count": 1,
+      "fixture_xy_m": [
+        0.6222755659930653,
+        0.03738225540597048
+      ],
+      "fixture_yaw_rad": -1.6223694251590062
+    },
+    {
+      "task_id": "bolt_and_nut_to_fixture",
+      "seed": 2026,
+      "room": "industrial_bay",
+      "instruction": "Insert the smaller bolt into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+      "poses": {
+        "small_bolt": "lying",
+        "large_bolt": "lying",
+        "nut": "on_edge"
+      },
+      "clutter_count": 1,
+      "fixture_xy_m": [
+        0.6192114292672849,
+        0.041598363865650134
+      ],
+      "fixture_yaw_rad": -1.6696805738285059
+    },
+    {
+      "task_id": "bolt_and_nut_to_fixture",
+      "seed": 2120,
+      "room": "industrial_bay",
+      "instruction": "Seat the nut in its hex pocket and the smaller bolt in its hole.",
+      "poses": {
+        "small_bolt": "lying",
+        "large_bolt": "lying",
+        "nut": "on_edge"
+      },
+      "clutter_count": 2,
+      "fixture_xy_m": [
+        0.596884040856982,
+        0.04642390307238617
+      ],
+      "fixture_yaw_rad": -1.6543031623025155
+    },
+    {
+      "task_id": "bolt_and_nut_to_fixture",
+      "seed": 2000,
+      "room": "industrial_bay",
+      "instruction": "Insert the smaller bolt into its hole and seat the nut in its hex pocket.",
+      "poses": {
+        "small_bolt": "leaning",
+        "large_bolt": "lying",
+        "nut": "lying"
+      },
+      "clutter_count": 0,
+      "fixture_xy_m": [
+        0.5833981291230276,
+        0.012572779056838857
+      ],
+      "fixture_yaw_rad": -1.6378052948993493
+    },
+    {
+      "task_id": "bolt_and_nut_to_fixture",
+      "seed": 2048,
+      "room": "industrial_bay",
+      "instruction": "Insert the bolt nearer the tray into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+      "poses": {
+        "small_bolt": "leaning",
+        "large_bolt": "lying",
+        "nut": "on_edge"
+      },
+      "clutter_count": 1,
+      "fixture_xy_m": [
+        0.5665900081384555,
+        0.02164833615031668
+      ],
+      "fixture_yaw_rad": -1.5219642813260703
+    },
+    {
+      "task_id": "bolt_and_nut_to_fixture",
+      "seed": 2029,
+      "room": "industrial_bay",
+      "instruction": "Put the smaller of the two bolts in its matching hole, then the nut in its matching hex pocket.",
+      "poses": {
+        "small_bolt": "leaning",
+        "large_bolt": "lying",
+        "nut": "lying"
+      },
+      "clutter_count": 0,
+      "fixture_xy_m": [
+        0.6282024793671431,
+        -0.0180850721328972
+      ],
+      "fixture_yaw_rad": -1.7384067536123777
+    },
+    {
+      "task_id": "bolt_and_nut_to_fixture",
+      "seed": 2035,
+      "room": "industrial_bay",
+      "instruction": "Place the nut in the hex pocket that matches its size and the smaller bolt in the hole that matches its size.",
+      "poses": {
+        "small_bolt": "lying",
+        "large_bolt": "lying",
+        "nut": "on_edge"
+      },
+      "clutter_count": 1,
+      "fixture_xy_m": [
+        0.6042624408500753,
+        0.02823847891771821
+      ],
+      "fixture_yaw_rad": -1.5574572441267824
+    },
+    {
+      "task_id": "bolt_and_nut_to_fixture",
+      "seed": 2047,
+      "room": "industrial_bay",
+      "instruction": "Seat the nut in its hex pocket and the smaller bolt in its hole.",
+      "poses": {
+        "small_bolt": "lying",
+        "large_bolt": "lying",
+        "nut": "on_edge"
+      },
+      "clutter_count": 2,
+      "fixture_xy_m": [
+        0.5644225121311689,
+        -0.0019841061996335226
+      ],
+      "fixture_yaw_rad": -1.4151624453626814
+    },
+    {
+      "task_id": "bolt_and_nut_to_fixture",
+      "seed": 2053,
+      "room": "industrial_bay",
+      "instruction": "Insert the smaller bolt into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+      "poses": {
+        "small_bolt": "leaning",
+        "large_bolt": "lying",
+        "nut": "lying"
+      },
+      "clutter_count": 2,
+      "fixture_xy_m": [
+        0.6051359274682167,
+        0.011951061847064444
+      ],
+      "fixture_yaw_rad": -1.4219676024584844
+    },
+    {
+      "task_id": "bolt_and_nut_to_fixture",
+      "seed": 2014,
+      "room": "real_cell",
+      "instruction": "Insert the bolt nearer the tray into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+      "poses": {
+        "small_bolt": "leaning",
+        "large_bolt": "lying",
+        "nut": "on_edge"
+      },
+      "clutter_count": 1,
+      "fixture_xy_m": [
+        0.6076949906925451,
+        0.03989182132354274
+      ],
+      "fixture_yaw_rad": -1.5215536176853828
+    },
+    {
+      "task_id": "bolt_and_nut_to_fixture",
+      "seed": 2086,
+      "room": "real_cell",
+      "instruction": "Insert the smaller bolt into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+      "poses": {
+        "small_bolt": "lying",
+        "large_bolt": "lying",
+        "nut": "on_edge"
+      },
+      "clutter_count": 2,
+      "fixture_xy_m": [
+        0.5953592160207064,
+        0.0367973385043914
+      ],
+      "fixture_yaw_rad": -1.7218767242976487
+    },
+    {
+      "task_id": "bolt_and_nut_to_fixture",
+      "seed": 2002,
+      "room": "real_cell",
+      "instruction": "Place the nut in the hex pocket that matches its size and the smaller bolt in the hole that matches its size.",
+      "poses": {
+        "small_bolt": "leaning",
+        "large_bolt": "lying",
+        "nut": "lying"
+      },
+      "clutter_count": 1,
+      "fixture_xy_m": [
+        0.5656961493491769,
+        0.022881246307650156
+      ],
+      "fixture_yaw_rad": -1.6319479360954863
+    },
+    {
+      "task_id": "bolt_and_nut_to_fixture",
+      "seed": 2024,
+      "room": "real_cell",
+      "instruction": "Insert the bolt nearer the tray into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+      "poses": {
+        "small_bolt": "leaning",
+        "large_bolt": "lying",
+        "nut": "lying"
+      },
+      "clutter_count": 1,
+      "fixture_xy_m": [
+        0.5875432053838368,
+        0.022580984802731012
+      ],
+      "fixture_yaw_rad": -1.482213008105331
+    },
+    {
+      "task_id": "bolt_and_nut_to_fixture",
+      "seed": 2001,
+      "room": "real_cell",
+      "instruction": "Place the nut in the hex pocket that matches its size and the smaller bolt in the hole that matches its size.",
+      "poses": {
+        "small_bolt": "lying",
+        "large_bolt": "lying",
+        "nut": "on_edge"
+      },
+      "clutter_count": 1,
+      "fixture_xy_m": [
+        0.615072895770628,
+        0.04351375687910629
+      ],
+      "fixture_yaw_rad": -1.3438045589477872
+    },
+    {
+      "task_id": "bolt_and_nut_to_fixture",
+      "seed": 2013,
+      "room": "real_cell",
+      "instruction": "Insert the smaller bolt into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+      "poses": {
+        "small_bolt": "lying",
+        "large_bolt": "lying",
+        "nut": "on_edge"
+      },
+      "clutter_count": 0,
+      "fixture_xy_m": [
+        0.6330672943569625,
+        0.01819887190298143
+      ],
+      "fixture_yaw_rad": -1.5132225900563383
+    },
+    {
+      "task_id": "bolt_and_nut_to_fixture",
+      "seed": 2019,
+      "room": "real_cell",
+      "instruction": "Seat the nut in its hex pocket and the smaller bolt in its hole.",
+      "poses": {
+        "small_bolt": "leaning",
+        "large_bolt": "lying",
+        "nut": "lying"
+      },
+      "clutter_count": 2,
+      "fixture_xy_m": [
+        0.5779473750309106,
+        0.006992790017663819
+      ],
+      "fixture_yaw_rad": -1.5722658742703877
+    },
+    {
+      "task_id": "bolt_and_nut_to_fixture",
+      "seed": 2043,
+      "room": "real_cell",
+      "instruction": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+      "poses": {
+        "small_bolt": "leaning",
+        "large_bolt": "lying",
+        "nut": "on_edge"
+      },
+      "clutter_count": 0,
+      "fixture_xy_m": [
+        0.5779181975529729,
+        0.04023473012961554
+      ],
+      "fixture_yaw_rad": -1.522939627815989
+    }
+  ],
+  "pressure_screen": {
+    "seeds": [
+      2060,
+      2005
+    ],
+    "case_count": 4,
+    "purpose": "Predeclared short screen covering both public tasks, bolt and washer, two rooms, and both hard fixture poses. Track separately from the 64-case pressure suite."
+  }
+}
