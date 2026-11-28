@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Practice replay · Reality Check</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="practice-replay.js" defer></script>
+</head>
+<body>
+  <main class="replay-page">
+    <nav><a id="back" href="./">Practice console</a></nav>
+    <header class="page-head">
+      <div><h1 id="title">Practice replay</h1><p id="context"></p></div>
+    </header>
+    <p id="status" role="status">Loading camera evidence…</p>
+    <div id="evidence" hidden>
+      <p id="instruction"></p>
+      <p id="outcome"></p>
+      <div class="replay-toolbar">
+        <button class="button secondary" type="button" id="play">Play</button>
+        <input type="range" min="0" value="0" id="timeline" aria-label="Captured frame">
+        <output id="step" for="timeline"></output>
+      </div>
+      <section aria-labelledby="current-title">
+        <h2 id="current-title">Current views</h2>
+        <div id="current" class="replay-cameras"></div>
+      </section>
+      <section aria-labelledby="goal-title">
+        <h2 id="goal-title">Goal views</h2>
+        <div id="goal" class="replay-cameras"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

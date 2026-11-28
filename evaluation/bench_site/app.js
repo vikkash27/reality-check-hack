@@ -1,13 +1,14 @@
 "use strict";
 const $ = (id) => document.getElementById(id);
+const query = new URLSearchParams(location.search);
 const state = {
   connected: false,
   busy: false,
   suites: [],
   runs: [],
   local: [],
-  selected: null,
-  compare: "",
+  selected: query.get("run"),
+  compare: query.get("compare") || "",
   download: null,
   catalogLoaded: false,
 };
@@ -145,8 +146,10 @@ function renderConnection() {
     : "Hosted review";
   $("connection").classList.toggle("live", state.connected);
   $("execution-mode").textContent = state.connected
-    ? "Local Docker"
+    ? state.execution
     : "Report review";
+  $("live-playground").hidden = !state.connected;
+  $("demo-catalog").hidden = !state.connected;
   $("runner-note").textContent = state.connected
     ? "Runs execute on this machine. Local practice uses no EngineExchange submission slot."
     : "Import reports or review published results here. Start the local console on your Mac to launch benchmarks.";
@@ -183,8 +186,12 @@ function taskMeans(report) {
 function renderChart(report) {
   const means = taskMeans(report);
   const compared = allRuns().find((run) => run.id === state.compare)?.report;
-  const paired = compared ? taskMeans(compared) : new Map();
+  const compatible = compared && compatibleCases(report, compared);
+  const paired = compatible ? taskMeans(compared) : new Map();
   $("comparison-note").hidden = !compared;
+  if (compared) $("comparison-note").textContent = compatible
+    ? "Both reports use the same public task and seed panel. See the recorded runtime settings below."
+    : "These reports use different cases or runtime settings. A paired score delta is unavailable.";
   const scale = Math.max(100, ...means.values(), ...paired.values());
   $("score-chart").replaceChildren();
   for (const [task, value] of means) {
@@ -213,6 +220,23 @@ function renderChart(report) {
     row.append(track, score);
     $("score-chart").append(row);
   }
+}
+function compatibleCases(report, reference) {
+  const caseKey = (row) => JSON.stringify([row.task, row.seed, row.room ?? null]);
+  if (!report.protocol || !reference.protocol) return false;
+  const referenceByCase = new Map(reference.episodes.map((row) => [caseKey(row), row]));
+  if (referenceByCase.size !== report.episodes.length || referenceByCase.size !== reference.episodes.length ||
+      new Set(report.episodes.map(caseKey)).size !== report.episodes.length) return false;
+  if (!report.episodes.every((row) => {
+    const match = referenceByCase.get(caseKey(row));
+    if (!match) return false;
+    return ["reset_cameras_sha256", "initial_observation_sha256", "initial_physics_sha256"].every((field) =>
+      row[field] === undefined || match[field] === undefined ||
+      JSON.stringify(row[field]) === JSON.stringify(match[field]));
+  })) return false;
+  return ["execution", "pack", "max_steps", "profile", "room", "camera_configuration", "timing", "act_budget_s",
+    "engine", "modal_sandbox", "platform", "runtime_image"].every((field) =>
+    JSON.stringify(report.protocol[field] ?? null) === JSON.stringify(reference.protocol[field] ?? null));
 }
 function renderReport(report, run) {
   const rows = report.episodes;
@@ -243,13 +267,13 @@ function renderReport(report, run) {
         : report.scorer || "Practice report",
     ),
     metric(
-      "Delivered act time",
+      "Recorded act time",
       `${number(time, 3)} s`,
       `${calls} policy calls`,
     ),
     metric(
       "Clamped steps",
-      number(clamps, 0),
+      rows.some((row) => row.clamps !== undefined) ? number(clamps, 0) : "—",
       `${rows.reduce((sum, row) => sum + (row.steps || 0), 0).toLocaleString()} control steps`,
     ),
   );
@@ -310,18 +334,40 @@ function renderReport(report, run) {
         ),
         element("td", "", number(row.act?.calls, 0)),
         element("td", "", `${number(row.act?.total_s, 3)} s`),
-        element("td", "", number(sumEntries(row.clamps), 0)),
+        element("td", "", row.clamps === undefined ? "—" : number(sumEntries(row.clamps), 0)),
       );
+      const cameras = element("td", "", "—");
+      if (row.replay_id && state.connected) {
+        const replay = element("a", "text-link", "Replay");
+        replay.href = `practice-replay.html?run=${encodeURIComponent(run.id)}&episode=${encodeURIComponent(row.replay_id)}`;
+        cameras.replaceChildren(replay);
+      }
+      tr.append(cameras);
       return tr;
     }),
   );
   const provenance = report.provenance || {};
+  const protocol = report.protocol || {};
   const fields = [
+    ["Execution", protocol.execution],
+    ["Participant pack", protocol.pack],
+    ["GPU", protocol.gpu],
+    ["Modal app", protocol.modal_app],
+    ["Modal sandbox", protocol.modal_sandbox],
+    ["Case seeds", protocol.seeds?.join(", ")],
+    ["Case room", protocol.room || (protocol.profile ? "Assigned by seed" : null)],
+    ["Step limit", protocol.max_steps],
+    ["Cameras", protocol.camera_configuration],
+    ["Engine build", protocol.engine ? JSON.stringify(protocol.engine) : null],
+    ["Act timing method", protocol.timing],
     [
       "Policy commit",
       provenance.git_sha || report.source_commit || run.source_commit,
     ],
     ["Model revision", provenance.hf_sha],
+    ["Model snapshot", provenance.model_snapshot],
+    ["Weights manifest SHA-256", provenance.weights_manifest_sha256],
+    ["Geometric base", provenance.geometric_base],
     [
       "Image digest",
       provenance.image_platform_digest || report.image_platform_digest,
@@ -329,7 +375,7 @@ function renderReport(report, run) {
     ["Source tree", provenance.tree_sha256],
     [
       "Reported act budget",
-      Number.isFinite(report.act_budget_s) ? `${report.act_budget_s} s` : null,
+      Number.isFinite(protocol.act_budget_s ?? report.act_budget_s) ? `${protocol.act_budget_s ?? report.act_budget_s} s` : null,
     ],
     [
       "Policy readiness",
@@ -487,6 +533,7 @@ async function refresh() {
     const firstConnection = !state.connected;
     state.connected = true;
     state.busy = Boolean(payload.busy);
+    state.execution = payload.execution || "Local Docker";
     state.runs = payload.runs;
     populateSuites(payload.suites);
     if (Array.isArray(payload.candidates) && payload.candidates.length) {

@@ -77,12 +77,12 @@ def manual_action(body, grip):
 
 
 class Playground:
-    def __init__(self, engine, policy):
+    def __init__(self, engine, policy, recordings=ROOT / ".local/playground/data-v1"):
         self.engine = engine_url(engine)
         self.policy = engine_url(policy)
         if urlsplit(self.engine).port in {18090, 18091}:
             raise ValueError("Use the dedicated playground engine. Ports 18090 and 18091 are the shared benchmarks.")
-        self.recordings = Recordings(ROOT / ".local/playground/data-v1")
+        self.recordings = Recordings(recordings)
         self.lock = threading.Lock()
         self.frame = None
         self.tasks = []
@@ -255,8 +255,9 @@ def main():
     parser.add_argument("--port", type=int, default=8771)
     parser.add_argument("--engine", default="http://127.0.0.1:18094")
     parser.add_argument("--policy", default="http://127.0.0.1:18095")
+    parser.add_argument("--recordings", type=Path, default=ROOT / ".local/playground/data-v1")
     args = parser.parse_args()
-    lab = Playground(args.engine, args.policy)
+    lab = Playground(args.engine, args.policy, args.recordings)
     address = f"http://127.0.0.1:{args.port}"
     try:
         server = ThreadingHTTPServer(("127.0.0.1", args.port), partial(Handler, lab=lab))

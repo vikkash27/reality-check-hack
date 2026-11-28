@@ -1,4 +1,5 @@
-"""Start Kazy's pinned local playground policy on 127.0.0.1:18095 (Docker)."""
+"""Start Kazy's pinned local playground policy on 127.0.0.1:18095."""
+import argparse
 import io
 import json
 from pathlib import Path
@@ -60,4 +61,20 @@ def main(name=NAME, port=18095):
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--native-pack", type=Path, help="Use the supplied SDK and the current native Python environment.")
+    parser.add_argument("--release-cache", type=Path, default=ROOT / ".local/releases/kazy",
+                        help="Directory containing the pinned Kazy release cache.")
+    args = parser.parse_args()
+    if args.native_pack:
+        from evaluation.native_practice import serve_policy
+
+        release = prepare(args.release_cache)
+        check_tracked_files(release / "code", CODE)
+        with tempfile.TemporaryDirectory(prefix="rc-playground-") as temporary:
+            folder = Path(temporary)
+            source = export_source(release / "code", CODE, folder)
+            serve_policy(source, args.native_pack.resolve() / "starter/rc_sdk",
+                         release / "weights", folder / "port.json", port=18095)
+    else:
+        main()

@@ -1046,3 +1046,51 @@ footer {
   .nav-link[href="planners.html"] { display:block }
   .rail nav { flex-wrap:wrap }
 }
+
+.replay-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(16px, 4vw, 40px);
+}
+.replay-page nav, .replay-page section, .replay-toolbar {
+  margin-bottom: 18px;
+}
+.replay-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+.replay-toolbar input {
+  min-width: 120px;
+  flex: 1;
+  accent-color: var(--green);
+}
+.replay-toolbar output {
+  width: 145px;
+}
+.replay-cameras {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.replay-cameras figure {
+  margin: 0;
+}
+.replay-cameras figcaption {
+  text-transform: capitalize;
+  color: var(--muted);
+}
+.replay-cameras img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: var(--ink);
+  border-radius: 6px;
+}
+@media (max-width: 560px) {
+  .replay-cameras { grid-template-columns: 1fr; }
+}
