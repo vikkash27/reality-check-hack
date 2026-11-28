@@ -60,12 +60,13 @@ def trace(case,policy):
 def main():
     p=argparse.ArgumentParser()
     for name in ('source','calibration','model','output'):p.add_argument(name,type=Path)
+    p.add_argument('--seed',type=int,default=7792101)
     args=p.parse_args()
     os.environ['RC_WEIGHTS_DIR']=str(args.calibration.resolve())
     sys.path.insert(0,str(args.source.resolve()))
     from transfer_dispatch.policy import TransferDispatchPolicy
     cv2.setNumThreads(1)
-    case=next(c for c in cases('dev') if c['seed']==7792101)
+    case=next(c for c in cases('dev') if c['seed']==args.seed)
     teacher=TransferDispatchPolicy();teacher.load()
     original=trace(case,teacher)
     learned=trace(case,FeedbackPolicy(args.model))
