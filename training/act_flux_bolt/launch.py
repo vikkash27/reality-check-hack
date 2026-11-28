@@ -3,6 +3,8 @@
 import argparse
 import hashlib
 import json
+import os
+import secrets
 import shutil
 import subprocess
 import tempfile
@@ -104,6 +106,8 @@ def launch(args):
             IMAGE, setup_dockerfile_commands=["USER root", "ENTRYPOINT []"]
         ).add_local_dir(folder, "/team")
         image.build(app)
+        serving = args.stage == "serve"
+        token = secrets.token_urlsafe(32) if serving else None
         sb = modal.Sandbox.create(
             "/opt/venv/bin/python",
             "-u",
@@ -116,9 +120,12 @@ def launch(args):
             gpu="RTX-PRO-6000",
             cpu=2,
             memory=32768,
-            block_network=True,
+            block_network=not serving,
+            encrypted_ports=[8080] if serving else [],
+            outbound_cidr_allowlist=[] if serving else None,
             volumes={"/volume": volume},
             env={
+                **({"BRIDGE_TOKEN": token} if serving else {}),
                 "PYTHONPATH": "/team",
                 "F3_NATTEN_BACKEND": "flex-fna",
                 "HF_HUB_OFFLINE": "1",
@@ -140,6 +147,23 @@ def launch(args):
         print(receipt, flush=True)
         for line in sb.stdout:
             print(line, end="", flush=True)
+            if serving and line.startswith("READY "):
+                info = {
+                    "url": sb.tunnels()[8080].url,
+                    "token": token,
+                    "model_sha256": line.strip().split()[1],
+                }
+                dst = Path("/private/tmp/dex12-act-flux-bridge.json")
+                with os.fdopen(
+                    os.open(
+                        dst.with_suffix(".partial"),
+                        os.O_EXCL | os.O_CREAT | os.O_WRONLY,
+                        0o600,
+                    ),
+                    "w",
+                ) as stream:
+                    json.dump(info, stream)
+                dst.with_suffix(".partial").replace(dst)
         sb.wait(raise_on_termination=False)
         print(sb.stderr.read(), flush=True)
         receipt.update(exit=sb.returncode, finished=time.time())
