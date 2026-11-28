@@ -14,7 +14,7 @@
 
 The fixed-offset control was added after the RGB result. Its offset is the unmodified mean training label, 1.11 and 11.32 mm in the controller's release-heading frame. On this panel a systematic release bias explains the placement gain without requiring visual input. FLUX missed 923107, whereas the zero control missed 923117. The visual input changes individual outcomes even though the counts tie.
 
-Both FLUX and stock completed the two public bolt-to-tray and two bolt-and-nut fixture probes. Their four matched action traces were byte-identical. No extra protective stops or terminal wrong seats were observed. The exact matched resets, scores, joint commands, measured target increments and hashes are in [paired.json](evidence/paired.json).
+Both FLUX and stock completed the two public bolt-to-tray and two bolt-and-nut fixture probes. Their four matched action traces were byte-identical. A second physical run replayed all 16 cases for stock, FLUX and the separately exported RGB-only participant. All 48 runs matched their reference applied-action hashes, scores and completions. The scorer recorded zero wrong seats, decoy/order violations or protective stops at any physics substep. [Independent replay](evidence/substep-audit.json) The exact matched resets, scores, joint commands, measured target increments and hashes are in [paired.json](evidence/paired.json).
 
 ## Frozen experiment
 
@@ -40,9 +40,9 @@ One Modal RTX PRO 6000 sandbox was allocated. It exited on a missing encoder wra
 
 ## Handoff
 
-The model decision is **reject FLUX promotion**. The strict RGB research export reproduces the stock Git tree with an isolated washer release hook and its exact small head. Two independent builds yielded the same file inventory SHA-256, `35c4d636c863ed2dd0d0548c2368a2a1fddf5b08bfdaf9ea7fb47afe2acbe682`. It passed the local official self-test, 10/10. It is a comparison candidate for the integration owner. The train-mean offset merits an independent prospective comparison before any release choice. No official submission was made.
+The model decision is **reject FLUX promotion**. The strict RGB research export reproduces the stock Git tree with an isolated washer release hook and its exact small head. Two independent builds yielded the same file inventory SHA-256, `35c4d636c863ed2dd0d0548c2368a2a1fddf5b08bfdaf9ea7fb47afe2acbe682`. It passed the local official self-test, 10/10. [Self-test output](evidence/rgb-selftest.txt) It is a comparison candidate for the integration owner. The train-mean offset merits an independent prospective comparison before any release choice. No official submission was made.
 
-Runtime dependencies for the incumbent were untouched. The research run used local MuJoCo 4.0.1, a standalone native-engine environment and a separate PyTorch 2.11 MPS environment with safetensors 0.8.0. Experiment files are in the shared checkout under `.local/dex12-public-washer-v2/`. The exact RGB bundle is `rgb-export/{source,weights}`. CUDA source, model weights and recorded observations stay out of Git.
+Runtime dependencies for the incumbent were untouched. The research run used local MuJoCo 4.0.1, a standalone native-engine environment and a separate PyTorch 2.11 MPS environment with safetensors 0.8.0. Experiment files are in the shared checkout under `.local/dex12-public-washer-v2/`. The exact RGB bundle is `rgb-export/{source,weights}`. The 16.7 MB private reproduction archive includes the three heads, dataset admission hashes, all 46 maps, the JPEGs, HTTP replay prefix and the deterministic RGB export. A fresh Modal Volume readback matched SHA-256 `5ebd3aa4f352bfecc5a055612eae468e8fdaa06200a8361e8b934bdc5beba5a5`. [Volume name and immutable path](evidence/reproduction.json)
 
 To reproduce the CPU check from the worker checkout with the shared artifacts mounted, point `PYTHONPATH` at the stock source, organiser SDK and compatible OpenCV. Set `RC_ENGINE_DIR` to the pinned participant engine, `RC_WEIGHTS_DIR` to the stock calibration directory and `WOUTPUT` to the shared artifact directory. The portable encoder additionally needs the pinned flux_action source on its import path.
 
