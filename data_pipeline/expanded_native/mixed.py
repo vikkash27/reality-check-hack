@@ -18,6 +18,7 @@ from data_pipeline.sim.teacher import (
 
 TRAIN = range(21860400, 21860464)
 RECOVERY_EXERCISES = range(21860458, 21860464)
+STANDING_TRAY = range(21860455, 21860458)
 RESERVED_COMBINATIONS = range(21860600, 21860624)
 HELD_OUT_GOALS = (
     ("nut_m36", "on_edge", "nut_pocket"),
@@ -47,7 +48,7 @@ def plan(seed):
         "lying" if index < 6 else ("standing", "lying", "leaning")[index // 2 % 3]
     )
     nut_pose = "on_edge" if index >= 6 and index % 4 == 1 and nut != 36 else "lying"
-    if bolt == 30 and bolt_pose == "leaning":
+    if seed in STANDING_TRAY or (bolt == 30 and bolt_pose == "leaning"):
         bolt_pose = "standing"
     description = [
         (f"nut_m{nut}", nut_pose, -5),
@@ -85,6 +86,15 @@ def plan(seed):
         ),
         ("washer", "tray", f"Place the M{washer} washer in the tray.", "washer_tray"),
     ]
+    if seed in STANDING_TRAY:
+        forks.append(
+            (
+                "bolt",
+                "tray",
+                f"Move the M{bolt} bolt to the tray and stand it on its head.",
+                "bolt_tray_standing",
+            )
+        )
     # Only the stock M33 is wide enough to bridge the M24 hole and its chamfer.
     if washer == 33:
         forks.append(
@@ -103,13 +113,16 @@ def environment(eng, seed, fork, *, render=False):
     from rc_engine.tasks.tabletop import TableTask
 
     parts, _, _ = plan(seed)
-    target, seat, instruction, _ = fork
+    target, seat, instruction, family = fork
+    goal = {"part": target, "seat": seat}
+    if family == "bolt_tray_standing":
+        goal["pose"] = "standing"
     spec = {
         "task_id": "expanded_native_mixed",
         "visibility": "public",
         "instruction": instruction,
         "parts": parts,
-        "goals": [{"part": target, "seat": seat}],
+        "goals": [goal],
         "decoys": [
             {"part": part, "not_in": [seat]} for part in PARTS if part != target
         ],
@@ -339,6 +352,36 @@ class BoreTeacher(FixtureBoltTeacher):
             Phase("retreat", 1),
             Phase("hold", 1, wait=10**9),
         ]
+
+
+class StandingTrayTeacher(BoreTeacher):
+    """Preserve the upright bolt pose through a tray transfer and release."""
+
+    def _plan(self):
+        phases = super()._plan()
+        return [
+            *phases[:5],
+            Phase("standing_transfer", 0),
+            Phase("standing_lower", 0),
+            Phase("release", 1, wait=24),
+            Phase("retreat", 1),
+            Phase("hold", 1, wait=10**9),
+        ]
+
+    def _begin_phase(self, control_step):
+        ph = self.phase
+        if ph.name in ("standing_transfer", "standing_lower"):
+            source, rotation = self.env.part_pose(self.part.name)
+            palm, wrist = self._palm_pose()
+            destination, _ = self.env.seated_pose(self.goal)
+            if rotation[2, 0] > -0.9:
+                ph.pos, ph.rot = palm, wrist
+            else:
+                clearance = 0.16 if ph.name == "standing_transfer" else 0.012
+                ph.pos, ph.rot = destination + clearance * UP + (palm - source), wrist
+            ph.speed = 0.005 if ph.name == "standing_transfer" else 0.002
+            ph.wait = 30
+        super()._begin_phase(control_step)
 
 
 TEACHER = {"nut": PocketTeacher, "bolt": BoreTeacher, "washer": RingTeacher}

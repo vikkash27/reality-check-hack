@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import base64
 import hashlib
+import importlib
 import json
 import os
 import subprocess
@@ -346,6 +347,8 @@ def collect_mixed(eng, output, seeds):
                 seed in mixed.RECOVERY_EXERCISES and family == "washer_tray"
             )
             factory = mixed.TEACHER[target]
+            if family == "bolt_tray_standing":
+                factory = mixed.StandingTrayTeacher
             if recovery_exercise:
                 factory = partial(factory, exercise_recovery=True)
             with closing(mixed.environment(eng, seed, fork)) as env:
@@ -471,6 +474,30 @@ def collect(args):
     runtime = engine.provenance(eng)
     if runtime["bundle_published_from"] != PACK:
         raise ValueError("Wrong participant pack revision")
+    base_revision = os.environ.get("EXPANDED_NATIVE_CODE_REVISION")
+    if base_revision is None:
+        base_revision = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
+        ).strip()
+    adapter = importlib.import_module(f"data_pipeline.expanded_native.{args.family}")
+    files = [
+        Path(__file__),
+        Path(mixed.__file__),
+        Path(stock.__file__),
+        Path(adapter.__file__),
+    ]
+    files.extend(
+        ROOT / "data_pipeline" / "sim" / name
+        for name in (
+            "engine.py",
+            "teacher.py",
+            "nut_teacher.py",
+            "fixture_bolt_teacher.py",
+        )
+    )
+    source_hashes = {
+        str(path.resolve().relative_to(ROOT)): sha256(path) for path in files
+    }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=args.out.parent) as temporary:
         output = Path(temporary) / "shard"
@@ -478,19 +505,9 @@ def collect(args):
         if args.family == "mixed":
             episodes, windows, pairs = collect_mixed(eng, output, args.seeds)
         else:
-            if args.family == "nut":
-                from data_pipeline.expanded_native import nut as adapter
-            else:
-                from data_pipeline.expanded_native import assembly as adapter
             episodes, windows, pairs = adapter.collect_shard(args, output)
-        base_revision = os.environ.get("EXPANDED_NATIVE_CODE_REVISION")
-        if base_revision is None:
-            base_revision = subprocess.check_output(
-                ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
-            ).strip()
-        code_files = [Path(__file__), Path(mixed.__file__), Path(stock.__file__)]
-        if args.family != "mixed":
-            code_files.append(Path(adapter.__file__))
+        if any(sha256(ROOT / rel) != digest for rel, digest in source_hashes.items()):
+            raise ValueError("Collector source changed during execution")
         source = {
             "family": args.family,
             "code_revision": base_revision,
@@ -499,10 +516,7 @@ def collect(args):
             "horizon": WINDOW,
             "safety": "enforce",
             "camera_order": list(stock.ROLES),
-            "source_sha256": {
-                str(path.resolve().relative_to(ROOT)): sha256(path)
-                for path in code_files
-            },
+            "source_sha256": source_hashes,
             "episodes": {
                 ep["parent"]: {
                     key: ep[key]
