@@ -1,0 +1,2314 @@
+{
+  "summary": {
+    "control": {
+      "geometric": {
+        "n": 2,
+        "success": 1,
+        "stops": 1,
+        "pad": 2,
+        "two_pad": 2,
+        "two_pad_lift_10mm": 2,
+        "two_pad_lift_55mm": 2,
+        "handoff": 0,
+        "rest_placement": 1,
+        "mean_score": 49.94249325559913,
+        "max_act_s": 0.1186927919043228,
+        "max_startup_s": 0.0027919999847654253
+      },
+      "original": {
+        "n": 2,
+        "success": 0,
+        "stops": 1,
+        "pad": 0,
+        "two_pad": 0,
+        "two_pad_lift_10mm": 0,
+        "two_pad_lift_55mm": 0,
+        "handoff": 0,
+        "rest_placement": 0,
+        "mean_score": 0.0,
+        "max_act_s": 14.226681237865705,
+        "max_startup_s": 2.8968302499852143
+      },
+      "control": {
+        "n": 2,
+        "success": 0,
+        "stops": 2,
+        "pad": 1,
+        "two_pad": 0,
+        "two_pad_lift_10mm": 0,
+        "two_pad_lift_55mm": 0,
+        "handoff": 0,
+        "rest_placement": 0,
+        "mean_score": 0.0,
+        "max_act_s": 2.5739937940670643,
+        "max_startup_s": 7.870415290992241
+      },
+      "corrected": {
+        "n": 2,
+        "success": 0,
+        "stops": 0,
+        "pad": 1,
+        "two_pad": 0,
+        "two_pad_lift_10mm": 0,
+        "two_pad_lift_55mm": 0,
+        "handoff": 0,
+        "rest_placement": 0,
+        "mean_score": 0.0,
+        "max_act_s": 15.647144626098452,
+        "max_startup_s": 4.074376665987074
+      }
+    },
+    "eval": {
+      "geometric": {
+        "n": 8,
+        "success": 5,
+        "stops": 0,
+        "pad": 8,
+        "two_pad": 8,
+        "two_pad_lift_10mm": 8,
+        "two_pad_lift_55mm": 8,
+        "handoff": 0,
+        "rest_placement": 7,
+        "mean_score": 63.46669034550947,
+        "max_act_s": 0.47589995796442963,
+        "max_startup_s": 0.004481709009269252
+      },
+      "original": {
+        "n": 8,
+        "success": 0,
+        "stops": 4,
+        "pad": 3,
+        "two_pad": 1,
+        "two_pad_lift_10mm": 0,
+        "two_pad_lift_55mm": 0,
+        "handoff": 0,
+        "rest_placement": 0,
+        "mean_score": 0.0,
+        "max_act_s": 16.312982660805574,
+        "max_startup_s": 11.951232166000409
+      },
+      "control": {
+        "n": 8,
+        "success": 0,
+        "stops": 8,
+        "pad": 1,
+        "two_pad": 0,
+        "two_pad_lift_10mm": 0,
+        "two_pad_lift_55mm": 0,
+        "handoff": 0,
+        "rest_placement": 0,
+        "mean_score": 0.0,
+        "max_act_s": 4.273000371817034,
+        "max_startup_s": 1.7947742500109598
+      },
+      "corrected": {
+        "n": 8,
+        "success": 1,
+        "stops": 2,
+        "pad": 4,
+        "two_pad": 2,
+        "two_pad_lift_10mm": 1,
+        "two_pad_lift_55mm": 1,
+        "handoff": 1,
+        "rest_placement": 1,
+        "mean_score": 10.404596534199422,
+        "max_act_s": 27.68825028691208,
+        "max_startup_s": 13.990429291996406
+      }
+    }
+  },
+  "trials": [
+    {
+      "case": {
+        "seed": 98171000,
+        "room": "office",
+        "split": "control",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "geometric",
+      "posture": "lying",
+      "initial_hash": "daa7c048af789828e8897f3b082c48e65e1fed56d56584badf5c71f2971a7910",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "dde2cd69e207b6925b0bca266610f6a2724e67f146a065935067fd4fda6f8fe8",
+          "left": "479309aa2d7fd28004ea5eef6c7911e705b5ec890a1be76175483b3056d9d5b3",
+          "right": "129e9a39fd01af9f74d049bde2f26cd7a8c15e95e67e0d7f6fdc3f07adab9285"
+        },
+        "goal": {
+          "wrist": "b684097b8ade53461ee0d6dbfdf9e5a3587aba47e30fa3aa8c5044fde621b189",
+          "left": "3d96feeb2f8f7b8af0f8b6f4dca3ddf941966a90bf9061c1a909e9746a3f2a15",
+          "right": "8f9947565ac685847c90c5638be94144a65ceb4bfed06afb428708f3b2335191"
+        }
+      },
+      "applied_sha256": "42b8ed349b1f502bc42f69e006ffc678b964b419b9c724c0653caed0f9b5781f",
+      "terminal_hash": "d49ff53c5d88f8b7cf5a22f60b8f9cade09e6d8bb972f1c9b8c8f928ff66ddbf",
+      "steps": 331,
+      "success": false,
+      "score": 3.5243710154379846,
+      "stop": {
+        "limit": "tcp_force_n",
+        "value": 156.0,
+        "step": 331
+      },
+      "events": {
+        "approach": 1,
+        "close": 73,
+        "pad": 79,
+        "two_pad": 79,
+        "two_pad_lift_10mm": 98,
+        "two_pad_lift_55mm": 101,
+        "rest_placement": null,
+        "handoff": null,
+        "stop": 331
+      },
+      "call_count": 56,
+      "policy_seconds": 0.09436425205785781,
+      "warmup_seconds": 0.04080820799572393,
+      "startup_seconds": 0.002442958008032292,
+      "call_p95_ms": 6.490676765679382,
+      "peak_safety": {
+        "tcp_force_n": 155.98543828382486,
+        "momentum_kg_m_s": 4.013492429748162,
+        "power_w": 39.03140545745046
+      },
+      "max_controller_target_error_rad": null,
+      "trace_sha256": "e96e9b27dfbd63e76033828fca331c6cbe90abb4957c46518fe08a61a7fd1fc8"
+    },
+    {
+      "case": {
+        "seed": 98171000,
+        "room": "office",
+        "split": "control",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "original",
+      "posture": "lying",
+      "initial_hash": "daa7c048af789828e8897f3b082c48e65e1fed56d56584badf5c71f2971a7910",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "dde2cd69e207b6925b0bca266610f6a2724e67f146a065935067fd4fda6f8fe8",
+          "left": "479309aa2d7fd28004ea5eef6c7911e705b5ec890a1be76175483b3056d9d5b3",
+          "right": "129e9a39fd01af9f74d049bde2f26cd7a8c15e95e67e0d7f6fdc3f07adab9285"
+        },
+        "goal": {
+          "wrist": "b684097b8ade53461ee0d6dbfdf9e5a3587aba47e30fa3aa8c5044fde621b189",
+          "left": "3d96feeb2f8f7b8af0f8b6f4dca3ddf941966a90bf9061c1a909e9746a3f2a15",
+          "right": "8f9947565ac685847c90c5638be94144a65ceb4bfed06afb428708f3b2335191"
+        }
+      },
+      "applied_sha256": "158d9c60ca2388dc89dfce76de5abfbedecef8a06140388398067f6580f08aaa",
+      "terminal_hash": "2bb4193c19032766e62d8f03df291847caff11d41b825d152ec132d415564815",
+      "steps": 438,
+      "success": false,
+      "score": 0.0,
+      "stop": {
+        "limit": "plane:front",
+        "value": 0.95,
+        "step": 438
+      },
+      "events": {
+        "approach": 1,
+        "close": 213,
+        "pad": null,
+        "two_pad": null,
+        "two_pad_lift_10mm": null,
+        "two_pad_lift_55mm": null,
+        "rest_placement": null,
+        "handoff": null,
+        "stop": 438
+      },
+      "call_count": 110,
+      "policy_seconds": 7.010898413107498,
+      "warmup_seconds": 0.07556887500686571,
+      "startup_seconds": 2.8968302499852143,
+      "call_p95_ms": 163.28693368850506,
+      "peak_safety": {
+        "tcp_force_n": 0.0,
+        "momentum_kg_m_s": 3.8719828291269955,
+        "power_w": 12.930501232625701
+      },
+      "max_controller_target_error_rad": 0.0,
+      "trace_sha256": "3472b3ec10dd80e1ae401d23770ff04195e3b6604bdc7a310703e8554a826d12"
+    },
+    {
+      "case": {
+        "seed": 98171000,
+        "room": "office",
+        "split": "control",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "control",
+      "posture": "lying",
+      "initial_hash": "daa7c048af789828e8897f3b082c48e65e1fed56d56584badf5c71f2971a7910",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "dde2cd69e207b6925b0bca266610f6a2724e67f146a065935067fd4fda6f8fe8",
+          "left": "479309aa2d7fd28004ea5eef6c7911e705b5ec890a1be76175483b3056d9d5b3",
+          "right": "129e9a39fd01af9f74d049bde2f26cd7a8c15e95e67e0d7f6fdc3f07adab9285"
+        },
+        "goal": {
+          "wrist": "b684097b8ade53461ee0d6dbfdf9e5a3587aba47e30fa3aa8c5044fde621b189",
+          "left": "3d96feeb2f8f7b8af0f8b6f4dca3ddf941966a90bf9061c1a909e9746a3f2a15",
+          "right": "8f9947565ac685847c90c5638be94144a65ceb4bfed06afb428708f3b2335191"
+        }
+      },
+      "applied_sha256": "49e0a52f78b7282cbc8de738b175d0a3eeb4935bd9880efa397c9cc1260acae4",
+      "terminal_hash": "2b0893c01390309ca34605b6e8815892ffb10748f37a99197486738fdce06234",
+      "steps": 364,
+      "success": false,
+      "score": 0.0,
+      "stop": {
+        "limit": "tcp_force_n",
+        "value": 150.3,
+        "step": 364
+      },
+      "events": {
+        "approach": 1,
+        "close": 77,
+        "pad": null,
+        "two_pad": null,
+        "two_pad_lift_10mm": null,
+        "two_pad_lift_55mm": null,
+        "rest_placement": null,
+        "handoff": null,
+        "stop": 364
+      },
+      "call_count": 91,
+      "policy_seconds": 2.5739937940670643,
+      "warmup_seconds": 0.08809895798913203,
+      "startup_seconds": 7.870415290992241,
+      "call_p95_ms": 32.27554148179479,
+      "peak_safety": {
+        "tcp_force_n": 150.33690826937726,
+        "momentum_kg_m_s": 3.858553359891947,
+        "power_w": 12.849390013915277
+      },
+      "max_controller_target_error_rad": 0.0,
+      "trace_sha256": "8868b6642884f2675490526978b2f4cde7d715cb6d1d54e568d163ec1a8f268d"
+    },
+    {
+      "case": {
+        "seed": 98171000,
+        "room": "office",
+        "split": "control",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "corrected",
+      "posture": "lying",
+      "initial_hash": "daa7c048af789828e8897f3b082c48e65e1fed56d56584badf5c71f2971a7910",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "dde2cd69e207b6925b0bca266610f6a2724e67f146a065935067fd4fda6f8fe8",
+          "left": "479309aa2d7fd28004ea5eef6c7911e705b5ec890a1be76175483b3056d9d5b3",
+          "right": "129e9a39fd01af9f74d049bde2f26cd7a8c15e95e67e0d7f6fdc3f07adab9285"
+        },
+        "goal": {
+          "wrist": "b684097b8ade53461ee0d6dbfdf9e5a3587aba47e30fa3aa8c5044fde621b189",
+          "left": "3d96feeb2f8f7b8af0f8b6f4dca3ddf941966a90bf9061c1a909e9746a3f2a15",
+          "right": "8f9947565ac685847c90c5638be94144a65ceb4bfed06afb428708f3b2335191"
+        }
+      },
+      "applied_sha256": "9a99bf89d9763ca2b0eff33943258720a172b8635c666fa044ecc7bc4c5b8cb3",
+      "terminal_hash": "5e641b326381470ec4cd636030466f283eb1ec6f5a02cb045f270a6630de0417",
+      "steps": 1200,
+      "success": false,
+      "score": 0.0,
+      "stop": null,
+      "events": {
+        "approach": 1,
+        "close": 189,
+        "pad": null,
+        "two_pad": null,
+        "two_pad_lift_10mm": null,
+        "two_pad_lift_55mm": null,
+        "rest_placement": null,
+        "handoff": null,
+        "stop": null
+      },
+      "call_count": 300,
+      "policy_seconds": 15.647144626098452,
+      "warmup_seconds": 0.4210384170000907,
+      "startup_seconds": 4.0714805419847835,
+      "call_p95_ms": 86.67665000248236,
+      "peak_safety": {
+        "tcp_force_n": 40.10503746122133,
+        "momentum_kg_m_s": 3.8106572402249284,
+        "power_w": 14.40269146122066
+      },
+      "max_controller_target_error_rad": 0.0,
+      "trace_sha256": "186925f219a739376f10e41636a72bf48e12386c25e44f0ae20d82794f5d8858"
+    },
+    {
+      "case": {
+        "seed": 98171002,
+        "room": "workshop",
+        "split": "control",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "geometric",
+      "posture": "standing",
+      "initial_hash": "9d76bf23490e9f93082276a33d61c512f4cd6633d421e84020890bab814efaf0",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "35bbcf179dacb87719dea86fb3a464a0f3d2e01dfd8658007db14cb937b3a075",
+          "left": "183f31e892361c9db33de21016487a7d5bf0fda496cb491013656a2525a7e47a",
+          "right": "9b89a9d959cdb323d8a70a101db090df3e288b63444062b636d3a827efa4d838"
+        },
+        "goal": {
+          "wrist": "b6770d57470522d8ff2e5557f20b7eec57bd9a9903e2dda2282e4bde02b041ea",
+          "left": "a7242534066dec899316a945f6456fe0df55939a49dce2ec00e00d5ab46f0ccf",
+          "right": "08b1ded80289176c24fc77dc711379ea7e31734bc8538d47474d7554cf83c445"
+        }
+      },
+      "applied_sha256": "27b9d22447147d50893b1a6873a90777eca0dc3460069b313c63995a1f3c108b",
+      "terminal_hash": "1b46915aa590cf092c99f8712bd252d9267a672d56dc52f768230759f72aae00",
+      "steps": 273,
+      "success": true,
+      "score": 96.36061549576029,
+      "stop": null,
+      "events": {
+        "approach": 1,
+        "close": 103,
+        "pad": 106,
+        "two_pad": 108,
+        "two_pad_lift_10mm": 128,
+        "two_pad_lift_55mm": 131,
+        "rest_placement": 268,
+        "handoff": null,
+        "stop": null
+      },
+      "call_count": 46,
+      "policy_seconds": 0.1186927919043228,
+      "warmup_seconds": 0.033371917001204565,
+      "startup_seconds": 0.0027919999847654253,
+      "call_p95_ms": 6.515833003504667,
+      "peak_safety": {
+        "tcp_force_n": 32.56652525502598,
+        "momentum_kg_m_s": 4.030294334549342,
+        "power_w": 16.847857433949308
+      },
+      "max_controller_target_error_rad": null,
+      "trace_sha256": "c3001fbe0f9de677679a481004705ec4ba0766ee2002f577beb1e2e27e73307b"
+    },
+    {
+      "case": {
+        "seed": 98171002,
+        "room": "workshop",
+        "split": "control",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "original",
+      "posture": "standing",
+      "initial_hash": "9d76bf23490e9f93082276a33d61c512f4cd6633d421e84020890bab814efaf0",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "35bbcf179dacb87719dea86fb3a464a0f3d2e01dfd8658007db14cb937b3a075",
+          "left": "183f31e892361c9db33de21016487a7d5bf0fda496cb491013656a2525a7e47a",
+          "right": "9b89a9d959cdb323d8a70a101db090df3e288b63444062b636d3a827efa4d838"
+        },
+        "goal": {
+          "wrist": "b6770d57470522d8ff2e5557f20b7eec57bd9a9903e2dda2282e4bde02b041ea",
+          "left": "a7242534066dec899316a945f6456fe0df55939a49dce2ec00e00d5ab46f0ccf",
+          "right": "08b1ded80289176c24fc77dc711379ea7e31734bc8538d47474d7554cf83c445"
+        }
+      },
+      "applied_sha256": "d6a7fce97c1f0f63d21fc79ca637907fd457a946d5137178eb0e8b6707275734",
+      "terminal_hash": "c4e582c1ec4d13b39016ca4fae4db75d0789d83158956a34dbf440631a83f1d4",
+      "steps": 1200,
+      "success": false,
+      "score": 0.0,
+      "stop": null,
+      "events": {
+        "approach": 1,
+        "close": 321,
+        "pad": null,
+        "two_pad": null,
+        "two_pad_lift_10mm": null,
+        "two_pad_lift_55mm": null,
+        "rest_placement": null,
+        "handoff": null,
+        "stop": null
+      },
+      "call_count": 300,
+      "policy_seconds": 14.226681237865705,
+      "warmup_seconds": 0.08058900001924485,
+      "startup_seconds": 2.8385502499877475,
+      "call_p95_ms": 99.68297499435725,
+      "peak_safety": {
+        "tcp_force_n": 54.34964525890746,
+        "momentum_kg_m_s": 3.3456786245458403,
+        "power_w": 12.496575689840451
+      },
+      "max_controller_target_error_rad": 0.0,
+      "trace_sha256": "75234e48f8731d401f6fd9bc6e477e67e1433b9f39759bc15777dd2ad6388b74"
+    },
+    {
+      "case": {
+        "seed": 98171002,
+        "room": "workshop",
+        "split": "control",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "control",
+      "posture": "standing",
+      "initial_hash": "9d76bf23490e9f93082276a33d61c512f4cd6633d421e84020890bab814efaf0",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "35bbcf179dacb87719dea86fb3a464a0f3d2e01dfd8658007db14cb937b3a075",
+          "left": "183f31e892361c9db33de21016487a7d5bf0fda496cb491013656a2525a7e47a",
+          "right": "9b89a9d959cdb323d8a70a101db090df3e288b63444062b636d3a827efa4d838"
+        },
+        "goal": {
+          "wrist": "b6770d57470522d8ff2e5557f20b7eec57bd9a9903e2dda2282e4bde02b041ea",
+          "left": "a7242534066dec899316a945f6456fe0df55939a49dce2ec00e00d5ab46f0ccf",
+          "right": "08b1ded80289176c24fc77dc711379ea7e31734bc8538d47474d7554cf83c445"
+        }
+      },
+      "applied_sha256": "ad02bd0ac37d53bab7371f9e1807482764d820bf11e530976cd3b86a6fcdd3a0",
+      "terminal_hash": "f314d5cdcc3448363401f14091551074e5e18c3650e022807902fb06dc38a73b",
+      "steps": 123,
+      "success": false,
+      "score": 0.0,
+      "stop": {
+        "limit": "speed:tcp",
+        "value": 0.603,
+        "step": 123
+      },
+      "events": {
+        "approach": 1,
+        "close": null,
+        "pad": 110,
+        "two_pad": null,
+        "two_pad_lift_10mm": null,
+        "two_pad_lift_55mm": null,
+        "rest_placement": null,
+        "handoff": null,
+        "stop": 123
+      },
+      "call_count": 31,
+      "policy_seconds": 0.8893035860382952,
+      "warmup_seconds": 0.08797249998315237,
+      "startup_seconds": 7.870369959011441,
+      "call_p95_ms": 38.29337550268974,
+      "peak_safety": {
+        "tcp_force_n": 112.74685976595883,
+        "momentum_kg_m_s": 4.756520441861377,
+        "power_w": 37.53686828039785
+      },
+      "max_controller_target_error_rad": 0.0,
+      "trace_sha256": "82328769f91e0a6c351ba49dc96b8aa225d39196a21fcad283096b4db04a393a"
+    },
+    {
+      "case": {
+        "seed": 98171002,
+        "room": "workshop",
+        "split": "control",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "corrected",
+      "posture": "standing",
+      "initial_hash": "9d76bf23490e9f93082276a33d61c512f4cd6633d421e84020890bab814efaf0",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "35bbcf179dacb87719dea86fb3a464a0f3d2e01dfd8658007db14cb937b3a075",
+          "left": "183f31e892361c9db33de21016487a7d5bf0fda496cb491013656a2525a7e47a",
+          "right": "9b89a9d959cdb323d8a70a101db090df3e288b63444062b636d3a827efa4d838"
+        },
+        "goal": {
+          "wrist": "b6770d57470522d8ff2e5557f20b7eec57bd9a9903e2dda2282e4bde02b041ea",
+          "left": "a7242534066dec899316a945f6456fe0df55939a49dce2ec00e00d5ab46f0ccf",
+          "right": "08b1ded80289176c24fc77dc711379ea7e31734bc8538d47474d7554cf83c445"
+        }
+      },
+      "applied_sha256": "0fd1e03da6e9aa6ffd718222034aca66205d64238800a604fd8ce716b3969a50",
+      "terminal_hash": "7883ca1e1b142526406a1bdeac31fc8efad6b01cfeb3ef9f1fd4be1897246a6b",
+      "steps": 1200,
+      "success": false,
+      "score": 0.0,
+      "stop": null,
+      "events": {
+        "approach": 1,
+        "close": 281,
+        "pad": 430,
+        "two_pad": null,
+        "two_pad_lift_10mm": null,
+        "two_pad_lift_55mm": null,
+        "rest_placement": null,
+        "handoff": null,
+        "stop": null
+      },
+      "call_count": 300,
+      "policy_seconds": 15.447130001761252,
+      "warmup_seconds": 0.4210354999813717,
+      "startup_seconds": 4.074376665987074,
+      "call_p95_ms": 85.28391212894348,
+      "peak_safety": {
+        "tcp_force_n": 90.9095192501299,
+        "momentum_kg_m_s": 3.4676649674556357,
+        "power_w": 12.603498164013981
+      },
+      "max_controller_target_error_rad": 0.0,
+      "trace_sha256": "b18180e2d0686d388e51b2009325fd51c8e245caf0e5519b1b24f226f24ecfc3"
+    },
+    {
+      "case": {
+        "seed": 98171004,
+        "room": "industrial_bay",
+        "split": "eval",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "geometric",
+      "posture": "standing",
+      "initial_hash": "f0c71cd7683bdce16938fdb563c7fde7b764d3487ebfa7251cb86af6e9d6eda6",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "53c9c8bc09b339cce5f55556f2c6f8b4b99685f89c675d88c1669982aa76521a",
+          "left": "9cbbad57165881d5c71eb9385536f72f9231003dd90326af5f02b73b159bb461",
+          "right": "ff7b947e89b5a34f2af9fca2faa0ee6a0fdd80c8f32e7c04755848997b148891"
+        },
+        "goal": {
+          "wrist": "9798ffa00f434032273fc201c4abcc1cd710b9b369a0b8e3da94b073be0655bd",
+          "left": "478222eb07a11c104b34b80c80ebf852c689ff028d8dcf52a1b2aed598f15a3d",
+          "right": "a7e176f45d9b7831df8798d881bb3bbcd169fc5e816648b1fb3f2c47db36d482"
+        }
+      },
+      "applied_sha256": "50a7a313cee6a71fe0b8946af8a49096e61c7565ae6082513c1ce13cbc278935",
+      "terminal_hash": "fe1c881966d75ed7ee4e8d99b38c24dd23c67660d2b01f7962016450a947608c",
+      "steps": 1200,
+      "success": false,
+      "score": 2.097143645127971,
+      "stop": null,
+      "events": {
+        "approach": 1,
+        "close": 97,
+        "pad": 101,
+        "two_pad": 104,
+        "two_pad_lift_10mm": 122,
+        "two_pad_lift_55mm": 125,
+        "rest_placement": null,
+        "handoff": null,
+        "stop": null
+      },
+      "call_count": 103,
+      "policy_seconds": 0.15051037780358456,
+      "warmup_seconds": 0.056046916026389226,
+      "startup_seconds": 0.0008034589991439134,
+      "call_p95_ms": 7.571204210398715,
+      "peak_safety": {
+        "tcp_force_n": 48.7396195465321,
+        "momentum_kg_m_s": 4.0038252690185105,
+        "power_w": 17.894348565626686
+      },
+      "max_controller_target_error_rad": null,
+      "trace_sha256": "da7ca4f526551477d27ee6272a2ecd2c38a6f7f781e6afe0f0a8bd688ff3e7b9"
+    },
+    {
+      "case": {
+        "seed": 98171004,
+        "room": "industrial_bay",
+        "split": "eval",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "original",
+      "posture": "standing",
+      "initial_hash": "f0c71cd7683bdce16938fdb563c7fde7b764d3487ebfa7251cb86af6e9d6eda6",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "53c9c8bc09b339cce5f55556f2c6f8b4b99685f89c675d88c1669982aa76521a",
+          "left": "9cbbad57165881d5c71eb9385536f72f9231003dd90326af5f02b73b159bb461",
+          "right": "ff7b947e89b5a34f2af9fca2faa0ee6a0fdd80c8f32e7c04755848997b148891"
+        },
+        "goal": {
+          "wrist": "9798ffa00f434032273fc201c4abcc1cd710b9b369a0b8e3da94b073be0655bd",
+          "left": "478222eb07a11c104b34b80c80ebf852c689ff028d8dcf52a1b2aed598f15a3d",
+          "right": "a7e176f45d9b7831df8798d881bb3bbcd169fc5e816648b1fb3f2c47db36d482"
+        }
+      },
+      "applied_sha256": "d724ba3f13d0d8c602a4a62d62ee42750ca881d23bc817cd50cdc4c861c7ab87",
+      "terminal_hash": "2fa9306fdf730c4cf600c7388e19a63ba4e0ebdf564582dbb6b58105f05125f6",
+      "steps": 657,
+      "success": false,
+      "score": 0.0,
+      "stop": {
+        "limit": "tcp_force_n",
+        "value": 150.0,
+        "step": 657
+      },
+      "events": {
+        "approach": 1,
+        "close": 265,
+        "pad": null,
+        "two_pad": null,
+        "two_pad_lift_10mm": null,
+        "two_pad_lift_55mm": null,
+        "rest_placement": null,
+        "handoff": null,
+        "stop": 657
+      },
+      "call_count": 165,
+      "policy_seconds": 5.110445454076398,
+      "warmup_seconds": 0.07230879200506024,
+      "startup_seconds": 4.346866042003967,
+      "call_p95_ms": 37.08790858509019,
+      "peak_safety": {
+        "tcp_force_n": 150.0186986018421,
+        "momentum_kg_m_s": 3.2790209129974506,
+        "power_w": 19.286806421951912
+      },
+      "max_controller_target_error_rad": 0.0,
+      "trace_sha256": "2dd34e568aec2aac07fc8f9578f29aee3fb2b966b6e84b70ff435a152fd4f768"
+    },
+    {
+      "case": {
+        "seed": 98171004,
+        "room": "industrial_bay",
+        "split": "eval",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "control",
+      "posture": "standing",
+      "initial_hash": "f0c71cd7683bdce16938fdb563c7fde7b764d3487ebfa7251cb86af6e9d6eda6",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "53c9c8bc09b339cce5f55556f2c6f8b4b99685f89c675d88c1669982aa76521a",
+          "left": "9cbbad57165881d5c71eb9385536f72f9231003dd90326af5f02b73b159bb461",
+          "right": "ff7b947e89b5a34f2af9fca2faa0ee6a0fdd80c8f32e7c04755848997b148891"
+        },
+        "goal": {
+          "wrist": "9798ffa00f434032273fc201c4abcc1cd710b9b369a0b8e3da94b073be0655bd",
+          "left": "478222eb07a11c104b34b80c80ebf852c689ff028d8dcf52a1b2aed598f15a3d",
+          "right": "a7e176f45d9b7831df8798d881bb3bbcd169fc5e816648b1fb3f2c47db36d482"
+        }
+      },
+      "applied_sha256": "c770e643e40dc8ad3c70895a2a7a2f206ca4f2571484e015575caf1e419b711a",
+      "terminal_hash": "5a23af1d53faea59407853d1944d6f245706f6c79fd4b1abe7b613a9ae6e9037",
+      "steps": 394,
+      "success": false,
+      "score": 0.0,
+      "stop": {
+        "limit": "tcp_force_n",
+        "value": 150.5,
+        "step": 394
+      },
+      "events": {
+        "approach": 1,
+        "close": 177,
+        "pad": null,
+        "two_pad": null,
+        "two_pad_lift_10mm": null,
+        "two_pad_lift_55mm": null,
+        "rest_placement": null,
+        "handoff": null,
+        "stop": 394
+      },
+      "call_count": 99,
+      "policy_seconds": 2.7720598317682743,
+      "warmup_seconds": 0.1072872499935329,
+      "startup_seconds": 1.6396185419871472,
+      "call_p95_ms": 29.16814159543719,
+      "peak_safety": {
+        "tcp_force_n": 150.47774721944,
+        "momentum_kg_m_s": 3.371379321720287,
+        "power_w": 14.179348707876553
+      },
+      "max_controller_target_error_rad": 0.0,
+      "trace_sha256": "caca7e8130ecffc5324c54eb9633b4ef852d419c5eca0d4c6f5dc3e7b04da452"
+    },
+    {
+      "case": {
+        "seed": 98171004,
+        "room": "industrial_bay",
+        "split": "eval",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "corrected",
+      "posture": "standing",
+      "initial_hash": "f0c71cd7683bdce16938fdb563c7fde7b764d3487ebfa7251cb86af6e9d6eda6",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "53c9c8bc09b339cce5f55556f2c6f8b4b99685f89c675d88c1669982aa76521a",
+          "left": "9cbbad57165881d5c71eb9385536f72f9231003dd90326af5f02b73b159bb461",
+          "right": "ff7b947e89b5a34f2af9fca2faa0ee6a0fdd80c8f32e7c04755848997b148891"
+        },
+        "goal": {
+          "wrist": "9798ffa00f434032273fc201c4abcc1cd710b9b369a0b8e3da94b073be0655bd",
+          "left": "478222eb07a11c104b34b80c80ebf852c689ff028d8dcf52a1b2aed598f15a3d",
+          "right": "a7e176f45d9b7831df8798d881bb3bbcd169fc5e816648b1fb3f2c47db36d482"
+        }
+      },
+      "applied_sha256": "b4c9e912d9025715d7a62f58008084d6953af49b99bb01483c76fc0f96b2a474",
+      "terminal_hash": "65d9c77c48806cb8f45093c09bbefeb86755e418b1fe87a68cd333934cbdef4a",
+      "steps": 167,
+      "success": false,
+      "score": 0.0,
+      "stop": {
+        "limit": "tcp_force_n",
+        "value": 150.4,
+        "step": 167
+      },
+      "events": {
+        "approach": 1,
+        "close": 57,
+        "pad": null,
+        "two_pad": null,
+        "two_pad_lift_10mm": null,
+        "two_pad_lift_55mm": null,
+        "rest_placement": null,
+        "handoff": null,
+        "stop": 167
+      },
+      "call_count": 42,
+      "policy_seconds": 2.4494994560081977,
+      "warmup_seconds": 0.28159045899519697,
+      "startup_seconds": 5.2385286670178175,
+      "call_p95_ms": 110.94462080363878,
+      "peak_safety": {
+        "tcp_force_n": 150.43719059804937,
+        "momentum_kg_m_s": 3.4882351576661192,
+        "power_w": 16.976816885472125
+      },
+      "max_controller_target_error_rad": 0.0,
+      "trace_sha256": "9906e9d37c7c795928567a2706fff95a42db5b50e7c60732ce769ebf48195f35"
+    },
+    {
+      "case": {
+        "seed": 98171006,
+        "room": "real_cell",
+        "split": "eval",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "geometric",
+      "posture": "leaning",
+      "initial_hash": "fa17fd7a36ee332ba2816518839b86076194c6298206b831ae502dbe7ef06803",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "e046dccf28c68ed4445017b6aa3cdf06abfafc750ae146c54b0fa354d98724b8",
+          "left": "6d5e1ceb1d2c4a35df68883e529f22913e36efb3c6e5fee95a39e480b1349ce7",
+          "right": "17693d8d32a4a56e2a601bb7dc818deec9f7c91dffae979dcfbb72905633f99c"
+        },
+        "goal": {
+          "wrist": "e0da53b3c218692fff56c24ac5f66b95eabacce4766e31efd87269ae768f7f9d",
+          "left": "9acccb1ecacd89599d3c0b6369debaa867461fa15540361c64a70ce1074c75a8",
+          "right": "298f7cf1e7e03cca10651a9b50df59654cce6bbabc685b414aba1068ed440930"
+        }
+      },
+      "applied_sha256": "c14b2e97b3b91e857483bcaa6d6e0def237e21d1fe50ac145eb742cde7ed214e",
+      "terminal_hash": "21f58c42494fa0ae8d337daf993f440270c4456916b8e521aed5cd54c84453c5",
+      "steps": 1200,
+      "success": false,
+      "score": 4.1660208932138945,
+      "stop": null,
+      "events": {
+        "approach": 1,
+        "close": 91,
+        "pad": 95,
+        "two_pad": 95,
+        "two_pad_lift_10mm": 122,
+        "two_pad_lift_55mm": 126,
+        "rest_placement": 267,
+        "handoff": null,
+        "stop": null
+      },
+      "call_count": 108,
+      "policy_seconds": 0.04572041786741465,
+      "warmup_seconds": 0.018573125009424984,
+      "startup_seconds": 0.0008832919993437827,
+      "call_p95_ms": 0.42947721667587707,
+      "peak_safety": {
+        "tcp_force_n": 38.50654619322461,
+        "momentum_kg_m_s": 3.938641872356338,
+        "power_w": 18.421005922771243
+      },
+      "max_controller_target_error_rad": null,
+      "trace_sha256": "5b1af1f8c547860519cb529818c893897ba97b6bb98530fdcec88f0b54f3fb4e"
+    },
+    {
+      "case": {
+        "seed": 98171006,
+        "room": "real_cell",
+        "split": "eval",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "original",
+      "posture": "leaning",
+      "initial_hash": "fa17fd7a36ee332ba2816518839b86076194c6298206b831ae502dbe7ef06803",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "e046dccf28c68ed4445017b6aa3cdf06abfafc750ae146c54b0fa354d98724b8",
+          "left": "6d5e1ceb1d2c4a35df68883e529f22913e36efb3c6e5fee95a39e480b1349ce7",
+          "right": "17693d8d32a4a56e2a601bb7dc818deec9f7c91dffae979dcfbb72905633f99c"
+        },
+        "goal": {
+          "wrist": "e0da53b3c218692fff56c24ac5f66b95eabacce4766e31efd87269ae768f7f9d",
+          "left": "9acccb1ecacd89599d3c0b6369debaa867461fa15540361c64a70ce1074c75a8",
+          "right": "298f7cf1e7e03cca10651a9b50df59654cce6bbabc685b414aba1068ed440930"
+        }
+      },
+      "applied_sha256": "97e3a5c729a038eecd94f5322ea5e6ad0a2b0699e34a82e9c71aafd5c8eb5eda",
+      "terminal_hash": "d890e3f8dbd1c0c1356f754732b505ddb20b602aa932b175fe43cd02ef0c7dea",
+      "steps": 1170,
+      "success": false,
+      "score": 0.0,
+      "stop": {
+        "limit": "tcp_force_n",
+        "value": 150.8,
+        "step": 1170
+      },
+      "events": {
+        "approach": 1,
+        "close": 225,
+        "pad": 159,
+        "two_pad": 228,
+        "two_pad_lift_10mm": null,
+        "two_pad_lift_55mm": null,
+        "rest_placement": null,
+        "handoff": null,
+        "stop": 1170
+      },
+      "call_count": 293,
+      "policy_seconds": 14.896898044127738,
+      "warmup_seconds": 0.15598808298818767,
+      "startup_seconds": 2.0529279169859365,
+      "call_p95_ms": 93.45098318881354,
+      "peak_safety": {
+        "tcp_force_n": 150.75849329516444,
+        "momentum_kg_m_s": 2.8360039869939646,
+        "power_w": 12.530700022627304
+      },
+      "max_controller_target_error_rad": 0.0,
+      "trace_sha256": "41277ed78ee7ba38f8a8ec2c03b70fda3f3e3d68cd82e3db4fee9d3b900b8821"
+    },
+    {
+      "case": {
+        "seed": 98171006,
+        "room": "real_cell",
+        "split": "eval",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "control",
+      "posture": "leaning",
+      "initial_hash": "fa17fd7a36ee332ba2816518839b86076194c6298206b831ae502dbe7ef06803",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "e046dccf28c68ed4445017b6aa3cdf06abfafc750ae146c54b0fa354d98724b8",
+          "left": "6d5e1ceb1d2c4a35df68883e529f22913e36efb3c6e5fee95a39e480b1349ce7",
+          "right": "17693d8d32a4a56e2a601bb7dc818deec9f7c91dffae979dcfbb72905633f99c"
+        },
+        "goal": {
+          "wrist": "e0da53b3c218692fff56c24ac5f66b95eabacce4766e31efd87269ae768f7f9d",
+          "left": "9acccb1ecacd89599d3c0b6369debaa867461fa15540361c64a70ce1074c75a8",
+          "right": "298f7cf1e7e03cca10651a9b50df59654cce6bbabc685b414aba1068ed440930"
+        }
+      },
+      "applied_sha256": "c170855a82c81913e5b0271ad2f6000531557b8b98dedd18c7083e3c2a90d458",
+      "terminal_hash": "00a63f0ab555deabaf0d65f6e47f40bf369c748ca53059cd764f4c8d9b278442",
+      "steps": 313,
+      "success": false,
+      "score": 0.0,
+      "stop": {
+        "limit": "tcp_force_n",
+        "value": 150.2,
+        "step": 313
+      },
+      "events": {
+        "approach": 1,
+        "close": null,
+        "pad": null,
+        "two_pad": null,
+        "two_pad_lift_10mm": null,
+        "two_pad_lift_55mm": null,
+        "rest_placement": null,
+        "handoff": null,
+        "stop": 313
+      },
+      "call_count": 79,
+      "policy_seconds": 2.1494868720765226,
+      "warmup_seconds": 0.03959058300824836,
+      "startup_seconds": 1.6189745419833343,
+      "call_p95_ms": 28.47963329986669,
+      "peak_safety": {
+        "tcp_force_n": 150.1662479985909,
+        "momentum_kg_m_s": 2.1041989952672644,
+        "power_w": 7.299360303957807
+      },
+      "max_controller_target_error_rad": 0.0,
+      "trace_sha256": "527a3b92a310b8591e9269dd55c22fc635b238b9d0d185406a942d161a9663cf"
+    },
+    {
+      "case": {
+        "seed": 98171006,
+        "room": "real_cell",
+        "split": "eval",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "corrected",
+      "posture": "leaning",
+      "initial_hash": "fa17fd7a36ee332ba2816518839b86076194c6298206b831ae502dbe7ef06803",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "e046dccf28c68ed4445017b6aa3cdf06abfafc750ae146c54b0fa354d98724b8",
+          "left": "6d5e1ceb1d2c4a35df68883e529f22913e36efb3c6e5fee95a39e480b1349ce7",
+          "right": "17693d8d32a4a56e2a601bb7dc818deec9f7c91dffae979dcfbb72905633f99c"
+        },
+        "goal": {
+          "wrist": "e0da53b3c218692fff56c24ac5f66b95eabacce4766e31efd87269ae768f7f9d",
+          "left": "9acccb1ecacd89599d3c0b6369debaa867461fa15540361c64a70ce1074c75a8",
+          "right": "298f7cf1e7e03cca10651a9b50df59654cce6bbabc685b414aba1068ed440930"
+        }
+      },
+      "applied_sha256": "047ca91884b9be581ad2786e5ab8ffdca19b0822153cf0a17cb6dd99af1a9026",
+      "terminal_hash": "e1d4f2db09351d16311366388009de7a02093c21e3c9ce9cb677f96e34c9eca4",
+      "steps": 678,
+      "success": true,
+      "score": 83.23677227359538,
+      "stop": null,
+      "events": {
+        "approach": 1,
+        "close": 125,
+        "pad": 123,
+        "two_pad": 133,
+        "two_pad_lift_10mm": 248,
+        "two_pad_lift_55mm": 523,
+        "rest_placement": 661,
+        "handoff": 536,
+        "stop": null
+      },
+      "call_count": 158,
+      "policy_seconds": 6.840368334931554,
+      "warmup_seconds": 0.21227516699582338,
+      "startup_seconds": 5.216285667003831,
+      "call_p95_ms": 78.82186423958046,
+      "peak_safety": {
+        "tcp_force_n": 48.14965448673747,
+        "momentum_kg_m_s": 2.8727331890173256,
+        "power_w": 10.86696243355684
+      },
+      "max_controller_target_error_rad": 0.0,
+      "trace_sha256": "ed6ec7102a3091ccaf0d790b1d5bf9bca5dd51fc3b8055fa5fb510cb32085b32"
+    },
+    {
+      "case": {
+        "seed": 98171008,
+        "room": "office",
+        "split": "eval",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "geometric",
+      "posture": "lying",
+      "initial_hash": "76147f3cebf3340a0c57ebb43d0e459b6a18ecae9ab16cdbc0f1a3f9abe2fefc",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "83ff693eb8acf50f3971a0bcbffbab3834129190632ac8e1c5e48ba1615492d3",
+          "left": "8991b1fcfdc9a14b9dbeddc1efda64f22fc10e44076c53a57ef994e1042792da",
+          "right": "27cc3e8eec98b748fcee5c26be4c701d4562af6a3a3f83cd440e262ac7629f24"
+        },
+        "goal": {
+          "wrist": "ee645595c95bfd494c9ae1d93baeaaafd2335bc81609cc6e2850b8f36ffd5609",
+          "left": "66493374d20d1badb706e414f464354eaaf1e37dc0f7fe100813faf014530197",
+          "right": "1d6837d5810676eccc0f91f970c3d04ba85a3b0766fc4619c8257c79d5412059"
+        }
+      },
+      "applied_sha256": "b18c3de1321dae8a14733cfa4f7565b9ef233d50d7042f0c9c3b75e8f219b09c",
+      "terminal_hash": "3faef7fcc61263dec15a61644564f5303e778f1a9e888e5981f4e0c706ee9482",
+      "steps": 196,
+      "success": true,
+      "score": 101.14108846380672,
+      "stop": null,
+      "events": {
+        "approach": 1,
+        "close": 73,
+        "pad": 79,
+        "two_pad": 79,
+        "two_pad_lift_10mm": 98,
+        "two_pad_lift_55mm": 101,
+        "rest_placement": 191,
+        "handoff": null,
+        "stop": null
+      },
+      "call_count": 33,
+      "policy_seconds": 0.10153462606831454,
+      "warmup_seconds": 0.033232083020266145,
+      "startup_seconds": 0.001628458994673565,
+      "call_p95_ms": 12.467741389991705,
+      "peak_safety": {
+        "tcp_force_n": 40.48028529383906,
+        "momentum_kg_m_s": 4.100458180286074,
+        "power_w": 18.467444697564297
+      },
+      "max_controller_target_error_rad": null,
+      "trace_sha256": "7da0abcec5eb486aeda36da3bf33051f87daeef24c115527f0645a592a946947"
+    },
+    {
+      "case": {
+        "seed": 98171008,
+        "room": "office",
+        "split": "eval",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "original",
+      "posture": "lying",
+      "initial_hash": "76147f3cebf3340a0c57ebb43d0e459b6a18ecae9ab16cdbc0f1a3f9abe2fefc",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "83ff693eb8acf50f3971a0bcbffbab3834129190632ac8e1c5e48ba1615492d3",
+          "left": "8991b1fcfdc9a14b9dbeddc1efda64f22fc10e44076c53a57ef994e1042792da",
+          "right": "27cc3e8eec98b748fcee5c26be4c701d4562af6a3a3f83cd440e262ac7629f24"
+        },
+        "goal": {
+          "wrist": "ee645595c95bfd494c9ae1d93baeaaafd2335bc81609cc6e2850b8f36ffd5609",
+          "left": "66493374d20d1badb706e414f464354eaaf1e37dc0f7fe100813faf014530197",
+          "right": "1d6837d5810676eccc0f91f970c3d04ba85a3b0766fc4619c8257c79d5412059"
+        }
+      },
+      "applied_sha256": "ffe894a534cf1c29c490e7e22fe1aa270837ee058f9ef0901052d1c60dfca6c0",
+      "terminal_hash": "2d487bb0b57165dc56c3a435efb45cbbf3928c12ff03a4ec51e3ada34ad56ff4",
+      "steps": 1200,
+      "success": false,
+      "score": 0.0,
+      "stop": null,
+      "events": {
+        "approach": 1,
+        "close": 473,
+        "pad": null,
+        "two_pad": null,
+        "two_pad_lift_10mm": null,
+        "two_pad_lift_55mm": null,
+        "rest_placement": null,
+        "handoff": null,
+        "stop": null
+      },
+      "call_count": 300,
+      "policy_seconds": 14.802724712819327,
+      "warmup_seconds": 0.0772587499814108,
+      "startup_seconds": 5.899659290997079,
+      "call_p95_ms": 93.00803750666093,
+      "peak_safety": {
+        "tcp_force_n": 0.0,
+        "momentum_kg_m_s": 4.298164038340282,
+        "power_w": 18.705779127517346
+      },
+      "max_controller_target_error_rad": 0.0,
+      "trace_sha256": "d0d5df1a68116dc244713ed320d844873a74e270188cef21eb307a1e7ee969bc"
+    },
+    {
+      "case": {
+        "seed": 98171008,
+        "room": "office",
+        "split": "eval",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "control",
+      "posture": "lying",
+      "initial_hash": "76147f3cebf3340a0c57ebb43d0e459b6a18ecae9ab16cdbc0f1a3f9abe2fefc",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "83ff693eb8acf50f3971a0bcbffbab3834129190632ac8e1c5e48ba1615492d3",
+          "left": "8991b1fcfdc9a14b9dbeddc1efda64f22fc10e44076c53a57ef994e1042792da",
+          "right": "27cc3e8eec98b748fcee5c26be4c701d4562af6a3a3f83cd440e262ac7629f24"
+        },
+        "goal": {
+          "wrist": "ee645595c95bfd494c9ae1d93baeaaafd2335bc81609cc6e2850b8f36ffd5609",
+          "left": "66493374d20d1badb706e414f464354eaaf1e37dc0f7fe100813faf014530197",
+          "right": "1d6837d5810676eccc0f91f970c3d04ba85a3b0766fc4619c8257c79d5412059"
+        }
+      },
+      "applied_sha256": "a91f2742d07168f08a6eaf026380a79676d0dc011b6c9b075b1f0cfbb0f2043f",
+      "terminal_hash": "704a165b3586b2d3c3244f973e8d6aec056b4a28be887cbe787690fa7d7e5764",
+      "steps": 488,
+      "success": false,
+      "score": 0.0,
+      "stop": {
+        "limit": "tcp_force_n",
+        "value": 150.3,
+        "step": 488
+      },
+      "events": {
+        "approach": 1,
+        "close": 161,
+        "pad": null,
+        "two_pad": null,
+        "two_pad_lift_10mm": null,
+        "two_pad_lift_55mm": null,
+        "rest_placement": null,
+        "handoff": null,
+        "stop": 488
+      },
+      "call_count": 122,
+      "policy_seconds": 3.3609100411413237,
+      "warmup_seconds": 0.03782237498671748,
+      "startup_seconds": 1.5740267500223126,
+      "call_p95_ms": 30.43801280000479,
+      "peak_safety": {
+        "tcp_force_n": 150.3410843721528,
+        "momentum_kg_m_s": 3.531489665980755,
+        "power_w": 19.2945924114506
+      },
+      "max_controller_target_error_rad": 0.0,
+      "trace_sha256": "c486d91ecd272493efec27fcf7e2f9674c4ec361b9ebf070ff4ca68be45fd896"
+    },
+    {
+      "case": {
+        "seed": 98171008,
+        "room": "office",
+        "split": "eval",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "corrected",
+      "posture": "lying",
+      "initial_hash": "76147f3cebf3340a0c57ebb43d0e459b6a18ecae9ab16cdbc0f1a3f9abe2fefc",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "83ff693eb8acf50f3971a0bcbffbab3834129190632ac8e1c5e48ba1615492d3",
+          "left": "8991b1fcfdc9a14b9dbeddc1efda64f22fc10e44076c53a57ef994e1042792da",
+          "right": "27cc3e8eec98b748fcee5c26be4c701d4562af6a3a3f83cd440e262ac7629f24"
+        },
+        "goal": {
+          "wrist": "ee645595c95bfd494c9ae1d93baeaaafd2335bc81609cc6e2850b8f36ffd5609",
+          "left": "66493374d20d1badb706e414f464354eaaf1e37dc0f7fe100813faf014530197",
+          "right": "1d6837d5810676eccc0f91f970c3d04ba85a3b0766fc4619c8257c79d5412059"
+        }
+      },
+      "applied_sha256": "e8f2c593da26aae2698bdfd7097cad0e0a3cee0d2a8f05d73660d33eda601a2b",
+      "terminal_hash": "44038887d7adeb727790622eda66128256f977863e18fb21392c9aae3cfc727b",
+      "steps": 1200,
+      "success": false,
+      "score": 0.0,
+      "stop": null,
+      "events": {
+        "approach": 1,
+        "close": 449,
+        "pad": null,
+        "two_pad": null,
+        "two_pad_lift_10mm": null,
+        "two_pad_lift_55mm": null,
+        "rest_placement": null,
+        "handoff": null,
+        "stop": null
+      },
+      "call_count": 300,
+      "policy_seconds": 15.44431811812683,
+      "warmup_seconds": 0.1976219580101315,
+      "startup_seconds": 11.159914249990834,
+      "call_p95_ms": 99.37357943999818,
+      "peak_safety": {
+        "tcp_force_n": 0.7934772843587414,
+        "momentum_kg_m_s": 4.273255914956303,
+        "power_w": 18.701371643871234
+      },
+      "max_controller_target_error_rad": 0.0,
+      "trace_sha256": "7c81df7a4b0d122c3172ad681433aa0db7f159c9fd6ff1693cbfaeead769b8ab"
+    },
+    {
+      "case": {
+        "seed": 98171010,
+        "room": "workshop",
+        "split": "eval",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "geometric",
+      "posture": "lying",
+      "initial_hash": "13ddde6f16c0daf7ce016fb6b755b1044dadf2125aebc7f7765c0f8741299482",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "feec23e6db43dc8b441740457bb9b21eecbab13bc5015286a607d01571424206",
+          "left": "85c7f5f8e182839587ee30f7f0446b6cfeedd478dc1dfe5552c6a80753653bbd",
+          "right": "3f48481ff2d7f1e7cfc8f2722d342ecd0a2e2487e6708f8295bc7202eab8ab44"
+        },
+        "goal": {
+          "wrist": "89755287813e9c4f52b700a5374bb5b3494893205deac516b2da9ba3c9e84b7b",
+          "left": "50dea58df9f35bf553c21ca22d40783b8fe002d3a16d2ba5e878dd65c79fbee0",
+          "right": "04024127d4fda3953ab8849cc5c35686baae95531b06e4867e56836ae9bb0f51"
+        }
+      },
+      "applied_sha256": "f9459ab8b9a4b889469ea6411a999b0425a1154c36a94fe1633b914ddbebba6b",
+      "terminal_hash": "0f9137240f1aa15ecb60db53c2850ca722936adbb37b5423ecd703ab2605e47d",
+      "steps": 190,
+      "success": true,
+      "score": 101.58963082164934,
+      "stop": null,
+      "events": {
+        "approach": 1,
+        "close": 73,
+        "pad": 78,
+        "two_pad": 79,
+        "two_pad_lift_10mm": 98,
+        "two_pad_lift_55mm": 101,
+        "rest_placement": 185,
+        "handoff": null,
+        "stop": null
+      },
+      "call_count": 32,
+      "policy_seconds": 0.11878408305346966,
+      "warmup_seconds": 0.06659229099750519,
+      "startup_seconds": 0.001417125022271648,
+      "call_p95_ms": 9.392217003914991,
+      "peak_safety": {
+        "tcp_force_n": 35.65104663465022,
+        "momentum_kg_m_s": 4.493196749711735,
+        "power_w": 17.682314896447643
+      },
+      "max_controller_target_error_rad": null,
+      "trace_sha256": "8ac0896408d169303dd8edb052d754b67bfef41e6cba7005753359f631dbf8a3"
+    },
+    {
+      "case": {
+        "seed": 98171010,
+        "room": "workshop",
+        "split": "eval",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "original",
+      "posture": "lying",
+      "initial_hash": "13ddde6f16c0daf7ce016fb6b755b1044dadf2125aebc7f7765c0f8741299482",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "feec23e6db43dc8b441740457bb9b21eecbab13bc5015286a607d01571424206",
+          "left": "85c7f5f8e182839587ee30f7f0446b6cfeedd478dc1dfe5552c6a80753653bbd",
+          "right": "3f48481ff2d7f1e7cfc8f2722d342ecd0a2e2487e6708f8295bc7202eab8ab44"
+        },
+        "goal": {
+          "wrist": "89755287813e9c4f52b700a5374bb5b3494893205deac516b2da9ba3c9e84b7b",
+          "left": "50dea58df9f35bf553c21ca22d40783b8fe002d3a16d2ba5e878dd65c79fbee0",
+          "right": "04024127d4fda3953ab8849cc5c35686baae95531b06e4867e56836ae9bb0f51"
+        }
+      },
+      "applied_sha256": "c930cb4b8c442ed82fc2d81eb5190951ffc87385add650bdf2daeb17ad85cf08",
+      "terminal_hash": "bc6973508033b694720dce6b7761f2e6d6fb4a7008252a7da8c21196a24ffad0",
+      "steps": 754,
+      "success": false,
+      "score": 0.0,
+      "stop": {
+        "limit": "plane:front",
+        "value": 0.95,
+        "step": 754
+      },
+      "events": {
+        "approach": 1,
+        "close": 197,
+        "pad": null,
+        "two_pad": null,
+        "two_pad_lift_10mm": null,
+        "two_pad_lift_55mm": null,
+        "rest_placement": null,
+        "handoff": null,
+        "stop": 754
+      },
+      "call_count": 189,
+      "policy_seconds": 10.011142871255288,
+      "warmup_seconds": 0.19729516698862426,
+      "startup_seconds": 11.951232166000409,
+      "call_p95_ms": 124.38461679266766,
+      "peak_safety": {
+        "tcp_force_n": 0.0,
+        "momentum_kg_m_s": 3.9909861153593846,
+        "power_w": 15.372872665859498
+      },
+      "max_controller_target_error_rad": 0.0,
+      "trace_sha256": "bface8c33a7943837996ab9ff78ea22e23bd742bec4a338719eafbc4741ece9d"
+    },
+    {
+      "case": {
+        "seed": 98171010,
+        "room": "workshop",
+        "split": "eval",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "control",
+      "posture": "lying",
+      "initial_hash": "13ddde6f16c0daf7ce016fb6b755b1044dadf2125aebc7f7765c0f8741299482",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "feec23e6db43dc8b441740457bb9b21eecbab13bc5015286a607d01571424206",
+          "left": "85c7f5f8e182839587ee30f7f0446b6cfeedd478dc1dfe5552c6a80753653bbd",
+          "right": "3f48481ff2d7f1e7cfc8f2722d342ecd0a2e2487e6708f8295bc7202eab8ab44"
+        },
+        "goal": {
+          "wrist": "89755287813e9c4f52b700a5374bb5b3494893205deac516b2da9ba3c9e84b7b",
+          "left": "50dea58df9f35bf553c21ca22d40783b8fe002d3a16d2ba5e878dd65c79fbee0",
+          "right": "04024127d4fda3953ab8849cc5c35686baae95531b06e4867e56836ae9bb0f51"
+        }
+      },
+      "applied_sha256": "4118be330d5acdf874b59504cfa6a785a6099ff5d36cc223ed9e8d24765ff457",
+      "terminal_hash": "d2333e465821fc2d9aeef266d34aa2fe50d1c0562db2e13771a85477949e527a",
+      "steps": 600,
+      "success": false,
+      "score": 0.0,
+      "stop": {
+        "limit": "tcp_force_n",
+        "value": 150.1,
+        "step": 600
+      },
+      "events": {
+        "approach": 1,
+        "close": 117,
+        "pad": 173,
+        "two_pad": null,
+        "two_pad_lift_10mm": null,
+        "two_pad_lift_55mm": null,
+        "rest_placement": null,
+        "handoff": null,
+        "stop": 600
+      },
+      "call_count": 150,
+      "policy_seconds": 4.273000371817034,
+      "warmup_seconds": 0.05759329200373031,
+      "startup_seconds": 1.5680306249996647,
+      "call_p95_ms": 30.663085043488525,
+      "peak_safety": {
+        "tcp_force_n": 150.12014320668965,
+        "momentum_kg_m_s": 3.9774372225195727,
+        "power_w": 13.814050290338505
+      },
+      "max_controller_target_error_rad": 0.0,
+      "trace_sha256": "4265236d1b17181ab32bd968e3bd92ebf8dcc8e09bd7614a3f750b09630d359c"
+    },
+    {
+      "case": {
+        "seed": 98171010,
+        "room": "workshop",
+        "split": "eval",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "corrected",
+      "posture": "lying",
+      "initial_hash": "13ddde6f16c0daf7ce016fb6b755b1044dadf2125aebc7f7765c0f8741299482",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "feec23e6db43dc8b441740457bb9b21eecbab13bc5015286a607d01571424206",
+          "left": "85c7f5f8e182839587ee30f7f0446b6cfeedd478dc1dfe5552c6a80753653bbd",
+          "right": "3f48481ff2d7f1e7cfc8f2722d342ecd0a2e2487e6708f8295bc7202eab8ab44"
+        },
+        "goal": {
+          "wrist": "89755287813e9c4f52b700a5374bb5b3494893205deac516b2da9ba3c9e84b7b",
+          "left": "50dea58df9f35bf553c21ca22d40783b8fe002d3a16d2ba5e878dd65c79fbee0",
+          "right": "04024127d4fda3953ab8849cc5c35686baae95531b06e4867e56836ae9bb0f51"
+        }
+      },
+      "applied_sha256": "9188eda0864e09e823c204cf470bf837f62b7cc29f21a59c85c172e5e3fa055a",
+      "terminal_hash": "88adbdf4a3fcbc21f55c42ad9f8d0d8c71d87d087206dd6ecf2169bb54d3fbe6",
+      "steps": 1200,
+      "success": false,
+      "score": 0.0,
+      "stop": null,
+      "events": {
+        "approach": 1,
+        "close": 917,
+        "pad": null,
+        "two_pad": null,
+        "two_pad_lift_10mm": null,
+        "two_pad_lift_55mm": null,
+        "rest_placement": null,
+        "handoff": null,
+        "stop": null
+      },
+      "call_count": 300,
+      "policy_seconds": 17.22533870782354,
+      "warmup_seconds": 0.09531033301027492,
+      "startup_seconds": 5.494014457974117,
+      "call_p95_ms": 113.6618319098489,
+      "peak_safety": {
+        "tcp_force_n": 10.988623181106918,
+        "momentum_kg_m_s": 4.49443754997233,
+        "power_w": 14.623480990508464
+      },
+      "max_controller_target_error_rad": 0.0,
+      "trace_sha256": "9cbf28439bc64560cb91087b88177757fe3055fea3e0af10ee898932c9f53ed0"
+    },
+    {
+      "case": {
+        "seed": 98171012,
+        "room": "industrial_bay",
+        "split": "eval",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "geometric",
+      "posture": "lying",
+      "initial_hash": "371e648dfa447121f9d5663296c05b48bfe7c59d2f9193365c7721d00eeed741",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "daac756c98844a8b0515ebe4c985d4e8a75f3609ea474291154c751b2a43baa4",
+          "left": "0279b78f027ba08ac905065c6e8934dae6cfaf9dbd0283734eb636a698db63b3",
+          "right": "f8845cf379ac26b30ca1dba8a9ccdc2b1811951507eb989285ba0e893ad1f925"
+        },
+        "goal": {
+          "wrist": "06ee600ce611fd1873988ea7ad93192886cad57adc101ba496640298b0528711",
+          "left": "630cea62df34acb4f8fba21002b6242b965002c205ab1e9c0ee1a690efc01154",
+          "right": "a219c1c8ec2152e0391cb67827592be13d113e447c8b83ea80559afc0b5285de"
+        }
+      },
+      "applied_sha256": "042c3c30be115cb6aabc7e477c51ef08574bd7633e4c816d96fffeb6259d063d",
+      "terminal_hash": "2a6273ece9794bcbcf8e78b84884a6feaaa5f9121a7205d472afd13dd34e14c2",
+      "steps": 255,
+      "success": true,
+      "score": 97.34465253637023,
+      "stop": null,
+      "events": {
+        "approach": 1,
+        "close": 121,
+        "pad": 126,
+        "two_pad": 126,
+        "two_pad_lift_10mm": 146,
+        "two_pad_lift_55mm": 149,
+        "rest_placement": 250,
+        "handoff": null,
+        "stop": null
+      },
+      "call_count": 43,
+      "policy_seconds": 0.47589995796442963,
+      "warmup_seconds": 0.08630158400046639,
+      "startup_seconds": 0.0011353339941706508,
+      "call_p95_ms": 16.279842291260138,
+      "peak_safety": {
+        "tcp_force_n": 34.00523654424559,
+        "momentum_kg_m_s": 3.8890070878980816,
+        "power_w": 16.10386101105858
+      },
+      "max_controller_target_error_rad": null,
+      "trace_sha256": "73e70905198fe99d30748cbfa7b83d0ffe805114d1f883a888bc5daf1b136166"
+    },
+    {
+      "case": {
+        "seed": 98171012,
+        "room": "industrial_bay",
+        "split": "eval",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "original",
+      "posture": "lying",
+      "initial_hash": "371e648dfa447121f9d5663296c05b48bfe7c59d2f9193365c7721d00eeed741",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "daac756c98844a8b0515ebe4c985d4e8a75f3609ea474291154c751b2a43baa4",
+          "left": "0279b78f027ba08ac905065c6e8934dae6cfaf9dbd0283734eb636a698db63b3",
+          "right": "f8845cf379ac26b30ca1dba8a9ccdc2b1811951507eb989285ba0e893ad1f925"
+        },
+        "goal": {
+          "wrist": "06ee600ce611fd1873988ea7ad93192886cad57adc101ba496640298b0528711",
+          "left": "630cea62df34acb4f8fba21002b6242b965002c205ab1e9c0ee1a690efc01154",
+          "right": "a219c1c8ec2152e0391cb67827592be13d113e447c8b83ea80559afc0b5285de"
+        }
+      },
+      "applied_sha256": "1bef5a6ac4e77a8a28b9ea2521482c7a129b093cef12a5a2a5e86bae372a4234",
+      "terminal_hash": "172abe3249f03faac8560fa342de6a5a893d5e525d3c03d91abdf92557c784eb",
+      "steps": 1200,
+      "success": false,
+      "score": 0.0,
+      "stop": null,
+      "events": {
+        "approach": 1,
+        "close": 181,
+        "pad": 77,
+        "two_pad": null,
+        "two_pad_lift_10mm": null,
+        "two_pad_lift_55mm": null,
+        "rest_placement": null,
+        "handoff": null,
+        "stop": null
+      },
+      "call_count": 300,
+      "policy_seconds": 16.312982660805574,
+      "warmup_seconds": 0.11871820798842236,
+      "startup_seconds": 2.2376168750051875,
+      "call_p95_ms": 130.39565384096932,
+      "peak_safety": {
+        "tcp_force_n": 77.11195544373518,
+        "momentum_kg_m_s": 3.2561723845566517,
+        "power_w": 10.857603773754153
+      },
+      "max_controller_target_error_rad": 0.0,
+      "trace_sha256": "97c4d58f8342b9a561f8f2a13bf9786ab51bcc52df30a503c2e38221a5b3a155"
+    },
+    {
+      "case": {
+        "seed": 98171012,
+        "room": "industrial_bay",
+        "split": "eval",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "control",
+      "posture": "lying",
+      "initial_hash": "371e648dfa447121f9d5663296c05b48bfe7c59d2f9193365c7721d00eeed741",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "daac756c98844a8b0515ebe4c985d4e8a75f3609ea474291154c751b2a43baa4",
+          "left": "0279b78f027ba08ac905065c6e8934dae6cfaf9dbd0283734eb636a698db63b3",
+          "right": "f8845cf379ac26b30ca1dba8a9ccdc2b1811951507eb989285ba0e893ad1f925"
+        },
+        "goal": {
+          "wrist": "06ee600ce611fd1873988ea7ad93192886cad57adc101ba496640298b0528711",
+          "left": "630cea62df34acb4f8fba21002b6242b965002c205ab1e9c0ee1a690efc01154",
+          "right": "a219c1c8ec2152e0391cb67827592be13d113e447c8b83ea80559afc0b5285de"
+        }
+      },
+      "applied_sha256": "7b204aca1c9e8c09956f5f97ec34915907f36f75d8a5fe0ec87f490df0820e08",
+      "terminal_hash": "54e073fe13fab7827f476d225365f71ede0c1b25d2378ae40055fe5b544624c0",
+      "steps": 429,
+      "success": false,
+      "score": 0.0,
+      "stop": {
+        "limit": "tcp_force_n",
+        "value": 150.2,
+        "step": 429
+      },
+      "events": {
+        "approach": 1,
+        "close": 197,
+        "pad": null,
+        "two_pad": null,
+        "two_pad_lift_10mm": null,
+        "two_pad_lift_55mm": null,
+        "rest_placement": null,
+        "handoff": null,
+        "stop": 429
+      },
+      "call_count": 108,
+      "policy_seconds": 3.124640750087565,
+      "warmup_seconds": 0.06525612500263378,
+      "startup_seconds": 1.6107232909998856,
+      "call_p95_ms": 30.3675062576076,
+      "peak_safety": {
+        "tcp_force_n": 150.2240904450919,
+        "momentum_kg_m_s": 3.0166229970549123,
+        "power_w": 7.846177921899991
+      },
+      "max_controller_target_error_rad": 0.0,
+      "trace_sha256": "458b904e55216a0d4c2635575a880573d232aa1dc6d07124c762e1231d14d815"
+    },
+    {
+      "case": {
+        "seed": 98171012,
+        "room": "industrial_bay",
+        "split": "eval",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "corrected",
+      "posture": "lying",
+      "initial_hash": "371e648dfa447121f9d5663296c05b48bfe7c59d2f9193365c7721d00eeed741",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "daac756c98844a8b0515ebe4c985d4e8a75f3609ea474291154c751b2a43baa4",
+          "left": "0279b78f027ba08ac905065c6e8934dae6cfaf9dbd0283734eb636a698db63b3",
+          "right": "f8845cf379ac26b30ca1dba8a9ccdc2b1811951507eb989285ba0e893ad1f925"
+        },
+        "goal": {
+          "wrist": "06ee600ce611fd1873988ea7ad93192886cad57adc101ba496640298b0528711",
+          "left": "630cea62df34acb4f8fba21002b6242b965002c205ab1e9c0ee1a690efc01154",
+          "right": "a219c1c8ec2152e0391cb67827592be13d113e447c8b83ea80559afc0b5285de"
+        }
+      },
+      "applied_sha256": "7867a0d814e229d6496731925885b9b3356f9d17af12cee9671f16b883576b3c",
+      "terminal_hash": "1543cdf5e08cbe7714971e605f43139e2144cb35402262aa5c251dbbc55e3baa",
+      "steps": 1200,
+      "success": false,
+      "score": 0.0,
+      "stop": null,
+      "events": {
+        "approach": 1,
+        "close": 105,
+        "pad": 238,
+        "two_pad": 447,
+        "two_pad_lift_10mm": null,
+        "two_pad_lift_55mm": null,
+        "rest_placement": null,
+        "handoff": null,
+        "stop": null
+      },
+      "call_count": 300,
+      "policy_seconds": 27.68825028691208,
+      "warmup_seconds": 0.6794374579912983,
+      "startup_seconds": 13.214725291996729,
+      "call_p95_ms": 260.80803958175255,
+      "peak_safety": {
+        "tcp_force_n": 107.28634179541855,
+        "momentum_kg_m_s": 3.271669150950764,
+        "power_w": 10.34563769081434
+      },
+      "max_controller_target_error_rad": 0.0,
+      "trace_sha256": "2279547e3525d41826b44203543b38780bb91e7fb250d9efde67a0e6628affd3"
+    },
+    {
+      "case": {
+        "seed": 98171014,
+        "room": "real_cell",
+        "split": "eval",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "geometric",
+      "posture": "standing",
+      "initial_hash": "c34813d1efade2d046ed874704616374ccc30c1993c267d86e0dedcc3be0c955",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "94d5d091e30a6ebefdc0e5a52b20c186f4b26a36eabe85995aed84b185c3058b",
+          "left": "5458757b3fa96b88601c4810bba3a44bd78a4a43c477c83881c65626bcc89e42",
+          "right": "95d059a5c53e126f0ccc1e1a916477392842a82c15ca198ed22cf6cdaa903ce3"
+        },
+        "goal": {
+          "wrist": "a090aeb377c189c0365fc2dc76d1869e4fdada3fc6cc753d1e5e23e020368d69",
+          "left": "7affe8e62987d2268e65685e91baffd61115ac409e743f4ebe1575aade1eb74d",
+          "right": "3bc0b6b9b7b2da07e6fbb12f00247cb7edce6d2982af3e4f1c8d16c1691e4979"
+        }
+      },
+      "applied_sha256": "6e082bcc388480344b340dc53a0303e5a14e58e52bc0e378564ac816ed674778",
+      "terminal_hash": "4ba5350c98e01f50dfd63a0e4651c2cf208a4aa932e892a43056350583aa7f40",
+      "steps": 219,
+      "success": true,
+      "score": 99.54031630894707,
+      "stop": null,
+      "events": {
+        "approach": 1,
+        "close": 109,
+        "pad": 114,
+        "two_pad": 115,
+        "two_pad_lift_10mm": 134,
+        "two_pad_lift_55mm": 136,
+        "rest_placement": 214,
+        "handoff": null,
+        "stop": null
+      },
+      "call_count": 37,
+      "policy_seconds": 0.25026999894180335,
+      "warmup_seconds": 0.08207625002251007,
+      "startup_seconds": 0.0007063749944791198,
+      "call_p95_ms": 17.121508595300824,
+      "peak_safety": {
+        "tcp_force_n": 31.359071603386848,
+        "momentum_kg_m_s": 4.290694182387159,
+        "power_w": 23.468313137270307
+      },
+      "max_controller_target_error_rad": null,
+      "trace_sha256": "6d4716aa9878bdb3d23bf6dc82efa75727a2c9d6d40e7a4bb2f677d2b7447b70"
+    },
+    {
+      "case": {
+        "seed": 98171014,
+        "room": "real_cell",
+        "split": "eval",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "original",
+      "posture": "standing",
+      "initial_hash": "c34813d1efade2d046ed874704616374ccc30c1993c267d86e0dedcc3be0c955",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "94d5d091e30a6ebefdc0e5a52b20c186f4b26a36eabe85995aed84b185c3058b",
+          "left": "5458757b3fa96b88601c4810bba3a44bd78a4a43c477c83881c65626bcc89e42",
+          "right": "95d059a5c53e126f0ccc1e1a916477392842a82c15ca198ed22cf6cdaa903ce3"
+        },
+        "goal": {
+          "wrist": "a090aeb377c189c0365fc2dc76d1869e4fdada3fc6cc753d1e5e23e020368d69",
+          "left": "7affe8e62987d2268e65685e91baffd61115ac409e743f4ebe1575aade1eb74d",
+          "right": "3bc0b6b9b7b2da07e6fbb12f00247cb7edce6d2982af3e4f1c8d16c1691e4979"
+        }
+      },
+      "applied_sha256": "e760c37b41c717e06f141804ced92b8e098a40df38e8f9c84cf8f3e9b393a127",
+      "terminal_hash": "7977b9dabab2f8b13e5fe8f66d23951a85768f8e619c5565b9e7d486536ed22c",
+      "steps": 1200,
+      "success": false,
+      "score": 0.0,
+      "stop": null,
+      "events": {
+        "approach": 1,
+        "close": 285,
+        "pad": null,
+        "two_pad": null,
+        "two_pad_lift_10mm": null,
+        "two_pad_lift_55mm": null,
+        "rest_placement": null,
+        "handoff": null,
+        "stop": null
+      },
+      "call_count": 300,
+      "policy_seconds": 11.9583377961535,
+      "warmup_seconds": 0.13138158299261704,
+      "startup_seconds": 4.393559707998065,
+      "call_p95_ms": 63.87027529417537,
+      "peak_safety": {
+        "tcp_force_n": 111.77697023905549,
+        "momentum_kg_m_s": 2.8834232681158163,
+        "power_w": 19.660233655695187
+      },
+      "max_controller_target_error_rad": 0.0,
+      "trace_sha256": "49b72475193d98b3adef840b77eb9246c5bedbe5d540783881f2eb4ebf4c3a79"
+    },
+    {
+      "case": {
+        "seed": 98171014,
+        "room": "real_cell",
+        "split": "eval",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "control",
+      "posture": "standing",
+      "initial_hash": "c34813d1efade2d046ed874704616374ccc30c1993c267d86e0dedcc3be0c955",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "94d5d091e30a6ebefdc0e5a52b20c186f4b26a36eabe85995aed84b185c3058b",
+          "left": "5458757b3fa96b88601c4810bba3a44bd78a4a43c477c83881c65626bcc89e42",
+          "right": "95d059a5c53e126f0ccc1e1a916477392842a82c15ca198ed22cf6cdaa903ce3"
+        },
+        "goal": {
+          "wrist": "a090aeb377c189c0365fc2dc76d1869e4fdada3fc6cc753d1e5e23e020368d69",
+          "left": "7affe8e62987d2268e65685e91baffd61115ac409e743f4ebe1575aade1eb74d",
+          "right": "3bc0b6b9b7b2da07e6fbb12f00247cb7edce6d2982af3e4f1c8d16c1691e4979"
+        }
+      },
+      "applied_sha256": "25b9ecf46deaae7ff823b638f98275512aefedd6cc19746beff751361bc70f03",
+      "terminal_hash": "0635008cdb3b64dbc76378cd5225073a8977875552a0deab738425619a582c8c",
+      "steps": 400,
+      "success": false,
+      "score": 0.0,
+      "stop": {
+        "limit": "tcp_force_n",
+        "value": 150.2,
+        "step": 400
+      },
+      "events": {
+        "approach": 1,
+        "close": 229,
+        "pad": null,
+        "two_pad": null,
+        "two_pad_lift_10mm": null,
+        "two_pad_lift_55mm": null,
+        "rest_placement": null,
+        "handoff": null,
+        "stop": 400
+      },
+      "call_count": 100,
+      "policy_seconds": 2.747048835037276,
+      "warmup_seconds": 0.039150541997514665,
+      "startup_seconds": 1.7947742500109598,
+      "call_p95_ms": 29.26813538360875,
+      "peak_safety": {
+        "tcp_force_n": 150.2008568746234,
+        "momentum_kg_m_s": 2.0936370948065455,
+        "power_w": 15.408585706349674
+      },
+      "max_controller_target_error_rad": 0.0,
+      "trace_sha256": "fd35b829777c80419463d7cc7240f619180785f13d430e835a3b1ae421447cd6"
+    },
+    {
+      "case": {
+        "seed": 98171014,
+        "room": "real_cell",
+        "split": "eval",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "corrected",
+      "posture": "standing",
+      "initial_hash": "c34813d1efade2d046ed874704616374ccc30c1993c267d86e0dedcc3be0c955",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "94d5d091e30a6ebefdc0e5a52b20c186f4b26a36eabe85995aed84b185c3058b",
+          "left": "5458757b3fa96b88601c4810bba3a44bd78a4a43c477c83881c65626bcc89e42",
+          "right": "95d059a5c53e126f0ccc1e1a916477392842a82c15ca198ed22cf6cdaa903ce3"
+        },
+        "goal": {
+          "wrist": "a090aeb377c189c0365fc2dc76d1869e4fdada3fc6cc753d1e5e23e020368d69",
+          "left": "7affe8e62987d2268e65685e91baffd61115ac409e743f4ebe1575aade1eb74d",
+          "right": "3bc0b6b9b7b2da07e6fbb12f00247cb7edce6d2982af3e4f1c8d16c1691e4979"
+        }
+      },
+      "applied_sha256": "d877dc4cce151c579cceff78c1013fc129dbe063f5fecc12c62c64c90d61eeb3",
+      "terminal_hash": "8f89c4c637f37c32af949c9fd845c610ba397e119a007b1a25ee729a3eda242c",
+      "steps": 1200,
+      "success": false,
+      "score": 0.0,
+      "stop": null,
+      "events": {
+        "approach": 1,
+        "close": 65,
+        "pad": 57,
+        "two_pad": null,
+        "two_pad_lift_10mm": null,
+        "two_pad_lift_55mm": null,
+        "rest_placement": null,
+        "handoff": null,
+        "stop": null
+      },
+      "call_count": 300,
+      "policy_seconds": 26.713400159205776,
+      "warmup_seconds": 0.8380183749832213,
+      "startup_seconds": 10.664147499977844,
+      "call_p95_ms": 237.33117051015145,
+      "peak_safety": {
+        "tcp_force_n": 105.6166968196546,
+        "momentum_kg_m_s": 3.3039279598515314,
+        "power_w": 19.444805202640246
+      },
+      "max_controller_target_error_rad": 0.0,
+      "trace_sha256": "851087d6c753f25d756be8a55d8aee31799565d851a0ede29375826f0eb6d7f1"
+    },
+    {
+      "case": {
+        "seed": 98171016,
+        "room": "office",
+        "split": "eval",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "geometric",
+      "posture": "standing",
+      "initial_hash": "2d59551c07cf07e548be07a4973894121f45e6eb8d5ac5255fe2a95ba544bccc",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "9613d952413e77045b55b4d64764672e4441193bb9d74969f74141ffe1fb4e80",
+          "left": "b6eacf7b38b6f1e8a9860204b4649f402d1ad23ad699f7599b77659fb90b5b6d",
+          "right": "91cb25f42a4c88a3d403213e083a35aebb3b0f9b30d58aabd02335411abac60e"
+        },
+        "goal": {
+          "wrist": "d574af09418422918bb52c5e7c0bc0fd9520940456055a7304f1e46405c268a9",
+          "left": "29e0a2f877f1cca3ca9839fde18d81e0ddfbcc7c48bb16aa1020f15898fefb94",
+          "right": "a0911015db507d62299a4687efb08d3ce6e2b64cb06badd360468637a11e2915"
+        }
+      },
+      "applied_sha256": "a3974d95e720ed856a639a350bc688f0fc33ce06a09d7141de5cb2847166ecfd",
+      "terminal_hash": "0605116ab8295cf1af40c172fa6871825fa42caadfd156f3e951e7250bcc813a",
+      "steps": 249,
+      "success": true,
+      "score": 97.688167584278,
+      "stop": null,
+      "events": {
+        "approach": 1,
+        "close": 97,
+        "pad": 102,
+        "two_pad": 102,
+        "two_pad_lift_10mm": 122,
+        "two_pad_lift_55mm": 125,
+        "rest_placement": 244,
+        "handoff": null,
+        "stop": null
+      },
+      "call_count": 42,
+      "policy_seconds": 0.14596816405537538,
+      "warmup_seconds": 0.09948716699727811,
+      "startup_seconds": 0.004481709009269252,
+      "call_p95_ms": 10.102925357932687,
+      "peak_safety": {
+        "tcp_force_n": 44.04399872483376,
+        "momentum_kg_m_s": 3.9133946465864136,
+        "power_w": 14.938643082816034
+      },
+      "max_controller_target_error_rad": null,
+      "trace_sha256": "a26c005e63d05a4963b093aa797d35eb0738fc499b0b01cdb4a270e9d2442e68"
+    },
+    {
+      "case": {
+        "seed": 98171016,
+        "room": "office",
+        "split": "eval",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "original",
+      "posture": "standing",
+      "initial_hash": "2d59551c07cf07e548be07a4973894121f45e6eb8d5ac5255fe2a95ba544bccc",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "9613d952413e77045b55b4d64764672e4441193bb9d74969f74141ffe1fb4e80",
+          "left": "b6eacf7b38b6f1e8a9860204b4649f402d1ad23ad699f7599b77659fb90b5b6d",
+          "right": "91cb25f42a4c88a3d403213e083a35aebb3b0f9b30d58aabd02335411abac60e"
+        },
+        "goal": {
+          "wrist": "d574af09418422918bb52c5e7c0bc0fd9520940456055a7304f1e46405c268a9",
+          "left": "29e0a2f877f1cca3ca9839fde18d81e0ddfbcc7c48bb16aa1020f15898fefb94",
+          "right": "a0911015db507d62299a4687efb08d3ce6e2b64cb06badd360468637a11e2915"
+        }
+      },
+      "applied_sha256": "3ec56ce4309b9a2d69604d71d7f20bd6207e3be614ab6e0f318232dbe091895a",
+      "terminal_hash": "a1ab90edf7d699974c1bdf79d38f27f46364ea1e4b4ea73333f76f4bcf27bb0c",
+      "steps": 1200,
+      "success": false,
+      "score": 0.0,
+      "stop": null,
+      "events": {
+        "approach": 1,
+        "close": 61,
+        "pad": null,
+        "two_pad": null,
+        "two_pad_lift_10mm": null,
+        "two_pad_lift_55mm": null,
+        "rest_placement": null,
+        "handoff": null,
+        "stop": null
+      },
+      "call_count": 300,
+      "policy_seconds": 12.113845075131394,
+      "warmup_seconds": 0.05688708400703035,
+      "startup_seconds": 3.8533230839821044,
+      "call_p95_ms": 63.936578866560026,
+      "peak_safety": {
+        "tcp_force_n": 62.16692145985202,
+        "momentum_kg_m_s": 3.0923885565778773,
+        "power_w": 12.935115535009226
+      },
+      "max_controller_target_error_rad": 0.0,
+      "trace_sha256": "6790bf84fd5e5fe237672f66e54801ac46ff8eb1d41924670448714c2764350b"
+    },
+    {
+      "case": {
+        "seed": 98171016,
+        "room": "office",
+        "split": "eval",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "control",
+      "posture": "standing",
+      "initial_hash": "2d59551c07cf07e548be07a4973894121f45e6eb8d5ac5255fe2a95ba544bccc",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "9613d952413e77045b55b4d64764672e4441193bb9d74969f74141ffe1fb4e80",
+          "left": "b6eacf7b38b6f1e8a9860204b4649f402d1ad23ad699f7599b77659fb90b5b6d",
+          "right": "91cb25f42a4c88a3d403213e083a35aebb3b0f9b30d58aabd02335411abac60e"
+        },
+        "goal": {
+          "wrist": "d574af09418422918bb52c5e7c0bc0fd9520940456055a7304f1e46405c268a9",
+          "left": "29e0a2f877f1cca3ca9839fde18d81e0ddfbcc7c48bb16aa1020f15898fefb94",
+          "right": "a0911015db507d62299a4687efb08d3ce6e2b64cb06badd360468637a11e2915"
+        }
+      },
+      "applied_sha256": "50c1dbe21bccce5a4ce69307dce045f013bf220d46b6fc2737d306b16b8d04e4",
+      "terminal_hash": "997c548b98b373f182cab44afd6c2d28d9ff2d2e00f6573af21f01ccd3bb84e9",
+      "steps": 272,
+      "success": false,
+      "score": 0.0,
+      "stop": {
+        "limit": "tcp_force_n",
+        "value": 150.2,
+        "step": 272
+      },
+      "events": {
+        "approach": 1,
+        "close": 101,
+        "pad": null,
+        "two_pad": null,
+        "two_pad_lift_10mm": null,
+        "two_pad_lift_55mm": null,
+        "rest_placement": null,
+        "handoff": null,
+        "stop": 272
+      },
+      "call_count": 68,
+      "policy_seconds": 1.8152863729628734,
+      "warmup_seconds": 0.03673049999633804,
+      "startup_seconds": 1.6382823330059182,
+      "call_p95_ms": 28.17987950402312,
+      "peak_safety": {
+        "tcp_force_n": 150.2359702321466,
+        "momentum_kg_m_s": 3.308313569143517,
+        "power_w": 12.774183895479926
+      },
+      "max_controller_target_error_rad": 0.0,
+      "trace_sha256": "b96dccb0e482570f4d10ed87aafe2200b103461e8c3eff29f856dacf47d27f1f"
+    },
+    {
+      "case": {
+        "seed": 98171016,
+        "room": "office",
+        "split": "eval",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "corrected",
+      "posture": "standing",
+      "initial_hash": "2d59551c07cf07e548be07a4973894121f45e6eb8d5ac5255fe2a95ba544bccc",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "9613d952413e77045b55b4d64764672e4441193bb9d74969f74141ffe1fb4e80",
+          "left": "b6eacf7b38b6f1e8a9860204b4649f402d1ad23ad699f7599b77659fb90b5b6d",
+          "right": "91cb25f42a4c88a3d403213e083a35aebb3b0f9b30d58aabd02335411abac60e"
+        },
+        "goal": {
+          "wrist": "d574af09418422918bb52c5e7c0bc0fd9520940456055a7304f1e46405c268a9",
+          "left": "29e0a2f877f1cca3ca9839fde18d81e0ddfbcc7c48bb16aa1020f15898fefb94",
+          "right": "a0911015db507d62299a4687efb08d3ce6e2b64cb06badd360468637a11e2915"
+        }
+      },
+      "applied_sha256": "8e7c84da1144e9f0f305cb6a41333213dc730e6ea24015d2ec0e85e8e6ffe83f",
+      "terminal_hash": "a5ba24dd094b61f7886b7815dd9f1bb5c31e928e539df0a92acff5a94e17c6e2",
+      "steps": 1200,
+      "success": false,
+      "score": 0.0,
+      "stop": null,
+      "events": {
+        "approach": 1,
+        "close": 65,
+        "pad": null,
+        "two_pad": null,
+        "two_pad_lift_10mm": null,
+        "two_pad_lift_55mm": null,
+        "rest_placement": null,
+        "handoff": null,
+        "stop": null
+      },
+      "call_count": 300,
+      "policy_seconds": 18.4386121648713,
+      "warmup_seconds": 1.5690444160136394,
+      "startup_seconds": 13.71116120798979,
+      "call_p95_ms": 145.62348778854368,
+      "peak_safety": {
+        "tcp_force_n": 0.4440244236596855,
+        "momentum_kg_m_s": 3.6956545754350927,
+        "power_w": 13.99983890083357
+      },
+      "max_controller_target_error_rad": 0.0,
+      "trace_sha256": "25e1826725e51b58d449075aa3a72803a5aeff3aeb44510cefd85949a8b2f4f2"
+    },
+    {
+      "case": {
+        "seed": 98171018,
+        "room": "workshop",
+        "split": "eval",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "geometric",
+      "posture": "leaning",
+      "initial_hash": "ba34643fec133a6f2dd2bceddc393d43b06ccf8f093df4cfdef0c8f49ab5f8bd",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "5004224a43356e6b831a154b3af7d2cf6b8dfa4e13e105b045543e99d584b68d",
+          "left": "14bc51bf24d7e799c724f137180e5960fdc5af6011f692819a5ac87b9f5489f5",
+          "right": "7eae0562785970cce1e7463672eeac5a0c2fae858ee383205a9931a63608201c"
+        },
+        "goal": {
+          "wrist": "0a82e5a7c3bc172ddc499bb1ec6bf9e437cea35e31452a9ad9e67bb319746667",
+          "left": "c00146a002ead907ba7b9e95f652d00c5b99dfdad580f29252996b287ae7a778",
+          "right": "fcc840789936f72824995749217011215250c3174f65c58bb339947dc05da31b"
+        }
+      },
+      "applied_sha256": "f4ca040a7029bb9d8f0c3fda68d836408fffa0e5941679ea1ab80239be71e095",
+      "terminal_hash": "1cf1cca32dad3e5fd64522580815fef56bd177c3acf91bc23e46f2607f1beb97",
+      "steps": 1200,
+      "success": false,
+      "score": 4.166502510682501,
+      "stop": null,
+      "events": {
+        "approach": 1,
+        "close": 97,
+        "pad": 101,
+        "two_pad": 102,
+        "two_pad_lift_10mm": 128,
+        "two_pad_lift_55mm": 132,
+        "rest_placement": 273,
+        "handoff": null,
+        "stop": null
+      },
+      "call_count": 109,
+      "policy_seconds": 0.029613955557579175,
+      "warmup_seconds": 0.021416792005766183,
+      "startup_seconds": 0.002964999992400408,
+      "call_p95_ms": 0.5199083883780985,
+      "peak_safety": {
+        "tcp_force_n": 39.73127736610915,
+        "momentum_kg_m_s": 3.4765549351675538,
+        "power_w": 14.973430987174051
+      },
+      "max_controller_target_error_rad": null,
+      "trace_sha256": "ac769f24368c59f2d9d4044d23a4da008cbdaf1a5d2c69f6f05f0564f1a9061c"
+    },
+    {
+      "case": {
+        "seed": 98171018,
+        "room": "workshop",
+        "split": "eval",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "original",
+      "posture": "leaning",
+      "initial_hash": "ba34643fec133a6f2dd2bceddc393d43b06ccf8f093df4cfdef0c8f49ab5f8bd",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "5004224a43356e6b831a154b3af7d2cf6b8dfa4e13e105b045543e99d584b68d",
+          "left": "14bc51bf24d7e799c724f137180e5960fdc5af6011f692819a5ac87b9f5489f5",
+          "right": "7eae0562785970cce1e7463672eeac5a0c2fae858ee383205a9931a63608201c"
+        },
+        "goal": {
+          "wrist": "0a82e5a7c3bc172ddc499bb1ec6bf9e437cea35e31452a9ad9e67bb319746667",
+          "left": "c00146a002ead907ba7b9e95f652d00c5b99dfdad580f29252996b287ae7a778",
+          "right": "fcc840789936f72824995749217011215250c3174f65c58bb339947dc05da31b"
+        }
+      },
+      "applied_sha256": "0f7d4f8f044c92f85c8030e2d5074b7dde72f0512053a50c8531e2d2f1aa3bfb",
+      "terminal_hash": "e748089412a71bd81505665e1508894cfbdcc78cbda57575dd2766d2e6b7ac1a",
+      "steps": 64,
+      "success": false,
+      "score": 0.0,
+      "stop": {
+        "limit": "tcp_force_n",
+        "value": 175.2,
+        "step": 64
+      },
+      "events": {
+        "approach": 1,
+        "close": null,
+        "pad": 61,
+        "two_pad": null,
+        "two_pad_lift_10mm": null,
+        "two_pad_lift_55mm": null,
+        "rest_placement": null,
+        "handoff": null,
+        "stop": 64
+      },
+      "call_count": 16,
+      "policy_seconds": 0.8605901630071457,
+      "warmup_seconds": 0.06616312498226762,
+      "startup_seconds": 2.0577753750258125,
+      "call_p95_ms": 119.8542287456803,
+      "peak_safety": {
+        "tcp_force_n": 175.1880531716982,
+        "momentum_kg_m_s": 2.682683253821806,
+        "power_w": 21.048915015750982
+      },
+      "max_controller_target_error_rad": 0.0,
+      "trace_sha256": "4d99f499d6ba63b310bb419efd1a4dc7fe3f6998b595f51773db122f8bdad199"
+    },
+    {
+      "case": {
+        "seed": 98171018,
+        "room": "workshop",
+        "split": "eval",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "control",
+      "posture": "leaning",
+      "initial_hash": "ba34643fec133a6f2dd2bceddc393d43b06ccf8f093df4cfdef0c8f49ab5f8bd",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "5004224a43356e6b831a154b3af7d2cf6b8dfa4e13e105b045543e99d584b68d",
+          "left": "14bc51bf24d7e799c724f137180e5960fdc5af6011f692819a5ac87b9f5489f5",
+          "right": "7eae0562785970cce1e7463672eeac5a0c2fae858ee383205a9931a63608201c"
+        },
+        "goal": {
+          "wrist": "0a82e5a7c3bc172ddc499bb1ec6bf9e437cea35e31452a9ad9e67bb319746667",
+          "left": "c00146a002ead907ba7b9e95f652d00c5b99dfdad580f29252996b287ae7a778",
+          "right": "fcc840789936f72824995749217011215250c3174f65c58bb339947dc05da31b"
+        }
+      },
+      "applied_sha256": "ac62251e0b1e20f64c543d2b303bddcb03b9c6c91e6087247e0320122343a37d",
+      "terminal_hash": "f8ec8776d6dd114df0a8af25cf3cea9808e23e714b0425d9ca5ee2ba8988924b",
+      "steps": 61,
+      "success": false,
+      "score": 0.0,
+      "stop": {
+        "limit": "tcp_force_n",
+        "value": 268.1,
+        "step": 61
+      },
+      "events": {
+        "approach": 1,
+        "close": 57,
+        "pad": null,
+        "two_pad": null,
+        "two_pad_lift_10mm": null,
+        "two_pad_lift_55mm": null,
+        "rest_placement": null,
+        "handoff": null,
+        "stop": 61
+      },
+      "call_count": 16,
+      "policy_seconds": 0.4388142950483598,
+      "warmup_seconds": 0.03673187497770414,
+      "startup_seconds": 1.5361247500113677,
+      "call_p95_ms": 30.632584013801534,
+      "peak_safety": {
+        "tcp_force_n": 268.09076017972404,
+        "momentum_kg_m_s": 3.156076181403269,
+        "power_w": 23.43066278281065
+      },
+      "max_controller_target_error_rad": 0.0,
+      "trace_sha256": "73a2e27fa5c4a2d8ef0cfe5bba15ece66c4e4f3a7eeccf5a54c8100b70a2f161"
+    },
+    {
+      "case": {
+        "seed": 98171018,
+        "room": "workshop",
+        "split": "eval",
+        "task": "bolt_to_tray",
+        "dx_m": 0.0
+      },
+      "arm": "corrected",
+      "posture": "leaning",
+      "initial_hash": "ba34643fec133a6f2dd2bceddc393d43b06ccf8f093df4cfdef0c8f49ab5f8bd",
+      "reset_camera_sha256": {
+        "images": {
+          "wrist": "5004224a43356e6b831a154b3af7d2cf6b8dfa4e13e105b045543e99d584b68d",
+          "left": "14bc51bf24d7e799c724f137180e5960fdc5af6011f692819a5ac87b9f5489f5",
+          "right": "7eae0562785970cce1e7463672eeac5a0c2fae858ee383205a9931a63608201c"
+        },
+        "goal": {
+          "wrist": "0a82e5a7c3bc172ddc499bb1ec6bf9e437cea35e31452a9ad9e67bb319746667",
+          "left": "c00146a002ead907ba7b9e95f652d00c5b99dfdad580f29252996b287ae7a778",
+          "right": "fcc840789936f72824995749217011215250c3174f65c58bb339947dc05da31b"
+        }
+      },
+      "applied_sha256": "476af071ac41399a504fa7d5b558402c0546d1f605015698be8ebf641a6a7cd0",
+      "terminal_hash": "60f33cf0c2db144df64e0da5e53e4e5907d0c6d95ac91847231a4eac54025d02",
+      "steps": 62,
+      "success": false,
+      "score": 0.0,
+      "stop": {
+        "limit": "tcp_force_n",
+        "value": 223.0,
+        "step": 62
+      },
+      "events": {
+        "approach": 1,
+        "close": 61,
+        "pad": 60,
+        "two_pad": null,
+        "two_pad_lift_10mm": null,
+        "two_pad_lift_55mm": null,
+        "rest_placement": null,
+        "handoff": null,
+        "stop": 62
+      },
+      "call_count": 16,
+      "policy_seconds": 1.4658900859940331,
+      "warmup_seconds": 1.5407891249924432,
+      "startup_seconds": 13.990429291996406,
+      "call_p95_ms": 175.39045875309967,
+      "peak_safety": {
+        "tcp_force_n": 223.01254258193111,
+        "momentum_kg_m_s": 3.1794139081574095,
+        "power_w": 20.097315392534753
+      },
+      "max_controller_target_error_rad": 0.0,
+      "trace_sha256": "ba0170facdc6edc47b8a538a3003d51d8778cd04b12f08c04bb8a598f0c5949c"
+    }
+  ]
+}
