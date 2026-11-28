@@ -1,0 +1,6013 @@
+{
+  "base": "a2b12e530369e4442b2c26fcf40a2df0ca040dd2",
+  "teacher": "70884103f7517f3aaa7dffef7d4887ca408d4c04",
+  "backbone": "5ee65e40d5bf6f3ab16800a587aed3b52e8e7fed",
+  "pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+  "cases": [
+    {
+      "seed": 11860200,
+      "split": "train",
+      "room": "industrial_bay",
+      "specs": {
+        "24": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Seat the M24 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.7259016637778964,
+                  -0.280623750603086
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "on_edge"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.7937123270876265,
+                  -0.2103526988436992
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "washer_m16",
+              "spawn": {
+                "xy": [
+                  0.5432480390872584,
+                  -0.07455382410531744
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m24",
+              "seat": "hex_m24"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m36",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        },
+        "36": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Seat the M36 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.7259016637778964,
+                  -0.280623750603086
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "on_edge"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.7937123270876265,
+                  -0.2103526988436992
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "washer_m16",
+              "spawn": {
+                "xy": [
+                  0.5432480390872584,
+                  -0.07455382410531744
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m36",
+              "seat": "hex_m36"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m24",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 11860201,
+      "split": "train",
+      "room": "office",
+      "specs": {
+        "24": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Place the M24 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.6147424857950368,
+                  -0.3191062292448394
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.7253271471782067,
+                  -0.21223429672401842
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "nut_m12",
+              "spawn": {
+                "xy": [
+                  0.5442463726610721,
+                  -0.08712964628996608
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m24",
+              "seat": "hex_m24"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m36",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        },
+        "36": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Place the M36 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.6147424857950368,
+                  -0.3191062292448394
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.7253271471782067,
+                  -0.21223429672401842
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "nut_m12",
+              "spawn": {
+                "xy": [
+                  0.5442463726610721,
+                  -0.08712964628996608
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m36",
+              "seat": "hex_m36"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m24",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 11860202,
+      "split": "train",
+      "room": "real_cell",
+      "specs": {
+        "24": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Put the M24 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.7857867001716871,
+                  -0.19859839331483015
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.6613479565264563,
+                  -0.28588581844996774
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "on_edge"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "nut_m30",
+              "spawn": {
+                "xy": [
+                  0.5743723784481795,
+                  -0.06829485329421346
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m24",
+              "seat": "hex_m24"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m36",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        },
+        "36": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Put the M36 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.7857867001716871,
+                  -0.19859839331483015
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.6613479565264563,
+                  -0.28588581844996774
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "on_edge"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "nut_m30",
+              "spawn": {
+                "xy": [
+                  0.5743723784481795,
+                  -0.06829485329421346
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m36",
+              "seat": "hex_m36"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m24",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 11860203,
+      "split": "train",
+      "room": "workshop",
+      "specs": {
+        "24": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Insert the M24 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.8209892496167467,
+                  -0.20759612579616607
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.7496877987330772,
+                  -0.2857433928895953
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "washer_m16",
+              "spawn": {
+                "xy": [
+                  0.5711283537364544,
+                  -0.05197983496125024
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m24",
+              "seat": "hex_m24"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m36",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        },
+        "36": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Insert the M36 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.8209892496167467,
+                  -0.20759612579616607
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.7496877987330772,
+                  -0.2857433928895953
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "washer_m16",
+              "spawn": {
+                "xy": [
+                  0.5711283537364544,
+                  -0.05197983496125024
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m36",
+              "seat": "hex_m36"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m24",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 11860204,
+      "split": "train",
+      "room": "office",
+      "specs": {
+        "24": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Seat the M24 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.7798433578139168,
+                  -0.17866114699777605
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "on_edge"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.6588908129215484,
+                  -0.2830679151966676
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "nut_m12",
+              "spawn": {
+                "xy": [
+                  0.5439552769621397,
+                  -0.08444815465709553
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m24",
+              "seat": "hex_m24"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m36",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        },
+        "36": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Seat the M36 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.7798433578139168,
+                  -0.17866114699777605
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "on_edge"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.6588908129215484,
+                  -0.2830679151966676
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "nut_m12",
+              "spawn": {
+                "xy": [
+                  0.5439552769621397,
+                  -0.08444815465709553
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m36",
+              "seat": "hex_m36"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m24",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 11860205,
+      "split": "train",
+      "room": "real_cell",
+      "specs": {
+        "24": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Place the M24 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.6480544257749833,
+                  -0.30777474171525143
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.7644080722817981,
+                  -0.20708232159439996
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "nut_m30",
+              "spawn": {
+                "xy": [
+                  0.5627751948502753,
+                  -0.059043591260613634
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m24",
+              "seat": "hex_m24"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m36",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        },
+        "36": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Place the M36 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.6480544257749833,
+                  -0.30777474171525143
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.7644080722817981,
+                  -0.20708232159439996
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "nut_m30",
+              "spawn": {
+                "xy": [
+                  0.5627751948502753,
+                  -0.059043591260613634
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m36",
+              "seat": "hex_m36"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m24",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 11860206,
+      "split": "train",
+      "room": "workshop",
+      "specs": {
+        "24": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Put the M24 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.7452299676175285,
+                  -0.15504754295595827
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.662335251699269,
+                  -0.23967314749399654
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "on_edge"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "washer_m16",
+              "spawn": {
+                "xy": [
+                  0.5582581983464439,
+                  -0.058578073183129284
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m24",
+              "seat": "hex_m24"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m36",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        },
+        "36": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Put the M36 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.7452299676175285,
+                  -0.15504754295595827
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.662335251699269,
+                  -0.23967314749399654
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "on_edge"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "washer_m16",
+              "spawn": {
+                "xy": [
+                  0.5582581983464439,
+                  -0.058578073183129284
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m36",
+              "seat": "hex_m36"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m24",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 11860207,
+      "split": "train",
+      "room": "industrial_bay",
+      "specs": {
+        "24": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Insert the M24 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.7154692688416326,
+                  -0.23193393020346548
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.8296628005348498,
+                  -0.1517952583851928
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "nut_m12",
+              "spawn": {
+                "xy": [
+                  0.5718628896131213,
+                  -0.05601969670794625
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m24",
+              "seat": "hex_m24"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m36",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        },
+        "36": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Insert the M36 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.7154692688416326,
+                  -0.23193393020346548
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.8296628005348498,
+                  -0.1517952583851928
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "nut_m12",
+              "spawn": {
+                "xy": [
+                  0.5718628896131213,
+                  -0.05601969670794625
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m36",
+              "seat": "hex_m36"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m24",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 11860208,
+      "split": "train",
+      "room": "real_cell",
+      "specs": {
+        "24": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Seat the M24 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.5993089377577414,
+                  -0.3318510770550482
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "on_edge"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.7145618309081413,
+                  -0.22884024969654762
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "nut_m30",
+              "spawn": {
+                "xy": [
+                  0.543223512479683,
+                  -0.05629590592716827
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m24",
+              "seat": "hex_m24"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m36",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        },
+        "36": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Seat the M36 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.5993089377577414,
+                  -0.3318510770550482
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "on_edge"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.7145618309081413,
+                  -0.22884024969654762
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "nut_m30",
+              "spawn": {
+                "xy": [
+                  0.543223512479683,
+                  -0.05629590592716827
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m36",
+              "seat": "hex_m36"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m24",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 11860209,
+      "split": "train",
+      "room": "workshop",
+      "specs": {
+        "24": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Place the M24 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.6760780762086963,
+                  -0.2977698228626447
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.746673144410264,
+                  -0.20324516081898578
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "washer_m16",
+              "spawn": {
+                "xy": [
+                  0.5402362848683933,
+                  -0.05574408831490624
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m24",
+              "seat": "hex_m24"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m36",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        },
+        "36": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Place the M36 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.6760780762086963,
+                  -0.2977698228626447
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.746673144410264,
+                  -0.20324516081898578
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "washer_m16",
+              "spawn": {
+                "xy": [
+                  0.5402362848683933,
+                  -0.05574408831490624
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m36",
+              "seat": "hex_m36"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m24",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 11860210,
+      "split": "train",
+      "room": "industrial_bay",
+      "specs": {
+        "24": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Put the M24 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.6763535697331194,
+                  -0.29736250369011624
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.7744144984154856,
+                  -0.20264775715764607
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "on_edge"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "nut_m12",
+              "spawn": {
+                "xy": [
+                  0.5618159558511313,
+                  -0.06199969254528835
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m24",
+              "seat": "hex_m24"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m36",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        },
+        "36": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Put the M36 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.6763535697331194,
+                  -0.29736250369011624
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.7744144984154856,
+                  -0.20264775715764607
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "on_edge"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "nut_m12",
+              "spawn": {
+                "xy": [
+                  0.5618159558511313,
+                  -0.06199969254528835
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m36",
+              "seat": "hex_m36"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m24",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 11860211,
+      "split": "train",
+      "room": "office",
+      "specs": {
+        "24": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Insert the M24 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.6806915856421578,
+                  -0.25563161483055924
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.7822049868237221,
+                  -0.15828811064875425
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "nut_m30",
+              "spawn": {
+                "xy": [
+                  0.5531092506167248,
+                  -0.07254475144173185
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m24",
+              "seat": "hex_m24"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m36",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        },
+        "36": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Insert the M36 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.6806915856421578,
+                  -0.25563161483055924
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.7822049868237221,
+                  -0.15828811064875425
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "nut_m30",
+              "spawn": {
+                "xy": [
+                  0.5531092506167248,
+                  -0.07254475144173185
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m36",
+              "seat": "hex_m36"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m24",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 11860212,
+      "split": "train",
+      "room": "workshop",
+      "specs": {
+        "24": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Seat the M24 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.7238294579628844,
+                  -0.1549711001260334
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "on_edge"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.6565373929862898,
+                  -0.24099786552122154
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "washer_m16",
+              "spawn": {
+                "xy": [
+                  0.5423464974333811,
+                  -0.061379488630819656
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m24",
+              "seat": "hex_m24"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m36",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        },
+        "36": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Seat the M36 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.7238294579628844,
+                  -0.1549711001260334
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "on_edge"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.6565373929862898,
+                  -0.24099786552122154
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "washer_m16",
+              "spawn": {
+                "xy": [
+                  0.5423464974333811,
+                  -0.061379488630819656
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m36",
+              "seat": "hex_m36"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m24",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 11860213,
+      "split": "train",
+      "room": "industrial_bay",
+      "specs": {
+        "24": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Place the M24 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.6458090485119692,
+                  -0.278536430113927
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.756905569902326,
+                  -0.19422144833080998
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "nut_m12",
+              "spawn": {
+                "xy": [
+                  0.5739767829907572,
+                  -0.0693793080966289
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m24",
+              "seat": "hex_m24"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m36",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        },
+        "36": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Place the M36 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.6458090485119692,
+                  -0.278536430113927
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.756905569902326,
+                  -0.19422144833080998
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "nut_m12",
+              "spawn": {
+                "xy": [
+                  0.5739767829907572,
+                  -0.0693793080966289
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m36",
+              "seat": "hex_m36"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m24",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 11860214,
+      "split": "train",
+      "room": "office",
+      "specs": {
+        "24": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Put the M24 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.6462177273272499,
+                  -0.2906143275372871
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.7699189394945449,
+                  -0.19756186301280976
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "on_edge"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "nut_m30",
+              "spawn": {
+                "xy": [
+                  0.5507199828356335,
+                  -0.08105921896653559
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m24",
+              "seat": "hex_m24"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m36",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        },
+        "36": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Put the M36 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.6462177273272499,
+                  -0.2906143275372871
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.7699189394945449,
+                  -0.19756186301280976
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "on_edge"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "nut_m30",
+              "spawn": {
+                "xy": [
+                  0.5507199828356335,
+                  -0.08105921896653559
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m36",
+              "seat": "hex_m36"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m24",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 11860215,
+      "split": "train",
+      "room": "real_cell",
+      "specs": {
+        "24": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Insert the M24 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.7304094719938903,
+                  -0.17284454761933002
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.6549569221119083,
+                  -0.26509783047400987
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "washer_m16",
+              "spawn": {
+                "xy": [
+                  0.5457388905575578,
+                  -0.05466336395255018
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m24",
+              "seat": "hex_m24"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m36",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        },
+        "36": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Insert the M36 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.7304094719938903,
+                  -0.17284454761933002
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.6549569221119083,
+                  -0.26509783047400987
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "washer_m16",
+              "spawn": {
+                "xy": [
+                  0.5457388905575578,
+                  -0.05466336395255018
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m36",
+              "seat": "hex_m36"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m24",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 11860216,
+      "split": "train",
+      "room": "industrial_bay",
+      "specs": {
+        "24": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Seat the M24 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.8053204255441571,
+                  -0.20507003908190316
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "on_edge"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.7089829065584132,
+                  -0.290761136224299
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "nut_m12",
+              "spawn": {
+                "xy": [
+                  0.5632194022245468,
+                  -0.08790873550327599
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m24",
+              "seat": "hex_m24"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m36",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        },
+        "36": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Seat the M36 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.8053204255441571,
+                  -0.20507003908190316
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "on_edge"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.7089829065584132,
+                  -0.290761136224299
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "nut_m12",
+              "spawn": {
+                "xy": [
+                  0.5632194022245468,
+                  -0.08790873550327599
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m36",
+              "seat": "hex_m36"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m24",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 11860217,
+      "split": "train",
+      "room": "office",
+      "specs": {
+        "24": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Place the M24 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.6892597553445077,
+                  -0.27698247630977313
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.7999319990751151,
+                  -0.16768874060035763
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "nut_m30",
+              "spawn": {
+                "xy": [
+                  0.542620969962614,
+                  -0.0821313287444262
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m24",
+              "seat": "hex_m24"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m36",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        },
+        "36": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Place the M36 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.6892597553445077,
+                  -0.27698247630977313
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.7999319990751151,
+                  -0.16768874060035763
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "nut_m30",
+              "spawn": {
+                "xy": [
+                  0.542620969962614,
+                  -0.0821313287444262
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m36",
+              "seat": "hex_m36"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m24",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 11860218,
+      "split": "train",
+      "room": "real_cell",
+      "specs": {
+        "24": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Put the M24 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.8002304217687426,
+                  -0.1746127025490605
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.7239943421943352,
+                  -0.2697286201109641
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "on_edge"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "washer_m16",
+              "spawn": {
+                "xy": [
+                  0.549662766968177,
+                  -0.09097716871484018
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m24",
+              "seat": "hex_m24"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m36",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        },
+        "36": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Put the M36 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.8002304217687426,
+                  -0.1746127025490605
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.7239943421943352,
+                  -0.2697286201109641
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "on_edge"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "washer_m16",
+              "spawn": {
+                "xy": [
+                  0.549662766968177,
+                  -0.09097716871484018
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m36",
+              "seat": "hex_m36"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m24",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 11860219,
+      "split": "train",
+      "room": "workshop",
+      "specs": {
+        "24": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Insert the M24 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.6977491215234731,
+                  -0.27474317722906294
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.8097767676548008,
+                  -0.17585890985548824
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "nut_m12",
+              "spawn": {
+                "xy": [
+                  0.5673812541613895,
+                  -0.08518999442600406
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m24",
+              "seat": "hex_m24"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m36",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        },
+        "36": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Insert the M36 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.6977491215234731,
+                  -0.27474317722906294
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.8097767676548008,
+                  -0.17585890985548824
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "nut_m12",
+              "spawn": {
+                "xy": [
+                  0.5673812541613895,
+                  -0.08518999442600406
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m36",
+              "seat": "hex_m36"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m24",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 11860220,
+      "split": "train",
+      "room": "office",
+      "specs": {
+        "24": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Seat the M24 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.7972221428584281,
+                  -0.1763399550639604
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "on_edge"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.6869225064514127,
+                  -0.2854836039998794
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "nut_m30",
+              "spawn": {
+                "xy": [
+                  0.5453400824867519,
+                  -0.09208905587366105
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m24",
+              "seat": "hex_m24"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m36",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        },
+        "36": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Seat the M36 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.7972221428584281,
+                  -0.1763399550639604
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "on_edge"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.6869225064514127,
+                  -0.2854836039998794
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "nut_m30",
+              "spawn": {
+                "xy": [
+                  0.5453400824867519,
+                  -0.09208905587366105
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m36",
+              "seat": "hex_m36"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m24",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 11860221,
+      "split": "train",
+      "room": "real_cell",
+      "specs": {
+        "24": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Place the M24 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.7370045504332364,
+                  -0.2455460073852482
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.8091628923084846,
+                  -0.1508976139198174
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "washer_m16",
+              "spawn": {
+                "xy": [
+                  0.5684493604346267,
+                  -0.07379505821972462
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m24",
+              "seat": "hex_m24"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m36",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        },
+        "36": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Place the M36 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.7370045504332364,
+                  -0.2455460073852482
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.8091628923084846,
+                  -0.1508976139198174
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "washer_m16",
+              "spawn": {
+                "xy": [
+                  0.5684493604346267,
+                  -0.07379505821972462
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m36",
+              "seat": "hex_m36"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m24",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 11860222,
+      "split": "train",
+      "room": "workshop",
+      "specs": {
+        "24": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Put the M24 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.6880195351459422,
+                  -0.3146785702111141
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.7891518382404017,
+                  -0.21350589947301943
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "on_edge"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "nut_m12",
+              "spawn": {
+                "xy": [
+                  0.5622900691368492,
+                  -0.08054626911362545
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m24",
+              "seat": "hex_m24"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m36",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        },
+        "36": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Put the M36 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.6880195351459422,
+                  -0.3146785702111141
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.7891518382404017,
+                  -0.21350589947301943
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "on_edge"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "nut_m12",
+              "spawn": {
+                "xy": [
+                  0.5622900691368492,
+                  -0.08054626911362545
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m36",
+              "seat": "hex_m36"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m24",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 11860223,
+      "split": "train",
+      "room": "industrial_bay",
+      "specs": {
+        "24": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Insert the M24 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.7908065375589965,
+                  -0.2396303254369396
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.6956946571940185,
+                  -0.33397971600159976
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "nut_m30",
+              "spawn": {
+                "xy": [
+                  0.5620018824768919,
+                  -0.05268375480262258
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m24",
+              "seat": "hex_m24"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m36",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        },
+        "36": {
+          "task_id": "lab_gray_selection",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Insert the M36 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "m24",
+              "part": "nut_m24",
+              "spawn": {
+                "xy": [
+                  0.7908065375589965,
+                  -0.2396303254369396
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "m36",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.6956946571940185,
+                  -0.33397971600159976
+                ],
+                "jitter": [
+                  0.006,
+                  0.006
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "decoy",
+              "part": "nut_m30",
+              "spawn": {
+                "xy": [
+                  0.5620018824768919,
+                  -0.05268375480262258
+                ],
+                "jitter": [
+                  0.008,
+                  0.008
+                ],
+                "yaw_jitter_deg": 60,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": false,
+          "goals": [
+            {
+              "part": "m36",
+              "seat": "hex_m36"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "m24",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "decoy",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": {
+    "configs/evaluation.json": {
+      "sha256": "3155e9b25c55c2cb3f10c4f5cdc2c1706ddfa11154f0db9252d0e239f58f559d",
+      "seeds": 68,
+      "states": 0
+    },
+    "configs/flux_ur12e_baseline.json": {
+      "sha256": "39abe6f55bdc9694b12961e372094c179ba5bcb345bbead68b684a453175a761",
+      "seeds": 1,
+      "states": 0
+    },
+    "configs/stress_suite.json": {
+      "sha256": "788f3bc95241d9e819d490ccee2167e669b1ae747c9094d5bc8ec3984e674a75",
+      "seeds": 32,
+      "states": 0
+    },
+    "evaluation/bench_site/assets/isaac-workcell/capture.json": {
+      "sha256": "08dfd2c9be77b1a432c9d8cf46a9a9dc14a0d5072c3f1e41cfa7f3febc8382ae",
+      "seeds": 4,
+      "states": 0
+    },
+    "evaluation/bench_site/data/baseline.json": {
+      "sha256": "3c4eafb077d94519a456548668790e99668733f6089e9b04b1e38e7f85950e20",
+      "seeds": 1,
+      "states": 0
+    },
+    "evaluation/bench_site/data/paired-policy-bank.json": {
+      "sha256": "3c6d7d4d541a674ffc3623429d7b47b6e4dab3771a8fff06a9a46a59a8d26004",
+      "seeds": 4,
+      "states": 0
+    },
+    "evaluation/bench_site/data/practice-83b453a029997c11.json": {
+      "sha256": "17e8f891212076aa645a406aa0277503f6694d195175ef3bf81ba5ff3f457c53",
+      "seeds": 2,
+      "states": 0
+    },
+    "evaluation/bench_site/data/practice-99bb4059cf492228.json": {
+      "sha256": "355fc9ba9512fbc603d351bbcc2b15bb08ef3853935203a3584995b63431e727",
+      "seeds": 2,
+      "states": 0
+    },
+    "evaluation/bench_site/data/practice-cd4bc2aa8a4d48a0.json": {
+      "sha256": "ab7fc07c27dfe73f943972e06a279e52dc21b3ff525a0054486979ed2c576cae",
+      "seeds": 1,
+      "states": 0
+    },
+    "evaluation/challengers/bolt_transport/evidence/development-control.json": {
+      "sha256": "6823300f8ba7ca70f169a407a0a58e02a77068fdc6da92e63b75be3e83c68c79",
+      "seeds": 8,
+      "states": 0
+    },
+    "evaluation/challengers/bolt_transport/evidence/development-release-only.json": {
+      "sha256": "8490997aa7ee7cb258255618a645650a19881928b9ffefe5397e9bcf02fa4cb3",
+      "seeds": 8,
+      "states": 0
+    },
+    "evaluation/challengers/bolt_transport/evidence/development-v1.json": {
+      "sha256": "2ad121a2f0d60dabe629f4c2e3c17d868b91d07d5bba71fbc4db5b099156da76",
+      "seeds": 8,
+      "states": 0
+    },
+    "evaluation/challengers/bolt_transport/evidence/fresh-baseline.json": {
+      "sha256": "3842f63ce021a4b143048a05e62065de576296c6fc1ebd46c99c8f59dc74bd52",
+      "seeds": 16,
+      "states": 0
+    },
+    "evaluation/challengers/bolt_transport/evidence/fresh-challenger.json": {
+      "sha256": "96dedc67885cc8164cca7891e0d50f1495e50505d76db7e3c4ab8cab09c0ec95",
+      "seeds": 16,
+      "states": 0
+    },
+    "evaluation/challengers/combined/evidence/native_pairs.json": {
+      "sha256": "44eac7ad418cde5845474ce72e8ccee79cce1c6374587b77465094680fb4fd03",
+      "seeds": 56,
+      "states": 88
+    },
+    "evaluation/challengers/combined_transfer_probe/result.json": {
+      "sha256": "4469df3b8bfd24a103b4c6ef51fdc61b2e16e01f43d85859a771e6e6ed618397",
+      "seeds": 2,
+      "states": 0
+    },
+    "evaluation/challengers/constraints/evidence/native-pairs.json": {
+      "sha256": "64701e324e069a81d544d9cf392399512571dd85badfb8f3e9377b9937ac27d9",
+      "seeds": 12,
+      "states": 0
+    },
+    "evaluation/challengers/fastener_goals/evidence/development.json": {
+      "sha256": "596865105e795624d4c27dbff0b4c7ab8a193160f79c6c4c9964d28258a0a010",
+      "seeds": 8,
+      "states": 8
+    },
+    "evaluation/challengers/fastener_goals/evidence/fresh.json": {
+      "sha256": "7c08e22d5a4e26c491a933b2f00dcae19e52738235522cd86060f50e88b82c7e",
+      "seeds": 8,
+      "states": 8
+    },
+    "evaluation/challengers/fixture/bolt_evidence/camera.json": {
+      "sha256": "3ee1041dbb8fd5c41fe5491b55eed3b413cc492bd335922fbc2f9d00b901793f",
+      "seeds": 8,
+      "states": 0
+    },
+    "evaluation/challengers/fixture/bolt_evidence/development.json": {
+      "sha256": "3e612689327e0f12539be5ee2c684b0545decc72420cd20d684f4882be342730",
+      "seeds": 12,
+      "states": 0
+    },
+    "evaluation/challengers/fixture/bolt_evidence/reference.json": {
+      "sha256": "124948e2addcfbcf10c6ebd4f163028d90f37e73f2ca214890ca2cd6f01cd7c4",
+      "seeds": 8,
+      "states": 0
+    },
+    "evaluation/challengers/fixture/bolt_identity_evidence/clearance-only.json": {
+      "sha256": "7487313be3b86c71aa0b956f30d7208aa0d83a73ddd100bcc5f0b475ce79ae62",
+      "seeds": 12,
+      "states": 0
+    },
+    "evaluation/challengers/fixture/bolt_identity_evidence/frozen.json": {
+      "sha256": "433a0ea6440a14f7afe2a63461f06d589414c98348813a6912419fe07142f187",
+      "seeds": 12,
+      "states": 0
+    },
+    "evaluation/challengers/fixture/bolt_identity_evidence/identity.json": {
+      "sha256": "db2666d2d5c9eb06520f09053a19c9812ed093395f7b168a1dd4f17aca2c5229",
+      "seeds": 12,
+      "states": 0
+    },
+    "evaluation/challengers/fixture/clearance_evidence/contact71.json": {
+      "sha256": "836c29609327c0c521bd5640b9b69adec37f3f23ca504ea2bdb52b534a47eb0f",
+      "seeds": 1,
+      "states": 0
+    },
+    "evaluation/challengers/fixture/clearance_evidence/paired.json": {
+      "sha256": "99e29cc333ddd784850c1a8e4f75b1fa8905b9633ea172eddbf8d3198c9d1b10",
+      "seeds": 12,
+      "states": 0
+    },
+    "evaluation/challengers/fixture/edge_nut_evidence/oracle_nudge.json": {
+      "sha256": "86af564038153258c53ce619802854e4541442f3fca749227bdef5664776b3e7",
+      "seeds": 8,
+      "states": 0
+    },
+    "evaluation/challengers/fixture/edge_nut_evidence/oracle_regrasp.json": {
+      "sha256": "e8e60acabe0f70afc0e512bc8a3aaa659c3d8a3b172bb71c9fe168145f238e0a",
+      "seeds": 8,
+      "states": 0
+    },
+    "evaluation/challengers/fixture/edge_nut_evidence/public_nudge.json": {
+      "sha256": "5595c230d90f0897f04b9be599c8f8dfe0c9826e0c31fbdf586847332bd6cbbb",
+      "seeds": 12,
+      "states": 0
+    },
+    "evaluation/challengers/fixture/edge_nut_evidence/public_nudge_fresh.json": {
+      "sha256": "c12717d67edad5cd4bf3c62b110e21cc3aa0bd72d94ca42d3dfc22488ccf919e",
+      "seeds": 12,
+      "states": 0
+    },
+    "evaluation/challengers/fixture/edge_nut_evidence/public_nut_only.json": {
+      "sha256": "d459e6102548d6b30bbc78c6eac47f9ea8c4b886ecc4a9694b536d395ba13407",
+      "seeds": 12,
+      "states": 0
+    },
+    "evaluation/challengers/fixture/edge_nut_evidence/public_regrasp.json": {
+      "sha256": "c4ccbf6e8401c88e9da209bd4b303bd7f105bafe456b818b37159d04f81f49b5",
+      "seeds": 12,
+      "states": 0
+    },
+    "evaluation/challengers/fixture/edge_nut_evidence/summary.json": {
+      "sha256": "5b459e116c3fc39fe3769ce8626d2c671ae998ceb7da378e2ad89d3e8c2d0f42",
+      "seeds": 12,
+      "states": 0
+    },
+    "evaluation/challengers/fixture/evidence/composed-recheck.json": {
+      "sha256": "850f0c676113b389c670e1186b2f6891f6e6838f79c066fc36bd7476621aa3a0",
+      "seeds": 12,
+      "states": 0
+    },
+    "evaluation/challengers/fixture/evidence/composed-unseen.json": {
+      "sha256": "63e7e4edd0e617f799a0263b47b2a73e93dec0c19bbf4c85bdc3b23abd5b90e6",
+      "seeds": 16,
+      "states": 0
+    },
+    "evaluation/challengers/fixture/evidence/frozen-tray-matched.json": {
+      "sha256": "1feffb3d2689c72d9f47981675dba2ed7850e1179990d37b36f3f2e1fa88290c",
+      "seeds": 4,
+      "states": 0
+    },
+    "evaluation/challengers/fixture/evidence/frozen-unseen.json": {
+      "sha256": "0a527ab829e15f04d47751c2b509089719cfeb3c687615f8e8c14c6d020023a6",
+      "seeds": 16,
+      "states": 0
+    },
+    "evaluation/challengers/fixture/evidence/full-v3-fresh.json": {
+      "sha256": "7e8cc601eecf66847f14da43fadb8637a0244e4c681ed6ab7e2593ba0ad68f79",
+      "seeds": 8,
+      "states": 0
+    },
+    "evaluation/challengers/fixture/evidence/full-v3-nutfirst.json": {
+      "sha256": "d71ae409f84ad8715eb685d4573e67dde45f83ffb823c7f80b0187e4b9464218",
+      "seeds": 4,
+      "states": 0
+    },
+    "evaluation/challengers/fixture/evidence/full-v3-requested.json": {
+      "sha256": "46b4f8af7cc1f56fe42b56f8cd669b443de4ffb22aa6f075b215a0778f87fba0",
+      "seeds": 4,
+      "states": 0
+    },
+    "evaluation/challengers/fixture/evidence/full-v3-tray.json": {
+      "sha256": "659c23db50340ba4fb080c5a895c1e744ea5a06cc62bf64c23ee474b36755080",
+      "seeds": 4,
+      "states": 0
+    },
+    "evaluation/challengers/fixture/evidence/promotion-native.json": {
+      "sha256": "2ec1524f9b40cd4b3c732eba74be0a0d9129d8d2d54f5d60758746e6abf1e47f",
+      "seeds": 32,
+      "states": 0
+    },
+    "evaluation/challengers/fixture/held_bolt_evidence/frames/cases.json": {
+      "sha256": "a677b407b1df7eae2513a1d9c4d9d83e32070a60e9a7a70530eab7a6efef8905",
+      "seeds": 6,
+      "states": 0
+    },
+    "evaluation/challengers/fixture/held_bolt_evidence/loo_result.json": {
+      "sha256": "c0aa83322ea608e0eb4605314003e7bb0118dc184acd2c24f18d79a7358ceacd",
+      "seeds": 6,
+      "states": 0
+    },
+    "evaluation/challengers/fixture/held_bolt_evidence/shipped_result.json": {
+      "sha256": "99938ee335073bcd407d3ccef13b4cbf42e4c4cfed7ff901d3f24a785741a74c",
+      "seeds": 6,
+      "states": 0
+    },
+    "evaluation/challengers/fixture/nut_evidence/fresh-v1.json": {
+      "sha256": "cfdb29a08db575e63832d8e9b70afeced7f55c83f8fc85bf302a7dcbff3676ae",
+      "seeds": 8,
+      "states": 0
+    },
+    "evaluation/challengers/fixture/nut_evidence/isolated-v1.json": {
+      "sha256": "f4786b81e4e807ecb1244b4f5db20ae2bf52775d4a87a6fc7e894cc706efa82b",
+      "seeds": 8,
+      "states": 0
+    },
+    "evaluation/challengers/fixture/perception_measurements.json": {
+      "sha256": "50f4dd0bb28c6f3eb0b260ce714b802a67c82cf5fc0248d09c6106456ed6a1e1",
+      "seeds": 56,
+      "states": 0
+    },
+    "evaluation/challengers/grasp_evidence/evidence/cpu.json": {
+      "sha256": "a4ba8a9890badc665f1e62ef9253580f5c88c224d126976c80d17c34a9dc2f03",
+      "seeds": 7,
+      "states": 0
+    },
+    "evaluation/challengers/grasp_evidence/evidence/diagnostic-prefix.json": {
+      "sha256": "d5a60c74635a8b0a04c1fe42cac7de089f3c5060de54ff19083f221f79066eff",
+      "seeds": 3,
+      "states": 0
+    },
+    "evaluation/challengers/grasp_evidence/evidence/native-run.json": {
+      "sha256": "9389817b4390684281f139ff61f54f6c034fd637e2bd033b9d8d5debcfef797a",
+      "seeds": 3,
+      "states": 0
+    },
+    "evaluation/challengers/grasp_evidence/evidence/native.json": {
+      "sha256": "5e86acd31113eec7e42ae6da2c465765a9f2c866cbd5900bd757c23d2d034a42",
+      "seeds": 7,
+      "states": 0
+    },
+    "evaluation/challengers/grasp_retry/evidence.json": {
+      "sha256": "ab6eff5d4ff56abd446e2598bc6f96c8d87251778350fd6626024f1a59aa7683",
+      "seeds": 5,
+      "states": 0
+    },
+    "evaluation/challengers/hybrid/evidence/astra.json": {
+      "sha256": "6e01632513fd86e8b3e0b2a44d86b1c4ece3a553b3172e3680eebaef348d12cd",
+      "seeds": 3,
+      "states": 0
+    },
+    "evaluation/challengers/hybrid/evidence/neon.json": {
+      "sha256": "50dbb98c6c3875dfe640129708cb317da58a0f4d2809961b7d8bf5684f0abb50",
+      "seeds": 3,
+      "states": 0
+    },
+    "evaluation/challengers/kit_grounding/evidence/authored.json": {
+      "sha256": "50691e634b7845df15bf1faecee5505b08e2903b983ea933ed054d25e4bbe5ee",
+      "seeds": 4,
+      "states": 4
+    },
+    "evaluation/challengers/kit_grounding/evidence/diagnostic.json": {
+      "sha256": "a925c68588ae2da6d6f9d9f828fb9720c0dcb54ab588b5bfaf6110c651ab79cb",
+      "seeds": 1,
+      "states": 1
+    },
+    "evaluation/challengers/kit_grounding/evidence/public.json": {
+      "sha256": "29f7add712977c66dcf3ce1cbb326362657fe6b3cf0ad970b7e6045e61672151",
+      "seeds": 4,
+      "states": 4
+    },
+    "evaluation/challengers/nut_pose_scale/paired.json": {
+      "sha256": "73e16fbfaebc0a14391cb3f7acd114aef325d78a24d2d356eb8436afb6f93fed",
+      "seeds": 10,
+      "states": 10
+    },
+    "evaluation/challengers/nut_pose_scale/replay/record.json": {
+      "sha256": "620dd6a4d50b163cb9512a1099a3688a5581d344832cc4832b99a6cef7bdfa1f",
+      "seeds": 1,
+      "states": 1
+    },
+    "evaluation/challengers/verified_reacquire/paired.json": {
+      "sha256": "829631653239622f20e6df85a710023a561df01c126d042a83f29b3d64b963b5",
+      "seeds": 7,
+      "states": 8
+    },
+    "evaluation/challengers/vision_ik/placement-report.json": {
+      "sha256": "eb499006ff36b244898955d832c62c26ab3536bc8ef4f0eb4b0845a5c4583c70",
+      "seeds": 2,
+      "states": 0
+    },
+    "evaluation/challengers/vision_ik/practice-report.json": {
+      "sha256": "72443ebedfa03bc58d08eca16e638c0b893529badb628d709f37375c006e6ea7",
+      "seeds": 3,
+      "states": 0
+    },
+    "evaluation/challengers/washer_geometry/evidence/paired.json": {
+      "sha256": "cfbf1d7e77cd4fdf035094a5f9934b4027fe33c9c39e77d1bb649f2aedd24665",
+      "seeds": 9,
+      "states": 0
+    },
+    "evaluation/challengers/washer_tray/evidence.json": {
+      "sha256": "e8144480ed967639c0739298fae8a8fe3539d582b4d5c169fe23d93edb3ec9af",
+      "seeds": 7,
+      "states": 0
+    },
+    "evaluation/encord_review/clips.json": {
+      "sha256": "41badb4da72df1095665624616d7d2513866145960ce938c05ec353c19025309",
+      "seeds": 4,
+      "states": 0
+    },
+    "evaluation/evidence/classical_vs_flux/result.json": {
+      "sha256": "78e42227dd15bf248a0c1eae03a79a00638f800f88401256fd2b8f48ffdb2c0e",
+      "seeds": 1,
+      "states": 0
+    },
+    "evaluation/evidence/flux_playground/launch.json": {
+      "sha256": "0361e8f3f49211b5afdec8379be24f82b68db6524398777c6173c53ee33a59d4",
+      "seeds": 1,
+      "states": 0
+    },
+    "evaluation/evidence/flux_playground/result.json": {
+      "sha256": "7f4a005db4bb47b85cc9377195be39bb13452c83ef473c1005b947437927e69d",
+      "seeds": 1,
+      "states": 0
+    },
+    "evaluation/evidence/isaac_randomized/dataset/dataset.json": {
+      "sha256": "a3a5687cfb9df14bbb941a40c768e93b024089fe9becc352ec2a88361facc926",
+      "seeds": 8,
+      "states": 0
+    },
+    "evaluation/evidence/isaac_randomized/source-manifest.json": {
+      "sha256": "faa6e5b117e6f8cff318575726cdc73350f5e2e88769fe0a5a1709719d6e7f57",
+      "seeds": 8,
+      "states": 0
+    },
+    "evaluation/evidence/isaac_workcell/run.json": {
+      "sha256": "1fd24a075d9893d00894213c68f80f0f24c42776a9d10e811dde9f504e1c021b",
+      "seeds": 4,
+      "states": 0
+    },
+    "evaluation/evidence/isaac_workcell/source.json": {
+      "sha256": "62195ba9d69ce352157895f1a6db574e7754d45b7746193185197c07c43a46b4",
+      "seeds": 4,
+      "states": 0
+    },
+    "evaluation/evidence/isaac_workcell/validation.json": {
+      "sha256": "629601c2a535e670979071e2a4eedd992053d0bc5f78727a75d27de5e70afccf",
+      "seeds": 4,
+      "states": 0
+    },
+    "evaluation/evidence/kazy_visionik/seed_4.json": {
+      "sha256": "cd4bc2aa8a4d48a07fb5e7236366a39416fa328f18c5896ceea92ddf6970e7b5",
+      "seeds": 1,
+      "states": 0
+    },
+    "evaluation/evidence/kazy_visionik/seeds_0_2.json": {
+      "sha256": "99bb4059cf492228bc01fe7f56732b6fe0bc163b2349c4da00109b93ba3d89ec",
+      "seeds": 2,
+      "states": 0
+    },
+    "evaluation/evidence/paired_policy_bank/episodes.json": {
+      "sha256": "1c0fbafb348a094ca216521279f580af1c2ff3ece5f656675e66cc3893fc4053",
+      "seeds": 4,
+      "states": 0
+    },
+    "evaluation/evidence/paired_policy_bank/summary.json": {
+      "sha256": "3c6d7d4d541a674ffc3623429d7b47b6e4dab3771a8fff06a9a46a59a8d26004",
+      "seeds": 4,
+      "states": 0
+    },
+    "evaluation/evidence/planners/grounding/labels.json": {
+      "sha256": "29b7305a0ac3670442db7922de6d99338d1bd530058842286f3a19a7f7c810ea",
+      "seeds": 2,
+      "states": 0
+    },
+    "evaluation/evidence/playground/kazy_pressure_screen.json": {
+      "sha256": "ec84bdb480ee92e3d3dba670052a3ab908347b77132af5f1cb7b456ca761ea86",
+      "seeds": 2,
+      "states": 0
+    },
+    "evaluation/evidence/playground/kazy_skill_screen.json": {
+      "sha256": "e6a5f3718c205827f9a6ff7edf0dfc3d9736b865b5ed76d65ce4604a39b0f2e1",
+      "seeds": 4,
+      "states": 0
+    },
+    "evaluation/evidence/qwen/tray-rollouts.json": {
+      "sha256": "396e7bdeffb185aa756e04e0ba0480e814cbd06459eef8ce4839d7fc9eb94463",
+      "seeds": 3,
+      "states": 0
+    },
+    "evaluation/evidence/run88-handoff/amd64.json": {
+      "sha256": "aa17c8a2dbe8d3df47565705f6e04a4b4ad61d953a451d428c95f402ef1e3987",
+      "seeds": 4,
+      "states": 0
+    },
+    "evaluation/evidence/run88-handoff/data-pilot.json": {
+      "sha256": "6ffb9af34e341ef430e1379861f946138889dcfeb7be93fcedea1241e43693fd",
+      "seeds": 2,
+      "states": 0
+    },
+    "evaluation/evidence/run88-handoff/data-seeds.json": {
+      "sha256": "d9ed4ff031a1227c7f069d73baa4a3f3e95f680de8b520b9e37a387299f66b7d",
+      "seeds": 60,
+      "states": 0
+    },
+    "evaluation/evidence/run88-handoff/kit-amd64.json": {
+      "sha256": "d7fcb98a6abeb981608bd8cc7e3fc5c1e2c575130a1e6eaa594db1a007545b67",
+      "seeds": 4,
+      "states": 0
+    },
+    "evaluation/evidence/run88-handoff/kit-native.json": {
+      "sha256": "b99d18293cff28697bdf8357ff2ff81f4a8f9ff30bf6d08ebcd25615e80fa477",
+      "seeds": 32,
+      "states": 0
+    },
+    "evaluation/evidence/run88-handoff/native-protocol.json": {
+      "sha256": "26902c9c79a92c3d760a766a261a2acec539456fe4808329b77fb43c0082f0a6",
+      "seeds": 32,
+      "states": 0
+    },
+    "evaluation/evidence/run88-handoff/native.json": {
+      "sha256": "b99d18293cff28697bdf8357ff2ff81f4a8f9ff30bf6d08ebcd25615e80fa477",
+      "seeds": 32,
+      "states": 0
+    },
+    "evaluation/evidence/run88-handoff/runtime.json": {
+      "sha256": "75bbd16166e20a1fd0b2473bf86738dab95d18adc61f31e899166c1158202ce5",
+      "seeds": 4,
+      "states": 0
+    },
+    "evaluation/evidence/run88-handoff/sealed-kit-protocol.json": {
+      "sha256": "cc75c08d12630fa043d3fa425b5ae74a67d3d13f52b839e2e9d0058fdda7827a",
+      "seeds": 11,
+      "states": 0
+    },
+    "evaluation/evidence/sim_throughput/mac_m4_pro.json": {
+      "sha256": "db523d68e619392b8acf1746d8008270904c8447cecdbf3d520e124a5c5eb2ae",
+      "seeds": 4,
+      "states": 0
+    },
+    "evaluation/evidence/vision_ik_seed0/report.json": {
+      "sha256": "7ea7455897739d4729a44e05dcf303fbc6ba2d1e70265c809960c1191a7ec842",
+      "seeds": 1,
+      "states": 0
+    },
+    "flux-lead-data/pilot100/initial-layouts.json": {
+      "sha256": "fe59c4462c3decadfa18469836ac4adc89a285c2f7646701575504f5df383e86",
+      "seeds": 100,
+      "states": 100
+    },
+    "flux-lead-data/size-pilot/initial-layouts.json": {
+      "sha256": "41a4341e0886f824add916f54179c06eb5469840e3de28fc70e5c04b75350b75",
+      "seeds": 12,
+      "states": 12
+    },
+    "flux-lead-data/windows-v1/manifest.json": {
+      "sha256": "5c584775b3f86fa89c08b573f720ffadbe9c2823fedae1fc0cfc086f7fb3087a",
+      "seeds": 7,
+      "states": 7
+    },
+    "flux-lead-eval/exact-integrated.json": {
+      "sha256": "66a1bba4baa353ea9536a4a9a6f3c63dd134a09f9b15daa8941028e8fbe9ccac",
+      "seeds": 4,
+      "states": 4
+    },
+    "flux-lead-eval/fresh-fastener-pairs.json": {
+      "sha256": "c0c494573b9ce272085cde6ed3c9b9ec24fd5d61f6dacd22685037dc7eab87b6",
+      "seeds": 4,
+      "states": 4
+    },
+    "flux-lead-eval/m24-visual/record.json": {
+      "sha256": "620dd6a4d50b163cb9512a1099a3688a5581d344832cc4832b99a6cef7bdfa1f",
+      "seeds": 1,
+      "states": 1
+    },
+    "flux-lead-eval/sealed-kit/challenger.json": {
+      "sha256": "613c7fc32e75e5136b9631e59faebac8df2ce09a56be987bab4e55184ff729cc",
+      "seeds": 11,
+      "states": 11
+    },
+    "teacher/test": {
+      "sha256": "432fcc5b33df8d7a31424fcbe8846ca6592630a4db6326b9b248a987eecf9042",
+      "seeds": 8,
+      "states": 8
+    },
+    "teacher/train": {
+      "sha256": "15b37967a248deb8774f4ee5510d4ee2d9fcbc80752d76385b3838ba024bbb35",
+      "seeds": 24,
+      "states": 24
+    },
+    "teacher/val": {
+      "sha256": "74537d54643290b1e6830d71ef89bb29473553a4d9ed1f70c7b71ebb20e4d55b",
+      "seeds": 8,
+      "states": 8
+    },
+    "training/evidence/fastener-phase-ace7ebde2ec9/commands.json": {
+      "sha256": "4cdaac931466ae003c6b9a339fd2320623a65601300512f5097efbf0710c7325",
+      "seeds": 5,
+      "states": 0
+    },
+    "training/evidence/fastener-phase-ace7ebde2ec9/data.json": {
+      "sha256": "799912eeec2697b9b3e6417f5be6c11744d5143bb27cc0fdedf1c3cc2c5b336c",
+      "seeds": 5,
+      "states": 0
+    },
+    "training/evidence/fastener-phase-ace7ebde2ec9/episodes.json": {
+      "sha256": "85821bf473341e4576e81366cf25bfd13364765445b7e5afa0ff7314292e35bc",
+      "seeds": 5,
+      "states": 0
+    },
+    "training/evidence/fastener-phase-ace7ebde2ec9/probes.json": {
+      "sha256": "bb7423aaaed9135a3d8c36bcad70b759b862d570c4f06664b18bd41800a7aba9",
+      "seeds": 3,
+      "states": 0
+    },
+    "training/evidence/fastener-phase-ace7ebde2ec9/summary.json": {
+      "sha256": "016d319eb274297ebd4c547ac6764a4d7524cd3a4682615a675efb81561c83a6",
+      "seeds": 3,
+      "states": 0
+    },
+    "training/evidence/goal_views.json": {
+      "sha256": "f880bef815d09afc393b6260958b523df4b262633b96c1d9c2427fec1276cae9",
+      "seeds": 4,
+      "states": 0
+    },
+    "training/evidence/playground-20261128T134511Z-3485b12f/report.json": {
+      "sha256": "e5fecc4b7a21edf59bc3c1069337c673bac7fa41427ebff0c1638130b21e58d4",
+      "seeds": 1,
+      "states": 0
+    },
+    "training/evidence/playground-20261128T134511Z-3485b12f/sources.json": {
+      "sha256": "511bf297f8532f92f52b82fa3b2f26b55f4f6f7cb15360aa82137161890169ca",
+      "seeds": 22,
+      "states": 0
+    },
+    "training/evidence/playground-20261128T134511Z-3485b12f/validation.json": {
+      "sha256": "babb0d0cd0f46e89704e0254ce1f55b9acd589a142aba7d564ebe178f3e2eeea",
+      "seeds": 8,
+      "states": 0
+    },
+    "training/evidence/playground-calibration-v2/report.json": {
+      "sha256": "23f775b803a68c0e525bb6a22ac1da7bb90f7d093295e82e954856cea2990cc8",
+      "seeds": 1,
+      "states": 0
+    },
+    "training/evidence/transfer_fit_aad20e430ae3/legacy/export.json": {
+      "sha256": "6532ff7cfd9d13e29afe9a44f901b05ca6827e8c7020409b78399b66caa81430",
+      "seeds": 1,
+      "states": 0
+    },
+    "training/evidence/transfer_fit_aad20e430ae3/mixed/export.json": {
+      "sha256": "ee3f1be74b945b05de02fd414d62e5227800e7df61d67c3e61af323b8f6e1ef7",
+      "seeds": 1,
+      "states": 0
+    },
+    "training/sim_render_fit/evidence/v1/manifest.json": {
+      "sha256": "2a58e242e300a76648af9206a6240b7b313aa1c877c6257f46c5b760782f0897",
+      "seeds": 64,
+      "states": 0
+    },
+    "training/sim_render_fit/evidence/v1/training.json": {
+      "sha256": "7c60976ad3cd3822229c99d55a1c9c9e9a51d0da950fbc2d06522d14e2f0b741",
+      "seeds": 1,
+      "states": 0
+    }
+  },
+  "excluded_seed_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    200,
+    202,
+    204,
+    206,
+    208,
+    210,
+    212,
+    214,
+    216,
+    218,
+    220,
+    222,
+    224,
+    226,
+    228,
+    230,
+    232,
+    234,
+    236,
+    238,
+    240,
+    242,
+    244,
+    246,
+    400,
+    401,
+    402,
+    403,
+    404,
+    405,
+    406,
+    407,
+    408,
+    409,
+    410,
+    411,
+    412,
+    413,
+    414,
+    415,
+    781,
+    782,
+    783,
+    784,
+    785,
+    786,
+    787,
+    788,
+    789,
+    790,
+    791,
+    792,
+    793,
+    794,
+    795,
+    796,
+    1000,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010,
+    1011,
+    1012,
+    1013,
+    1014,
+    1015,
+    1016,
+    1017,
+    1018,
+    1019,
+    1020,
+    1021,
+    1022,
+    1023,
+    1024,
+    1025,
+    1026,
+    1027,
+    1028,
+    1029,
+    1030,
+    1031,
+    2000,
+    2001,
+    2002,
+    2005,
+    2007,
+    2009,
+    2012,
+    2013,
+    2014,
+    2017,
+    2019,
+    2024,
+    2026,
+    2029,
+    2031,
+    2035,
+    2039,
+    2041,
+    2043,
+    2046,
+    2047,
+    2048,
+    2053,
+    2058,
+    2060,
+    2075,
+    2084,
+    2086,
+    2120,
+    2142,
+    2166,
+    2224,
+    10000,
+    10001,
+    10002,
+    10003,
+    10004,
+    10005,
+    10006,
+    10007,
+    10008,
+    10009,
+    10011,
+    10038,
+    10100,
+    10101,
+    10102,
+    10103,
+    10104,
+    10105,
+    10106,
+    10107,
+    11001,
+    11002,
+    11003,
+    11004,
+    11100,
+    11102,
+    11104,
+    11106,
+    20040,
+    20041,
+    20042,
+    20043,
+    30000,
+    30100,
+    30200,
+    30300,
+    46200,
+    46201,
+    46202,
+    46203,
+    46300,
+    46301,
+    46302,
+    46303,
+    46400,
+    46401,
+    46402,
+    46403,
+    46500,
+    46501,
+    46502,
+    46503,
+    60000,
+    60001,
+    60002,
+    60003,
+    60100,
+    60101,
+    60102,
+    60103,
+    60200,
+    60201,
+    60202,
+    60300,
+    60301,
+    60302,
+    60400,
+    60401,
+    60402,
+    60500,
+    60501,
+    60502,
+    60600,
+    60601,
+    60602,
+    60700,
+    60701,
+    60702,
+    60806,
+    60807,
+    60808,
+    60809,
+    60810,
+    60811,
+    60812,
+    60813,
+    60900,
+    60901,
+    60906,
+    60907,
+    60908,
+    60909,
+    60910,
+    60911,
+    60912,
+    60913,
+    64000,
+    64001,
+    64002,
+    64003,
+    64004,
+    64005,
+    64006,
+    64007,
+    64008,
+    64009,
+    64010,
+    64011,
+    64100,
+    64101,
+    64102,
+    64103,
+    64104,
+    64105,
+    64106,
+    64107,
+    64108,
+    64109,
+    64110,
+    64111,
+    93001,
+    93003,
+    93005,
+    93007,
+    93100,
+    746600,
+    746601,
+    746700,
+    746701,
+    831521,
+    851201,
+    851202,
+    851203,
+    851204,
+    861200,
+    861201,
+    861202,
+    861203,
+    861204,
+    861205,
+    861206,
+    861207,
+    861208,
+    861209,
+    861210,
+    861211,
+    861212,
+    861213,
+    861214,
+    861215,
+    861216,
+    861217,
+    861218,
+    861219,
+    861220,
+    861221,
+    861222,
+    861223,
+    861224,
+    861225,
+    861226,
+    861227,
+    861228,
+    861229,
+    861230,
+    861231,
+    861300,
+    861301,
+    861302,
+    861303,
+    861304,
+    861305,
+    861306,
+    861307,
+    861400,
+    861401,
+    861402,
+    861403,
+    861404,
+    861405,
+    861406,
+    861407,
+    861408,
+    861409,
+    861410,
+    861411,
+    861412,
+    861413,
+    861414,
+    861415,
+    861416,
+    861417,
+    861418,
+    861419,
+    861500,
+    861501,
+    861502,
+    861503,
+    861504,
+    861505,
+    861506,
+    861507,
+    861508,
+    861509,
+    861510,
+    861511,
+    861512,
+    861513,
+    861514,
+    861515,
+    861516,
+    861517,
+    861518,
+    861519,
+    861600,
+    861601,
+    861602,
+    861603,
+    861604,
+    861605,
+    861606,
+    861607,
+    861608,
+    861609,
+    861700,
+    861701,
+    861702,
+    861703,
+    861704,
+    861705,
+    861706,
+    861707,
+    861708,
+    861709,
+    872410,
+    872411,
+    872412,
+    872413,
+    882140,
+    882141,
+    882142,
+    882143,
+    882144,
+    882145,
+    882146,
+    882147,
+    882148,
+    882149,
+    882150,
+    882151,
+    882152,
+    882153,
+    882154,
+    882155,
+    882156,
+    882157,
+    882158,
+    882159,
+    882160,
+    882161,
+    882162,
+    882163,
+    882164,
+    882165,
+    882166,
+    882167,
+    882168,
+    882169,
+    882170,
+    882171,
+    904310,
+    904311,
+    904312,
+    904313,
+    904314,
+    904315,
+    904316,
+    904317,
+    904318,
+    904319,
+    904320,
+    904321,
+    905610,
+    905611,
+    905612,
+    905613,
+    905614,
+    905615,
+    905616,
+    905617,
+    905618,
+    905619,
+    918160,
+    918161,
+    918162,
+    918163,
+    918164,
+    918165,
+    918166,
+    918167,
+    934216,
+    934217,
+    934218,
+    935604,
+    935606,
+    973100,
+    973101,
+    973102,
+    973103,
+    973104,
+    973105,
+    973106,
+    973107,
+    973108,
+    973109,
+    973110,
+    973111,
+    973112,
+    973113,
+    973114,
+    973115,
+    973116,
+    973117,
+    973118,
+    973119,
+    973120,
+    973121,
+    973122,
+    973123,
+    974200,
+    974201,
+    974202,
+    974203,
+    974204,
+    974205,
+    974206,
+    974207,
+    975300,
+    975301,
+    975302,
+    975303,
+    975304,
+    975305,
+    975306,
+    975307,
+    4906312,
+    4906313,
+    4906314,
+    4906315,
+    19376000,
+    19376001,
+    19376002,
+    19376003,
+    19376004,
+    19376005,
+    19376006,
+    19376007,
+    19376008,
+    19376009,
+    19376010,
+    20261128
+  ],
+  "excluded_reset_hashes": [
+    "038f1f4f551e08baa99212cec0384f5caa6cb043c803611a5071de358e753bc6",
+    "039083b005f36015c8e4690a83d5de8012a165d8bf633dda4c7dcaccb693210e",
+    "043986ef64eb11b91c9e247087f39ee2f991c10e85c78e7c8f82742118c4d705",
+    "06a0abc91fc05dabe8c1b5845a72f18430cfb5290a75aa49b04ecea6b8ec4f88",
+    "0882f0f7622af90366f17a25ca29357d971cb32ebb2afaf775996f0fd4fe6910",
+    "08f8f3a93e00b105f51ee17515a8a983a0a2abf104b57ab1b9da5be628583c78",
+    "091900c07d1835062c929ff3a237a9699a28de0edd3d0c1e23212e75894bc22b",
+    "098945c635689f40242e4e877ef8535859f14b011d19aa31dcd9b3b095c632e0",
+    "0b20fa5a515b25e1e54d26f155322c7f2675ac130511a99f07946ebdce0f6dc7",
+    "0b5228ac17acd012d7bfdbea631b6e74f6f1671115abfa74d6e04d4d936119ef",
+    "0c1c2e5ae8fc914630f8c2c25a22162313926058dc8c9d23e984f63bf0227049",
+    "0cf47f106ab542b8919503416565b330e8eeead482f3b4e8e46750608c7ca75a",
+    "0d2a5510d180efa4ae5bb3899453bc25bc5107b566eaa4520f65e3fe74fe4972",
+    "0dd4c308120367f3ed38779af514c2b13268bb3258d520a96c0a3193415b55ae",
+    "0ee6ede2b139c56d8e72739c254736fd74afd3275d106e07b108de0853301d9d",
+    "0f28eb73c7213b92faabcda03cb036e9427350adc322805740be3d7667da3648",
+    "0f604aa760a3ecab24087a8e5e5ace6a768451377ff837581d39fc7872ca0b78",
+    "0fc0b31b55fdf5be4bb5a98ea83e3ce11ae4a945db5b3c666239f7fdb148e0f2",
+    "107a5fc1360550c9df52c903072794e557b467ad74d5faa180d89b77e0efb394",
+    "1084f5878d5da7ae4bed708eee1a6795cbb77f25f60daeaa8e424bc95c63bad4",
+    "10d18215b462f81d0fa1afb44b3c5c602bcd27dcf15e0fe318c7b9b17a625b8a",
+    "11e8663c9e9398f511e0967099dccfe2e6ce24e4e0f8a4d1ef07809fd2e9847e",
+    "1215c8fd51f8503c8e616f45696a4a8553189fc62324bf783a29e959d9213f68",
+    "127b202a621fcc4b2391bac368f645d9d97f27da64c630f324104e18a65139d0",
+    "128692505086dabc24f7b6abce197da81d62f3b93116396bda21b8d87e9a305e",
+    "134acc49c838eb816bd4ee3b1ce2f016e4411fa672008ac213e7f14d1c73e41e",
+    "1391ae2819b444b90ffa127621afc2bbf42c0948e23b0398f109a70f4abb69da",
+    "14138a614cc07216efc63e9ca1a4686ec8f141da83d84717cc4ab096f64f0119",
+    "177e99cdeb9ced1e8713dd94f30cc3cfeae9eba37f14559b0c98feace6af04e9",
+    "179dd6ba403c9147f20af75def905a8f99d5909c756003ec186482250f63f462",
+    "17aac9565587f0fd004c6ec1e79fb12dd298e71fc301126d8e217d0feea31055",
+    "17d7e6faf9a6430f553614a864fdd61fded8b3d8757f06324d7b13dfe69f0b32",
+    "17e2ab3a4dec46facf38bd6cee6ef8ef312df4d2530f6d1088b70706568d9ce8",
+    "18c017d66e56f844c081ffa2641412f9d3d81a0bebcf0fdf672b0363b08b93fb",
+    "1acb47daac9d49634936e0741a37d186496c4efa6f971f1f0f798ef744b6907b",
+    "1cf4ed0f8e930852d3009f75e8d0fba95961d122a5490aa8b49eb18a32776d35",
+    "1d2fbedeb94f6380785aca045adae5447dedc1d946c8cec8ec80d688d4cc3e91",
+    "1d39438b4035df36410ec71d9c0a64bde259c016db4b197a5b88eeee4aaafc13",
+    "1e033817577db8fb52dc65fe9fd79aded799d77201087f37def34f32ac8dd588",
+    "1ee801375b11a5238bc0c18cfffb1cfdc4c720649466b42b15d7e8d409e807f0",
+    "1f606331f7022459569de6ed4d397a6c8cdfba6a459a4f2103e684e5ad4d23f3",
+    "218768e799ebe5542c95219abb8356ad7cd1a210ff6c29f41e0e94dabaa38251",
+    "234d5192d37cc281eb8ee520f08290a16d658041847a776141e3662efd39c4b9",
+    "24bc225165e268803b694f34d32ec6908368c48999b9c8f4d80d3e59897becf6",
+    "250387239ddb6b25869c796c9888e5ea2902e53c8607316f164bff002c30227e",
+    "254ae5b01e6af8f06711056f58d974437891df6842e4282c9adfc841d53245eb",
+    "2592286a4d5d395b6c96b85d303612ad022d5d754c7e73feef1533eff63e254e",
+    "25f3b60be7ed607273c4d370bf8c0affe3c28dfe6a180e9294a2fa8c749d630a",
+    "26008a76d660ad47cc61aeaeb299357cd45d382efafae11adc86ce605f7e0951",
+    "2738ff70b947ceb935e7909dc4f67bfa27a6fb40c34a7eb7b34f5384c498510f",
+    "28018876c65dbec7d1e5ba2f510f6c3414179e73e4c566c9a09e74b42360865d",
+    "28e71a569a4db5adbbf5e492eada9e360e67985e1fb6f531a39c88694997a9f5",
+    "2a19216457d2107014cce90f65dea452751d5afcd37331c27eadcee2799da4cd",
+    "2b01fe0468d4aa5ba37deddf4bbeb1be5b2be9dfbccaeaf8c44097838e2de618",
+    "2b73ce5044791cb7122c6b7a96c58eccb38e62c3667856d6e0d37daec18a0fd0",
+    "2f4271ceace808676d14cf5169e5b730e6e44fedcd1338c0318025fac652e548",
+    "2f83502066d83c9146dd3712091e6f2f62ae4163fa89bb54fb0fb458eadd3473",
+    "2fc1f4f16b9581a9560d3a880d666a16cea2eafc50418e427740ee838f057f44",
+    "31407fc07d30cfd4ff66551eadc9cd7d967fdec85ac8a29c6c769b067bfd8d10",
+    "31440ead03274d009a05e7efedc0ddb312051a8df3a9375e599b8bbde64bdb1e",
+    "321392c05a4993f9387cb22c3a0a9e34163ee1486476ff3cf82b68feb03069ff",
+    "336ea92a87dde5171229275e88bbe7e0d09ead563e6fb7362618123ca3375f7f",
+    "33acf23e03421ba393acf6f1c6368d22b0150755981b9399f5838e0493b24b13",
+    "351f7cade342773b92abb9fc26b5affa9890617cc0e17be260df40518b14f924",
+    "35aee082e98af7803865b8a30e17aa1b931daadeae03c4a9ce8039b6bbc386fb",
+    "376b3e6ed88dc0a807942e61d584c1c08a4bcf7efdec6ded2e7b21a44001b790",
+    "391787439e46e1e5995866dfb1a94fe993761390359f669971901e3ec15620c5",
+    "3977c03ddd6b96cf69eea7fb6b962bb2bd7ad37e7d4bb7e813c5034e475c2a6b",
+    "39ae756b514c9dc646f08600ec649d676daaac0f626f621af25ee6fc87c99338",
+    "3a6710684b3ccd303df2bf51c4f2ed8111cf282b520d5ffea78266d9e27b9261",
+    "3ae0c1949bc7bed410115352497a905a4e66a7c251a180395ff25f7f939f17ed",
+    "401e573bbb35ce2d73ed8fa3202a0ad8e07d354aedde7bebeb4e024bbe062c7b",
+    "42b00d6ee0e0c0ce8082c3a1ed8cd1de19737c86b97e0b0dbf591f069cacd6c3",
+    "4445362b096c2c1db204e43badd6ef0304d173123eb1233dd29a44adf53ad6af",
+    "45ffe233d39988296925ada0e3dc8aa4e03e95720cb555bf877e31691f979a32",
+    "46b2f79ce47ff4b2288e2326f779689008de3faba5a8741b2fa53e1a42a6f7a4",
+    "46b6af80af2c9249ec56174b8cc340689f5cb4679dcd511ce68eb452c0afd179",
+    "4931844901b3a918381d2f2d6811ae9126d944a7fae58e267dcd3de854c68c22",
+    "4a37b0642c7751fa1834d1e75dc977d61ad9772f7c4f24cc81d5c0ae1e8bfba5",
+    "4adaeb2b1dd59b63478465cce29e200bf22dfa37fa919e9845e33fb929d04864",
+    "4f7f19b540b4a14542969bd114141af99e7342d588f48dc3f12b9c9a912e331a",
+    "518485c333d757494a82406728607ba96a80690d311372178c2eb3a020ff05a5",
+    "51ac6eaf851dc519b30ee809894dfe66df238eb06fb7308bd2800c9106eacc95",
+    "5229b8fb2b7344bd951bd926d16341e76de3986500e0b501624e0e9aa510f258",
+    "5499635e7100dab39af1934d0e4be1cebd2d03fe039b2739e6ddc211d2ae63b4",
+    "568e60899a7e47a68805fce22ff250fb75623e898b5c2b23dc7d0ea5a1455d14",
+    "56c341d3ddeb265755e3a727ce83b201a922983a45e9877454955fecb334f449",
+    "56cef7c6cedb28cebe56e6555c5b342a025a1b6ce8b7f6ea967201553b30392c",
+    "57cda6034ea413a835db07a2eed5dca48f4564c44b237ee2666e71c7a00e1b20",
+    "58cc4063bf4b0295d08a41e272059fe484a3007eab0dd8269649444cf8c74158",
+    "599d3bb328b937d4bfc872f283eda04d024ce9b55764c774c8d035f550bbccc8",
+    "5aed6768b579b34c915bbc81605244e894a79ac8bf80456402c52c4e190d6d52",
+    "5b459fcc8de80b97d9eccee57e3422f79be4479cef93631738cdada9fc22a804",
+    "5c1bad6724e483ab80aadd8886d9df5867e20d9d2c5df3813f445e301ccd01b3",
+    "5c5f757622902bea66fa29fff3a809f992e6eb1a4734f381a1d1767c2d979046",
+    "5c64991114cbda8c01ec91ef1c4a7af83ff960308ed53059f9956bfbf284356c",
+    "5cc573ab72dc168f6928d878134e60fe1c246297eedfdfcc7ba82de997de6f86",
+    "5dc0f228f9a7f82b715d2424b7eaaae9216523d3b94e2000a9d76961de89463b",
+    "5e0c35152b0326e58b8f970d8ef6565f9cab753828de5a164b36bc79d91aad3a",
+    "5fb947244acd1e3846ada9aaae19dfc6747d5ca81bc48625b21a5de321573b3a",
+    "6012c0abf778d14e47419d273233836a9ca669e3fa372f67fcbe8b8db41cb165",
+    "602e28d1725973d93c170a0a067c0f4a8a9234ff1cbee5dcfd2302d81de4a1f7",
+    "6119fdca592243c9d24a75c012b7dca86a002ce963d9234ce06815c4be5a69e8",
+    "611c974c22c2bd3e41e3c0ce2f857c347bac972224a654bc752a40451306f393",
+    "613e26c4fcf2ca51b83caf7398e93e93fa5b85a00883e6705b8cb40a83281cb0",
+    "627419e0a4e7815454ae9d34944a5ec10ef3cce89420be650a709c137be539d7",
+    "6356289e2c3eee114273bcb244ef4c293480d427ad351a31224ff4db8ba9ee37",
+    "6400bb960cfd145d69fc737389cd722b56e4d7ec0899b61c936e968c1615a9f4",
+    "66afd57e6d050e287adf37eb33a9a3f472f6aea04e777ea4c6ae4a8476d3aa3e",
+    "677c46416e9bdffa8b9b757091ca2271cf393777e7440c87e02b83e1b15a4afd",
+    "6891da8335c2b7a17906242ebfbbd852371db002c18008f074c4626edae4de79",
+    "68fad04c4953aba96af890c6bf8ec3854c36562d89e70ad9cc243f6cabe88ad9",
+    "6a041f44548f61e16d69bdd1df712fa054dcd191703f6649bf73c4d4e1c7ecd6",
+    "6b3fe810d8c0871c5d0cb300b0e84dd9cf7d58991fed40d6b0e0539c2f4b9e1d",
+    "6cf26b06db9f539a6d6f54ad756ab31d9f3a2ff659b52dda5c98132cd410ac86",
+    "6d0824e762db51e6c2de1938726ec366afb4a0c5d31b1fc0299d3f91d0769797",
+    "6d50da05d82d0d0d98e5c65d606e84cc72f9124a1be5d77d9ceebe5ec363185b",
+    "6d5cd075a6bb378015bc5f2cb0108b469cca327fdf8e268c1f4b46b6c0e0eb7b",
+    "6d71733c5b70baf3f0bbe3b11ed649c58bf3919221cd84f11332e50bcf6f4a68",
+    "6d9674a1b0a270063f5615da7c7d2adeaa5d7e74b4aaf77eecd6310ddaa0db17",
+    "6f1eb3e3cfb705a5eaf2d2c13b5a46f21151218204ebd325339044c7a12a0e13",
+    "6f3be4b551c82ea4f01d62848a55a488538c1d152324c46894362a310447742c",
+    "6fecc3bd560cc6dd6bbd1a9d5aa78e8ccfd36e17a81f327d1dfb1c705ef5aea0",
+    "71328a16ab40d5e67eb09a1170d3f139eaa66410f36c44321f6187e483b5299e",
+    "717a082b7235a603df15c58fe22c54981886710cb530fd1c9d3894ecfa57403e",
+    "71b4e38b3ce17a05487f0e2c5d151e79e6b63bc72e42a2c08552b4694dfec260",
+    "71fb4dfd4c43c5cc366f4380f73dbbf83e9f01db817c823770bb3444a290430d",
+    "72d8f41c66099135dfccc24575d7ac0f1c77a93b3e50bc49bc13d2a7341cc7e0",
+    "7385a8fdfe3803c98115a4a64947379f5feb23762afd361446fd7525b411397f",
+    "743019307903b6915d16301eeb5708df91cd4f96218c86ef73493175c5bf1f09",
+    "74331b52cfdf65d912b1061188e02f0beb06326296f3e2a783b6587ae8c0a2b7",
+    "75702ad1454c0973ba1474d00d9509b4b2f253c3314972dff7242a0f632f99c1",
+    "75c7fa280006fc5e4b05df18161570968211e92387f4fdc93a4e3925f7b53bf2",
+    "75dad54837ef6d21c9cb317d498067c76e7a6bbb942ed46f7f8a4caac9f51b66",
+    "761fc399cecba3642e5ee5518bb5caf8da4c8a20bb64ad3e26442376964c46d5",
+    "777abce9a1a72068bebc4a9a3821f2b8c7766307a7f55e0e283218906130d6c1",
+    "790142c1b1d2ca77adcd7b112174b1a5c8af45fe54ae1cea5efedcc2ae3ac73e",
+    "799b84107344b6ee99379455d2aa7f3113beca2881d519edda89e5c1df8c7341",
+    "7be8a0f750f7c0fb1e996b1d1705cdca5deaaae2e63cb711ba32ee25571f82b4",
+    "7e192f6abded91be16c068a20f747e093be0dda87470cf1226bb464428f7b9f6",
+    "809edac5460912fd1dd44c567aeb0a77971d5a8feb08fea55e034c5ddf55f254",
+    "822780f34ed3452bc78d975c74f4fffe8d37581bd17f657163307eacb04013f6",
+    "82ac6f7ec94f20ea53a7c78e582c8b72a2d8683952bdb672ac9d517fb9fe46a9",
+    "83ab9a44c349c520781d640b0caadf29490e45277c18e2fcafb9638ce3ad873f",
+    "84164084cfc7b03828d725703c5bb1e7b54794ec65de08de816af138067414f2",
+    "8539c0358bcc5630a9c58c9bdceec484b98713294cb9f1928f0c904c1d218b2d",
+    "85418a320d05a056800813eb98528bbea95f59c2ade6e52f0dd18abf0c946c50",
+    "860f00e3a743646b15060eed5581c8d269f3ceaff23db831849e2100139ff155",
+    "86eb9b436332f85b3ed64cb1262bf4455d9643e6fafa5aeac433678b89b1ab91",
+    "887c965542cbe8407f0e00067403ee1213000e761b4209dc37fdab1dc654ff0d",
+    "8895f559d37278165d1f3dd513f7bcc6c07f0fda882b58aeee78dee4fb5e3489",
+    "88d2a6010558393f435e23c1cba855fce95610e7d8a4a61f44e8e6b2365cd338",
+    "890637e91bcf49d7c0029d540ea599fdfcf21dc61dd2e2acd6d1d0a828353ccc",
+    "89326c08daa8af9315873d9457bf0aab64fda068ea689dfe5c0fc375492ffaa3",
+    "8973b54bf5360e6978341b09aa53f2b5a573f3936b053161ec2896f05064feaa",
+    "8a5e957b61f221a5d4643c0b837b7fceaa1ed6ca4d307269954dfa1aa5459447",
+    "8b5cd07c4999803ac1f97f13de32e60095f8ca5e33b27b13dec21a7825fd2dec",
+    "8c5711b08186937aabe4e9aaa745473987502422495b3ecf909c07f23d622930",
+    "8d10884ac77ccaad8cb272fc7c5de9c176635c738f332a21621e42e01b1f9a23",
+    "8d1e78692d9a81fa4b5899b466cb7f25a29455d1e7930ae91f42dc185c9db769",
+    "8dfd1231d6ba428faebfbc9ef56addfa63183294672d774b8eaac70f2133333d",
+    "8eacdc8ad98817fb345d75b20fc5c01639511ad0d8e23ebe977be8c0293e4dfc",
+    "90a9b5ba87dc84579322611adacc63a4eef9c86480b35bf40427374858ff71e5",
+    "90fdb6ed06dc622af6b3636aab72282a01b6e06c29e911236c7769ced32d97a4",
+    "9249cecfe3c33f9b7559e86561164a0d2353ee19672385f12b0ac7c8676c20d4",
+    "927a96fe60261dd94ab50477a9ccddf726975f8b85ddddbd43ed295f9cfa70b9",
+    "927d2390e8c99d63aba3cd25f3549986476803682c9fb53b897eb5ab188e3e63",
+    "92b49a07517ae0c75b3acb2a38e7e4cb8ea05a5167e599333afe59279de1dfc5",
+    "932c5777d6368c11e244bb163abdcd81e58a22dbe014753fe31b32594c302828",
+    "934a9dbff69ed8813c729df6bccd49be531f75ca8e7b7ff24df287cf2affcd09",
+    "9588e5c1a2e3faed4499557ad60134095957cfbdb1fbbfacdb341fe6cd819cf3",
+    "95e5536cb7360c719b5d9888dadea4000765c8ba8ed8a36799a46ace090c35ba",
+    "9734b4d4aecee3d05bffbc057b3d6f72abf5fec5564e24818a76bc25daa672d3",
+    "9784b832580b543cc769d77bc8bdbbd99561b10891a8d595aa51c5b85f422671",
+    "986e2d69f63bfc7ca994c695190ec195d5165d72d9dc0f4a6741a958f9f2b8a5",
+    "98ff4217a5173bb9d2fee31069f41d8368dfdfb04d1d1d47cb1181b28023f394",
+    "9907e801b3985194e9484546355177b0c381aa90a1d78aca55f1700dcb8c7d53",
+    "99367bc9b3ff31b4ac91b1c711b887d7112dc10803cf4145c8411242cba5b405",
+    "9aab6ec62fdb8a96c9a5dfbe9622dea8c0b94246e9370c5d2ad1ec9527f488d0",
+    "9c6a09d9617bf00d2ffc62d88e96b927d0f67dcf1c10f63f382259bbef38aa45",
+    "9e54fdb9a06501ae8dc5e863579b6ce099f553d0ffcb7e6e89be57dc9c911f14",
+    "a1ad41bc3f2df2919c81c43215038d2a7a1d155d8bb6816b1dfef406426d4412",
+    "a22fa0697399d8e57d810c3b5c8180dd3412840e624eaa7a396e33d520778783",
+    "a26800d60cbe45dbd0b055cf7c172022a9aad7808a84c3a0dc9fe4eba5dbc522",
+    "a299bb4372ad120eb2c56b033b518391b88512f78d75871fd9a953be554222ef",
+    "a2c1ef4728520a8c55af4fe6745e1e524f536f07525087f7f63d9a03bcb91e05",
+    "a3c9724bcefbcd0ebd871cd2f309b3ea315bbff13ffdec2374e21c009512cc85",
+    "a43d609b56bff0c6ec1f14033bc7532a340d81e53ff393c76933bc15d89cec85",
+    "a49295aba2053a96fca2e21596602ff3af0dea0d6c71abbabc4d2bb7f2bfa6b5",
+    "a57e061bd28da34affe41b0bc7f0de24e885ec209c4fa53cfdddab02d7af93e9",
+    "a5a0d5aa25b26b7c1bc969e1085c6ece93bc3aee00871ac642cdc1a16fa47a15",
+    "a61c3f8343ad1de6d17933476b5e75a5096063271c0f403378df59e18d00cf4b",
+    "a82d0ceffef6910201cc0d30f3382c0d53bcea7ef7108cabd07e078e2d316d00",
+    "a8bd6c7cb360a5592f9a949e159132a8b35a269b5677c85d9664ea3d56e6f4f0",
+    "a92068b51a68fce34968aeb138394e059f5d3a11daa6dddfe7adf6b4bef7e50c",
+    "aa3d3a3d0bb5ff2be4bbf91d24ab545ae2a7f707fd93ecb27f1c80b6ac49d42b",
+    "aa855c063d7cb714645aecdf75ca9c744c74f86d21d38a1dd9af67d230319c2d",
+    "ac080e9c60ba82245f4c35f8ff23007270691bac153ec81ca89a24d937ebc9b6",
+    "ac8eaebec86d4a4b7c87b69b103c0afabb9dfce74f2acfbe66f09e7a96b9e705",
+    "aced76eae5e481445d2b60253ce4a6902fe2d537a7a73c85ff4b7ddbf05b78eb",
+    "ae403dd4d3fa96ba2af8bc253458dd85f60a8bfcae18e2224252bb5f1aa36505",
+    "aebcd65b130e5d0ce5bfcdd2920f39e7a1ec5c9d20377c033c60cb2830068852",
+    "af3eb3e285c6427952656e1e92f2d05855b8b807ebb4398eadc3add16aebf52f",
+    "af8202f9d44c9427aaf09c1cc61a95d27b90f10fd8e0e7ad9b71ff95028e4442",
+    "b019ada13589bfc3d20375512a08be618ee72b5fe3fe3a05524e7959d1a3fbe1",
+    "b030dee9ea40105857a48592f66a1372b4d7d2424d3985f9f0c126650a98018d",
+    "b063174be4da7bb9f63ebf66c1200d157ed7b2dfbe133a46adde8fe05df05af1",
+    "b1980dbae9d7aa59ae8c37438db5671d455ccf0c4a7deaf3668d522acffd232a",
+    "b2b4e79dc9c6f0305441f11bc3a288aeb0f3fbd6c681d002e4f79bbddb917cec",
+    "b3f3e1702ea82c3b83ec5047ce969f7abf1551d714a1da6efc7cecc46e6cf0af",
+    "b46e0a3a91ac2d225eb49f4c0648c046001a57dcc8c54bf946d2f0d819101651",
+    "b64a4944a75f3bc0c1a3ddff92527b5c67b2022a28ef0331406a55aee8bf1ed6",
+    "b6b34677084bac536949a9944ad764716fff7524a0512572aeffd0273574d9f5",
+    "b70c41e8936d0b345df5a6fa3e4da71291bfae56b643127c60e2908831a38c81",
+    "b84ce829e3d295598bb824761df1ba5c41d3e6ba92fc4cffd98314b6e65e27d5",
+    "b89da7b19ec3359236d40ebdfa014a0c02d0a19530ae8c75780fda8b69558b31",
+    "ba7d5f834c9a7e025f6f69699215a31dd9bff2b12f1a631eebd135d511772b19",
+    "baebe4395be3d9b38abd089a51b736e4d282cc547d79dd24d6b034612a854b32",
+    "bea2534e2e9d1ca8eaa1746d791a2c080dff865f364512fc5bf694915cdf4e7b",
+    "bf5f61a83fb26491ad73766818c8a907cd63820262b0e9434878491dde055b1f",
+    "c2a799a202869bfa021fbd5690dd8c29447e447f7681f0402b6e7a628ca66f61",
+    "c3cbc510f89d703db17482863999abed2d85e053602894f9f95e82db4f8cd1eb",
+    "c4b220efc3c091adba93c8c50203ff3598e3f8d1a47fd0bd6165e31ccd47433f",
+    "c633558c55ed83840ec512dcc171514a5d416383913937ad4d438c782466fd58",
+    "c67c8a4b29bef2ef14bb628b69fa69694ef071b8231c9f60d5a45ca6fa2eff17",
+    "c72b9bfd5295b65fb8114a7a87597d24d805ae81c684d49899a4abe6312775d2",
+    "c7dd5f54aa4d46b8fd6dad2a22f8e496a8b67fee6e926ca54ca4a2642015fd70",
+    "c7fccb59852ac89a52d0cf12baed52c29ace4d3dd73022e090355e2b5c7f1c6b",
+    "c9155988320f86e1c160117f61573b40fd2f1c51e5859eabdb91dfb7f949a8b4",
+    "c9756bd856d26aad30a665a6b82efe9ef9dd685ebc81f12c7853d042632f1e94",
+    "c997e2d6a99eb14aaac282aca95ea8cfb9355534ffaa41d14a13d2e225433f04",
+    "ca1a34c64535000bec1c89ad26830c91928401e629c2af47f34d35c83065b868",
+    "cb0b06b87582f892da264f6eb66158bcb9e99030c15cd7b1bcd1ae6e12823c7f",
+    "cbaaf40ea4a78ed3c53b81b222774b07e733e3d2d32c51809bad7a2722747a76",
+    "ce4304f61028886fb04a7a6ea575cb94d23dd430de3259fe0177c90813332872",
+    "cef3457a91e0b6bf5ae22d5be3c06e6b90ce864875368ddc67091e6bfee92872",
+    "d158618eb792f29b6c313bd63a41fa4617ccf220e3709b21f2885fe5b43ad028",
+    "d1b2063c776c30c2d424626628f7d0932280f7e723f2e41a7ec307abc5792c89",
+    "d1cb2e87417ee716abd9770b619a1c6491203cea040efc302c38c79874aeb93a",
+    "d21a7d9db496683adaddf2b34a80e5749a2037f9e1f16c68923cc2d5c976905d",
+    "d48b74f0890ab1c9d0ed612487cb4c291737a3be1f045b84c085c8fee9e95e2d",
+    "d4de9518d8fece2b61aad1d55d4832961f38e01381b6ad98a7912b23349fa583",
+    "d58abb0af5b17f7e0c99bd44e2be375c7b0618427c44adff43e11afd34d1a5d8",
+    "d58f64e7f4322c7c32942c3b7b52f06662ab5fd23939d66ae222802176fc6260",
+    "d726b3ced8eee4775fee3cc5dcf0ef69cec353351460b9ba642fd1aad83470b7",
+    "d770fef6a72ebd89289391777205c547b05308df366d29109047f1acb48f3f77",
+    "d9221380fe6d55aa39a452f061122f593872a62917ed73ba911d54bc14147864",
+    "da8d0931a5b6d19aaab1a4558cad17487f06828f4b923812991d7f9ecec83e21",
+    "db25c0d6f7ac52722c0c09e8b4b87d42e130543c974372004fb5e2973c007a19",
+    "dbe248cf176edebb05f44fee217233ec603ec93be9885899923f24407cde2902",
+    "dbeb29d4ca9c731e67c06fb62bbc5fe43f490b0d912be708be93fdf8a62607d8",
+    "dd755c84500e616d79ace929d39eb6b90b2ce3693ff127f358e5d71fd98cb3b5",
+    "df0fd8708fb0fbd225279bdbb2aad8d62acb8c53f7fb10d53d7c4ec0913a98ba",
+    "dfde3374e73b393c412c35056b05c422624c911039af6d670fd6714962740fe0",
+    "e12f755542abc73232a1f80d0b7f7c87c8a100dc960fa2c40a2cad9e3c0525c9",
+    "e1567830474391586cda2fee7ba1fbfb38d33dd0189d5432f444c527c35644eb",
+    "e190572d9307545566a6d1bb358b1dc006e6247062042c0f5742eab8d82058de",
+    "e29431fb857c67cc582dbdde8315073a281e3ebd4f6452d11b841feb47dafe06",
+    "e3fdcfed9d614b7dfc8306cf4a64e5ec8943b945ab6096a407774108efeb304c",
+    "e79b99f6c8cf8b222796b121eb8a591933cd8f0db77d91c689eb23c2b8ad5abc",
+    "e8105faba0c3d5b724b01660c1d1ba53d4e6da77364ef088740f88c49a16a3ac",
+    "e896e886ea8e82450bac5eff2a84ab0baf484bb9434210a19f517eae5e6980d6",
+    "e95aefff4dc11b0f2d10b81a19e1fb0bdb93ccface93a88c955e87a6b6f6d748",
+    "ea77de737dcd10f6248afcab41e06b5982fe4c4724f87b6bc242165166400536",
+    "eaff711a09decc748b3e48edf143a0a16a861a9eb4e6ebad5625b2371177f912",
+    "ec8f24dba0cd7f9e441111d200158276265618cf7e164cfd5a1e9d0d8e53f216",
+    "ed74ca6d37e680c776373a2f3d0609847639b240baed54191973a970077792bf",
+    "ed8b0a8e99d8cd4c5ea6654a665002228b625a884bb0e2470040a78fc059938b",
+    "ef01c3743fec610cc3bf21fb48738b0dd1246b21d9dfcb9cb27a0dc7874f3c55",
+    "ef25ca67789cdbaa7fde077593a7030ba04b9aaa091cbd243d366a49385a1a15",
+    "ef881789a05d88fb153fde5ef427926969c22c39ceab14bff227058bf320ec90",
+    "f0f4cca4b7c5efdf0c40e86d47b9d75173034cff5c25e6fade67306b85890dd4",
+    "f2bffc78c25bc9587f493b116616a0c1680568b481a0d7745b631f30d850d3fe",
+    "f2d5279878deee3e9974065bd602fe07c0493402da95c131c1d8a7dfeb07d279",
+    "f3262ff8bda900f54970b2666f7d07c2a8fa397fd847d1dea0699f571276e46d",
+    "f34064f5d583de7b71121becde7d05b31578dca2a7994b8ad8defb8bbbb439a8",
+    "f4f31b6759cf18a467db5fb9f6282f57d70f34f94a8faaaf77f47ef075a6dced",
+    "f66e4521ea2528e0fdaabe5b3f17b9ae03ce8602b10f93dbc460351c67816709",
+    "f80c4148b0b30f5ea365845bc4425e868475c4a9580aab007171a930b4e3d28b",
+    "f850dc51a3bd9d2369d13d510cf9dea390c361ef06c20cbadda6f4a0fb427f65",
+    "f9fb13747bed31c1897a2abdddb5b6633734e191dae2f66b99e6bf646344e22b",
+    "fa6c0433a3539f7ca5d536f87dacb460f260fe777f78718c3beaf50ac2a172c8",
+    "fbda2da8f72980612bfd88bb5e65d159ffdb11712ff15f60eb46f936a28fe437",
+    "fc6e0016f62aeb1daf045dfd7275032f4e893850d5039b053ff4568a4ceb3161",
+    "fce22e1e1cb399dc359d9cce8db920a955c91f342868cd7382745427f0848d45",
+    "fd1b5354e87e637edccf2787d7bfe61dfd53773cd6f984da0af1517e8fe21e69",
+    "fe88c4d63c48db5a6c44fb4f9f268c9545c8f9c06ac53c9fef658dfebdf9ea2b",
+    "fefd2381435e02cf7ff1b6fd21cb777d0a798a95e8d747fb2585805d41a9bf7c"
+  ]
+}
