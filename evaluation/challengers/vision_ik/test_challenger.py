@@ -1,4 +1,5 @@
 import unittest
+import tempfile
 from unittest.mock import patch
 
 import numpy as np
@@ -6,6 +7,7 @@ import numpy as np
 from challenger import VisionIK
 from kinematics import HOME, TABLE_Z, arm, on_plane, right_camera
 from vision import side_target
+from export_release import write_snapshot
 
 
 class GeometryTests(unittest.TestCase):
@@ -30,6 +32,12 @@ class GeometryTests(unittest.TestCase):
 
 class PolicyTests(unittest.TestCase):
     def setUp(self):
+        weights = tempfile.TemporaryDirectory()
+        self.addCleanup(weights.cleanup)
+        write_snapshot(weights.name)
+        environment = patch.dict('os.environ', {'RC_WEIGHTS_DIR': weights.name})
+        environment.start()
+        self.addCleanup(environment.stop)
         self.policy = VisionIK()
         self.policy.load()
         self.obs = dict(episode_id="a", step=0, instruction="Put the bolt in the tray.",

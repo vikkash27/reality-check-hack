@@ -5,6 +5,7 @@ from rc_sdk.policy import Policy
 from kinematics import HOME, TABLE_Z, arm, servo
 from vision import decode, side_target, wrist_target
 from tray import detect_tray
+from parameters import load_parameters
 
 
 JOINT_LIMITS = np.array([2*np.pi, 2*np.pi, np.deg2rad(160), 2*np.pi, 2*np.pi, 2*np.pi])
@@ -17,6 +18,7 @@ def chunk(delta, grip, n):
 
 class VisionIK(Policy):
     def load(self):
+        self.parameters = load_parameters()
         self.episode = None
         self.responses = {}
 
@@ -45,7 +47,8 @@ class VisionIK(Policy):
         if self.stage == "detect":
             current, goal = decode(obs["images"]["right"]), decode(obs["goal"]["right"])
             self.target = side_target(current, goal)
-            destination = detect_tray(current, goal, goal_wrist=decode(obs["goal"]["wrist"]))
+            destination = detect_tray(current, goal, goal_wrist=decode(obs["goal"]["wrist"]),
+                                      goal_arm_q=self.parameters.goal_arm_q)
             if self.target is None or destination is None:
                 self.stage = "missing"
             else:
@@ -65,20 +68,18 @@ class VisionIK(Policy):
                 self.refined = True
         # The open fingertips extend 115 mm below the palm. Keep them above
         # the table at grasp, and above the 22 mm tray rim at release.
-        heights = {"approach": .22, "descend": .129, "close": .129,
-                   "lift": .29, "transfer": .29, "lower": .143,
-                   "release": .143, "retreat": .29, "retry": .25}
+        heights, control = self.parameters.heights, self.parameters.control
         placing = self.stage in ("transfer", "lower", "release", "retreat")
         xy = self.tray if placing else self.target
         goal = np.r_[xy, TABLE_Z + heights[self.stage]]
         heading = self.heading
         if placing:
             heading += (self.tray_heading - heading + np.pi / 2) % np.pi - np.pi / 2
-        near = np.linalg.norm(goal - measured) < .008
+        near = np.linalg.norm(goal - measured) < control["near_m"]
         grip = float(self.stage in ("approach", "descend", "release", "retreat", "retry"))
         delta = servo(self.command, goal, heading)
-        n = 6
-        increment = delta / max(n, np.max(np.abs(delta)) / .029)
+        n = int(control["chunk_steps"])
+        increment = delta / max(n, np.max(np.abs(delta)) / control["max_increment_rad"])
         next_command = np.clip(self.command + n * increment, -JOINT_LIMITS, JOINT_LIMITS)
         increment = (next_command - self.command) / n
         self.command = next_command
@@ -87,9 +88,9 @@ class VisionIK(Policy):
         # Closing/opening changes contact and measured palm height. Once the
         # preceding move reached its waypoint, these are timed holds; requiring
         # the palm to stay within the move tolerance can deadlock a good grasp.
-        if self.stage == "close" and elapsed >= 24:
+        if self.stage == "close" and elapsed >= control["close_steps"]:
             self.stage = "lift"
-        elif self.stage == "release" and elapsed >= 18:
+        elif self.stage == "release" and elapsed >= control["release_steps"]:
             self.stage = "retreat"
         elif near:
             if self.stage == "approach":
@@ -98,7 +99,7 @@ class VisionIK(Policy):
                 self.stage = "close"
             elif self.stage == "lift":
                 # A fully closed empty gripper is evidence to reacquire.
-                self.stage = "transfer" if state.get("gripper", 0.) > .04 else "retry"
+                self.stage = "transfer" if state.get("gripper", 0.) > control["occupied_gripper"] else "retry"
             elif self.stage == "transfer":
                 self.stage = "lower"
             elif self.stage == "lower":
@@ -111,11 +112,11 @@ class VisionIK(Policy):
                 # whole side view here can mistake the arm for a new object.
                 # Reacquire locally in the live wrist image around the prior.
                 self.refined = False
-                self.stage = "approach" if self.retries <= 1 else "missing"
+                self.stage = "approach" if self.retries <= control["max_retries"] else "missing"
         # Do not keep pushing when contact prevents a waypoint being reached.
-        if elapsed > 150 and self.stage == previous and previous not in ("release", "retreat", "retry"):
+        if elapsed > control["timeout_steps"] and self.stage == previous and previous not in ("release", "retreat", "retry"):
             self.stage = "retry"
-        elif elapsed > 150 and self.stage == previous and previous in ("release", "retreat", "retry"):
+        elif elapsed > control["timeout_steps"] and self.stage == previous and previous in ("release", "retreat", "retry"):
             self.stage = "missing"
         if self.stage != previous:
             self.stage_step = obs["step"]

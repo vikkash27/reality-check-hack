@@ -11,10 +11,10 @@ from kinematics import TABLE_Z, arm, on_plane, right_camera, rz
 from vision import blobs, fixture
 
 
-def goal_wrist_camera():
+def goal_wrist_camera(goal_arm_q=None):
     """Fixed *goal* camera in the public practice renderer, not current wrist."""
-    q = np.array([-.5729, -1.8367, 1.9775, -1.9350, -1.1251,
-                  1.8863 - 7 * np.pi / 8])
+    q = (np.array([-.5729, -1.8367, 1.9775, -1.9350, -1.1251,
+                   1.8863 - 7 * np.pi / 8]) if goal_arm_q is None else goal_arm_q)
     pos, palm, _ = arm(q)
     mount = palm @ rz(np.pi / 2)
     centre = pos + mount @ np.array([.014, .1103, .0649 - .1314])
@@ -23,7 +23,7 @@ def goal_wrist_camera():
     return centre, axes, 305.0
 
 
-def _from_goal_wrist(image):
+def _from_goal_wrist(image, goal_arm_q=None):
     # The tray/bolt can be occluded by the goal gripper. The opposite outer
     # edge of the tall block stays visible and has a known 230 mm length.
     mask = fixture(image).astype(np.uint8)
@@ -34,7 +34,7 @@ def _from_goal_wrist(image):
     if cv2.contourArea(contour) < 500:
         return None
     polygon = cv2.approxPolyDP(contour, 3.0, True).reshape(-1, 2)
-    points = on_plane(polygon, goal_wrist_camera(), TABLE_Z + .115)[:, :2]
+    points = on_plane(polygon, goal_wrist_camera(goal_arm_q), TABLE_Z + .115)[:, :2]
     candidates = []
     for a, b in zip(points, np.roll(points, -1, axis=0)):
         vector = b - a
@@ -60,7 +60,7 @@ def _from_goal_wrist(image):
     return min(candidates, key=lambda item: item[0])[1:]
 
 
-def detect_tray(current, goal, camera=None, *, goal_wrist=None):
+def detect_tray(current, goal, camera=None, *, goal_wrist=None, goal_arm_q=None):
     """Return ``(centre_xy, long_axis_heading)`` or None from decoded BGR RGBs.
 
     Prefer ``goal_wrist`` on the practice renderer. Otherwise look for the
@@ -69,7 +69,7 @@ def detect_tray(current, goal, camera=None, *, goal_wrist=None):
     The side fallback uses approximate nominal calibration and object height.
     """
     if goal_wrist is not None:
-        result = _from_goal_wrist(goal_wrist)
+        result = _from_goal_wrist(goal_wrist, goal_arm_q)
         if result is not None:
             return result
     if current is None or goal is None:
