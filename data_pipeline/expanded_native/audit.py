@@ -4,7 +4,9 @@ import argparse
 import base64
 import io
 import json
+import math
 import os
+import struct
 from collections import Counter, defaultdict
 from contextlib import closing
 from pathlib import Path
@@ -20,11 +22,55 @@ from . import assembly, leaning_bolt, ordered, thin_washer
 
 PACK = "60b22acaa2deda6b93b18d8af04e178f62a7c561"
 ROLES = ("wrist", "left", "right")
+MAX_DERIVED_ULPS = 8
 
 
 def require(condition, reason):
     if not condition:
         raise ValueError(reason)
+
+
+def _float_index(value):
+    """Order binary64 encodings numerically, merging the two signed zeros."""
+    (bits,) = struct.unpack(">q", struct.pack(">d", value))
+    return -(bits + (1 << 63)) if bits < 0 else bits
+
+
+def metric_differences(recorded, replay):
+    """Exact discrepancies for derived scalars; do not relax any physical bound."""
+    differences = {}
+    for key in sorted(recorded.keys() | replay.keys()):
+        left, right = recorded.get(key), replay.get(key)
+        if key in recorded and key in replay and left == right:
+            continue
+        info = {"recorded": left, "replay": right}
+        if (
+            isinstance(left, float)
+            and isinstance(right, float)
+            and math.isfinite(left)
+            and math.isfinite(right)
+        ):
+            info["delta"] = right - left
+            info["ulp_distance"] = abs(_float_index(right) - _float_index(left))
+        differences[key] = info
+    return differences
+
+
+def verify_derived_measurements(differences):
+    """Allow CPU reduction rounding only for derived metrics; never for native limits."""
+    outside = {
+        name: {
+            key: value
+            for key, value in deltas.items()
+            if value.get("ulp_distance", math.inf) > MAX_DERIVED_ULPS
+        }
+        for name, deltas in differences.items()
+    }
+    outside = {name: deltas for name, deltas in outside.items() if deltas}
+    if outside:
+        raise ValueError(
+            "Derived measurements differ: " + json.dumps(outside, sort_keys=True)
+        )
 
 
 def make_env(eng, family, ep):
@@ -247,6 +293,7 @@ def audit_episode(eng, shard, family, ep, windows, render=False):
             Counter(),
         )
         lifts, drift, releases, holding = Counter(), Counter(), {}, set()
+        measured_differences = {}
         placed = None
         handoff = None
         consecutive_first_holds = 0
@@ -286,10 +333,11 @@ def audit_episode(eng, shard, family, ep, windows, render=False):
                 releases[stage] = evidence
                 holding.remove(stage)
                 if sequence:
-                    require(
-                        releases[stage] == ep["release_geometry"][stage],
-                        "recorded release geometry mismatch",
-                    )
+                    delta = metric_differences(ep["release_geometry"][stage], evidence)
+                    if delta:
+                        measured_differences[
+                            "recorded release geometry mismatch: " + stage
+                        ] = delta
             if stage in holding:
                 require(requested[6] < 1.0, stage + " opened during transport")
             state = np.r_[raw.joint_pos, raw.gripper]
@@ -401,26 +449,55 @@ def audit_episode(eng, shard, family, ep, windows, render=False):
             "native settled hold or score",
         )
         require(
-            dict(drift) == ep["max_distractor_displacement_m"]
-            and max(drift.values()) <= 0.004,
-            "distractor or earlier placement moved",
+            all(
+                value <= 0.004
+                for value in (
+                    *drift.values(),
+                    *ep["max_distractor_displacement_m"].values(),
+                )
+            ),
+            f"distractor or earlier placement exceeded 0.004 m: {dict(drift)}",
         )
+        delta = metric_differences(ep["max_distractor_displacement_m"], dict(drift))
+        if delta:
+            measured_differences["max_distractor_displacement_m"] = delta
         require(
             safety_calls == 10 * steps
-            and np.all(peaks <= list(SAFETY_LIMITS.values())),
-            "5 ms safety gates",
+            and np.all(peaks <= list(SAFETY_LIMITS.values()))
+            and all(
+                observed[key] <= limit
+                for key, limit in SAFETY_LIMITS.items()
+                for observed in (
+                    ep["substep_peaks"],
+                    ep["safety_peaks"],
+                    env.safety_peaks,
+                )
+            ),
+            f"5 ms safety gates: {safety_calls} samples, peaks {peaks.tolist()}",
         )
         peak_record = dict(zip(SAFETY_LIMITS, peaks.tolist(), strict=True))
-        require(
-            peak_record == ep["substep_peaks"]
-            and env.safety_peaks == ep["safety_peaks"],
-            "recorded safety differs",
+        for metric, observed in (
+            ("substep_peaks", peak_record),
+            ("safety_peaks", env.safety_peaks),
+        ):
+            delta = metric_differences(ep[metric], observed)
+            if delta:
+                measured_differences[metric] = delta
+        recorded_lifts = (
+            ep["verified_test_lift_m"]
+            if sequence
+            else {stages[0]: ep["verified_test_lift_m"]}
         )
         require(
-            (dict(lifts) if sequence else lifts[stages[0]])
-            == ep["verified_test_lift_m"],
-            "reported test lift mismatch",
+            all(
+                s in recorded_lifts and min(recorded_lifts[s], lifts[s]) >= 0.025
+                for s in stages
+            ),
+            "insufficient reported or replayed bilateral test lift",
         )
+        delta = metric_differences(recorded_lifts, dict(lifts))
+        if delta:
+            measured_differences["verified_test_lift_m"] = delta
         guided = None
         if "bolt" in releases and seat.kind == "hole_vertical":
             r = releases["bolt"]
@@ -460,13 +537,26 @@ def audit_episode(eng, shard, family, ep, windows, render=False):
                     np.array_equal(ep["fixture_bore_xyz_m"], [*seat.xy, seat.top_z]),
                     "recorded fixture bore mismatch",
                 )
-            require(guided, "bolt not held in bore before opening")
+            recorded_bolt_release = ep["release_geometry"]["bolt"]
+            lateral_key = (
+                "lateral_distance_to_seat_m"
+                if no_washer
+                else "lateral_distance_to_bore_m"
+            )
+            require(
+                guided
+                and recorded_bolt_release["height_above_fixture_m"] < 0
+                and recorded_bolt_release[lateral_key] <= clearance,
+                "bolt not held in bore before opening",
+            )
             require(
                 handoff == ep[f"{first_stage}_to_{last_stage}_handoff_step"]
                 and consecutive_first_holds == ep[f"{first_stage}_hold_before_handoff"],
                 "recorded first placement handoff mismatch",
             )
+        verify_derived_measurements(measured_differences)
         return {
+            "derived_scalar_roundoff": measured_differences,
             "steps": steps,
             "windows": len(rows),
             "initial_bolt_axis_z": axis_z,

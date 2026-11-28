@@ -77,3 +77,27 @@ class NutSequenceLayoutTest(unittest.TestCase):
         bodies["other"] = part("washer", "washer_m33")
         with self.assertRaisesRegex(ValueError, "one bolt and two nuts"):
             audit.nut_sequence_layout(env)
+
+
+class DerivedScalarTest(unittest.TestCase):
+    def test_reports_roundoff_and_rejects_ninth_ulp(self):
+        import math
+
+        recorded = {"force": 36.0}
+        ulp = math.ulp(recorded["force"])
+        for n in (1, 8, 9):
+            observed = {"force": recorded["force"] + n * ulp}
+            delta = {"peaks": audit.metric_differences(recorded, observed)}
+            self.assertEqual(delta["peaks"]["force"]["ulp_distance"], n)
+            if n <= 8:
+                audit.verify_derived_measurements(delta)
+            else:
+                with self.assertRaisesRegex(ValueError, '"ulp_distance": 9'):
+                    audit.verify_derived_measurements(delta)
+
+    def test_release_flags_and_steps_are_exact(self):
+        delta = audit.metric_differences(
+            {"bilateral": True, "step": 30}, {"bilateral": False, "step": 31}
+        )
+        with self.assertRaisesRegex(ValueError, "bilateral"):
+            audit.verify_derived_measurements({"release": delta})
