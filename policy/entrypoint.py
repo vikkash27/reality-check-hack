@@ -57,7 +57,12 @@ class TeamPolicy(Policy):
         if backend_name == "hold":
             backend: ActionBackend = HoldBackend()
         elif backend_name == "flux":
-            backend = FluxBackend()
+            if config.get("runtime") == "ur12e_projection":
+                from policy.backends.flux_projection import FluxProjectionBackend
+
+                backend = FluxProjectionBackend()
+            else:
+                backend = FluxBackend()
         else:
             raise ValueError("backend must explicitly be 'hold' or 'flux'")
         backend.load(weights_dir, config)
