@@ -15,6 +15,10 @@ Shared workspace for **Vikkash Sureshkumar and three teammates**: [github.com/vi
 
 **First submission.** Kazy owns the scripted baseline and its first pass through the submission pipeline. Vikkash coordinates the shared hourly slot. Record the exact code and model revisions, acceptance timestamp and result on the [task board](docs/team/TASK_BOARD.md#first-submission--kazy).
 
+**Team board.** Track work and evidence in [Dexterous Linear](https://linear.app/dexterous-reality-check/project/reality-check-robotics-hackathon-46b384385f9a).
+
+**Model comparison.** Compare planner decisions, replay a real robot episode on the Mac and inspect the paired washer failure in Rerun. [Mac tester](http://127.0.0.1:8772/planners.html) · [Hosted results](https://reality-check-benchmark-lab.vikkash27.chatgpt.site/planners.html) · [Architecture and evaluation gates](docs/ARCHITECTURE.md).
+
 **Benchmark console.** Run the Mac console with `make local-engine` and `make bench`. Open saved results in the hosted viewer or run the public and pressure suites locally. [Benchmark guide](docs/BENCHMARK_CONSOLE.md)
 
 ## Four owners
