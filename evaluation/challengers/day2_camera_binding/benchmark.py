@@ -59,7 +59,7 @@ def reset_key(env, packet):
     return {"physics": env.state_hash(), **{k: digest(packet[k]) for k in ("images", "proprio")}}
 
 
-def simulate(policy, row, journal):
+def simulate(policy, row, journal, *, audit=None):
     seed, room, case, task, instruction, alternative = row
     env = environment(task)
 
@@ -70,6 +70,8 @@ def simulate(policy, row, journal):
     try:
         packet = reset(env, seed, room)
         key = reset_key(env, packet)
+        if audit is not None:
+            audit.attach(env)
         goal = packet["goal"]
         if alternative:
             alternate = environment(alternative)
@@ -105,12 +107,16 @@ def simulate(policy, row, journal):
                 write("policy_request_full", step=step, body=json.dumps({
                     k: packet[k] for k in ("images", "proprio")
                 }))
+            if audit is not None:
+                phase_before = policy.diagnostics().get("stage") if step else "episode_start"
             start = perf_counter()
             response = policy.act(packet)
             latency.append((perf_counter() - start) * 1000)
             if sum(latency) >= 60000:
                 raise RuntimeError("Local cumulative native policy-call budget exceeded")
             diag = policy.diagnostics()
+            if audit is not None:
+                audit.chunk(phase_before, diag.get("stage"))
             if not stages or stages[-1][1] != diag.get("stage"):
                 stages.append([step, diag.get("stage")])
             if not step:
@@ -123,6 +129,8 @@ def simulate(policy, row, journal):
                 env.render = index == len(actions) - 1
                 previous = env.target.copy()
                 result = env.step(action)
+                if audit is not None:
+                    audit.step(env, action, result)
                 applied.update(np.asarray([*(env.target - previous), action.gripper], dtype="<f8").tobytes())
                 clamps.update(result.limits["speed_scaled"])
                 ev = env.last_eval
@@ -153,6 +161,8 @@ def simulate(policy, row, journal):
                       binding=binding, inventory=inventory, stages=stages, applied_sha256=applied.hexdigest(),
                       native_calls=len(latency), native_act_s=round(sum(latency) / 1000, 4),
                       native_p95_ms=round(float(np.percentile(latency, 95)), 3))
+        if audit is not None:
+            report["robot_safety"] = audit.report()
         if journal is not None:
             env.render = True
             packet = observe(env, env._obs())

@@ -58,3 +58,7 @@ The disjoint Modal AMD64 CPU screen verified **3/4** versus **1/4**, with two ga
 - Model revision pending verification of the new upload
 
 The prepared snapshot contains `calibration.npz`, `config.json`, `ATTRIBUTION.md` and a [model card](../../evaluation/challengers/day2_camera_binding/MODEL_CARD.md). Verify those files at the new immutable upload revision before using the slot. The preceding official submission's calibration snapshot remains available as a provenance pin. All adaptation in this candidate is geometric code.
+
+## Active sensing follow-up
+
+Retain the released spatial selector. The bounded wrist overlay gained one M24 development placement but settled 4/12 on untouched layouts versus 6/12 for the frozen selector. The source-only ablation remained at 6/12 and recovered no additional placement. Both overlays stay experimental. The organiser's opt-in force stop and separate flange/workspace/joint limits were enabled for the paired safety replay. Any crossing must be tied to its local phase before advocating hardware use. The Run 166 force warning does not identify its repetition. [Follow-up results and safety evidence](../../evaluation/challengers/active_nut_reobserve/README.md)

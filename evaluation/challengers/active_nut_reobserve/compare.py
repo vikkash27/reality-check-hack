@@ -19,6 +19,39 @@ def as_index(report):
     return rows
 
 
+def safety_summary(rows):
+    if not all("robot_safety" in row for row in rows.values()):
+        return None
+
+    def extreme(selector, function):
+        row = function(rows.values(), key=lambda item: selector(item["robot_safety"])["value"])
+        return dict(key=tag(row), **selector(row["robot_safety"]))
+
+    sample = next(iter(rows.values()))["robot_safety"]
+    totals = {
+        key: sum(row["clamps"].get(key, 0) for row in rows.values())
+        for key in ("joint_clamp", "tcp_speed", "elbow_speed")
+    }
+    return dict(
+        peaks={key: extreme(lambda audit: audit["step_mean_peaks"][key], max)
+               for key in sample["step_mean_peaks"]},
+        max_flange=extreme(lambda audit: audit["flange_peak_m_s"], max),
+        min_box=extreme(lambda audit: audit["box_margin_min_m"], min),
+        min_joint={key: extreme(lambda audit: audit["joint_margins_min_deg"][key], min)
+                   for key in sample["joint_margins_min_deg"]},
+        force_momentum_power_crossings=[
+            dict(key=tag(row), metric=metric, **event)
+            for row in rows.values()
+            for metric, event in row["robot_safety"]["threshold_crossings"].items()
+        ],
+        protective_stops=[dict(key=tag(row), **row["robot_safety"]["protective_stop"])
+                          for row in rows.values() if row["robot_safety"]["protective_stop"]],
+        clamp_or_scale_counts=totals,
+        largest_commanded_joint_increment_rad=max(row["robot_safety"]["max_commanded_increment_rad"]
+                                                   for row in rows.values()),
+    )
+
+
 def compare(frozen, candidate, split):
     a, b = as_index(frozen), as_index(candidate)
     if a.keys() != b.keys():
@@ -61,6 +94,7 @@ def compare(frozen, candidate, split):
                         for label, rows in (("frozen", a), ("challenger", b))},
         active_contacts=sorted(k for k, hit in hits.items() if hit), observations=motion,
         max_native_s=[max(row["native_act_s"] for row in arm.values()) for arm in (a, b)],
+        safety={name: safety_summary(rows) for name, rows in (("frozen", a), ("challenger", b))},
     )
 
 

@@ -1,0 +1,265 @@
+{
+  "split": "development",
+  "pairs": 12,
+  "valid_pairs": 8,
+  "frozen": 5,
+  "challenger": 6,
+  "gains": [
+    [
+      7152104,
+      "near"
+    ]
+  ],
+  "losses": [],
+  "wrong_contacts": {
+    "frozen": [],
+    "challenger": []
+  },
+  "negative_contacts": [],
+  "controls": [],
+  "stops": {
+    "frozen": [],
+    "challenger": []
+  },
+  "incident_cases": {
+    "frozen": [],
+    "challenger": []
+  },
+  "active_contacts": [],
+  "observations": [
+    {
+      "key": [
+        7152102,
+        "far"
+      ],
+      "skill": "pose",
+      "start": 48,
+      "end": 68,
+      "steps": 20,
+      "decision": "lying",
+      "contact": []
+    },
+    {
+      "key": [
+        7152102,
+        "near"
+      ],
+      "skill": "pose",
+      "start": 48,
+      "end": 68,
+      "steps": 20,
+      "decision": "on_edge",
+      "contact": []
+    },
+    {
+      "key": [
+        7152103,
+        "far"
+      ],
+      "skill": "source",
+      "start": 0,
+      "end": 64,
+      "steps": 64,
+      "decision": "source unresolved after additional viewpoints",
+      "contact": []
+    },
+    {
+      "key": [
+        7152103,
+        "near"
+      ],
+      "skill": "source",
+      "start": 0,
+      "end": 64,
+      "steps": 64,
+      "decision": "source unresolved after additional viewpoints",
+      "contact": []
+    },
+    {
+      "key": [
+        7152104,
+        "near"
+      ],
+      "skill": "pose",
+      "start": 48,
+      "end": 68,
+      "steps": 20,
+      "decision": "lying",
+      "contact": []
+    }
+  ],
+  "max_native_s": [
+    0.1876,
+    0.2525
+  ],
+  "safety": {
+    "frozen": {
+      "peaks": {
+        "tcp_force_n": {
+          "key": [
+            7152101,
+            "far"
+          ],
+          "value": 58.112251341989364,
+          "step": 111,
+          "phase_before": "nut_to_tray/close",
+          "phase_after": "nut_to_tray/close"
+        },
+        "momentum_kg_m_s": {
+          "key": [
+            7152104,
+            "near"
+          ],
+          "value": 4.125389317853026,
+          "step": 29,
+          "phase_before": "nut_to_tray/observe",
+          "phase_after": "nut_to_tray/observe"
+        },
+        "power_w": {
+          "key": [
+            7152102,
+            "far"
+          ],
+          "value": 20.4469151896298,
+          "step": 305,
+          "phase_before": "nut_to_tray/transfer",
+          "phase_after": "nut_to_tray/transfer"
+        }
+      },
+      "max_flange": {
+        "key": [
+          7152102,
+          "near"
+        ],
+        "value": 0.368559314602166,
+        "step": 358,
+        "phase_before": "nut_to_tray/transfer",
+        "phase_after": "nut_to_tray/transfer"
+      },
+      "min_box": {
+        "key": [
+          7152104,
+          "near"
+        ],
+        "value": 0.0873854248117849,
+        "step": 286,
+        "phase_before": "nut_to_tray/push_up",
+        "phase_after": "nut_to_tray/push_up"
+      },
+      "min_joint": {
+        "J1": {
+          "key": [
+            7152102,
+            "far"
+          ],
+          "value": 51.9140102165956,
+          "step": 89,
+          "phase_before": "nut_to_tray/push_down",
+          "phase_after": "nut_to_tray/push_down"
+        },
+        "J3": {
+          "key": [
+            7152101,
+            "far"
+          ],
+          "value": 21.386770953461816,
+          "step": 248,
+          "phase_before": "nut_to_tray/lower",
+          "phase_after": "nut_to_tray/release"
+        }
+      },
+      "force_momentum_power_crossings": [],
+      "protective_stops": [],
+      "clamp_or_scale_counts": {
+        "joint_clamp": 0,
+        "tcp_speed": 0,
+        "elbow_speed": 0
+      },
+      "largest_commanded_joint_increment_rad": 0.025000000000000133
+    },
+    "challenger": {
+      "peaks": {
+        "tcp_force_n": {
+          "key": [
+            7152101,
+            "far"
+          ],
+          "value": 58.112251341989364,
+          "step": 111,
+          "phase_before": "nut_to_tray/close",
+          "phase_after": "nut_to_tray/close"
+        },
+        "momentum_kg_m_s": {
+          "key": [
+            7152104,
+            "near"
+          ],
+          "value": 4.125389317853026,
+          "step": 29,
+          "phase_before": "nut_to_tray/observe",
+          "phase_after": "nut_to_tray/observe"
+        },
+        "power_w": {
+          "key": [
+            7152102,
+            "far"
+          ],
+          "value": 19.368452790892313,
+          "step": 201,
+          "phase_before": "nut_to_tray/transfer",
+          "phase_after": "nut_to_tray/transfer"
+        }
+      },
+      "max_flange": {
+        "key": [
+          7152102,
+          "near"
+        ],
+        "value": 0.3660310488232477,
+        "step": 367,
+        "phase_before": "nut_to_tray/transfer",
+        "phase_after": "nut_to_tray/transfer"
+      },
+      "min_box": {
+        "key": [
+          7152104,
+          "near"
+        ],
+        "value": 0.09210299368445951,
+        "step": 73,
+        "phase_before": "nut_to_tray/orient",
+        "phase_after": "nut_to_tray/orient"
+      },
+      "min_joint": {
+        "J1": {
+          "key": [
+            7152102,
+            "far"
+          ],
+          "value": 56.68088950067929,
+          "step": 64,
+          "phase_before": "nut_to_tray/pose_look",
+          "phase_after": "nut_to_tray/pose_look"
+        },
+        "J3": {
+          "key": [
+            7152101,
+            "far"
+          ],
+          "value": 21.386770953461816,
+          "step": 248,
+          "phase_before": "nut_to_tray/lower",
+          "phase_after": "nut_to_tray/release"
+        }
+      },
+      "force_momentum_power_crossings": [],
+      "protective_stops": [],
+      "clamp_or_scale_counts": {
+        "joint_clamp": 0,
+        "tcp_speed": 0,
+        "elbow_speed": 0
+      },
+      "largest_commanded_joint_increment_rad": 0.025000000000000133
+    }
+  }
+}

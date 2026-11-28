@@ -1,0 +1,268 @@
+{
+  "split": "confirmation",
+  "pairs": 18,
+  "valid_pairs": 12,
+  "frozen": 6,
+  "challenger": 4,
+  "gains": [],
+  "losses": [
+    [
+      7152292,
+      "near"
+    ],
+    [
+      7152293,
+      "far"
+    ]
+  ],
+  "wrong_contacts": {
+    "frozen": [],
+    "challenger": []
+  },
+  "negative_contacts": [],
+  "controls": [
+    {
+      "key": [
+        918164,
+        "bolt_to_tray"
+      ],
+      "success": [
+        true,
+        true
+      ],
+      "same_commands": true
+    },
+    {
+      "key": [
+        918166,
+        "bolt_and_nut_to_fixture"
+      ],
+      "success": [
+        true,
+        true
+      ],
+      "same_commands": true
+    }
+  ],
+  "stops": {
+    "frozen": [],
+    "challenger": []
+  },
+  "incident_cases": {
+    "frozen": [],
+    "challenger": []
+  },
+  "active_contacts": [],
+  "observations": [
+    {
+      "key": [
+        7152291,
+        "far"
+      ],
+      "skill": "pose",
+      "start": 48,
+      "end": 88,
+      "steps": 40,
+      "decision": "wrist viewpoints do not confirm a grasp pose",
+      "contact": []
+    },
+    {
+      "key": [
+        7152292,
+        "near"
+      ],
+      "skill": "pose",
+      "start": 48,
+      "end": 88,
+      "steps": 40,
+      "decision": "wrist viewpoints do not confirm a grasp pose",
+      "contact": []
+    },
+    {
+      "key": [
+        7152293,
+        "far"
+      ],
+      "skill": "pose",
+      "start": 40,
+      "end": 80,
+      "steps": 40,
+      "decision": "wrist viewpoints do not confirm a grasp pose",
+      "contact": []
+    }
+  ],
+  "max_native_s": [
+    0.2605,
+    0.2357
+  ],
+  "safety": {
+    "frozen": {
+      "peaks": {
+        "tcp_force_n": {
+          "key": [
+            7152296,
+            "far"
+          ],
+          "value": 60.11621494690134,
+          "step": 103,
+          "phase_before": "nut_to_tray/close",
+          "phase_after": "nut_to_tray/close"
+        },
+        "momentum_kg_m_s": {
+          "key": [
+            7152291,
+            "near"
+          ],
+          "value": 4.061136870785896,
+          "step": 28,
+          "phase_before": "nut_to_tray/observe",
+          "phase_after": "nut_to_tray/observe"
+        },
+        "power_w": {
+          "key": [
+            918166,
+            "bolt_and_nut_to_fixture"
+          ],
+          "value": 17.755088054673287,
+          "step": 423,
+          "phase_before": "smaller_bolt_to_hole/lift",
+          "phase_after": "smaller_bolt_to_hole/lift"
+        }
+      },
+      "max_flange": {
+        "key": [
+          7152292,
+          "near"
+        ],
+        "value": 0.3846545269649573,
+        "step": 347,
+        "phase_before": "nut_to_tray/transfer",
+        "phase_after": "nut_to_tray/transfer"
+      },
+      "min_box": {
+        "key": [
+          7152292,
+          "near"
+        ],
+        "value": 0.12071487124557612,
+        "step": 250,
+        "phase_before": "nut_to_tray/descend",
+        "phase_after": "nut_to_tray/descend"
+      },
+      "min_joint": {
+        "J1": {
+          "key": [
+            7152291,
+            "far"
+          ],
+          "value": 51.362261631175166,
+          "step": 121,
+          "phase_before": "nut_to_tray/push_down",
+          "phase_after": "nut_to_tray/push_down"
+        },
+        "J3": {
+          "key": [
+            918164,
+            "bolt_to_tray"
+          ],
+          "value": 20.719416255785386,
+          "step": 248,
+          "phase_before": "lower",
+          "phase_after": "lower"
+        }
+      },
+      "force_momentum_power_crossings": [],
+      "protective_stops": [],
+      "clamp_or_scale_counts": {
+        "joint_clamp": 0,
+        "tcp_speed": 0,
+        "elbow_speed": 0
+      },
+      "largest_commanded_joint_increment_rad": 0.029000000000000012
+    },
+    "challenger": {
+      "peaks": {
+        "tcp_force_n": {
+          "key": [
+            7152296,
+            "far"
+          ],
+          "value": 60.11621494690134,
+          "step": 103,
+          "phase_before": "nut_to_tray/close",
+          "phase_after": "nut_to_tray/close"
+        },
+        "momentum_kg_m_s": {
+          "key": [
+            7152291,
+            "near"
+          ],
+          "value": 4.061136870785896,
+          "step": 28,
+          "phase_before": "nut_to_tray/observe",
+          "phase_after": "nut_to_tray/observe"
+        },
+        "power_w": {
+          "key": [
+            918166,
+            "bolt_and_nut_to_fixture"
+          ],
+          "value": 17.755088054673287,
+          "step": 423,
+          "phase_before": "smaller_bolt_to_hole/lift",
+          "phase_after": "smaller_bolt_to_hole/lift"
+        }
+      },
+      "max_flange": {
+        "key": [
+          7152291,
+          "near"
+        ],
+        "value": 0.3817477240906893,
+        "step": 186,
+        "phase_before": "nut_to_tray/transfer",
+        "phase_after": "nut_to_tray/transfer"
+      },
+      "min_box": {
+        "key": [
+          918166,
+          "bolt_and_nut_to_fixture"
+        ],
+        "value": 0.1353705027333435,
+        "step": 82,
+        "phase_before": "nut_to_pocket/descend",
+        "phase_after": "nut_to_pocket/descend"
+      },
+      "min_joint": {
+        "J1": {
+          "key": [
+            7152291,
+            "far"
+          ],
+          "value": 54.3073053494542,
+          "step": 64,
+          "phase_before": "nut_to_tray/pose_look",
+          "phase_after": "nut_to_tray/pose_look"
+        },
+        "J3": {
+          "key": [
+            918164,
+            "bolt_to_tray"
+          ],
+          "value": 20.719416255785386,
+          "step": 248,
+          "phase_before": "lower",
+          "phase_after": "lower"
+        }
+      },
+      "force_momentum_power_crossings": [],
+      "protective_stops": [],
+      "clamp_or_scale_counts": {
+        "joint_clamp": 0,
+        "tcp_speed": 0,
+        "elbow_speed": 0
+      },
+      "largest_commanded_joint_increment_rad": 0.029000000000000012
+    }
+  }
+}

@@ -2,6 +2,7 @@
 import argparse
 import base64
 from functools import lru_cache
+from hashlib import sha256
 import importlib
 import json
 import os
@@ -13,8 +14,11 @@ import cv2
 import mujoco
 import numpy as np
 
+from evaluation.challengers.day2_camera_binding import benchmark
 from evaluation.challengers.day2_camera_binding.benchmark import ENGINE, PACK, WEIGHTS, digest, simulate, tree
 from .panel import bank
+from . import safety_audit
+from .safety_audit import SafetyAudit
 
 
 @lru_cache(maxsize=1)
@@ -67,17 +71,21 @@ def run(source, output, split, record, seed):
         raise ValueError("No matching cases")
     report = dict(arm=source.name, source_digest=tree(source), engine=ENGINE, weights=WEIGHTS,
                   pack=PACK, split=split, runtime=platform.platform(), opencv=cv2.__version__,
-                  mujoco=mujoco.__version__, cases=[])
+                  mujoco=mujoco.__version__, evaluator_sha256={
+                      Path(file).name: sha256(Path(file).read_bytes()).hexdigest()
+                      for file in (__file__, benchmark.__file__, safety_audit.__file__)
+                  }, cases=[])
     for row in rows:
         identifier, _, case, task, *_ = row
         policy = constructor()
         policy.load()
         trace = Trace(policy, case == "right-unavailable")
+        audit = SafetyAudit()
         if record:
             with (output / f"episode-{identifier}-{case}.jsonl").open("x") as journal:
-                result = simulate(trace, row, journal)
+                result = simulate(trace, row, journal, audit=audit)
         else:
-            result = simulate(trace, row, None)
+            result = simulate(trace, row, None, audit=audit)
         spawn = {}
         if isinstance(task, dict):
             spawn = {p["id"]: (p["part"], p["spawn"]["pose"]) for p in task["parts"]}

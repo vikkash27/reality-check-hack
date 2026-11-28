@@ -1,0 +1,224 @@
+{
+  "split": "regression",
+  "pairs": 2,
+  "valid_pairs": 2,
+  "frozen": 0,
+  "challenger": 0,
+  "gains": [],
+  "losses": [],
+  "wrong_contacts": {
+    "frozen": [],
+    "challenger": []
+  },
+  "negative_contacts": [],
+  "controls": [],
+  "stops": {
+    "frozen": [],
+    "challenger": []
+  },
+  "incident_cases": {
+    "frozen": [],
+    "challenger": []
+  },
+  "active_contacts": [],
+  "observations": [
+    {
+      "key": [
+        7144204,
+        "far"
+      ],
+      "skill": "pose",
+      "start": 48,
+      "end": 88,
+      "steps": 40,
+      "decision": "wrist viewpoints do not confirm a grasp pose",
+      "contact": []
+    },
+    {
+      "key": [
+        7144251,
+        "near"
+      ],
+      "skill": "source",
+      "start": 0,
+      "end": 60,
+      "steps": 60,
+      "decision": "source unresolved after additional viewpoints",
+      "contact": []
+    }
+  ],
+  "max_native_s": [
+    0.2901,
+    0.4091
+  ],
+  "safety": {
+    "frozen": {
+      "peaks": {
+        "tcp_force_n": {
+          "key": [
+            7144204,
+            "far"
+          ],
+          "value": 0.0,
+          "step": 1,
+          "phase_before": "episode_start",
+          "phase_after": "nut_to_tray/observe"
+        },
+        "momentum_kg_m_s": {
+          "key": [
+            7144204,
+            "far"
+          ],
+          "value": 3.6135949855346867,
+          "step": 146,
+          "phase_before": "nut_to_tray/push_across",
+          "phase_after": "nut_to_tray/push_across"
+        },
+        "power_w": {
+          "key": [
+            7144204,
+            "far"
+          ],
+          "value": 15.708122709137076,
+          "step": 1,
+          "phase_before": "episode_start",
+          "phase_after": "nut_to_tray/observe"
+        }
+      },
+      "max_flange": {
+        "key": [
+          7144204,
+          "far"
+        ],
+        "value": 0.33458775764334514,
+        "step": 13,
+        "phase_before": "nut_to_tray/observe",
+        "phase_after": "nut_to_tray/observe"
+      },
+      "min_box": {
+        "key": [
+          7144204,
+          "far"
+        ],
+        "value": 0.20392915408761886,
+        "step": 122,
+        "phase_before": "nut_to_tray/push_down",
+        "phase_after": "nut_to_tray/push_down"
+      },
+      "min_joint": {
+        "J1": {
+          "key": [
+            7144204,
+            "far"
+          ],
+          "value": 57.676448282230666,
+          "step": 121,
+          "phase_before": "nut_to_tray/push_down",
+          "phase_after": "nut_to_tray/push_down"
+        },
+        "J3": {
+          "key": [
+            7144204,
+            "far"
+          ],
+          "value": 35.29788147917683,
+          "step": 144,
+          "phase_before": "nut_to_tray/push_down",
+          "phase_after": "nut_to_tray/push_across"
+        }
+      },
+      "force_momentum_power_crossings": [],
+      "protective_stops": [],
+      "clamp_or_scale_counts": {
+        "joint_clamp": 0,
+        "tcp_speed": 0,
+        "elbow_speed": 0
+      },
+      "largest_commanded_joint_increment_rad": 0.025000000000000022
+    },
+    "challenger": {
+      "peaks": {
+        "tcp_force_n": {
+          "key": [
+            7144204,
+            "far"
+          ],
+          "value": 0.0,
+          "step": 1,
+          "phase_before": "episode_start",
+          "phase_after": "nut_to_tray/observe"
+        },
+        "momentum_kg_m_s": {
+          "key": [
+            7144204,
+            "far"
+          ],
+          "value": 3.557636325351998,
+          "step": 24,
+          "phase_before": "nut_to_tray/observe",
+          "phase_after": "nut_to_tray/observe"
+        },
+        "power_w": {
+          "key": [
+            7144204,
+            "far"
+          ],
+          "value": 15.708122709137076,
+          "step": 1,
+          "phase_before": "episode_start",
+          "phase_after": "nut_to_tray/observe"
+        }
+      },
+      "max_flange": {
+        "key": [
+          7144204,
+          "far"
+        ],
+        "value": 0.33458775764334514,
+        "step": 13,
+        "phase_before": "nut_to_tray/observe",
+        "phase_after": "nut_to_tray/observe"
+      },
+      "min_box": {
+        "key": [
+          7144251,
+          "near"
+        ],
+        "value": 0.10682149827642629,
+        "step": 345,
+        "phase_before": "await_score",
+        "phase_after": "await_score"
+      },
+      "min_joint": {
+        "J1": {
+          "key": [
+            7144204,
+            "far"
+          ],
+          "value": 59.966335260987584,
+          "step": 41,
+          "phase_before": "nut_to_tray/observe",
+          "phase_after": "nut_to_tray/observe"
+        },
+        "J3": {
+          "key": [
+            7144204,
+            "far"
+          ],
+          "value": 37.50067196765856,
+          "step": 14,
+          "phase_before": "nut_to_tray/observe",
+          "phase_after": "nut_to_tray/observe"
+        }
+      },
+      "force_momentum_power_crossings": [],
+      "protective_stops": [],
+      "clamp_or_scale_counts": {
+        "joint_clamp": 0,
+        "tcp_speed": 0,
+        "elbow_speed": 0
+      },
+      "largest_commanded_joint_increment_rad": 0.02499999999999991
+    }
+  }
+}

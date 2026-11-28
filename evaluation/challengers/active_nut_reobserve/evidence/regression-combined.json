@@ -1,0 +1,496 @@
+{
+  "arm": "combined",
+  "source_digest": "67ac0d8e9628348571b7b7ee52d795d9f45d08f51e256afe6c96498ef658d33a",
+  "engine": "ca154939daf7f9841adffde639f1cafae994fe7a9436fc07d19b83db13d8202b",
+  "weights": "85e21066286a3c1c6a48f8fffec07c144d89fa162c1d1a4134a7e614fefb2a77",
+  "pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+  "split": "regression",
+  "runtime": "macOS-27.0-arm64-arm-64bit",
+  "opencv": "4.13.0",
+  "mujoco": "4.0.1",
+  "evaluator_sha256": {
+    "run.py": "a30dfaa96b52fc4cc218141ce8d1caeeaa8214e078438bcf1f33cf67749a93a6",
+    "benchmark.py": "a8383878868e5cabea1edcd58c763b7fef853a15e1ab58ba2b8055eb2c4641b5",
+    "safety_audit.py": "2517bf1d1b2cc5a6fdc94607c94899ab2a589d3bd5d1f85f614ac064cee17236"
+  },
+  "cases": [
+    {
+      "seed": 7144204,
+      "room": "real_cell",
+      "case": "far",
+      "instruction": "Place the nut farther from the tray into the tray.",
+      "goals": {
+        "b": "tray"
+      },
+      "reset": {
+        "physics": "da414f1cc020f3ba7abfd220ed71f1c438ab3b7eebfd6e9daa19eced3c446686",
+        "images": "e061be249bbcbe03e2cd10e1d0e8fca19b4b49008ba67fb1c00688b4b05cb352",
+        "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661"
+      },
+      "goal_sha256": "8de8220ead6003531f2fca38e22f2f8de36556ab22d86ed9d0c33e4798f06528",
+      "source_distance_to_tray_m": {
+        "a": 0.40002959112702285,
+        "b": 0.470804936002945
+      },
+      "success": false,
+      "score": 0.0,
+      "steps": 1200,
+      "hold": 0,
+      "final": [
+        {
+          "part": "b",
+          "seat": "tray",
+          "met": false,
+          "pose_ok": false,
+          "released": true,
+          "at_rest": true,
+          "wrong_seat": null
+        }
+      ],
+      "stops": null,
+      "violations": [],
+      "clamps": {
+        "tcp_speed": 0,
+        "elbow_speed": 0,
+        "joint_clamp": 0
+      },
+      "first_contact": {},
+      "peak_move_mm": {
+        "a": 0.0,
+        "b": 0.0,
+        "ring": 0.0
+      },
+      "peak_lift_mm": {
+        "a": 0.0,
+        "b": 0.0,
+        "ring": 0.0
+      },
+      "decoy_moves": [],
+      "reason": null,
+      "binding": [
+        {
+          "kind": "nut",
+          "seat": "tray",
+          "source_xy": [
+            0.63449,
+            -0.37614
+          ],
+          "target_xy": [
+            0.60867,
+            0.09318
+          ],
+          "pose": "on_edge",
+          "size": 36,
+          "nearest": "b"
+        }
+      ],
+      "inventory": [
+        {
+          "kind": "nut",
+          "size": 36,
+          "xy": [
+            0.63449,
+            -0.37614
+          ],
+          "length_mm": 92.2,
+          "changed": 0.965,
+          "left_support": 0.178,
+          "error_px": 1.51
+        },
+        {
+          "kind": "bolt",
+          "size": 24,
+          "xy": [
+            0.72926,
+            0.00197
+          ],
+          "length_mm": 109.0,
+          "changed": 0.0,
+          "left_support": 0.0,
+          "error_px": 2.79
+        },
+        {
+          "kind": "washer",
+          "size": 33,
+          "xy": [
+            0.5039,
+            -0.49279
+          ],
+          "length_mm": 68.5,
+          "changed": 0.0,
+          "left_support": 0.144,
+          "error_px": 1.22
+        },
+        {
+          "kind": "nut",
+          "size": 36,
+          "xy": [
+            0.81118,
+            -0.26398
+          ],
+          "length_mm": 73.2,
+          "changed": 0.0,
+          "left_support": 0.0,
+          "error_px": 2.19
+        }
+      ],
+      "stages": [
+        [
+          0,
+          "nut_to_tray/observe"
+        ],
+        [
+          48,
+          "nut_to_tray/pose_look"
+        ],
+        [
+          88,
+          "nut_to_tray/failed"
+        ],
+        [
+          92,
+          "await_score"
+        ]
+      ],
+      "applied_sha256": "73eaf0a5945a224dc3f7d30bee3a141372dd55ca8dd73b0b03061385221e1cbb",
+      "native_calls": 86,
+      "native_act_s": 0.4091,
+      "native_p95_ms": 45.054,
+      "robot_safety": {
+        "step_mean_peaks": {
+          "tcp_force_n": {
+            "value": 0.0,
+            "step": 1,
+            "phase_before": "episode_start",
+            "phase_after": "nut_to_tray/observe"
+          },
+          "momentum_kg_m_s": {
+            "value": 3.557636325351998,
+            "step": 24,
+            "phase_before": "nut_to_tray/observe",
+            "phase_after": "nut_to_tray/observe"
+          },
+          "power_w": {
+            "value": 15.708122709137076,
+            "step": 1,
+            "phase_before": "episode_start",
+            "phase_after": "nut_to_tray/observe"
+          }
+        },
+        "threshold_crossings": {},
+        "protective_stop": null,
+        "flange_peak_m_s": {
+          "value": 0.33458775764334514,
+          "step": 13,
+          "phase_before": "nut_to_tray/observe",
+          "phase_after": "nut_to_tray/observe"
+        },
+        "box_margin_min_m": {
+          "value": 0.2127258236795383,
+          "step": 41,
+          "phase_before": "nut_to_tray/observe",
+          "phase_after": "nut_to_tray/observe"
+        },
+        "joint_margins_min_deg": {
+          "J1": {
+            "value": 59.966335260987584,
+            "step": 41,
+            "phase_before": "nut_to_tray/observe",
+            "phase_after": "nut_to_tray/observe"
+          },
+          "J3": {
+            "value": 37.50067196765856,
+            "step": 14,
+            "phase_before": "nut_to_tray/observe",
+            "phase_after": "nut_to_tray/observe"
+          }
+        },
+        "commanded_phase_steps": {
+          "episode_start": 8,
+          "nut_to_tray/observe": 48,
+          "nut_to_tray/pose_look": 36,
+          "nut_to_tray/failed": 16,
+          "await_score": 1092
+        },
+        "max_commanded_increment_rad": 0.02499999999999991,
+        "gripper_command_range": [
+          1.0,
+          1.0
+        ]
+      },
+      "spawn": {
+        "a": [
+          "nut_m30",
+          "lying"
+        ],
+        "b": [
+          "nut_m30",
+          "lying"
+        ],
+        "ring": [
+          "washer_m33",
+          "lying"
+        ]
+      },
+      "pose_proposal": {
+        "kind": "nut",
+        "seat": "tray",
+        "source_xy": [
+          0.63449,
+          -0.37614
+        ],
+        "target_xy": [
+          0.60867,
+          0.09318
+        ],
+        "pose": "on_edge",
+        "size": 36
+      },
+      "active_look": {
+        "pose": {
+          "start": 48,
+          "initial_wrist": null,
+          "views": [
+            {
+              "step": 68,
+              "evidence": null,
+              "ee_m": [
+                0.6357010227527683,
+                -0.3743380049514097,
+                0.14558256097531425
+              ]
+            },
+            {
+              "step": 88,
+              "evidence": null,
+              "ee_m": [
+                0.6104169032386206,
+                -0.3421571085926058,
+                0.1520643449895781
+              ]
+            }
+          ],
+          "end": 88,
+          "decision": "wrist viewpoints do not confirm a grasp pose"
+        }
+      },
+      "current_input_sha256": "e061be249bbcbe03e2cd10e1d0e8fca19b4b49008ba67fb1c00688b4b05cb352"
+    },
+    {
+      "seed": 7144251,
+      "room": "industrial_bay",
+      "case": "near",
+      "instruction": "Put the nut nearer the tray in the tray.",
+      "goals": {
+        "b": "tray"
+      },
+      "reset": {
+        "physics": "a4f1417b1b977ec16ba6dbdc051ce207b66b286b6ca2ebd93c447a8b5de7f8ec",
+        "images": "1c3a56880581a3bdf99571af02097301e8cdbe7c2bbf671656031579f065fffb",
+        "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661"
+      },
+      "goal_sha256": "b297aa700ed4fe1ed275e91dfc4673bc32a5a9388590434f87f7f399056605d8",
+      "source_distance_to_tray_m": {
+        "a": 0.47215349538102264,
+        "b": 0.38101018720109653
+      },
+      "success": false,
+      "score": 0.0,
+      "steps": 1200,
+      "hold": 0,
+      "final": [
+        {
+          "part": "b",
+          "seat": "tray",
+          "met": false,
+          "pose_ok": false,
+          "released": true,
+          "at_rest": true,
+          "wrong_seat": null
+        }
+      ],
+      "stops": null,
+      "violations": [],
+      "clamps": {
+        "tcp_speed": 0,
+        "elbow_speed": 0,
+        "joint_clamp": 0
+      },
+      "first_contact": {},
+      "peak_move_mm": {
+        "a": 0.0,
+        "b": 0.0,
+        "ring": 0.0
+      },
+      "peak_lift_mm": {
+        "a": 0.0,
+        "b": 0.0,
+        "ring": 0.0
+      },
+      "decoy_moves": [],
+      "reason": "source unresolved after additional viewpoints",
+      "binding": [],
+      "inventory": [
+        {
+          "kind": "nut",
+          "size": 30,
+          "xy": [
+            0.81713,
+            -0.22376
+          ],
+          "length_mm": 68.5,
+          "changed": 0.995,
+          "left_support": 0.582,
+          "error_px": 2.5
+        },
+        {
+          "kind": "washer",
+          "size": 33,
+          "xy": [
+            0.50378,
+            -0.49275
+          ],
+          "length_mm": 77.3,
+          "changed": 0.0,
+          "left_support": 0.0,
+          "error_px": 1.82
+        }
+      ],
+      "stages": [
+        [
+          0,
+          "source_look"
+        ],
+        [
+          64,
+          "await_score"
+        ]
+      ],
+      "applied_sha256": "0035c06cf93e56035b805828d5c554c1e93a3b3075d3bb272b578550dcd21036",
+      "native_calls": 87,
+      "native_act_s": 0.2722,
+      "native_p95_ms": 1.004,
+      "robot_safety": {
+        "step_mean_peaks": {
+          "tcp_force_n": {
+            "value": 0.0,
+            "step": 1,
+            "phase_before": "episode_start",
+            "phase_after": "source_look"
+          },
+          "momentum_kg_m_s": {
+            "value": 3.0982872431696595,
+            "step": 46,
+            "phase_before": "source_look",
+            "phase_after": "source_look"
+          },
+          "power_w": {
+            "value": 8.941654889652002,
+            "step": 1,
+            "phase_before": "episode_start",
+            "phase_after": "source_look"
+          }
+        },
+        "threshold_crossings": {},
+        "protective_stop": null,
+        "flange_peak_m_s": {
+          "value": 0.2531003348035491,
+          "step": 46,
+          "phase_before": "source_look",
+          "phase_after": "source_look"
+        },
+        "box_margin_min_m": {
+          "value": 0.10682149827642629,
+          "step": 345,
+          "phase_before": "await_score",
+          "phase_after": "await_score"
+        },
+        "joint_margins_min_deg": {
+          "J1": {
+            "value": 72.48789450113324,
+            "step": 44,
+            "phase_before": "source_look",
+            "phase_after": "source_look"
+          },
+          "J3": {
+            "value": 40.92412087260551,
+            "step": 5,
+            "phase_before": "source_look",
+            "phase_after": "source_look"
+          }
+        },
+        "commanded_phase_steps": {
+          "episode_start": 4,
+          "source_look": 76,
+          "await_score": 1120
+        },
+        "max_commanded_increment_rad": 0.018000000000000016,
+        "gripper_command_range": [
+          1.0,
+          1.0
+        ]
+      },
+      "spawn": {
+        "a": [
+          "nut_m30",
+          "lying"
+        ],
+        "b": [
+          "nut_m30",
+          "lying"
+        ],
+        "ring": [
+          "washer_m33",
+          "lying"
+        ]
+      },
+      "pose_proposal": null,
+      "active_look": {
+        "source": {
+          "start": 0,
+          "views": [
+            {
+              "step": 40,
+              "matches_anchor": false,
+              "reason": "comparison nut unobserved",
+              "wrist_anchor": {
+                "pose": "lying",
+                "size": 30,
+                "rim": true,
+                "error_px": 3.4236991723045547,
+                "margin_px": 5.606073529784092,
+                "xy": [
+                  0.8165,
+                  -0.21828
+                ],
+                "yaw": 0.017453292519943295
+              },
+              "alternatives": []
+            },
+            {
+              "step": 60,
+              "matches_anchor": false,
+              "reason": "comparison nut unobserved",
+              "wrist_anchor": {
+                "pose": "lying",
+                "size": 30,
+                "rim": true,
+                "error_px": 2.6091097473118174,
+                "margin_px": 3.1303727555881014,
+                "xy": [
+                  0.81659,
+                  -0.21805
+                ],
+                "yaw": 0.0
+              },
+              "alternatives": []
+            }
+          ],
+          "end": 60,
+          "decision": "source unresolved after additional viewpoints"
+        }
+      },
+      "current_input_sha256": "1c3a56880581a3bdf99571af02097301e8cdbe7c2bbf671656031579f065fffb"
+    }
+  ]
+}
