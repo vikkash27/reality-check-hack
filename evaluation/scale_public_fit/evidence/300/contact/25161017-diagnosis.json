@@ -1,0 +1,61 @@
+{
+  "seed": 25161017,
+  "task": "bolt_and_nut_to_fixture",
+  "state_hash": "b75e6ff8730e267f93c3f98bae17abe4b17d4cde39a7a2848d9b74c07b119c6d",
+  "applied_sha256": "a72faa57f1829a9d370243ea9d1d2311a8560f618229f23a493ddefb1697d0bb",
+  "terminal_hash": "927a0400adcc10b198ca7d82e56ad679843932c2d652afa1067d759f7e41d5d0",
+  "goals": {
+    "small_bolt": {
+      "first_pad": null,
+      "first_two_pads": null,
+      "pad_steps": 0,
+      "bilateral_steps": 0,
+      "first_contact_lift_10mm": null,
+      "first_contact_lift_55mm": null,
+      "first_release_after_contact": null,
+      "max_z_gain_mm": 0.003647684236947335,
+      "max_z_step": 12,
+      "min_goal_distance_mm": 153.04020723721186,
+      "first_pose_ok": null,
+      "first_released_in_pose": null,
+      "first_goal_met": null
+    },
+    "nut": {
+      "first_pad": null,
+      "first_two_pads": null,
+      "pad_steps": 0,
+      "bilateral_steps": 0,
+      "first_contact_lift_10mm": null,
+      "first_contact_lift_55mm": null,
+      "first_release_after_contact": null,
+      "max_z_gain_mm": 0.00018610984354669458,
+      "max_z_step": 7,
+      "min_goal_distance_mm": 217.96197815678195,
+      "first_pose_ok": null,
+      "first_released_in_pose": null,
+      "first_goal_met": null
+    }
+  },
+  "stage_changes": [
+    [
+      1,
+      "nut_to_pocket/observe"
+    ],
+    [
+      113,
+      "nut_to_pocket/failed"
+    ],
+    [
+      121,
+      "smaller_bolt_to_hole/approach"
+    ],
+    [
+      271,
+      "smaller_bolt_to_hole/failed"
+    ],
+    [
+      277,
+      "await_score"
+    ]
+  ]
+}
