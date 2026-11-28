@@ -1,9 +1,10 @@
 """Pinned dependencies, immutable training panel, and JSON I/O."""
+
 import hashlib
 import importlib.util
 import json
-from pathlib import Path
 import subprocess
+from pathlib import Path
 
 TEACHER = "70884103f7517f3aaa7dffef7d4887ca408d4c04"
 BACKBONE = "5ee65e40d5bf6f3ab16800a587aed3b52e8e7fed"
@@ -17,7 +18,8 @@ REPO = HERE.parents[1]
 
 
 def sha(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
 def dump(path, value):
@@ -39,7 +41,9 @@ def external(root, name):
 
 
 def check_participant(root):
-    entries = subprocess.check_output(["git", "ls-tree", "-r", BACKBONE], cwd=REPO, text=True)
+    entries = subprocess.check_output(
+        ["git", "ls-tree", "-r", BACKBONE], cwd=REPO, text=True
+    )
     expected = {}
     for line in entries.splitlines():
         info, name = line.split("\t", 1)
@@ -49,6 +53,7 @@ def check_participant(root):
     for path in root.rglob("*.py"):
         data = path.read_bytes()
         actual[str(path.relative_to(root))] = hashlib.sha1(
-            f"blob {len(data)}\0".encode() + data).hexdigest()
+            f"blob {len(data)}\0".encode() + data
+        ).hexdigest()
     if actual != expected:
         raise ValueError("Participant code differs from pinned tree")
