@@ -1,0 +1,3566 @@
+{
+  "inputs": {
+    "calibration": "Kazybek/dexterous-visionik-v1@ab823f483316f619f091c7a2201249b8ef1f5127",
+    "weights_sha256": "85e21066286a3c1c6a48f8fffec07c144d89fa162c1d1a4134a7e614fefb2a77",
+    "assets_sha256": "230331a2268827449bdc22839d546282135febc97055f33d81dc7ca2f0102487",
+    "runtime": {
+      "bundle_published_from": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+      "engine_image_id": "sha256:099424b5ca365e5f197f37301ebe0935b0f8a232a02c7ec01eb13351a9b43d17",
+      "engine_uv_lock_sha256": "127c8fa9b70ff84d1aff4c0008c981c83edce80c09a38ee6774e608cbea01e2a",
+      "mujoco": "4.0.1",
+      "numpy": "2.4.6",
+      "python": "3.12.13",
+      "platform": "macOS-27.0-arm64-arm-64bit",
+      "mujoco_gl": "cgl",
+      "engine_tree_sha256": "ca154939daf7f9841adffde639f1cafae994fe7a9436fc07d19b83db13d8202b"
+    },
+    "opencv": "4.13.0",
+    "safety": "enforce"
+  },
+  "arms": {
+    "baseline": {
+      "revision": "7dc723c6ce81fac35d72a179f6be42bc5663d0c3",
+      "source_sha256": "89af0a077bef7774df19ccc9b65c1721236b2fda49b2a0c2b17ca6ed2edd18f6",
+      "wall_s": 57.79
+    },
+    "candidate": {
+      "revision": "c11228afb56e525935cc41873a57bb8172a947c1",
+      "source_sha256": "0105e898a977efa38b553a51329f9764b6dd77d143bb0742b4754ed30a74850e",
+      "wall_s": 62.4
+    }
+  },
+  "training_eligible": false,
+  "cases": {
+    "bolt_to_tray": {
+      "seed": 8625104,
+      "room": "workshop",
+      "instruction": "Place the bolt in the tray.",
+      "reset_state": "cd8f3cf820cd0daf61d9a0621147fb81ed40e4785f0db879fdbefb0c3ccbde21",
+      "reset_wire": {
+        "images": "caabff8821c20a7dd9218b005918c140cd0c7948d2eb67a8eb1542ead61f8e7a",
+        "goal": "8b580238daccbe93b79e80f881c2bc6aa32521b5fe7915e5d1476adf9a758b4c",
+        "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661"
+      },
+      "applied_actions_equal": true,
+      "baseline": {
+        "score": 95.63911763820192,
+        "success": true,
+        "steps": 287,
+        "applied_sha256": "13045e5e3e523e52202cc2f5829cafc28c0e20c3df5df2044de6850d56fe7e31",
+        "reason": null,
+        "selected": [],
+        "stages": [
+          [
+            0,
+            "head_approach"
+          ],
+          [
+            72,
+            "head_descend"
+          ],
+          [
+            96,
+            "head_close"
+          ],
+          [
+            126,
+            "extract"
+          ],
+          [
+            144,
+            "high"
+          ],
+          [
+            162,
+            "transfer"
+          ],
+          [
+            246,
+            "lower"
+          ],
+          [
+            270,
+            "release"
+          ]
+        ],
+        "first_contact": {
+          "bolt": 107
+        },
+        "pinch_steps": {
+          "bolt": 170
+        },
+        "stop": null,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "decoys_clear": true,
+        "final": {
+          "goals": {
+            "bolt": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.03632,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        "load_s": 0.003,
+        "in_process_act_s": 0.0459
+      },
+      "candidate": {
+        "score": 95.63911763820192,
+        "success": true,
+        "steps": 287,
+        "applied_sha256": "13045e5e3e523e52202cc2f5829cafc28c0e20c3df5df2044de6850d56fe7e31",
+        "reason": null,
+        "selected": [],
+        "stages": [
+          [
+            0,
+            "head_approach"
+          ],
+          [
+            72,
+            "head_descend"
+          ],
+          [
+            96,
+            "head_close"
+          ],
+          [
+            126,
+            "extract"
+          ],
+          [
+            144,
+            "high"
+          ],
+          [
+            162,
+            "transfer"
+          ],
+          [
+            246,
+            "lower"
+          ],
+          [
+            270,
+            "release"
+          ]
+        ],
+        "first_contact": {
+          "bolt": 107
+        },
+        "pinch_steps": {
+          "bolt": 170
+        },
+        "stop": null,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "decoys_clear": true,
+        "final": {
+          "goals": {
+            "bolt": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.03632,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        "load_s": 0.0043,
+        "in_process_act_s": 0.0483
+      }
+    },
+    "bolt_and_nut_to_fixture": {
+      "seed": 8625105,
+      "room": "real_cell",
+      "instruction": "Put the smaller bolt in the hole that matches its size and the nut in the hex pocket that matches its size.",
+      "reset_state": "e6877916d18dbaededcd0d924ef0023f55569edc06a5549055ae625659d4b2aa",
+      "reset_wire": {
+        "images": "51e8a436582558c4e9cc2f21d25de7489d5aa2b7d48199562ce314300b2c93e5",
+        "goal": "24f0ec6a7dea3c6f9525d0acb4c9a78cd63a59b1fc432f7dceab3e3d46c1b8e1",
+        "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661"
+      },
+      "applied_actions_equal": true,
+      "baseline": {
+        "score": 7.5,
+        "success": false,
+        "steps": 1200,
+        "applied_sha256": "83165c55c62be2f48c5264ffd8d4e06555326ac682a5b14800a2227f2e1725f9",
+        "reason": null,
+        "selected": [],
+        "stages": [
+          [
+            0,
+            "smaller_bolt_to_hole/approach"
+          ],
+          [
+            84,
+            "smaller_bolt_to_hole/descend"
+          ],
+          [
+            108,
+            "smaller_bolt_to_hole/close"
+          ],
+          [
+            138,
+            "smaller_bolt_to_hole/lift"
+          ],
+          [
+            168,
+            "smaller_bolt_to_hole/carry_out"
+          ],
+          [
+            192,
+            "smaller_bolt_to_hole/lay_flat"
+          ],
+          [
+            288,
+            "smaller_bolt_to_hole/drop"
+          ],
+          [
+            312,
+            "smaller_bolt_to_hole/reobserve"
+          ],
+          [
+            354,
+            "smaller_bolt_to_hole/approach"
+          ],
+          [
+            366,
+            "smaller_bolt_to_hole/descend"
+          ],
+          [
+            390,
+            "smaller_bolt_to_hole/close"
+          ],
+          [
+            420,
+            "smaller_bolt_to_hole/lift"
+          ],
+          [
+            450,
+            "smaller_bolt_to_hole/orient"
+          ],
+          [
+            546,
+            "smaller_bolt_to_hole/pivot"
+          ],
+          [
+            636,
+            "smaller_bolt_to_hole/align"
+          ],
+          [
+            660,
+            "smaller_bolt_to_hole/insert"
+          ],
+          [
+            678,
+            "smaller_bolt_to_hole/open"
+          ],
+          [
+            708,
+            "smaller_bolt_to_hole/retreat"
+          ],
+          [
+            726,
+            "smaller_bolt_to_hole/finished"
+          ],
+          [
+            732,
+            "nut_to_pocket/observe"
+          ],
+          [
+            804,
+            "nut_to_pocket/failed"
+          ],
+          [
+            812,
+            "await_score"
+          ]
+        ],
+        "first_contact": {
+          "small_bolt": 120
+        },
+        "pinch_steps": {
+          "small_bolt": 460
+        },
+        "stop": null,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "decoys_clear": true,
+        "final": {
+          "goals": {
+            "small_bolt": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.00077,
+              "quality": 0.6894
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.24828,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "load_s": 0.0006,
+        "in_process_act_s": 0.4115
+      },
+      "candidate": {
+        "score": 7.5,
+        "success": false,
+        "steps": 1200,
+        "applied_sha256": "83165c55c62be2f48c5264ffd8d4e06555326ac682a5b14800a2227f2e1725f9",
+        "reason": null,
+        "selected": [],
+        "stages": [
+          [
+            0,
+            "smaller_bolt_to_hole/approach"
+          ],
+          [
+            84,
+            "smaller_bolt_to_hole/descend"
+          ],
+          [
+            108,
+            "smaller_bolt_to_hole/close"
+          ],
+          [
+            138,
+            "smaller_bolt_to_hole/lift"
+          ],
+          [
+            168,
+            "smaller_bolt_to_hole/carry_out"
+          ],
+          [
+            192,
+            "smaller_bolt_to_hole/lay_flat"
+          ],
+          [
+            288,
+            "smaller_bolt_to_hole/drop"
+          ],
+          [
+            312,
+            "smaller_bolt_to_hole/reobserve"
+          ],
+          [
+            354,
+            "smaller_bolt_to_hole/approach"
+          ],
+          [
+            366,
+            "smaller_bolt_to_hole/descend"
+          ],
+          [
+            390,
+            "smaller_bolt_to_hole/close"
+          ],
+          [
+            420,
+            "smaller_bolt_to_hole/lift"
+          ],
+          [
+            450,
+            "smaller_bolt_to_hole/orient"
+          ],
+          [
+            546,
+            "smaller_bolt_to_hole/pivot"
+          ],
+          [
+            636,
+            "smaller_bolt_to_hole/align"
+          ],
+          [
+            660,
+            "smaller_bolt_to_hole/insert"
+          ],
+          [
+            678,
+            "smaller_bolt_to_hole/open"
+          ],
+          [
+            708,
+            "smaller_bolt_to_hole/retreat"
+          ],
+          [
+            726,
+            "smaller_bolt_to_hole/finished"
+          ],
+          [
+            732,
+            "nut_to_pocket/observe"
+          ],
+          [
+            804,
+            "nut_to_pocket/failed"
+          ],
+          [
+            812,
+            "await_score"
+          ]
+        ],
+        "first_contact": {
+          "small_bolt": 120
+        },
+        "pinch_steps": {
+          "small_bolt": 460
+        },
+        "stop": null,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "decoys_clear": true,
+        "final": {
+          "goals": {
+            "small_bolt": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.00077,
+              "quality": 0.6894
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.24828,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "load_s": 0.0007,
+        "in_process_act_s": 0.4388
+      }
+    },
+    "near-flat/stock_m24": {
+      "seed": 8625100,
+      "room": "office",
+      "instruction": "Put the nut nearer the tray in the tray.",
+      "reset_state": "9de891fe75f1dbb9f439ab6ebd51d412ad824146375d973637b5551b50f25ac2",
+      "reset_wire": {
+        "images": "5c7afe69040cfd41bc8a204a2e14efe067e74419d5aac6e83b5c36b642c45096",
+        "goal": "9cd523301f72e9e1ed02262c8c2ee976fbdafa5d717b3b80a6dddc37f701b040",
+        "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661"
+      },
+      "applied_actions_equal": false,
+      "baseline": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "reason": "unrecognised_instruction",
+        "selected": [],
+        "stages": [
+          [
+            0,
+            "hold"
+          ]
+        ],
+        "first_contact": {},
+        "pinch_steps": {},
+        "stop": null,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "decoys_clear": true,
+        "final": {
+          "goals": {
+            "target": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.32923,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "load_s": 0.0007,
+        "in_process_act_s": 0.0053
+      },
+      "candidate": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "applied_sha256": "f31e7ec6f31b76abe60245044221985a3df788018feec944e62974e994c6d067",
+        "reason": null,
+        "selected": [
+          {
+            "kind": "nut",
+            "seat": "tray",
+            "source_xy": [
+              0.79536,
+              -0.24779
+            ],
+            "target_xy": [
+              0.58563,
+              0.11166
+            ],
+            "pose": "on_edge",
+            "size": 24,
+            "nearest": "target",
+            "source_error_mm": 5.88,
+            "seat_error_mm": 5.37
+          }
+        ],
+        "stages": [
+          [
+            0,
+            "nut_to_tray/observe"
+          ],
+          [
+            48,
+            "nut_to_tray/push_approach"
+          ],
+          [
+            80,
+            "nut_to_tray/push_down"
+          ],
+          [
+            104,
+            "nut_to_tray/push_across"
+          ],
+          [
+            128,
+            "nut_to_tray/push_up"
+          ],
+          [
+            160,
+            "nut_to_tray/reobserve"
+          ],
+          [
+            184,
+            "nut_to_tray/push_approach"
+          ],
+          [
+            224,
+            "nut_to_tray/push_down"
+          ],
+          [
+            248,
+            "nut_to_tray/push_across"
+          ],
+          [
+            272,
+            "nut_to_tray/push_up"
+          ],
+          [
+            304,
+            "nut_to_tray/reobserve"
+          ],
+          [
+            328,
+            "nut_to_tray/failed"
+          ],
+          [
+            336,
+            "await_score"
+          ]
+        ],
+        "first_contact": {},
+        "pinch_steps": {},
+        "stop": null,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "decoys_clear": true,
+        "final": {
+          "goals": {
+            "target": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.32923,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "load_s": 0.0007,
+        "in_process_act_s": 0.1944
+      },
+      "physics": {
+        "initial_state": "9de891fe75f1dbb9f439ab6ebd51d412ad824146375d973637b5551b50f25ac2",
+        "start": {
+          "target": {
+            "xyz_m": [
+              0.8002560586938965,
+              -0.24453882543940728,
+              0.010688828037630618
+            ],
+            "axis_z": [
+              3.3203636815186708e-06,
+              -1.248889270220096e-06,
+              0.9999999999937069
+            ]
+          },
+          "comparison": {
+            "xyz_m": [
+              0.6261027867787974,
+              -0.412565873274564,
+              0.012738611961393302
+            ],
+            "axis_z": [
+              1.1234085080591104e-07,
+              -1.2757988701536025e-07,
+              0.9999999999999849
+            ]
+          },
+          "ring": {
+            "xyz_m": [
+              0.5003024557278036,
+              -0.4881956874136289,
+              0.0024959047705094277
+            ],
+            "axis_z": [
+              9.072807361739599e-08,
+              1.7038042470009782e-07,
+              0.9999999999999823
+            ]
+          }
+        },
+        "target_distance_m": 0.4122675056951618,
+        "comparison_distance_m": 0.5243625266101165,
+        "distance_margin_m": 0.11209502091495471,
+        "fixture_pose": [
+          0.5957531326627885,
+          0.03727405424262165,
+          -1.5046732994256709
+        ],
+        "across_flats_mm": 36.00000000000001,
+        "thickness_mm": 21.5,
+        "visual_bore_mm": 24.0,
+        "mass_g": 10.637324445407968,
+        "inertia_kg_m2": [
+          2.5736582523537186e-06,
+          1.6893945634611118e-06,
+          1.6893786079735787e-06
+        ],
+        "collider": "single active exterior mesh convex hull, bore filled for contact",
+        "collider_friction": [
+          1.2,
+          0.04,
+          0.001
+        ],
+        "conservative_tray_clearance_mm": 26.715390309173472,
+        "drop_height_mm": 25,
+        "drop_steps_to_hold": 7,
+        "drop_terminal_pose": {
+          "xyz_m": [
+            0.5908966198279998,
+            0.11061342496114267,
+            0.014722699455398393
+          ],
+          "axis_z": [
+            -1.2545903841726269e-06,
+            -8.421978936313945e-07,
+            0.9999999999988596
+          ]
+        }
+      }
+    },
+    "near-flat/nut_shallow_chamfer": {
+      "seed": 8625100,
+      "room": "office",
+      "instruction": "Put the nut nearer the tray in the tray.",
+      "reset_state": "15a01836c6307ba484b5386a45d9300de59fa71c70dfbac4e1eaff3c1fed4ebf",
+      "reset_wire": {
+        "images": "d3c9b182d11c6dfa410a682187ca82ed5a9dcaff1991e980d578766d0575ba0d",
+        "goal": "c0c1f851a90b330e672b716ed23d89e9599311ebb8ce75338ab56e45f0497eec",
+        "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661"
+      },
+      "applied_actions_equal": false,
+      "baseline": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "reason": "unrecognised_instruction",
+        "selected": [],
+        "stages": [
+          [
+            0,
+            "hold"
+          ]
+        ],
+        "first_contact": {},
+        "pinch_steps": {},
+        "stop": null,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "decoys_clear": true,
+        "final": {
+          "goals": {
+            "target": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.32929,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "load_s": 0.0007,
+        "in_process_act_s": 0.0015
+      },
+      "candidate": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "applied_sha256": "37bd5b2501292370bd75270840b29d8b5bf612d6bb2a532846e605f85942382f",
+        "reason": null,
+        "selected": [
+          {
+            "kind": "nut",
+            "seat": "tray",
+            "source_xy": [
+              0.80063,
+              -0.24738
+            ],
+            "target_xy": [
+              0.58563,
+              0.11166
+            ],
+            "pose": "on_edge",
+            "size": 24,
+            "nearest": "target",
+            "source_error_mm": 2.74,
+            "seat_error_mm": 5.37
+          }
+        ],
+        "stages": [
+          [
+            0,
+            "nut_to_tray/observe"
+          ],
+          [
+            48,
+            "nut_to_tray/push_approach"
+          ],
+          [
+            80,
+            "nut_to_tray/push_down"
+          ],
+          [
+            104,
+            "nut_to_tray/push_across"
+          ],
+          [
+            128,
+            "nut_to_tray/push_up"
+          ],
+          [
+            160,
+            "nut_to_tray/reobserve"
+          ],
+          [
+            184,
+            "nut_to_tray/push_approach"
+          ],
+          [
+            224,
+            "nut_to_tray/push_down"
+          ],
+          [
+            248,
+            "nut_to_tray/push_across"
+          ],
+          [
+            272,
+            "nut_to_tray/push_up"
+          ],
+          [
+            304,
+            "nut_to_tray/reobserve"
+          ],
+          [
+            328,
+            "nut_to_tray/failed"
+          ],
+          [
+            336,
+            "await_score"
+          ]
+        ],
+        "first_contact": {},
+        "pinch_steps": {},
+        "stop": null,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "decoys_clear": true,
+        "final": {
+          "goals": {
+            "target": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.32929,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "load_s": 0.0008,
+        "in_process_act_s": 0.1622
+      },
+      "physics": {
+        "initial_state": "15a01836c6307ba484b5386a45d9300de59fa71c70dfbac4e1eaff3c1fed4ebf",
+        "start": {
+          "target": {
+            "xyz_m": [
+              0.8001912801046337,
+              -0.24467592277062583,
+              0.00938751370448206
+            ],
+            "axis_z": [
+              -0.0005612472424216231,
+              -0.001353978291093441,
+              0.9999989258715838
+            ]
+          },
+          "comparison": {
+            "xyz_m": [
+              0.6261027867787974,
+              -0.412565873274564,
+              0.012738611961393302
+            ],
+            "axis_z": [
+              1.1234085080591104e-07,
+              -1.2757988701536025e-07,
+              0.9999999999999849
+            ]
+          },
+          "ring": {
+            "xyz_m": [
+              0.5003024557278036,
+              -0.4881956874136289,
+              0.0024959047705094277
+            ],
+            "axis_z": [
+              9.072807361739599e-08,
+              1.7038042470009782e-07,
+              0.9999999999999823
+            ]
+          }
+        },
+        "target_distance_m": 0.41235273259765415,
+        "comparison_distance_m": 0.5243625266101165,
+        "distance_margin_m": 0.11200979401246236,
+        "fixture_pose": [
+          0.5957531326627885,
+          0.03727405424262165,
+          -1.5046732994256709
+        ],
+        "across_flats_mm": 35.00040146160258,
+        "thickness_mm": 20.0,
+        "visual_bore_mm": 20.174176321828302,
+        "mass_g": 9.38650079088101,
+        "inertia_kg_m2": [
+          2.146009196993931e-06,
+          1.3821250272390432e-06,
+          1.3820850368427792e-06
+        ],
+        "collider": "single active exterior mesh convex hull, bore filled for contact",
+        "collider_friction": [
+          1.2,
+          0.04,
+          0.001
+        ],
+        "conservative_tray_clearance_mm": 27.29250879439878,
+        "drop_height_mm": 25,
+        "drop_steps_to_hold": 7,
+        "drop_terminal_pose": {
+          "xyz_m": [
+            0.590740848213443,
+            0.11046290587925357,
+            0.013868295576478111
+          ],
+          "axis_z": [
+            -2.43082459536354e-05,
+            -0.0012266197379696012,
+            0.9999992474062809
+          ]
+        }
+      }
+    },
+    "near-flat/nut_deep_chamfer": {
+      "seed": 8625100,
+      "room": "office",
+      "instruction": "Put the nut nearer the tray in the tray.",
+      "reset_state": "b15e11af1e1a63f69a41feca82932700c234240249bc915911ba36702b0f4dfb",
+      "reset_wire": {
+        "images": "2f8d329def3a9f19a65bee5ddd678a7e92ab8312a90560fa16d64473a845b3b3",
+        "goal": "f9f80c62096762d4873ad79c96e25455529c17eefbd62e752982d5069b3b66dc",
+        "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661"
+      },
+      "applied_actions_equal": false,
+      "baseline": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "reason": "unrecognised_instruction",
+        "selected": [],
+        "stages": [
+          [
+            0,
+            "hold"
+          ]
+        ],
+        "first_contact": {},
+        "pinch_steps": {},
+        "stop": null,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "decoys_clear": true,
+        "final": {
+          "goals": {
+            "target": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.32922,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "load_s": 0.0007,
+        "in_process_act_s": 0.0014
+      },
+      "candidate": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "applied_sha256": "d224715048d9dd84bdfde69a1cdefcf506b64e90ea41e6c4aa29996a54223375",
+        "reason": null,
+        "selected": [
+          {
+            "kind": "nut",
+            "seat": "tray",
+            "source_xy": [
+              0.79536,
+              -0.24779
+            ],
+            "target_xy": [
+              0.58563,
+              0.11166
+            ],
+            "pose": "on_edge",
+            "size": 24,
+            "nearest": "target",
+            "source_error_mm": 5.87,
+            "seat_error_mm": 5.37
+          }
+        ],
+        "stages": [
+          [
+            0,
+            "nut_to_tray/observe"
+          ],
+          [
+            48,
+            "nut_to_tray/push_approach"
+          ],
+          [
+            80,
+            "nut_to_tray/push_down"
+          ],
+          [
+            104,
+            "nut_to_tray/push_across"
+          ],
+          [
+            128,
+            "nut_to_tray/push_up"
+          ],
+          [
+            160,
+            "nut_to_tray/reobserve"
+          ],
+          [
+            184,
+            "nut_to_tray/push_approach"
+          ],
+          [
+            240,
+            "nut_to_tray/push_down"
+          ],
+          [
+            264,
+            "nut_to_tray/push_across"
+          ],
+          [
+            288,
+            "nut_to_tray/push_up"
+          ],
+          [
+            320,
+            "nut_to_tray/reobserve"
+          ],
+          [
+            344,
+            "nut_to_tray/failed"
+          ],
+          [
+            352,
+            "await_score"
+          ]
+        ],
+        "first_contact": {},
+        "pinch_steps": {},
+        "stop": null,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "decoys_clear": true,
+        "final": {
+          "goals": {
+            "target": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.32922,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "load_s": 0.0006,
+        "in_process_act_s": 0.1746
+      },
+      "physics": {
+        "initial_state": "b15e11af1e1a63f69a41feca82932700c234240249bc915911ba36702b0f4dfb",
+        "start": {
+          "target": {
+            "xyz_m": [
+              0.8002509830252938,
+              -0.24453554911789815,
+              0.010434645106525805
+            ],
+            "axis_z": [
+              -0.0005331263614886048,
+              0.000340336035568756,
+              0.9999997999738123
+            ]
+          },
+          "comparison": {
+            "xyz_m": [
+              0.6261027867787974,
+              -0.412565873274564,
+              0.012738611961393302
+            ],
+            "axis_z": [
+              1.1234085080591104e-07,
+              -1.2757988701536025e-07,
+              0.9999999999999849
+            ]
+          },
+          "ring": {
+            "xyz_m": [
+              0.5003024557278036,
+              -0.4881956874136289,
+              0.0024959047705094277
+            ],
+            "axis_z": [
+              9.072807361739599e-08,
+              1.7038042470009782e-07,
+              0.9999999999999823
+            ]
+          }
+        },
+        "target_distance_m": 0.4122621057343202,
+        "comparison_distance_m": 0.5243625266101165,
+        "distance_margin_m": 0.1121004208757963,
+        "fixture_pose": [
+          0.5957531326627885,
+          0.03727405424262165,
+          -1.5046732994256709
+        ],
+        "across_flats_mm": 36.000412931934065,
+        "thickness_mm": 21.0,
+        "visual_bore_mm": 20.750581359594833,
+        "mass_g": 10.331647745262144,
+        "inertia_kg_m2": [
+          2.4978062092996028e-06,
+          1.6179362028170815e-06,
+          1.617893341300717e-06
+        ],
+        "collider": "single active exterior mesh convex hull, bore filled for contact",
+        "collider_friction": [
+          1.2,
+          0.04,
+          0.001
+        ],
+        "conservative_tray_clearance_mm": 26.71515190281018,
+        "drop_height_mm": 25,
+        "drop_steps_to_hold": 7,
+        "drop_terminal_pose": {
+          "xyz_m": [
+            0.5908990207704774,
+            0.11061507433514779,
+            0.014469224815573776
+          ],
+          "axis_z": [
+            0.00023811235312174,
+            0.0001623736601638248,
+            0.9999999584686512
+          ]
+        }
+      }
+    },
+    "near-flat/deep_gold_render": {
+      "seed": 8625100,
+      "room": "office",
+      "instruction": "Put the nut nearer the tray in the tray.",
+      "reset_state": "b15e11af1e1a63f69a41feca82932700c234240249bc915911ba36702b0f4dfb",
+      "reset_wire": {
+        "images": "a49589dbcf2b24c8976e9b7b6b369ba696a12205703b43435a5179eca4d7f071",
+        "goal": "99abbc63506fd23f91db81dc0594aa543fa93c7838cc840bfea26f244515fb46",
+        "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661"
+      },
+      "applied_actions_equal": true,
+      "baseline": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "reason": "unrecognised_instruction",
+        "selected": [],
+        "stages": [
+          [
+            0,
+            "hold"
+          ]
+        ],
+        "first_contact": {},
+        "pinch_steps": {},
+        "stop": null,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "decoys_clear": true,
+        "final": {
+          "goals": {
+            "target": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.32922,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "load_s": 0.0006,
+        "in_process_act_s": 0.0015
+      },
+      "candidate": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "reason": "tray occupancy unconfirmed",
+        "selected": [],
+        "stages": [
+          [
+            0,
+            "await_score"
+          ]
+        ],
+        "first_contact": {},
+        "pinch_steps": {},
+        "stop": null,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "decoys_clear": true,
+        "final": {
+          "goals": {
+            "target": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.32922,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "load_s": 0.0005,
+        "in_process_act_s": 0.0122
+      },
+      "physics": {
+        "initial_state": "b15e11af1e1a63f69a41feca82932700c234240249bc915911ba36702b0f4dfb",
+        "start": {
+          "target": {
+            "xyz_m": [
+              0.8002509830252938,
+              -0.24453554911789815,
+              0.010434645106525805
+            ],
+            "axis_z": [
+              -0.0005331263614886048,
+              0.000340336035568756,
+              0.9999997999738123
+            ]
+          },
+          "comparison": {
+            "xyz_m": [
+              0.6261027867787974,
+              -0.412565873274564,
+              0.012738611961393302
+            ],
+            "axis_z": [
+              1.1234085080591104e-07,
+              -1.2757988701536025e-07,
+              0.9999999999999849
+            ]
+          },
+          "ring": {
+            "xyz_m": [
+              0.5003024557278036,
+              -0.4881956874136289,
+              0.0024959047705094277
+            ],
+            "axis_z": [
+              9.072807361739599e-08,
+              1.7038042470009782e-07,
+              0.9999999999999823
+            ]
+          }
+        },
+        "target_distance_m": 0.4122621057343202,
+        "comparison_distance_m": 0.5243625266101165,
+        "distance_margin_m": 0.1121004208757963,
+        "fixture_pose": [
+          0.5957531326627885,
+          0.03727405424262165,
+          -1.5046732994256709
+        ],
+        "across_flats_mm": 36.000412931934065,
+        "thickness_mm": 21.0,
+        "visual_bore_mm": 20.750581359594833,
+        "mass_g": 10.331647745262144,
+        "inertia_kg_m2": [
+          2.4978062092996028e-06,
+          1.6179362028170815e-06,
+          1.617893341300717e-06
+        ],
+        "collider": "single active exterior mesh convex hull, bore filled for contact",
+        "collider_friction": [
+          1.2,
+          0.04,
+          0.001
+        ],
+        "conservative_tray_clearance_mm": 26.71515190281018,
+        "drop_height_mm": 25,
+        "drop_steps_to_hold": 7,
+        "drop_terminal_pose": {
+          "xyz_m": [
+            0.5908990207704774,
+            0.11061507433514779,
+            0.014469224815573776
+          ],
+          "axis_z": [
+            0.00023811235312174,
+            0.0001623736601638248,
+            0.9999999584686512
+          ]
+        }
+      }
+    },
+    "far-flat/stock_m24": {
+      "seed": 8625100,
+      "room": "office",
+      "instruction": "Place the nut farther from the tray into the tray.",
+      "reset_state": "280e5919dd90344713da26213161c4d1428846bd49a10ee0abab06ec7bb1d0d3",
+      "reset_wire": {
+        "images": "6445c265ca69c862529f09ec1f1c57a25a94128b99a035feabc16e55d8733ca7",
+        "goal": "a417a9841ea41911d32818c381952bb220c1e5b7c7191be45ea435f281b1afe4",
+        "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661"
+      },
+      "applied_actions_equal": false,
+      "baseline": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "reason": "unresolved nut",
+        "selected": [],
+        "stages": [
+          [
+            0,
+            "hold"
+          ]
+        ],
+        "first_contact": {},
+        "pinch_steps": {},
+        "stop": null,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "decoys_clear": true,
+        "final": {
+          "goals": {
+            "target": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.4688,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "load_s": 0.0006,
+        "in_process_act_s": 0.0209
+      },
+      "candidate": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "applied_sha256": "feb8e3030b974ed7fa7dac8e4be28604a970c25b01f96f3d8b55bd7711b02db0",
+        "reason": null,
+        "selected": [
+          {
+            "kind": "nut",
+            "seat": "tray",
+            "source_xy": [
+              0.6237,
+              -0.40796
+            ],
+            "target_xy": [
+              0.58563,
+              0.11166
+            ],
+            "pose": "on_edge",
+            "size": 24,
+            "nearest": "target",
+            "source_error_mm": 3.76,
+            "seat_error_mm": 5.37
+          }
+        ],
+        "stages": [
+          [
+            0,
+            "nut_to_tray/observe"
+          ],
+          [
+            40,
+            "nut_to_tray/push_approach"
+          ],
+          [
+            96,
+            "nut_to_tray/push_down"
+          ],
+          [
+            120,
+            "nut_to_tray/push_across"
+          ],
+          [
+            144,
+            "nut_to_tray/push_up"
+          ],
+          [
+            176,
+            "nut_to_tray/reobserve"
+          ],
+          [
+            200,
+            "nut_to_tray/push_approach"
+          ],
+          [
+            232,
+            "nut_to_tray/push_down"
+          ],
+          [
+            256,
+            "nut_to_tray/push_across"
+          ],
+          [
+            280,
+            "nut_to_tray/push_up"
+          ],
+          [
+            312,
+            "nut_to_tray/reobserve"
+          ],
+          [
+            336,
+            "nut_to_tray/failed"
+          ],
+          [
+            344,
+            "await_score"
+          ]
+        ],
+        "first_contact": {},
+        "pinch_steps": {},
+        "stop": null,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "decoys_clear": true,
+        "final": {
+          "goals": {
+            "target": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.4688,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "load_s": 0.0006,
+        "in_process_act_s": 0.1691
+      },
+      "physics": {
+        "initial_state": "280e5919dd90344713da26213161c4d1428846bd49a10ee0abab06ec7bb1d0d3",
+        "start": {
+          "target": {
+            "xyz_m": [
+              0.6252560586938964,
+              -0.4045388254394074,
+              0.010688828037630617
+            ],
+            "axis_z": [
+              3.3203636814980955e-06,
+              -1.2488892701952952e-06,
+              0.9999999999937068
+            ]
+          },
+          "comparison": {
+            "xyz_m": [
+              0.8011027867787975,
+              -0.2525658732745614,
+              0.0127386119613933
+            ],
+            "axis_z": [
+              1.1234085082794759e-07,
+              -1.2757988672394823e-07,
+              0.9999999999999847
+            ]
+          },
+          "ring": {
+            "xyz_m": [
+              0.5003024557278036,
+              -0.4881956874136289,
+              0.0024959047705094277
+            ],
+            "axis_z": [
+              9.072807361739599e-08,
+              1.7038042470009782e-07,
+              0.9999999999999823
+            ]
+          }
+        },
+        "target_distance_m": 0.5162968323069755,
+        "comparison_distance_m": 0.41962582861080133,
+        "distance_margin_m": 0.09667100369617421,
+        "fixture_pose": [
+          0.5957531326627885,
+          0.03727405424262165,
+          -1.5046732994256709
+        ],
+        "across_flats_mm": 36.00000000000001,
+        "thickness_mm": 21.5,
+        "visual_bore_mm": 24.0,
+        "mass_g": 10.637324445407968,
+        "inertia_kg_m2": [
+          2.5736582523537186e-06,
+          1.6893945634611118e-06,
+          1.6893786079735787e-06
+        ],
+        "collider": "single active exterior mesh convex hull, bore filled for contact",
+        "collider_friction": [
+          1.2,
+          0.04,
+          0.001
+        ],
+        "conservative_tray_clearance_mm": 26.715390309173472,
+        "drop_height_mm": 25,
+        "drop_steps_to_hold": 7,
+        "drop_terminal_pose": {
+          "xyz_m": [
+            0.5908966198279998,
+            0.11061342496114267,
+            0.014722699455398393
+          ],
+          "axis_z": [
+            -1.2545903841726269e-06,
+            -8.421978936313945e-07,
+            0.9999999999988596
+          ]
+        }
+      }
+    },
+    "far-flat/nut_shallow_chamfer": {
+      "seed": 8625100,
+      "room": "office",
+      "instruction": "Place the nut farther from the tray into the tray.",
+      "reset_state": "23d3d64eb2d349653a4a4d5e40aa37f3f39018e3a37421bdca77a130cc4091a7",
+      "reset_wire": {
+        "images": "8abc505b0b3f1f5c02d9ba3446cfbddf5edf2f877e897e01eedf467ab4a665f0",
+        "goal": "8f3637892e57a57a31150fefa3bd93de8809afa256b114baadcd83b726215d22",
+        "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661"
+      },
+      "applied_actions_equal": false,
+      "baseline": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "reason": "unresolved nut",
+        "selected": [],
+        "stages": [
+          [
+            0,
+            "hold"
+          ]
+        ],
+        "first_contact": {},
+        "pinch_steps": {},
+        "stop": null,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "decoys_clear": true,
+        "final": {
+          "goals": {
+            "target": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.46882,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "load_s": 0.0006,
+        "in_process_act_s": 0.0197
+      },
+      "candidate": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "applied_sha256": "33efa9d4d2bdba69f01cd605366b91a16372645f30bdaf629cfb94a385c872e0",
+        "reason": null,
+        "selected": [
+          {
+            "kind": "nut",
+            "seat": "tray",
+            "source_xy": [
+              0.62534,
+              -0.40715
+            ],
+            "target_xy": [
+              0.58563,
+              0.11166
+            ],
+            "pose": "on_edge",
+            "size": 24,
+            "nearest": "target",
+            "source_error_mm": 2.48,
+            "seat_error_mm": 5.37
+          }
+        ],
+        "stages": [
+          [
+            0,
+            "nut_to_tray/observe"
+          ],
+          [
+            40,
+            "nut_to_tray/push_approach"
+          ],
+          [
+            72,
+            "nut_to_tray/push_down"
+          ],
+          [
+            96,
+            "nut_to_tray/push_across"
+          ],
+          [
+            120,
+            "nut_to_tray/push_up"
+          ],
+          [
+            152,
+            "nut_to_tray/reobserve"
+          ],
+          [
+            176,
+            "nut_to_tray/push_approach"
+          ],
+          [
+            208,
+            "nut_to_tray/push_down"
+          ],
+          [
+            232,
+            "nut_to_tray/push_across"
+          ],
+          [
+            256,
+            "nut_to_tray/push_up"
+          ],
+          [
+            288,
+            "nut_to_tray/reobserve"
+          ],
+          [
+            312,
+            "nut_to_tray/failed"
+          ],
+          [
+            320,
+            "await_score"
+          ]
+        ],
+        "first_contact": {},
+        "pinch_steps": {},
+        "stop": null,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "decoys_clear": true,
+        "final": {
+          "goals": {
+            "target": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.46882,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "load_s": 0.0006,
+        "in_process_act_s": 0.1569
+      },
+      "physics": {
+        "initial_state": "23d3d64eb2d349653a4a4d5e40aa37f3f39018e3a37421bdca77a130cc4091a7",
+        "start": {
+          "target": {
+            "xyz_m": [
+              0.6251912801046337,
+              -0.40467592277062575,
+              0.009387513704482051
+            ],
+            "axis_z": [
+              -0.0005612472424215995,
+              -0.0013539782910934055,
+              0.9999989258715836
+            ]
+          },
+          "comparison": {
+            "xyz_m": [
+              0.8011027867787975,
+              -0.2525658732745614,
+              0.0127386119613933
+            ],
+            "axis_z": [
+              1.1234085082794759e-07,
+              -1.2757988672394823e-07,
+              0.9999999999999847
+            ]
+          },
+          "ring": {
+            "xyz_m": [
+              0.5003024557278036,
+              -0.4881956874136289,
+              0.0024959047705094277
+            ],
+            "axis_z": [
+              9.072807361739599e-08,
+              1.7038042470009782e-07,
+              0.9999999999999823
+            ]
+          }
+        },
+        "target_distance_m": 0.5164293199762106,
+        "comparison_distance_m": 0.41962582861080133,
+        "distance_margin_m": 0.09680349136540922,
+        "fixture_pose": [
+          0.5957531326627885,
+          0.03727405424262165,
+          -1.5046732994256709
+        ],
+        "across_flats_mm": 35.00040146160258,
+        "thickness_mm": 20.0,
+        "visual_bore_mm": 20.174176321828302,
+        "mass_g": 9.38650079088101,
+        "inertia_kg_m2": [
+          2.146009196993931e-06,
+          1.3821250272390432e-06,
+          1.3820850368427792e-06
+        ],
+        "collider": "single active exterior mesh convex hull, bore filled for contact",
+        "collider_friction": [
+          1.2,
+          0.04,
+          0.001
+        ],
+        "conservative_tray_clearance_mm": 27.29250879439878,
+        "drop_height_mm": 25,
+        "drop_steps_to_hold": 7,
+        "drop_terminal_pose": {
+          "xyz_m": [
+            0.590740848213443,
+            0.11046290587925357,
+            0.013868295576478111
+          ],
+          "axis_z": [
+            -2.43082459536354e-05,
+            -0.0012266197379696012,
+            0.9999992474062809
+          ]
+        }
+      }
+    },
+    "far-flat/nut_deep_chamfer": {
+      "seed": 8625100,
+      "room": "office",
+      "instruction": "Place the nut farther from the tray into the tray.",
+      "reset_state": "8d61b71728ec8e72381695670f927f96664caf40696d51646946661abb382ce6",
+      "reset_wire": {
+        "images": "4ce58e2b077167128c6d1706188766a2a34728dd5ca086ddab767a174e7f5cbc",
+        "goal": "7c6841ecdf4915e21dbfa476f5220f8812dfe5622095285b5ecd7c5df53a82a9",
+        "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661"
+      },
+      "applied_actions_equal": false,
+      "baseline": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "reason": "unresolved nut",
+        "selected": [],
+        "stages": [
+          [
+            0,
+            "hold"
+          ]
+        ],
+        "first_contact": {},
+        "pinch_steps": {},
+        "stop": null,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "decoys_clear": true,
+        "final": {
+          "goals": {
+            "target": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.46879,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "load_s": 0.0006,
+        "in_process_act_s": 0.0199
+      },
+      "candidate": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "applied_sha256": "905ed5f0e6a5b239aae31f25ec1bba72e91fc149e8e50134e5e4dd219f032ff2",
+        "reason": null,
+        "selected": [
+          {
+            "kind": "nut",
+            "seat": "tray",
+            "source_xy": [
+              0.62415,
+              -0.40711
+            ],
+            "target_xy": [
+              0.58563,
+              0.11166
+            ],
+            "pose": "on_edge",
+            "size": 24,
+            "nearest": "target",
+            "source_error_mm": 2.8,
+            "seat_error_mm": 5.37
+          }
+        ],
+        "stages": [
+          [
+            0,
+            "nut_to_tray/observe"
+          ],
+          [
+            40,
+            "nut_to_tray/push_approach"
+          ],
+          [
+            96,
+            "nut_to_tray/push_down"
+          ],
+          [
+            120,
+            "nut_to_tray/push_across"
+          ],
+          [
+            144,
+            "nut_to_tray/push_up"
+          ],
+          [
+            176,
+            "nut_to_tray/reobserve"
+          ],
+          [
+            200,
+            "nut_to_tray/push_approach"
+          ],
+          [
+            240,
+            "nut_to_tray/push_down"
+          ],
+          [
+            264,
+            "nut_to_tray/push_across"
+          ],
+          [
+            288,
+            "nut_to_tray/push_up"
+          ],
+          [
+            320,
+            "nut_to_tray/reobserve"
+          ],
+          [
+            344,
+            "nut_to_tray/failed"
+          ],
+          [
+            352,
+            "await_score"
+          ]
+        ],
+        "first_contact": {},
+        "pinch_steps": {},
+        "stop": null,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "decoys_clear": true,
+        "final": {
+          "goals": {
+            "target": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.46879,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "load_s": 0.0006,
+        "in_process_act_s": 0.1598
+      },
+      "physics": {
+        "initial_state": "8d61b71728ec8e72381695670f927f96664caf40696d51646946661abb382ce6",
+        "start": {
+          "target": {
+            "xyz_m": [
+              0.6252509830252938,
+              -0.40453554911789824,
+              0.010434645106525805
+            ],
+            "axis_z": [
+              -0.0005331263614886054,
+              0.0003403360355687596,
+              0.9999997999738123
+            ]
+          },
+          "comparison": {
+            "xyz_m": [
+              0.8011027867787975,
+              -0.2525658732745614,
+              0.0127386119613933
+            ],
+            "axis_z": [
+              1.1234085082794759e-07,
+              -1.2757988672394823e-07,
+              0.9999999999999847
+            ]
+          },
+          "ring": {
+            "xyz_m": [
+              0.5003024557278036,
+              -0.4881956874136289,
+              0.0024959047705094277
+            ],
+            "axis_z": [
+              9.072807361739599e-08,
+              1.7038042470009782e-07,
+              0.9999999999999823
+            ]
+          }
+        },
+        "target_distance_m": 0.5162932254869619,
+        "comparison_distance_m": 0.41962582861080133,
+        "distance_margin_m": 0.09666739687616055,
+        "fixture_pose": [
+          0.5957531326627885,
+          0.03727405424262165,
+          -1.5046732994256709
+        ],
+        "across_flats_mm": 36.000412931934065,
+        "thickness_mm": 21.0,
+        "visual_bore_mm": 20.750581359594833,
+        "mass_g": 10.331647745262144,
+        "inertia_kg_m2": [
+          2.4978062092996028e-06,
+          1.6179362028170815e-06,
+          1.617893341300717e-06
+        ],
+        "collider": "single active exterior mesh convex hull, bore filled for contact",
+        "collider_friction": [
+          1.2,
+          0.04,
+          0.001
+        ],
+        "conservative_tray_clearance_mm": 26.71515190281018,
+        "drop_height_mm": 25,
+        "drop_steps_to_hold": 7,
+        "drop_terminal_pose": {
+          "xyz_m": [
+            0.5908990207704774,
+            0.11061507433514779,
+            0.014469224815573776
+          ],
+          "axis_z": [
+            0.00023811235312174,
+            0.0001623736601638248,
+            0.9999999584686512
+          ]
+        }
+      }
+    },
+    "far-flat/deep_gold_render": {
+      "seed": 8625100,
+      "room": "office",
+      "instruction": "Place the nut farther from the tray into the tray.",
+      "reset_state": "8d61b71728ec8e72381695670f927f96664caf40696d51646946661abb382ce6",
+      "reset_wire": {
+        "images": "6d1ff50d4e1f6567d89b7e6814caaf7a5ba65c5ab0153e70b1693a78c0f08f04",
+        "goal": "46d27543362bcfd18598fecb4264850519331ef7fef8ce4a5e86e5f0338ea58b",
+        "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661"
+      },
+      "applied_actions_equal": true,
+      "baseline": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "reason": "unresolved nut",
+        "selected": [],
+        "stages": [
+          [
+            0,
+            "hold"
+          ]
+        ],
+        "first_contact": {},
+        "pinch_steps": {},
+        "stop": null,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "decoys_clear": true,
+        "final": {
+          "goals": {
+            "target": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.46879,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "load_s": 0.0006,
+        "in_process_act_s": 0.0186
+      },
+      "candidate": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "reason": "tray occupancy unconfirmed",
+        "selected": [],
+        "stages": [
+          [
+            0,
+            "await_score"
+          ]
+        ],
+        "first_contact": {},
+        "pinch_steps": {},
+        "stop": null,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "decoys_clear": true,
+        "final": {
+          "goals": {
+            "target": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.46879,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "load_s": 0.0007,
+        "in_process_act_s": 0.0092
+      },
+      "physics": {
+        "initial_state": "8d61b71728ec8e72381695670f927f96664caf40696d51646946661abb382ce6",
+        "start": {
+          "target": {
+            "xyz_m": [
+              0.6252509830252938,
+              -0.40453554911789824,
+              0.010434645106525805
+            ],
+            "axis_z": [
+              -0.0005331263614886054,
+              0.0003403360355687596,
+              0.9999997999738123
+            ]
+          },
+          "comparison": {
+            "xyz_m": [
+              0.8011027867787975,
+              -0.2525658732745614,
+              0.0127386119613933
+            ],
+            "axis_z": [
+              1.1234085082794759e-07,
+              -1.2757988672394823e-07,
+              0.9999999999999847
+            ]
+          },
+          "ring": {
+            "xyz_m": [
+              0.5003024557278036,
+              -0.4881956874136289,
+              0.0024959047705094277
+            ],
+            "axis_z": [
+              9.072807361739599e-08,
+              1.7038042470009782e-07,
+              0.9999999999999823
+            ]
+          }
+        },
+        "target_distance_m": 0.5162932254869619,
+        "comparison_distance_m": 0.41962582861080133,
+        "distance_margin_m": 0.09666739687616055,
+        "fixture_pose": [
+          0.5957531326627885,
+          0.03727405424262165,
+          -1.5046732994256709
+        ],
+        "across_flats_mm": 36.000412931934065,
+        "thickness_mm": 21.0,
+        "visual_bore_mm": 20.750581359594833,
+        "mass_g": 10.331647745262144,
+        "inertia_kg_m2": [
+          2.4978062092996028e-06,
+          1.6179362028170815e-06,
+          1.617893341300717e-06
+        ],
+        "collider": "single active exterior mesh convex hull, bore filled for contact",
+        "collider_friction": [
+          1.2,
+          0.04,
+          0.001
+        ],
+        "conservative_tray_clearance_mm": 26.71515190281018,
+        "drop_height_mm": 25,
+        "drop_steps_to_hold": 7,
+        "drop_terminal_pose": {
+          "xyz_m": [
+            0.5908990207704774,
+            0.11061507433514779,
+            0.014469224815573776
+          ],
+          "axis_z": [
+            0.00023811235312174,
+            0.0001623736601638248,
+            0.9999999584686512
+          ]
+        }
+      }
+    },
+    "near-edge/stock_m24": {
+      "seed": 8625100,
+      "room": "office",
+      "instruction": "Put the nut nearer the tray in the tray.",
+      "reset_state": "fdd8fad68588e363bddc1a5f51ce0bcee32ee270896c0b403b87c10360545b30",
+      "reset_wire": {
+        "images": "af633cf93383ce4fc925ffb8450eda353dea1747c8e626a0fa66b3d0c5b8da07",
+        "goal": "9cd523301f72e9e1ed02262c8c2ee976fbdafa5d717b3b80a6dddc37f701b040",
+        "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661"
+      },
+      "applied_actions_equal": true,
+      "baseline": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "reason": "unrecognised_instruction",
+        "selected": [],
+        "stages": [
+          [
+            0,
+            "hold"
+          ]
+        ],
+        "first_contact": {},
+        "pinch_steps": {},
+        "stop": null,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "decoys_clear": true,
+        "final": {
+          "goals": {
+            "target": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.32925,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "load_s": 0.0006,
+        "in_process_act_s": 0.0016
+      },
+      "candidate": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "reason": "comparison nut unobserved",
+        "selected": [],
+        "stages": [
+          [
+            0,
+            "await_score"
+          ]
+        ],
+        "first_contact": {},
+        "pinch_steps": {},
+        "stop": null,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "decoys_clear": true,
+        "final": {
+          "goals": {
+            "target": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.32925,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "load_s": 0.0007,
+        "in_process_act_s": 0.0284
+      },
+      "physics": {
+        "initial_state": "fdd8fad68588e363bddc1a5f51ce0bcee32ee270896c0b403b87c10360545b30",
+        "start": {
+          "target": {
+            "xyz_m": [
+              0.8002555650788256,
+              -0.24453824308785616,
+              0.01793882587721158
+            ],
+            "axis_z": [
+              0.7738118531408416,
+              0.6334155160230106,
+              -2.0282825419215555e-07
+            ]
+          },
+          "comparison": {
+            "xyz_m": [
+              0.6261027867787974,
+              -0.412565873274564,
+              0.012738611961393302
+            ],
+            "axis_z": [
+              1.1234085080591104e-07,
+              -1.2757988701536025e-07,
+              0.9999999999999849
+            ]
+          },
+          "ring": {
+            "xyz_m": [
+              0.5003024557278036,
+              -0.4881956874136289,
+              0.0024959047705094277
+            ],
+            "axis_z": [
+              9.072807361739599e-08,
+              1.7038042470009782e-07,
+              0.9999999999999823
+            ]
+          }
+        },
+        "target_distance_m": 0.4122667533525096,
+        "comparison_distance_m": 0.5243625266101165,
+        "distance_margin_m": 0.11209577325760689,
+        "fixture_pose": [
+          0.5957531326627885,
+          0.03727405424262165,
+          -1.5046732994256709
+        ],
+        "across_flats_mm": 36.00000000000001,
+        "thickness_mm": 21.5,
+        "visual_bore_mm": 24.0,
+        "mass_g": 10.637324445407968,
+        "inertia_kg_m2": [
+          2.5736582523537186e-06,
+          1.6893945634611118e-06,
+          1.6893786079735787e-06
+        ],
+        "collider": "single active exterior mesh convex hull, bore filled for contact",
+        "collider_friction": [
+          1.2,
+          0.04,
+          0.001
+        ],
+        "conservative_tray_clearance_mm": 26.715390309173472,
+        "drop_height_mm": 25,
+        "drop_steps_to_hold": 7,
+        "drop_terminal_pose": {
+          "xyz_m": [
+            0.5908966198279998,
+            0.11061342496114267,
+            0.014722699455398393
+          ],
+          "axis_z": [
+            -1.2545903841726269e-06,
+            -8.421978936313945e-07,
+            0.9999999999988596
+          ]
+        }
+      }
+    },
+    "near-edge/nut_shallow_chamfer": {
+      "seed": 8625100,
+      "room": "office",
+      "instruction": "Put the nut nearer the tray in the tray.",
+      "reset_state": "229a65344d11374b110129682b5832f30cff84894117c6514c4a13417f043f46",
+      "reset_wire": {
+        "images": "c5da49c145285d2c40a64d51437c8a7d7f84e28dc12c546e46cc232a93f6695e",
+        "goal": "c0c1f851a90b330e672b716ed23d89e9599311ebb8ce75338ab56e45f0497eec",
+        "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661"
+      },
+      "applied_actions_equal": true,
+      "baseline": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "reason": "unrecognised_instruction",
+        "selected": [],
+        "stages": [
+          [
+            0,
+            "hold"
+          ]
+        ],
+        "first_contact": {},
+        "pinch_steps": {},
+        "stop": null,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "decoys_clear": true,
+        "final": {
+          "goals": {
+            "target": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.32925,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "load_s": 0.0006,
+        "in_process_act_s": 0.0015
+      },
+      "candidate": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "reason": "comparison nut unobserved",
+        "selected": [],
+        "stages": [
+          [
+            0,
+            "await_score"
+          ]
+        ],
+        "first_contact": {},
+        "pinch_steps": {},
+        "stop": null,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "decoys_clear": true,
+        "final": {
+          "goals": {
+            "target": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.32925,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "load_s": 0.0006,
+        "in_process_act_s": 0.0259
+      },
+      "physics": {
+        "initial_state": "229a65344d11374b110129682b5832f30cff84894117c6514c4a13417f043f46",
+        "start": {
+          "target": {
+            "xyz_m": [
+              0.8002615870533016,
+              -0.24453291086013385,
+              0.01743788284983435
+            ],
+            "axis_z": [
+              0.7738118168500951,
+              0.6334155147619878,
+              -0.00024033718206761812
+            ]
+          },
+          "comparison": {
+            "xyz_m": [
+              0.6261027867787974,
+              -0.412565873274564,
+              0.012738611961393302
+            ],
+            "axis_z": [
+              1.1234085080591104e-07,
+              -1.2757988701536025e-07,
+              0.9999999999999849
+            ]
+          },
+          "ring": {
+            "xyz_m": [
+              0.5003024557278036,
+              -0.4881956874136289,
+              0.0024959047705094277
+            ],
+            "axis_z": [
+              9.072807361739599e-08,
+              1.7038042470009782e-07,
+              0.9999999999999823
+            ]
+          }
+        },
+        "target_distance_m": 0.41226521802549854,
+        "comparison_distance_m": 0.5243625266101165,
+        "distance_margin_m": 0.11209730858461797,
+        "fixture_pose": [
+          0.5957531326627885,
+          0.03727405424262165,
+          -1.5046732994256709
+        ],
+        "across_flats_mm": 35.00040146160258,
+        "thickness_mm": 20.0,
+        "visual_bore_mm": 20.174176321828302,
+        "mass_g": 9.38650079088101,
+        "inertia_kg_m2": [
+          2.146009196993931e-06,
+          1.3821250272390432e-06,
+          1.3820850368427792e-06
+        ],
+        "collider": "single active exterior mesh convex hull, bore filled for contact",
+        "collider_friction": [
+          1.2,
+          0.04,
+          0.001
+        ],
+        "conservative_tray_clearance_mm": 27.29250879439878,
+        "drop_height_mm": 25,
+        "drop_steps_to_hold": 7,
+        "drop_terminal_pose": {
+          "xyz_m": [
+            0.590740848213443,
+            0.11046290587925357,
+            0.013868295576478111
+          ],
+          "axis_z": [
+            -2.43082459536354e-05,
+            -0.0012266197379696012,
+            0.9999992474062809
+          ]
+        }
+      }
+    },
+    "near-edge/nut_deep_chamfer": {
+      "seed": 8625100,
+      "room": "office",
+      "instruction": "Put the nut nearer the tray in the tray.",
+      "reset_state": "15a441e46f57c974a683249616e62cab436d798495cb7f450bbfe6156fa6f44f",
+      "reset_wire": {
+        "images": "59ff6b0b1f3a38255b13d19852ac21ea71969ab58643d37cb29edecc7c132aad",
+        "goal": "f9f80c62096762d4873ad79c96e25455529c17eefbd62e752982d5069b3b66dc",
+        "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661"
+      },
+      "applied_actions_equal": true,
+      "baseline": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "reason": "unrecognised_instruction",
+        "selected": [],
+        "stages": [
+          [
+            0,
+            "hold"
+          ]
+        ],
+        "first_contact": {},
+        "pinch_steps": {},
+        "stop": null,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "decoys_clear": true,
+        "final": {
+          "goals": {
+            "target": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.32935,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "load_s": 0.0007,
+        "in_process_act_s": 0.0017
+      },
+      "candidate": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "reason": "comparison nut unobserved",
+        "selected": [],
+        "stages": [
+          [
+            0,
+            "await_score"
+          ]
+        ],
+        "first_contact": {},
+        "pinch_steps": {},
+        "stop": null,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "decoys_clear": true,
+        "final": {
+          "goals": {
+            "target": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.32935,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "load_s": 0.0006,
+        "in_process_act_s": 0.0272
+      },
+      "physics": {
+        "initial_state": "15a441e46f57c974a683249616e62cab436d798495cb7f450bbfe6156fa6f44f",
+        "start": {
+          "target": {
+            "xyz_m": [
+              0.8003403539301376,
+              -0.24457377896148091,
+              0.017919387430591367
+            ],
+            "axis_z": [
+              0.7738010879716419,
+              0.6334248432278048,
+              -0.002200962456282707
+            ]
+          },
+          "comparison": {
+            "xyz_m": [
+              0.6261027867787974,
+              -0.412565873274564,
+              0.012738611961393302
+            ],
+            "axis_z": [
+              1.1234085080591104e-07,
+              -1.2757988701536025e-07,
+              0.9999999999999849
+            ]
+          },
+          "ring": {
+            "xyz_m": [
+              0.5003024557278036,
+              -0.4881956874136289,
+              0.0024959047705094277
+            ],
+            "axis_z": [
+              9.072807361739599e-08,
+              1.7038042470009782e-07,
+              0.9999999999999823
+            ]
+          }
+        },
+        "target_distance_m": 0.41234042759467493,
+        "comparison_distance_m": 0.5243625266101165,
+        "distance_margin_m": 0.11202209901544158,
+        "fixture_pose": [
+          0.5957531326627885,
+          0.03727405424262165,
+          -1.5046732994256709
+        ],
+        "across_flats_mm": 36.000412931934065,
+        "thickness_mm": 21.0,
+        "visual_bore_mm": 20.750581359594833,
+        "mass_g": 10.331647745262144,
+        "inertia_kg_m2": [
+          2.4978062092996028e-06,
+          1.6179362028170815e-06,
+          1.617893341300717e-06
+        ],
+        "collider": "single active exterior mesh convex hull, bore filled for contact",
+        "collider_friction": [
+          1.2,
+          0.04,
+          0.001
+        ],
+        "conservative_tray_clearance_mm": 26.71515190281018,
+        "drop_height_mm": 25,
+        "drop_steps_to_hold": 7,
+        "drop_terminal_pose": {
+          "xyz_m": [
+            0.5908990207704774,
+            0.11061507433514779,
+            0.014469224815573776
+          ],
+          "axis_z": [
+            0.00023811235312174,
+            0.0001623736601638248,
+            0.9999999584686512
+          ]
+        }
+      }
+    },
+    "near-edge/deep_gold_render": {
+      "seed": 8625100,
+      "room": "office",
+      "instruction": "Put the nut nearer the tray in the tray.",
+      "reset_state": "15a441e46f57c974a683249616e62cab436d798495cb7f450bbfe6156fa6f44f",
+      "reset_wire": {
+        "images": "138deedb98dc6b8768b413307860f50e28ddfc0e02465d007b673461b4712d6c",
+        "goal": "99abbc63506fd23f91db81dc0594aa543fa93c7838cc840bfea26f244515fb46",
+        "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661"
+      },
+      "applied_actions_equal": true,
+      "baseline": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "reason": "unrecognised_instruction",
+        "selected": [],
+        "stages": [
+          [
+            0,
+            "hold"
+          ]
+        ],
+        "first_contact": {},
+        "pinch_steps": {},
+        "stop": null,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "decoys_clear": true,
+        "final": {
+          "goals": {
+            "target": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.32935,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "load_s": 0.0006,
+        "in_process_act_s": 0.0016
+      },
+      "candidate": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "reason": "tray occupancy unconfirmed",
+        "selected": [],
+        "stages": [
+          [
+            0,
+            "await_score"
+          ]
+        ],
+        "first_contact": {},
+        "pinch_steps": {},
+        "stop": null,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "decoys_clear": true,
+        "final": {
+          "goals": {
+            "target": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.32935,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "load_s": 0.0006,
+        "in_process_act_s": 0.0095
+      },
+      "physics": {
+        "initial_state": "15a441e46f57c974a683249616e62cab436d798495cb7f450bbfe6156fa6f44f",
+        "start": {
+          "target": {
+            "xyz_m": [
+              0.8003403539301376,
+              -0.24457377896148091,
+              0.017919387430591367
+            ],
+            "axis_z": [
+              0.7738010879716419,
+              0.6334248432278048,
+              -0.002200962456282707
+            ]
+          },
+          "comparison": {
+            "xyz_m": [
+              0.6261027867787974,
+              -0.412565873274564,
+              0.012738611961393302
+            ],
+            "axis_z": [
+              1.1234085080591104e-07,
+              -1.2757988701536025e-07,
+              0.9999999999999849
+            ]
+          },
+          "ring": {
+            "xyz_m": [
+              0.5003024557278036,
+              -0.4881956874136289,
+              0.0024959047705094277
+            ],
+            "axis_z": [
+              9.072807361739599e-08,
+              1.7038042470009782e-07,
+              0.9999999999999823
+            ]
+          }
+        },
+        "target_distance_m": 0.41234042759467493,
+        "comparison_distance_m": 0.5243625266101165,
+        "distance_margin_m": 0.11202209901544158,
+        "fixture_pose": [
+          0.5957531326627885,
+          0.03727405424262165,
+          -1.5046732994256709
+        ],
+        "across_flats_mm": 36.000412931934065,
+        "thickness_mm": 21.0,
+        "visual_bore_mm": 20.750581359594833,
+        "mass_g": 10.331647745262144,
+        "inertia_kg_m2": [
+          2.4978062092996028e-06,
+          1.6179362028170815e-06,
+          1.617893341300717e-06
+        ],
+        "collider": "single active exterior mesh convex hull, bore filled for contact",
+        "collider_friction": [
+          1.2,
+          0.04,
+          0.001
+        ],
+        "conservative_tray_clearance_mm": 26.71515190281018,
+        "drop_height_mm": 25,
+        "drop_steps_to_hold": 7,
+        "drop_terminal_pose": {
+          "xyz_m": [
+            0.5908990207704774,
+            0.11061507433514779,
+            0.014469224815573776
+          ],
+          "axis_z": [
+            0.00023811235312174,
+            0.0001623736601638248,
+            0.9999999584686512
+          ]
+        }
+      }
+    }
+  },
+  "diagnostic": {
+    "intervention": "clear initial side-view edge heading, keep normal wrist refinement",
+    "cases": {
+      "near-flat/stock_m24": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "applied_sha256": "f67814c535538367db9fc84b83552601b00f99104da3089b74c984fff18185c7",
+        "reason": null,
+        "selected": [
+          {
+            "kind": "nut",
+            "seat": "tray",
+            "source_xy": [
+              0.79536,
+              -0.24779
+            ],
+            "target_xy": [
+              0.58563,
+              0.11166
+            ],
+            "pose": "on_edge",
+            "size": 24,
+            "nearest": "target",
+            "source_error_mm": 5.88,
+            "seat_error_mm": 5.37
+          }
+        ],
+        "stages": [
+          [
+            0,
+            "nut_to_tray/observe"
+          ],
+          [
+            48,
+            "nut_to_tray/push_approach"
+          ],
+          [
+            88,
+            "nut_to_tray/push_down"
+          ],
+          [
+            112,
+            "nut_to_tray/push_across"
+          ],
+          [
+            136,
+            "nut_to_tray/push_up"
+          ],
+          [
+            168,
+            "nut_to_tray/reobserve"
+          ],
+          [
+            192,
+            "nut_to_tray/push_approach"
+          ],
+          [
+            240,
+            "nut_to_tray/push_down"
+          ],
+          [
+            264,
+            "nut_to_tray/push_across"
+          ],
+          [
+            288,
+            "nut_to_tray/push_up"
+          ],
+          [
+            320,
+            "nut_to_tray/reobserve"
+          ],
+          [
+            344,
+            "nut_to_tray/failed"
+          ],
+          [
+            352,
+            "await_score"
+          ]
+        ],
+        "first_contact": {},
+        "pinch_steps": {},
+        "stop": null,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "decoys_clear": true,
+        "final": {
+          "goals": {
+            "target": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.32923,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "load_s": 0.003,
+        "in_process_act_s": 0.2057
+      },
+      "near-flat/nut_shallow_chamfer": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "applied_sha256": "bacb9f67f81b09ad5807670fec0a691749a549f677e012d4f9961eec973b19a1",
+        "reason": null,
+        "selected": [
+          {
+            "kind": "nut",
+            "seat": "tray",
+            "source_xy": [
+              0.80063,
+              -0.24738
+            ],
+            "target_xy": [
+              0.58563,
+              0.11166
+            ],
+            "pose": "on_edge",
+            "size": 24,
+            "nearest": "target",
+            "source_error_mm": 2.74,
+            "seat_error_mm": 5.37
+          }
+        ],
+        "stages": [
+          [
+            0,
+            "nut_to_tray/observe"
+          ],
+          [
+            48,
+            "nut_to_tray/push_approach"
+          ],
+          [
+            80,
+            "nut_to_tray/push_down"
+          ],
+          [
+            104,
+            "nut_to_tray/push_across"
+          ],
+          [
+            128,
+            "nut_to_tray/push_up"
+          ],
+          [
+            160,
+            "nut_to_tray/reobserve"
+          ],
+          [
+            184,
+            "nut_to_tray/push_approach"
+          ],
+          [
+            216,
+            "nut_to_tray/push_down"
+          ],
+          [
+            240,
+            "nut_to_tray/push_across"
+          ],
+          [
+            264,
+            "nut_to_tray/push_up"
+          ],
+          [
+            296,
+            "nut_to_tray/reobserve"
+          ],
+          [
+            320,
+            "nut_to_tray/failed"
+          ],
+          [
+            328,
+            "await_score"
+          ]
+        ],
+        "first_contact": {},
+        "pinch_steps": {},
+        "stop": null,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "decoys_clear": true,
+        "final": {
+          "goals": {
+            "target": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.32929,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "load_s": 0.0005,
+        "in_process_act_s": 0.1642
+      },
+      "near-flat/nut_deep_chamfer": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "applied_sha256": "54bc21d3924b92a9dc9a212b91c7467985dc06ac7b153ffc32852b528e027fbc",
+        "reason": null,
+        "selected": [
+          {
+            "kind": "nut",
+            "seat": "tray",
+            "source_xy": [
+              0.79536,
+              -0.24779
+            ],
+            "target_xy": [
+              0.58563,
+              0.11166
+            ],
+            "pose": "on_edge",
+            "size": 24,
+            "nearest": "target",
+            "source_error_mm": 5.87,
+            "seat_error_mm": 5.37
+          }
+        ],
+        "stages": [
+          [
+            0,
+            "nut_to_tray/observe"
+          ],
+          [
+            48,
+            "nut_to_tray/push_approach"
+          ],
+          [
+            88,
+            "nut_to_tray/push_down"
+          ],
+          [
+            112,
+            "nut_to_tray/push_across"
+          ],
+          [
+            136,
+            "nut_to_tray/push_up"
+          ],
+          [
+            168,
+            "nut_to_tray/reobserve"
+          ],
+          [
+            192,
+            "nut_to_tray/push_approach"
+          ],
+          [
+            232,
+            "nut_to_tray/push_down"
+          ],
+          [
+            256,
+            "nut_to_tray/push_across"
+          ],
+          [
+            280,
+            "nut_to_tray/push_up"
+          ],
+          [
+            312,
+            "nut_to_tray/reobserve"
+          ],
+          [
+            336,
+            "nut_to_tray/failed"
+          ],
+          [
+            344,
+            "await_score"
+          ]
+        ],
+        "first_contact": {},
+        "pinch_steps": {},
+        "stop": null,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "decoys_clear": true,
+        "final": {
+          "goals": {
+            "target": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.32922,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "load_s": 0.0006,
+        "in_process_act_s": 0.1766
+      },
+      "far-flat/stock_m24": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "applied_sha256": "e0c40ada4ae723f5a0356b055b26bd0d16a93e6836df541bcba418d4db295d7b",
+        "reason": null,
+        "selected": [
+          {
+            "kind": "nut",
+            "seat": "tray",
+            "source_xy": [
+              0.6237,
+              -0.40796
+            ],
+            "target_xy": [
+              0.58563,
+              0.11166
+            ],
+            "pose": "on_edge",
+            "size": 24,
+            "nearest": "target",
+            "source_error_mm": 3.76,
+            "seat_error_mm": 5.37
+          }
+        ],
+        "stages": [
+          [
+            0,
+            "nut_to_tray/observe"
+          ],
+          [
+            40,
+            "nut_to_tray/push_approach"
+          ],
+          [
+            72,
+            "nut_to_tray/push_down"
+          ],
+          [
+            96,
+            "nut_to_tray/push_across"
+          ],
+          [
+            120,
+            "nut_to_tray/push_up"
+          ],
+          [
+            152,
+            "nut_to_tray/reobserve"
+          ],
+          [
+            176,
+            "nut_to_tray/push_approach"
+          ],
+          [
+            208,
+            "nut_to_tray/push_down"
+          ],
+          [
+            232,
+            "nut_to_tray/push_across"
+          ],
+          [
+            256,
+            "nut_to_tray/push_up"
+          ],
+          [
+            288,
+            "nut_to_tray/reobserve"
+          ],
+          [
+            312,
+            "nut_to_tray/failed"
+          ],
+          [
+            320,
+            "await_score"
+          ]
+        ],
+        "first_contact": {},
+        "pinch_steps": {},
+        "stop": null,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "decoys_clear": true,
+        "final": {
+          "goals": {
+            "target": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.4688,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "load_s": 0.0006,
+        "in_process_act_s": 0.155
+      },
+      "far-flat/nut_shallow_chamfer": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "applied_sha256": "fd4266618ef0f183d8446820689873b50bd0f0d7714fe07f2f47c99bc2028e3a",
+        "reason": null,
+        "selected": [
+          {
+            "kind": "nut",
+            "seat": "tray",
+            "source_xy": [
+              0.62534,
+              -0.40715
+            ],
+            "target_xy": [
+              0.58563,
+              0.11166
+            ],
+            "pose": "on_edge",
+            "size": 24,
+            "nearest": "target",
+            "source_error_mm": 2.48,
+            "seat_error_mm": 5.37
+          }
+        ],
+        "stages": [
+          [
+            0,
+            "nut_to_tray/observe"
+          ],
+          [
+            40,
+            "nut_to_tray/push_approach"
+          ],
+          [
+            72,
+            "nut_to_tray/push_down"
+          ],
+          [
+            96,
+            "nut_to_tray/push_across"
+          ],
+          [
+            120,
+            "nut_to_tray/push_up"
+          ],
+          [
+            152,
+            "nut_to_tray/reobserve"
+          ],
+          [
+            176,
+            "nut_to_tray/push_approach"
+          ],
+          [
+            208,
+            "nut_to_tray/push_down"
+          ],
+          [
+            232,
+            "nut_to_tray/push_across"
+          ],
+          [
+            256,
+            "nut_to_tray/push_up"
+          ],
+          [
+            288,
+            "nut_to_tray/reobserve"
+          ],
+          [
+            312,
+            "nut_to_tray/failed"
+          ],
+          [
+            320,
+            "await_score"
+          ]
+        ],
+        "first_contact": {},
+        "pinch_steps": {},
+        "stop": null,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "decoys_clear": true,
+        "final": {
+          "goals": {
+            "target": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.46882,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "load_s": 0.0008,
+        "in_process_act_s": 0.1547
+      },
+      "far-flat/nut_deep_chamfer": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "applied_sha256": "b3ec3305878869f6c01ac529a0b82dfb97003ca8dc4ae059a2dbb4bd4db6f51e",
+        "reason": null,
+        "selected": [
+          {
+            "kind": "nut",
+            "seat": "tray",
+            "source_xy": [
+              0.62415,
+              -0.40711
+            ],
+            "target_xy": [
+              0.58563,
+              0.11166
+            ],
+            "pose": "on_edge",
+            "size": 24,
+            "nearest": "target",
+            "source_error_mm": 2.8,
+            "seat_error_mm": 5.37
+          }
+        ],
+        "stages": [
+          [
+            0,
+            "nut_to_tray/observe"
+          ],
+          [
+            40,
+            "nut_to_tray/push_approach"
+          ],
+          [
+            80,
+            "nut_to_tray/push_down"
+          ],
+          [
+            104,
+            "nut_to_tray/push_across"
+          ],
+          [
+            128,
+            "nut_to_tray/push_up"
+          ],
+          [
+            160,
+            "nut_to_tray/reobserve"
+          ],
+          [
+            184,
+            "nut_to_tray/push_approach"
+          ],
+          [
+            216,
+            "nut_to_tray/push_down"
+          ],
+          [
+            240,
+            "nut_to_tray/push_across"
+          ],
+          [
+            264,
+            "nut_to_tray/push_up"
+          ],
+          [
+            296,
+            "nut_to_tray/reobserve"
+          ],
+          [
+            320,
+            "nut_to_tray/failed"
+          ],
+          [
+            328,
+            "await_score"
+          ]
+        ],
+        "first_contact": {},
+        "pinch_steps": {},
+        "stop": null,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "decoys_clear": true,
+        "final": {
+          "goals": {
+            "target": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.46879,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "load_s": 0.0006,
+        "in_process_act_s": 0.1613
+      }
+    }
+  }
+}
