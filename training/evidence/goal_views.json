@@ -1,0 +1,267 @@
+{
+  "manifest_sha256": "4e3df61f1587bf77ea4c3d318ea589070741c05e52b807b0ceb430451699bda8",
+  "upstream_source": "aea7863fbbbda1e282fa7bde2054e290bf09b3f8",
+  "fit_config_report_sha256": "e5fecc4b7a21edf59bc3c1069337c673bac7fa41427ebff0c1638130b21e58d4",
+  "torch_cpu": "2.11.0",
+  "windows": {
+    "train/bolt_to_tray/clean": 387,
+    "train/bolt_to_tray/recovery": 594,
+    "validation/bolt_to_tray/clean": 197,
+    "validation/bolt_to_tray/recovery": 280,
+    "train/lab_nut_alignment/clean": 1120,
+    "validation/lab_nut_alignment/clean": 326
+  },
+  "parents": {
+    "train/bolt_to_tray/clean": [
+      "bolt_to_tray:10004",
+      "bolt_to_tray:10006"
+    ],
+    "train/bolt_to_tray/recovery": [
+      "bolt_to_tray:10004",
+      "bolt_to_tray:10006"
+    ],
+    "validation/bolt_to_tray/clean": [
+      "bolt_to_tray:10038"
+    ],
+    "validation/bolt_to_tray/recovery": [
+      "bolt_to_tray:10038"
+    ],
+    "train/lab_nut_alignment/clean": [
+      "lab_nut_alignment:11001",
+      "lab_nut_alignment:11002",
+      "lab_nut_alignment:11003"
+    ],
+    "validation/lab_nut_alignment/clean": [
+      "lab_nut_alignment:11004"
+    ]
+  },
+  "excluded_episodes": {
+    "unsuccessful_or_unverified": 10
+  },
+  "real_episodes": 0,
+  "samples": [
+    {
+      "split": "train",
+      "task": "bolt_to_tray",
+      "recovery": false,
+      "parent": "bolt_to_tray:10004",
+      "variant": "clean",
+      "native_video_shape": [
+        3,
+        17,
+        160,
+        288
+      ],
+      "stream_shape": [
+        1,
+        17,
+        3,
+        108,
+        192
+      ],
+      "state_shape": [
+        1,
+        1,
+        7
+      ],
+      "action_shape": [
+        1,
+        16,
+        7
+      ],
+      "mask_shape": [
+        1,
+        16
+      ],
+      "zeroing_goals_changed_only_bottom_grid_row": true
+    },
+    {
+      "split": "train",
+      "task": "bolt_to_tray",
+      "recovery": true,
+      "parent": "bolt_to_tray:10004",
+      "variant": "delayed_close",
+      "native_video_shape": [
+        3,
+        17,
+        160,
+        288
+      ],
+      "stream_shape": [
+        1,
+        17,
+        3,
+        108,
+        192
+      ],
+      "state_shape": [
+        1,
+        1,
+        7
+      ],
+      "action_shape": [
+        1,
+        16,
+        7
+      ],
+      "mask_shape": [
+        1,
+        16
+      ],
+      "zeroing_goals_changed_only_bottom_grid_row": true
+    },
+    {
+      "split": "train",
+      "task": "lab_nut_alignment",
+      "recovery": false,
+      "parent": "lab_nut_alignment:11001",
+      "variant": "clean",
+      "native_video_shape": [
+        3,
+        17,
+        160,
+        288
+      ],
+      "stream_shape": [
+        1,
+        17,
+        3,
+        108,
+        192
+      ],
+      "state_shape": [
+        1,
+        1,
+        7
+      ],
+      "action_shape": [
+        1,
+        16,
+        7
+      ],
+      "mask_shape": [
+        1,
+        16
+      ],
+      "zeroing_goals_changed_only_bottom_grid_row": true
+    },
+    {
+      "split": "validation",
+      "task": "bolt_to_tray",
+      "recovery": false,
+      "parent": "bolt_to_tray:10038",
+      "variant": "clean",
+      "native_video_shape": [
+        3,
+        17,
+        160,
+        288
+      ],
+      "stream_shape": [
+        1,
+        17,
+        3,
+        108,
+        192
+      ],
+      "state_shape": [
+        1,
+        1,
+        7
+      ],
+      "action_shape": [
+        1,
+        16,
+        7
+      ],
+      "mask_shape": [
+        1,
+        16
+      ],
+      "zeroing_goals_changed_only_bottom_grid_row": true
+    },
+    {
+      "split": "validation",
+      "task": "bolt_to_tray",
+      "recovery": true,
+      "parent": "bolt_to_tray:10038",
+      "variant": "delayed_close",
+      "native_video_shape": [
+        3,
+        17,
+        160,
+        288
+      ],
+      "stream_shape": [
+        1,
+        17,
+        3,
+        108,
+        192
+      ],
+      "state_shape": [
+        1,
+        1,
+        7
+      ],
+      "action_shape": [
+        1,
+        16,
+        7
+      ],
+      "mask_shape": [
+        1,
+        16
+      ],
+      "zeroing_goals_changed_only_bottom_grid_row": true
+    },
+    {
+      "split": "validation",
+      "task": "lab_nut_alignment",
+      "recovery": false,
+      "parent": "lab_nut_alignment:11004",
+      "variant": "clean",
+      "native_video_shape": [
+        3,
+        17,
+        160,
+        288
+      ],
+      "stream_shape": [
+        1,
+        17,
+        3,
+        108,
+        192
+      ],
+      "state_shape": [
+        1,
+        1,
+        7
+      ],
+      "action_shape": [
+        1,
+        16,
+        7
+      ],
+      "mask_shape": [
+        1,
+        16
+      ],
+      "zeroing_goals_changed_only_bottom_grid_row": true
+    }
+  ],
+  "camera_order": [
+    "images.wrist",
+    "images.left",
+    "images.right",
+    "images.goal_wrist",
+    "images.goal_left",
+    "images.goal_right"
+  ],
+  "canvas_hw": [
+    160,
+    288
+  ],
+  "scope": "CPU native upstream preprocessing only"
+}
