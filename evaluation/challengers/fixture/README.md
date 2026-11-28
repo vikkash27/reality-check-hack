@@ -23,3 +23,21 @@ ENGINE_PYTHON="$HOME/Downloads/reality-check-practice/engine/.venv/bin/python"
 ```
 
 Use a fresh output path. Add `--task bolt_to_tray` for the tray and `--baseline` for a frozen hybrid control in the same renderer. The native harness measures the stock engine scorer, including release, rest, decoys and the sustained two-part hold. It omits HTTP transport. The frozen GPU bank uses a different rendering environment.
+
+## Guarded regrasp and new Rerun recordings
+
+The optional `--guarded` export selects a clearance-aware lay-down if the nut was already placed and checks bolt identity on the other order. Both branches use the camera observations and skill history. The original policy remains the default export.
+
+On the 12 earlier cases the combined candidate completed 12/12. Those cases informed its design. We froze the controller and ran seeds 781–796 as a separate paired comparison. The candidate completed **11/16** versus **10/16** with the original, and mean score rose from 52.04 to 56.04. Seed 783 gained 65.61 points; seed 795 lost 1.57 points without changing completion. The other 14 episodes had identical action sequences. This comparison concerns one public task and cannot establish performance on a hidden family. [Original](evidence/frozen-unseen.json) · [Guarded](evidence/composed-unseen.json) · [Development recheck](evidence/composed-recheck.json)
+
+Record a new run using the same controls and cameras the policy actually received. The journal directory and report must be new paths. The resulting recording shows each available camera image at its original observation step. The timeline includes joint targets as incremental commands, measured motion and gripper state.
+
+```sh
+export PYTHONPATH=".:rc_sdk:.local/playground/cv413"
+ENGINE_PYTHON="$HOME/Downloads/reality-check-practice/engine/.venv/bin/python"
+"$ENGINE_PYTHON" -m evaluation.challengers.fixture.benchmark --guarded \
+  --seeds 783 795 --out .local/fixture-review.json --journal-dir .local/fixture-review
+uv run --no-project --python 3.12 --with rerun-sdk python -m evaluation.rerun_journal \
+  .local/fixture-review --out .local/fixture-review.rrd
+uv run --no-project --python 3.12 --with rerun-sdk rerun .local/fixture-review.rrd
+```

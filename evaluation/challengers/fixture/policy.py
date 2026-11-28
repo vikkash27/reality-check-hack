@@ -55,9 +55,12 @@ class FixturePolicy(Policy):
             from .nut import NutSkill
             self.active = NutSkill()
         else:
-            from .bolt import BoltSkill
-            self.active = BoltSkill()
+            self.active = self._bolt_skill()
         self.active.reset(obs, self.command.copy())
+
+    def _bolt_skill(self):
+        from .bolt import BoltSkill
+        return BoltSkill()
 
     def _advance(self, obs):
         if self.active and (self.active.done or self.active.failed):
