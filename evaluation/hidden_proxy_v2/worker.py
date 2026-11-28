@@ -134,6 +134,12 @@ def execute(env, policy, parent, case):
     final = [dict(part=g.goal.part, seat=g.goal.seat, met=g.met, pose_ok=g.pose_ok, released=g.released,
                   at_rest=g.at_rest, wrong_seat=g.wrong_seat) for g in ev.goals]
     strict = (result.success and ev.success_now and not violations and not disturbed and not partial_lost)
+    for name, jpg in illustrations.items():
+        img = cv2.imdecode(np.frombuffer(base64.b64decode(jpg),dtype=np.uint8),cv2.IMREAD_COLOR)
+        small = cv2.resize(img,(320,180),interpolation=cv2.INTER_AREA)
+        ok, encoded = cv2.imencode(".jpg",small,[cv2.IMWRITE_JPEG_QUALITY,60])
+        assert ok
+        illustrations[name] = base64.b64encode(encoded).decode()
     return dict(reset=reset,parent=digest(parent),case=digest(case),family=parent["family"],room=parent["room"],
                 instruction=packet["instruction"],initial_met=initial_met,final=final,order_ok=ev.order_ok,
                 violations=sorted(violations),wrong_seats=sorted(wrong_seats),partial_lost=partial_lost,

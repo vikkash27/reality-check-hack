@@ -20,7 +20,7 @@ MEMORY = 4096
 CONCURRENCY = 6
 
 
-def main(pack, weights, custody, output):
+def main(pack, weights, custody, output, previous=None):
     freeze = json.loads((HERE / "pins.json").read_text())
     configured = json.loads((HERE.parents[1] / "configs/participant_pack.json").read_text())
     assert (pack / "PUBLISHED_FROM").read_text().strip() == freeze["pack"] == configured["published_from"]
@@ -28,7 +28,7 @@ def main(pack, weights, custody, output):
     output.mkdir(parents=True, exist_ok=False)
     name = "dex16-proxy-a-" + uuid.uuid4().hex[:10]
     app = modal.App(name)
-    with tempfile.TemporaryDirectory() as temp, modal.enable_output(), app.run(environment_name="main"):
+    with tempfile.TemporaryDirectory() as temp, app.run(environment_name="main"):
         temp = Path(temp)
         bank = json.loads((custody / "A.json").read_text())
         assert bank["split"] == "A"
@@ -59,6 +59,8 @@ def main(pack, weights, custody, output):
         (output / "launch.json").write_text(json.dumps(meta, indent=2))
         def shard(key):
             arm, layout, variant = key
+            if previous and (previous / f"{arm}-{layout}-{variant}.json").exists():
+                return
             start = time.monotonic()
             sb = modal.Sandbox.create("/opt/venv/bin/python", "-u", "/gate/worker.py", arm,
                     str(layout), str(variant), app=app, image=image, cpu=CPU, memory=MEMORY, timeout=CAP,
@@ -73,7 +75,11 @@ def main(pack, weights, custody, output):
                 if sb.returncode:
                     stem.with_suffix(".error").write_text(stderr[-4000:])
                     return
-                row = json.loads(stdout.strip().splitlines()[-1])
+                try:
+                    row = json.loads(stdout.strip().splitlines()[-1])
+                except (IndexError, ValueError):
+                    stem.with_suffix(".error").write_text("Incomplete terminal record from stdout")
+                    return
                 stem.with_suffix(".json").write_text(json.dumps(row, indent=2))
             finally:
                 sb.terminate()
@@ -91,5 +97,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     for key in ("pack", "weights", "custody", "output"):
         parser.add_argument(key, type=Path)
+    parser.add_argument("--previous", type=Path)
     args = parser.parse_args()
-    main(args.pack, args.weights, args.custody, args.output)
+    main(args.pack, args.weights, args.custody, args.output, args.previous)
