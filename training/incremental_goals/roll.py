@@ -26,6 +26,10 @@ def execute(run, arm, case, variant, output):
     if case["split"] == "development":
         frozen = json.loads((run / "freeze.json").read_text())
         assert tree(src) == frozen["arms"][arm] and case in frozen["cases"]
+        if arm in frozen["weights"]:
+            weights = run / "weights" / arm
+            assert tree(weights) == frozen["weights"][arm]
+            os.environ["RC_WEIGHTS_DIR"] = str(weights)
     trial = f'{arm}-{case["seed"]}-{variant}'
     output.mkdir(parents=True, exist_ok=True)
     cv2.setNumThreads(1)

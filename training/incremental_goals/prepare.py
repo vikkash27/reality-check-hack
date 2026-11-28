@@ -2,6 +2,7 @@
 import argparse
 import io
 import json
+import os
 from hashlib import sha256
 from pathlib import Path
 import shutil
@@ -53,14 +54,26 @@ def export(run, arm, model=None):
     shutil.copytree(run / "arms/prior", dst, ignore=shutil.ignore_patterns("__pycache__"))
     shutil.copy2(HERE / "selector.py", dst / "incremental_selector.py")
     if model:
-        shutil.copy2(model, dst / "selector.json")
+        weights = run / "weights" / arm
+        shutil.copytree(os.environ["RC_WEIGHTS_DIR"], weights)
+        shutil.copy2(model, weights / "selector.json")
+        shutil.copy2(run / "stem.json", weights / "stem.json")
         module = dst / "incremental_selector.py"
-        needle = "return json.loads(path.read_text()) if path.exists() else None"
+        needle = 'MODEL_SHA = ""'
         assert module.read_text().count(needle) == 1
         pin = sha256(model.read_bytes()).hexdigest()
-        module.write_text(module.read_text().replace(needle,
-            f'raw = path.read_bytes()\n    if sha256(raw).hexdigest() != "{pin}":\n'
-            '        raise ValueError("source ranker checksum mismatch")\n    return json.loads(raw)'))
+        module.write_text(module.read_text().replace(needle, f'MODEL_SHA = "{pin}"'))
+        # Validate the exact head and frozen projection during participant startup.
+        entry = dst / "transfer_dispatch/policy.py"
+        source = entry.read_text()
+        hook = "        self.original = CombinedPolicy()"
+        assert source.count(hook) == 1
+        entry.write_text(source.replace(hook, """        from incremental_selector import load_model, stem
+        from pathlib import Path
+        import os
+        load_model()
+        stem(Path(os.environ.get("RC_WEIGHTS_DIR", "/weights")) / "stem.json")
+""" + hook))
     for file, old in [("tray_choice.py", "source = choose(selector, inventory, tray[0])"),
                       ("kit_choice.py", "source = choose(selector, inventory, tray_from_registration(wrist)[0])")]:
         path = dst / file
@@ -70,8 +83,7 @@ def export(run, arm, model=None):
         src = src.replace(old, "from incremental_selector import select\n    source = (select(obs, selector, inventory)"
                           + " if selector in ('m24', 'm30', 'm36') else " + old.split(" = ")[1] + ")")
         path.write_text(src)
-    if model:
-        shutil.copy2(run / "stem.json", dst / "stem.json")
+
 
 
 if __name__ == "__main__":

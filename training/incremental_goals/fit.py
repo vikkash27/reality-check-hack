@@ -116,6 +116,7 @@ def fit(run, shared):
     cases = development()
     assert not {c["seed"] for c in cases}.intersection({r["seed"] for r in rows})
     freeze = dict(cases=cases, arms={a:tree(run/"arms"/a) for a in ["prior","rgb","old","updated"]},
+                  weights={a:tree(run/"weights"/a) for a in ["old","updated"]},
                   models=report["models"], prior_harness="785ce036d606b0a1c6498dcc0f044261c2a3a24e",
                   stem=sha256((run/"stem.json").read_bytes()).hexdigest())
     for name, obj in [("fit",report),("freeze",freeze)]:

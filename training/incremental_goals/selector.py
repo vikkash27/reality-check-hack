@@ -4,11 +4,13 @@ from dataclasses import replace
 from functools import lru_cache
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 
 import cv2
 import numpy as np
 
+MODEL_SHA = ""
 STEM = "2b61b68bcea9488143d617a30617f063cbd9c795b740acb08a0410be639a5935"
 
 
@@ -50,8 +52,13 @@ def features(obs, selector, candidates, weights):
 
 @lru_cache(maxsize=1)
 def load_model():
-    path = Path(__file__).with_name("selector.json")
-    return json.loads(path.read_text()) if path.exists() else None
+    if not MODEL_SHA:
+        return None  # Explicit RGB comparator.
+    path = Path(os.environ.get("RC_WEIGHTS_DIR", "/weights")) / "selector.json"
+    raw = path.read_bytes()
+    if sha256(raw).hexdigest() != MODEL_SHA:
+        raise ValueError("source ranker checksum mismatch")
+    return json.loads(raw)
 
 
 def select(obs, selector, inventory):
@@ -62,7 +69,7 @@ def select(obs, selector, inventory):
         scores = [c.changed + .15*c.left_support - .015*abs(c.size-int(selector[1:]))
                   for c in inventory]
     else:
-        x = features(obs, selector, inventory, stem(Path(__file__).with_name("stem.json")))
+        x = features(obs, selector, inventory, stem(Path(os.environ.get("RC_WEIGHTS_DIR", "/weights")) / "stem.json"))
         scores = x @ np.asarray(model["coef"])
     c = inventory[int(np.argmax(scores))]
     # Require observed disappearance before dispatch; geometry sets the grasp
