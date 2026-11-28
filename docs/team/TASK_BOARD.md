@@ -6,29 +6,26 @@ Status values: `READY`, `WAITING`, `ACTIVE`, `VERIFY`, `DONE`, `BLOCKED`. A scaf
 
 ## First submission — Kazy
 
-**Release available.** Kazy merged the placement controller and calibration exporter in `83680c22`. Vikkash independently verified the exported files against the [standalone GitHub commit](https://github.com/Kazybekkh/dexterous-visionik/tree/4437ceb9dcab7be8e8e52ee15bed89dd37d857a3) and the calibration payload against the [public HF revision](https://huggingface.co/Kazybek/dexterous-visionik-v1/tree/ab823f483316f619f091c7a2201249b8ef1f5127). The ARM64 v13 self-test passed all ten checks. Full public bolt-to-tray practice solved seeds 0 and 2 for 99.34 and 99.67 points using the byte-identical export. The published code solved an additional seed 4 for 101.82 points in 187 steps. All three obtained full precision with zero clamps. Seeds 0 and 2 informed development. Washer and fixture instructions still hold. Official submission remains with Kazy. [Seeds 0 and 2](../../evaluation/evidence/kazy_visionik/seeds_0_2.json) · [Seed 4](../../evaluation/evidence/kazy_visionik/seed_4.json)
+**Prepared; official submission status unconfirmed.** Kazy owns the form submission; Vikkash coordinates the shared cooldown.
+
+**Release available.** Kazy merged the placement controller and calibration exporter in `83680c22`. Vikkash independently verified the exported files against the [team release commit](https://github.com/vikkash27/reality-check-hack/tree/4437ceb9dcab7be8e8e52ee15bed89dd37d857a3) and the calibration payload against the [public HF revision](https://huggingface.co/Kazybek/dexterous-visionik-v1/tree/ab823f483316f619f091c7a2201249b8ef1f5127). The ARM64 v13 self-test passed all ten checks. Full public bolt-to-tray practice solved seeds 0 and 2 for 99.34 and 99.67 points using the byte-identical export. The published code solved an additional seed 4 for 101.82 points in 187 steps. All three obtained full precision with zero clamps. Seeds 0 and 2 informed development. Washer and fixture instructions still hold. Official submission remains with Kazy. [Seeds 0 and 2](../../evaluation/evidence/kazy_visionik/seeds_0_2.json) · [Seed 4](../../evaluation/evidence/kazy_visionik/seed_4.json)
 
 **Priority 1: scripted baseline.** Kazy selects the scripted policy, verifies its root manifest and entry point, runs the official self-test and public practice on the exact candidate, and takes that revision through the submission pipeline. Vikkash coordinates the team cooldown and release visibility. Teammate 4 captures case-level results. FLUX training can progress independently of this submission.
 
-The earlier grasp-only camera/IK prototype completed zero placements across three capped native episodes and lifted one bolt. Its package manifest selects `challenger:VisionIK` when the challenger directory is exported as the policy root. The repository root manifest still selects `TeamPolicy`. Kazy must verify the actual submission entry point with the chosen code snapshot.
+The release is now in the **public team repository**, branch `runtime/visionik-v1`, at the same verified code SHA. Use these four exact submission-form values:
 
-Kazy can reproduce the camera/IK packaging check below from the team checkout. At `c19452efecee822d84b6e32a4c5d4dbef91060e7`, the official arm64 v13 image loaded the four exported files offline and returned six valid actions on the supplied step-zero observation. All ten self-test checks passed. The scripts directory is mounted as test tooling. Judged amd64 practice and dashboard acceptance of a public model snapshot for this weight-free controller are still unverified.
+| Form field | Value |
+|---|---|
+| GitHub repository | [https://github.com/vikkash27/reality-check-hack](https://github.com/vikkash27/reality-check-hack) |
+| Code revision | `4437ceb9dcab7be8e8e52ee15bed89dd37d857a3` |
+| Hugging Face model repository | [https://huggingface.co/Kazybek/dexterous-visionik-v1](https://huggingface.co/Kazybek/dexterous-visionik-v1) |
+| Model revision | `ab823f483316f619f091c7a2201249b8ef1f5127` |
 
-```sh
-stage=$(mktemp -d)
-mkdir -p "$stage/code" "$stage/weights"
-git archive c19452efecee822d84b6e32a4c5d4dbef91060e7:evaluation/challengers/vision_ik \
-  manifest.json challenger.py kinematics.py vision.py | tar -x -C "$stage/code"
-git archive c19452efecee822d84b6e32a4c5d4dbef91060e7 scripts | tar -x -C "$stage/code"
-docker run --rm --platform linux/arm64 --network none --entrypoint python \
-  -e PYTHONDONTWRITEBYTECODE=1 -v "$stage/code:/submission:ro" -v "$stage/weights:/weights:ro" \
-  ghcr.io/lucasucal/rc-policy@sha256:44c732f59be0be553e9ed6a1b2094f01d6065a0394280f4b6038f02816a40375 \
-  /submission/scripts/selftest.py --weights /weights
-```
+The pinned release root selects `challenger:VisionIK`; `main` still selects `policy.entrypoint:TeamPolicy`, so keep the code revision above. An anonymous team-repo clone and fresh pinned-HF self-test passed all ten checks. The policy loads numeric calibration from `/weights`; it is a scripted camera/IK controller, not a learned VLA. Hidden tasks and real goal-photo geometry are untested.
 
-The official practice launcher's shared checks rejected an empty local snapshot (`snapshot_empty`) and accepted a README describing the weight-free controller as the sole snapshot file. Vikkash can repeat the [local camera and scripted policy tests](../PRACTICE_LOCAL.md#docker-desktop-on-apple-silicon) while Kazy prepares the release.
+The [Modal pinned amd64 v13 gate](https://modal.com/apps/kazybekkh/main/ap-ozSmQrm4dWnDDDYN25EU0L) passed on RTX PRO 6000: 20 release hashes, `rc_runtime` selfcheck and actual HTTP/duplicate/malformed-request checks, UID 10001, external networking blocked. Seeds 0 and 2 both succeeded in 222/225 steps for 99.344028/99.150375 points (mean 99.247202); each used under 0.3 seconds of the runner's 90-second act budget. This was a shared-sandbox practice check, not full organiser Docker isolation or an official submission.
 
-The dashboard requires a **public GitHub code repo** and a **team-owned public, ungated Hugging Face model repo**, including for this pipeline exercise. The shared development repository was private at the last check. Pin both revisions and record the acceptance timestamp, run ID, outcome and earliest next submission here. First submission status: awaiting Kazy's run. [Official submission guide](../competition/contestants/SUBMIT.md)
+Record the dashboard acceptance timestamp, submission/run ID, outcome and earliest next submission here once confirmed. **Acceptance and cooldown start are not yet confirmed in this task record.** [Official submission guide](../competition/contestants/SUBMIT.md)
 
 ## Core work
 
