@@ -1,0 +1,220 @@
+{
+  "manifest_sha256": "6f4dd7be7973a9fa5b839b2af4e53766ca4658e0b8fc005b649a140082553863",
+  "panel_sha256": "b056f55c5f9f87cccba5cfa6cc986e70194fc32bf337c2ebcbea04ba8388bc54",
+  "teacher": "70884103f7517f3aaa7dffef7d4887ca408d4c04",
+  "participant": "5ee65e40d5bf6f3ab16800a587aed3b52e8e7fed",
+  "runtime": {
+    "engine_dir": "/Users/vikkash/.t3/projects/reality-check-hack/.local/contestant-pack/engine",
+    "bundle_published_from": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+    "engine_image_id": "sha256:099424b5ca365e5f197f37301ebe0935b0f8a232a02c7ec01eb13351a9b43d17",
+    "engine_uv_lock_sha256": "127c8fa9b70ff84d1aff4c0008c981c83edce80c09a38ee6774e608cbea01e2a",
+    "mujoco": "4.0.1",
+    "numpy": "2.4.6",
+    "python": "3.11.15",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "mujoco_gl": "cgl"
+  },
+  "weights": {
+    ".gitattributes": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+    "ATTRIBUTION.md": "2666253b3a1e2eaf3e88f7041b89d29564fe8c363da04d7a9653010359bf1a6d",
+    "README.md": "1b7a11f955b906ccf60fc1a83440be4468b55c7b8288783da20a7f3076ae3159",
+    "calibration.npz": "a52fd0e9b106abe1fd365b623806644de684725c87555915fe491c435ce78060",
+    "config.json": "1b26003df8de81bf0759dc4ce33142e23464eaf5350ada084bf5274695da6ef5"
+  },
+  "baseline": {
+    "manifest_sha256": "c1c5920e2b233f63de5622cda8dd34fa470c317a00a6eae6906940267e4b6d80",
+    "by_variant": {
+      "m36": 325
+    }
+  },
+  "by_size": {
+    "m24": {
+      "attempts": 24,
+      "admitted": 14,
+      "windows": 410,
+      "settled_posture_attempts": {
+        "on_edge": 6,
+        "lying": 18
+      },
+      "admitted_postures": {
+        "lying": 14
+      },
+      "admitted_rooms": {
+        "real_cell": 3,
+        "workshop": 5,
+        "industrial_bay": 4,
+        "office": 2
+      },
+      "source_matches": {
+        "correct": 20,
+        "no unique plan": 4
+      },
+      "failures": {
+        "correct source, no pad contact": 2,
+        "lift without held placement": 4,
+        "goal pocket unconfirmed": 4
+      }
+    },
+    "m36": {
+      "attempts": 24,
+      "admitted": 14,
+      "windows": 428,
+      "settled_posture_attempts": {
+        "lying": 18,
+        "on_edge": 6
+      },
+      "admitted_postures": {
+        "lying": 13,
+        "on_edge": 1
+      },
+      "admitted_rooms": {
+        "industrial_bay": 3,
+        "workshop": 4,
+        "real_cell": 3,
+        "office": 4
+      },
+      "source_matches": {
+        "correct": 20,
+        "wrong source": 4
+      },
+      "failures": {
+        "correct source, no pad contact": 3,
+        "lift without held placement": 3,
+        "wrong source": 4
+      }
+    }
+  },
+  "paired_layouts": 24,
+  "usable_parents": 20,
+  "both_successful": 8,
+  "replayed_steps": 30942,
+  "protective_stops": 0,
+  "windows": 838,
+  "unique_window_hashes": 838,
+  "unique_current_inputs": 830,
+  "goal_informative_groups": 8,
+  "matched_current_different_goals": 8,
+  "archive": {
+    "volume": "reality-check-flux3-pilot",
+    "sha256": "e300d86965e0fda8052785fceda6b596af5dcba2d379685d38de96394347b4c0",
+    "path": "datasets/dex11-nut-rgb/e300d86965e0fda8052785fceda6b596af5dcba2d379685d38de96394347b4c0/windows.tar",
+    "approach": {
+      "sha256": "f3c6c4bc57e3ec9a9fe3435aac7b28cc1d18855c00c01c3558069fa820c7a501",
+      "path": "datasets/dex11-nut-rgb/f3c6c4bc57e3ec9a9fe3435aac7b28cc1d18855c00c01c3558069fa820c7a501/approach.tar"
+    },
+    "journals": {
+      "sha256": "54e19b0e21e2b41aa75043161681d7dfe8435e9f4656e58c06fcd10b14141478",
+      "path": "datasets/dex11-nut-rgb/54e19b0e21e2b41aa75043161681d7dfe8435e9f4656e58c06fcd10b14141478/journals.tar"
+    }
+  },
+  "ignored_journals": "episodes/<seed>/<size>/trajectory.npz",
+  "coverage": {
+    "room_layouts": {
+      "industrial_bay": 6,
+      "office": 6,
+      "real_cell": 6,
+      "workshop": 6
+    },
+    "distractors": {
+      "washer_m16": 8,
+      "nut_m12": 8,
+      "nut_m30": 8
+    }
+  },
+  "exclusion": {
+    "compared_seeds": 585,
+    "compared_states": 288,
+    "seed_overlap": 0,
+    "reset_overlap": 0,
+    "matched_image_goal_pairs": 24,
+    "dex12_validation_parents": 12,
+    "pilot_validation_resets": 25
+  },
+  "approach": {
+    "learner_revision": "0fff0c1f604b2c2f4bdb4929c6642d967a0db707",
+    "base_panel_sha256": "5426d2382e0839925659af0c5ff893765d323d0f9968a3d3d7d108f8f404ee21",
+    "combined_panel_sha256": "75749e7938249cac7452228bfc48214b366792b6672a1d08a30568038d652bc7",
+    "base_rows": 156,
+    "added_rows": 84,
+    "total_train_parents": 51,
+    "frozen_validation_windows": 44,
+    "cpu_readback": [
+      {
+        "row": "dex11-11860203-m24-0000.npz",
+        "instruction": "Insert the M24 nut in its matching hex pocket.",
+        "streams": [
+          "images.wrist",
+          "images.left",
+          "images.right",
+          "images.goal_wrist",
+          "images.goal_left",
+          "images.goal_right"
+        ],
+        "camera_shape": [
+          1,
+          3,
+          108,
+          192
+        ],
+        "state_shape": [
+          1,
+          7
+        ],
+        "action_shape": [
+          1,
+          16,
+          7
+        ],
+        "target_verified": true,
+        "public_wire_matches_all_six": true
+      },
+      {
+        "row": "dex11-11860203-m36-0000.npz",
+        "instruction": "Insert the M36 nut in its matching hex pocket.",
+        "streams": [
+          "images.wrist",
+          "images.left",
+          "images.right",
+          "images.goal_wrist",
+          "images.goal_left",
+          "images.goal_right"
+        ],
+        "camera_shape": [
+          1,
+          3,
+          108,
+          192
+        ],
+        "state_shape": [
+          1,
+          7
+        ],
+        "action_shape": [
+          1,
+          16,
+          7
+        ],
+        "target_verified": true,
+        "public_wire_matches_all_six": true
+      }
+    ]
+  },
+  "repeat": [
+    {
+      "size": 24,
+      "seed": 11860203,
+      "matched_episode_and_journal": true,
+      "steps": 248,
+      "trajectory_sha256": "4578836d2be3b474633ca356ffcade4a421c304803b3d5143352f00e892191d3",
+      "score": 94.89324636555722
+    },
+    {
+      "size": 36,
+      "seed": 11860203,
+      "matched_episode_and_journal": true,
+      "steps": 248,
+      "trajectory_sha256": "184319718467a6b7a0ab15465f90857c4888909ec1ae9c7bb1800d79f8b43a29",
+      "score": 90.31923661099525
+    }
+  ]
+}
