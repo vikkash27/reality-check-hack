@@ -7,9 +7,6 @@ import hashlib
 import json
 from pathlib import Path
 
-import numpy as np
-
-from training.transfer_data_audit import audit, digest
 
 ROLES = ("wrist", "left", "right")
 
@@ -48,6 +45,9 @@ def verify_reset_pair(left, right):
 
 
 def verify(root):
+    import numpy as np
+    from training.transfer_data_audit import audit, digest
+
     manifest = root / "manifest.json"
     meta = json.loads(manifest.read_bytes())
     rows_by_parent = defaultdict(list)

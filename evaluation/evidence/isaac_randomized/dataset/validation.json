@@ -1,0 +1,191 @@
+{
+  "bundle_sha256": "6faf4182ee324eab92b78b5eee8b531f2aca2cbbaa70251d1d36b52531019146",
+  "parents": 8,
+  "train_parents": 6,
+  "dev_parents": 2,
+  "triplets": 16,
+  "rgb_files": 48,
+  "mask_files": 48,
+  "appearance_pairs": [
+    {
+      "parent": "bin_drop-60000",
+      "split": "train",
+      "role": "wrist",
+      "rgb_mean_absolute_change": 47.35607783564815,
+      "class_agreement": 1.0
+    },
+    {
+      "parent": "bin_drop-60000",
+      "split": "train",
+      "role": "left",
+      "rgb_mean_absolute_change": 30.50711226851852,
+      "class_agreement": 1.0
+    },
+    {
+      "parent": "bin_drop-60000",
+      "split": "train",
+      "role": "right",
+      "rgb_mean_absolute_change": 46.38877893518519,
+      "class_agreement": 1.0
+    },
+    {
+      "parent": "platform_place-60101",
+      "split": "train",
+      "role": "wrist",
+      "rgb_mean_absolute_change": 49.10271122685185,
+      "class_agreement": 1.0
+    },
+    {
+      "parent": "platform_place-60101",
+      "split": "train",
+      "role": "left",
+      "rgb_mean_absolute_change": 31.077232349537038,
+      "class_agreement": 1.0
+    },
+    {
+      "parent": "platform_place-60101",
+      "split": "train",
+      "role": "right",
+      "rgb_mean_absolute_change": 49.853511284722224,
+      "class_agreement": 1.0
+    },
+    {
+      "parent": "rod_alignment-60602",
+      "split": "train",
+      "role": "wrist",
+      "rgb_mean_absolute_change": 47.72107928240741,
+      "class_agreement": 1.0
+    },
+    {
+      "parent": "rod_alignment-60602",
+      "split": "train",
+      "role": "left",
+      "rgb_mean_absolute_change": 30.603984375,
+      "class_agreement": 1.0
+    },
+    {
+      "parent": "rod_alignment-60602",
+      "split": "train",
+      "role": "right",
+      "rgb_mean_absolute_change": 49.41796296296296,
+      "class_agreement": 1.0
+    },
+    {
+      "parent": "peg_socket-60900",
+      "split": "dev",
+      "role": "wrist",
+      "rgb_mean_absolute_change": 49.0158203125,
+      "class_agreement": 1.0
+    },
+    {
+      "parent": "peg_socket-60900",
+      "split": "dev",
+      "role": "left",
+      "rgb_mean_absolute_change": 30.806626157407408,
+      "class_agreement": 1.0
+    },
+    {
+      "parent": "peg_socket-60900",
+      "split": "dev",
+      "role": "right",
+      "rgb_mean_absolute_change": 48.18071759259259,
+      "class_agreement": 1.0
+    },
+    {
+      "parent": "wrong_bin_recovery-60200",
+      "split": "train",
+      "role": "wrist",
+      "rgb_mean_absolute_change": 39.37603153935185,
+      "class_agreement": 1.0
+    },
+    {
+      "parent": "wrong_bin_recovery-60200",
+      "split": "train",
+      "role": "left",
+      "rgb_mean_absolute_change": 27.575324074074075,
+      "class_agreement": 1.0
+    },
+    {
+      "parent": "wrong_bin_recovery-60200",
+      "split": "train",
+      "role": "right",
+      "rgb_mean_absolute_change": 39.498872974537036,
+      "class_agreement": 1.0
+    },
+    {
+      "parent": "size_selection-60501",
+      "split": "train",
+      "role": "wrist",
+      "rgb_mean_absolute_change": 49.663314525462965,
+      "class_agreement": 1.0
+    },
+    {
+      "parent": "size_selection-60501",
+      "split": "train",
+      "role": "left",
+      "rgb_mean_absolute_change": 31.789192708333335,
+      "class_agreement": 1.0
+    },
+    {
+      "parent": "size_selection-60501",
+      "split": "train",
+      "role": "right",
+      "rgb_mean_absolute_change": 48.31446180555555,
+      "class_agreement": 1.0
+    },
+    {
+      "parent": "bolt_and_nut_to_fixture-64100",
+      "split": "train",
+      "role": "wrist",
+      "rgb_mean_absolute_change": 44.35452546296296,
+      "class_agreement": 1.0
+    },
+    {
+      "parent": "bolt_and_nut_to_fixture-64100",
+      "split": "train",
+      "role": "left",
+      "rgb_mean_absolute_change": 31.586430844907408,
+      "class_agreement": 1.0
+    },
+    {
+      "parent": "bolt_and_nut_to_fixture-64100",
+      "split": "train",
+      "role": "right",
+      "rgb_mean_absolute_change": 46.466616030092595,
+      "class_agreement": 1.0
+    },
+    {
+      "parent": "peg_socket-60901",
+      "split": "dev",
+      "role": "wrist",
+      "rgb_mean_absolute_change": 44.8436646412037,
+      "class_agreement": 1.0
+    },
+    {
+      "parent": "peg_socket-60901",
+      "split": "dev",
+      "role": "left",
+      "rgb_mean_absolute_change": 30.04861400462963,
+      "class_agreement": 1.0
+    },
+    {
+      "parent": "peg_socket-60901",
+      "split": "dev",
+      "role": "right",
+      "rgb_mean_absolute_change": 44.47973524305556,
+      "class_agreement": 1.0
+    }
+  ],
+  "reference_iou": {
+    "table": 0.999609535070067,
+    "pedestal": 0.9853497434490955,
+    "arm": 0.9998416265705365,
+    "gripper": 1.0,
+    "fixture": 0.999580485587932,
+    "item0": 0.9910154263434481,
+    "item1": 0.9578727218404541,
+    "small_bolt": 0.9989583333333333,
+    "large_bolt": 1.0,
+    "nut": 0.9994209612044007
+  }
+}

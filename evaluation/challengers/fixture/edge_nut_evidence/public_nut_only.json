@@ -1,0 +1,3166 @@
+{
+ "task": "bolt_and_nut_to_fixture",
+ "profile": "public",
+ "strategy": "nut_only",
+ "oracle": false,
+ "fresh": false,
+ "cap": 1200,
+ "engine": {
+  "engine_dir": "/Users/vikkash/.t3/projects/reality-check-hack/.local/contestant-pack/engine",
+  "bundle_published_from": "f864e36a1fd1d948222db176a43043a7e3b8db03",
+  "engine_image_id": "sha256:1d180a3cf031c755bc3b64f88d189ae85237a1baee856ac895958ffbbb96ae45",
+  "engine_uv_lock_sha256": "127c8fa9b70ff84d1aff4c0008c981c83edce80c09a38ee6774e608cbea01e2a",
+  "mujoco": "4.0.1",
+  "numpy": "2.4.6",
+  "python": "3.11.15",
+  "platform": "macOS-27.0-arm64-arm-64bit",
+  "mujoco_gl": "cgl"
+ },
+ "sources": {
+  "__init__.py": "41cf7a68dd805a5d0db3494c2e295423545867ed5e346138b36383ac466bb6f1",
+  "benchmark.py": "0124cf3a47b96aa5a11b011ecdf7f0b3a8ee1de625138f6b1b0f0ec361605b85",
+  "bolt.py": "e908e8e6bcf4dc91ee1a78a1d11173a977d1cd99ea9f41236bb5f5d0f32f7d16",
+  "edge_nut.py": "e10b6b23fcdeb54193d13e2cc5673fccceaf8327df58cb6367adbbc53a13674d",
+  "export.py": "42d38e11bf4ce0c2262f8306476dbf5a959043d83ab8b6e2ec0b57e5633696ab",
+  "held_bolt.py": "860ae583f17a3c7734b0dce99c79deff1f25f091e70b858b068a97e0babdda29",
+  "intent.py": "96220308222d43becd1b9bfb162affda103f428f8942142e9d1e80c3b6126599",
+  "measure_perception.py": "478ebfa726cd0708b8ed8b10a76c0ef5c7c33c9371d6dad4a21e994c46a03d29",
+  "nut.py": "d3d6053c9be143896aec933c7c9ba2c46be3ac7448964a1e3ff0bd070183b1b8",
+  "perception.py": "e060bb51e4e281da579aa97e0e9b3299e20beb2f8a77377195ba86cd775352ed",
+  "policy.py": "8715f4b3132965ff17f3775b2b617c3cf80f272299424569202cf888680fdfdc"
+ },
+ "episodes": [
+  {
+   "seed": 1,
+   "strategy": "nut_only",
+   "oracle": false,
+   "initial": {
+    "xyz": [
+     0.8237,
+     -0.2183,
+     0.0229
+    ],
+    "axis_tilt_deg": 90.0,
+    "pose": "on_edge"
+   },
+   "nut_before_recovery": null,
+   "nut_after_recovery": null,
+   "final_nut": {
+    "xyz": [
+     0.6908,
+     -0.07,
+     0.1148
+    ],
+    "axis_tilt_deg": 0.0,
+    "pose": "lying"
+   },
+   "recovery": null,
+   "handover": [],
+   "skill_done": true,
+   "skill_failed": false,
+   "reason": "",
+   "nut_goal": {
+    "met": true,
+    "pose_ok": true,
+    "distance_m": 0.0013,
+    "quality": 0.8324
+   },
+   "first_nut_met_step": 408,
+   "steps": 1200,
+   "episode_done": true,
+   "score": 7.5,
+   "success": false,
+   "violations": [],
+   "decoy_moved_mm": 0.94,
+   "small_bolt_moved_mm": 0.35,
+   "arm_decoy_contact_steps": 0,
+   "decoy_contact_stages": {},
+   "arm_small_bolt_contact_steps": 0,
+   "policy_s": 0.118,
+   "action_sha256": "35ebedae56794b112a5a8454459c17b9e1f8e2d148333e62018d52d01e7e5cc8",
+   "events": [
+    {
+     "step": 0,
+     "stage": "observe",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8237,
+       -0.2183,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 48,
+     "stage": "push_approach",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8237,
+       -0.2183,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 120,
+     "stage": "push_down",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8237,
+       -0.2183,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 144,
+     "stage": "push_across",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8237,
+       -0.2183,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 168,
+     "stage": "push_up",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8683,
+       -0.2163,
+       0.0168
+      ],
+      "axis_tilt_deg": 11.04,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 200,
+     "stage": "reobserve",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8709,
+       -0.2163,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 216,
+     "stage": "orient",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8709,
+       -0.2163,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 240,
+     "stage": "descend",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8709,
+       -0.2163,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 264,
+     "stage": "close",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8709,
+       -0.2163,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 296,
+     "stage": "lift",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8748,
+       -0.2177,
+       0.0138
+      ],
+      "axis_tilt_deg": 1.05,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 328,
+     "stage": "transfer",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8699,
+       -0.2172,
+       0.1707
+      ],
+      "axis_tilt_deg": 1.07,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 368,
+     "stage": "lower",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.6963,
+       -0.0667,
+       0.2
+      ],
+      "axis_tilt_deg": 1.09,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 392,
+     "stage": "release",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.6957,
+       -0.066,
+       0.1318
+      ],
+      "axis_tilt_deg": 1.08,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 424,
+     "stage": "retreat",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.6908,
+       -0.07,
+       0.1148
+      ],
+      "axis_tilt_deg": 0.0,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 456,
+     "stage": "done",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.6908,
+       -0.07,
+       0.1148
+      ],
+      "axis_tilt_deg": 0.0,
+      "pose": "lying"
+     }
+    }
+   ]
+  },
+  {
+   "seed": 2,
+   "strategy": "nut_only",
+   "oracle": false,
+   "initial": {
+    "xyz": [
+     0.7853,
+     -0.2466,
+     0.0229
+    ],
+    "axis_tilt_deg": 90.0,
+    "pose": "on_edge"
+   },
+   "nut_before_recovery": null,
+   "nut_after_recovery": null,
+   "final_nut": {
+    "xyz": [
+     0.7038,
+     -0.0781,
+     0.1148
+    ],
+    "axis_tilt_deg": 0.01,
+    "pose": "lying"
+   },
+   "recovery": null,
+   "handover": [],
+   "skill_done": true,
+   "skill_failed": false,
+   "reason": "",
+   "nut_goal": {
+    "met": true,
+    "pose_ok": true,
+    "distance_m": 0.0021,
+    "quality": 0.5336
+   },
+   "first_nut_met_step": 392,
+   "steps": 1200,
+   "episode_done": true,
+   "score": 7.5,
+   "success": false,
+   "violations": [],
+   "decoy_moved_mm": 0.94,
+   "small_bolt_moved_mm": 0.89,
+   "arm_decoy_contact_steps": 0,
+   "decoy_contact_stages": {},
+   "arm_small_bolt_contact_steps": 0,
+   "policy_s": 0.111,
+   "action_sha256": "2a1d4a2c8a806b01e9b7d0f94b4e0bb289599716160f3de962132559a789b033",
+   "events": [
+    {
+     "step": 0,
+     "stage": "observe",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.7853,
+       -0.2466,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 40,
+     "stage": "push_approach",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.7853,
+       -0.2466,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 104,
+     "stage": "push_down",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.7853,
+       -0.2466,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 128,
+     "stage": "push_across",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.7853,
+       -0.2466,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 152,
+     "stage": "push_up",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8287,
+       -0.2569,
+       0.019
+      ],
+      "axis_tilt_deg": 17.77,
+      "pose": "tilted"
+     }
+    },
+    {
+     "step": 184,
+     "stage": "reobserve",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8333,
+       -0.2583,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 208,
+     "stage": "orient",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8333,
+       -0.2583,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 232,
+     "stage": "descend",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8333,
+       -0.2583,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 256,
+     "stage": "close",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8333,
+       -0.2583,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 288,
+     "stage": "lift",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8385,
+       -0.2591,
+       0.0132
+      ],
+      "axis_tilt_deg": 0.8,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 320,
+     "stage": "transfer",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8326,
+       -0.2582,
+       0.1701
+      ],
+      "axis_tilt_deg": 0.23,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 352,
+     "stage": "lower",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.7112,
+       -0.0765,
+       0.1987
+      ],
+      "axis_tilt_deg": 0.35,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 376,
+     "stage": "release",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.7096,
+       -0.0732,
+       0.1313
+      ],
+      "axis_tilt_deg": 0.29,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 408,
+     "stage": "retreat",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.7038,
+       -0.0781,
+       0.1148
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 440,
+     "stage": "done",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.7038,
+       -0.0781,
+       0.1148
+      ],
+      "axis_tilt_deg": 0.0,
+      "pose": "lying"
+     }
+    }
+   ]
+  },
+  {
+   "seed": 6,
+   "strategy": "nut_only",
+   "oracle": false,
+   "initial": {
+    "xyz": [
+     0.8145,
+     -0.2246,
+     0.0229
+    ],
+    "axis_tilt_deg": 90.0,
+    "pose": "on_edge"
+   },
+   "nut_before_recovery": null,
+   "nut_after_recovery": null,
+   "final_nut": {
+    "xyz": [
+     0.7227,
+     -0.06,
+     0.1148
+    ],
+    "axis_tilt_deg": 0.01,
+    "pose": "lying"
+   },
+   "recovery": null,
+   "handover": [],
+   "skill_done": true,
+   "skill_failed": false,
+   "reason": "",
+   "nut_goal": {
+    "met": true,
+    "pose_ok": true,
+    "distance_m": 0.0024,
+    "quality": 0.4281
+   },
+   "first_nut_met_step": 400,
+   "steps": 1200,
+   "episode_done": true,
+   "score": 7.5,
+   "success": false,
+   "violations": [],
+   "decoy_moved_mm": 0.94,
+   "small_bolt_moved_mm": 0.53,
+   "arm_decoy_contact_steps": 0,
+   "decoy_contact_stages": {},
+   "arm_small_bolt_contact_steps": 0,
+   "policy_s": 0.117,
+   "action_sha256": "ed9bdff4960397f4709ef68385a8078fd2fe8edd2d7f872887d48ec10b2ec414",
+   "events": [
+    {
+     "step": 0,
+     "stage": "observe",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8145,
+       -0.2246,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 48,
+     "stage": "push_approach",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8145,
+       -0.2246,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 112,
+     "stage": "push_down",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8145,
+       -0.2246,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 136,
+     "stage": "push_across",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8145,
+       -0.2246,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 160,
+     "stage": "push_up",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8562,
+       -0.2174,
+       0.0184
+      ],
+      "axis_tilt_deg": 15.99,
+      "pose": "tilted"
+     }
+    },
+    {
+     "step": 192,
+     "stage": "reobserve",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8603,
+       -0.2168,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 216,
+     "stage": "orient",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8603,
+       -0.2168,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 240,
+     "stage": "descend",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8603,
+       -0.2168,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 264,
+     "stage": "close",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8603,
+       -0.2168,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 296,
+     "stage": "lift",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8648,
+       -0.2156,
+       0.0134
+      ],
+      "axis_tilt_deg": 0.82,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 328,
+     "stage": "transfer",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8606,
+       -0.2148,
+       0.1703
+      ],
+      "axis_tilt_deg": 0.22,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 360,
+     "stage": "lower",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.7292,
+       -0.058,
+       0.1988
+      ],
+      "axis_tilt_deg": 0.17,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 384,
+     "stage": "release",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.7274,
+       -0.055,
+       0.1314
+      ],
+      "axis_tilt_deg": 0.25,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 416,
+     "stage": "retreat",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.7227,
+       -0.06,
+       0.1148
+      ],
+      "axis_tilt_deg": 0.0,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 448,
+     "stage": "done",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.7227,
+       -0.06,
+       0.1148
+      ],
+      "axis_tilt_deg": 0.0,
+      "pose": "lying"
+     }
+    }
+   ]
+  },
+  {
+   "seed": 10,
+   "strategy": "nut_only",
+   "oracle": false,
+   "initial": {
+    "xyz": [
+     0.8153,
+     -0.1837,
+     0.0229
+    ],
+    "axis_tilt_deg": 90.0,
+    "pose": "on_edge"
+   },
+   "nut_before_recovery": null,
+   "nut_after_recovery": null,
+   "final_nut": {
+    "xyz": [
+     0.6615,
+     -0.0764,
+     0.1148
+    ],
+    "axis_tilt_deg": 0.01,
+    "pose": "lying"
+   },
+   "recovery": null,
+   "handover": [],
+   "skill_done": true,
+   "skill_failed": false,
+   "reason": "",
+   "nut_goal": {
+    "met": true,
+    "pose_ok": true,
+    "distance_m": 0.0012,
+    "quality": 0.8787
+   },
+   "first_nut_met_step": 416,
+   "steps": 1200,
+   "episode_done": true,
+   "score": 7.5,
+   "success": false,
+   "violations": [],
+   "decoy_moved_mm": 0.94,
+   "small_bolt_moved_mm": 0.89,
+   "arm_decoy_contact_steps": 0,
+   "decoy_contact_stages": {},
+   "arm_small_bolt_contact_steps": 0,
+   "policy_s": 0.124,
+   "action_sha256": "101dd6d3a0db6fe0ac77450f0be3f6d9556515a87b6a18a3388ee41b0b3d0a25",
+   "events": [
+    {
+     "step": 0,
+     "stage": "observe",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8153,
+       -0.1837,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 48,
+     "stage": "push_approach",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8153,
+       -0.1837,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 120,
+     "stage": "push_down",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8153,
+       -0.1837,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 144,
+     "stage": "push_across",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8153,
+       -0.1837,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 168,
+     "stage": "push_up",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8591,
+       -0.1859,
+       0.0185
+      ],
+      "axis_tilt_deg": 16.32,
+      "pose": "tilted"
+     }
+    },
+    {
+     "step": 200,
+     "stage": "reobserve",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8633,
+       -0.1865,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 224,
+     "stage": "orient",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8633,
+       -0.1865,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 248,
+     "stage": "descend",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8633,
+       -0.1865,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.02,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 272,
+     "stage": "close",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8633,
+       -0.1865,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.02,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 304,
+     "stage": "lift",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8676,
+       -0.1863,
+       0.0138
+      ],
+      "axis_tilt_deg": 0.52,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 336,
+     "stage": "transfer",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8625,
+       -0.186,
+       0.1707
+      ],
+      "axis_tilt_deg": 0.33,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 376,
+     "stage": "lower",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.6673,
+       -0.0766,
+       0.2
+      ],
+      "axis_tilt_deg": 0.35,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 400,
+     "stage": "release",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.6665,
+       -0.076,
+       0.132
+      ],
+      "axis_tilt_deg": 0.31,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 432,
+     "stage": "retreat",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.6615,
+       -0.0764,
+       0.1148
+      ],
+      "axis_tilt_deg": 0.0,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 464,
+     "stage": "done",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.6615,
+       -0.0764,
+       0.1148
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    }
+   ]
+  },
+  {
+   "seed": 14,
+   "strategy": "nut_only",
+   "oracle": false,
+   "initial": {
+    "xyz": [
+     0.8197,
+     -0.1937,
+     0.0229
+    ],
+    "axis_tilt_deg": 90.0,
+    "pose": "on_edge"
+   },
+   "nut_before_recovery": null,
+   "nut_after_recovery": null,
+   "final_nut": {
+    "xyz": [
+     0.6623,
+     -0.0535,
+     0.1148
+    ],
+    "axis_tilt_deg": 0.01,
+    "pose": "lying"
+   },
+   "recovery": null,
+   "handover": [],
+   "skill_done": true,
+   "skill_failed": false,
+   "reason": "",
+   "nut_goal": {
+    "met": true,
+    "pose_ok": true,
+    "distance_m": 0.0017,
+    "quality": 0.6733
+   },
+   "first_nut_met_step": 416,
+   "steps": 1200,
+   "episode_done": true,
+   "score": 7.5,
+   "success": false,
+   "violations": [],
+   "decoy_moved_mm": 0.94,
+   "small_bolt_moved_mm": 0.89,
+   "arm_decoy_contact_steps": 0,
+   "decoy_contact_stages": {},
+   "arm_small_bolt_contact_steps": 0,
+   "policy_s": 0.117,
+   "action_sha256": "694823e79e4eabae2fdb84ba5bc436e1d387dfb004cf970196a6461f9de83068",
+   "events": [
+    {
+     "step": 0,
+     "stage": "observe",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8197,
+       -0.1937,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 48,
+     "stage": "push_approach",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8197,
+       -0.1937,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 120,
+     "stage": "push_down",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8197,
+       -0.1937,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 144,
+     "stage": "push_across",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8197,
+       -0.1937,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 168,
+     "stage": "push_up",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8645,
+       -0.1951,
+       0.0187
+      ],
+      "axis_tilt_deg": 16.76,
+      "pose": "tilted"
+     }
+    },
+    {
+     "step": 200,
+     "stage": "reobserve",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8689,
+       -0.1953,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 224,
+     "stage": "orient",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8689,
+       -0.1953,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 248,
+     "stage": "descend",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8689,
+       -0.1953,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 272,
+     "stage": "close",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8689,
+       -0.1953,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 304,
+     "stage": "lift",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8738,
+       -0.1952,
+       0.0164
+      ],
+      "axis_tilt_deg": 0.5,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 336,
+     "stage": "transfer",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8683,
+       -0.1949,
+       0.1733
+      ],
+      "axis_tilt_deg": 0.3,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 376,
+     "stage": "lower",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.6698,
+       -0.05,
+       0.2025
+      ],
+      "axis_tilt_deg": 0.32,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 400,
+     "stage": "release",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.6689,
+       -0.049,
+       0.1346
+      ],
+      "axis_tilt_deg": 0.26,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 432,
+     "stage": "retreat",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.6623,
+       -0.0535,
+       0.1148
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 464,
+     "stage": "done",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.6623,
+       -0.0535,
+       0.1148
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    }
+   ]
+  },
+  {
+   "seed": 18,
+   "strategy": "nut_only",
+   "oracle": false,
+   "initial": {
+    "xyz": [
+     0.8127,
+     -0.2049,
+     0.0229
+    ],
+    "axis_tilt_deg": 90.0,
+    "pose": "on_edge"
+   },
+   "nut_before_recovery": null,
+   "nut_after_recovery": null,
+   "final_nut": {
+    "xyz": [
+     0.6843,
+     -0.0681,
+     0.1148
+    ],
+    "axis_tilt_deg": 0.0,
+    "pose": "lying"
+   },
+   "recovery": null,
+   "handover": [],
+   "skill_done": true,
+   "skill_failed": false,
+   "reason": "",
+   "nut_goal": {
+    "met": true,
+    "pose_ok": true,
+    "distance_m": 0.0002,
+    "quality": 1.0
+   },
+   "first_nut_met_step": 416,
+   "steps": 1200,
+   "episode_done": true,
+   "score": 7.5,
+   "success": false,
+   "violations": [],
+   "decoy_moved_mm": 0.94,
+   "small_bolt_moved_mm": 0.45,
+   "arm_decoy_contact_steps": 0,
+   "decoy_contact_stages": {},
+   "arm_small_bolt_contact_steps": 0,
+   "policy_s": 0.125,
+   "action_sha256": "27dbdabbadd6e0c8b5630a6f261b16f6e7254f6ab68000bb9c5d90b60dc8c366",
+   "events": [
+    {
+     "step": 0,
+     "stage": "observe",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8127,
+       -0.2049,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 48,
+     "stage": "push_approach",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8127,
+       -0.2049,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 120,
+     "stage": "push_down",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8127,
+       -0.2049,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 144,
+     "stage": "push_across",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8127,
+       -0.2049,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 168,
+     "stage": "push_up",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8546,
+       -0.2053,
+       0.0208
+      ],
+      "axis_tilt_deg": 23.77,
+      "pose": "tilted"
+     }
+    },
+    {
+     "step": 200,
+     "stage": "reobserve",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8615,
+       -0.2055,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.02,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 224,
+     "stage": "orient",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8615,
+       -0.2055,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 248,
+     "stage": "descend",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8615,
+       -0.2055,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 272,
+     "stage": "close",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8615,
+       -0.2055,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 304,
+     "stage": "lift",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8669,
+       -0.2057,
+       0.0131
+      ],
+      "axis_tilt_deg": 0.58,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 336,
+     "stage": "transfer",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8607,
+       -0.2053,
+       0.17
+      ],
+      "axis_tilt_deg": 0.25,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 376,
+     "stage": "lower",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.6898,
+       -0.0695,
+       0.1993
+      ],
+      "axis_tilt_deg": 0.26,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 400,
+     "stage": "release",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.6892,
+       -0.0689,
+       0.1313
+      ],
+      "axis_tilt_deg": 0.22,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 432,
+     "stage": "retreat",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.6843,
+       -0.0681,
+       0.1148
+      ],
+      "axis_tilt_deg": 0.0,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 464,
+     "stage": "done",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.6843,
+       -0.0681,
+       0.1148
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    }
+   ]
+  },
+  {
+   "seed": 19,
+   "strategy": "nut_only",
+   "oracle": false,
+   "initial": {
+    "xyz": [
+     0.8209,
+     -0.2079,
+     0.0229
+    ],
+    "axis_tilt_deg": 90.0,
+    "pose": "on_edge"
+   },
+   "nut_before_recovery": null,
+   "nut_after_recovery": null,
+   "final_nut": {
+    "xyz": [
+     0.6326,
+     -0.1005,
+     0.1148
+    ],
+    "axis_tilt_deg": 0.0,
+    "pose": "lying"
+   },
+   "recovery": null,
+   "handover": [],
+   "skill_done": true,
+   "skill_failed": false,
+   "reason": "",
+   "nut_goal": {
+    "met": true,
+    "pose_ok": true,
+    "distance_m": 0.0023,
+    "quality": 0.472
+   },
+   "first_nut_met_step": 408,
+   "steps": 1200,
+   "episode_done": true,
+   "score": 7.5,
+   "success": false,
+   "violations": [],
+   "decoy_moved_mm": 0.94,
+   "small_bolt_moved_mm": 0.89,
+   "arm_decoy_contact_steps": 0,
+   "decoy_contact_stages": {},
+   "arm_small_bolt_contact_steps": 0,
+   "policy_s": 0.12,
+   "action_sha256": "00bdfc0e0e00f567d4483ed6dcc4ab3210a9ecf899311ac815b77143d4ea8f97",
+   "events": [
+    {
+     "step": 0,
+     "stage": "observe",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8209,
+       -0.2079,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 48,
+     "stage": "push_approach",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8209,
+       -0.2079,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 112,
+     "stage": "push_down",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8209,
+       -0.2079,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 136,
+     "stage": "push_across",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8209,
+       -0.2079,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 160,
+     "stage": "push_up",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8641,
+       -0.2167,
+       0.016
+      ],
+      "axis_tilt_deg": 8.84,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 192,
+     "stage": "reobserve",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.866,
+       -0.2171,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 216,
+     "stage": "orient",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.866,
+       -0.2171,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 240,
+     "stage": "descend",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.866,
+       -0.2171,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 264,
+     "stage": "close",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.866,
+       -0.2171,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 296,
+     "stage": "lift",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8702,
+       -0.2184,
+       0.0138
+      ],
+      "axis_tilt_deg": 0.47,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 328,
+     "stage": "transfer",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8651,
+       -0.218,
+       0.1708
+      ],
+      "axis_tilt_deg": 0.43,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 368,
+     "stage": "lower",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.641,
+       -0.0993,
+       0.1998
+      ],
+      "axis_tilt_deg": 0.45,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 392,
+     "stage": "release",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.6396,
+       -0.0982,
+       0.1321
+      ],
+      "axis_tilt_deg": 0.38,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 424,
+     "stage": "retreat",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.6326,
+       -0.1005,
+       0.1148
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 456,
+     "stage": "done",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.6326,
+       -0.1005,
+       0.1148
+      ],
+      "axis_tilt_deg": 0.0,
+      "pose": "lying"
+     }
+    }
+   ]
+  },
+  {
+   "seed": 23,
+   "strategy": "nut_only",
+   "oracle": false,
+   "initial": {
+    "xyz": [
+     0.7861,
+     -0.2336,
+     0.0229
+    ],
+    "axis_tilt_deg": 90.0,
+    "pose": "on_edge"
+   },
+   "nut_before_recovery": null,
+   "nut_after_recovery": null,
+   "final_nut": {
+    "xyz": [
+     0.6753,
+     -0.0544,
+     0.1148
+    ],
+    "axis_tilt_deg": 0.01,
+    "pose": "lying"
+   },
+   "recovery": null,
+   "handover": [],
+   "skill_done": true,
+   "skill_failed": false,
+   "reason": "",
+   "nut_goal": {
+    "met": true,
+    "pose_ok": true,
+    "distance_m": 0.0015,
+    "quality": 0.7609
+   },
+   "first_nut_met_step": 408,
+   "steps": 1200,
+   "episode_done": true,
+   "score": 7.5,
+   "success": false,
+   "violations": [],
+   "decoy_moved_mm": 0.94,
+   "small_bolt_moved_mm": 0.89,
+   "arm_decoy_contact_steps": 0,
+   "decoy_contact_stages": {},
+   "arm_small_bolt_contact_steps": 0,
+   "policy_s": 0.119,
+   "action_sha256": "0143007bd8f539d38d0796acc948ce2bda7286b3adaad4c4eebe1845beae8f66",
+   "events": [
+    {
+     "step": 0,
+     "stage": "observe",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.7861,
+       -0.2336,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 40,
+     "stage": "push_approach",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.7861,
+       -0.2336,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 112,
+     "stage": "push_down",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.7861,
+       -0.2336,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 136,
+     "stage": "push_across",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.7861,
+       -0.2336,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 160,
+     "stage": "push_up",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8296,
+       -0.2238,
+       0.0167
+      ],
+      "axis_tilt_deg": 10.82,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 192,
+     "stage": "reobserve",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8321,
+       -0.2233,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.02,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 216,
+     "stage": "orient",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8321,
+       -0.2233,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.02,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 240,
+     "stage": "descend",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8321,
+       -0.2233,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 264,
+     "stage": "close",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8321,
+       -0.2233,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 296,
+     "stage": "lift",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8364,
+       -0.2226,
+       0.0126
+      ],
+      "axis_tilt_deg": 0.81,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 328,
+     "stage": "transfer",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8323,
+       -0.2217,
+       0.1694
+      ],
+      "axis_tilt_deg": 0.29,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 368,
+     "stage": "lower",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.6819,
+       -0.057,
+       0.1983
+      ],
+      "axis_tilt_deg": 0.25,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 392,
+     "stage": "release",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.6805,
+       -0.0548,
+       0.1307
+      ],
+      "axis_tilt_deg": 0.32,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 424,
+     "stage": "retreat",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.6753,
+       -0.0544,
+       0.1148
+      ],
+      "axis_tilt_deg": 0.0,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 456,
+     "stage": "done",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.6753,
+       -0.0544,
+       0.1148
+      ],
+      "axis_tilt_deg": 0.0,
+      "pose": "lying"
+     }
+    }
+   ]
+  },
+  {
+   "seed": 27,
+   "strategy": "nut_only",
+   "oracle": false,
+   "initial": {
+    "xyz": [
+     0.7746,
+     -0.2351,
+     0.0229
+    ],
+    "axis_tilt_deg": 90.0,
+    "pose": "on_edge"
+   },
+   "nut_before_recovery": null,
+   "nut_after_recovery": null,
+   "final_nut": {
+    "xyz": [
+     0.668,
+     -0.0719,
+     0.1148
+    ],
+    "axis_tilt_deg": 0.01,
+    "pose": "lying"
+   },
+   "recovery": null,
+   "handover": [],
+   "skill_done": true,
+   "skill_failed": false,
+   "reason": "",
+   "nut_goal": {
+    "met": true,
+    "pose_ok": true,
+    "distance_m": 0.0014,
+    "quality": 0.7911
+   },
+   "first_nut_met_step": 400,
+   "steps": 1200,
+   "episode_done": true,
+   "score": 7.5,
+   "success": false,
+   "violations": [],
+   "decoy_moved_mm": 0.94,
+   "small_bolt_moved_mm": 0.89,
+   "arm_decoy_contact_steps": 0,
+   "decoy_contact_stages": {},
+   "arm_small_bolt_contact_steps": 0,
+   "policy_s": 0.115,
+   "action_sha256": "ad3a735d110fe1354b909312e8a7ad28568ca7977d90a6e9971af217d16e7c05",
+   "events": [
+    {
+     "step": 0,
+     "stage": "observe",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.7746,
+       -0.2351,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 40,
+     "stage": "push_approach",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.7746,
+       -0.2351,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 104,
+     "stage": "push_down",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.7746,
+       -0.2351,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 128,
+     "stage": "push_across",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.7746,
+       -0.2351,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 152,
+     "stage": "push_up",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8156,
+       -0.2436,
+       0.0178
+      ],
+      "axis_tilt_deg": 13.95,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 184,
+     "stage": "reobserve",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.819,
+       -0.2444,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 208,
+     "stage": "orient",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.819,
+       -0.2444,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 232,
+     "stage": "descend",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.819,
+       -0.2444,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.02,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 256,
+     "stage": "close",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.819,
+       -0.2444,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 288,
+     "stage": "lift",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8233,
+       -0.2456,
+       0.0129
+      ],
+      "axis_tilt_deg": 0.51,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 320,
+     "stage": "transfer",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8182,
+       -0.2448,
+       0.1698
+      ],
+      "axis_tilt_deg": 0.28,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 360,
+     "stage": "lower",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.6736,
+       -0.0712,
+       0.1993
+      ],
+      "axis_tilt_deg": 0.3,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 384,
+     "stage": "release",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.6732,
+       -0.0707,
+       0.1311
+      ],
+      "axis_tilt_deg": 0.26,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 416,
+     "stage": "retreat",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.668,
+       -0.0719,
+       0.1148
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 448,
+     "stage": "done",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.668,
+       -0.0719,
+       0.1148
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    }
+   ]
+  },
+  {
+   "seed": 31,
+   "strategy": "nut_only",
+   "oracle": false,
+   "initial": {
+    "xyz": [
+     0.7771,
+     -0.2369,
+     0.0229
+    ],
+    "axis_tilt_deg": 90.0,
+    "pose": "on_edge"
+   },
+   "nut_before_recovery": null,
+   "nut_after_recovery": null,
+   "final_nut": {
+    "xyz": [
+     0.6514,
+     -0.0407,
+     0.1148
+    ],
+    "axis_tilt_deg": 0.0,
+    "pose": "lying"
+   },
+   "recovery": null,
+   "handover": [],
+   "skill_done": true,
+   "skill_failed": false,
+   "reason": "",
+   "nut_goal": {
+    "met": true,
+    "pose_ok": true,
+    "distance_m": 0.0008,
+    "quality": 1.0
+   },
+   "first_nut_met_step": 384,
+   "steps": 1200,
+   "episode_done": true,
+   "score": 7.5,
+   "success": false,
+   "violations": [],
+   "decoy_moved_mm": 0.94,
+   "small_bolt_moved_mm": 0.89,
+   "arm_decoy_contact_steps": 0,
+   "decoy_contact_stages": {},
+   "arm_small_bolt_contact_steps": 0,
+   "policy_s": 0.114,
+   "action_sha256": "05e49d7e3b860a6196acf05ca77600e5a409b9c546f9811f6cadb0a17bd29704",
+   "events": [
+    {
+     "step": 0,
+     "stage": "observe",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.7771,
+       -0.2369,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 40,
+     "stage": "push_approach",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.7771,
+       -0.2369,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 80,
+     "stage": "push_down",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.7771,
+       -0.2369,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 104,
+     "stage": "push_across",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.7771,
+       -0.2369,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 128,
+     "stage": "push_up",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8143,
+       -0.2124,
+       0.0127
+      ],
+      "axis_tilt_deg": 1.17,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 160,
+     "stage": "reobserve",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.814,
+       -0.2125,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 184,
+     "stage": "orient",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.814,
+       -0.2125,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 216,
+     "stage": "descend",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.814,
+       -0.2125,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.02,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 240,
+     "stage": "close",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.814,
+       -0.2125,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.02,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 272,
+     "stage": "lift",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8187,
+       -0.2107,
+       0.0138
+      ],
+      "axis_tilt_deg": 0.87,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 304,
+     "stage": "transfer",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8135,
+       -0.2102,
+       0.1705
+      ],
+      "axis_tilt_deg": 0.29,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 344,
+     "stage": "lower",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.6547,
+       -0.0367,
+       0.2
+      ],
+      "axis_tilt_deg": 0.3,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 368,
+     "stage": "release",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.6543,
+       -0.0361,
+       0.132
+      ],
+      "axis_tilt_deg": 0.3,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 400,
+     "stage": "retreat",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.6514,
+       -0.0407,
+       0.1148
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 432,
+     "stage": "done",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.6514,
+       -0.0407,
+       0.1148
+      ],
+      "axis_tilt_deg": 0.0,
+      "pose": "lying"
+     }
+    }
+   ]
+  },
+  {
+   "seed": 35,
+   "strategy": "nut_only",
+   "oracle": false,
+   "initial": {
+    "xyz": [
+     0.8012,
+     -0.1783,
+     0.0229
+    ],
+    "axis_tilt_deg": 90.0,
+    "pose": "on_edge"
+   },
+   "nut_before_recovery": null,
+   "nut_after_recovery": null,
+   "final_nut": {
+    "xyz": [
+     0.6711,
+     -0.0397,
+     0.1148
+    ],
+    "axis_tilt_deg": 0.0,
+    "pose": "lying"
+   },
+   "recovery": null,
+   "handover": [],
+   "skill_done": true,
+   "skill_failed": false,
+   "reason": "",
+   "nut_goal": {
+    "met": true,
+    "pose_ok": true,
+    "distance_m": 0.0017,
+    "quality": 0.6883
+   },
+   "first_nut_met_step": 400,
+   "steps": 1200,
+   "episode_done": true,
+   "score": 7.5,
+   "success": false,
+   "violations": [],
+   "decoy_moved_mm": 0.94,
+   "small_bolt_moved_mm": 0.54,
+   "arm_decoy_contact_steps": 0,
+   "decoy_contact_stages": {},
+   "arm_small_bolt_contact_steps": 0,
+   "policy_s": 0.118,
+   "action_sha256": "0cc60838abf4e71863372788970029c812648cf4bea5481b31dcffbef692c687",
+   "events": [
+    {
+     "step": 0,
+     "stage": "observe",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8012,
+       -0.1783,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 40,
+     "stage": "push_approach",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8012,
+       -0.1783,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 104,
+     "stage": "push_down",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8012,
+       -0.1783,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 128,
+     "stage": "push_across",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8012,
+       -0.1783,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 152,
+     "stage": "push_up",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8426,
+       -0.1649,
+       0.0175
+      ],
+      "axis_tilt_deg": 13.13,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 184,
+     "stage": "reobserve",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8457,
+       -0.1639,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 208,
+     "stage": "orient",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8457,
+       -0.1639,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 232,
+     "stage": "descend",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8457,
+       -0.1639,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 256,
+     "stage": "close",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8457,
+       -0.1639,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 288,
+     "stage": "lift",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8515,
+       -0.1643,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.65,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 320,
+     "stage": "transfer",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8479,
+       -0.164,
+       0.1696
+      ],
+      "axis_tilt_deg": 0.21,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 360,
+     "stage": "lower",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.6763,
+       -0.0358,
+       0.199
+      ],
+      "axis_tilt_deg": 0.21,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 384,
+     "stage": "release",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.6758,
+       -0.0353,
+       0.1305
+      ],
+      "axis_tilt_deg": 0.26,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 416,
+     "stage": "retreat",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.6711,
+       -0.0397,
+       0.1148
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 448,
+     "stage": "done",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.6711,
+       -0.0397,
+       0.1148
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    }
+   ]
+  },
+  {
+   "seed": 36,
+   "strategy": "nut_only",
+   "oracle": false,
+   "initial": {
+    "xyz": [
+     0.8061,
+     -0.181,
+     0.0229
+    ],
+    "axis_tilt_deg": 90.0,
+    "pose": "on_edge"
+   },
+   "nut_before_recovery": null,
+   "nut_after_recovery": null,
+   "final_nut": {
+    "xyz": [
+     0.6921,
+     -0.0407,
+     0.1148
+    ],
+    "axis_tilt_deg": 0.01,
+    "pose": "lying"
+   },
+   "recovery": null,
+   "handover": [],
+   "skill_done": true,
+   "skill_failed": false,
+   "reason": "",
+   "nut_goal": {
+    "met": true,
+    "pose_ok": true,
+    "distance_m": 0.0002,
+    "quality": 1.0
+   },
+   "first_nut_met_step": 384,
+   "steps": 1200,
+   "episode_done": true,
+   "score": 7.5,
+   "success": false,
+   "violations": [],
+   "decoy_moved_mm": 0.94,
+   "small_bolt_moved_mm": 0.89,
+   "arm_decoy_contact_steps": 0,
+   "decoy_contact_stages": {},
+   "arm_small_bolt_contact_steps": 0,
+   "policy_s": 0.103,
+   "action_sha256": "757902dfeef0c26e708c900be8113f925c5c7c5c125a755af663312c312b65b9",
+   "events": [
+    {
+     "step": 0,
+     "stage": "observe",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8061,
+       -0.181,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 40,
+     "stage": "push_approach",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8061,
+       -0.181,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 96,
+     "stage": "push_down",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8061,
+       -0.181,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 120,
+     "stage": "push_across",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8061,
+       -0.181,
+       0.0229
+      ],
+      "axis_tilt_deg": 90.0,
+      "pose": "on_edge"
+     }
+    },
+    {
+     "step": 144,
+     "stage": "push_up",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8488,
+       -0.1917,
+       0.0161
+      ],
+      "axis_tilt_deg": 9.13,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 176,
+     "stage": "reobserve",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8507,
+       -0.1923,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 192,
+     "stage": "orient",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8507,
+       -0.1923,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 216,
+     "stage": "descend",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8507,
+       -0.1923,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 240,
+     "stage": "close",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8507,
+       -0.1923,
+       0.0127
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 272,
+     "stage": "lift",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8553,
+       -0.1933,
+       0.0128
+      ],
+      "axis_tilt_deg": 0.47,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 304,
+     "stage": "transfer",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.8497,
+       -0.193,
+       0.1698
+      ],
+      "axis_tilt_deg": 0.34,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 344,
+     "stage": "lower",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.6978,
+       -0.0393,
+       0.1991
+      ],
+      "axis_tilt_deg": 0.33,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 368,
+     "stage": "release",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.6974,
+       -0.0388,
+       0.131
+      ],
+      "axis_tilt_deg": 0.29,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 400,
+     "stage": "retreat",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.6921,
+       -0.0407,
+       0.1148
+      ],
+      "axis_tilt_deg": 0.01,
+      "pose": "lying"
+     }
+    },
+    {
+     "step": 432,
+     "stage": "done",
+     "reason": "",
+     "nut": {
+      "xyz": [
+       0.6921,
+       -0.0407,
+       0.1148
+      ],
+      "axis_tilt_deg": 0.0,
+      "pose": "lying"
+     }
+    }
+   ]
+  }
+ ]
+}

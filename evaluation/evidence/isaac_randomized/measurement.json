@@ -1,0 +1,110 @@
+{
+  "name": "rc-isaac-cell-7b9526bb2a",
+  "image": "nvcr.io/nvidia/isaac-sim@sha256:bcb96e0b87c28ad446a2a6a2f0fdb7d82b9867f18b96a94c796912c61f07337f",
+  "gpu": "L40S",
+  "cpu": 6,
+  "memory_mib": 32768,
+  "timeout_s": 420,
+  "worker_sha256": "edb044d576485f810af411b76d683862e245a61c82e6b5b088938eabf1c89c2c",
+  "manifest_sha256": "faa6e5b117e6f8cff318575726cdc73350f5e2e88769fe0a5a1709719d6e7f57",
+  "events": [
+    {
+      "event": "board",
+      "identity": "NVIDIA L40S, 620.70.06, 46068, 9"
+    },
+    {
+      "event": "kit_ready",
+      "elapsed_s": 46.473062085
+    },
+    {
+      "event": "warmup",
+      "environments": 4,
+      "camera_products": 12,
+      "variant": "warm"
+    },
+    {
+      "event": "measurement",
+      "environments": 4,
+      "camera_products": 12,
+      "variant": "warm",
+      "steps": 6,
+      "captured_triplets": 24,
+      "elapsed_s": 2.0694765079999797,
+      "triplets_per_s": 11.597135752555369,
+      "sampled_vram_mib": 3477,
+      "sampled_util_pct": 45,
+      "saved_triplets": 0
+    },
+    {
+      "event": "warmup",
+      "environments": 4,
+      "camera_products": 12,
+      "variant": "cool"
+    },
+    {
+      "event": "measurement",
+      "environments": 4,
+      "camera_products": 12,
+      "variant": "cool",
+      "steps": 6,
+      "captured_triplets": 24,
+      "elapsed_s": 2.101208522999997,
+      "triplets_per_s": 11.421998215452716,
+      "sampled_vram_mib": 3477,
+      "sampled_util_pct": 45,
+      "saved_triplets": 0
+    },
+    {
+      "event": "warmup",
+      "environments": 8,
+      "camera_products": 24,
+      "variant": "warm"
+    },
+    {
+      "event": "measurement",
+      "environments": 8,
+      "camera_products": 24,
+      "variant": "warm",
+      "steps": 6,
+      "captured_triplets": 48,
+      "elapsed_s": 3.94550196900002,
+      "triplets_per_s": 12.165752387690612,
+      "sampled_vram_mib": 5525,
+      "sampled_util_pct": 0,
+      "saved_triplets": 8
+    },
+    {
+      "event": "warmup",
+      "environments": 8,
+      "camera_products": 24,
+      "variant": "cool"
+    },
+    {
+      "event": "measurement",
+      "environments": 8,
+      "camera_products": 24,
+      "variant": "cool",
+      "steps": 6,
+      "captured_triplets": 48,
+      "elapsed_s": 3.846881034000006,
+      "triplets_per_s": 12.477640866915335,
+      "sampled_vram_mib": 5525,
+      "sampled_util_pct": 0,
+      "saved_triplets": 8
+    },
+    {
+      "event": "complete",
+      "parents": 8,
+      "triplets": 16,
+      "images": 48,
+      "masks": 48
+    }
+  ],
+  "cpu_image_build_s": 0.2823461249936372,
+  "app_id": "ap-HQzrXN9OFcU7HaVa1IxGyj",
+  "modal_image": "im-b2ArWwdPhMXkI7N6Sigicy",
+  "sandbox_id": "sb-6NgRqU3Qd36TYCLNXZS6Jz",
+  "exit_code": 0,
+  "samples_zip_sha256": "6faf4182ee324eab92b78b5eee8b531f2aca2cbbaa70251d1d36b52531019146",
+  "create_to_terminate_s": 183.00135037500877
+}

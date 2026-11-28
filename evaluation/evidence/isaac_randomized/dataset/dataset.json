@@ -1,0 +1,4159 @@
+{
+  "version": "isaac-randomized-v1",
+  "master_seed": 20261128,
+  "roles": [
+    "wrist",
+    "left",
+    "right"
+  ],
+  "classes": [
+    "background",
+    "table",
+    "pedestal",
+    "arm",
+    "gripper",
+    "fixture",
+    "small_bolt",
+    "large_bolt",
+    "nut",
+    "washer",
+    "item0",
+    "item1",
+    "item2",
+    "item3"
+  ],
+  "size": [
+    640,
+    360
+  ],
+  "records": [
+    {
+      "sample_id": "bin_drop-60000/warm",
+      "parent_id": "bin_drop-60000",
+      "split": "train",
+      "seed": 60000,
+      "capture_id": "8/warm/6",
+      "variant": "warm",
+      "kind": "static_perception",
+      "appearance": {
+        "illumination": {
+          "color": [
+            1.0,
+            0.83,
+            0.68
+          ],
+          "dome": 750.0,
+          "sun": 1900.0,
+          "rotation": [
+            18.0,
+            -38.0,
+            22.0
+          ]
+        },
+        "table": [
+          [
+            0.3478396166099765,
+            0.169512647067239,
+            0.12571258618296693
+          ],
+          0.8742267626335017
+        ],
+        "table_prims": 2
+      },
+      "instruction": "Put the white block into the teal bin.",
+      "proprio": {
+        "joint_pos": [
+          -2.9320279878138145,
+          -1.2789594204432009,
+          -2.0761594414730618,
+          -1.3655259247614349,
+          1.5704740055981032,
+          0.6151733069579489
+        ],
+        "joint_vel": [
+          4.5663346062648853e-07,
+          4.05467657749281e-06,
+          1.5701697281967633e-05,
+          6.805549742426559e-06,
+          1.1893476575208689e-07,
+          -3.045910064747028e-09
+        ],
+        "gripper": 0.9967845165201435,
+        "ee_pos": [
+          0.5253923983081917,
+          -0.06638272943044018,
+          0.3974465777057528
+        ],
+        "ee_quat": [
+          -0.003997409131984875,
+          0.006454014603195057,
+          0.9999706396870081,
+          -0.001042199447949905
+        ]
+      },
+      "cameras": {
+        "wrist": {
+          "path": "/base_link/base_link_inertia/shoulder_link/upper_arm_link/forearm_link/wrist_1_link/wrist_2_link/wrist_3_link/flange/tool0/cam_wrist",
+          "centre_world_m": [
+            0.6363928092041419,
+            -0.05367338187961931,
+            0.6500340861640155
+          ],
+          "camera_to_world": [
+            [
+              -0.012899318027431439,
+              0.9207098033449239,
+              0.39003469796798695
+            ],
+            [
+              -0.999914519031625,
+              -0.012710717611426503,
+              -0.003064683924464129
+            ],
+            [
+              0.0021359363711213886,
+              -0.3900408897569,
+              0.9207950597681682
+            ]
+          ],
+          "vertical_fov_deg": 61.1
+        },
+        "left": {
+          "path": "/cam_left",
+          "centre_world_m": [
+            1.0187221401228417,
+            0.31235943281138806,
+            0.19954629148906045
+          ],
+          "camera_to_world": [
+            [
+              -0.5720910474710623,
+              -0.09034220110736596,
+              0.815199435783992
+            ],
+            [
+              0.8201815017126952,
+              -0.05845753581818541,
+              0.5691089708960608
+            ],
+            [
+              -0.0037600068843908763,
+              0.9941936447217623,
+              0.10754003507107257
+            ]
+          ],
+          "vertical_fov_deg": 54.9
+        },
+        "right": {
+          "path": "/cam_right",
+          "centre_world_m": [
+            1.1123547144114854,
+            -0.1955319393755527,
+            0.5633585467405976
+          ],
+          "camera_to_world": [
+            [
+              0.432788910628404,
+              -0.5961487790664806,
+              0.676239892386292
+            ],
+            [
+              0.9007377327559063,
+              0.3167038762562185,
+              -0.29727124239326486
+            ],
+            [
+              -0.03694990699350614,
+              0.7377704846236601,
+              0.6740396252382652
+            ]
+          ],
+          "vertical_fov_deg": 54.9
+        }
+      },
+      "views": {
+        "wrist": {
+          "paths": {
+            "rgb": {
+              "path": "train/bin_drop-60000/warm/wrist_rgb.png",
+              "file_sha256": "9eb81fe24691809c05243f1999b9344c463546ab0d8a68a534b676a00ba1646e"
+            },
+            "class": {
+              "path": "train/bin_drop-60000/warm/wrist_class.png",
+              "file_sha256": "0d54d200465f1117f0ad607cc722f0bf767aae3c30f7f0803e93b4fe23a70d50"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              197417,
+              197531
+            ],
+            "pedestal": [
+              3544,
+              3657
+            ],
+            "arm": [
+              1832,
+              1832
+            ],
+            "gripper": [
+              22490,
+              22490
+            ],
+            "fixture": [
+              4331,
+              4332
+            ],
+            "item0": [
+              672,
+              672
+            ]
+          }
+        },
+        "left": {
+          "paths": {
+            "rgb": {
+              "path": "train/bin_drop-60000/warm/left_rgb.png",
+              "file_sha256": "bf0bf2259770d3e724a0205462f9725a83717c83c5fc486df8936bf260077f07"
+            },
+            "class": {
+              "path": "train/bin_drop-60000/warm/left_class.png",
+              "file_sha256": "ff85158f5d8d3db881950308ebf2c294a4d34662abfdd92b7752a47e07392dc5"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              85763,
+              85775
+            ],
+            "pedestal": [
+              4102,
+              4125
+            ],
+            "arm": [
+              11294,
+              11296
+            ],
+            "fixture": [
+              5512,
+              5513
+            ],
+            "item0": [
+              862,
+              862
+            ]
+          }
+        },
+        "right": {
+          "paths": {
+            "rgb": {
+              "path": "train/bin_drop-60000/warm/right_rgb.png",
+              "file_sha256": "28cfb3c32d70caa136dea935e282ab6b119ad32677aceff703fb8ab7bc8664b5"
+            },
+            "class": {
+              "path": "train/bin_drop-60000/warm/right_class.png",
+              "file_sha256": "ddfebb7f514e04a5e992e6d4e9fd02f3825332c22e62b303f5d9e744f57d3a73"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              203465,
+              203510
+            ],
+            "pedestal": [
+              2956,
+              3001
+            ],
+            "arm": [
+              3397,
+              3397
+            ],
+            "fixture": [
+              2750,
+              2750
+            ],
+            "item0": [
+              668,
+              668
+            ]
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "platform_place-60101/warm",
+      "parent_id": "platform_place-60101",
+      "split": "train",
+      "seed": 60101,
+      "capture_id": "8/warm/6",
+      "variant": "warm",
+      "kind": "static_perception",
+      "appearance": {
+        "illumination": {
+          "color": [
+            1.0,
+            0.83,
+            0.68
+          ],
+          "dome": 750.0,
+          "sun": 1900.0,
+          "rotation": [
+            18.0,
+            -38.0,
+            22.0
+          ]
+        },
+        "table": [
+          [
+            0.33618772922183254,
+            0.23226369610434094,
+            0.12324806248748038
+          ],
+          0.885904087092993
+        ],
+        "table_prims": 2
+      },
+      "instruction": "Place the blue brick on the raised teal platform.",
+      "proprio": {
+        "joint_pos": [
+          -2.9320279878138145,
+          -1.2789594204432009,
+          -2.0761594414730618,
+          -1.3655259247614349,
+          1.5704740055981032,
+          0.6151733069579489
+        ],
+        "joint_vel": [
+          4.5663346062648853e-07,
+          4.05467657749281e-06,
+          1.5701697281967633e-05,
+          6.805549742426559e-06,
+          1.1893476575208689e-07,
+          -3.045910064747028e-09
+        ],
+        "gripper": 0.9967845165201435,
+        "ee_pos": [
+          0.5253923983081917,
+          -0.06638272943044018,
+          0.3974465777057528
+        ],
+        "ee_quat": [
+          -0.003997409131984875,
+          0.006454014603195057,
+          0.9999706396870081,
+          -0.001042199447949905
+        ]
+      },
+      "cameras": {
+        "wrist": {
+          "path": "/base_link/base_link_inertia/shoulder_link/upper_arm_link/forearm_link/wrist_1_link/wrist_2_link/wrist_3_link/flange/tool0/cam_wrist",
+          "centre_world_m": [
+            0.6363928092041419,
+            -0.05367338187961931,
+            0.6500340861640155
+          ],
+          "camera_to_world": [
+            [
+              -0.012899318027431439,
+              0.9207098033449239,
+              0.39003469796798695
+            ],
+            [
+              -0.999914519031625,
+              -0.012710717611426503,
+              -0.003064683924464129
+            ],
+            [
+              0.0021359363711213886,
+              -0.3900408897569,
+              0.9207950597681682
+            ]
+          ],
+          "vertical_fov_deg": 61.1
+        },
+        "left": {
+          "path": "/cam_left",
+          "centre_world_m": [
+            1.0255261340066497,
+            0.310961588590447,
+            0.20057929065503055
+          ],
+          "camera_to_world": [
+            [
+              -0.5720910474710623,
+              -0.09034220110736596,
+              0.815199435783992
+            ],
+            [
+              0.8201815017126952,
+              -0.05845753581818541,
+              0.5691089708960608
+            ],
+            [
+              -0.0037600068843908763,
+              0.9941936447217623,
+              0.10754003507107257
+            ]
+          ],
+          "vertical_fov_deg": 54.9
+        },
+        "right": {
+          "path": "/cam_right",
+          "centre_world_m": [
+            1.1189024384973287,
+            -0.19681421899011597,
+            0.5564062206804657
+          ],
+          "camera_to_world": [
+            [
+              0.432788910628404,
+              -0.5961487790664806,
+              0.676239892386292
+            ],
+            [
+              0.9007377327559063,
+              0.3167038762562185,
+              -0.29727124239326486
+            ],
+            [
+              -0.03694990699350614,
+              0.7377704846236601,
+              0.6740396252382652
+            ]
+          ],
+          "vertical_fov_deg": 54.9
+        }
+      },
+      "views": {
+        "wrist": {
+          "paths": {
+            "rgb": {
+              "path": "train/platform_place-60101/warm/wrist_rgb.png",
+              "file_sha256": "0f5b4fb140d7a27724dda18f8eb06e2166dd5621affb313837966b562a69c557"
+            },
+            "class": {
+              "path": "train/platform_place-60101/warm/wrist_class.png",
+              "file_sha256": "bebf089e6cf72426ef81cecb5bd1bde0cf2371d56a096309f00ce7b6bb31e740"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              197465,
+              197579
+            ],
+            "pedestal": [
+              3544,
+              3657
+            ],
+            "arm": [
+              1832,
+              1832
+            ],
+            "gripper": [
+              22490,
+              22490
+            ],
+            "fixture": [
+              4123,
+              4124
+            ],
+            "item0": [
+              832,
+              832
+            ]
+          }
+        },
+        "left": {
+          "paths": {
+            "rgb": {
+              "path": "train/platform_place-60101/warm/left_rgb.png",
+              "file_sha256": "9be79151bbe176667cf26a509916e513779fcddd373574e577afa9bf96720db9"
+            },
+            "class": {
+              "path": "train/platform_place-60101/warm/left_class.png",
+              "file_sha256": "a546aa2959bdb0a3c0eed2d94a7f7616b65c1e7735edd8fcf52b34646c39c9b7"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              85658,
+              85670
+            ],
+            "pedestal": [
+              4091,
+              4116
+            ],
+            "arm": [
+              11795,
+              11795
+            ],
+            "fixture": [
+              4862,
+              4862
+            ],
+            "item0": [
+              919,
+              919
+            ]
+          }
+        },
+        "right": {
+          "paths": {
+            "rgb": {
+              "path": "train/platform_place-60101/warm/right_rgb.png",
+              "file_sha256": "ec4f6f03ca4701b43077827be1daa15ee2b0c68cd0fde685bb606f30f479571d"
+            },
+            "class": {
+              "path": "train/platform_place-60101/warm/right_class.png",
+              "file_sha256": "da7df904d2deb1394792d252cfc1135dc6a881a064d81acf090dc9498b8287e3"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              203454,
+              203502
+            ],
+            "pedestal": [
+              2975,
+              3022
+            ],
+            "arm": [
+              3652,
+              3652
+            ],
+            "fixture": [
+              2583,
+              2583
+            ],
+            "item0": [
+              856,
+              857
+            ]
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "rod_alignment-60602/warm",
+      "parent_id": "rod_alignment-60602",
+      "split": "train",
+      "seed": 60602,
+      "capture_id": "8/warm/6",
+      "variant": "warm",
+      "kind": "static_perception",
+      "appearance": {
+        "illumination": {
+          "color": [
+            1.0,
+            0.83,
+            0.68
+          ],
+          "dome": 750.0,
+          "sun": 1900.0,
+          "rotation": [
+            18.0,
+            -38.0,
+            22.0
+          ]
+        },
+        "table": [
+          [
+            0.281822247411075,
+            0.21774060611152302,
+            0.09993363128851061
+          ],
+          0.6523502381141953
+        ],
+        "table_prims": 2
+      },
+      "instruction": "Lay the blue rod lengthwise between the teal rails.",
+      "proprio": {
+        "joint_pos": [
+          -2.9320279878138145,
+          -1.2789594204432009,
+          -2.0761594414730618,
+          -1.3655259247614349,
+          1.5704740055981032,
+          0.6151733069579489
+        ],
+        "joint_vel": [
+          4.5663346062648853e-07,
+          4.05467657749281e-06,
+          1.5701697281967633e-05,
+          6.805549742426559e-06,
+          1.1893476575208689e-07,
+          -3.045910064747028e-09
+        ],
+        "gripper": 0.9967845165201435,
+        "ee_pos": [
+          0.5253923983081917,
+          -0.06638272943044018,
+          0.3974465777057528
+        ],
+        "ee_quat": [
+          -0.003997409131984875,
+          0.006454014603195057,
+          0.9999706396870081,
+          -0.001042199447949905
+        ]
+      },
+      "cameras": {
+        "wrist": {
+          "path": "/base_link/base_link_inertia/shoulder_link/upper_arm_link/forearm_link/wrist_1_link/wrist_2_link/wrist_3_link/flange/tool0/cam_wrist",
+          "centre_world_m": [
+            0.6363928092041419,
+            -0.05367338187961931,
+            0.6500340861640155
+          ],
+          "camera_to_world": [
+            [
+              -0.012899318027431439,
+              0.9207098033449239,
+              0.39003469796798695
+            ],
+            [
+              -0.999914519031625,
+              -0.012710717611426503,
+              -0.003064683924464129
+            ],
+            [
+              0.0021359363711213886,
+              -0.3900408897569,
+              0.9207950597681682
+            ]
+          ],
+          "vertical_fov_deg": 61.1
+        },
+        "left": {
+          "path": "/cam_left",
+          "centre_world_m": [
+            1.0172153149977754,
+            0.29997899377054693,
+            0.20094257170660104
+          ],
+          "camera_to_world": [
+            [
+              -0.5720910474710623,
+              -0.09034220110736596,
+              0.815199435783992
+            ],
+            [
+              0.8201815017126952,
+              -0.05845753581818541,
+              0.5691089708960608
+            ],
+            [
+              -0.0037600068843908763,
+              0.9941936447217623,
+              0.10754003507107257
+            ]
+          ],
+          "vertical_fov_deg": 54.9
+        },
+        "right": {
+          "path": "/cam_right",
+          "centre_world_m": [
+            1.1316440476676444,
+            -0.18945756815483533,
+            0.5531476477903007
+          ],
+          "camera_to_world": [
+            [
+              0.432788910628404,
+              -0.5961487790664806,
+              0.676239892386292
+            ],
+            [
+              0.9007377327559063,
+              0.3167038762562185,
+              -0.29727124239326486
+            ],
+            [
+              -0.03694990699350614,
+              0.7377704846236601,
+              0.6740396252382652
+            ]
+          ],
+          "vertical_fov_deg": 54.9
+        }
+      },
+      "views": {
+        "wrist": {
+          "paths": {
+            "rgb": {
+              "path": "train/rod_alignment-60602/warm/wrist_rgb.png",
+              "file_sha256": "d6111c3a7f93078655a4a6ec30c348a3706d9158cfa605a0bcbd80a37affd8dc"
+            },
+            "class": {
+              "path": "train/rod_alignment-60602/warm/wrist_class.png",
+              "file_sha256": "7297d14cb14df2dd75a1e72f41fe167854cccb474acd2a444258f695768f4880"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              199479,
+              199593
+            ],
+            "pedestal": [
+              3544,
+              3657
+            ],
+            "arm": [
+              1832,
+              1832
+            ],
+            "gripper": [
+              22490,
+              22490
+            ],
+            "fixture": [
+              2320,
+              2321
+            ],
+            "item0": [
+              621,
+              621
+            ]
+          }
+        },
+        "left": {
+          "paths": {
+            "rgb": {
+              "path": "train/rod_alignment-60602/warm/left_rgb.png",
+              "file_sha256": "9a1489a8d390ea4e13c2cdd01d44f6a53d84cc13c5da867bd160fb21fcf4d0ca"
+            },
+            "class": {
+              "path": "train/rod_alignment-60602/warm/left_class.png",
+              "file_sha256": "21746281547b2deca8a42e265a87ccb45524ec7d16e394852fc1e611c6a81003"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              87556,
+              87565
+            ],
+            "pedestal": [
+              4211,
+              4237
+            ],
+            "arm": [
+              11898,
+              11898
+            ],
+            "fixture": [
+              2962,
+              2962
+            ],
+            "item0": [
+              677,
+              677
+            ]
+          }
+        },
+        "right": {
+          "paths": {
+            "rgb": {
+              "path": "train/rod_alignment-60602/warm/right_rgb.png",
+              "file_sha256": "838bb3fcad3c36b7ba26c42ddb68f77836a960196ea149e3d62bf9d3b88bdc4d"
+            },
+            "class": {
+              "path": "train/rod_alignment-60602/warm/right_class.png",
+              "file_sha256": "d140e4d1fe0462aa1f1397ce429d716323669bab63b6377b219be84c25921346"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              205504,
+              205553
+            ],
+            "pedestal": [
+              2970,
+              3018
+            ],
+            "arm": [
+              3205,
+              3205
+            ],
+            "fixture": [
+              1295,
+              1295
+            ],
+            "item0": [
+              689,
+              689
+            ]
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "peg_socket-60900/warm",
+      "parent_id": "peg_socket-60900",
+      "split": "dev",
+      "seed": 60900,
+      "capture_id": "8/warm/6",
+      "variant": "warm",
+      "kind": "static_perception",
+      "appearance": {
+        "illumination": {
+          "color": [
+            1.0,
+            0.83,
+            0.68
+          ],
+          "dome": 750.0,
+          "sun": 1900.0,
+          "rotation": [
+            18.0,
+            -38.0,
+            22.0
+          ]
+        },
+        "table": [
+          [
+            0.42128277431848316,
+            0.20435690180985255,
+            0.0950502307975381
+          ],
+          0.7736832859890292
+        ],
+        "table_prims": 2
+      },
+      "instruction": "Insert the yellow peg upright in the teal socket.",
+      "proprio": {
+        "joint_pos": [
+          -2.9320279878138145,
+          -1.2789594204432009,
+          -2.0761594414730618,
+          -1.3655259247614349,
+          1.5704740055981032,
+          0.6151733069579489
+        ],
+        "joint_vel": [
+          4.5663346062648853e-07,
+          4.05467657749281e-06,
+          1.5701697281967633e-05,
+          6.805549742426559e-06,
+          1.1893476575208689e-07,
+          -3.045910064747028e-09
+        ],
+        "gripper": 0.9967845165201435,
+        "ee_pos": [
+          0.5253923983081917,
+          -0.06638272943044018,
+          0.3974465777057528
+        ],
+        "ee_quat": [
+          -0.003997409131984875,
+          0.006454014603195057,
+          0.9999706396870081,
+          -0.001042199447949905
+        ]
+      },
+      "cameras": {
+        "wrist": {
+          "path": "/base_link/base_link_inertia/shoulder_link/upper_arm_link/forearm_link/wrist_1_link/wrist_2_link/wrist_3_link/flange/tool0/cam_wrist",
+          "centre_world_m": [
+            0.6363928092041419,
+            -0.05367338187961931,
+            0.6500340861640155
+          ],
+          "camera_to_world": [
+            [
+              -0.012899318027431439,
+              0.9207098033449239,
+              0.39003469796798695
+            ],
+            [
+              -0.999914519031625,
+              -0.012710717611426503,
+              -0.003064683924464129
+            ],
+            [
+              0.0021359363711213886,
+              -0.3900408897569,
+              0.9207950597681682
+            ]
+          ],
+          "vertical_fov_deg": 61.1
+        },
+        "left": {
+          "path": "/cam_left",
+          "centre_world_m": [
+            1.0274460193808752,
+            0.3095699376591635,
+            0.20219404429143442
+          ],
+          "camera_to_world": [
+            [
+              -0.5720910474710623,
+              -0.09034220110736596,
+              0.815199435783992
+            ],
+            [
+              0.8201815017126952,
+              -0.05845753581818541,
+              0.5691089708960608
+            ],
+            [
+              -0.0037600068843908763,
+              0.9941936447217623,
+              0.10754003507107257
+            ]
+          ],
+          "vertical_fov_deg": 54.9
+        },
+        "right": {
+          "path": "/cam_right",
+          "centre_world_m": [
+            1.132768191935359,
+            -0.19919289996565295,
+            0.5510115660745536
+          ],
+          "camera_to_world": [
+            [
+              0.432788910628404,
+              -0.5961487790664806,
+              0.676239892386292
+            ],
+            [
+              0.9007377327559063,
+              0.3167038762562185,
+              -0.29727124239326486
+            ],
+            [
+              -0.03694990699350614,
+              0.7377704846236601,
+              0.6740396252382652
+            ]
+          ],
+          "vertical_fov_deg": 54.9
+        }
+      },
+      "views": {
+        "wrist": {
+          "paths": {
+            "rgb": {
+              "path": "dev/peg_socket-60900/warm/wrist_rgb.png",
+              "file_sha256": "4b9ae4b9daedb6d9d07430005517e319139e0a028d9e6c3957256aa0459208a8"
+            },
+            "class": {
+              "path": "dev/peg_socket-60900/warm/wrist_class.png",
+              "file_sha256": "f712dfa34c1398cc6223929548295ad0517b8a4cb82fa6b42d181dd02c1deefb"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              201502,
+              201636
+            ],
+            "pedestal": [
+              3544,
+              3657
+            ],
+            "arm": [
+              1832,
+              1832
+            ],
+            "gripper": [
+              22490,
+              22490
+            ],
+            "fixture": [
+              671,
+              674
+            ],
+            "item0": [
+              227,
+              245
+            ]
+          }
+        },
+        "left": {
+          "paths": {
+            "rgb": {
+              "path": "dev/peg_socket-60900/warm/left_rgb.png",
+              "file_sha256": "9383a93d01a9d47eae39cd1313ead9e739213d140a6dac39b8c777bcf3e2238d"
+            },
+            "class": {
+              "path": "dev/peg_socket-60900/warm/left_class.png",
+              "file_sha256": "9465b554f177c95738f3f089a7456cbf80a021c3314f9229b5bc550dc17689f6"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              90287,
+              90312
+            ],
+            "pedestal": [
+              4053,
+              4073
+            ],
+            "arm": [
+              11231,
+              11232
+            ],
+            "fixture": [
+              992,
+              1004
+            ],
+            "item0": [
+              487,
+              491
+            ]
+          }
+        },
+        "right": {
+          "paths": {
+            "rgb": {
+              "path": "dev/peg_socket-60900/warm/right_rgb.png",
+              "file_sha256": "904e0369bf1dc3eaf3ca6d46ad192f41627beb8968002ba022f2a414307822ae"
+            },
+            "class": {
+              "path": "dev/peg_socket-60900/warm/right_class.png",
+              "file_sha256": "68645545328fc07eee2528255bbb4338165c929e524fd2829756303ff35b6e42"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              207494,
+              207566
+            ],
+            "pedestal": [
+              2969,
+              3017
+            ],
+            "arm": [
+              2495,
+              2495
+            ],
+            "fixture": [
+              493,
+              500
+            ],
+            "item0": [
+              340,
+              356
+            ]
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "wrong_bin_recovery-60200/warm",
+      "parent_id": "wrong_bin_recovery-60200",
+      "split": "train",
+      "seed": 60200,
+      "capture_id": "8/warm/6",
+      "variant": "warm",
+      "kind": "static_perception",
+      "appearance": {
+        "illumination": {
+          "color": [
+            1.0,
+            0.83,
+            0.68
+          ],
+          "dome": 750.0,
+          "sun": 1900.0,
+          "rotation": [
+            18.0,
+            -38.0,
+            22.0
+          ]
+        },
+        "table": [
+          [
+            0.2909749329680409,
+            0.23936163365705063,
+            0.12181522996917898
+          ],
+          0.7684330018191973
+        ],
+        "table_prims": 2
+      },
+      "instruction": "Retrieve the red block from the grey bin and place it in the teal bin.",
+      "proprio": {
+        "joint_pos": [
+          -2.9320279878138145,
+          -1.2789594204432009,
+          -2.0761594414730618,
+          -1.3655259247614349,
+          1.5704740055981032,
+          0.6151733069579489
+        ],
+        "joint_vel": [
+          4.5663346062648853e-07,
+          4.05467657749281e-06,
+          1.5701697281967633e-05,
+          6.805549742426559e-06,
+          1.1893476575208689e-07,
+          -3.045910064747028e-09
+        ],
+        "gripper": 0.9967845165201435,
+        "ee_pos": [
+          0.5253923983081917,
+          -0.06638272943044018,
+          0.3974465777057528
+        ],
+        "ee_quat": [
+          -0.003997409131984875,
+          0.006454014603195057,
+          0.9999706396870081,
+          -0.001042199447949905
+        ]
+      },
+      "cameras": {
+        "wrist": {
+          "path": "/base_link/base_link_inertia/shoulder_link/upper_arm_link/forearm_link/wrist_1_link/wrist_2_link/wrist_3_link/flange/tool0/cam_wrist",
+          "centre_world_m": [
+            0.6363928092041419,
+            -0.05367338187961931,
+            0.6500340861640155
+          ],
+          "camera_to_world": [
+            [
+              -0.012899318027431439,
+              0.9207098033449239,
+              0.39003469796798695
+            ],
+            [
+              -0.999914519031625,
+              -0.012710717611426503,
+              -0.003064683924464129
+            ],
+            [
+              0.0021359363711213886,
+              -0.3900408897569,
+              0.9207950597681682
+            ]
+          ],
+          "vertical_fov_deg": 61.1
+        },
+        "left": {
+          "path": "/cam_left",
+          "centre_world_m": [
+            1.0337708064273927,
+            0.3109963114855798,
+            0.19426759788722892
+          ],
+          "camera_to_world": [
+            [
+              -0.5720910474710623,
+              -0.09034220110736596,
+              0.815199435783992
+            ],
+            [
+              0.8201815017126952,
+              -0.05845753581818541,
+              0.5691089708960608
+            ],
+            [
+              -0.0037600068843908763,
+              0.9941936447217623,
+              0.10754003507107257
+            ]
+          ],
+          "vertical_fov_deg": 54.9
+        },
+        "right": {
+          "path": "/cam_right",
+          "centre_world_m": [
+            1.1151152197005807,
+            -0.1964567169138604,
+            0.5673935829610244
+          ],
+          "camera_to_world": [
+            [
+              0.432788910628404,
+              -0.5961487790664806,
+              0.676239892386292
+            ],
+            [
+              0.9007377327559063,
+              0.3167038762562185,
+              -0.29727124239326486
+            ],
+            [
+              -0.03694990699350614,
+              0.7377704846236601,
+              0.6740396252382652
+            ]
+          ],
+          "vertical_fov_deg": 54.9
+        }
+      },
+      "views": {
+        "wrist": {
+          "paths": {
+            "rgb": {
+              "path": "train/wrong_bin_recovery-60200/warm/wrist_rgb.png",
+              "file_sha256": "e20a41f1b59be45763c3453bc184a37a3699f883093e5def9f8166e1ca25d21c"
+            },
+            "class": {
+              "path": "train/wrong_bin_recovery-60200/warm/wrist_class.png",
+              "file_sha256": "cf7bf2e8e9f9d1e547d41d90ffcf5989e104f12f33c77c196d121cb9d176a3de"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              194021,
+              194134
+            ],
+            "pedestal": [
+              3544,
+              3657
+            ],
+            "arm": [
+              1832,
+              1832
+            ],
+            "gripper": [
+              22490,
+              22490
+            ],
+            "fixture": [
+              7733,
+              7733
+            ],
+            "item0": [
+              667,
+              667
+            ]
+          }
+        },
+        "left": {
+          "paths": {
+            "rgb": {
+              "path": "train/wrong_bin_recovery-60200/warm/left_rgb.png",
+              "file_sha256": "4d3e2dd349a8ad15fea7f07d4c620fe1286fcd0578f645178a229191730c1eac"
+            },
+            "class": {
+              "path": "train/wrong_bin_recovery-60200/warm/left_class.png",
+              "file_sha256": "5e691c14a80ce60e2c91a0a6e5813d85bc6eed80bf9afe97283c54971e2e44e2"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              84767,
+              84776
+            ],
+            "pedestal": [
+              4024,
+              4046
+            ],
+            "arm": [
+              11725,
+              11725
+            ],
+            "fixture": [
+              7582,
+              7582
+            ],
+            "item0": [
+              383,
+              383
+            ]
+          }
+        },
+        "right": {
+          "paths": {
+            "rgb": {
+              "path": "train/wrong_bin_recovery-60200/warm/right_rgb.png",
+              "file_sha256": "a08f6ed6bdfc10ad9959bc243b36721f12557c0d7c94642d1b060be28344776d"
+            },
+            "class": {
+              "path": "train/wrong_bin_recovery-60200/warm/right_class.png",
+              "file_sha256": "a2ea42f8eaa45c895fed8638f8fa2a578c40596afd5f463145ef62acc7ee52cd"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              200325,
+              200370
+            ],
+            "pedestal": [
+              2929,
+              2974
+            ],
+            "arm": [
+              4151,
+              4153
+            ],
+            "fixture": [
+              4976,
+              4976
+            ],
+            "item0": [
+              715,
+              715
+            ]
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "size_selection-60501/warm",
+      "parent_id": "size_selection-60501",
+      "split": "train",
+      "seed": 60501,
+      "capture_id": "8/warm/6",
+      "variant": "warm",
+      "kind": "static_perception",
+      "appearance": {
+        "illumination": {
+          "color": [
+            1.0,
+            0.83,
+            0.68
+          ],
+          "dome": 750.0,
+          "sun": 1900.0,
+          "rotation": [
+            18.0,
+            -38.0,
+            22.0
+          ]
+        },
+        "table": [
+          [
+            0.4318377984796851,
+            0.16054994745952442,
+            0.09087961417222162
+          ],
+          0.8805972050320449
+        ],
+        "table_prims": 2
+      },
+      "instruction": "Move only the smaller puck to the teal bin.",
+      "proprio": {
+        "joint_pos": [
+          -2.9320279878138145,
+          -1.2789594204432009,
+          -2.0761594414730618,
+          -1.3655259247614349,
+          1.5704740055981032,
+          0.6151733069579489
+        ],
+        "joint_vel": [
+          4.5663346062648853e-07,
+          4.05467657749281e-06,
+          1.5701697281967633e-05,
+          6.805549742426559e-06,
+          1.1893476575208689e-07,
+          -3.045910064747028e-09
+        ],
+        "gripper": 0.9967845165201435,
+        "ee_pos": [
+          0.5253923983081917,
+          -0.06638272943044018,
+          0.3974465777057528
+        ],
+        "ee_quat": [
+          -0.003997409131984875,
+          0.006454014603195057,
+          0.9999706396870081,
+          -0.001042199447949905
+        ]
+      },
+      "cameras": {
+        "wrist": {
+          "path": "/base_link/base_link_inertia/shoulder_link/upper_arm_link/forearm_link/wrist_1_link/wrist_2_link/wrist_3_link/flange/tool0/cam_wrist",
+          "centre_world_m": [
+            0.6363928092041419,
+            -0.05367338187961931,
+            0.6500340861640155
+          ],
+          "camera_to_world": [
+            [
+              -0.012899318027431439,
+              0.9207098033449239,
+              0.39003469796798695
+            ],
+            [
+              -0.999914519031625,
+              -0.012710717611426503,
+              -0.003064683924464129
+            ],
+            [
+              0.0021359363711213886,
+              -0.3900408897569,
+              0.9207950597681682
+            ]
+          ],
+          "vertical_fov_deg": 61.1
+        },
+        "left": {
+          "path": "/cam_left",
+          "centre_world_m": [
+            1.020676813134423,
+            0.29827394953041836,
+            0.19548092355809749
+          ],
+          "camera_to_world": [
+            [
+              -0.5720910474710623,
+              -0.09034220110736596,
+              0.815199435783992
+            ],
+            [
+              0.8201815017126952,
+              -0.05845753581818541,
+              0.5691089708960608
+            ],
+            [
+              -0.0037600068843908763,
+              0.9941936447217623,
+              0.10754003507107257
+            ]
+          ],
+          "vertical_fov_deg": 54.9
+        },
+        "right": {
+          "path": "/cam_right",
+          "centre_world_m": [
+            1.1298284510901921,
+            -0.18939495025048506,
+            0.5641880823283595
+          ],
+          "camera_to_world": [
+            [
+              0.432788910628404,
+              -0.5961487790664806,
+              0.676239892386292
+            ],
+            [
+              0.9007377327559063,
+              0.3167038762562185,
+              -0.29727124239326486
+            ],
+            [
+              -0.03694990699350614,
+              0.7377704846236601,
+              0.6740396252382652
+            ]
+          ],
+          "vertical_fov_deg": 54.9
+        }
+      },
+      "views": {
+        "wrist": {
+          "paths": {
+            "rgb": {
+              "path": "train/size_selection-60501/warm/wrist_rgb.png",
+              "file_sha256": "5fb1784d649190eaed3923064830efe974b5fb1fb4edf35e0ede2acc60344dbe"
+            },
+            "class": {
+              "path": "train/size_selection-60501/warm/wrist_class.png",
+              "file_sha256": "66ef5c830f6593cc4b186a21616f12cc31b7273bce57db6f8cb8b0f6b2e676ca"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              197257,
+              197419
+            ],
+            "pedestal": [
+              3544,
+              3657
+            ],
+            "arm": [
+              1832,
+              1832
+            ],
+            "gripper": [
+              22490,
+              22490
+            ],
+            "fixture": [
+              4167,
+              4167
+            ],
+            "item0": [
+              368,
+              387
+            ],
+            "item1": [
+              580,
+              610
+            ]
+          }
+        },
+        "left": {
+          "paths": {
+            "rgb": {
+              "path": "train/size_selection-60501/warm/left_rgb.png",
+              "file_sha256": "b9c591a67947bb6cdbde18251a2a111cbdea0d05235905e6ecb5196d1458c9f6"
+            },
+            "class": {
+              "path": "train/size_selection-60501/warm/left_class.png",
+              "file_sha256": "f6eb94b819b7377c6e73cacea881a6cc1576cf53cac69168b36a9d83caf57cee"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              85421,
+              85501
+            ],
+            "pedestal": [
+              4202,
+              4228
+            ],
+            "arm": [
+              11376,
+              11376
+            ],
+            "fixture": [
+              5191,
+              5192
+            ],
+            "item0": [
+              346,
+              352
+            ],
+            "item1": [
+              1485,
+              1547
+            ]
+          }
+        },
+        "right": {
+          "paths": {
+            "rgb": {
+              "path": "train/size_selection-60501/warm/right_rgb.png",
+              "file_sha256": "464a0d3e287f58f399f7a6ea45ce33a369afd7c3e40de74339a10208dd26bf0d"
+            },
+            "class": {
+              "path": "train/size_selection-60501/warm/right_class.png",
+              "file_sha256": "eeadd0d03679d47720333eb5aeea1120be5d2fa30b5da611efc2ec298b37f5e4"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              203028,
+              203145
+            ],
+            "pedestal": [
+              2915,
+              2962
+            ],
+            "arm": [
+              3222,
+              3222
+            ],
+            "fixture": [
+              2530,
+              2531
+            ],
+            "item0": [
+              315,
+              334
+            ],
+            "item1": [
+              1141,
+              1190
+            ]
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "bolt_and_nut_to_fixture-64100/warm",
+      "parent_id": "bolt_and_nut_to_fixture-64100",
+      "split": "train",
+      "seed": 64100,
+      "capture_id": "8/warm/6",
+      "variant": "warm",
+      "kind": "static_perception",
+      "appearance": {
+        "illumination": {
+          "color": [
+            1.0,
+            0.83,
+            0.68
+          ],
+          "dome": 750.0,
+          "sun": 1900.0,
+          "rotation": [
+            18.0,
+            -38.0,
+            22.0
+          ]
+        },
+        "table": [
+          [
+            0.27266634980235743,
+            0.22133666107268354,
+            0.11799316104574117
+          ],
+          0.8259454960964638
+        ],
+        "table_prims": 5
+      },
+      "instruction": "Insert the shorter bolt into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+      "proprio": {
+        "joint_pos": [
+          -2.9320279878138145,
+          -1.2789594204432009,
+          -2.0761594414730618,
+          -1.3655259247614349,
+          1.5704740055981032,
+          0.6151733069579489
+        ],
+        "joint_vel": [
+          4.5663346062811573e-07,
+          4.054676577494141e-06,
+          1.5701697281954914e-05,
+          6.8055497424440745e-06,
+          1.1893476571092343e-07,
+          -3.045910066210744e-09
+        ],
+        "gripper": 0.9967845165201435,
+        "ee_pos": [
+          0.5253923983081917,
+          -0.06638272943044018,
+          0.3974465777057528
+        ],
+        "ee_quat": [
+          -0.003997409131984875,
+          0.006454014603195057,
+          0.9999706396870081,
+          -0.001042199447949905
+        ]
+      },
+      "cameras": {
+        "wrist": {
+          "path": "/base_link/base_link_inertia/shoulder_link/upper_arm_link/forearm_link/wrist_1_link/wrist_2_link/wrist_3_link/flange/tool0/cam_wrist",
+          "centre_world_m": [
+            0.6363928092041419,
+            -0.05367338187961931,
+            0.6500340861640155
+          ],
+          "camera_to_world": [
+            [
+              -0.012899318027431439,
+              0.9207098033449239,
+              0.39003469796798695
+            ],
+            [
+              -0.999914519031625,
+              -0.012710717611426503,
+              -0.003064683924464129
+            ],
+            [
+              0.0021359363711213886,
+              -0.3900408897569,
+              0.9207950597681682
+            ]
+          ],
+          "vertical_fov_deg": 61.1
+        },
+        "left": {
+          "path": "/cam_left",
+          "centre_world_m": [
+            1.0217448768001267,
+            0.31576639830174735,
+            0.18213388288737486
+          ],
+          "camera_to_world": [
+            [
+              -0.5932007376311179,
+              -0.09578689422395942,
+              0.7993358216474635
+            ],
+            [
+              0.8050396318557032,
+              -0.06452720790151961,
+              0.5897011366633679
+            ],
+            [
+              -0.004906731654744811,
+              0.9933081648387684,
+              0.11538983338711534
+            ]
+          ],
+          "vertical_fov_deg": 54.9
+        },
+        "right": {
+          "path": "/cam_right",
+          "centre_world_m": [
+            1.134242744345751,
+            -0.18566846573742884,
+            0.5620125891297083
+          ],
+          "camera_to_world": [
+            [
+              0.42534917968706687,
+              -0.6087076550481957,
+              0.6697410440052677
+            ],
+            [
+              0.9048674119876078,
+              0.30002897107238147,
+              -0.30198937603845744
+            ],
+            [
+              -0.017118471380005773,
+              0.7344777785630922,
+              0.6784167972084986
+            ]
+          ],
+          "vertical_fov_deg": 54.9
+        }
+      },
+      "views": {
+        "wrist": {
+          "paths": {
+            "rgb": {
+              "path": "train/bolt_and_nut_to_fixture-64100/warm/wrist_rgb.png",
+              "file_sha256": "66a40c4e9bb40f40880f6867d28df84cfb72f64a8ada00506996ad88896ef6ff"
+            },
+            "class": {
+              "path": "train/bolt_and_nut_to_fixture-64100/warm/wrist_class.png",
+              "file_sha256": "f52160aae35159a85db803067567fb742878b7ac65b833d55616b9437c507c73"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              151783,
+              151783
+            ],
+            "pedestal": [
+              3937,
+              3937
+            ],
+            "arm": [
+              1832,
+              1832
+            ],
+            "gripper": [
+              22490,
+              22490
+            ],
+            "fixture": [
+              17693,
+              17693
+            ],
+            "small_bolt": [
+              332,
+              332
+            ],
+            "large_bolt": [
+              755,
+              755
+            ]
+          }
+        },
+        "left": {
+          "paths": {
+            "rgb": {
+              "path": "train/bolt_and_nut_to_fixture-64100/warm/left_rgb.png",
+              "file_sha256": "b334bc132283bbd1cdcb14f9ba56c3c8d5146652c1f5372c07f41710956c76bb"
+            },
+            "class": {
+              "path": "train/bolt_and_nut_to_fixture-64100/warm/left_class.png",
+              "file_sha256": "5cdabf1a90926bc4b87810928d16e02a7c9a65d251c9833fd912d8d98e9f93a5"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              85082,
+              85084
+            ],
+            "pedestal": [
+              4802,
+              4803
+            ],
+            "arm": [
+              11173,
+              11174
+            ],
+            "fixture": [
+              18962,
+              18962
+            ],
+            "small_bolt": [
+              293,
+              294
+            ],
+            "large_bolt": [
+              430,
+              430
+            ],
+            "nut": [
+              890,
+              890
+            ]
+          }
+        },
+        "right": {
+          "paths": {
+            "rgb": {
+              "path": "train/bolt_and_nut_to_fixture-64100/warm/right_rgb.png",
+              "file_sha256": "6ee03db1c3341fb54a5db961416769b3cb1ca49cc647253fb35cd22760f6b151"
+            },
+            "class": {
+              "path": "train/bolt_and_nut_to_fixture-64100/warm/right_class.png",
+              "file_sha256": "bebb6f5ffb21e8075ad49314562ce50969a4078659c9b8dd6f5600706ed57ea4"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              165517,
+              165519
+            ],
+            "pedestal": [
+              3213,
+              3213
+            ],
+            "arm": [
+              2412,
+              2412
+            ],
+            "fixture": [
+              10317,
+              10318
+            ],
+            "small_bolt": [
+              334,
+              334
+            ],
+            "large_bolt": [
+              799,
+              799
+            ],
+            "nut": [
+              836,
+              837
+            ]
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "peg_socket-60901/warm",
+      "parent_id": "peg_socket-60901",
+      "split": "dev",
+      "seed": 60901,
+      "capture_id": "8/warm/6",
+      "variant": "warm",
+      "kind": "static_perception",
+      "appearance": {
+        "illumination": {
+          "color": [
+            1.0,
+            0.83,
+            0.68
+          ],
+          "dome": 750.0,
+          "sun": 1900.0,
+          "rotation": [
+            18.0,
+            -38.0,
+            22.0
+          ]
+        },
+        "table": [
+          [
+            0.34152109602412156,
+            0.17781211334293648,
+            0.11818205504060586
+          ],
+          0.8876689714068662
+        ],
+        "table_prims": 2
+      },
+      "instruction": "Insert the blue peg upright in the teal socket.",
+      "proprio": {
+        "joint_pos": [
+          -2.9320279878138145,
+          -1.2789594204432009,
+          -2.0761594414730618,
+          -1.3655259247614349,
+          1.5704740055981032,
+          0.6151733069579489
+        ],
+        "joint_vel": [
+          4.5663346062648853e-07,
+          4.05467657749281e-06,
+          1.5701697281967633e-05,
+          6.805549742426559e-06,
+          1.1893476575208689e-07,
+          -3.045910064747028e-09
+        ],
+        "gripper": 0.9967845165201435,
+        "ee_pos": [
+          0.5253923983081917,
+          -0.06638272943044018,
+          0.3974465777057528
+        ],
+        "ee_quat": [
+          -0.003997409131984875,
+          0.006454014603195057,
+          0.9999706396870081,
+          -0.001042199447949905
+        ]
+      },
+      "cameras": {
+        "wrist": {
+          "path": "/base_link/base_link_inertia/shoulder_link/upper_arm_link/forearm_link/wrist_1_link/wrist_2_link/wrist_3_link/flange/tool0/cam_wrist",
+          "centre_world_m": [
+            0.6363928092041419,
+            -0.05367338187961931,
+            0.6500340861640155
+          ],
+          "camera_to_world": [
+            [
+              -0.012899318027431439,
+              0.9207098033449239,
+              0.39003469796798695
+            ],
+            [
+              -0.999914519031625,
+              -0.012710717611426503,
+              -0.003064683924464129
+            ],
+            [
+              0.0021359363711213886,
+              -0.3900408897569,
+              0.9207950597681682
+            ]
+          ],
+          "vertical_fov_deg": 61.1
+        },
+        "left": {
+          "path": "/cam_left",
+          "centre_world_m": [
+            1.0328284303598447,
+            0.2979948146559113,
+            0.2021928130089496
+          ],
+          "camera_to_world": [
+            [
+              -0.5720910474710623,
+              -0.09034220110736596,
+              0.815199435783992
+            ],
+            [
+              0.8201815017126952,
+              -0.05845753581818541,
+              0.5691089708960608
+            ],
+            [
+              -0.0037600068843908763,
+              0.9941936447217623,
+              0.10754003507107257
+            ]
+          ],
+          "vertical_fov_deg": 54.9
+        },
+        "right": {
+          "path": "/cam_right",
+          "centre_world_m": [
+            1.1108693890739967,
+            -0.20713136655318348,
+            0.5560401762542905
+          ],
+          "camera_to_world": [
+            [
+              0.432788910628404,
+              -0.5961487790664806,
+              0.676239892386292
+            ],
+            [
+              0.9007377327559063,
+              0.3167038762562185,
+              -0.29727124239326486
+            ],
+            [
+              -0.03694990699350614,
+              0.7377704846236601,
+              0.6740396252382652
+            ]
+          ],
+          "vertical_fov_deg": 54.9
+        }
+      },
+      "views": {
+        "wrist": {
+          "paths": {
+            "rgb": {
+              "path": "dev/peg_socket-60901/warm/wrist_rgb.png",
+              "file_sha256": "10d6507af56f9bdfa01c6deea4b4468927f64274c049015c6f61f2d98d453656"
+            },
+            "class": {
+              "path": "dev/peg_socket-60901/warm/wrist_class.png",
+              "file_sha256": "9963f4c5ead36d5757d8c38259c1d56777073529e095533282dd4125e8cb0adb"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              201495,
+              201616
+            ],
+            "pedestal": [
+              3544,
+              3657
+            ],
+            "arm": [
+              1832,
+              1832
+            ],
+            "gripper": [
+              22490,
+              22490
+            ],
+            "fixture": [
+              699,
+              703
+            ],
+            "item0": [
+              219,
+              223
+            ]
+          }
+        },
+        "left": {
+          "paths": {
+            "rgb": {
+              "path": "dev/peg_socket-60901/warm/left_rgb.png",
+              "file_sha256": "e39299322d0e171fc98157802afe3590a6d8e93b694d6d683a1a2ff1454484a4"
+            },
+            "class": {
+              "path": "dev/peg_socket-60901/warm/left_class.png",
+              "file_sha256": "0970561153609b1382b6f2c97955281861e1eb12b496b1dd29607180b08743a1"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              89588,
+              89623
+            ],
+            "pedestal": [
+              4080,
+              4108
+            ],
+            "arm": [
+              11713,
+              11718
+            ],
+            "fixture": [
+              1097,
+              1107
+            ],
+            "item0": [
+              490,
+              503
+            ]
+          }
+        },
+        "right": {
+          "paths": {
+            "rgb": {
+              "path": "dev/peg_socket-60901/warm/right_rgb.png",
+              "file_sha256": "da4df108ca578080b5a63155154a35bcc03cfe8d6a9553eb95e2a211603d5a0c"
+            },
+            "class": {
+              "path": "dev/peg_socket-60901/warm/right_class.png",
+              "file_sha256": "ea304b2fa29654b86de002cfda34533b08bc9591a64adc41fce0d8ca6ca227b2"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              206506,
+              206568
+            ],
+            "pedestal": [
+              2988,
+              3028
+            ],
+            "arm": [
+              3182,
+              3192
+            ],
+            "fixture": [
+              529,
+              534
+            ],
+            "item0": [
+              339,
+              345
+            ]
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "bin_drop-60000/cool",
+      "parent_id": "bin_drop-60000",
+      "split": "train",
+      "seed": 60000,
+      "capture_id": "8/cool/6",
+      "variant": "cool",
+      "kind": "static_perception",
+      "appearance": {
+        "illumination": {
+          "color": [
+            0.72,
+            0.86,
+            1.0
+          ],
+          "dome": 480.0,
+          "sun": 1100.0,
+          "rotation": [
+            38.0,
+            22.0,
+            -35.0
+          ]
+        },
+        "table": [
+          [
+            0.13401417555458162,
+            0.28703507686067486,
+            0.3793232223773876
+          ],
+          0.38782294696969777
+        ],
+        "table_prims": 2
+      },
+      "instruction": "Put the white block into the teal bin.",
+      "proprio": {
+        "joint_pos": [
+          -2.9320279878138145,
+          -1.2789594204432009,
+          -2.0761594414730618,
+          -1.3655259247614349,
+          1.5704740055981032,
+          0.6151733069579489
+        ],
+        "joint_vel": [
+          4.5663346062648853e-07,
+          4.05467657749281e-06,
+          1.5701697281967633e-05,
+          6.805549742426559e-06,
+          1.1893476575208689e-07,
+          -3.045910064747028e-09
+        ],
+        "gripper": 0.9967845165201435,
+        "ee_pos": [
+          0.5253923983081917,
+          -0.06638272943044018,
+          0.3974465777057528
+        ],
+        "ee_quat": [
+          -0.003997409131984875,
+          0.006454014603195057,
+          0.9999706396870081,
+          -0.001042199447949905
+        ]
+      },
+      "cameras": {
+        "wrist": {
+          "path": "/base_link/base_link_inertia/shoulder_link/upper_arm_link/forearm_link/wrist_1_link/wrist_2_link/wrist_3_link/flange/tool0/cam_wrist",
+          "centre_world_m": [
+            0.6363928092041419,
+            -0.05367338187961931,
+            0.6500340861640155
+          ],
+          "camera_to_world": [
+            [
+              -0.012899318027431439,
+              0.9207098033449239,
+              0.39003469796798695
+            ],
+            [
+              -0.999914519031625,
+              -0.012710717611426503,
+              -0.003064683924464129
+            ],
+            [
+              0.0021359363711213886,
+              -0.3900408897569,
+              0.9207950597681682
+            ]
+          ],
+          "vertical_fov_deg": 61.1
+        },
+        "left": {
+          "path": "/cam_left",
+          "centre_world_m": [
+            1.0187221401228417,
+            0.31235943281138806,
+            0.19954629148906045
+          ],
+          "camera_to_world": [
+            [
+              -0.5720910474710623,
+              -0.09034220110736596,
+              0.815199435783992
+            ],
+            [
+              0.8201815017126952,
+              -0.05845753581818541,
+              0.5691089708960608
+            ],
+            [
+              -0.0037600068843908763,
+              0.9941936447217623,
+              0.10754003507107257
+            ]
+          ],
+          "vertical_fov_deg": 54.9
+        },
+        "right": {
+          "path": "/cam_right",
+          "centre_world_m": [
+            1.1123547144114854,
+            -0.1955319393755527,
+            0.5633585467405976
+          ],
+          "camera_to_world": [
+            [
+              0.432788910628404,
+              -0.5961487790664806,
+              0.676239892386292
+            ],
+            [
+              0.9007377327559063,
+              0.3167038762562185,
+              -0.29727124239326486
+            ],
+            [
+              -0.03694990699350614,
+              0.7377704846236601,
+              0.6740396252382652
+            ]
+          ],
+          "vertical_fov_deg": 54.9
+        }
+      },
+      "views": {
+        "wrist": {
+          "paths": {
+            "rgb": {
+              "path": "train/bin_drop-60000/cool/wrist_rgb.png",
+              "file_sha256": "5aea35319b6ce3dbecbc0e2f1fe5a3e8e40c4709d04b65927dd384cb4b1e004b"
+            },
+            "class": {
+              "path": "train/bin_drop-60000/cool/wrist_class.png",
+              "file_sha256": "0d54d200465f1117f0ad607cc722f0bf767aae3c30f7f0803e93b4fe23a70d50"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              197417,
+              197531
+            ],
+            "pedestal": [
+              3544,
+              3657
+            ],
+            "arm": [
+              1832,
+              1832
+            ],
+            "gripper": [
+              22490,
+              22490
+            ],
+            "fixture": [
+              4331,
+              4332
+            ],
+            "item0": [
+              672,
+              672
+            ]
+          }
+        },
+        "left": {
+          "paths": {
+            "rgb": {
+              "path": "train/bin_drop-60000/cool/left_rgb.png",
+              "file_sha256": "881c5aa63995b1e993b2fba403aa62ee12ca74c661332ac8b81f50b180925a10"
+            },
+            "class": {
+              "path": "train/bin_drop-60000/cool/left_class.png",
+              "file_sha256": "ff85158f5d8d3db881950308ebf2c294a4d34662abfdd92b7752a47e07392dc5"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              85763,
+              85775
+            ],
+            "pedestal": [
+              4102,
+              4125
+            ],
+            "arm": [
+              11294,
+              11296
+            ],
+            "fixture": [
+              5512,
+              5513
+            ],
+            "item0": [
+              862,
+              862
+            ]
+          }
+        },
+        "right": {
+          "paths": {
+            "rgb": {
+              "path": "train/bin_drop-60000/cool/right_rgb.png",
+              "file_sha256": "4e9bd6b0cabb8de0d2acd396577dcd934d1ebe70ad48d352a7b4b0d46a678bba"
+            },
+            "class": {
+              "path": "train/bin_drop-60000/cool/right_class.png",
+              "file_sha256": "ddfebb7f514e04a5e992e6d4e9fd02f3825332c22e62b303f5d9e744f57d3a73"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              203465,
+              203510
+            ],
+            "pedestal": [
+              2956,
+              3001
+            ],
+            "arm": [
+              3397,
+              3397
+            ],
+            "fixture": [
+              2750,
+              2750
+            ],
+            "item0": [
+              668,
+              668
+            ]
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "platform_place-60101/cool",
+      "parent_id": "platform_place-60101",
+      "split": "train",
+      "seed": 60101,
+      "capture_id": "8/cool/6",
+      "variant": "cool",
+      "kind": "static_perception",
+      "appearance": {
+        "illumination": {
+          "color": [
+            0.72,
+            0.86,
+            1.0
+          ],
+          "dome": 480.0,
+          "sun": 1100.0,
+          "rotation": [
+            38.0,
+            22.0,
+            -35.0
+          ]
+        },
+        "table": [
+          [
+            0.11553784784241551,
+            0.23333887580337948,
+            0.2746481861331191
+          ],
+          0.3696999896729011
+        ],
+        "table_prims": 2
+      },
+      "instruction": "Place the blue brick on the raised teal platform.",
+      "proprio": {
+        "joint_pos": [
+          -2.9320279878138145,
+          -1.2789594204432009,
+          -2.0761594414730618,
+          -1.3655259247614349,
+          1.5704740055981032,
+          0.6151733069579489
+        ],
+        "joint_vel": [
+          4.5663346062648853e-07,
+          4.05467657749281e-06,
+          1.5701697281967633e-05,
+          6.805549742426559e-06,
+          1.1893476575208689e-07,
+          -3.045910064747028e-09
+        ],
+        "gripper": 0.9967845165201435,
+        "ee_pos": [
+          0.5253923983081917,
+          -0.06638272943044018,
+          0.3974465777057528
+        ],
+        "ee_quat": [
+          -0.003997409131984875,
+          0.006454014603195057,
+          0.9999706396870081,
+          -0.001042199447949905
+        ]
+      },
+      "cameras": {
+        "wrist": {
+          "path": "/base_link/base_link_inertia/shoulder_link/upper_arm_link/forearm_link/wrist_1_link/wrist_2_link/wrist_3_link/flange/tool0/cam_wrist",
+          "centre_world_m": [
+            0.6363928092041419,
+            -0.05367338187961931,
+            0.6500340861640155
+          ],
+          "camera_to_world": [
+            [
+              -0.012899318027431439,
+              0.9207098033449239,
+              0.39003469796798695
+            ],
+            [
+              -0.999914519031625,
+              -0.012710717611426503,
+              -0.003064683924464129
+            ],
+            [
+              0.0021359363711213886,
+              -0.3900408897569,
+              0.9207950597681682
+            ]
+          ],
+          "vertical_fov_deg": 61.1
+        },
+        "left": {
+          "path": "/cam_left",
+          "centre_world_m": [
+            1.0255261340066497,
+            0.310961588590447,
+            0.20057929065503055
+          ],
+          "camera_to_world": [
+            [
+              -0.5720910474710623,
+              -0.09034220110736596,
+              0.815199435783992
+            ],
+            [
+              0.8201815017126952,
+              -0.05845753581818541,
+              0.5691089708960608
+            ],
+            [
+              -0.0037600068843908763,
+              0.9941936447217623,
+              0.10754003507107257
+            ]
+          ],
+          "vertical_fov_deg": 54.9
+        },
+        "right": {
+          "path": "/cam_right",
+          "centre_world_m": [
+            1.1189024384973287,
+            -0.19681421899011597,
+            0.5564062206804657
+          ],
+          "camera_to_world": [
+            [
+              0.432788910628404,
+              -0.5961487790664806,
+              0.676239892386292
+            ],
+            [
+              0.9007377327559063,
+              0.3167038762562185,
+              -0.29727124239326486
+            ],
+            [
+              -0.03694990699350614,
+              0.7377704846236601,
+              0.6740396252382652
+            ]
+          ],
+          "vertical_fov_deg": 54.9
+        }
+      },
+      "views": {
+        "wrist": {
+          "paths": {
+            "rgb": {
+              "path": "train/platform_place-60101/cool/wrist_rgb.png",
+              "file_sha256": "64ff720af45ffa848389e26ff831b8565c56886ae2a7af7b0148179e6d69b5a2"
+            },
+            "class": {
+              "path": "train/platform_place-60101/cool/wrist_class.png",
+              "file_sha256": "bebf089e6cf72426ef81cecb5bd1bde0cf2371d56a096309f00ce7b6bb31e740"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              197465,
+              197579
+            ],
+            "pedestal": [
+              3544,
+              3657
+            ],
+            "arm": [
+              1832,
+              1832
+            ],
+            "gripper": [
+              22490,
+              22490
+            ],
+            "fixture": [
+              4123,
+              4124
+            ],
+            "item0": [
+              832,
+              832
+            ]
+          }
+        },
+        "left": {
+          "paths": {
+            "rgb": {
+              "path": "train/platform_place-60101/cool/left_rgb.png",
+              "file_sha256": "01668192b48744b8c4c5cb7d93cd3aff4f57413256a3663f52f294aba3427c73"
+            },
+            "class": {
+              "path": "train/platform_place-60101/cool/left_class.png",
+              "file_sha256": "a546aa2959bdb0a3c0eed2d94a7f7616b65c1e7735edd8fcf52b34646c39c9b7"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              85658,
+              85670
+            ],
+            "pedestal": [
+              4091,
+              4116
+            ],
+            "arm": [
+              11795,
+              11795
+            ],
+            "fixture": [
+              4862,
+              4862
+            ],
+            "item0": [
+              919,
+              919
+            ]
+          }
+        },
+        "right": {
+          "paths": {
+            "rgb": {
+              "path": "train/platform_place-60101/cool/right_rgb.png",
+              "file_sha256": "8aa9aeb51aa921eff6999ae4540c634773c7ba825f67e3a6acc34f156a3e38d3"
+            },
+            "class": {
+              "path": "train/platform_place-60101/cool/right_class.png",
+              "file_sha256": "da7df904d2deb1394792d252cfc1135dc6a881a064d81acf090dc9498b8287e3"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              203454,
+              203502
+            ],
+            "pedestal": [
+              2975,
+              3022
+            ],
+            "arm": [
+              3652,
+              3652
+            ],
+            "fixture": [
+              2583,
+              2583
+            ],
+            "item0": [
+              856,
+              857
+            ]
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "rod_alignment-60602/cool",
+      "parent_id": "rod_alignment-60602",
+      "split": "train",
+      "seed": 60602,
+      "capture_id": "8/cool/6",
+      "variant": "cool",
+      "kind": "static_perception",
+      "appearance": {
+        "illumination": {
+          "color": [
+            0.72,
+            0.86,
+            1.0
+          ],
+          "dome": 480.0,
+          "sun": 1100.0,
+          "rotation": [
+            38.0,
+            22.0,
+            -35.0
+          ]
+        },
+        "table": [
+          [
+            0.11983967831769662,
+            0.2509859221662099,
+            0.29270099607932154
+          ],
+          0.4703025955056326
+        ],
+        "table_prims": 2
+      },
+      "instruction": "Lay the blue rod lengthwise between the teal rails.",
+      "proprio": {
+        "joint_pos": [
+          -2.9320279878138145,
+          -1.2789594204432009,
+          -2.0761594414730618,
+          -1.3655259247614349,
+          1.5704740055981032,
+          0.6151733069579489
+        ],
+        "joint_vel": [
+          4.5663346062648853e-07,
+          4.05467657749281e-06,
+          1.5701697281967633e-05,
+          6.805549742426559e-06,
+          1.1893476575208689e-07,
+          -3.045910064747028e-09
+        ],
+        "gripper": 0.9967845165201435,
+        "ee_pos": [
+          0.5253923983081917,
+          -0.06638272943044018,
+          0.3974465777057528
+        ],
+        "ee_quat": [
+          -0.003997409131984875,
+          0.006454014603195057,
+          0.9999706396870081,
+          -0.001042199447949905
+        ]
+      },
+      "cameras": {
+        "wrist": {
+          "path": "/base_link/base_link_inertia/shoulder_link/upper_arm_link/forearm_link/wrist_1_link/wrist_2_link/wrist_3_link/flange/tool0/cam_wrist",
+          "centre_world_m": [
+            0.6363928092041419,
+            -0.05367338187961931,
+            0.6500340861640155
+          ],
+          "camera_to_world": [
+            [
+              -0.012899318027431439,
+              0.9207098033449239,
+              0.39003469796798695
+            ],
+            [
+              -0.999914519031625,
+              -0.012710717611426503,
+              -0.003064683924464129
+            ],
+            [
+              0.0021359363711213886,
+              -0.3900408897569,
+              0.9207950597681682
+            ]
+          ],
+          "vertical_fov_deg": 61.1
+        },
+        "left": {
+          "path": "/cam_left",
+          "centre_world_m": [
+            1.0172153149977754,
+            0.29997899377054693,
+            0.20094257170660104
+          ],
+          "camera_to_world": [
+            [
+              -0.5720910474710623,
+              -0.09034220110736596,
+              0.815199435783992
+            ],
+            [
+              0.8201815017126952,
+              -0.05845753581818541,
+              0.5691089708960608
+            ],
+            [
+              -0.0037600068843908763,
+              0.9941936447217623,
+              0.10754003507107257
+            ]
+          ],
+          "vertical_fov_deg": 54.9
+        },
+        "right": {
+          "path": "/cam_right",
+          "centre_world_m": [
+            1.1316440476676444,
+            -0.18945756815483533,
+            0.5531476477903007
+          ],
+          "camera_to_world": [
+            [
+              0.432788910628404,
+              -0.5961487790664806,
+              0.676239892386292
+            ],
+            [
+              0.9007377327559063,
+              0.3167038762562185,
+              -0.29727124239326486
+            ],
+            [
+              -0.03694990699350614,
+              0.7377704846236601,
+              0.6740396252382652
+            ]
+          ],
+          "vertical_fov_deg": 54.9
+        }
+      },
+      "views": {
+        "wrist": {
+          "paths": {
+            "rgb": {
+              "path": "train/rod_alignment-60602/cool/wrist_rgb.png",
+              "file_sha256": "58a537da82b086af9af896505857e79606f45677d3d65523dda3bafc6d72d550"
+            },
+            "class": {
+              "path": "train/rod_alignment-60602/cool/wrist_class.png",
+              "file_sha256": "7297d14cb14df2dd75a1e72f41fe167854cccb474acd2a444258f695768f4880"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              199479,
+              199593
+            ],
+            "pedestal": [
+              3544,
+              3657
+            ],
+            "arm": [
+              1832,
+              1832
+            ],
+            "gripper": [
+              22490,
+              22490
+            ],
+            "fixture": [
+              2320,
+              2321
+            ],
+            "item0": [
+              621,
+              621
+            ]
+          }
+        },
+        "left": {
+          "paths": {
+            "rgb": {
+              "path": "train/rod_alignment-60602/cool/left_rgb.png",
+              "file_sha256": "103b3dcf9a0464d014999d37e3389980f669e72c0051a42c1f9444c1f2c76ab0"
+            },
+            "class": {
+              "path": "train/rod_alignment-60602/cool/left_class.png",
+              "file_sha256": "21746281547b2deca8a42e265a87ccb45524ec7d16e394852fc1e611c6a81003"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              87556,
+              87565
+            ],
+            "pedestal": [
+              4211,
+              4237
+            ],
+            "arm": [
+              11898,
+              11898
+            ],
+            "fixture": [
+              2962,
+              2962
+            ],
+            "item0": [
+              677,
+              677
+            ]
+          }
+        },
+        "right": {
+          "paths": {
+            "rgb": {
+              "path": "train/rod_alignment-60602/cool/right_rgb.png",
+              "file_sha256": "a246d6159fe3a0e6fd0a69cdf1f24c39abd5d3ef3bd79950e14a169d12754cd1"
+            },
+            "class": {
+              "path": "train/rod_alignment-60602/cool/right_class.png",
+              "file_sha256": "d140e4d1fe0462aa1f1397ce429d716323669bab63b6377b219be84c25921346"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              205504,
+              205553
+            ],
+            "pedestal": [
+              2970,
+              3018
+            ],
+            "arm": [
+              3205,
+              3205
+            ],
+            "fixture": [
+              1295,
+              1295
+            ],
+            "item0": [
+              689,
+              689
+            ]
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "peg_socket-60900/cool",
+      "parent_id": "peg_socket-60900",
+      "split": "dev",
+      "seed": 60900,
+      "capture_id": "8/cool/6",
+      "variant": "cool",
+      "kind": "static_perception",
+      "appearance": {
+        "illumination": {
+          "color": [
+            0.72,
+            0.86,
+            1.0
+          ],
+          "dome": 480.0,
+          "sun": 1100.0,
+          "rotation": [
+            38.0,
+            22.0,
+            -35.0
+          ]
+        },
+        "table": [
+          [
+            0.17157153122709679,
+            0.27214155764088027,
+            0.30341797471882337
+          ],
+          0.30089260345622515
+        ],
+        "table_prims": 2
+      },
+      "instruction": "Insert the yellow peg upright in the teal socket.",
+      "proprio": {
+        "joint_pos": [
+          -2.9320279878138145,
+          -1.2789594204432009,
+          -2.0761594414730618,
+          -1.3655259247614349,
+          1.5704740055981032,
+          0.6151733069579489
+        ],
+        "joint_vel": [
+          4.5663346062648853e-07,
+          4.05467657749281e-06,
+          1.5701697281967633e-05,
+          6.805549742426559e-06,
+          1.1893476575208689e-07,
+          -3.045910064747028e-09
+        ],
+        "gripper": 0.9967845165201435,
+        "ee_pos": [
+          0.5253923983081917,
+          -0.06638272943044018,
+          0.3974465777057528
+        ],
+        "ee_quat": [
+          -0.003997409131984875,
+          0.006454014603195057,
+          0.9999706396870081,
+          -0.001042199447949905
+        ]
+      },
+      "cameras": {
+        "wrist": {
+          "path": "/base_link/base_link_inertia/shoulder_link/upper_arm_link/forearm_link/wrist_1_link/wrist_2_link/wrist_3_link/flange/tool0/cam_wrist",
+          "centre_world_m": [
+            0.6363928092041419,
+            -0.05367338187961931,
+            0.6500340861640155
+          ],
+          "camera_to_world": [
+            [
+              -0.012899318027431439,
+              0.9207098033449239,
+              0.39003469796798695
+            ],
+            [
+              -0.999914519031625,
+              -0.012710717611426503,
+              -0.003064683924464129
+            ],
+            [
+              0.0021359363711213886,
+              -0.3900408897569,
+              0.9207950597681682
+            ]
+          ],
+          "vertical_fov_deg": 61.1
+        },
+        "left": {
+          "path": "/cam_left",
+          "centre_world_m": [
+            1.0274460193808752,
+            0.3095699376591635,
+            0.20219404429143442
+          ],
+          "camera_to_world": [
+            [
+              -0.5720910474710623,
+              -0.09034220110736596,
+              0.815199435783992
+            ],
+            [
+              0.8201815017126952,
+              -0.05845753581818541,
+              0.5691089708960608
+            ],
+            [
+              -0.0037600068843908763,
+              0.9941936447217623,
+              0.10754003507107257
+            ]
+          ],
+          "vertical_fov_deg": 54.9
+        },
+        "right": {
+          "path": "/cam_right",
+          "centre_world_m": [
+            1.132768191935359,
+            -0.19919289996565295,
+            0.5510115660745536
+          ],
+          "camera_to_world": [
+            [
+              0.432788910628404,
+              -0.5961487790664806,
+              0.676239892386292
+            ],
+            [
+              0.9007377327559063,
+              0.3167038762562185,
+              -0.29727124239326486
+            ],
+            [
+              -0.03694990699350614,
+              0.7377704846236601,
+              0.6740396252382652
+            ]
+          ],
+          "vertical_fov_deg": 54.9
+        }
+      },
+      "views": {
+        "wrist": {
+          "paths": {
+            "rgb": {
+              "path": "dev/peg_socket-60900/cool/wrist_rgb.png",
+              "file_sha256": "d1cf54d6ed3d2ccaf50d4d929d786888819cad13584bb5218da66aec0a325252"
+            },
+            "class": {
+              "path": "dev/peg_socket-60900/cool/wrist_class.png",
+              "file_sha256": "f712dfa34c1398cc6223929548295ad0517b8a4cb82fa6b42d181dd02c1deefb"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              201502,
+              201636
+            ],
+            "pedestal": [
+              3544,
+              3657
+            ],
+            "arm": [
+              1832,
+              1832
+            ],
+            "gripper": [
+              22490,
+              22490
+            ],
+            "fixture": [
+              671,
+              674
+            ],
+            "item0": [
+              227,
+              245
+            ]
+          }
+        },
+        "left": {
+          "paths": {
+            "rgb": {
+              "path": "dev/peg_socket-60900/cool/left_rgb.png",
+              "file_sha256": "1d08a78efa01a5ea43dbf90c02eca9096dd337c31fde4802b1915ae5afcb63ef"
+            },
+            "class": {
+              "path": "dev/peg_socket-60900/cool/left_class.png",
+              "file_sha256": "9465b554f177c95738f3f089a7456cbf80a021c3314f9229b5bc550dc17689f6"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              90287,
+              90312
+            ],
+            "pedestal": [
+              4053,
+              4073
+            ],
+            "arm": [
+              11231,
+              11232
+            ],
+            "fixture": [
+              992,
+              1004
+            ],
+            "item0": [
+              487,
+              491
+            ]
+          }
+        },
+        "right": {
+          "paths": {
+            "rgb": {
+              "path": "dev/peg_socket-60900/cool/right_rgb.png",
+              "file_sha256": "cf1d11953a7380207f89ae7212e3eb2acdcfc4447da4668461cac2983391890f"
+            },
+            "class": {
+              "path": "dev/peg_socket-60900/cool/right_class.png",
+              "file_sha256": "68645545328fc07eee2528255bbb4338165c929e524fd2829756303ff35b6e42"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              207494,
+              207566
+            ],
+            "pedestal": [
+              2969,
+              3017
+            ],
+            "arm": [
+              2495,
+              2495
+            ],
+            "fixture": [
+              493,
+              500
+            ],
+            "item0": [
+              340,
+              356
+            ]
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "wrong_bin_recovery-60200/cool",
+      "parent_id": "wrong_bin_recovery-60200",
+      "split": "train",
+      "seed": 60200,
+      "capture_id": "8/cool/6",
+      "variant": "cool",
+      "kind": "static_perception",
+      "appearance": {
+        "illumination": {
+          "color": [
+            0.72,
+            0.86,
+            1.0
+          ],
+          "dome": 480.0,
+          "sun": 1100.0,
+          "rotation": [
+            38.0,
+            22.0,
+            -35.0
+          ]
+        },
+        "table": [
+          [
+            0.1611603561810312,
+            0.28107285653033887,
+            0.2706903307333253
+          ],
+          0.4539603244344653
+        ],
+        "table_prims": 2
+      },
+      "instruction": "Retrieve the red block from the grey bin and place it in the teal bin.",
+      "proprio": {
+        "joint_pos": [
+          -2.9320279878138145,
+          -1.2789594204432009,
+          -2.0761594414730618,
+          -1.3655259247614349,
+          1.5704740055981032,
+          0.6151733069579489
+        ],
+        "joint_vel": [
+          4.5663346062648853e-07,
+          4.05467657749281e-06,
+          1.5701697281967633e-05,
+          6.805549742426559e-06,
+          1.1893476575208689e-07,
+          -3.045910064747028e-09
+        ],
+        "gripper": 0.9967845165201435,
+        "ee_pos": [
+          0.5253923983081917,
+          -0.06638272943044018,
+          0.3974465777057528
+        ],
+        "ee_quat": [
+          -0.003997409131984875,
+          0.006454014603195057,
+          0.9999706396870081,
+          -0.001042199447949905
+        ]
+      },
+      "cameras": {
+        "wrist": {
+          "path": "/base_link/base_link_inertia/shoulder_link/upper_arm_link/forearm_link/wrist_1_link/wrist_2_link/wrist_3_link/flange/tool0/cam_wrist",
+          "centre_world_m": [
+            0.6363928092041419,
+            -0.05367338187961931,
+            0.6500340861640155
+          ],
+          "camera_to_world": [
+            [
+              -0.012899318027431439,
+              0.9207098033449239,
+              0.39003469796798695
+            ],
+            [
+              -0.999914519031625,
+              -0.012710717611426503,
+              -0.003064683924464129
+            ],
+            [
+              0.0021359363711213886,
+              -0.3900408897569,
+              0.9207950597681682
+            ]
+          ],
+          "vertical_fov_deg": 61.1
+        },
+        "left": {
+          "path": "/cam_left",
+          "centre_world_m": [
+            1.0337708064273927,
+            0.3109963114855798,
+            0.19426759788722892
+          ],
+          "camera_to_world": [
+            [
+              -0.5720910474710623,
+              -0.09034220110736596,
+              0.815199435783992
+            ],
+            [
+              0.8201815017126952,
+              -0.05845753581818541,
+              0.5691089708960608
+            ],
+            [
+              -0.0037600068843908763,
+              0.9941936447217623,
+              0.10754003507107257
+            ]
+          ],
+          "vertical_fov_deg": 54.9
+        },
+        "right": {
+          "path": "/cam_right",
+          "centre_world_m": [
+            1.1151152197005807,
+            -0.1964567169138604,
+            0.5673935829610244
+          ],
+          "camera_to_world": [
+            [
+              0.432788910628404,
+              -0.5961487790664806,
+              0.676239892386292
+            ],
+            [
+              0.9007377327559063,
+              0.3167038762562185,
+              -0.29727124239326486
+            ],
+            [
+              -0.03694990699350614,
+              0.7377704846236601,
+              0.6740396252382652
+            ]
+          ],
+          "vertical_fov_deg": 54.9
+        }
+      },
+      "views": {
+        "wrist": {
+          "paths": {
+            "rgb": {
+              "path": "train/wrong_bin_recovery-60200/cool/wrist_rgb.png",
+              "file_sha256": "93c67c57fa881f17b2b5b927d8b38bbc355328da14d866eee5488d6c780db658"
+            },
+            "class": {
+              "path": "train/wrong_bin_recovery-60200/cool/wrist_class.png",
+              "file_sha256": "cf7bf2e8e9f9d1e547d41d90ffcf5989e104f12f33c77c196d121cb9d176a3de"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              194021,
+              194134
+            ],
+            "pedestal": [
+              3544,
+              3657
+            ],
+            "arm": [
+              1832,
+              1832
+            ],
+            "gripper": [
+              22490,
+              22490
+            ],
+            "fixture": [
+              7733,
+              7733
+            ],
+            "item0": [
+              667,
+              667
+            ]
+          }
+        },
+        "left": {
+          "paths": {
+            "rgb": {
+              "path": "train/wrong_bin_recovery-60200/cool/left_rgb.png",
+              "file_sha256": "fc8af366cc48746d28d99b52eb9eb19ed8eb8d1755b98021ea339366c10ac5d3"
+            },
+            "class": {
+              "path": "train/wrong_bin_recovery-60200/cool/left_class.png",
+              "file_sha256": "5e691c14a80ce60e2c91a0a6e5813d85bc6eed80bf9afe97283c54971e2e44e2"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              84767,
+              84776
+            ],
+            "pedestal": [
+              4024,
+              4046
+            ],
+            "arm": [
+              11725,
+              11725
+            ],
+            "fixture": [
+              7582,
+              7582
+            ],
+            "item0": [
+              383,
+              383
+            ]
+          }
+        },
+        "right": {
+          "paths": {
+            "rgb": {
+              "path": "train/wrong_bin_recovery-60200/cool/right_rgb.png",
+              "file_sha256": "44bc04946bc17c69b25165eebf8ec9bfef95ff0f148ba6a25a3d15f01a31cb95"
+            },
+            "class": {
+              "path": "train/wrong_bin_recovery-60200/cool/right_class.png",
+              "file_sha256": "a2ea42f8eaa45c895fed8638f8fa2a578c40596afd5f463145ef62acc7ee52cd"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              200325,
+              200370
+            ],
+            "pedestal": [
+              2929,
+              2974
+            ],
+            "arm": [
+              4151,
+              4153
+            ],
+            "fixture": [
+              4976,
+              4976
+            ],
+            "item0": [
+              715,
+              715
+            ]
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "size_selection-60501/cool",
+      "parent_id": "size_selection-60501",
+      "split": "train",
+      "seed": 60501,
+      "capture_id": "8/cool/6",
+      "variant": "cool",
+      "kind": "static_perception",
+      "appearance": {
+        "illumination": {
+          "color": [
+            0.72,
+            0.86,
+            1.0
+          ],
+          "dome": 480.0,
+          "sun": 1100.0,
+          "rotation": [
+            38.0,
+            22.0,
+            -35.0
+          ]
+        },
+        "table": [
+          [
+            0.15714545557540033,
+            0.26635162006429175,
+            0.30106893662980766
+          ],
+          0.48042830753448507
+        ],
+        "table_prims": 2
+      },
+      "instruction": "Move only the smaller puck to the teal bin.",
+      "proprio": {
+        "joint_pos": [
+          -2.9320279878138145,
+          -1.2789594204432009,
+          -2.0761594414730618,
+          -1.3655259247614349,
+          1.5704740055981032,
+          0.6151733069579489
+        ],
+        "joint_vel": [
+          4.5663346062648853e-07,
+          4.05467657749281e-06,
+          1.5701697281967633e-05,
+          6.805549742426559e-06,
+          1.1893476575208689e-07,
+          -3.045910064747028e-09
+        ],
+        "gripper": 0.9967845165201435,
+        "ee_pos": [
+          0.5253923983081917,
+          -0.06638272943044018,
+          0.3974465777057528
+        ],
+        "ee_quat": [
+          -0.003997409131984875,
+          0.006454014603195057,
+          0.9999706396870081,
+          -0.001042199447949905
+        ]
+      },
+      "cameras": {
+        "wrist": {
+          "path": "/base_link/base_link_inertia/shoulder_link/upper_arm_link/forearm_link/wrist_1_link/wrist_2_link/wrist_3_link/flange/tool0/cam_wrist",
+          "centre_world_m": [
+            0.6363928092041419,
+            -0.05367338187961931,
+            0.6500340861640155
+          ],
+          "camera_to_world": [
+            [
+              -0.012899318027431439,
+              0.9207098033449239,
+              0.39003469796798695
+            ],
+            [
+              -0.999914519031625,
+              -0.012710717611426503,
+              -0.003064683924464129
+            ],
+            [
+              0.0021359363711213886,
+              -0.3900408897569,
+              0.9207950597681682
+            ]
+          ],
+          "vertical_fov_deg": 61.1
+        },
+        "left": {
+          "path": "/cam_left",
+          "centre_world_m": [
+            1.020676813134423,
+            0.29827394953041836,
+            0.19548092355809749
+          ],
+          "camera_to_world": [
+            [
+              -0.5720910474710623,
+              -0.09034220110736596,
+              0.815199435783992
+            ],
+            [
+              0.8201815017126952,
+              -0.05845753581818541,
+              0.5691089708960608
+            ],
+            [
+              -0.0037600068843908763,
+              0.9941936447217623,
+              0.10754003507107257
+            ]
+          ],
+          "vertical_fov_deg": 54.9
+        },
+        "right": {
+          "path": "/cam_right",
+          "centre_world_m": [
+            1.1298284510901921,
+            -0.18939495025048506,
+            0.5641880823283595
+          ],
+          "camera_to_world": [
+            [
+              0.432788910628404,
+              -0.5961487790664806,
+              0.676239892386292
+            ],
+            [
+              0.9007377327559063,
+              0.3167038762562185,
+              -0.29727124239326486
+            ],
+            [
+              -0.03694990699350614,
+              0.7377704846236601,
+              0.6740396252382652
+            ]
+          ],
+          "vertical_fov_deg": 54.9
+        }
+      },
+      "views": {
+        "wrist": {
+          "paths": {
+            "rgb": {
+              "path": "train/size_selection-60501/cool/wrist_rgb.png",
+              "file_sha256": "045c46cc41efbd62d026419e08f214dd40667ff8fe3d5f2684fa9e91aec1b291"
+            },
+            "class": {
+              "path": "train/size_selection-60501/cool/wrist_class.png",
+              "file_sha256": "66ef5c830f6593cc4b186a21616f12cc31b7273bce57db6f8cb8b0f6b2e676ca"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              197257,
+              197419
+            ],
+            "pedestal": [
+              3544,
+              3657
+            ],
+            "arm": [
+              1832,
+              1832
+            ],
+            "gripper": [
+              22490,
+              22490
+            ],
+            "fixture": [
+              4167,
+              4167
+            ],
+            "item0": [
+              368,
+              387
+            ],
+            "item1": [
+              580,
+              610
+            ]
+          }
+        },
+        "left": {
+          "paths": {
+            "rgb": {
+              "path": "train/size_selection-60501/cool/left_rgb.png",
+              "file_sha256": "b9138eba5698696f5c1cf433f52e14b52df8b885e52a4a22114828eb772e8cc7"
+            },
+            "class": {
+              "path": "train/size_selection-60501/cool/left_class.png",
+              "file_sha256": "f6eb94b819b7377c6e73cacea881a6cc1576cf53cac69168b36a9d83caf57cee"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              85421,
+              85501
+            ],
+            "pedestal": [
+              4202,
+              4228
+            ],
+            "arm": [
+              11376,
+              11376
+            ],
+            "fixture": [
+              5191,
+              5192
+            ],
+            "item0": [
+              346,
+              352
+            ],
+            "item1": [
+              1485,
+              1547
+            ]
+          }
+        },
+        "right": {
+          "paths": {
+            "rgb": {
+              "path": "train/size_selection-60501/cool/right_rgb.png",
+              "file_sha256": "4cc0b88ff7c71820982388ee44bc077aac65b377f6113ff7191c539da0cd0c18"
+            },
+            "class": {
+              "path": "train/size_selection-60501/cool/right_class.png",
+              "file_sha256": "eeadd0d03679d47720333eb5aeea1120be5d2fa30b5da611efc2ec298b37f5e4"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              203028,
+              203145
+            ],
+            "pedestal": [
+              2915,
+              2962
+            ],
+            "arm": [
+              3222,
+              3222
+            ],
+            "fixture": [
+              2530,
+              2531
+            ],
+            "item0": [
+              315,
+              334
+            ],
+            "item1": [
+              1141,
+              1190
+            ]
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "bolt_and_nut_to_fixture-64100/cool",
+      "parent_id": "bolt_and_nut_to_fixture-64100",
+      "split": "train",
+      "seed": 64100,
+      "capture_id": "8/cool/6",
+      "variant": "cool",
+      "kind": "static_perception",
+      "appearance": {
+        "illumination": {
+          "color": [
+            0.72,
+            0.86,
+            1.0
+          ],
+          "dome": 480.0,
+          "sun": 1100.0,
+          "rotation": [
+            38.0,
+            22.0,
+            -35.0
+          ]
+        },
+        "table": [
+          [
+            0.12329755612903381,
+            0.24597314175492963,
+            0.3894085136443473
+          ],
+          0.28251100265464957
+        ],
+        "table_prims": 5
+      },
+      "instruction": "Insert the shorter bolt into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+      "proprio": {
+        "joint_pos": [
+          -2.9320279878138145,
+          -1.2789594204432009,
+          -2.0761594414730618,
+          -1.3655259247614349,
+          1.5704740055981032,
+          0.6151733069579489
+        ],
+        "joint_vel": [
+          4.5663346062811573e-07,
+          4.054676577494141e-06,
+          1.5701697281954914e-05,
+          6.8055497424440745e-06,
+          1.1893476571092343e-07,
+          -3.045910066210744e-09
+        ],
+        "gripper": 0.9967845165201435,
+        "ee_pos": [
+          0.5253923983081917,
+          -0.06638272943044018,
+          0.3974465777057528
+        ],
+        "ee_quat": [
+          -0.003997409131984875,
+          0.006454014603195057,
+          0.9999706396870081,
+          -0.001042199447949905
+        ]
+      },
+      "cameras": {
+        "wrist": {
+          "path": "/base_link/base_link_inertia/shoulder_link/upper_arm_link/forearm_link/wrist_1_link/wrist_2_link/wrist_3_link/flange/tool0/cam_wrist",
+          "centre_world_m": [
+            0.6363928092041419,
+            -0.05367338187961931,
+            0.6500340861640155
+          ],
+          "camera_to_world": [
+            [
+              -0.012899318027431439,
+              0.9207098033449239,
+              0.39003469796798695
+            ],
+            [
+              -0.999914519031625,
+              -0.012710717611426503,
+              -0.003064683924464129
+            ],
+            [
+              0.0021359363711213886,
+              -0.3900408897569,
+              0.9207950597681682
+            ]
+          ],
+          "vertical_fov_deg": 61.1
+        },
+        "left": {
+          "path": "/cam_left",
+          "centre_world_m": [
+            1.0217448768001267,
+            0.31576639830174735,
+            0.18213388288737486
+          ],
+          "camera_to_world": [
+            [
+              -0.5932007376311179,
+              -0.09578689422395942,
+              0.7993358216474635
+            ],
+            [
+              0.8050396318557032,
+              -0.06452720790151961,
+              0.5897011366633679
+            ],
+            [
+              -0.004906731654744811,
+              0.9933081648387684,
+              0.11538983338711534
+            ]
+          ],
+          "vertical_fov_deg": 54.9
+        },
+        "right": {
+          "path": "/cam_right",
+          "centre_world_m": [
+            1.134242744345751,
+            -0.18566846573742884,
+            0.5620125891297083
+          ],
+          "camera_to_world": [
+            [
+              0.42534917968706687,
+              -0.6087076550481957,
+              0.6697410440052677
+            ],
+            [
+              0.9048674119876078,
+              0.30002897107238147,
+              -0.30198937603845744
+            ],
+            [
+              -0.017118471380005773,
+              0.7344777785630922,
+              0.6784167972084986
+            ]
+          ],
+          "vertical_fov_deg": 54.9
+        }
+      },
+      "views": {
+        "wrist": {
+          "paths": {
+            "rgb": {
+              "path": "train/bolt_and_nut_to_fixture-64100/cool/wrist_rgb.png",
+              "file_sha256": "cbddd79489019aba4e15ce04fde7cec11528f15cd40120a31464dfe729c5cd18"
+            },
+            "class": {
+              "path": "train/bolt_and_nut_to_fixture-64100/cool/wrist_class.png",
+              "file_sha256": "f52160aae35159a85db803067567fb742878b7ac65b833d55616b9437c507c73"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              151783,
+              151783
+            ],
+            "pedestal": [
+              3937,
+              3937
+            ],
+            "arm": [
+              1832,
+              1832
+            ],
+            "gripper": [
+              22490,
+              22490
+            ],
+            "fixture": [
+              17693,
+              17693
+            ],
+            "small_bolt": [
+              332,
+              332
+            ],
+            "large_bolt": [
+              755,
+              755
+            ]
+          }
+        },
+        "left": {
+          "paths": {
+            "rgb": {
+              "path": "train/bolt_and_nut_to_fixture-64100/cool/left_rgb.png",
+              "file_sha256": "b4b98d820022b3f2d6bed26441d81c6444ef0992ef3ad01428d534f5378ea06a"
+            },
+            "class": {
+              "path": "train/bolt_and_nut_to_fixture-64100/cool/left_class.png",
+              "file_sha256": "5cdabf1a90926bc4b87810928d16e02a7c9a65d251c9833fd912d8d98e9f93a5"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              85082,
+              85084
+            ],
+            "pedestal": [
+              4802,
+              4803
+            ],
+            "arm": [
+              11173,
+              11174
+            ],
+            "fixture": [
+              18962,
+              18962
+            ],
+            "small_bolt": [
+              293,
+              294
+            ],
+            "large_bolt": [
+              430,
+              430
+            ],
+            "nut": [
+              890,
+              890
+            ]
+          }
+        },
+        "right": {
+          "paths": {
+            "rgb": {
+              "path": "train/bolt_and_nut_to_fixture-64100/cool/right_rgb.png",
+              "file_sha256": "c0f3d4cae8533f5b11f2f1154f9b4b80715a4b7a9f294c07cf8da4910de4f33d"
+            },
+            "class": {
+              "path": "train/bolt_and_nut_to_fixture-64100/cool/right_class.png",
+              "file_sha256": "bebb6f5ffb21e8075ad49314562ce50969a4078659c9b8dd6f5600706ed57ea4"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              165517,
+              165519
+            ],
+            "pedestal": [
+              3213,
+              3213
+            ],
+            "arm": [
+              2412,
+              2412
+            ],
+            "fixture": [
+              10317,
+              10318
+            ],
+            "small_bolt": [
+              334,
+              334
+            ],
+            "large_bolt": [
+              799,
+              799
+            ],
+            "nut": [
+              836,
+              837
+            ]
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "peg_socket-60901/cool",
+      "parent_id": "peg_socket-60901",
+      "split": "dev",
+      "seed": 60901,
+      "capture_id": "8/cool/6",
+      "variant": "cool",
+      "kind": "static_perception",
+      "appearance": {
+        "illumination": {
+          "color": [
+            0.72,
+            0.86,
+            1.0
+          ],
+          "dome": 480.0,
+          "sun": 1100.0,
+          "rotation": [
+            38.0,
+            22.0,
+            -35.0
+          ]
+        },
+        "table": [
+          [
+            0.1531654374241431,
+            0.2736136889650914,
+            0.32525890525610013
+          ],
+          0.4964927110085205
+        ],
+        "table_prims": 2
+      },
+      "instruction": "Insert the blue peg upright in the teal socket.",
+      "proprio": {
+        "joint_pos": [
+          -2.9320279878138145,
+          -1.2789594204432009,
+          -2.0761594414730618,
+          -1.3655259247614349,
+          1.5704740055981032,
+          0.6151733069579489
+        ],
+        "joint_vel": [
+          4.5663346062648853e-07,
+          4.05467657749281e-06,
+          1.5701697281967633e-05,
+          6.805549742426559e-06,
+          1.1893476575208689e-07,
+          -3.045910064747028e-09
+        ],
+        "gripper": 0.9967845165201435,
+        "ee_pos": [
+          0.5253923983081917,
+          -0.06638272943044018,
+          0.3974465777057528
+        ],
+        "ee_quat": [
+          -0.003997409131984875,
+          0.006454014603195057,
+          0.9999706396870081,
+          -0.001042199447949905
+        ]
+      },
+      "cameras": {
+        "wrist": {
+          "path": "/base_link/base_link_inertia/shoulder_link/upper_arm_link/forearm_link/wrist_1_link/wrist_2_link/wrist_3_link/flange/tool0/cam_wrist",
+          "centre_world_m": [
+            0.6363928092041419,
+            -0.05367338187961931,
+            0.6500340861640155
+          ],
+          "camera_to_world": [
+            [
+              -0.012899318027431439,
+              0.9207098033449239,
+              0.39003469796798695
+            ],
+            [
+              -0.999914519031625,
+              -0.012710717611426503,
+              -0.003064683924464129
+            ],
+            [
+              0.0021359363711213886,
+              -0.3900408897569,
+              0.9207950597681682
+            ]
+          ],
+          "vertical_fov_deg": 61.1
+        },
+        "left": {
+          "path": "/cam_left",
+          "centre_world_m": [
+            1.0328284303598447,
+            0.2979948146559113,
+            0.2021928130089496
+          ],
+          "camera_to_world": [
+            [
+              -0.5720910474710623,
+              -0.09034220110736596,
+              0.815199435783992
+            ],
+            [
+              0.8201815017126952,
+              -0.05845753581818541,
+              0.5691089708960608
+            ],
+            [
+              -0.0037600068843908763,
+              0.9941936447217623,
+              0.10754003507107257
+            ]
+          ],
+          "vertical_fov_deg": 54.9
+        },
+        "right": {
+          "path": "/cam_right",
+          "centre_world_m": [
+            1.1108693890739967,
+            -0.20713136655318348,
+            0.5560401762542905
+          ],
+          "camera_to_world": [
+            [
+              0.432788910628404,
+              -0.5961487790664806,
+              0.676239892386292
+            ],
+            [
+              0.9007377327559063,
+              0.3167038762562185,
+              -0.29727124239326486
+            ],
+            [
+              -0.03694990699350614,
+              0.7377704846236601,
+              0.6740396252382652
+            ]
+          ],
+          "vertical_fov_deg": 54.9
+        }
+      },
+      "views": {
+        "wrist": {
+          "paths": {
+            "rgb": {
+              "path": "dev/peg_socket-60901/cool/wrist_rgb.png",
+              "file_sha256": "df78da814050ec9c47810d7f10367303a3711eff5b9ef651db35734e9142d66c"
+            },
+            "class": {
+              "path": "dev/peg_socket-60901/cool/wrist_class.png",
+              "file_sha256": "9963f4c5ead36d5757d8c38259c1d56777073529e095533282dd4125e8cb0adb"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              201495,
+              201616
+            ],
+            "pedestal": [
+              3544,
+              3657
+            ],
+            "arm": [
+              1832,
+              1832
+            ],
+            "gripper": [
+              22490,
+              22490
+            ],
+            "fixture": [
+              699,
+              703
+            ],
+            "item0": [
+              219,
+              223
+            ]
+          }
+        },
+        "left": {
+          "paths": {
+            "rgb": {
+              "path": "dev/peg_socket-60901/cool/left_rgb.png",
+              "file_sha256": "ff6e826dc0b093a01766d804a43490406ed96e2a7a8579558f3a0eadb376efdc"
+            },
+            "class": {
+              "path": "dev/peg_socket-60901/cool/left_class.png",
+              "file_sha256": "0970561153609b1382b6f2c97955281861e1eb12b496b1dd29607180b08743a1"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              89588,
+              89623
+            ],
+            "pedestal": [
+              4080,
+              4108
+            ],
+            "arm": [
+              11713,
+              11718
+            ],
+            "fixture": [
+              1097,
+              1107
+            ],
+            "item0": [
+              490,
+              503
+            ]
+          }
+        },
+        "right": {
+          "paths": {
+            "rgb": {
+              "path": "dev/peg_socket-60901/cool/right_rgb.png",
+              "file_sha256": "ced6778837fbf569c7eefdaa8215a07f6e682dfe1fff449c54cc09d99e2cff68"
+            },
+            "class": {
+              "path": "dev/peg_socket-60901/cool/right_class.png",
+              "file_sha256": "ea304b2fa29654b86de002cfda34533b08bc9591a64adc41fce0d8ca6ca227b2"
+            }
+          },
+          "reference_intersection_union": {
+            "table": [
+              206506,
+              206568
+            ],
+            "pedestal": [
+              2988,
+              3028
+            ],
+            "arm": [
+              3182,
+              3192
+            ],
+            "fixture": [
+              529,
+              534
+            ],
+            "item0": [
+              339,
+              345
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "upstream": {
+    "isaac_workcell.py": "a091cf798145b786104a0f10db66b2d350b1033174158c8110a2f75f6904e348",
+    "isaac_workcell_prepare.py": "67e6d2ce2173a3a15fc01e37581a941e4104ee156a640551e992e2b0aefad117",
+    "isaac_workcell_worker.py": "3bedee9543eef0d4e2d8f372db6a37a115419336e4c5d5af221c95d08c3abbb3"
+  },
+  "engine": {
+    "engine_dir": "/Users/vikkash/Downloads/reality-check-practice/engine",
+    "bundle_published_from": "f864e36a1fd1d948222db176a43043a7e3b8db03",
+    "engine_image_id": "sha256:1d180a3cf031c755bc3b64f88d189ae85237a1baee856ac895958ffbbb96ae45",
+    "engine_uv_lock_sha256": "127c8fa9b70ff84d1aff4c0008c981c83edce80c09a38ee6774e608cbea01e2a",
+    "mujoco": "4.0.1",
+    "numpy": "2.4.6",
+    "python": "3.11.15",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "mujoco_gl": "cgl"
+  }
+}
