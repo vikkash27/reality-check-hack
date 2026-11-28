@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 
 
-def launch(stage, run, cache, evidence):
+def launch(stage, run, cache, evidence, fit_run=None):
     volume = modal.Volume.from_name(VOLUME, environment_name="main")
     if not run.isalnum() or not cache.isalnum():
         raise ValueError("Use distinct alphanumeric run identifiers")
@@ -46,12 +46,20 @@ def launch(stage, run, cache, evidence):
         img = modal.Image.from_registry(
             IMAGE, setup_dockerfile_commands=["USER root", "ENTRYPOINT []"]
         ).add_local_dir(tmp, "/team")
-        args = (
-            ["training.act_bolt.data", "/volume", cache_dir]
-            if stage == "prep"
-            else ["training.act_bolt.fit", cache_dir, remote]
-        )
-        timeout = 600 if stage == "prep" else 6600
+        if stage == "diagnose":
+            if not fit_run or not fit_run.isalnum():
+                raise ValueError("Diagnostics require an existing fit run identifier")
+            args = [
+                "training.act_bolt.diagnose",
+                cache_dir,
+                f"{base}/{fit_run}",
+                remote,
+            ]
+        elif stage == "prep":
+            args = ["training.act_bolt.data", "/volume", cache_dir]
+        else:
+            args = ["training.act_bolt.fit", cache_dir, remote]
+        timeout = 6600 if stage == "fit" else 600
         with (
             modal.enable_output(),
             modal.App(f"dex12-act-{run}").run(environment_name="main") as app,
@@ -66,7 +74,7 @@ def launch(stage, run, cache, evidence):
                 image=img,
                 workdir="/team",
                 timeout=timeout,
-                gpu=None if stage == "prep" else "RTX-PRO-6000",
+                gpu="RTX-PRO-6000" if stage == "fit" else None,
                 cpu=(2, 4),
                 memory=(8192, 16384),
                 block_network=True,
@@ -108,8 +116,9 @@ def launch(stage, run, cache, evidence):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("stage", choices=["prep", "fit"])
+    p.add_argument("stage", choices=["prep", "fit", "diagnose"])
     p.add_argument("run")
     p.add_argument("cache")
     p.add_argument("evidence", type=Path)
+    p.add_argument("--fit-run")
     launch(**vars(p.parse_args()))

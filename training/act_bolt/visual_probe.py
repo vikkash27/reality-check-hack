@@ -22,8 +22,8 @@ def probe(weights, windows):
         with np.load(windows / f"{seed}.npz", allow_pickle=False) as z:
             if not np.all(z["seeds"] == seed):
                 raise ValueError("Crossed parent")
-            for k in tensors:
-                tensors[k].append(torch.from_numpy(z[k]))
+            for k, column in tensors.items():
+                column.append(torch.from_numpy(z[k]))
     data = {k: torch.cat(v) for k, v in tensors.items()}
     # A common cyclic offset preserves every camera triplet and its marginal distribution.
     seeds = data["seeds"]
@@ -54,23 +54,18 @@ def probe(weights, windows):
                 for k in next(iter(parents.values()))
             },
         }
-    print(
-        json.dumps(
-            {
-                "model_sha256": json.loads((weights / "export.json").read_text())[
-                    "model_sha256"
-                ],
-                "windows": n,
-                "cyclic_offset": shift,
-                "results": result,
-            },
-            indent=2,
-        )
-    )
+    return {
+        "model_sha256": json.loads((weights / "export.json").read_text())[
+            "model_sha256"
+        ],
+        "windows": n,
+        "cyclic_offset": shift,
+        "results": result,
+    }
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("weights", type=Path)
     parser.add_argument("windows", type=Path)
-    probe(**vars(parser.parse_args()))
+    print(json.dumps(probe(**vars(parser.parse_args())), indent=2))
