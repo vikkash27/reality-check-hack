@@ -1,0 +1,1126 @@
+{
+  "base": "7dc723c6ce81fac35d72a179f6be42bc5663d0c3",
+  "arms": {
+    "champion": "89af0a077bef7774df19ccc9b65c1721236b2fda49b2a0c2b17ca6ed2edd18f6",
+    "challenger": "b34d18fd3df3e3bbf88bfdd742f5d65303cec3bc2d0478c2dab2ab7bd92e9931"
+  },
+  "weights": "85e21066286a3c1c6a48f8fffec07c144d89fa162c1d1a4134a7e614fefb2a77",
+  "pack": "d2d6c871a9060acb7b6a440af7eaf8979afe7d21",
+  "engine": "fc3d4549844c77bb2c05645acd00d918e8c47f6d98fe78c177623a543a14506d",
+  "reserved": [
+    98174000,
+    98174099
+  ],
+  "parents": [
+    {
+      "seed": 98174000,
+      "room": "office",
+      "cases": [
+        {
+          "task_id": "contrast",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Place the M30 nut in the tray."
+          ],
+          "parts": [
+            {
+              "id": "a",
+              "part": "nut_m30",
+              "spawn": {
+                "xy": [
+                  0.82,
+                  -0.1
+                ],
+                "jitter": [
+                  0.009,
+                  0.01
+                ],
+                "yaw_jitter_deg": 28,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "b",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.74,
+                  -0.27
+                ],
+                "jitter": [
+                  0.009,
+                  0.01
+                ],
+                "yaw_jitter_deg": 28,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "ring",
+              "part": "washer_m33",
+              "spawn": {
+                "xy": [
+                  0.56,
+                  -0.28
+                ],
+                "jitter": [
+                  0.009,
+                  0.01
+                ],
+                "yaw_jitter_deg": 28,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": true,
+          "ordered": false,
+          "goals": [
+            {
+              "part": "a",
+              "seat": "tray"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "b",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "ring",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        },
+        {
+          "task_id": "contrast",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Place the M36 nut in the tray."
+          ],
+          "parts": [
+            {
+              "id": "a",
+              "part": "nut_m30",
+              "spawn": {
+                "xy": [
+                  0.82,
+                  -0.1
+                ],
+                "jitter": [
+                  0.009,
+                  0.01
+                ],
+                "yaw_jitter_deg": 28,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "b",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.74,
+                  -0.27
+                ],
+                "jitter": [
+                  0.009,
+                  0.01
+                ],
+                "yaw_jitter_deg": 28,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "ring",
+              "part": "washer_m33",
+              "spawn": {
+                "xy": [
+                  0.56,
+                  -0.28
+                ],
+                "jitter": [
+                  0.009,
+                  0.01
+                ],
+                "yaw_jitter_deg": 28,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": true,
+          "ordered": false,
+          "goals": [
+            {
+              "part": "b",
+              "seat": "tray"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "a",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "ring",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 98174001,
+      "room": "real_cell",
+      "cases": [
+        {
+          "task_id": "contrast",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Place the M30 nut in the tray."
+          ],
+          "parts": [
+            {
+              "id": "a",
+              "part": "nut_m30",
+              "spawn": {
+                "xy": [
+                  0.82,
+                  -0.1
+                ],
+                "jitter": [
+                  0.009,
+                  0.01
+                ],
+                "yaw_jitter_deg": 28,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "b",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.74,
+                  -0.27
+                ],
+                "jitter": [
+                  0.009,
+                  0.01
+                ],
+                "yaw_jitter_deg": 28,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "ring",
+              "part": "washer_m16",
+              "spawn": {
+                "xy": [
+                  0.67,
+                  -0.39
+                ],
+                "jitter": [
+                  0.009,
+                  0.01
+                ],
+                "yaw_jitter_deg": 28,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": true,
+          "ordered": false,
+          "goals": [
+            {
+              "part": "a",
+              "seat": "tray"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "b",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "ring",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        },
+        {
+          "task_id": "contrast",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Place the M36 nut in the tray."
+          ],
+          "parts": [
+            {
+              "id": "a",
+              "part": "nut_m30",
+              "spawn": {
+                "xy": [
+                  0.82,
+                  -0.1
+                ],
+                "jitter": [
+                  0.009,
+                  0.01
+                ],
+                "yaw_jitter_deg": 28,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "b",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.74,
+                  -0.27
+                ],
+                "jitter": [
+                  0.009,
+                  0.01
+                ],
+                "yaw_jitter_deg": 28,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "ring",
+              "part": "washer_m16",
+              "spawn": {
+                "xy": [
+                  0.67,
+                  -0.39
+                ],
+                "jitter": [
+                  0.009,
+                  0.01
+                ],
+                "yaw_jitter_deg": 28,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": true,
+          "ordered": false,
+          "goals": [
+            {
+              "part": "b",
+              "seat": "tray"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "a",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "ring",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 98174002,
+      "room": "workshop",
+      "cases": [
+        {
+          "task_id": "contrast",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Place the M36 nut in the tray."
+          ],
+          "parts": [
+            {
+              "id": "a",
+              "part": "nut_m30",
+              "spawn": {
+                "xy": [
+                  0.82,
+                  -0.1
+                ],
+                "jitter": [
+                  0.009,
+                  0.01
+                ],
+                "yaw_jitter_deg": 28,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "b",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.74,
+                  -0.27
+                ],
+                "jitter": [
+                  0.009,
+                  0.01
+                ],
+                "yaw_jitter_deg": 28,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "ring",
+              "part": "washer_m33",
+              "spawn": {
+                "xy": [
+                  0.56,
+                  -0.28
+                ],
+                "jitter": [
+                  0.009,
+                  0.01
+                ],
+                "yaw_jitter_deg": 28,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": true,
+          "ordered": false,
+          "goals": [
+            {
+              "part": "b",
+              "seat": "tray"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "a",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "ring",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        },
+        {
+          "task_id": "contrast",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Place the M36 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "a",
+              "part": "nut_m30",
+              "spawn": {
+                "xy": [
+                  0.82,
+                  -0.1
+                ],
+                "jitter": [
+                  0.009,
+                  0.01
+                ],
+                "yaw_jitter_deg": 28,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "b",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.74,
+                  -0.27
+                ],
+                "jitter": [
+                  0.009,
+                  0.01
+                ],
+                "yaw_jitter_deg": 28,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "ring",
+              "part": "washer_m33",
+              "spawn": {
+                "xy": [
+                  0.56,
+                  -0.28
+                ],
+                "jitter": [
+                  0.009,
+                  0.01
+                ],
+                "yaw_jitter_deg": 28,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": true,
+          "ordered": false,
+          "goals": [
+            {
+              "part": "b",
+              "seat": "hex_m36"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "a",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "ring",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 98174003,
+      "room": "industrial_bay",
+      "cases": [
+        {
+          "task_id": "contrast",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Place the M36 nut in the tray."
+          ],
+          "parts": [
+            {
+              "id": "a",
+              "part": "nut_m30",
+              "spawn": {
+                "xy": [
+                  0.82,
+                  -0.1
+                ],
+                "jitter": [
+                  0.009,
+                  0.01
+                ],
+                "yaw_jitter_deg": 28,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "b",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.74,
+                  -0.27
+                ],
+                "jitter": [
+                  0.009,
+                  0.01
+                ],
+                "yaw_jitter_deg": 28,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "ring",
+              "part": "washer_m16",
+              "spawn": {
+                "xy": [
+                  0.67,
+                  -0.39
+                ],
+                "jitter": [
+                  0.009,
+                  0.01
+                ],
+                "yaw_jitter_deg": 28,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": true,
+          "ordered": false,
+          "goals": [
+            {
+              "part": "b",
+              "seat": "tray"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "a",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "ring",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        },
+        {
+          "task_id": "contrast",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "Place the M36 nut in its matching hex pocket."
+          ],
+          "parts": [
+            {
+              "id": "a",
+              "part": "nut_m30",
+              "spawn": {
+                "xy": [
+                  0.82,
+                  -0.1
+                ],
+                "jitter": [
+                  0.009,
+                  0.01
+                ],
+                "yaw_jitter_deg": 28,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "b",
+              "part": "nut_m36",
+              "spawn": {
+                "xy": [
+                  0.74,
+                  -0.27
+                ],
+                "jitter": [
+                  0.009,
+                  0.01
+                ],
+                "yaw_jitter_deg": 28,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "ring",
+              "part": "washer_m16",
+              "spawn": {
+                "xy": [
+                  0.67,
+                  -0.39
+                ],
+                "jitter": [
+                  0.009,
+                  0.01
+                ],
+                "yaw_jitter_deg": 28,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": true,
+          "ordered": false,
+          "goals": [
+            {
+              "part": "b",
+              "seat": "hex_m36"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "a",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            },
+            {
+              "part": "ring",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 98174004,
+      "room": "workshop",
+      "cases": [
+        {
+          "task_id": "contrast",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "First seat the nut in its matching hex pocket, then stand the smaller bolt in its matching hole. Leave the larger bolt on the table."
+          ],
+          "parts": [
+            {
+              "id": "small",
+              "part": "bolt_m16x50",
+              "spawn": {
+                "xy": [
+                  0.7,
+                  -0.15
+                ],
+                "jitter": [
+                  0.009,
+                  0.01
+                ],
+                "yaw_jitter_deg": 28,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "large",
+              "part": "bolt_m24x70",
+              "spawn": {
+                "xy": [
+                  0.7,
+                  -0.34
+                ],
+                "jitter": [
+                  0.009,
+                  0.01
+                ],
+                "yaw_jitter_deg": 28,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "nut",
+              "part": "nut_m30",
+              "spawn": {
+                "xy": [
+                  0.87,
+                  -0.07
+                ],
+                "jitter": [
+                  0.009,
+                  0.01
+                ],
+                "yaw_jitter_deg": 28,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": true,
+          "ordered": true,
+          "goals": [
+            {
+              "part": "nut",
+              "seat": "hex_m30"
+            },
+            {
+              "part": "small",
+              "seat": "bore_m16"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "large",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        },
+        {
+          "task_id": "contrast",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "First stand the smaller bolt in its matching hole, then seat the nut in its matching hex pocket. Leave the larger bolt on the table."
+          ],
+          "parts": [
+            {
+              "id": "small",
+              "part": "bolt_m16x50",
+              "spawn": {
+                "xy": [
+                  0.7,
+                  -0.15
+                ],
+                "jitter": [
+                  0.009,
+                  0.01
+                ],
+                "yaw_jitter_deg": 28,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "large",
+              "part": "bolt_m24x70",
+              "spawn": {
+                "xy": [
+                  0.7,
+                  -0.34
+                ],
+                "jitter": [
+                  0.009,
+                  0.01
+                ],
+                "yaw_jitter_deg": 28,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "nut",
+              "part": "nut_m30",
+              "spawn": {
+                "xy": [
+                  0.87,
+                  -0.07
+                ],
+                "jitter": [
+                  0.009,
+                  0.01
+                ],
+                "yaw_jitter_deg": 28,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": true,
+          "ordered": true,
+          "goals": [
+            {
+              "part": "small",
+              "seat": "bore_m16"
+            },
+            {
+              "part": "nut",
+              "seat": "hex_m30"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "large",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 98174005,
+      "room": "office",
+      "cases": [
+        {
+          "task_id": "contrast",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "First seat the nut in its matching hex pocket, then stand the smaller bolt in its matching hole. Leave the larger bolt on the table."
+          ],
+          "parts": [
+            {
+              "id": "small",
+              "part": "bolt_m16x50",
+              "spawn": {
+                "xy": [
+                  0.7,
+                  -0.15
+                ],
+                "jitter": [
+                  0.009,
+                  0.01
+                ],
+                "yaw_jitter_deg": 28,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "large",
+              "part": "bolt_m24x70",
+              "spawn": {
+                "xy": [
+                  0.7,
+                  -0.34
+                ],
+                "jitter": [
+                  0.009,
+                  0.01
+                ],
+                "yaw_jitter_deg": 28,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "nut",
+              "part": "nut_m30",
+              "spawn": {
+                "xy": [
+                  0.87,
+                  -0.07
+                ],
+                "jitter": [
+                  0.009,
+                  0.01
+                ],
+                "yaw_jitter_deg": 28,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": true,
+          "ordered": true,
+          "goals": [
+            {
+              "part": "nut",
+              "seat": "hex_m30"
+            },
+            {
+              "part": "small",
+              "seat": "bore_m16"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "large",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        },
+        {
+          "task_id": "contrast",
+          "kind": "tabletop",
+          "visibility": "public",
+          "instructions": [
+            "First stand the smaller bolt in its matching hole, then seat the nut in its matching hex pocket. Leave the larger bolt on the table."
+          ],
+          "parts": [
+            {
+              "id": "small",
+              "part": "bolt_m16x50",
+              "spawn": {
+                "xy": [
+                  0.7,
+                  -0.15
+                ],
+                "jitter": [
+                  0.009,
+                  0.01
+                ],
+                "yaw_jitter_deg": 28,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "large",
+              "part": "bolt_m24x70",
+              "spawn": {
+                "xy": [
+                  0.7,
+                  -0.34
+                ],
+                "jitter": [
+                  0.009,
+                  0.01
+                ],
+                "yaw_jitter_deg": 28,
+                "pose": "lying"
+              }
+            },
+            {
+              "id": "nut",
+              "part": "nut_m30",
+              "spawn": {
+                "xy": [
+                  0.87,
+                  -0.07
+                ],
+                "jitter": [
+                  0.009,
+                  0.01
+                ],
+                "yaw_jitter_deg": 28,
+                "pose": "lying"
+              }
+            }
+          ],
+          "spawn_swap": true,
+          "ordered": true,
+          "goals": [
+            {
+              "part": "small",
+              "seat": "bore_m16"
+            },
+            {
+              "part": "nut",
+              "seat": "hex_m30"
+            }
+          ],
+          "decoys": [
+            {
+              "part": "large",
+              "not_in": [
+                "tray",
+                "hex_m24",
+                "hex_m30",
+                "hex_m36",
+                "bore_m16",
+                "bore_m24",
+                "bore_m30"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "primary": "terminal successes per arm, both siblings successful per parent",
+  "secondary": "applied action switch, correct actual source contact, released scorer goal order, any nongoal displacement above 10 mm, violations, enforced protective stops"
+}
