@@ -28,7 +28,22 @@ for name in (
     "evaluation/encord_review/encord_agent.py",
 ):
     image = image.add_local_file(base / name, "/root/" + name)
-secret_name = os.environ.get("RC_ENCORD_MODAL_SECRET")
+
+
+# Signing and SDK writes have independent credentials and rotation schedules.
+def named_secret(variable, required_key):
+    name = os.environ.get(variable)
+    if not name:
+        return []
+    return [
+        modal.Secret.from_name(
+            name, environment_name="main", required_keys=[required_key]
+        )
+    ]
+
+
+webhook_secrets = named_secret("RC_ENCORD_MODAL_SECRET", "ENCORD_WEBHOOK_SECRET")
+sdk_secrets = named_secret("RC_ENCORD_SDK_MODAL_SECRET", "ENCORD_SSH_KEY")
 
 
 @app.function(
@@ -37,7 +52,7 @@ secret_name = os.environ.get("RC_ENCORD_MODAL_SECRET")
     timeout=180,
     min_containers=0,
     max_containers=1,
-    secrets=[modal.Secret.from_name(secret_name)] if secret_name else [],
+    secrets=[*webhook_secrets, *sdk_secrets],
 )
 @modal.asgi_app()
 def editor():
@@ -86,6 +101,8 @@ def editor():
             or body.frame >= item["frame_count"]
         ):
             raise HTTPException(409, "Practice enrollment or requested frame mismatch")
+        if not os.environ.get("ENCORD_SSH_KEY"):
+            raise HTTPException(503, "Project SDK identity has not been bound")
         try:
             from data_pipeline.episode_review.encord import label_one
 
@@ -101,6 +118,54 @@ def editor():
         )
 
     return api
+
+
+@app.function(image=image, secrets=webhook_secrets, timeout=120)
+def probe_signing():
+    """Probe the deployed signature gate with a reserved, unenrolled UUID. No SDK identity."""
+    import hashlib
+    import hmac
+    import json
+    import time
+    from urllib.error import HTTPError
+    from urllib.request import Request, urlopen
+
+    secret = os.environ["ENCORD_WEBHOOK_SECRET"]
+    body = json.dumps(
+        {
+            "projectHash": PROJECT_ID,
+            "dataHash": "00000000-0000-0000-0000-000000000000",
+            "frame": 0,
+        }
+    ).encode()
+    timestamp = str(int(time.time()))
+    signature = hmac.new(
+        secret.encode(), timestamp.encode() + b"." + body, hashlib.sha256
+    ).hexdigest()
+    url = "https://vikkash27--reality-check-native-review-editor.us-east.modal.run/"
+    proof = {}
+    for label, sig, expected in (
+        ("bad_signature", "0" * 64, 401),
+        ("signed_unenrolled_request", signature, 403),
+    ):
+        req = Request(
+            url,
+            data=body,
+            headers={
+                "Content-Type": "application/json",
+                "X-Encord-Timestamp": timestamp,
+                "X-Encord-Signature": sig,
+            },
+        )
+        try:
+            with urlopen(req, timeout=45) as response:
+                status = response.status
+        except HTTPError as error:
+            status = error.code
+        proof[label] = status
+        if status != expected:
+            raise ValueError(f"{label} returned {status}, expected {expected}")
+    return proof
 
 
 @app.local_entrypoint()
