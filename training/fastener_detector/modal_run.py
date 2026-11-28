@@ -24,7 +24,8 @@ def archive(output, dataset, splits):
             root = dataset/split
             manifest = json.loads((root/"manifest.json").read_text())
             for relative,digest in manifest["files"].items():
-                if relative.endswith("-goal.jpg"):
+                if relative.endswith("-goal.jpg") or (split=="final" and
+                    (relative=="truth.json" or relative.startswith("labels/"))):
                     continue
                 source = root/relative
                 if sha256(source.read_bytes()).hexdigest() != digest:
