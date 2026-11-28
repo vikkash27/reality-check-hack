@@ -1,14 +1,14 @@
 """Evaluate learned policies on matched, held-out team transfer scenes using native MuJoCo."""
 
-from contextlib import closing
 import hashlib
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import time
+from contextlib import closing
+from pathlib import Path
 
 import numpy as np
 
@@ -83,14 +83,14 @@ def paired(model, output, initial, final, mode):
                 restore(model, output / variant)
             for case in CASES:
                 model.reset()
-                trial = dict(
-                    case=case,
-                    variant=variant,
-                    calls=0,
-                    max_progress=0.0,
-                    inference_seconds=0.0,
-                    clipped_values=0,
-                )
+                trial = {
+                    "case": case,
+                    "variant": variant,
+                    "calls": 0,
+                    "max_progress": 0.0,
+                    "inference_seconds": 0.0,
+                    "clipped_values": 0,
+                }
                 with subprocess.Popen(
                     [sys.executable, "-u", __file__, case, str(exchange)],
                     env=env,
@@ -123,7 +123,8 @@ def paired(model, output, initial, final, mode):
                             pred = model.predict_action_chunk(obs)[0].cpu().tolist()
                             clips = []
                             wire = format_actions(
-                                pred, on_clip=lambda *event: clips.append(event)
+                                pred,
+                                on_clip=lambda *event, sink=clips: sink.append(event),
                             )
                             commands = [
                                 [*a["values"], a["gripper"]] for a in wire["actions"]

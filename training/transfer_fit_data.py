@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+
 from training.flux_goals import STREAMS
 from training.playground_fit_data import HORIZON, sha256
 
@@ -61,21 +62,23 @@ def baseline(source, out, per_episode):
                 name = f"legacy-{ep['directory']}-{t}.npz"
                 np.savez_compressed(out / name, **array)
                 rows.append(
-                    dict(
-                        file=name,
-                        sha256=sha256(out / name),
-                        parent=ep["parent_id"],
-                        seed=ep["seed"],
-                        split=ep["split"],
-                        panel="legacy_scene",
-                        family=ep["task_id"],
-                        task=ep["task_id"],
-                        object_id="bolt" if ep["task_id"] == "bolt_to_tray" else "nut",
-                        frame=t,
-                        scene_group=ep["parent_id"],
-                        instruction=ep["instruction"],
-                        variant=ep["variant"],
-                    )
+                    {
+                        "file": name,
+                        "sha256": sha256(out / name),
+                        "parent": ep["parent_id"],
+                        "seed": ep["seed"],
+                        "split": ep["split"],
+                        "panel": "legacy_scene",
+                        "family": ep["task_id"],
+                        "task": ep["task_id"],
+                        "object_id": "bolt"
+                        if ep["task_id"] == "bolt_to_tray"
+                        else "nut",
+                        "frame": t,
+                        "scene_group": ep["parent_id"],
+                        "instruction": ep["instruction"],
+                        "variant": ep["variant"],
+                    }
                 )
     (out / "manifest.json").write_text(
         json.dumps(
@@ -144,13 +147,15 @@ def read(roots):
     new_train = [
         r for r in windows if r["source"] == "transfer" and r["split"] == "train"
     ]
+    seen_families = {r["family"] for r in new_train}
+    seen_objects = {r["object_id"] for r in new_train}
     for r in windows:
-        if r["source"] == "transfer" and r["panel"] == "validation_family_object":
-            if any(
-                t["family"] == r["family"] or t["object_id"] == r["object_id"]
-                for t in new_train
-            ):
-                raise ValueError("Held-out family or geometry found in training")
+        if (
+            r["source"] == "transfer"
+            and r["panel"] == "validation_family_object"
+            and (r["family"] in seen_families or r["object_id"] in seen_objects)
+        ):
+            raise ValueError("Held-out family or geometry found in training")
     return windows, arrays, sources
 
 

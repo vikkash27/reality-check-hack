@@ -3,16 +3,16 @@
 import argparse
 import hashlib
 import json
-from pathlib import Path
 import shutil
 import subprocess
 import tarfile
 import tempfile
 import time
 import uuid
+from pathlib import Path
 
 from infra.modal.pilot import GPU, make_image, save, stage
-from infra.modal.stage_flux import VOLUME, REVISION
+from infra.modal.stage_flux import REVISION, VOLUME
 from training.modal_pilot import PINNED_POLICY_IMAGE
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -42,24 +42,24 @@ def launch(args):
     local = args.out / name
     local.mkdir(parents=True, exist_ok=False)
     remote = "runs/" + name
-    record = dict(
-        run_id=name,
-        base=REVISION,
-        volume=VOLUME,
-        remote=remote,
-        steps=args.steps,
-        gpu=GPU,
-        sandbox_timeout=args.timeout,
-        network_blocked=True,
-        code_revision=subprocess.check_output(
+    record = {
+        "run_id": name,
+        "base": REVISION,
+        "volume": VOLUME,
+        "remote": remote,
+        "steps": args.steps,
+        "gpu": GPU,
+        "sandbox_timeout": args.timeout,
+        "network_blocked": True,
+        "code_revision": subprocess.check_output(
             ["git", "rev-parse", "HEAD"], text=True, cwd=ROOT
         ).strip(),
-        policy_image=PINNED_POLICY_IMAGE,
-        inputs=[
+        "policy_image": PINNED_POLICY_IMAGE,
+        "inputs": [
             {"path": str(p), "sha256": digest(p / "manifest.json")}
             for p in (args.legacy, args.novel)
         ],
-    )
+    }
     save(local / "launch.json", record)
     print("Evidence", local, flush=True)
     with tempfile.TemporaryDirectory() as td:
@@ -109,11 +109,11 @@ def launch(args):
         )
         (packaged / "manifest.json").write_text(
             json.dumps(
-                dict(
-                    schema_version=3,
-                    contract="v0",
-                    entry_point="training.transfer_fit_policy:TransferPolicy",
-                )
+                {
+                    "schema_version": 3,
+                    "contract": "v0",
+                    "entry_point": "training.transfer_fit_policy:TransferPolicy",
+                }
             )
         )
         shutil.copytree(

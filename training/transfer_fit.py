@@ -1,19 +1,19 @@
 """Adapt the final shared FLUX attention blocks on the exact one-step serving trajectory."""
 
 import argparse
-from collections import defaultdict
 import gc
 import json
-from pathlib import Path
 import random
 import time
+from collections import defaultdict
+from pathlib import Path
 
 import numpy as np
 import torch
-from safetensors.torch import save_file, load_file
+from safetensors.torch import load_file, save_file
 from torch import nn
 
-from training.flux_goals import STREAMS, CANVAS
+from training.flux_goals import CANVAS, STREAMS
 from training.flux_pilot_step import (
     PROJECTION,
     UPSTREAM_REVISION,
@@ -258,44 +258,44 @@ def run(args):
     if args.novel and not any(r["source"] == "transfer" for r in train):
         raise ValueError("Mixed condition needs physical transfer training examples")
     args.output.mkdir(parents=True, exist_ok=False)
-    save_json(args.output / "sources.json", dict(sources=sources, windows=rows))
+    save_json(args.output / "sources.json", {"sources": sources, "windows": rows})
     # Fixed physical action bounds and common legacy train-only state scaling
     # isolate the effect of the new training data.
     state = np.stack(
         [arrays[r["file"]]["state"] for r in train if r["source"] == "legacy"]
     )
     q = np.quantile(state, [0.01, 0.99], axis=0)
-    recipe = dict(
-        base=PINNED_FLUX_BASE_SHA,
-        upstream=UPSTREAM_REVISION,
-        rank=16,
-        seed=SEED,
-        camera_order=STREAMS,
-        canvas_hw=CANVAS,
-        horizon=HORIZON,
-        image=PINNED_POLICY_IMAGE,
-        bounds={
+    recipe = {
+        "base": PINNED_FLUX_BASE_SHA,
+        "upstream": UPSTREAM_REVISION,
+        "rank": 16,
+        "seed": SEED,
+        "camera_order": STREAMS,
+        "canvas_hw": CANVAS,
+        "horizon": HORIZON,
+        "image": PINNED_POLICY_IMAGE,
+        "bounds": {
             "action_normalization": {
                 "q01": [-0.05] * 6 + [0.0],
                 "q99": [0.05] * 6 + [1.0],
             },
             "state_normalization": {"q01": q[0].tolist(), "q99": q[1].tolist()},
         },
-    )
+    }
     started = time.monotonic()
     model = load(args.weights, recipe)
     print("Loaded native FLUX", flush=True)
     start = {k: v.detach().cpu().clone() for k, v in parameters(model).items()}
-    report = dict(
-        gpu=torch.cuda.get_device_name(),
-        torch=str(torch.__version__),
-        cuda=torch.version.cuda,
-        cold_load_seconds=time.monotonic() - started,
-        metrics={},
-        fits={},
-        sources_sha256=sha256(args.output / "sources.json"),
-        image=PINNED_POLICY_IMAGE,
-    )
+    report = {
+        "gpu": torch.cuda.get_device_name(),
+        "torch": str(torch.__version__),
+        "cuda": torch.version.cuda,
+        "cold_load_seconds": time.monotonic() - started,
+        "metrics": {},
+        "fits": {},
+        "sources_sha256": sha256(args.output / "sources.json"),
+        "image": PINNED_POLICY_IMAGE,
+    }
     stationary = []
     for r in valid:
         ar = arrays[r["file"]]
