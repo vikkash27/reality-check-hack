@@ -1,0 +1,11 @@
+{
+  "task": "bolt_to_tray",
+  "selection": "First six even seeds >=98146000 with a lying bolt by the pack's published draw_pose function, round-robin rooms. No rendered inspection or result selection.",
+  "parents": [[98146004,"office"],[98146006,"workshop"],[98146008,"industrial_bay"],[98146016,"real_cell"],[98146018,"office"],[98146020,"workshop"]],
+  "conditions": ["right_obscured_miss","right_obscured_clean","miss","clean","all_obscured_miss"],
+  "arms": ["baseline","verified","geometric","student","opening"],
+  "safety": "enforce", "steps": 1200, "http_budget_s": 90,
+  "pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+  "learned_fit": "distill_train 16 labels on 984504 and 984506 only",
+  "exclusions": ["Gemini 5 heldout and 2 training parents","ACT 16 @ b053687","promotion and final seed banks","Run88 sealed kit","opening control train, validation and test"]
+}
