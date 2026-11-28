@@ -3,6 +3,7 @@
 import argparse
 import gzip
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -59,7 +60,7 @@ def plot(path, output, seeds):
             )
         for axis in axes[:, col]:
             axis.axvline(close, color="#777777", ls=":", lw=1)
-            axis.set_xlim(max(0, close - 36), close + 88)
+            axis.set_xlim(0, close + 88)
             axis.spines[["right", "top"]].set_visible(False)
             axis.grid(axis="y", alpha=0.2)
         axes[0, col].set_title(
@@ -97,10 +98,13 @@ def video(path, output, seed):
     if any(not x for x in sources.values()):
         raise ValueError("No physical review frames found")
     width, height = 960, 334
-    main = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial.ttf", 18)
-    small = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial.ttf", 14)
+    from matplotlib import font_manager
+
+    font_path = font_manager.findfont("DejaVu Sans")
+    main = ImageFont.truetype(font_path, 18)
+    small = ImageFont.truetype(font_path, 14)
     cmd = [
-        "ffmpeg",
+        os.environ.get("FFMPEG", "ffmpeg"),
         "-v",
         "error",
         "-n",
