@@ -27,21 +27,32 @@ def save(path, value):
     path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n")
 
 
+def find_pinned_archive():
+    """Browsers often suffix a replacement download with (1) or (2)."""
+    config = json.loads((ROOT / "configs/participant_pack.json").read_text())
+    filename = Path(config["archive_name"])
+    matches = (Path.home() / "Downloads").glob(filename.stem + "*" + filename.suffix)
+    return next((p for p in sorted(matches) if p.is_file() and sha256(p) == config["archive_sha256"]), None)
+
+
 def stage(pack, archive, stage_dir):
     config = json.loads((ROOT / "configs/participant_pack.json").read_text())
     if sha256(archive) != config["archive_sha256"]:
         raise ValueError("Participant archive SHA-256 mismatch")
-    verify_tree(pack, config)
-    verify_original_files(pack, archive, config)
+    if pack is not None:
+        verify_tree(pack, config)
+        verify_original_files(pack, archive, config)
     pilot = stage_dir / "pilot"
     # Use the archive's list to exclude local .venv, bytecode and added files.
     with zipfile.ZipFile(archive) as source:
+        release = json.loads(source.read(config["archive_root"] + "/runtime/release.json"))
         for member, parts in archive_members(source, config["archive_root"]):
             if member.is_dir() or parts[0] not in {"engine", "checks", "runner"}:
                 continue
             destination = pilot.joinpath(*parts)
             destination.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(pack.joinpath(*parts), destination)
+            with source.open(member) as incoming, destination.open("wb") as outgoing:
+                shutil.copyfileobj(incoming, outgoing)
     submission = stage_dir / "submission"
     paths = subprocess.check_output(
         ["git", "ls-tree", "-r", "--name-only", SCAFFOLD, "manifest.json", "policy"], cwd=ROOT, text=True)
@@ -58,7 +69,6 @@ def stage(pack, archive, stage_dir):
     subprocess.run(["uv", "export", "--project", str(pilot / "engine"), "--frozen", "--no-dev",
                     "--no-emit-project", "--no-header", "--output-file", str(requirements)],
                    check=True, stdout=subprocess.DEVNULL)
-    release = json.loads((pack / "runtime/release.json").read_text())
     image = release["image"]
     return {
         "pack_published_from": config["published_from"], "pack_archive_sha256": config["archive_sha256"],
@@ -139,11 +149,14 @@ def launch(stage_dir, output, record):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pack", type=Path, default=Path.home() / "Downloads/reality-check-practice")
-    parser.add_argument("--archive", type=Path, default=Path.home() / "Downloads/reality-check-contestant-pack.zip")
+    parser.add_argument("--pack", type=Path, help="Optional unpacked tree to verify against the archive")
+    parser.add_argument("--archive", type=Path, help="Exact supplied ZIP; defaults to the matching download")
     parser.add_argument("--output-root", type=Path, default=ROOT / ".local/modal-pilots")
     parser.add_argument("--cpu", action="store_true", help="Run corrected plumbing with software rendering and no GPU")
     args = parser.parse_args()
+    args.archive = args.archive or find_pinned_archive()
+    if args.archive is None:
+        parser.error("Supply the current participant ZIP with --archive")
     if os.environ.get("MODAL_TOKEN_ID") or os.environ.get("MODAL_TOKEN_SECRET"):
         raise ValueError("Use configured profile authentication for workspace verification")
     os.environ["MODAL_PROFILE"] = OWNER
