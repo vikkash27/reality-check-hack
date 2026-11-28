@@ -1,0 +1,843 @@
+{
+  "split": "train",
+  "pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+  "mujoco": "4.0.1",
+  "cameras": [
+    "wrist",
+    "left",
+    "right"
+  ],
+  "size": [
+    640,
+    360
+  ],
+  "jpeg_quality": 90,
+  "step": 0,
+  "case_count": 48,
+  "jpeg_count": 144,
+  "query_count": 216,
+  "digests": {
+    "observations.json": "371bf969383967268b34096e2f80189ab68065905f6f6af7b28146d1c073bf3e",
+    "labels.json": "ced93c437b3a9cd8a84b91da5b6fea4cee2ee715f583ecb051a73ae637ca642d",
+    "packet.json": "ef87cf6b579d4ad068e710c0172e564879ea3628ebba125b41da5758c248f96b"
+  },
+  "dataset_kind": "visual grounding, no control actions or successful rollouts",
+  "parents": [
+    {
+      "seed": 7614100,
+      "family": "twins",
+      "room": "office",
+      "parts": [
+        {
+          "id": "a",
+          "part": "nut_m30",
+          "spawn": {
+            "xy": [
+              0.8527364073183485,
+              -0.08834059292363272
+            ],
+            "jitter": [
+              0.008,
+              0.012
+            ],
+            "yaw_deg": 147.3661747848543,
+            "yaw_jitter_deg": 27,
+            "pose": "lying"
+          }
+        },
+        {
+          "id": "b",
+          "part": "nut_m30",
+          "spawn": {
+            "xy": [
+              0.6469681731224387,
+              -0.2944050079506368
+            ],
+            "jitter": [
+              0.008,
+              0.012
+            ],
+            "yaw_deg": 128.35624725995217,
+            "yaw_jitter_deg": 27,
+            "pose": "lying"
+          }
+        },
+        {
+          "id": "decoy",
+          "part": "washer_m33",
+          "spawn": {
+            "xy": [
+              0.4933206090887976,
+              -0.38015189369717267
+            ],
+            "yaw_deg": 150.66010852376814,
+            "pose": "lying"
+          }
+        }
+      ],
+      "positives": [
+        [
+          "a",
+          "hex_m30"
+        ],
+        [
+          "b",
+          "tray"
+        ],
+        [
+          "a",
+          "tray"
+        ]
+      ],
+      "physics": "6b16b1ae15d54642b68924ed1cb1a5567e717198a1123680503eeb659abe9fea"
+    },
+    {
+      "seed": 7614101,
+      "family": "nut_size",
+      "room": "workshop",
+      "parts": [
+        {
+          "id": "a",
+          "part": "nut_m24",
+          "spawn": {
+            "xy": [
+              0.8445076729139654,
+              -0.11163713347387985
+            ],
+            "jitter": [
+              0.008,
+              0.012
+            ],
+            "yaw_deg": 81.79763562127988,
+            "yaw_jitter_deg": 27,
+            "pose": "lying"
+          }
+        },
+        {
+          "id": "b",
+          "part": "nut_m30",
+          "spawn": {
+            "xy": [
+              0.6499702424752483,
+              -0.2644631386896664
+            ],
+            "jitter": [
+              0.008,
+              0.012
+            ],
+            "yaw_deg": 99.89914453953782,
+            "yaw_jitter_deg": 27,
+            "pose": "lying"
+          }
+        },
+        {
+          "id": "decoy",
+          "part": "washer_m33",
+          "spawn": {
+            "xy": [
+              0.50006546695202,
+              -0.3728931913367224
+            ],
+            "yaw_deg": 79.12695419899308,
+            "pose": "lying"
+          }
+        }
+      ],
+      "positives": [
+        [
+          "b",
+          "hex_m30"
+        ],
+        [
+          "a",
+          "tray"
+        ],
+        [
+          "b",
+          "tray"
+        ]
+      ],
+      "physics": "607ca6b01906026667da2204922b985b0bf058547dbe7314379e536423578fe5"
+    },
+    {
+      "seed": 7614102,
+      "family": "bolt_size",
+      "room": "office",
+      "parts": [
+        {
+          "id": "a",
+          "part": "bolt_m16x50",
+          "spawn": {
+            "xy": [
+              0.8677567572440176,
+              -0.09496038506207503
+            ],
+            "jitter": [
+              0.008,
+              0.012
+            ],
+            "yaw_deg": -3.4790530079451116,
+            "yaw_jitter_deg": 27,
+            "pose": "lying"
+          }
+        },
+        {
+          "id": "b",
+          "part": "bolt_m24x70",
+          "spawn": {
+            "xy": [
+              0.6491712026926257,
+              -0.26667400403458036
+            ],
+            "jitter": [
+              0.008,
+              0.012
+            ],
+            "yaw_deg": -116.5809577230838,
+            "yaw_jitter_deg": 27,
+            "pose": "standing"
+          }
+        },
+        {
+          "id": "decoy",
+          "part": "washer_m33",
+          "spawn": {
+            "xy": [
+              0.48115047666888006,
+              -0.38038228414455005
+            ],
+            "yaw_deg": 6.890586221188613,
+            "pose": "lying"
+          }
+        }
+      ],
+      "positives": [
+        [
+          "a",
+          "bore_m16"
+        ],
+        [
+          "b",
+          "tray"
+        ],
+        [
+          "a",
+          "tray"
+        ]
+      ],
+      "physics": "b83faa6ef2a86fe686744e470c4c8fe44560f1f4945db87edb881bc1e1ad5826"
+    },
+    {
+      "seed": 7614103,
+      "family": "twins",
+      "room": "workshop",
+      "parts": [
+        {
+          "id": "a",
+          "part": "nut_m30",
+          "spawn": {
+            "xy": [
+              0.6478672092026294,
+              -0.3015641013091327
+            ],
+            "jitter": [
+              0.008,
+              0.012
+            ],
+            "yaw_deg": -164.08783323952568,
+            "yaw_jitter_deg": 27,
+            "pose": "lying"
+          }
+        },
+        {
+          "id": "b",
+          "part": "nut_m30",
+          "spawn": {
+            "xy": [
+              0.867200664660503,
+              -0.10763807354816826
+            ],
+            "jitter": [
+              0.008,
+              0.012
+            ],
+            "yaw_deg": 48.99678652947898,
+            "yaw_jitter_deg": 27,
+            "pose": "lying"
+          }
+        },
+        {
+          "id": "decoy",
+          "part": "washer_m33",
+          "spawn": {
+            "xy": [
+              0.5042531181144333,
+              -0.38301726923399565
+            ],
+            "yaw_deg": 124.56909394981147,
+            "pose": "lying"
+          }
+        }
+      ],
+      "positives": [
+        [
+          "a",
+          "hex_m30"
+        ],
+        [
+          "b",
+          "tray"
+        ],
+        [
+          "a",
+          "tray"
+        ]
+      ],
+      "physics": "ad7480b25b714557a107892e114c16e77fdb02f08c85664c6ec04fb4d3c5477a"
+    },
+    {
+      "seed": 7614104,
+      "family": "nut_size",
+      "room": "office",
+      "parts": [
+        {
+          "id": "a",
+          "part": "nut_m24",
+          "spawn": {
+            "xy": [
+              0.6399211681903054,
+              -0.31217757672654506
+            ],
+            "jitter": [
+              0.008,
+              0.012
+            ],
+            "yaw_deg": -60.72421939629278,
+            "yaw_jitter_deg": 27,
+            "pose": "lying"
+          }
+        },
+        {
+          "id": "b",
+          "part": "nut_m30",
+          "spawn": {
+            "xy": [
+              0.8615583724614119,
+              -0.0918760369794589
+            ],
+            "jitter": [
+              0.008,
+              0.012
+            ],
+            "yaw_deg": 84.37345068819013,
+            "yaw_jitter_deg": 27,
+            "pose": "lying"
+          }
+        },
+        {
+          "id": "decoy",
+          "part": "washer_m33",
+          "spawn": {
+            "xy": [
+              0.4881194557018349,
+              -0.3673586787897221
+            ],
+            "yaw_deg": -7.165877490957882,
+            "pose": "lying"
+          }
+        }
+      ],
+      "positives": [
+        [
+          "b",
+          "hex_m30"
+        ],
+        [
+          "a",
+          "tray"
+        ],
+        [
+          "b",
+          "tray"
+        ]
+      ],
+      "physics": "4ec23ef15ad229261e397dbfa44314414d234dccd1741a5d208b47c893b36464"
+    },
+    {
+      "seed": 7614105,
+      "family": "bolt_size",
+      "room": "workshop",
+      "parts": [
+        {
+          "id": "a",
+          "part": "bolt_m16x50",
+          "spawn": {
+            "xy": [
+              0.6479975628038094,
+              -0.29402751964061197
+            ],
+            "jitter": [
+              0.008,
+              0.012
+            ],
+            "yaw_deg": -12.944103665831904,
+            "yaw_jitter_deg": 27,
+            "pose": "lying"
+          }
+        },
+        {
+          "id": "b",
+          "part": "bolt_m24x70",
+          "spawn": {
+            "xy": [
+              0.8569738920561092,
+              -0.08566772368127205
+            ],
+            "jitter": [
+              0.008,
+              0.012
+            ],
+            "yaw_deg": -29.36487012842875,
+            "yaw_jitter_deg": 27,
+            "pose": "standing"
+          }
+        },
+        {
+          "id": "decoy",
+          "part": "washer_m33",
+          "spawn": {
+            "xy": [
+              0.5008369557038642,
+              -0.37430886807450237
+            ],
+            "yaw_deg": -148.27459827387446,
+            "pose": "lying"
+          }
+        }
+      ],
+      "positives": [
+        [
+          "a",
+          "bore_m16"
+        ],
+        [
+          "b",
+          "tray"
+        ],
+        [
+          "a",
+          "tray"
+        ]
+      ],
+      "physics": "48cf0e0502e357d073a47faf38758c58c9a23bcd936571cbf097dac15f530101"
+    },
+    {
+      "seed": 7614106,
+      "family": "twins",
+      "room": "office",
+      "parts": [
+        {
+          "id": "a",
+          "part": "nut_m30",
+          "spawn": {
+            "xy": [
+              0.8744535042954136,
+              -0.11322989916940401
+            ],
+            "jitter": [
+              0.008,
+              0.012
+            ],
+            "yaw_deg": -18.006443396606556,
+            "yaw_jitter_deg": 27,
+            "pose": "lying"
+          }
+        },
+        {
+          "id": "b",
+          "part": "nut_m30",
+          "spawn": {
+            "xy": [
+              0.6639737389739493,
+              -0.27374164560685166
+            ],
+            "jitter": [
+              0.008,
+              0.012
+            ],
+            "yaw_deg": -87.85183336121719,
+            "yaw_jitter_deg": 27,
+            "pose": "lying"
+          }
+        },
+        {
+          "id": "decoy",
+          "part": "washer_m33",
+          "spawn": {
+            "xy": [
+              0.4978060016054226,
+              -0.36691023570000775
+            ],
+            "yaw_deg": 18.558595069998802,
+            "pose": "lying"
+          }
+        }
+      ],
+      "positives": [
+        [
+          "b",
+          "hex_m30"
+        ],
+        [
+          "a",
+          "tray"
+        ],
+        [
+          "b",
+          "tray"
+        ]
+      ],
+      "physics": "1fa7e5c4c4800eac978cefad8bb95c31860ffe2595005124f71d201c3307de78"
+    },
+    {
+      "seed": 7614107,
+      "family": "nut_size",
+      "room": "workshop",
+      "parts": [
+        {
+          "id": "a",
+          "part": "nut_m24",
+          "spawn": {
+            "xy": [
+              0.8417953578046243,
+              -0.11073838258387025
+            ],
+            "jitter": [
+              0.008,
+              0.012
+            ],
+            "yaw_deg": -172.72487753915897,
+            "yaw_jitter_deg": 27,
+            "pose": "lying"
+          }
+        },
+        {
+          "id": "b",
+          "part": "nut_m30",
+          "spawn": {
+            "xy": [
+              0.6912918045430687,
+              -0.2627897431097974
+            ],
+            "jitter": [
+              0.008,
+              0.012
+            ],
+            "yaw_deg": -66.5993789094029,
+            "yaw_jitter_deg": 27,
+            "pose": "lying"
+          }
+        },
+        {
+          "id": "decoy",
+          "part": "washer_m33",
+          "spawn": {
+            "xy": [
+              0.48693865293676514,
+              -0.3750616071387584
+            ],
+            "yaw_deg": -30.86924405546239,
+            "pose": "lying"
+          }
+        }
+      ],
+      "positives": [
+        [
+          "a",
+          "hex_m24"
+        ],
+        [
+          "b",
+          "tray"
+        ],
+        [
+          "a",
+          "tray"
+        ]
+      ],
+      "physics": "d2a8752216ae04518a40e280ae60c40e9fea282fa1a0079524aa32b6c5c55478"
+    },
+    {
+      "seed": 7614108,
+      "family": "bolt_size",
+      "room": "office",
+      "parts": [
+        {
+          "id": "a",
+          "part": "bolt_m16x50",
+          "spawn": {
+            "xy": [
+              0.8421293751832327,
+              -0.09154392929085324
+            ],
+            "jitter": [
+              0.008,
+              0.012
+            ],
+            "yaw_deg": 141.96547320588064,
+            "yaw_jitter_deg": 27,
+            "pose": "lying"
+          }
+        },
+        {
+          "id": "b",
+          "part": "bolt_m24x70",
+          "spawn": {
+            "xy": [
+              0.6826904378800227,
+              -0.29770032367714466
+            ],
+            "jitter": [
+              0.008,
+              0.012
+            ],
+            "yaw_deg": -151.04580066403216,
+            "yaw_jitter_deg": 27,
+            "pose": "standing"
+          }
+        },
+        {
+          "id": "decoy",
+          "part": "washer_m33",
+          "spawn": {
+            "xy": [
+              0.4888030965609417,
+              -0.3718074816252479
+            ],
+            "yaw_deg": -36.54338527112225,
+            "pose": "lying"
+          }
+        }
+      ],
+      "positives": [
+        [
+          "b",
+          "bore_m24"
+        ],
+        [
+          "a",
+          "tray"
+        ],
+        [
+          "b",
+          "tray"
+        ]
+      ],
+      "physics": "4502edb93b671810abdb8c149065c1dac7cc519c43d7a8d66ac208198b44f9e7"
+    },
+    {
+      "seed": 7614109,
+      "family": "twins",
+      "room": "workshop",
+      "parts": [
+        {
+          "id": "a",
+          "part": "nut_m30",
+          "spawn": {
+            "xy": [
+              0.6462387876579173,
+              -0.25946617762785007
+            ],
+            "jitter": [
+              0.008,
+              0.012
+            ],
+            "yaw_deg": -116.90914767163008,
+            "yaw_jitter_deg": 27,
+            "pose": "lying"
+          }
+        },
+        {
+          "id": "b",
+          "part": "nut_m30",
+          "spawn": {
+            "xy": [
+              0.8384641411814677,
+              -0.10375067429563212
+            ],
+            "jitter": [
+              0.008,
+              0.012
+            ],
+            "yaw_deg": 29.713464229871448,
+            "yaw_jitter_deg": 27,
+            "pose": "lying"
+          }
+        },
+        {
+          "id": "decoy",
+          "part": "washer_m33",
+          "spawn": {
+            "xy": [
+              0.4934437872959025,
+              -0.38515068531164326
+            ],
+            "yaw_deg": 158.43694980688673,
+            "pose": "lying"
+          }
+        }
+      ],
+      "positives": [
+        [
+          "b",
+          "hex_m30"
+        ],
+        [
+          "a",
+          "tray"
+        ],
+        [
+          "b",
+          "tray"
+        ]
+      ],
+      "physics": "05dd5b6524fa4dcd25d5175c8d8be87a52e314956c7354f23575528f3299c8c4"
+    },
+    {
+      "seed": 7614110,
+      "family": "nut_size",
+      "room": "office",
+      "parts": [
+        {
+          "id": "a",
+          "part": "nut_m24",
+          "spawn": {
+            "xy": [
+              0.6614982073788066,
+              -0.26471337961186897
+            ],
+            "jitter": [
+              0.008,
+              0.012
+            ],
+            "yaw_deg": 115.531820803139,
+            "yaw_jitter_deg": 27,
+            "pose": "lying"
+          }
+        },
+        {
+          "id": "b",
+          "part": "nut_m30",
+          "spawn": {
+            "xy": [
+              0.8565899716649443,
+              -0.09659766306451119
+            ],
+            "jitter": [
+              0.008,
+              0.012
+            ],
+            "yaw_deg": -165.37935733377367,
+            "yaw_jitter_deg": 27,
+            "pose": "lying"
+          }
+        },
+        {
+          "id": "decoy",
+          "part": "washer_m33",
+          "spawn": {
+            "xy": [
+              0.4819340063031107,
+              -0.3730721842880645
+            ],
+            "yaw_deg": 68.17463065125185,
+            "pose": "lying"
+          }
+        }
+      ],
+      "positives": [
+        [
+          "a",
+          "hex_m24"
+        ],
+        [
+          "b",
+          "tray"
+        ],
+        [
+          "a",
+          "tray"
+        ]
+      ],
+      "physics": "c70515fdb4c2a203ba1242bb76ff37a35e02281e722dbf64832524e9f3cfb1d6"
+    },
+    {
+      "seed": 7614111,
+      "family": "bolt_size",
+      "room": "workshop",
+      "parts": [
+        {
+          "id": "a",
+          "part": "bolt_m16x50",
+          "spawn": {
+            "xy": [
+              0.6813555395053835,
+              -0.308599003061028
+            ],
+            "jitter": [
+              0.008,
+              0.012
+            ],
+            "yaw_deg": -83.57556252120321,
+            "yaw_jitter_deg": 27,
+            "pose": "lying"
+          }
+        },
+        {
+          "id": "b",
+          "part": "bolt_m24x70",
+          "spawn": {
+            "xy": [
+              0.8478877394193329,
+              -0.11077627503951235
+            ],
+            "jitter": [
+              0.008,
+              0.012
+            ],
+            "yaw_deg": 106.30542985821654,
+            "yaw_jitter_deg": 27,
+            "pose": "standing"
+          }
+        },
+        {
+          "id": "decoy",
+          "part": "washer_m33",
+          "spawn": {
+            "xy": [
+              0.49161026124478063,
+              -0.38051631303204825
+            ],
+            "yaw_deg": 167.18596985874245,
+            "pose": "lying"
+          }
+        }
+      ],
+      "positives": [
+        [
+          "b",
+          "bore_m24"
+        ],
+        [
+          "a",
+          "tray"
+        ],
+        [
+          "b",
+          "tray"
+        ]
+      ],
+      "physics": "d39a132f5228de2c254bcde6b1018ff811eea7d78d5f58b42c3c9c3a8f25fccf"
+    }
+  ]
+}

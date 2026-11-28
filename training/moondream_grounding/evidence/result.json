@@ -1,0 +1,1463 @@
+{
+  "geometry": "7dc723c6ce81fac35d72a179f6be42bc5663d0c3",
+  "model_runtime": {
+    "launch": {
+      "app": "ap-jrypzqaKGZXG1jbVsQwbx3",
+      "sandbox": "sb-DJ3PUz8OldGdW3rv1d18gQ",
+      "run": "rc-moondream-4f6bb8a45709",
+      "image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4"
+    },
+    "loaded": {
+      "model_sha": "9a7d4024050840e001defacec2b00727e89149e6",
+      "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "torch": "2.14.1+cu130",
+      "model_s": 9.473213899000001,
+      "weight_path": "/weights/experiments/moondream-grounding/9a7d4024050840e001defacec2b00727e89149e6",
+      "parameter_count": 1927237104,
+      "trainable": 0
+    },
+    "resources": {
+      "peak_host_rss_kib": 7682764,
+      "peak_cuda_allocated_bytes": 7737083904,
+      "peak_cuda_reserved_bytes": 7876902912
+    },
+    "exit": {
+      "code": 0,
+      "elapsed_s": 140.21403141700011
+    },
+    "number_of_images": 360,
+    "first_encode_ms": 12863.696426,
+    "first_query_ms": 564.3209609999999,
+    "warmed_encode_ms": {
+      "50": 31.642053999995312,
+      "95": 33.27126489999976
+    },
+    "warmed_point_ms": {
+      "50": 23.898248500000108,
+      "95": 24.73974854999721
+    }
+  },
+  "heads": {
+    "fit_geometry": [
+      {
+        "role": "sources",
+        "n": 67,
+        "positives": 33,
+        "variables": 4,
+        "center": [
+          0.5024666736225722,
+          0.16650900261722332,
+          0.49494949494949525,
+          0.6809981756923024
+        ],
+        "scale": [
+          0.48801851848435107,
+          0.22829373752174212,
+          0.48458536631559535,
+          0.1528664502142841
+        ],
+        "coef": [
+          1.2652776267689902,
+          0.5708164280197909,
+          0.9835624054241132,
+          0.13636865836759082
+        ],
+        "intercept": 0.2159471998667806
+      },
+      {
+        "role": "seats",
+        "n": 252,
+        "positives": 36,
+        "variables": 2,
+        "center": [
+          0.016709858546593244,
+          0.03660511823777129
+        ],
+        "scale": [
+          0.05457166129820208,
+          0.12281144629884508
+        ],
+        "coef": [
+          1.017575371224376,
+          0.9514619975117359
+        ],
+        "intercept": -2.2388703802816576
+      }
+    ],
+    "fit_moondream_geometry": [
+      {
+        "role": "sources",
+        "n": 67,
+        "positives": 33,
+        "variables": 6,
+        "center": [
+          0.5024666736225722,
+          0.16650900261722332,
+          0.49494949494949525,
+          0.6809981756923024,
+          0.8101861681639292,
+          0.44241945417407424
+        ],
+        "scale": [
+          0.48801851848435107,
+          0.22829373752174212,
+          0.48458536631559535,
+          0.1528664502142841,
+          0.3468346244823498,
+          0.2469992045427558
+        ],
+        "coef": [
+          1.1453409616504375,
+          0.5458359428927672,
+          0.9723999934033478,
+          0.14377482940367736,
+          0.2540778680609107,
+          0.34793723050788034
+        ],
+        "intercept": 0.14513469191187478
+      },
+      {
+        "role": "seats",
+        "n": 252,
+        "positives": 36,
+        "variables": 4,
+        "center": [
+          0.016709858546593244,
+          0.03660511823777129,
+          0.17002328341880005,
+          0.07071540798052699
+        ],
+        "scale": [
+          0.05457166129820208,
+          0.12281144629884508,
+          0.3291447870494207,
+          0.15050335511272894
+        ],
+        "coef": [
+          0.7347563321676454,
+          0.6493506038741599,
+          0.5721606510040359,
+          0.4717728541878699
+        ],
+        "intercept": -2.6567061305845296
+      }
+    ]
+  },
+  "splits": {
+    "train": {
+      "raw_points": {
+        "source": {
+          "wrist": {
+            "target_not_visible": 18,
+            "correct": 18
+          },
+          "left": {
+            "correct": 18,
+            "decoy": 18
+          },
+          "right": {
+            "correct": 25,
+            "decoy": 11
+          }
+        },
+        "seat": {
+          "wrist": {
+            "decoy": 8,
+            "correct": 25,
+            "off_target": 3
+          },
+          "left": {
+            "decoy": 6,
+            "correct": 30
+          },
+          "right": {
+            "decoy": 20,
+            "no_point": 2,
+            "target_not_visible": 4,
+            "correct": 10
+          }
+        }
+      },
+      "arms": {
+        "geometry": {
+          "cases": 48,
+          "abstentions": 21,
+          "positives": 36,
+          "correct_pair": 27,
+          "positive_abstentions": 9,
+          "object_decoy": 0,
+          "unknown_source": 0,
+          "wrong_seat": 0,
+          "raw_object_correct": 33,
+          "raw_seat_correct": 36,
+          "raw_pair_correct": 33,
+          "object_in_candidates": 33,
+          "seat_in_candidates": 36,
+          "contradictions": 12,
+          "contradiction_abstentions": 12,
+          "contradiction_selections": 0,
+          "by_family": {
+            "bolt_size": {
+              "cases": 16,
+              "abstentions": 9,
+              "positives": 12,
+              "correct_pair": 7,
+              "positive_abstentions": 5,
+              "object_decoy": 0,
+              "unknown_source": 0,
+              "wrong_seat": 0,
+              "raw_object_correct": 9,
+              "raw_seat_correct": 12,
+              "raw_pair_correct": 9,
+              "object_in_candidates": 9,
+              "seat_in_candidates": 12,
+              "contradictions": 4,
+              "contradiction_abstentions": 4,
+              "contradiction_selections": 0
+            },
+            "nut_size": {
+              "cases": 16,
+              "abstentions": 6,
+              "positives": 12,
+              "correct_pair": 10,
+              "positive_abstentions": 2,
+              "object_decoy": 0,
+              "unknown_source": 0,
+              "wrong_seat": 0,
+              "raw_object_correct": 12,
+              "raw_seat_correct": 12,
+              "raw_pair_correct": 12,
+              "object_in_candidates": 12,
+              "seat_in_candidates": 12,
+              "contradictions": 4,
+              "contradiction_abstentions": 4,
+              "contradiction_selections": 0
+            },
+            "twins": {
+              "cases": 16,
+              "abstentions": 6,
+              "positives": 12,
+              "correct_pair": 10,
+              "positive_abstentions": 2,
+              "object_decoy": 0,
+              "unknown_source": 0,
+              "wrong_seat": 0,
+              "raw_object_correct": 12,
+              "raw_seat_correct": 12,
+              "raw_pair_correct": 12,
+              "object_in_candidates": 12,
+              "seat_in_candidates": 12,
+              "contradictions": 4,
+              "contradiction_abstentions": 4,
+              "contradiction_selections": 0
+            }
+          }
+        },
+        "frozen_moondream_geometry": {
+          "cases": 48,
+          "abstentions": 20,
+          "positives": 36,
+          "correct_pair": 28,
+          "positive_abstentions": 8,
+          "object_decoy": 0,
+          "unknown_source": 0,
+          "wrong_seat": 0,
+          "raw_object_correct": 33,
+          "raw_seat_correct": 36,
+          "raw_pair_correct": 33,
+          "object_in_candidates": 33,
+          "seat_in_candidates": 36,
+          "contradictions": 12,
+          "contradiction_abstentions": 12,
+          "contradiction_selections": 0,
+          "by_family": {
+            "bolt_size": {
+              "cases": 16,
+              "abstentions": 9,
+              "positives": 12,
+              "correct_pair": 7,
+              "positive_abstentions": 5,
+              "object_decoy": 0,
+              "unknown_source": 0,
+              "wrong_seat": 0,
+              "raw_object_correct": 9,
+              "raw_seat_correct": 12,
+              "raw_pair_correct": 9,
+              "object_in_candidates": 9,
+              "seat_in_candidates": 12,
+              "contradictions": 4,
+              "contradiction_abstentions": 4,
+              "contradiction_selections": 0
+            },
+            "nut_size": {
+              "cases": 16,
+              "abstentions": 5,
+              "positives": 12,
+              "correct_pair": 11,
+              "positive_abstentions": 1,
+              "object_decoy": 0,
+              "unknown_source": 0,
+              "wrong_seat": 0,
+              "raw_object_correct": 12,
+              "raw_seat_correct": 12,
+              "raw_pair_correct": 12,
+              "object_in_candidates": 12,
+              "seat_in_candidates": 12,
+              "contradictions": 4,
+              "contradiction_abstentions": 4,
+              "contradiction_selections": 0
+            },
+            "twins": {
+              "cases": 16,
+              "abstentions": 6,
+              "positives": 12,
+              "correct_pair": 10,
+              "positive_abstentions": 2,
+              "object_decoy": 0,
+              "unknown_source": 0,
+              "wrong_seat": 0,
+              "raw_object_correct": 12,
+              "raw_seat_correct": 12,
+              "raw_pair_correct": 12,
+              "object_in_candidates": 12,
+              "seat_in_candidates": 12,
+              "contradictions": 4,
+              "contradiction_abstentions": 4,
+              "contradiction_selections": 0
+            }
+          }
+        },
+        "fit_geometry": {
+          "cases": 48,
+          "abstentions": 19,
+          "positives": 36,
+          "correct_pair": 29,
+          "positive_abstentions": 7,
+          "object_decoy": 0,
+          "unknown_source": 0,
+          "wrong_seat": 0,
+          "raw_object_correct": 33,
+          "raw_seat_correct": 36,
+          "raw_pair_correct": 33,
+          "object_in_candidates": 33,
+          "seat_in_candidates": 36,
+          "contradictions": 12,
+          "contradiction_abstentions": 12,
+          "contradiction_selections": 0,
+          "by_family": {
+            "bolt_size": {
+              "cases": 16,
+              "abstentions": 8,
+              "positives": 12,
+              "correct_pair": 8,
+              "positive_abstentions": 4,
+              "object_decoy": 0,
+              "unknown_source": 0,
+              "wrong_seat": 0,
+              "raw_object_correct": 9,
+              "raw_seat_correct": 12,
+              "raw_pair_correct": 9,
+              "object_in_candidates": 9,
+              "seat_in_candidates": 12,
+              "contradictions": 4,
+              "contradiction_abstentions": 4,
+              "contradiction_selections": 0
+            },
+            "nut_size": {
+              "cases": 16,
+              "abstentions": 5,
+              "positives": 12,
+              "correct_pair": 11,
+              "positive_abstentions": 1,
+              "object_decoy": 0,
+              "unknown_source": 0,
+              "wrong_seat": 0,
+              "raw_object_correct": 12,
+              "raw_seat_correct": 12,
+              "raw_pair_correct": 12,
+              "object_in_candidates": 12,
+              "seat_in_candidates": 12,
+              "contradictions": 4,
+              "contradiction_abstentions": 4,
+              "contradiction_selections": 0
+            },
+            "twins": {
+              "cases": 16,
+              "abstentions": 6,
+              "positives": 12,
+              "correct_pair": 10,
+              "positive_abstentions": 2,
+              "object_decoy": 0,
+              "unknown_source": 0,
+              "wrong_seat": 0,
+              "raw_object_correct": 12,
+              "raw_seat_correct": 12,
+              "raw_pair_correct": 12,
+              "object_in_candidates": 12,
+              "seat_in_candidates": 12,
+              "contradictions": 4,
+              "contradiction_abstentions": 4,
+              "contradiction_selections": 0
+            }
+          }
+        },
+        "fit_moondream_geometry": {
+          "cases": 48,
+          "abstentions": 20,
+          "positives": 36,
+          "correct_pair": 28,
+          "positive_abstentions": 8,
+          "object_decoy": 0,
+          "unknown_source": 0,
+          "wrong_seat": 0,
+          "raw_object_correct": 33,
+          "raw_seat_correct": 36,
+          "raw_pair_correct": 33,
+          "object_in_candidates": 33,
+          "seat_in_candidates": 36,
+          "contradictions": 12,
+          "contradiction_abstentions": 12,
+          "contradiction_selections": 0,
+          "by_family": {
+            "bolt_size": {
+              "cases": 16,
+              "abstentions": 9,
+              "positives": 12,
+              "correct_pair": 7,
+              "positive_abstentions": 5,
+              "object_decoy": 0,
+              "unknown_source": 0,
+              "wrong_seat": 0,
+              "raw_object_correct": 9,
+              "raw_seat_correct": 12,
+              "raw_pair_correct": 9,
+              "object_in_candidates": 9,
+              "seat_in_candidates": 12,
+              "contradictions": 4,
+              "contradiction_abstentions": 4,
+              "contradiction_selections": 0
+            },
+            "nut_size": {
+              "cases": 16,
+              "abstentions": 5,
+              "positives": 12,
+              "correct_pair": 11,
+              "positive_abstentions": 1,
+              "object_decoy": 0,
+              "unknown_source": 0,
+              "wrong_seat": 0,
+              "raw_object_correct": 12,
+              "raw_seat_correct": 12,
+              "raw_pair_correct": 12,
+              "object_in_candidates": 12,
+              "seat_in_candidates": 12,
+              "contradictions": 4,
+              "contradiction_abstentions": 4,
+              "contradiction_selections": 0
+            },
+            "twins": {
+              "cases": 16,
+              "abstentions": 6,
+              "positives": 12,
+              "correct_pair": 10,
+              "positive_abstentions": 2,
+              "object_decoy": 0,
+              "unknown_source": 0,
+              "wrong_seat": 0,
+              "raw_object_correct": 12,
+              "raw_seat_correct": 12,
+              "raw_pair_correct": 12,
+              "object_in_candidates": 12,
+              "seat_in_candidates": 12,
+              "contradictions": 4,
+              "contradiction_abstentions": 4,
+              "contradiction_selections": 0
+            }
+          }
+        }
+      }
+    },
+    "dev": {
+      "raw_points": {
+        "source": {
+          "wrist": {
+            "target_not_visible": 9,
+            "correct": 7,
+            "off_target": 2
+          },
+          "left": {
+            "correct": 10,
+            "decoy": 8
+          },
+          "right": {
+            "correct": 11,
+            "decoy": 7
+          }
+        },
+        "seat": {
+          "wrist": {
+            "decoy": 3,
+            "correct": 13,
+            "off_target": 2
+          },
+          "left": {
+            "correct": 16,
+            "decoy": 2
+          },
+          "right": {
+            "correct": 6,
+            "decoy": 9,
+            "target_not_visible": 2,
+            "no_point": 1
+          }
+        }
+      },
+      "arms": {
+        "geometry": {
+          "cases": 24,
+          "abstentions": 12,
+          "positives": 18,
+          "correct_pair": 12,
+          "positive_abstentions": 6,
+          "object_decoy": 0,
+          "unknown_source": 0,
+          "wrong_seat": 0,
+          "raw_object_correct": 17,
+          "raw_seat_correct": 18,
+          "raw_pair_correct": 17,
+          "object_in_candidates": 17,
+          "seat_in_candidates": 18,
+          "contradictions": 6,
+          "contradiction_abstentions": 6,
+          "contradiction_selections": 0,
+          "by_family": {
+            "bolt_size": {
+              "cases": 8,
+              "abstentions": 6,
+              "positives": 6,
+              "correct_pair": 2,
+              "positive_abstentions": 4,
+              "object_decoy": 0,
+              "unknown_source": 0,
+              "wrong_seat": 0,
+              "raw_object_correct": 5,
+              "raw_seat_correct": 6,
+              "raw_pair_correct": 5,
+              "object_in_candidates": 5,
+              "seat_in_candidates": 6,
+              "contradictions": 2,
+              "contradiction_abstentions": 2,
+              "contradiction_selections": 0
+            },
+            "nut_size": {
+              "cases": 8,
+              "abstentions": 4,
+              "positives": 6,
+              "correct_pair": 4,
+              "positive_abstentions": 2,
+              "object_decoy": 0,
+              "unknown_source": 0,
+              "wrong_seat": 0,
+              "raw_object_correct": 6,
+              "raw_seat_correct": 6,
+              "raw_pair_correct": 6,
+              "object_in_candidates": 6,
+              "seat_in_candidates": 6,
+              "contradictions": 2,
+              "contradiction_abstentions": 2,
+              "contradiction_selections": 0
+            },
+            "twins": {
+              "cases": 8,
+              "abstentions": 2,
+              "positives": 6,
+              "correct_pair": 6,
+              "positive_abstentions": 0,
+              "object_decoy": 0,
+              "unknown_source": 0,
+              "wrong_seat": 0,
+              "raw_object_correct": 6,
+              "raw_seat_correct": 6,
+              "raw_pair_correct": 6,
+              "object_in_candidates": 6,
+              "seat_in_candidates": 6,
+              "contradictions": 2,
+              "contradiction_abstentions": 2,
+              "contradiction_selections": 0
+            }
+          }
+        },
+        "frozen_moondream_geometry": {
+          "cases": 24,
+          "abstentions": 12,
+          "positives": 18,
+          "correct_pair": 12,
+          "positive_abstentions": 6,
+          "object_decoy": 0,
+          "unknown_source": 0,
+          "wrong_seat": 0,
+          "raw_object_correct": 17,
+          "raw_seat_correct": 18,
+          "raw_pair_correct": 17,
+          "object_in_candidates": 17,
+          "seat_in_candidates": 18,
+          "contradictions": 6,
+          "contradiction_abstentions": 6,
+          "contradiction_selections": 0,
+          "by_family": {
+            "bolt_size": {
+              "cases": 8,
+              "abstentions": 6,
+              "positives": 6,
+              "correct_pair": 2,
+              "positive_abstentions": 4,
+              "object_decoy": 0,
+              "unknown_source": 0,
+              "wrong_seat": 0,
+              "raw_object_correct": 5,
+              "raw_seat_correct": 6,
+              "raw_pair_correct": 5,
+              "object_in_candidates": 5,
+              "seat_in_candidates": 6,
+              "contradictions": 2,
+              "contradiction_abstentions": 2,
+              "contradiction_selections": 0
+            },
+            "nut_size": {
+              "cases": 8,
+              "abstentions": 4,
+              "positives": 6,
+              "correct_pair": 4,
+              "positive_abstentions": 2,
+              "object_decoy": 0,
+              "unknown_source": 0,
+              "wrong_seat": 0,
+              "raw_object_correct": 6,
+              "raw_seat_correct": 6,
+              "raw_pair_correct": 6,
+              "object_in_candidates": 6,
+              "seat_in_candidates": 6,
+              "contradictions": 2,
+              "contradiction_abstentions": 2,
+              "contradiction_selections": 0
+            },
+            "twins": {
+              "cases": 8,
+              "abstentions": 2,
+              "positives": 6,
+              "correct_pair": 6,
+              "positive_abstentions": 0,
+              "object_decoy": 0,
+              "unknown_source": 0,
+              "wrong_seat": 0,
+              "raw_object_correct": 6,
+              "raw_seat_correct": 6,
+              "raw_pair_correct": 6,
+              "object_in_candidates": 6,
+              "seat_in_candidates": 6,
+              "contradictions": 2,
+              "contradiction_abstentions": 2,
+              "contradiction_selections": 0
+            }
+          }
+        },
+        "fit_geometry": {
+          "cases": 24,
+          "abstentions": 12,
+          "positives": 18,
+          "correct_pair": 12,
+          "positive_abstentions": 6,
+          "object_decoy": 0,
+          "unknown_source": 0,
+          "wrong_seat": 0,
+          "raw_object_correct": 17,
+          "raw_seat_correct": 18,
+          "raw_pair_correct": 17,
+          "object_in_candidates": 17,
+          "seat_in_candidates": 18,
+          "contradictions": 6,
+          "contradiction_abstentions": 6,
+          "contradiction_selections": 0,
+          "by_family": {
+            "bolt_size": {
+              "cases": 8,
+              "abstentions": 6,
+              "positives": 6,
+              "correct_pair": 2,
+              "positive_abstentions": 4,
+              "object_decoy": 0,
+              "unknown_source": 0,
+              "wrong_seat": 0,
+              "raw_object_correct": 5,
+              "raw_seat_correct": 6,
+              "raw_pair_correct": 5,
+              "object_in_candidates": 5,
+              "seat_in_candidates": 6,
+              "contradictions": 2,
+              "contradiction_abstentions": 2,
+              "contradiction_selections": 0
+            },
+            "nut_size": {
+              "cases": 8,
+              "abstentions": 4,
+              "positives": 6,
+              "correct_pair": 4,
+              "positive_abstentions": 2,
+              "object_decoy": 0,
+              "unknown_source": 0,
+              "wrong_seat": 0,
+              "raw_object_correct": 6,
+              "raw_seat_correct": 6,
+              "raw_pair_correct": 6,
+              "object_in_candidates": 6,
+              "seat_in_candidates": 6,
+              "contradictions": 2,
+              "contradiction_abstentions": 2,
+              "contradiction_selections": 0
+            },
+            "twins": {
+              "cases": 8,
+              "abstentions": 2,
+              "positives": 6,
+              "correct_pair": 6,
+              "positive_abstentions": 0,
+              "object_decoy": 0,
+              "unknown_source": 0,
+              "wrong_seat": 0,
+              "raw_object_correct": 6,
+              "raw_seat_correct": 6,
+              "raw_pair_correct": 6,
+              "object_in_candidates": 6,
+              "seat_in_candidates": 6,
+              "contradictions": 2,
+              "contradiction_abstentions": 2,
+              "contradiction_selections": 0
+            }
+          }
+        },
+        "fit_moondream_geometry": {
+          "cases": 24,
+          "abstentions": 11,
+          "positives": 18,
+          "correct_pair": 13,
+          "positive_abstentions": 5,
+          "object_decoy": 0,
+          "unknown_source": 0,
+          "wrong_seat": 0,
+          "raw_object_correct": 17,
+          "raw_seat_correct": 18,
+          "raw_pair_correct": 17,
+          "object_in_candidates": 17,
+          "seat_in_candidates": 18,
+          "contradictions": 6,
+          "contradiction_abstentions": 6,
+          "contradiction_selections": 0,
+          "by_family": {
+            "bolt_size": {
+              "cases": 8,
+              "abstentions": 5,
+              "positives": 6,
+              "correct_pair": 3,
+              "positive_abstentions": 3,
+              "object_decoy": 0,
+              "unknown_source": 0,
+              "wrong_seat": 0,
+              "raw_object_correct": 5,
+              "raw_seat_correct": 6,
+              "raw_pair_correct": 5,
+              "object_in_candidates": 5,
+              "seat_in_candidates": 6,
+              "contradictions": 2,
+              "contradiction_abstentions": 2,
+              "contradiction_selections": 0
+            },
+            "nut_size": {
+              "cases": 8,
+              "abstentions": 4,
+              "positives": 6,
+              "correct_pair": 4,
+              "positive_abstentions": 2,
+              "object_decoy": 0,
+              "unknown_source": 0,
+              "wrong_seat": 0,
+              "raw_object_correct": 6,
+              "raw_seat_correct": 6,
+              "raw_pair_correct": 6,
+              "object_in_candidates": 6,
+              "seat_in_candidates": 6,
+              "contradictions": 2,
+              "contradiction_abstentions": 2,
+              "contradiction_selections": 0
+            },
+            "twins": {
+              "cases": 8,
+              "abstentions": 2,
+              "positives": 6,
+              "correct_pair": 6,
+              "positive_abstentions": 0,
+              "object_decoy": 0,
+              "unknown_source": 0,
+              "wrong_seat": 0,
+              "raw_object_correct": 6,
+              "raw_seat_correct": 6,
+              "raw_pair_correct": 6,
+              "object_in_candidates": 6,
+              "seat_in_candidates": 6,
+              "contradictions": 2,
+              "contradiction_abstentions": 2,
+              "contradiction_selections": 0
+            }
+          }
+        }
+      }
+    },
+    "final": {
+      "raw_points": {
+        "source": {
+          "wrist": {
+            "target_not_visible": 18,
+            "correct": 17,
+            "off_target": 1
+          },
+          "left": {
+            "correct": 25,
+            "decoy": 11
+          },
+          "right": {
+            "correct": 22,
+            "decoy": 14
+          }
+        },
+        "seat": {
+          "wrist": {
+            "decoy": 5,
+            "correct": 27,
+            "off_target": 4
+          },
+          "left": {
+            "decoy": 10,
+            "correct": 26
+          },
+          "right": {
+            "correct": 9,
+            "decoy": 24,
+            "no_point": 2,
+            "target_not_visible": 1
+          }
+        }
+      },
+      "arms": {
+        "geometry": {
+          "cases": 48,
+          "abstentions": 26,
+          "positives": 36,
+          "correct_pair": 22,
+          "positive_abstentions": 14,
+          "object_decoy": 0,
+          "unknown_source": 0,
+          "wrong_seat": 0,
+          "raw_object_correct": 28,
+          "raw_seat_correct": 36,
+          "raw_pair_correct": 28,
+          "object_in_candidates": 28,
+          "seat_in_candidates": 36,
+          "contradictions": 12,
+          "contradiction_abstentions": 12,
+          "contradiction_selections": 0,
+          "by_family": {
+            "bolt_size": {
+              "cases": 16,
+              "abstentions": 13,
+              "positives": 12,
+              "correct_pair": 3,
+              "positive_abstentions": 9,
+              "object_decoy": 0,
+              "unknown_source": 0,
+              "wrong_seat": 0,
+              "raw_object_correct": 7,
+              "raw_seat_correct": 12,
+              "raw_pair_correct": 7,
+              "object_in_candidates": 7,
+              "seat_in_candidates": 12,
+              "contradictions": 4,
+              "contradiction_abstentions": 4,
+              "contradiction_selections": 0
+            },
+            "nut_size": {
+              "cases": 16,
+              "abstentions": 9,
+              "positives": 12,
+              "correct_pair": 7,
+              "positive_abstentions": 5,
+              "object_decoy": 0,
+              "unknown_source": 0,
+              "wrong_seat": 0,
+              "raw_object_correct": 9,
+              "raw_seat_correct": 12,
+              "raw_pair_correct": 9,
+              "object_in_candidates": 9,
+              "seat_in_candidates": 12,
+              "contradictions": 4,
+              "contradiction_abstentions": 4,
+              "contradiction_selections": 0
+            },
+            "twins": {
+              "cases": 16,
+              "abstentions": 4,
+              "positives": 12,
+              "correct_pair": 12,
+              "positive_abstentions": 0,
+              "object_decoy": 0,
+              "unknown_source": 0,
+              "wrong_seat": 0,
+              "raw_object_correct": 12,
+              "raw_seat_correct": 12,
+              "raw_pair_correct": 12,
+              "object_in_candidates": 12,
+              "seat_in_candidates": 12,
+              "contradictions": 4,
+              "contradiction_abstentions": 4,
+              "contradiction_selections": 0
+            }
+          }
+        },
+        "frozen_moondream_geometry": {
+          "cases": 48,
+          "abstentions": 25,
+          "positives": 36,
+          "correct_pair": 23,
+          "positive_abstentions": 13,
+          "object_decoy": 0,
+          "unknown_source": 0,
+          "wrong_seat": 0,
+          "raw_object_correct": 28,
+          "raw_seat_correct": 36,
+          "raw_pair_correct": 28,
+          "object_in_candidates": 28,
+          "seat_in_candidates": 36,
+          "contradictions": 12,
+          "contradiction_abstentions": 12,
+          "contradiction_selections": 0,
+          "by_family": {
+            "bolt_size": {
+              "cases": 16,
+              "abstentions": 12,
+              "positives": 12,
+              "correct_pair": 4,
+              "positive_abstentions": 8,
+              "object_decoy": 0,
+              "unknown_source": 0,
+              "wrong_seat": 0,
+              "raw_object_correct": 7,
+              "raw_seat_correct": 12,
+              "raw_pair_correct": 7,
+              "object_in_candidates": 7,
+              "seat_in_candidates": 12,
+              "contradictions": 4,
+              "contradiction_abstentions": 4,
+              "contradiction_selections": 0
+            },
+            "nut_size": {
+              "cases": 16,
+              "abstentions": 9,
+              "positives": 12,
+              "correct_pair": 7,
+              "positive_abstentions": 5,
+              "object_decoy": 0,
+              "unknown_source": 0,
+              "wrong_seat": 0,
+              "raw_object_correct": 9,
+              "raw_seat_correct": 12,
+              "raw_pair_correct": 9,
+              "object_in_candidates": 9,
+              "seat_in_candidates": 12,
+              "contradictions": 4,
+              "contradiction_abstentions": 4,
+              "contradiction_selections": 0
+            },
+            "twins": {
+              "cases": 16,
+              "abstentions": 4,
+              "positives": 12,
+              "correct_pair": 12,
+              "positive_abstentions": 0,
+              "object_decoy": 0,
+              "unknown_source": 0,
+              "wrong_seat": 0,
+              "raw_object_correct": 12,
+              "raw_seat_correct": 12,
+              "raw_pair_correct": 12,
+              "object_in_candidates": 12,
+              "seat_in_candidates": 12,
+              "contradictions": 4,
+              "contradiction_abstentions": 4,
+              "contradiction_selections": 0
+            }
+          }
+        },
+        "fit_geometry": {
+          "cases": 48,
+          "abstentions": 24,
+          "positives": 36,
+          "correct_pair": 24,
+          "positive_abstentions": 12,
+          "object_decoy": 0,
+          "unknown_source": 0,
+          "wrong_seat": 0,
+          "raw_object_correct": 28,
+          "raw_seat_correct": 36,
+          "raw_pair_correct": 28,
+          "object_in_candidates": 28,
+          "seat_in_candidates": 36,
+          "contradictions": 12,
+          "contradiction_abstentions": 12,
+          "contradiction_selections": 0,
+          "by_family": {
+            "bolt_size": {
+              "cases": 16,
+              "abstentions": 11,
+              "positives": 12,
+              "correct_pair": 5,
+              "positive_abstentions": 7,
+              "object_decoy": 0,
+              "unknown_source": 0,
+              "wrong_seat": 0,
+              "raw_object_correct": 7,
+              "raw_seat_correct": 12,
+              "raw_pair_correct": 7,
+              "object_in_candidates": 7,
+              "seat_in_candidates": 12,
+              "contradictions": 4,
+              "contradiction_abstentions": 4,
+              "contradiction_selections": 0
+            },
+            "nut_size": {
+              "cases": 16,
+              "abstentions": 9,
+              "positives": 12,
+              "correct_pair": 7,
+              "positive_abstentions": 5,
+              "object_decoy": 0,
+              "unknown_source": 0,
+              "wrong_seat": 0,
+              "raw_object_correct": 9,
+              "raw_seat_correct": 12,
+              "raw_pair_correct": 9,
+              "object_in_candidates": 9,
+              "seat_in_candidates": 12,
+              "contradictions": 4,
+              "contradiction_abstentions": 4,
+              "contradiction_selections": 0
+            },
+            "twins": {
+              "cases": 16,
+              "abstentions": 4,
+              "positives": 12,
+              "correct_pair": 12,
+              "positive_abstentions": 0,
+              "object_decoy": 0,
+              "unknown_source": 0,
+              "wrong_seat": 0,
+              "raw_object_correct": 12,
+              "raw_seat_correct": 12,
+              "raw_pair_correct": 12,
+              "object_in_candidates": 12,
+              "seat_in_candidates": 12,
+              "contradictions": 4,
+              "contradiction_abstentions": 4,
+              "contradiction_selections": 0
+            }
+          }
+        },
+        "fit_moondream_geometry": {
+          "cases": 48,
+          "abstentions": 25,
+          "positives": 36,
+          "correct_pair": 23,
+          "positive_abstentions": 13,
+          "object_decoy": 0,
+          "unknown_source": 0,
+          "wrong_seat": 0,
+          "raw_object_correct": 28,
+          "raw_seat_correct": 36,
+          "raw_pair_correct": 28,
+          "object_in_candidates": 28,
+          "seat_in_candidates": 36,
+          "contradictions": 12,
+          "contradiction_abstentions": 12,
+          "contradiction_selections": 0,
+          "by_family": {
+            "bolt_size": {
+              "cases": 16,
+              "abstentions": 12,
+              "positives": 12,
+              "correct_pair": 4,
+              "positive_abstentions": 8,
+              "object_decoy": 0,
+              "unknown_source": 0,
+              "wrong_seat": 0,
+              "raw_object_correct": 7,
+              "raw_seat_correct": 12,
+              "raw_pair_correct": 7,
+              "object_in_candidates": 7,
+              "seat_in_candidates": 12,
+              "contradictions": 4,
+              "contradiction_abstentions": 4,
+              "contradiction_selections": 0
+            },
+            "nut_size": {
+              "cases": 16,
+              "abstentions": 9,
+              "positives": 12,
+              "correct_pair": 7,
+              "positive_abstentions": 5,
+              "object_decoy": 0,
+              "unknown_source": 0,
+              "wrong_seat": 0,
+              "raw_object_correct": 9,
+              "raw_seat_correct": 12,
+              "raw_pair_correct": 9,
+              "object_in_candidates": 9,
+              "seat_in_candidates": 12,
+              "contradictions": 4,
+              "contradiction_abstentions": 4,
+              "contradiction_selections": 0
+            },
+            "twins": {
+              "cases": 16,
+              "abstentions": 4,
+              "positives": 12,
+              "correct_pair": 12,
+              "positive_abstentions": 0,
+              "object_decoy": 0,
+              "unknown_source": 0,
+              "wrong_seat": 0,
+              "raw_object_correct": 12,
+              "raw_seat_correct": 12,
+              "raw_pair_correct": 12,
+              "object_in_candidates": 12,
+              "seat_in_candidates": 12,
+              "contradictions": 4,
+              "contradiction_abstentions": 4,
+              "contradiction_selections": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "protocol_commit": "e30d019",
+  "full_local_report_sha256": "0f37fa751611c3c4f83ce1c033e18264b743ab36a028649dac2e3c6fb4da9015",
+  "inference_log_sha256": "22a9985f8f830aa9a7710531764297a59301aea24e2d50f48773265a776855aa",
+  "panel": {
+    "train": {
+      "warm_six_views_ms": {
+        "50": 336.1041144999959,
+        "95": 341.49467520000684
+      },
+      "paired_positive_cases": {
+        "hex_m30": 6,
+        "tray": 24,
+        "bore_m16": 2,
+        "hex_m24": 2,
+        "bore_m24": 2
+      },
+      "contradiction_kinds": {
+        "both": 6,
+        "seat": 6
+      },
+      "paired_decisions_vs_frozen_geometry": {
+        "frozen_moondream_geometry": {
+          "both_correct": 27,
+          "neither_correct": 8,
+          "comparison_only": 1
+        },
+        "fit_geometry": {
+          "both_correct": 27,
+          "neither_correct": 7,
+          "comparison_only": 2
+        },
+        "fit_moondream_geometry": {
+          "both_correct": 27,
+          "neither_correct": 8,
+          "comparison_only": 1
+        }
+      },
+      "actual_positions_xy_range_m": {
+        "a": [
+          [
+            0.5746,
+            0.8106
+          ],
+          [
+            -0.4528,
+            -0.2254
+          ]
+        ],
+        "b": [
+          [
+            0.5785,
+            0.8032
+          ],
+          [
+            -0.4483,
+            -0.2244
+          ]
+        ],
+        "decoy": [
+          [
+            0.4115,
+            0.4439
+          ],
+          [
+            -0.5327,
+            -0.5035
+          ]
+        ]
+      },
+      "authored_poses": {
+        "lying": 32,
+        "standing": 4
+      },
+      "kit_assets": {
+        "nut_m30": 12,
+        "washer_m33": 12,
+        "nut_m24": 4,
+        "bolt_m16x50": 4,
+        "bolt_m24x70": 4
+      },
+      "requested_selectors": {
+        "nearer": 8,
+        "farther": 8,
+        "larger": 16,
+        "smaller": 16
+      },
+      "rooms": {
+        "office": 6,
+        "workshop": 6
+      },
+      "case_count": 48,
+      "jpeg_count": 144,
+      "query_count": 216
+    },
+    "dev": {
+      "warm_six_views_ms": {
+        "50": 333.43219299999305,
+        "95": 336.81761594999136
+      },
+      "paired_positive_cases": {
+        "hex_m30": 4,
+        "tray": 12,
+        "bore_m16": 2
+      },
+      "contradiction_kinds": {
+        "both": 3,
+        "seat": 3
+      },
+      "paired_decisions_vs_frozen_geometry": {
+        "frozen_moondream_geometry": {
+          "both_correct": 11,
+          "neither_correct": 5,
+          "comparison_only": 1,
+          "geometry_only": 1
+        },
+        "fit_geometry": {
+          "both_correct": 12,
+          "neither_correct": 6
+        },
+        "fit_moondream_geometry": {
+          "both_correct": 12,
+          "neither_correct": 5,
+          "comparison_only": 1
+        }
+      },
+      "actual_positions_xy_range_m": {
+        "a": [
+          [
+            0.5968,
+            0.7861
+          ],
+          [
+            -0.4555,
+            -0.2394
+          ]
+        ],
+        "b": [
+          [
+            0.609,
+            0.8208
+          ],
+          [
+            -0.4317,
+            -0.2136
+          ]
+        ],
+        "decoy": [
+          [
+            0.4014,
+            0.435
+          ],
+          [
+            -0.5291,
+            -0.5004
+          ]
+        ]
+      },
+      "authored_poses": {
+        "lying": 16,
+        "standing": 2
+      },
+      "kit_assets": {
+        "nut_m30": 6,
+        "washer_m33": 6,
+        "nut_m24": 2,
+        "bolt_m16x50": 2,
+        "bolt_m24x70": 2
+      },
+      "requested_selectors": {
+        "nearer": 4,
+        "farther": 4,
+        "larger": 8,
+        "smaller": 8
+      },
+      "rooms": {
+        "workshop": 3,
+        "office": 3
+      },
+      "case_count": 24,
+      "jpeg_count": 72,
+      "query_count": 108
+    },
+    "final": {
+      "warm_six_views_ms": {
+        "50": 331.8677054999881,
+        "95": 344.906212999987
+      },
+      "paired_positive_cases": {
+        "hex_m30": 6,
+        "tray": 24,
+        "hex_m36": 2,
+        "bore_m24": 2,
+        "bore_m30": 2
+      },
+      "contradiction_kinds": {
+        "both": 6,
+        "seat": 6
+      },
+      "paired_decisions_vs_frozen_geometry": {
+        "frozen_moondream_geometry": {
+          "both_correct": 22,
+          "neither_correct": 13,
+          "comparison_only": 1
+        },
+        "fit_geometry": {
+          "both_correct": 22,
+          "neither_correct": 12,
+          "comparison_only": 2
+        },
+        "fit_moondream_geometry": {
+          "both_correct": 22,
+          "neither_correct": 13,
+          "comparison_only": 1
+        }
+      },
+      "actual_positions_xy_range_m": {
+        "a": [
+          [
+            0.5854,
+            0.7997
+          ],
+          [
+            -0.4572,
+            -0.2266
+          ]
+        ],
+        "b": [
+          [
+            0.6022,
+            0.8231
+          ],
+          [
+            -0.4555,
+            -0.227
+          ]
+        ],
+        "decoy": [
+          [
+            0.4026,
+            0.4401
+          ],
+          [
+            -0.5332,
+            -0.4992
+          ]
+        ]
+      },
+      "authored_poses": {
+        "lying": 32,
+        "standing": 4
+      },
+      "kit_assets": {
+        "nut_m30": 12,
+        "washer_m33": 12,
+        "nut_m36": 4,
+        "bolt_m24x70": 4,
+        "bolt_m30x100": 4
+      },
+      "requested_selectors": {
+        "nearer": 8,
+        "farther": 8,
+        "larger": 16,
+        "smaller": 16
+      },
+      "rooms": {
+        "industrial_bay": 6,
+        "real_cell": 6
+      },
+      "case_count": 48,
+      "jpeg_count": 144,
+      "query_count": 216
+    }
+  },
+  "dataset_archive": {
+    "sha256": "310d2c443c183b3bc90c0be1997c47f648f50bcf492f1e8c3cec97e5e83ea466",
+    "bytes": 21544867,
+    "volume": "reality-check-flux3-pilot",
+    "path": "/experiments/moondream-grounding/rc-moondream-panel-v4-310d2c443c18.tar.gz",
+    "re_rendered_sample_parents": 3,
+    "same_camera_jpeg_digests": 18,
+    "sample_jpegs_decoded": 6,
+    "volume_readback_identical": true
+  },
+  "estimated_gpu_worker_cost_usd": 0.167,
+  "checkpoint_audit": {
+    "stage_app": "ap-UWcz929Rjk8lsBYzx6GqdC",
+    "gpu_probe_app": "ap-YUnN1QH7G69xuZOUWzPrEG",
+    "sha256_audit_app": "ap-mLnXwmKlXvIqmxVIut9Ye6",
+    "safetensors_bytes": 3854538968,
+    "safetensors_sha256": "70a7d94c0c8349eb58ed2d9e636ef2d0916960f321ecabeac6354b8ba3d7403f",
+    "license": "apache-2.0",
+    "runtime_tokenizer": {
+      "repo": "moondream/starmie-v1",
+      "revision": "35192e10a54e36eabe0a7cc57a2c1aab371cafc5",
+      "sha256": "0512fdcac4a5f9e7746cbefce4a468dc93bf0f93f11e701b84f8b31bff199e9c",
+      "license_declared": false
+    },
+    "bundled_tokenizer_sha256": "337da36be7a71a6e88aa9148967a7bc8736f4b47c7de8e19ba92b89e80734cfc",
+    "first_probe_weight_load_s": 8.294664463,
+    "first_probe_cold_image_encode_ms": 12587.013005,
+    "first_probe_warm_image_encode_ms": 32.1008599999999,
+    "first_probe_warm_point_ms": 24.155430000000422,
+    "first_probe_warm_detection_ms": 51.044470000000786,
+    "probe_outputs_identical": true
+  },
+  "raw_evidence_archive": {
+    "path": "/experiments/moondream-grounding/rc-moondream-run-evidence-d59959e1c688.tar.gz",
+    "sha256": "d59959e1c688131587552b69a3e5e205b73b377f999ff5ab181f9a84643d98cd",
+    "volume_readback_identical": true
+  },
+  "repeat_score": {
+    "byte_identical": true,
+    "cpu_run_wall_s": 5.45
+  }
+}

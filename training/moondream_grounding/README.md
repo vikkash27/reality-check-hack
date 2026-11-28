@@ -30,3 +30,5 @@ PYTHONPATH="$GEOMETRY:$PACK/starter/rc_sdk" \
 `observations.json` references content-addressed JPEGs and contains the observation fields. `labels.json` holds poses, visible part boxes, matched or conflicting targets, parent IDs and metadata. `manifest.json` records parent layouts, counts and hashes. The GPU staging step sends only `rgb/` plus `packet.json`. GPU inference uses the judged v13 image without network access. The original release loader asks Hugging Face for the separate Starmie tokenizer. The experiment resolves that exact dependency in CPU staging and binds it locally at load. It loads the official safetensors into the native implementation with strict tensor matching.
 
 The official Moondream checkpoint card declares Apache-2.0. The separately resolved Starmie repository does not declare a licence and its tokenizer differs from the one bundled in the checkpoint. This experiment has no redistributable competition export.
+
+[Measured results and team handoff](HANDOFF.md)
