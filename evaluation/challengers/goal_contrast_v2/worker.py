@@ -20,7 +20,7 @@ HERE = Path(__file__).resolve().parent
 
 
 def simulate(env, policy, layout):
-    seed = RESERVED[0] + layout
+    seed = RESERVED[0] + 10 + layout
     room = ROOMS[layout]
     env.configure_episode("three_view", 1200, None)
     env.render = True

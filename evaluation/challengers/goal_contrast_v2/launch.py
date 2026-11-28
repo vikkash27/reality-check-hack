@@ -22,6 +22,8 @@ CONCURRENCY = 6
 
 def main(pack, weights, output):
     freeze = json.loads((HERE / "freeze.json").read_text())
+    configured = json.loads((HERE.parents[2] / "configs/participant_pack.json").read_text())
+    assert (pack / "PUBLISHED_FROM").read_text().strip() == freeze["pack"] == configured["published_from"]
     assert tree(pack / "engine") == freeze["engine"] and tree(weights) == freeze["weights"]
     output.mkdir(parents=True)
     name = "dex16-contrast-" + uuid.uuid4().hex[:10]
