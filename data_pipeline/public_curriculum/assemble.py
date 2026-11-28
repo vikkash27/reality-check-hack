@@ -91,26 +91,26 @@ def assemble(root, catalog, count):
             windows=rows,
         )
         (stage / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
-        # The existing FLUX loader opens and verifies all six views, state and full action horizon.
-        loaded, arrays, _ = read([stage])
+        if (
+            output.exists()
+            and (output / "manifest.json").read_bytes()
+            != (stage / "manifest.json").read_bytes()
+        ):
+            raise ValueError("Conflicting existing release")
+        dataset = output if output.exists() else stage
+        # Read the actual published bytes on a repeat run, without a second in-memory copy.
+        loaded, arrays, _ = read([dataset])
         if len(loaded) != len(rows) or len(arrays) != len(rows):
             raise ValueError("FLUX reader lost rows")
-        (stage / "READY.json").write_text(
-            json.dumps(
-                dict(
-                    windows=len(rows), manifest_sha256=sha256(stage / "manifest.json")
-                ),
-                indent=2,
-            )
-            + "\n"
-        )
-        if output.exists():
-            if (output / "manifest.json").read_bytes() != (
-                stage / "manifest.json"
-            ).read_bytes():
-                raise ValueError("Conflicting existing release")
-            read([output])
+        ready = {
+            "windows": len(rows),
+            "manifest_sha256": sha256(dataset / "manifest.json"),
+        }
+        if dataset == output:
+            if json.loads((output / "READY.json").read_text()) != ready:
+                raise ValueError("Existing readiness receipt changed")
         else:
+            (stage / "READY.json").write_text(json.dumps(ready, indent=2) + "\n")
             stage.rename(output)
     return output
 
