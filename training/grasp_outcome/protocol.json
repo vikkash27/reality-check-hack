@@ -1,0 +1,16 @@
+{
+  "base": "a2b12e530369e4442b2c26fcf40a2df0ca040dd2",
+  "executor": "7dc723c",
+  "handcrafted": "c0e6445",
+  "task": "bolt_to_tray",
+  "parents": {
+    "train": [74631006,74631007,74631008,74631009,74631010,74631011,74631018,74631019,74631020,74631021],
+    "validation": [74631100,74631101,74631102,74631103,74631110,74631111],
+    "test": [74631204,74631205,74631206,74631207,74631208,74631209]
+  },
+  "conditions": ["clean","miss","covered_clean","covered_miss"],
+  "rooms": ["office","workshop","industrial_bay"],
+  "max_steps": 1200,
+  "max_student_retries": 1,
+  "probability_acquired_threshold": 0.5
+}

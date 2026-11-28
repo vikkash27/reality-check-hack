@@ -1,0 +1,130 @@
+{
+  "origin": "local_catalog_derivative",
+  "upstream_revision": "827f45cdffe63ae699351fdba58c50de73e4d40a",
+  "attribution": "SimReady Hardware by Project Sim (Kaedim), CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "sources": {
+    "washer": {
+      "package": "washer_iso7089_m30_brass",
+      "geometry": "washer_iso7089_m30",
+      "sha256": "104f117c82d772e9946517e78f6655395331bd1404bd99e22b72f0da37bfbd90",
+      "url": "https://huggingface.co/datasets/projectsim/simready-hardware/resolve/827f45cdffe63ae699351fdba58c50de73e4d40a/packages/washer_iso7089_m30_brass/simready_usd/geometry/washer_iso7089_m30.usdc"
+    },
+    "nut": {
+      "package": "nut_iso4032_m24x3_nylon",
+      "geometry": "nut_iso4032_m24x3",
+      "sha256": "bccef4b9e73d6da745e72a87a7cb979859e111f5e51e141ca8f1af4ac6590555",
+      "url": "https://huggingface.co/datasets/projectsim/simready-hardware/resolve/827f45cdffe63ae699351fdba58c50de73e4d40a/packages/nut_iso4032_m24x3_nylon/simready_usd/geometry/nut_iso4032_m24x3.usdc"
+    }
+  },
+  "assets": [
+    {
+      "id": "washer_wide_rim",
+      "kind": "washer",
+      "source": "washer_iso7089_m30_brass",
+      "mesh": "washer_wide_rim.obj",
+      "sha256": "d37b5918fb258d3bed1f980884b35beeb95ba530fe98a6cad0bdb60f0fe691d7",
+      "vertices": 504,
+      "triangles": 1008,
+      "dimensions": {
+        "outside_mm": 60.00000000000001,
+        "bore_mm": 31.0,
+        "radial_rim_mm": 14.500000000000002,
+        "thickness_mm": 2.5
+      },
+      "bounds_m": [
+        [
+          -0.02999999908847666,
+          -0.02999067312372088,
+          -0.00125
+        ],
+        [
+          0.02999999908847666,
+          0.02999067312372088,
+          0.00125
+        ]
+      ]
+    },
+    {
+      "id": "washer_narrow_rim",
+      "kind": "washer",
+      "source": "washer_iso7089_m30_brass",
+      "mesh": "washer_narrow_rim.obj",
+      "sha256": "678b4f4a860174485c5289caa52854e2c976e89db42906a113f6892174d84354",
+      "vertices": 504,
+      "triangles": 1008,
+      "dimensions": {
+        "outside_mm": 58.00000000000001,
+        "bore_mm": 36.00000000000001,
+        "radial_rim_mm": 11.000000000000004,
+        "thickness_mm": 3.4
+      },
+      "bounds_m": [
+        [
+          -0.028999999308499464,
+          -0.02899098451495827,
+          -0.0017
+        ],
+        [
+          0.028999999308499464,
+          0.02899098451495827,
+          0.0017
+        ]
+      ]
+    },
+    {
+      "id": "nut_shallow_chamfer",
+      "kind": "nut",
+      "source": "nut_iso4032_m24x3_nylon",
+      "mesh": "nut_shallow_chamfer.obj",
+      "sha256": "64e7ee14652b66d173be684ec4aa491e23b56782b6802fe5579236d4a739f485",
+      "vertices": 5527,
+      "triangles": 11054,
+      "dimensions": {
+        "across_flats_mm": 35.00040146160258,
+        "chamfer_depth_mm": 0.6952185976755159,
+        "bore_vertex_diameter_mm": 20.174176321828302,
+        "thickness_mm": 20.0
+      },
+      "bounds_m": [
+        [
+          -0.017500016729462255,
+          -0.02020578822889382,
+          -0.01
+        ],
+        [
+          0.017500384732140318,
+          0.02020561538630402,
+          0.01
+        ]
+      ]
+    },
+    {
+      "id": "nut_deep_chamfer",
+      "kind": "nut",
+      "source": "nut_iso4032_m24x3_nylon",
+      "mesh": "nut_deep_chamfer.obj",
+      "sha256": "d3cd2f11b2ce148bfccd3997627fb1dc3a5c290b9306a165f9f15b7a667d7c2b",
+      "vertices": 5527,
+      "triangles": 11054,
+      "dimensions": {
+        "across_flats_mm": 36.000412931934065,
+        "chamfer_depth_mm": 1.7968725474122542,
+        "bore_vertex_diameter_mm": 20.750581359594833,
+        "thickness_mm": 21.0
+      },
+      "bounds_m": [
+        [
+          -0.01800001720744689,
+          -0.02078309646400507,
+          -0.0105
+        ],
+        [
+          0.01800039572448718,
+          0.020782918683055564,
+          0.0105
+        ]
+      ]
+    }
+  ]
+}
