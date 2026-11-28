@@ -61,7 +61,7 @@ def prepare(volume, out):
         p = volume / shard["path"]
         if digest(p) != shard["sha256"]:
             raise ValueError("Shard digest mismatch")
-        with p.open("rb") as f, zstandard.ZstdDecompressor(max_window_size=2**20).stream_reader(f) as dec, tarfile.open(fileobj=dec, mode="r|") as stream:
+        with p.open("rb") as f, zstandard.ZstdDecompressor(max_window_size=2**27).stream_reader(f) as dec, tarfile.open(fileobj=dec, mode="r|") as stream:
             for member in stream:
                 ep = members.pop(member.name, None)
                 if ep is None:
