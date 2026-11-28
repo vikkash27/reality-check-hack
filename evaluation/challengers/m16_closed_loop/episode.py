@@ -68,7 +68,9 @@ def environment(engine, route, yaw):
     spec["ordered"] = True
     if route in ("crowded_bolt", "crowded_nut"):
         # Author a harder laydown with the same public parts and native settle.
-        spec["parts"][1]["spawn"]["xy"][1] = -0.255
+        spec["parts"][1]["spawn"]["xy"][1] = -0.290
+        for part in spec["parts"][:2]:
+            part["spawn"]["jitter"] = [0.015, 0.015]
         route = "leaning_bolt" if route == "crowded_bolt" else "leaning_nut"
     if route in ("leaning_bolt", "leaning_nut"):
         spec["parts"][0]["spawn"]["pose"] = "leaning"
