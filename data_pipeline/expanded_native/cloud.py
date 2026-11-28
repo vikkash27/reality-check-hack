@@ -94,6 +94,8 @@ def run_shard(job, prefix, provenance):
         env = dict(
             os.environ, EXPANDED_NATIVE_CODE_REVISION=provenance["code"]["commit"]
         )
+        actual_code = source_identity(Path("/src"), provenance["code"]["commit"])
+        source_matches = actual_code["files_sha256"] == provenance["code"]["files_sha256"]
         smoke = subprocess.run(
             [sys.executable, "-c", SMOKE],
             cwd="/src",
@@ -121,7 +123,9 @@ def run_shard(job, prefix, provenance):
                 command.extend(["--" + option, "/" + option])
         status = "renderer_failed"
         exit_code = smoke.returncode
-        if smoke.returncode == 0:
+        if not source_matches:
+            status, exit_code = "source_snapshot_mismatch", None
+        elif smoke.returncode == 0:
             with (
                 (out / "collector.stdout").open("w") as stdout,
                 (out / "collector.stderr").open("w") as stderr,
@@ -147,6 +151,8 @@ def run_shard(job, prefix, provenance):
             "collector_exit_code": exit_code,
             "command": command,
             "provenance": provenance,
+            "source_snapshot_verified": source_matches,
+            "actual_source_files_sha256": actual_code["files_sha256"],
             "renderer": os.environ["MUJOCO_GL"],
             "renderer_smoke": json.loads(smoke.stdout)
             if smoke.returncode == 0
@@ -326,6 +332,7 @@ def launch_snapshot(args, snapshot, revision):
         scaledown_window=2,
         timeout=args.timeout,
         retries=0,
+        include_source=False,
     )(run_shard)
     with modal.enable_output(), app.run(environment_name="main"):
         provenance["modal_image_id"] = image.object_id

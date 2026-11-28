@@ -1,0 +1,50 @@
+"""Check the independent replay auditor rejects incorrect contact and release evidence."""
+
+import json
+import os
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+
+import numpy as np
+
+from data_pipeline.expanded_native import audit
+from data_pipeline.sim import engine
+
+
+class ReleaseWitnessTest(unittest.TestCase):
+    def test_requires_both_pads_on_the_requested_part_before_opening(self):
+        env = SimpleNamespace(bolt_points=lambda _: {"tip": np.array([0.3, 0.4, 0.1])})
+        seat = SimpleNamespace(xy=[0.3, 0.4], top_z=0.12)
+        args = (env, seat, "bolt")
+        for inside, aperture in [({"washer"}, 1), ({"bolt"}, 0)]:
+            with self.assertRaisesRegex(ValueError, "explicit opening"):
+                audit.release_point(*args, inside, [0] * 6 + [aperture], 12)
+        result = audit.release_point(*args, {"bolt"}, [0] * 6 + [1], 12)
+        self.assertAlmostEqual(result["height_above_fixture_m"], -0.02)
+        self.assertEqual(result["lateral_distance_to_bore_m"], 0.0)
+
+
+PILOT = (
+    Path(__file__).resolve().parents[2]
+    / ".local/expanded-native/v2-ordered-tangent-first"
+)
+
+
+@unittest.skipUnless(
+    (PILOT / "manifest.json").is_file()
+    and os.environ.get("RC_SAFETY_STOP") == "enforce"
+    and os.environ.get("RC_ENGINE_DIR"),
+    "requires native engine and original ordered pilot",
+)
+class OrderedReplayTest(unittest.TestCase):
+    def test_rejects_washer_release_metadata_mismatching_live_dynamics(self):
+        ep = json.loads((PILOT / "report.json").read_text())["episodes"][0]
+        rows = [
+            r
+            for r in json.loads((PILOT / "manifest.json").read_text())["windows"]
+            if r["parent"] == ep["parent"]
+        ]
+        ep["release_geometry"]["washer"]["lateral_distance_to_bore_m"] += 0.001
+        with self.assertRaisesRegex(ValueError, "recorded release geometry mismatch"):
+            audit.audit_episode(engine.load(), PILOT, "ordered", ep, rows)

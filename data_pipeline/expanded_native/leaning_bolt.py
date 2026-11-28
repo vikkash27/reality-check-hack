@@ -62,13 +62,20 @@ class LeaningBoreTeacher(BoreTeacher):
     """Approach from the open side, with the closing pads parallel to the wall."""
 
     require_release_witness = True
-    retained_grasp_phases = ("lift", "orient", "standoff", "align_release", "settle")
+    retained_grasp_phases = (
+        "lift",
+        "orient",
+        "standoff",
+        "align_release",
+        "settle",
+        "raised_align",
+        "raised_refine",
+        "raised_settle",
+    )
 
     def _set_tip_goal(self, above):
-        if self.part.part.part_id != BOLTS[16]:
-            return super()._set_tip_goal(above)
-        # Approach the inner M16 bore diagonally; a radial wrist runs the
-        # elbow into its joint limit while the held bolt turns head-up.
+        # The bore allows any yaw. Approach diagonally to clear the fixture
+        # and keep the elbow inside its range while turning the bolt head-up.
         points = self.env.bolt_points(self.part.name)
         palm, wrist = self._palm_pose()
         axis = wrist.T @ points["axis"]
@@ -95,12 +102,10 @@ class LeaningBoreTeacher(BoreTeacher):
         rotation = np.column_stack([across, np.cross(forward, across), forward])
         grasp = pts["under_head"] + 0.43 * (pts["tip"] - pts["under_head"])
         palm = grasp - (self.pad_offset + 0.020) * forward
-        approach = palm - 0.12 * forward
-        if self.part.part.part_id == BOLTS[16]:
-            # At the near end of the block, a long lateral approach can pass
-            # the right workspace plane. Stage above the grasp instead.
-            approach = palm + 0.125 * UP
-            self.release_height = -0.005
+        # Stage above the grasp to avoid the right workspace plane. Guide
+        # the tip into its bore before opening so the chamfer constrains it.
+        approach = palm + 0.125 * UP
+        self.release_height = -0.005 if self.part.part.part_id == BOLTS[16] else -0.007
         return [
             point_phase("approach", 1, approach, rotation, 0.007),
             point_phase("descend", 1, palm, rotation, 0.002),

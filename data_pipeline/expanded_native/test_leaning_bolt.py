@@ -34,7 +34,7 @@ class LeaningBoltTests(unittest.TestCase):
     )
     def test_matching_bores_complete_with_bilateral_release(self):
         eng = engine.load()
-        for seed in (21860800, 21860810):
+        for seed in (21860800, 21860802, 21860810):
             with self.subTest(seed=seed):
                 _, forks, room = leaning_bolt.plan(seed)
                 with closing(leaning_bolt.environment(eng, seed, forks[0])) as env:
