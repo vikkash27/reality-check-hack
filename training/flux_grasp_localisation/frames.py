@@ -121,10 +121,45 @@ def encode(volume, output):
     }
 
 
+def reuse_coarse(volume, output):
+    """Slice only the two frames of interest after the hybrid cache is published."""
+    import numpy as np
+
+    cache = volume / "runs/act-flux-bolt/encoder-swap01/cache"
+    marker = json.loads((cache / "complete.json").read_bytes())
+    if (
+        marker["base"] != BASE
+        or marker["source"] != DATA
+        or marker["rows"] != {"train": 3942, "validation": 161}
+    ):
+        raise ValueError("Incomplete or unrelated shared cache")
+    maps = {}
+    for parent in sorted((output / "samples").iterdir()):
+        meta = json.loads((parent / "episode.json").read_bytes())
+        name = f"{meta['split']}/{parent.name}.npz"
+        if digest(cache / name) != marker["files"][name]:
+            raise ValueError("Changed cache record")
+        with np.load(cache / name, allow_pickle=False) as sample:
+            if not np.all(sample["seeds"] == meta["seed"]):
+                raise ValueError("Mismatched parent")
+            for t in decision_pair(meta["calls"]):
+                ids = np.flatnonzero(sample["frames"] == t)
+                if len(ids) != 1:
+                    raise ValueError("Mismatched frame")
+                maps[f"{parent.name}_{t}"] = sample["images"][ids[0]].transpose(
+                    0, 2, 3, 1
+                )
+    with (output / "coarse.npz").open("xb") as f:
+        np.savez_compressed(f, **maps)
+    return {"paired_rows": len(maps), "shared_cache": digest(cache / "complete.json")}
+
+
 if __name__ == "__main__":
     import sys
 
     stage, directory = sys.argv[1:]
     root = Path(directory)
-    result = {"collect": collect, "encode": encode}[stage](Path("/volume"), root)
+    result = {"collect": collect, "encode": encode, "coarse": reuse_coarse}[stage](
+        Path("/volume"), root
+    )
     print(json.dumps(result), flush=True)

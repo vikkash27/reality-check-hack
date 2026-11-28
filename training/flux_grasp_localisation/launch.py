@@ -87,7 +87,7 @@ def main(stage, run, source):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
-    cli.add_argument("stage", choices=["collect", "encode"])
+    cli.add_argument("stage", choices=["collect", "encode", "coarse"])
     cli.add_argument("run")
     cli.add_argument("--source", type=Path)
     a = cli.parse_args()

@@ -133,6 +133,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root", type=Path)
     p.add_argument("--workers", type=int, default=3)
+    p.add_argument("--ledger", type=Path, required=True)
     a = p.parse_args()
     import bolt_transport.pose
 
@@ -144,6 +145,13 @@ if __name__ == "__main__":
     ):
         raise ValueError("Use the frozen geometric participant")
     folders = sorted((a.root / "samples").iterdir())
+    folders = [
+        f
+        for f in folders
+        if not json.loads((a.ledger / (f.name + ".json")).read_bytes()).get(
+            "collector_platform"
+        )
+    ]
     with ProcessPoolExecutor(a.workers) as pool:
         rows = [row for pair in pool.map(replay, folders) for row in pair]
-    (a.root / "labels.json").write_text(json.dumps(rows, allow_nan=False))
+    (a.root / "labels-mac.json").write_text(json.dumps(rows, allow_nan=False))
