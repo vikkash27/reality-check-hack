@@ -17,6 +17,7 @@ from data_pipeline.sim.teacher import (
 )
 
 TRAIN = range(21860400, 21860464)
+RECOVERY_EXERCISES = range(21860458, 21860464)
 RESERVED_COMBINATIONS = range(21860600, 21860624)
 HELD_OUT_GOALS = (
     ("nut_m36", "on_edge", "nut_pocket"),
@@ -37,7 +38,9 @@ def plan(seed):
     block = index // len(SPOT_ORDERS)
     nut = (24, 30, 36)[(index + block) % 3]
     bolt = (16, 24, 30)[(index // 3 + block // 2) % 3]
-    washer = (33, 20, 16)[(index // 4 + block) % 3]
+    washer = (
+        33 if seed in RECOVERY_EXERCISES else (33, 20, 16)[(index // 4 + block) % 3]
+    )
     # The first six parents cover all source permutations with approachable starts.
     # Later parents vary requested posture independently of the source permutation.
     bolt_pose = (
@@ -131,8 +134,9 @@ def point_phase(name, grip, point, rot, speed, wait=20):
 class RingTeacher(BoltToTrayTeacher):
     """Pinch a flat ring on opposite sides and centre its measured bore before release."""
 
-    def __init__(self, env, mj, attempt=0):
+    def __init__(self, env, mj, attempt=0, exercise_recovery=False):
         self.attempt = attempt
+        self.exercise_recovery = exercise_recovery
         super().__init__(env, mj)
 
     def _plan(self):
@@ -140,17 +144,19 @@ class RingTeacher(BoltToTrayTeacher):
         self.part = self.env.task.part(goal.part)
         self.seat = self.env.seats[goal.seat]
         start, _ = self.env.part_pose(self.part.name)
-        self.start_z = float(start[2])
         heading = float(math.atan2(start[1], start[0]))
-        if self.attempt:
+        if self.attempt and not self.exercise_recovery:
             heading += math.pi / 3
         rot = frame_from_x([math.cos(heading), math.sin(heading)])
         palm = position(start, self.reach + 0.0005)
+        # In recovery exercises the first closure is intentionally missed.
+        # The actual open-gripper approach and lift stay in the raw journal.
+        close_grip = 1.0 if self.exercise_recovery and not self.attempt else 0.0
         return [
             point_phase("approach", 1, palm + 0.13 * UP, rot, 0.010),
             point_phase("descend", 1, palm, rot, 0.003),
-            Phase("close", 0, wait=24),
-            point_phase("test_lift", 0, palm + 0.065 * UP, rot, 0.003, 14),
+            Phase("close", close_grip, wait=24),
+            point_phase("test_lift", close_grip, palm + 0.065 * UP, rot, 0.003, 14),
             point_phase("lift", 0, palm + 0.18 * UP, rot, 0.006),
             Phase("transfer", 0),
             Phase("align_release", 0),

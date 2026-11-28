@@ -11,6 +11,7 @@ import subprocess
 from collections import Counter
 from contextlib import closing
 from dataclasses import asdict
+from functools import partial
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -341,10 +342,14 @@ def collect_mixed(eng, output, seeds):
             parent = f"{group}-{family}"
             folder = output / "episodes" / parent
             folder.mkdir()
+            recovery_exercise = (
+                seed in mixed.RECOVERY_EXERCISES and family == "washer_tray"
+            )
+            factory = mixed.TEACHER[target]
+            if recovery_exercise:
+                factory = partial(factory, exercise_recovery=True)
             with closing(mixed.environment(eng, seed, fork)) as env:
-                meta, journal = rollout(
-                    eng, env, seed, room, target, mixed.TEACHER[target]
-                )
+                meta, journal = rollout(eng, env, seed, room, target, factory)
             with closing(mixed.environment(eng, seed, fork)) as env:
                 calls, fingerprint = replay(eng, env, seed, room, meta, journal, folder)
             spec = next(p for p in parts if p["id"] == target)
@@ -371,6 +376,7 @@ def collect_mixed(eng, output, seeds):
                 "instruction": instruction,
                 "posture": posture,
                 "planned_posture": spec["spawn"]["pose"],
+                "recovery_exercise": recovery_exercise,
                 "variant": "reacquired" if meta["retry_start"] else "native",
             }
             trajectory = folder / "trajectory.npz"
