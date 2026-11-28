@@ -51,7 +51,9 @@ def smoke(weights: Path) -> bool:
         source = Path(temporary) / "submission"
         stage_sources(ROOT, source)
         result = subprocess.run([sys.executable, "scripts/selftest.py", "--weights", str(weights)],
-                                cwd=source, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+                                cwd=source, text=True, capture_output=True)
+    # The deliberate failed-load probe logs to stderr, sometimes after the stdout verdict.
+    print(result.stderr, end="", file=sys.stderr, flush=True)
     print(result.stdout, end="", flush=True)
     if not is_full_pass(result.returncode, result.stdout):
         print("CHECK FAILED: actual load()/act() must run and the self-test must end with ALL PASS.",
