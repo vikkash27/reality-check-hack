@@ -32,3 +32,19 @@ The Rerun record for the success/failure review is `kit-replay-review.rrd` in th
 ## Release decision
 
 The grey-kit revision is a measured classical challenger. The two-demo FLUX checkpoint stays experimental. Confirm the live team cooldown and the release owner's pins on the portal before acceptance. The leader records the official ID, timestamp and six task scores after a run. Practice scores and the estimated hidden mean required for 80 are separate from official scores.
+
+## Sealed stock-kit transfer
+
+The evaluator froze 11 fresh parent layouts and both participant revisions before running 13 physical cases. Two extra cases changed a goal or paraphrased an instruction within a parent. Seven event geometries served as targets and the other six as distractors. Each sibling stays with its original parent for scoring.
+
+| Authored family | Run 88 | Grey-kit candidate |
+|---|---:|---:|
+| Nut pocket | 0/5 | 4/5 |
+| Bolt insertion | 1/3 | 1/3 |
+| Tray | 0/4 | 0/4 |
+| Ordered placement | 0/1 | 0/1 |
+| All siblings successful, per parent | 1/11 | 3/11 |
+
+Neither participant hit a protective stop or touched a decoy. The challenger grounded the correct M24 and pocket on one matched alternative but misclassified the flat nut's posture and failed to acquire it. These authored episodes use the stock current-pack engine and parts, with anonymous episode/task identifiers at the policy boundary. [Protocol](sealed-kit-protocol.json) · [Results](sealed-kit-summary.json)
+
+A separate development cohort tested M24 and M36 pocket placements from 12 identical starts with M12 nuts and M16 washers as distractors. The candidate placed 8/12 M36 and 0/12 M24. Eight replay-verified M36 trajectories furnished 325 development windows. Keep these out of any independent evaluation of a later fit that consumes them. [Data and failure breakdown](size-training-pilot.json)
