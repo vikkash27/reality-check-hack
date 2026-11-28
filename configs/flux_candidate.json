@@ -1,38 +1,70 @@
 {
-  "status": "DESIGN_HYPOTHESIS_NOT_AN_EXECUTABLE_BFL_TRAINER_CONFIG",
+  "status": "SOURCE_BACKED_ADAPTER_IMPLEMENTED_WEIGHTS_GATED_UNVERIFIED_ON_GPU",
   "owner": "H2",
-  "base_model": "black-forest-labs/flux-3-action-base",
-  "new_embodiment": "ur12e",
+  "source_pins": {
+    "bfl_flux_action_repo": "https://github.com/black-forest-labs/flux-action",
+    "bfl_flux_action_commit": "aea7863",
+    "lerobot_repo": "https://github.com/huggingface/lerobot",
+    "lerobot_version_in_rc_policy_v13": "0.7.0",
+    "lerobot_v0_7_0_commit": "410c095eacc0011d998a73383eb94abed2715af0",
+    "lerobot_so101_doc_commit": "f6c0f192952d0dfe5a48805f9688711294461bff",
+    "flux_base_repo": "black-forest-labs/flux-3-action-base",
+    "flux_base_revision": "d540a6a8034004c43eb81758d2ca6ab645882126",
+    "flux_base_gated": "auto",
+    "flux_base_license": "flux-kommunity-license",
+    "real_dataset_repo": "w3joe/reality-check-dataset",
+    "real_dataset_revision": "39a058fa0a71ab0ae60dbdc14a83bab9e4964551",
+    "rc_policy_image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4"
+  },
+  "new_embodiment": "ur12e_robotiq_2f140",
+  "action_modality": "action_prediction_ur12e",
   "channels": 7,
-  "backend_output": "denormalized event target increments for six joints plus absolute gripper opening",
-  "raw_real_dataset_action": "absolute targets; requires verified conversion before this representation is used",
-  "proposed_parameterization_after_conversion": "absolute (preserve converted command labels); do not double-difference",
+  "joint_names": [
+    "shoulder_pan_joint",
+    "shoulder_lift_joint",
+    "elbow_joint",
+    "wrist_1_joint",
+    "wrist_2_joint",
+    "wrist_3_joint"
+  ],
+  "backend_output": "denormalized event target increments for six joints in radians plus absolute gripper opening in [0, 1]",
+  "raw_real_dataset_action": "DATA-01 verified: action[t,:6] == observation.state[t+1,:6] (achieved next measured joints, NOT captured historical controller targets); 90 episodes / 22410 rows; 14 off-home rollouts; no goal columns",
+  "label_provenance": "real_achieved_proxy_increments (mark as proxy; compare with matched public simulator replay and sim-commanded trajectories)",
+  "gripper_calibration_policy": "identity by default; do not infer physical gripper calibration from real open maxima (~0.8) alone",
+  "parameterization_after_conversion": "absolute (preserve pre-converted event increment labels); upstream joint_delta/delta/joint_relative explicitly rejected to prevent double-differencing",
   "current_views": [
     "wrist",
     "left",
     "right"
   ],
   "goal_views": [
-    "wrist",
-    "left",
-    "right"
+    "goal_wrist",
+    "goal_left",
+    "goal_right"
   ],
-  "goal_training_dependency": "Audit actual real-data schema; confirmed successful final frames or exact simulator paired goals only",
+  "first_operating_baseline_config": "configs/flux_ur12e_baseline.json",
+  "six_view_goal_challenger_config": "configs/flux_ur12e_sixview_goal.json",
+  "goal_training_dependency": "DATA-01 verified real dataset has no goal columns; use goal_mode='none' for first baseline, and six_view_grid only with verified successful final frames or paired simulator goals",
   "control_hz": 20,
   "chunk_size": 16,
-  "normalization": "train-split statistics, separate state/action",
-  "runtime": "rc-policy-v13",
-  "load_paths": "all inference assets under one /weights snapshot",
+  "normalization": "train-split statistics only (training/ur12e_contract.py); separate state/action",
+  "runtime": "rc-policy-v13 (lerobot_flux3 built-in; flux_action supported when installed/vendored)",
+  "attention_and_natten": {
+    "attn_mode": "torch",
+    "natten_backend": "flex-fna"
+  },
+  "load_paths": "all inference assets under one immutable /weights snapshot verified by export_manifest.json",
   "initial_gates": [
-    "real FLUX load and act",
-    "dataset conversion replay",
-    "full-backward memory/throughput pilot",
-    "export and offline reload"
+    "DONE (source/stdlib): offline config validation, foreign-embodiment rejection, no-double-differencing guard, target tracking, atomic snapshot export",
+    "BLOCKED (gated weights + videos): real FLUX load and act in rc-policy-v13 on RTX-PRO-6000",
+    "BLOCKED (gated weights + videos): full-backward memory/throughput pilot on Modal",
+    "BLOCKED (real snapshot): make model-check WEIGHTS=<actual-export> reload verification",
+    "PENDING (sim replay): compare proxy-increment policy against simulator-commanded trajectories and closed-loop rollout"
   ],
   "advanced_candidates": [
-    "recovery demonstrations",
-    "goal-use ablation",
-    "resolution/chunking",
+    "simulator-commanded trajectories and recovery demonstrations",
+    "six-view goal conditioning (configs/flux_ur12e_sixview_goal.json)",
+    "resolution/chunking latency tuning",
     "validated BFL editing",
     "bounded Cosmos comparison",
     "progress critic"

@@ -3,25 +3,66 @@
 **Human owner:** Teammate 2. **Agents:** ML-01, ML-02, ML-03.
 See [roles](../docs/team/ROLES.md).
 
-Implement FLUX.3 Action adaptation, training, resumable checkpoints and complete
-inference exports. Runtime owns the competition wrapper; learning implements
-`policy/backends/flux.py` against `policy/backends/base.py`.
+Implements the offline UR12e FLUX.3 Action backend (`policy/backends/flux.py`),
+action-contract & train-only normalization (`training/ur12e_contract.py`),
+custom-embodiment dataset plug (`training/ur12e_dataset_plug.py`),
+atomic immutable snapshot exporter/verifier (`training/export_snapshot.py`),
+and Modal GPU pilot specification (`training/modal_pilot.py`).
 
-## First deliverables
+## Verified upstream pins
 
-1. Verify the BFL new-embodiment recipe and pinned-image compatibility.
-2. Agree state/action/camera preprocessing with DATA-01. The real dataset stores
-   absolute targets; our backend returns event increments.
-3. Inspect a complete batch: timestamps, gripper convention, source split and
-   actual goal availability.
-4. Run full backward updates using the intended trainable components, optimizer,
-   batch and resolution. Record peak memory and throughput.
-5. Export a checkpoint the separate evaluator reloads entirely by local path.
+| Component | Source | Pin | Notes |
+|---|---|---|---|
+| BFL standalone code | `black-forest-labs/flux-action` | `aea7863` | Apache-2.0, pure Python, custom embodiment dataset plug (`docs/embodiments.md`) |
+| LeRobot in judged image | `huggingface/lerobot` | `v0.7.0` (`410c095eacc0011d998a73383eb94abed2715af0`) | Preinstalled in `rc-policy-v13` with `lerobot.policies.flux3` and `natten==0.21.7` (`flex-fna`) |
+| FLUX.3 Action base weights | `black-forest-labs/flux-3-action-base` | `d540a6a8034004c43eb81758d2ca6ab645882126` | **Gated (`gated=auto`, `flux-kommunity-license`)** — human authorization required |
+| Real dataset (DATA-01) | `w3joe/reality-check-dataset` | `39a058fa0a71ab0ae60dbdc14a83bab9e4964551` | 90 episodes, 22,410 rows; `action[t,:6] == state[t+1,:6]` (achieved next states, proxy increments only); 14 off-home rollouts; no goal columns |
+| Judged runtime image | `ghcr.io/lucasucal/rc-policy:v13` | `sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4` | amd64, `torch==2.14.1`, `transformers==5.22.2`, `lerobot==0.7.0`, `natten==0.21.7` (`flex-fna`), no `flash_attn` |
 
-Record configuration, normalisation, dataset revision and code revision. Write
-exports atomically to unique locations; evaluators consume complete immutable
-snapshots. Keep a continuing baseline and evidence-backed challengers.
+## Shared UR12e action & embodiment invariants
 
-The overnight experiments include recovery data, goals, resolution, chunking
-and a bounded world-model critic after the main path works. No trainer is
-implemented here yet; document real commands as they are exercised.
+1. **No foreign-embodiment substitution:** `FluxBackend` requires
+   `embodiment == "ur12e_robotiq_2f140"`, `action_dim == 7`, `state_dim == 7`,
+   `fps == 20`, `gripper_flip_dims == []`, and canonical competition views.
+   SO-101 (6-dim, `side_by_side`, degrees) and DROID (8-dim, `action_prediction_droid`,
+   flipped gripper) checkpoints are rejected at `load()`.
+2. **No double-differencing:** When training/exporting pre-converted 7-channel event
+   increments (`action_semantics == "event_increments"`), upstream FLUX must use
+   `action_parameterization="absolute"` (`flux_action`) or
+   `action_representation="absolute"` with `use_relative_actions=False` (`lerobot_flux3`).
+   Both `training/ur12e_contract.py` and `policy/backends/flux.py` enforce this gate.
+3. **Proxy provenance & off-home filtering:** Because `w3joe/reality-check-dataset`
+   stores achieved next measured joints rather than historical controller targets,
+   real-data differences are explicitly tagged `real_achieved_proxy_increments`.
+   Off-home rollouts (14 of 90 episodes) are filtered out by default; normalization
+   quantiles are fit on `split == "train"` only.
+4. **No inferred gripper calibration:** Gripper calibration defaults to identity
+   (`scale=1.0, offset=0.0`). Do not rescale by `1/0.8` from open maxima alone
+   without physical/simulator calibration evidence.
+5. **Offline immutable snapshots:** Every snapshot bundles `policy_config.json`,
+   `export_manifest.json` (SHA-256 checksums), `model/`, and `encoders/`
+   (`video_vae.safetensors` + `text_encoder/`) with zero Hub IDs and zero symlinks.
+
+## Commands
+
+```sh
+# Local stdlib checks (includes FLUX backend, snapshot export, and UR12e contract tests)
+make check PYTHON="uv run --python 3.12 python"
+
+# Verify an exported UR12e FLUX snapshot offline
+uv run --python 3.12 python -m training.export_snapshot verify --snapshot /abs/path/to/snapshot
+
+# Check Modal GPU pilot prerequisites and blockers
+uv run --python 3.12 python -m training.modal_pilot --check-only
+
+# Core-owned actual-model contract gate (requires real local FLUX snapshot + torch/lerobot)
+make model-check WEIGHTS=/abs/path/to/snapshot
+```
+
+## Currently unverified (blocked by gated weights & missing video downloads)
+
+- Real FLUX.3 Action weight load, `flex-fna` VAE encoding, and forward/backward
+  peak CPU+GPU memory and latency on RTX-PRO-6000 in `rc-policy-v13`.
+- End-to-end `make model-check` on a real exported UR12e checkpoint.
+- Closed-loop simulator replay comparing `real_achieved_proxy_increments` against
+  simulator-commanded trajectories.

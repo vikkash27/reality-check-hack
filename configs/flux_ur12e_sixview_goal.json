@@ -1,0 +1,68 @@
+{
+  "config_name": "flux_ur12e_sixview_goal",
+  "description": "Challenger configuration for 6-view goal conditioning on UR12e: current (wrist, left, right) + finished-scene goal (goal_wrist, goal_left, goal_right) tiled into a 2x3 grid canvas. Requires verified paired goal frames (simulator renders or verified-success final frames) before training.",
+  "gated_by": [
+    "Baseline 3-view UR12e FLUX rollout established on public evaluation seeds",
+    "Verified paired goal views for every training episode (real dataset v3.0 has no goal feature)"
+  ],
+  "policy_config_template": {
+    "config_version": 1,
+    "backend": "flux",
+    "chunk_size": 16,
+    "purpose": "ur12e_flux3_sixview_goal_policy",
+    "flux": {
+      "schema_version": 1,
+      "runtime": "lerobot_flux3",
+      "embodiment": "ur12e_robotiq_2f140",
+      "action_semantics": "event_increments",
+      "label_provenance": "sim_commanded_increments",
+      "model_subdir": "model",
+      "video_vae_path": "encoders/video_vae.safetensors",
+      "text_encoder_dir": "encoders/text_encoder",
+      "adapter_subdir": null,
+      "camera_layout": "grid",
+      "camera_keys": [
+        "wrist",
+        "left",
+        "right",
+        "goal_wrist",
+        "goal_left",
+        "goal_right"
+      ],
+      "goal_mode": "six_view_grid",
+      "fps": 20,
+      "action_dim": 7,
+      "state_dim": 7,
+      "joint_names": [
+        "shoulder_pan_joint",
+        "shoulder_lift_joint",
+        "elbow_joint",
+        "wrist_1_joint",
+        "wrist_2_joint",
+        "wrist_3_joint"
+      ],
+      "gripper_calibration": {
+        "mode": "identity",
+        "scale": 1.0,
+        "offset": 0.0
+      },
+      "natten_backend": "flex-fna",
+      "attn_mode": "torch",
+      "dtype": "bfloat16",
+      "device": "auto",
+      "prepare_inference": false,
+      "compile_dit": false,
+      "offload_text_encoder": false,
+      "sampler": {
+        "name": "cosmos_unipc",
+        "num_inference_steps": 4,
+        "sampler_shift": 5.0,
+        "guidance_scale": 4.0,
+        "guidance_scale_action": 1.0,
+        "inference_seed": 0
+      },
+      "verify_checksums": true,
+      "verify_image_hw": true
+    }
+  }
+}

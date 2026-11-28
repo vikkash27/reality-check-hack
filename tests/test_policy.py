@@ -190,9 +190,9 @@ class PolicyTests(unittest.TestCase):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 TeamPolicy().load()
 
-    def test_flux_is_an_explicit_unimplemented_gate(self):
+    def test_flux_without_snapshot_config_fails_clearly(self):
         self.config(backend="flux")
-        with self.assertRaisesRegex(NotImplementedError, "FLUX backend is not implemented"):
+        with self.assertRaisesRegex(ValueError, "requires a 'flux' configuration object"):
             TeamPolicy().load()
 
     def test_failed_reload_cannot_use_previous_backend(self):
