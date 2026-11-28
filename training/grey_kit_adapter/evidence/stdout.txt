@@ -1,0 +1,32 @@
+Native FLUX loaded 42.525974465000004
+Head and offline comparisons saved 89.94612271300001
+Rollout classical 861408 True 102.61213140412883
+Rollout flux31 861408 True 100.77766999316952
+Rollout flux2 861408 True 100.35331732996556
+Rollout classical 861500 True 75.66570884747848
+Rollout flux31 861500 True 75.38571821785756
+Rollout flux2 861500 True 75.55581241212053
+Rollout classical 861403 False 3.881337110013645
+Rollout flux31 861403 False 3.882255584824727
+Rollout flux2 861403 False 3.8215437252019466
+
+[1/4] manifest.json
+PASS manifest.json is valid (model link is supplied in the dashboard; weights not downloaded)
+
+[2/4] your entry point (training.grey_kit_adapter.model:GreyKitPolicy)
+PASS entry point resolved by rc_runtime.loader (path appended last, shadow checks, Policy resolved)
+PASS load() in 35.4 s, act() in 17183 ms on a step-0 observation: valid action_chunk (6 actions)
+
+[3/4] example servers in examples/
+
+[4/4] SDK server HTTP contract
+PASS /healthz 200 {} immediately (after 15 ms, pre-weights)
+PASS /readyz not-ready before load, contract v0, schema_version 3, capabilities
+PASS /readyz flips ready after load() completes
+PASS /act echoes episode_id/step verbatim (body + X-RC-* headers) + action
+PASS malformed /act (missing step) -> 400 with readable message
+PASS /act rejects schema v2 and incomplete goal views
+PASS a failed load() stays not-ready and exposes only a bounded error
+
+10 passed · 0 skipped · 0 notes
+ALL PASS

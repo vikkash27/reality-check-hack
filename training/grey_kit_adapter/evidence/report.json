@@ -1,0 +1,2653 @@
+{
+  "recipe": {
+    "base": "d540a6a8034004c43eb81758d2ca6ab645882126",
+    "upstream": "aea7863fbbbda1e282fa7bde2054e290bf09b3f8",
+    "head_sha256": "8aa7e4e2a93d521e588fb8ead257ba01bcfc3eb48c5053d342e7362639060e92",
+    "dataset": "f895910e0de4ddba823f44e386f54636f150f8990271e810f84712f3b2a8a197",
+    "panel_sha256": "5426d2382e0839925659af0c5ff893765d323d0f9968a3d3d7d108f8f404ee21"
+  },
+  "training": {
+    "flux2": {
+      "loss": [
+        0.9855783581733704,
+        1.7344242451144964e-06
+      ],
+      "first_gradient_norms": {
+        "down.weight": 3.0527241230010986,
+        "down.bias": 0.48047226667404175,
+        "up.weight": 0.9552926421165466,
+        "up.bias": 1.0252814292907715
+      },
+      "change_norms": {
+        "down.weight": 1.6121387481689453,
+        "down.bias": 0.38980862498283386,
+        "up.weight": 0.6568682789802551,
+        "up.bias": 0.2629823684692383
+      },
+      "parents": [
+        "bolt_and_nut_to_fixture:861502",
+        "bolt_to_tray:861400"
+      ],
+      "windows": 8,
+      "trainable": 2294,
+      "fit_metrics": {
+        "macro": {
+          "mae": 2.321279316674918e-05,
+          "moving_mae": 2.321279316674918e-05,
+          "moving_cos": 0.9999983906745911
+        },
+        "per_parent": {
+          "bolt_and_nut_to_fixture:861502": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 1.6689560652594082e-05,
+            "moving_mae": 1.6689560652594082e-05,
+            "moving_cos": 0.9999980330467224
+          },
+          "bolt_to_tray:861400": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 2.9736025680904277e-05,
+            "moving_mae": 2.9736025680904277e-05,
+            "moving_cos": 0.9999987483024597
+          }
+        }
+      }
+    },
+    "state2": {
+      "loss": [
+        0.5813319683074951,
+        0.02274625189602375
+      ],
+      "first_gradient_norms": {
+        "down.weight": 0.6627140045166016,
+        "down.bias": 0.411899596452713,
+        "up.weight": 0.9354032278060913,
+        "up.bias": 0.9173865914344788
+      },
+      "change_norms": {
+        "down.weight": 1.8773447275161743,
+        "down.bias": 0.3521265685558319,
+        "up.weight": 0.8422563672065735,
+        "up.bias": 0.23513391613960266
+      },
+      "parents": [
+        "bolt_and_nut_to_fixture:861502",
+        "bolt_to_tray:861400"
+      ],
+      "windows": 8,
+      "trainable": 246,
+      "fit_metrics": {
+        "macro": {
+          "mae": 0.002432210952974856,
+          "moving_mae": 0.002432210952974856,
+          "moving_cos": 0.9796874225139618
+        },
+        "per_parent": {
+          "bolt_and_nut_to_fixture:861502": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.0022060542833060026,
+            "moving_mae": 0.0022060542833060026,
+            "moving_cos": 0.9729124903678894
+          },
+          "bolt_to_tray:861400": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.002658367622643709,
+            "moving_mae": 0.002658367622643709,
+            "moving_cos": 0.9864623546600342
+          }
+        }
+      }
+    },
+    "flux10": {
+      "loss": [
+        0.6643492579460144,
+        0.0002846413990482688
+      ],
+      "first_gradient_norms": {
+        "down.weight": 1.8059414625167847,
+        "down.bias": 0.3182752728462219,
+        "up.weight": 0.574003279209137,
+        "up.bias": 0.6783720254898071
+      },
+      "change_norms": {
+        "down.weight": 1.798243761062622,
+        "down.bias": 0.38541585206985474,
+        "up.weight": 0.5557569265365601,
+        "up.bias": 0.2375148981809616
+      },
+      "parents": [
+        "bolt_and_nut_to_fixture:861502",
+        "bolt_to_tray:861400",
+        "lab_nut_sort:861602",
+        "lab_ordered_fixture:861701",
+        "bolt_and_nut_to_fixture:861504",
+        "bolt_to_tray:861404",
+        "lab_nut_sort:861603",
+        "lab_ordered_fixture:861703",
+        "bolt_and_nut_to_fixture:861505",
+        "bolt_to_tray:861405"
+      ],
+      "windows": 35,
+      "trainable": 2294,
+      "fit_metrics": {
+        "macro": {
+          "mae": 0.00047253321681637315,
+          "moving_mae": 0.00047253321681637315,
+          "moving_cos": 0.999643862247467
+        },
+        "per_parent": {
+          "bolt_and_nut_to_fixture:861502": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.00018518217257224023,
+            "moving_mae": 0.00018518217257224023,
+            "moving_cos": 0.9998520612716675
+          },
+          "bolt_and_nut_to_fixture:861504": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.0004552655154839158,
+            "moving_mae": 0.0004552655154839158,
+            "moving_cos": 0.998968243598938
+          },
+          "bolt_and_nut_to_fixture:861505": {
+            "windows": 3,
+            "moving": 3,
+            "mae": 0.0006265109986998141,
+            "moving_mae": 0.0006265109986998141,
+            "moving_cos": 0.9998112320899963
+          },
+          "bolt_to_tray:861400": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.00024611398112028837,
+            "moving_mae": 0.00024611398112028837,
+            "moving_cos": 0.9998947381973267
+          },
+          "bolt_to_tray:861404": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.0005364968674257398,
+            "moving_mae": 0.0005364968674257398,
+            "moving_cos": 0.9988147020339966
+          },
+          "bolt_to_tray:861405": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.0002747213584370911,
+            "moving_mae": 0.0002747213584370911,
+            "moving_cos": 0.999771773815155
+          },
+          "lab_nut_sort:861602": {
+            "windows": 3,
+            "moving": 3,
+            "mae": 0.0007341226446442306,
+            "moving_mae": 0.0007341226446442306,
+            "moving_cos": 0.9995872378349304
+          },
+          "lab_nut_sort:861603": {
+            "windows": 3,
+            "moving": 3,
+            "mae": 0.000518192769959569,
+            "moving_mae": 0.000518192769959569,
+            "moving_cos": 0.9999151825904846
+          },
+          "lab_ordered_fixture:861701": {
+            "windows": 3,
+            "moving": 3,
+            "mae": 0.0005190785159356892,
+            "moving_mae": 0.0005190785159356892,
+            "moving_cos": 0.999937117099762
+          },
+          "lab_ordered_fixture:861703": {
+            "windows": 3,
+            "moving": 3,
+            "mae": 0.0006296473438851535,
+            "moving_mae": 0.0006296473438851535,
+            "moving_cos": 0.9998863339424133
+          }
+        }
+      }
+    },
+    "state10": {
+      "loss": [
+        0.6202683448791504,
+        0.0438169464468956
+      ],
+      "first_gradient_norms": {
+        "down.weight": 0.5519787669181824,
+        "down.bias": 0.2631995379924774,
+        "up.weight": 0.832747757434845,
+        "up.bias": 0.7326055765151978
+      },
+      "change_norms": {
+        "down.weight": 1.6537457704544067,
+        "down.bias": 0.3573715388774872,
+        "up.weight": 0.9293333888053894,
+        "up.bias": 0.21890832483768463
+      },
+      "parents": [
+        "bolt_and_nut_to_fixture:861502",
+        "bolt_to_tray:861400",
+        "lab_nut_sort:861602",
+        "lab_ordered_fixture:861701",
+        "bolt_and_nut_to_fixture:861504",
+        "bolt_to_tray:861404",
+        "lab_nut_sort:861603",
+        "lab_ordered_fixture:861703",
+        "bolt_and_nut_to_fixture:861505",
+        "bolt_to_tray:861405"
+      ],
+      "windows": 35,
+      "trainable": 246,
+      "fit_metrics": {
+        "macro": {
+          "mae": 0.002850594383198768,
+          "moving_mae": 0.002850594383198768,
+          "moving_cos": 0.9342424392700195
+        },
+        "per_parent": {
+          "bolt_and_nut_to_fixture:861502": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.0047997888177633286,
+            "moving_mae": 0.0047997888177633286,
+            "moving_cos": 0.7443460822105408
+          },
+          "bolt_and_nut_to_fixture:861504": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.0035969449672847986,
+            "moving_mae": 0.0035969449672847986,
+            "moving_cos": 0.8601115942001343
+          },
+          "bolt_and_nut_to_fixture:861505": {
+            "windows": 3,
+            "moving": 3,
+            "mae": 0.0019574537873268127,
+            "moving_mae": 0.0019574537873268127,
+            "moving_cos": 0.9938411712646484
+          },
+          "bolt_to_tray:861400": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.004138302989304066,
+            "moving_mae": 0.004138302989304066,
+            "moving_cos": 0.9157483577728271
+          },
+          "bolt_to_tray:861404": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.00379163702018559,
+            "moving_mae": 0.00379163702018559,
+            "moving_cos": 0.8769797086715698
+          },
+          "bolt_to_tray:861405": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.002412457950413227,
+            "moving_mae": 0.002412457950413227,
+            "moving_cos": 0.982022225856781
+          },
+          "lab_nut_sort:861602": {
+            "windows": 3,
+            "moving": 3,
+            "mae": 0.0020039877854287624,
+            "moving_mae": 0.0020039877854287624,
+            "moving_cos": 0.9946267008781433
+          },
+          "lab_nut_sort:861603": {
+            "windows": 3,
+            "moving": 3,
+            "mae": 0.002008206909522414,
+            "moving_mae": 0.002008206909522414,
+            "moving_cos": 0.9892639517784119
+          },
+          "lab_ordered_fixture:861701": {
+            "windows": 3,
+            "moving": 3,
+            "mae": 0.0017922125989571214,
+            "moving_mae": 0.0017922125989571214,
+            "moving_cos": 0.9943446516990662
+          },
+          "lab_ordered_fixture:861703": {
+            "windows": 3,
+            "moving": 3,
+            "mae": 0.0020049510058015585,
+            "moving_mae": 0.0020049510058015585,
+            "moving_cos": 0.9911399483680725
+          }
+        }
+      }
+    },
+    "flux31": {
+      "loss": [
+        0.6984249949455261,
+        0.0022290428169071674
+      ],
+      "first_gradient_norms": {
+        "down.weight": 1.4239455461502075,
+        "down.bias": 0.2620769739151001,
+        "up.weight": 0.5351664423942566,
+        "up.bias": 0.6159159541130066
+      },
+      "change_norms": {
+        "down.weight": 2.356821298599243,
+        "down.bias": 0.3966518044471741,
+        "up.weight": 0.7901272773742676,
+        "up.bias": 0.2688720226287842
+      },
+      "parents": [
+        "bolt_and_nut_to_fixture:861502",
+        "bolt_to_tray:861400",
+        "lab_nut_sort:861602",
+        "lab_ordered_fixture:861701",
+        "bolt_and_nut_to_fixture:861504",
+        "bolt_to_tray:861404",
+        "lab_nut_sort:861603",
+        "lab_ordered_fixture:861703",
+        "bolt_and_nut_to_fixture:861505",
+        "bolt_to_tray:861405",
+        "lab_nut_sort:861604",
+        "lab_ordered_fixture:861708",
+        "bolt_and_nut_to_fixture:861506",
+        "bolt_to_tray:861406",
+        "lab_nut_sort:861605",
+        "lab_ordered_fixture:861709",
+        "bolt_and_nut_to_fixture:861507",
+        "bolt_to_tray:861410",
+        "bolt_and_nut_to_fixture:861508",
+        "bolt_to_tray:861411",
+        "bolt_and_nut_to_fixture:861509",
+        "bolt_to_tray:861412",
+        "bolt_and_nut_to_fixture:861510",
+        "bolt_to_tray:861413",
+        "bolt_and_nut_to_fixture:861511",
+        "bolt_to_tray:861416",
+        "bolt_and_nut_to_fixture:861512",
+        "bolt_to_tray:861418",
+        "bolt_and_nut_to_fixture:861514",
+        "bolt_and_nut_to_fixture:861517",
+        "bolt_and_nut_to_fixture:861519"
+      ],
+      "windows": 112,
+      "trainable": 2294,
+      "fit_metrics": {
+        "macro": {
+          "mae": 0.000964388893466563,
+          "moving_mae": 0.000964388893466563,
+          "moving_cos": 0.9976186829228555
+        },
+        "per_parent": {
+          "bolt_and_nut_to_fixture:861502": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.0011129484046250582,
+            "moving_mae": 0.0011129484046250582,
+            "moving_cos": 0.9935295581817627
+          },
+          "bolt_and_nut_to_fixture:861504": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.0010916186729446054,
+            "moving_mae": 0.0010916186729446054,
+            "moving_cos": 0.9954541921615601
+          },
+          "bolt_and_nut_to_fixture:861505": {
+            "windows": 3,
+            "moving": 3,
+            "mae": 0.0010545682162046432,
+            "moving_mae": 0.0010545682162046432,
+            "moving_cos": 0.9982011318206787
+          },
+          "bolt_and_nut_to_fixture:861506": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.0008705970831215382,
+            "moving_mae": 0.0008705970831215382,
+            "moving_cos": 0.997320294380188
+          },
+          "bolt_and_nut_to_fixture:861507": {
+            "windows": 3,
+            "moving": 3,
+            "mae": 0.0008908233139663935,
+            "moving_mae": 0.0008908233139663935,
+            "moving_cos": 0.9987800717353821
+          },
+          "bolt_and_nut_to_fixture:861508": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.000821487745270133,
+            "moving_mae": 0.000821487745270133,
+            "moving_cos": 0.9965959787368774
+          },
+          "bolt_and_nut_to_fixture:861509": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.0011768797412514687,
+            "moving_mae": 0.0011768797412514687,
+            "moving_cos": 0.9955235719680786
+          },
+          "bolt_and_nut_to_fixture:861510": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.0007288678898476064,
+            "moving_mae": 0.0007288678898476064,
+            "moving_cos": 0.9984815716743469
+          },
+          "bolt_and_nut_to_fixture:861511": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.0006724550039507449,
+            "moving_mae": 0.0006724550039507449,
+            "moving_cos": 0.9983758330345154
+          },
+          "bolt_and_nut_to_fixture:861512": {
+            "windows": 3,
+            "moving": 3,
+            "mae": 0.0010349891381338239,
+            "moving_mae": 0.0010349891381338239,
+            "moving_cos": 0.9985564351081848
+          },
+          "bolt_and_nut_to_fixture:861514": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.0008126281900331378,
+            "moving_mae": 0.0008126281900331378,
+            "moving_cos": 0.997012197971344
+          },
+          "bolt_and_nut_to_fixture:861517": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.0011969874612987041,
+            "moving_mae": 0.0011969874612987041,
+            "moving_cos": 0.9965484738349915
+          },
+          "bolt_and_nut_to_fixture:861519": {
+            "windows": 3,
+            "moving": 3,
+            "mae": 0.0009650798165239394,
+            "moving_mae": 0.0009650798165239394,
+            "moving_cos": 0.9985067248344421
+          },
+          "bolt_to_tray:861400": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.0011229622177779675,
+            "moving_mae": 0.0011229622177779675,
+            "moving_cos": 0.9972119331359863
+          },
+          "bolt_to_tray:861404": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.0012057116255164146,
+            "moving_mae": 0.0012057116255164146,
+            "moving_cos": 0.9959757328033447
+          },
+          "bolt_to_tray:861405": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.0010661259293556213,
+            "moving_mae": 0.0010661259293556213,
+            "moving_cos": 0.9975207448005676
+          },
+          "bolt_to_tray:861406": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.0009583673672750592,
+            "moving_mae": 0.0009583673672750592,
+            "moving_cos": 0.9982437491416931
+          },
+          "bolt_to_tray:861410": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.0012880379799753428,
+            "moving_mae": 0.0012880379799753428,
+            "moving_cos": 0.996525228023529
+          },
+          "bolt_to_tray:861411": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.0012471668887883425,
+            "moving_mae": 0.0012471668887883425,
+            "moving_cos": 0.9972831010818481
+          },
+          "bolt_to_tray:861412": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.0011978487018495798,
+            "moving_mae": 0.0011978487018495798,
+            "moving_cos": 0.9950798749923706
+          },
+          "bolt_to_tray:861413": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.0005493644857779145,
+            "moving_mae": 0.0005493644857779145,
+            "moving_cos": 0.999477207660675
+          },
+          "bolt_to_tray:861416": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.00128563295584172,
+            "moving_mae": 0.00128563295584172,
+            "moving_cos": 0.9978898763656616
+          },
+          "bolt_to_tray:861418": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.0006165149970911443,
+            "moving_mae": 0.0006165149970911443,
+            "moving_cos": 0.9991670846939087
+          },
+          "lab_nut_sort:861602": {
+            "windows": 3,
+            "moving": 3,
+            "mae": 0.000811947975307703,
+            "moving_mae": 0.000811947975307703,
+            "moving_cos": 0.9992372393608093
+          },
+          "lab_nut_sort:861603": {
+            "windows": 3,
+            "moving": 3,
+            "mae": 0.0008765282109379768,
+            "moving_mae": 0.0008765282109379768,
+            "moving_cos": 0.9976897835731506
+          },
+          "lab_nut_sort:861604": {
+            "windows": 3,
+            "moving": 3,
+            "mae": 0.0006332811899483204,
+            "moving_mae": 0.0006332811899483204,
+            "moving_cos": 0.9996705651283264
+          },
+          "lab_nut_sort:861605": {
+            "windows": 3,
+            "moving": 3,
+            "mae": 0.0009729292360134423,
+            "moving_mae": 0.0009729292360134423,
+            "moving_cos": 0.9984962344169617
+          },
+          "lab_ordered_fixture:861701": {
+            "windows": 3,
+            "moving": 3,
+            "mae": 0.000826675386633724,
+            "moving_mae": 0.000826675386633724,
+            "moving_cos": 0.9993054866790771
+          },
+          "lab_ordered_fixture:861703": {
+            "windows": 3,
+            "moving": 3,
+            "mae": 0.0008774327579885721,
+            "moving_mae": 0.0008774327579885721,
+            "moving_cos": 0.9982022643089294
+          },
+          "lab_ordered_fixture:861708": {
+            "windows": 3,
+            "moving": 3,
+            "mae": 0.001096143969334662,
+            "moving_mae": 0.001096143969334662,
+            "moving_cos": 0.9975578188896179
+          },
+          "lab_ordered_fixture:861709": {
+            "windows": 3,
+            "moving": 3,
+            "mae": 0.000833453144878149,
+            "moving_mae": 0.000833453144878149,
+            "moving_cos": 0.9987592101097107
+          }
+        }
+      }
+    },
+    "state31": {
+      "loss": [
+        0.6169953346252441,
+        0.05493033304810524
+      ],
+      "first_gradient_norms": {
+        "down.weight": 0.5423852801322937,
+        "down.bias": 0.24641644954681396,
+        "up.weight": 0.821446418762207,
+        "up.bias": 0.692830502986908
+      },
+      "change_norms": {
+        "down.weight": 1.9184858798980713,
+        "down.bias": 0.3434760868549347,
+        "up.weight": 0.9435365796089172,
+        "up.bias": 0.2076820582151413
+      },
+      "parents": [
+        "bolt_and_nut_to_fixture:861502",
+        "bolt_to_tray:861400",
+        "lab_nut_sort:861602",
+        "lab_ordered_fixture:861701",
+        "bolt_and_nut_to_fixture:861504",
+        "bolt_to_tray:861404",
+        "lab_nut_sort:861603",
+        "lab_ordered_fixture:861703",
+        "bolt_and_nut_to_fixture:861505",
+        "bolt_to_tray:861405",
+        "lab_nut_sort:861604",
+        "lab_ordered_fixture:861708",
+        "bolt_and_nut_to_fixture:861506",
+        "bolt_to_tray:861406",
+        "lab_nut_sort:861605",
+        "lab_ordered_fixture:861709",
+        "bolt_and_nut_to_fixture:861507",
+        "bolt_to_tray:861410",
+        "bolt_and_nut_to_fixture:861508",
+        "bolt_to_tray:861411",
+        "bolt_and_nut_to_fixture:861509",
+        "bolt_to_tray:861412",
+        "bolt_and_nut_to_fixture:861510",
+        "bolt_to_tray:861413",
+        "bolt_and_nut_to_fixture:861511",
+        "bolt_to_tray:861416",
+        "bolt_and_nut_to_fixture:861512",
+        "bolt_to_tray:861418",
+        "bolt_and_nut_to_fixture:861514",
+        "bolt_and_nut_to_fixture:861517",
+        "bolt_and_nut_to_fixture:861519"
+      ],
+      "windows": 112,
+      "trainable": 246,
+      "fit_metrics": {
+        "macro": {
+          "mae": 0.0032779888715595007,
+          "moving_mae": 0.0032779888715595007,
+          "moving_cos": 0.9212774230587867
+        },
+        "per_parent": {
+          "bolt_and_nut_to_fixture:861502": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.0047769732773303986,
+            "moving_mae": 0.0047769732773303986,
+            "moving_cos": 0.7729029655456543
+          },
+          "bolt_and_nut_to_fixture:861504": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.0037799240089952946,
+            "moving_mae": 0.0037799240089952946,
+            "moving_cos": 0.8428139090538025
+          },
+          "bolt_and_nut_to_fixture:861505": {
+            "windows": 3,
+            "moving": 3,
+            "mae": 0.0023167242761701345,
+            "moving_mae": 0.0023167242761701345,
+            "moving_cos": 0.9878574013710022
+          },
+          "bolt_and_nut_to_fixture:861506": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.0036116917617619038,
+            "moving_mae": 0.0036116917617619038,
+            "moving_cos": 0.8756241798400879
+          },
+          "bolt_and_nut_to_fixture:861507": {
+            "windows": 3,
+            "moving": 3,
+            "mae": 0.0020197804551571608,
+            "moving_mae": 0.0020197804551571608,
+            "moving_cos": 0.9910469055175781
+          },
+          "bolt_and_nut_to_fixture:861508": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.004007086623460054,
+            "moving_mae": 0.004007086623460054,
+            "moving_cos": 0.8578003644943237
+          },
+          "bolt_and_nut_to_fixture:861509": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.0042710015550255775,
+            "moving_mae": 0.0042710015550255775,
+            "moving_cos": 0.821681797504425
+          },
+          "bolt_and_nut_to_fixture:861510": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.003760247491300106,
+            "moving_mae": 0.003760247491300106,
+            "moving_cos": 0.8457287549972534
+          },
+          "bolt_and_nut_to_fixture:861511": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.003662160597741604,
+            "moving_mae": 0.003662160597741604,
+            "moving_cos": 0.8489147424697876
+          },
+          "bolt_and_nut_to_fixture:861512": {
+            "windows": 3,
+            "moving": 3,
+            "mae": 0.0021647000685334206,
+            "moving_mae": 0.0021647000685334206,
+            "moving_cos": 0.9893851280212402
+          },
+          "bolt_and_nut_to_fixture:861514": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.003771269926801324,
+            "moving_mae": 0.003771269926801324,
+            "moving_cos": 0.8480157256126404
+          },
+          "bolt_and_nut_to_fixture:861517": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.0042213802225887775,
+            "moving_mae": 0.0042213802225887775,
+            "moving_cos": 0.8145162463188171
+          },
+          "bolt_and_nut_to_fixture:861519": {
+            "windows": 3,
+            "moving": 3,
+            "mae": 0.0021958297584205866,
+            "moving_mae": 0.0021958297584205866,
+            "moving_cos": 0.9877839088439941
+          },
+          "bolt_to_tray:861400": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.004416989162564278,
+            "moving_mae": 0.004416989162564278,
+            "moving_cos": 0.9312431812286377
+          },
+          "bolt_to_tray:861404": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.003778272308409214,
+            "moving_mae": 0.003778272308409214,
+            "moving_cos": 0.8605467677116394
+          },
+          "bolt_to_tray:861405": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.002605563262477517,
+            "moving_mae": 0.002605563262477517,
+            "moving_cos": 0.9831759929656982
+          },
+          "bolt_to_tray:861406": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.003760943189263344,
+            "moving_mae": 0.003760943189263344,
+            "moving_cos": 0.8496585488319397
+          },
+          "bolt_to_tray:861410": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.0042120302096009254,
+            "moving_mae": 0.0042120302096009254,
+            "moving_cos": 0.9017844796180725
+          },
+          "bolt_to_tray:861411": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.0035013717133551836,
+            "moving_mae": 0.0035013717133551836,
+            "moving_cos": 0.9763503670692444
+          },
+          "bolt_to_tray:861412": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.005794638767838478,
+            "moving_mae": 0.005794638767838478,
+            "moving_cos": 0.9074833393096924
+          },
+          "bolt_to_tray:861413": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.0033614039421081543,
+            "moving_mae": 0.0033614039421081543,
+            "moving_cos": 0.9779795408248901
+          },
+          "bolt_to_tray:861416": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.0040526012890040874,
+            "moving_mae": 0.0040526012890040874,
+            "moving_cos": 0.9001065492630005
+          },
+          "bolt_to_tray:861418": {
+            "windows": 4,
+            "moving": 4,
+            "mae": 0.003485880559310317,
+            "moving_mae": 0.003485880559310317,
+            "moving_cos": 0.88475501537323
+          },
+          "lab_nut_sort:861602": {
+            "windows": 3,
+            "moving": 3,
+            "mae": 0.002351905917748809,
+            "moving_mae": 0.002351905917748809,
+            "moving_cos": 0.9884867668151855
+          },
+          "lab_nut_sort:861603": {
+            "windows": 3,
+            "moving": 3,
+            "mae": 0.0022701320704072714,
+            "moving_mae": 0.0022701320704072714,
+            "moving_cos": 0.9856870174407959
+          },
+          "lab_nut_sort:861604": {
+            "windows": 3,
+            "moving": 3,
+            "mae": 0.0022549706045538187,
+            "moving_mae": 0.0022549706045538187,
+            "moving_cos": 0.9894341826438904
+          },
+          "lab_nut_sort:861605": {
+            "windows": 3,
+            "moving": 3,
+            "mae": 0.0024301486555486917,
+            "moving_mae": 0.0024301486555486917,
+            "moving_cos": 0.9869930744171143
+          },
+          "lab_ordered_fixture:861701": {
+            "windows": 3,
+            "moving": 3,
+            "mae": 0.0020460840314626694,
+            "moving_mae": 0.0020460840314626694,
+            "moving_cos": 0.990776538848877
+          },
+          "lab_ordered_fixture:861703": {
+            "windows": 3,
+            "moving": 3,
+            "mae": 0.002338770776987076,
+            "moving_mae": 0.002338770776987076,
+            "moving_cos": 0.9852868914604187
+          },
+          "lab_ordered_fixture:861708": {
+            "windows": 3,
+            "moving": 3,
+            "mae": 0.002193064196035266,
+            "moving_mae": 0.002193064196035266,
+            "moving_cos": 0.9881787300109863
+          },
+          "lab_ordered_fixture:861709": {
+            "windows": 3,
+            "moving": 3,
+            "mae": 0.0022041143383830786,
+            "moving_mae": 0.0022041143383830786,
+            "moving_cos": 0.987601101398468
+          }
+        }
+      }
+    }
+  },
+  "offline": {
+    "flux2": {
+      "macro": {
+        "mae": 0.012135368073359132,
+        "moving_mae": 0.012135368073359132,
+        "moving_cos": 0.2520684401194255
+      },
+      "per_parent": {
+        "bolt_and_nut_to_fixture:861500": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.004397177137434483,
+          "moving_mae": 0.004397177137434483,
+          "moving_cos": 0.8803240060806274
+        },
+        "bolt_and_nut_to_fixture:861503": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.011788767762482166,
+          "moving_mae": 0.011788767762482166,
+          "moving_cos": -0.550635576248169
+        },
+        "bolt_and_nut_to_fixture:861513": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.010934797115623951,
+          "moving_mae": 0.010934797115623951,
+          "moving_cos": -0.534442663192749
+        },
+        "bolt_and_nut_to_fixture:861515": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.00963656883686781,
+          "moving_mae": 0.00963656883686781,
+          "moving_cos": 0.5063531994819641
+        },
+        "bolt_and_nut_to_fixture:861516": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.01328022126108408,
+          "moving_mae": 0.01328022126108408,
+          "moving_cos": -0.34725338220596313
+        },
+        "bolt_to_tray:861403": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.014845217578113079,
+          "moving_mae": 0.014845217578113079,
+          "moving_cos": 0.4358683228492737
+        },
+        "bolt_to_tray:861408": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.016626471653580666,
+          "moving_mae": 0.016626471653580666,
+          "moving_cos": 0.17864271998405457
+        },
+        "bolt_to_tray:861409": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.014261022210121155,
+          "moving_mae": 0.014261022210121155,
+          "moving_cos": 0.41501736640930176
+        },
+        "bolt_to_tray:861415": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.013557781465351582,
+          "moving_mae": 0.013557781465351582,
+          "moving_cos": 0.532202959060669
+        },
+        "lab_nut_sort:861601": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.012484930455684662,
+          "moving_mae": 0.012484930455684662,
+          "moving_cos": 0.3927973806858063
+        },
+        "lab_nut_sort:861606": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.01113788690418005,
+          "moving_mae": 0.01113788690418005,
+          "moving_cos": 0.5401176810264587
+        },
+        "lab_nut_sort:861608": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.0126735744997859,
+          "moving_mae": 0.0126735744997859,
+          "moving_cos": 0.575829267501831
+        }
+      }
+    },
+    "flux2_shuffled": {
+      "macro": {
+        "mae": 0.011663872360562285,
+        "moving_mae": 0.011663872360562285,
+        "moving_cos": 0.27511171748240787
+      },
+      "per_parent": {
+        "bolt_and_nut_to_fixture:861500": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.010287569835782051,
+          "moving_mae": 0.010287569835782051,
+          "moving_cos": -0.13111624121665955
+        },
+        "bolt_and_nut_to_fixture:861503": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.01194447185844183,
+          "moving_mae": 0.01194447185844183,
+          "moving_cos": -0.5230827331542969
+        },
+        "bolt_and_nut_to_fixture:861513": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.012070110067725182,
+          "moving_mae": 0.012070110067725182,
+          "moving_cos": -0.5494375824928284
+        },
+        "bolt_and_nut_to_fixture:861515": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.010164881125092506,
+          "moving_mae": 0.010164881125092506,
+          "moving_cos": 0.5789161324501038
+        },
+        "bolt_and_nut_to_fixture:861516": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.009100704453885555,
+          "moving_mae": 0.009100704453885555,
+          "moving_cos": 0.6033604145050049
+        },
+        "bolt_to_tray:861403": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.014072012156248093,
+          "moving_mae": 0.014072012156248093,
+          "moving_cos": 0.375580757856369
+        },
+        "bolt_to_tray:861408": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.01398479100316763,
+          "moving_mae": 0.01398479100316763,
+          "moving_cos": 0.4383520483970642
+        },
+        "bolt_to_tray:861409": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.015331041999161243,
+          "moving_mae": 0.015331041999161243,
+          "moving_cos": 0.25353172421455383
+        },
+        "bolt_to_tray:861415": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.00946723110973835,
+          "moving_mae": 0.00946723110973835,
+          "moving_cos": 0.787968635559082
+        },
+        "lab_nut_sort:861601": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.012266366742551327,
+          "moving_mae": 0.012266366742551327,
+          "moving_cos": 0.3543646037578583
+        },
+        "lab_nut_sort:861606": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.011036518029868603,
+          "moving_mae": 0.011036518029868603,
+          "moving_cos": 0.49487367272377014
+        },
+        "lab_nut_sort:861608": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.010240769945085049,
+          "moving_mae": 0.010240769945085049,
+          "moving_cos": 0.6180291771888733
+        }
+      },
+      "mean_abs_output_change_rad": 0.008509630337357521
+    },
+    "state2": {
+      "macro": {
+        "mae": 0.011499394371639937,
+        "moving_mae": 0.011499394371639937,
+        "moving_cos": 0.41687677924831706
+      },
+      "per_parent": {
+        "bolt_and_nut_to_fixture:861500": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.0021398961544036865,
+          "moving_mae": 0.0021398961544036865,
+          "moving_cos": 0.9745055437088013
+        },
+        "bolt_and_nut_to_fixture:861503": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.015655584633350372,
+          "moving_mae": 0.015655584633350372,
+          "moving_cos": -0.14188367128372192
+        },
+        "bolt_and_nut_to_fixture:861513": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.015862436965107918,
+          "moving_mae": 0.015862436965107918,
+          "moving_cos": -0.1435614973306656
+        },
+        "bolt_and_nut_to_fixture:861515": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.01348711084574461,
+          "moving_mae": 0.01348711084574461,
+          "moving_cos": 0.30490612983703613
+        },
+        "bolt_and_nut_to_fixture:861516": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.002295035170391202,
+          "moving_mae": 0.002295035170391202,
+          "moving_cos": 0.9734476208686829
+        },
+        "bolt_to_tray:861403": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.011070434004068375,
+          "moving_mae": 0.011070434004068375,
+          "moving_cos": 0.5487928986549377
+        },
+        "bolt_to_tray:861408": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.013421636074781418,
+          "moving_mae": 0.013421636074781418,
+          "moving_cos": 0.5405238270759583
+        },
+        "bolt_to_tray:861409": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.013895129784941673,
+          "moving_mae": 0.013895129784941673,
+          "moving_cos": 0.4024098217487335
+        },
+        "bolt_to_tray:861415": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.010106914676725864,
+          "moving_mae": 0.010106914676725864,
+          "moving_cos": 0.6393481492996216
+        },
+        "lab_nut_sort:861601": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.013200830668210983,
+          "moving_mae": 0.013200830668210983,
+          "moving_cos": 0.3258001506328583
+        },
+        "lab_nut_sort:861606": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.013794449158012867,
+          "moving_mae": 0.013794449158012867,
+          "moving_cos": 0.264631986618042
+        },
+        "lab_nut_sort:861608": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.013063274323940277,
+          "moving_mae": 0.013063274323940277,
+          "moving_cos": 0.3136003911495209
+        }
+      }
+    },
+    "flux10": {
+      "macro": {
+        "mae": 0.007900064966330925,
+        "moving_mae": 0.007900064966330925,
+        "moving_cos": 0.6676606436570486
+      },
+      "per_parent": {
+        "bolt_and_nut_to_fixture:861500": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.009299271740019321,
+          "moving_mae": 0.009299271740019321,
+          "moving_cos": 0.5160658359527588
+        },
+        "bolt_and_nut_to_fixture:861503": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.007297160569578409,
+          "moving_mae": 0.007297160569578409,
+          "moving_cos": 0.7422951459884644
+        },
+        "bolt_and_nut_to_fixture:861513": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.009626413695514202,
+          "moving_mae": 0.009626413695514202,
+          "moving_cos": 0.3482617139816284
+        },
+        "bolt_and_nut_to_fixture:861515": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.006290127988904715,
+          "moving_mae": 0.006290127988904715,
+          "moving_cos": 0.7417033314704895
+        },
+        "bolt_and_nut_to_fixture:861516": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.01062348298728466,
+          "moving_mae": 0.01062348298728466,
+          "moving_cos": -0.1702326536178589
+        },
+        "bolt_to_tray:861403": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.007456018589437008,
+          "moving_mae": 0.007456018589437008,
+          "moving_cos": 0.8867741823196411
+        },
+        "bolt_to_tray:861408": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.011097686365246773,
+          "moving_mae": 0.011097686365246773,
+          "moving_cos": 0.7082226872444153
+        },
+        "bolt_to_tray:861409": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.006760125048458576,
+          "moving_mae": 0.006760125048458576,
+          "moving_cos": 0.9145516157150269
+        },
+        "bolt_to_tray:861415": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.0077439057640731335,
+          "moving_mae": 0.0077439057640731335,
+          "moving_cos": 0.7961205244064331
+        },
+        "lab_nut_sort:861601": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.006847952958196402,
+          "moving_mae": 0.006847952958196402,
+          "moving_cos": 0.8537211418151855
+        },
+        "lab_nut_sort:861606": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.003574984148144722,
+          "moving_mae": 0.003574984148144722,
+          "moving_cos": 0.9611088633537292
+        },
+        "lab_nut_sort:861608": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.008183649741113186,
+          "moving_mae": 0.008183649741113186,
+          "moving_cos": 0.7133353352546692
+        }
+      }
+    },
+    "flux10_shuffled": {
+      "macro": {
+        "mae": 0.007973226951435208,
+        "moving_mae": 0.007973226951435208,
+        "moving_cos": 0.4726948142051697
+      },
+      "per_parent": {
+        "bolt_and_nut_to_fixture:861500": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.010359280742704868,
+          "moving_mae": 0.010359280742704868,
+          "moving_cos": -0.34909313917160034
+        },
+        "bolt_and_nut_to_fixture:861503": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.009316323325037956,
+          "moving_mae": 0.009316323325037956,
+          "moving_cos": -0.1349623054265976
+        },
+        "bolt_and_nut_to_fixture:861513": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.011937939561903477,
+          "moving_mae": 0.011937939561903477,
+          "moving_cos": -0.535938024520874
+        },
+        "bolt_and_nut_to_fixture:861515": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.008055959828197956,
+          "moving_mae": 0.008055959828197956,
+          "moving_cos": 0.7114120125770569
+        },
+        "bolt_and_nut_to_fixture:861516": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.010364150628447533,
+          "moving_mae": 0.010364150628447533,
+          "moving_cos": 0.06395755708217621
+        },
+        "bolt_to_tray:861403": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.004339279606938362,
+          "moving_mae": 0.004339279606938362,
+          "moving_cos": 0.9564135074615479
+        },
+        "bolt_to_tray:861408": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.011324436403810978,
+          "moving_mae": 0.011324436403810978,
+          "moving_cos": 0.6209384202957153
+        },
+        "bolt_to_tray:861409": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.005202069412916899,
+          "moving_mae": 0.005202069412916899,
+          "moving_cos": 0.911696195602417
+        },
+        "bolt_to_tray:861415": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.0071744155138731,
+          "moving_mae": 0.0071744155138731,
+          "moving_cos": 0.848305344581604
+        },
+        "lab_nut_sort:861601": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.004859717097133398,
+          "moving_mae": 0.004859717097133398,
+          "moving_cos": 0.9180342555046082
+        },
+        "lab_nut_sort:861606": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.005460138898342848,
+          "moving_mae": 0.005460138898342848,
+          "moving_cos": 0.8697581887245178
+        },
+        "lab_nut_sort:861608": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.007285012397915125,
+          "moving_mae": 0.007285012397915125,
+          "moving_cos": 0.7918157577514648
+        }
+      },
+      "mean_abs_output_change_rad": 0.007762925233691931
+    },
+    "state10": {
+      "macro": {
+        "mae": 0.0035845702417039624,
+        "moving_mae": 0.0035845702417039624,
+        "moving_cos": 0.9142348567644755
+      },
+      "per_parent": {
+        "bolt_and_nut_to_fixture:861500": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.00474866246804595,
+          "moving_mae": 0.00474866246804595,
+          "moving_cos": 0.7481829524040222
+        },
+        "bolt_and_nut_to_fixture:861503": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.0034628533758223057,
+          "moving_mae": 0.0034628533758223057,
+          "moving_cos": 0.8965301513671875
+        },
+        "bolt_and_nut_to_fixture:861513": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.004072458483278751,
+          "moving_mae": 0.004072458483278751,
+          "moving_cos": 0.8741581439971924
+        },
+        "bolt_and_nut_to_fixture:861515": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.001958107575774193,
+          "moving_mae": 0.001958107575774193,
+          "moving_cos": 0.9947397708892822
+        },
+        "bolt_and_nut_to_fixture:861516": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.004796930123120546,
+          "moving_mae": 0.004796930123120546,
+          "moving_cos": 0.7518690824508667
+        },
+        "bolt_to_tray:861403": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.0033343194518238306,
+          "moving_mae": 0.0033343194518238306,
+          "moving_cos": 0.977725088596344
+        },
+        "bolt_to_tray:861408": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.008439820259809494,
+          "moving_mae": 0.008439820259809494,
+          "moving_cos": 0.7875638604164124
+        },
+        "bolt_to_tray:861409": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.0036539281718432903,
+          "moving_mae": 0.0036539281718432903,
+          "moving_cos": 0.9744758605957031
+        },
+        "bolt_to_tray:861415": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.0027138558216392994,
+          "moving_mae": 0.0027138558216392994,
+          "moving_cos": 0.985704243183136
+        },
+        "lab_nut_sort:861601": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.0018212454160675406,
+          "moving_mae": 0.0018212454160675406,
+          "moving_cos": 0.9954871535301208
+        },
+        "lab_nut_sort:861606": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.0020802754443138838,
+          "moving_mae": 0.0020802754443138838,
+          "moving_cos": 0.9925129413604736
+        },
+        "lab_nut_sort:861608": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.0019323863089084625,
+          "moving_mae": 0.0019323863089084625,
+          "moving_cos": 0.9918690323829651
+        }
+      }
+    },
+    "flux31": {
+      "macro": {
+        "mae": 0.006820044693692277,
+        "moving_mae": 0.006820044693692277,
+        "moving_cos": 0.693135085205237
+      },
+      "per_parent": {
+        "bolt_and_nut_to_fixture:861500": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.00901816412806511,
+          "moving_mae": 0.00901816412806511,
+          "moving_cos": 0.3273630738258362
+        },
+        "bolt_and_nut_to_fixture:861503": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.004256589338183403,
+          "moving_mae": 0.004256589338183403,
+          "moving_cos": 0.9068975448608398
+        },
+        "bolt_and_nut_to_fixture:861513": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.007584366016089916,
+          "moving_mae": 0.007584366016089916,
+          "moving_cos": 0.6609945893287659
+        },
+        "bolt_and_nut_to_fixture:861515": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.0031831234227865934,
+          "moving_mae": 0.0031831234227865934,
+          "moving_cos": 0.9629308581352234
+        },
+        "bolt_and_nut_to_fixture:861516": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.010801047086715698,
+          "moving_mae": 0.010801047086715698,
+          "moving_cos": -0.266990602016449
+        },
+        "bolt_to_tray:861403": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.00485433591529727,
+          "moving_mae": 0.00485433591529727,
+          "moving_cos": 0.9470387697219849
+        },
+        "bolt_to_tray:861408": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.008859187364578247,
+          "moving_mae": 0.008859187364578247,
+          "moving_cos": 0.831015944480896
+        },
+        "bolt_to_tray:861409": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.0074987709522247314,
+          "moving_mae": 0.0074987709522247314,
+          "moving_cos": 0.8215762376785278
+        },
+        "bolt_to_tray:861415": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.007978755980730057,
+          "moving_mae": 0.007978755980730057,
+          "moving_cos": 0.7953447699546814
+        },
+        "lab_nut_sort:861601": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.004997085779905319,
+          "moving_mae": 0.004997085779905319,
+          "moving_cos": 0.9201350212097168
+        },
+        "lab_nut_sort:861606": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.004845737013965845,
+          "moving_mae": 0.004845737013965845,
+          "moving_cos": 0.9310822486877441
+        },
+        "lab_nut_sort:861608": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.007963373325765133,
+          "moving_mae": 0.007963373325765133,
+          "moving_cos": 0.4802325665950775
+        }
+      }
+    },
+    "flux31_shuffled": {
+      "macro": {
+        "mae": 0.007823268747112403,
+        "moving_mae": 0.007823268747112403,
+        "moving_cos": 0.5707908508678278
+      },
+      "per_parent": {
+        "bolt_and_nut_to_fixture:861500": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.009451635181903839,
+          "moving_mae": 0.009451635181903839,
+          "moving_cos": -0.134478360414505
+        },
+        "bolt_and_nut_to_fixture:861503": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.007594285532832146,
+          "moving_mae": 0.007594285532832146,
+          "moving_cos": 0.5844420194625854
+        },
+        "bolt_and_nut_to_fixture:861513": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.00965222530066967,
+          "moving_mae": 0.00965222530066967,
+          "moving_cos": -0.09983068704605103
+        },
+        "bolt_and_nut_to_fixture:861515": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.0059333727695047855,
+          "moving_mae": 0.0059333727695047855,
+          "moving_cos": 0.9565499424934387
+        },
+        "bolt_and_nut_to_fixture:861516": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.008129246532917023,
+          "moving_mae": 0.008129246532917023,
+          "moving_cos": -0.02403239905834198
+        },
+        "bolt_to_tray:861403": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.007363093551248312,
+          "moving_mae": 0.007363093551248312,
+          "moving_cos": 0.8642513751983643
+        },
+        "bolt_to_tray:861408": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.012019725516438484,
+          "moving_mae": 0.012019725516438484,
+          "moving_cos": 0.5769920349121094
+        },
+        "bolt_to_tray:861409": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.004989391192793846,
+          "moving_mae": 0.004989391192793846,
+          "moving_cos": 0.9235273599624634
+        },
+        "bolt_to_tray:861415": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.009098082780838013,
+          "moving_mae": 0.009098082780838013,
+          "moving_cos": 0.7246497273445129
+        },
+        "lab_nut_sort:861601": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.0038875567261129618,
+          "moving_mae": 0.0038875567261129618,
+          "moving_cos": 0.9395206570625305
+        },
+        "lab_nut_sort:861606": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.007690876722335815,
+          "moving_mae": 0.007690876722335815,
+          "moving_cos": 0.7653074860572815
+        },
+        "lab_nut_sort:861608": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.008069733157753944,
+          "moving_mae": 0.008069733157753944,
+          "moving_cos": 0.7725910544395447
+        }
+      },
+      "mean_abs_output_change_rad": 0.006573896389454603
+    },
+    "state31": {
+      "macro": {
+        "mae": 0.003650320189384123,
+        "moving_mae": 0.003650320189384123,
+        "moving_cos": 0.9123193174600601
+      },
+      "per_parent": {
+        "bolt_and_nut_to_fixture:861500": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.004706361331045628,
+          "moving_mae": 0.004706361331045628,
+          "moving_cos": 0.7767080664634705
+        },
+        "bolt_and_nut_to_fixture:861503": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.003416148480027914,
+          "moving_mae": 0.003416148480027914,
+          "moving_cos": 0.8813115358352661
+        },
+        "bolt_and_nut_to_fixture:861513": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.003941494505852461,
+          "moving_mae": 0.003941494505852461,
+          "moving_cos": 0.8605335354804993
+        },
+        "bolt_and_nut_to_fixture:861515": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.002317287027835846,
+          "moving_mae": 0.002317287027835846,
+          "moving_cos": 0.9887434840202332
+        },
+        "bolt_and_nut_to_fixture:861516": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.004777653142809868,
+          "moving_mae": 0.004777653142809868,
+          "moving_cos": 0.7788852453231812
+        },
+        "bolt_to_tray:861403": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.003100467612966895,
+          "moving_mae": 0.003100467612966895,
+          "moving_cos": 0.9774297475814819
+        },
+        "bolt_to_tray:861408": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.008256221190094948,
+          "moving_mae": 0.008256221190094948,
+          "moving_cos": 0.7609889507293701
+        },
+        "bolt_to_tray:861409": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.0037197060883045197,
+          "moving_mae": 0.0037197060883045197,
+          "moving_cos": 0.9715738892555237
+        },
+        "bolt_to_tray:861415": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.0028227553702890873,
+          "moving_mae": 0.0028227553702890873,
+          "moving_cos": 0.9867966175079346
+        },
+        "lab_nut_sort:861601": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.00217596092261374,
+          "moving_mae": 0.00217596092261374,
+          "moving_cos": 0.9902341961860657
+        },
+        "lab_nut_sort:861606": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.002416935982182622,
+          "moving_mae": 0.002416935982182622,
+          "moving_cos": 0.9859578013420105
+        },
+        "lab_nut_sort:861608": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.002152850618585944,
+          "moving_mae": 0.002152850618585944,
+          "moving_cos": 0.9886687397956848
+        }
+      }
+    },
+    "hold": {
+      "macro": {
+        "mae": 0.011849681536356607,
+        "moving_mae": 0.011849681536356607,
+        "moving_cos": 0.0
+      },
+      "per_parent": {
+        "bolt_and_nut_to_fixture:861500": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.00864551030099392,
+          "moving_mae": 0.00864551030099392,
+          "moving_cos": 0.0
+        },
+        "bolt_and_nut_to_fixture:861503": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.009143462404608727,
+          "moving_mae": 0.009143462404608727,
+          "moving_cos": 0.0
+        },
+        "bolt_and_nut_to_fixture:861513": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.008860895410180092,
+          "moving_mae": 0.008860895410180092,
+          "moving_cos": 0.0
+        },
+        "bolt_and_nut_to_fixture:861515": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.01200401782989502,
+          "moving_mae": 0.01200401782989502,
+          "moving_cos": 0.0
+        },
+        "bolt_and_nut_to_fixture:861516": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.008652795106172562,
+          "moving_mae": 0.008652795106172562,
+          "moving_cos": 0.0
+        },
+        "bolt_to_tray:861403": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.014915715903043747,
+          "moving_mae": 0.014915715903043747,
+          "moving_cos": 0.0
+        },
+        "bolt_to_tray:861408": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.015844382345676422,
+          "moving_mae": 0.015844382345676422,
+          "moving_cos": 0.0
+        },
+        "bolt_to_tray:861409": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.015449323691427708,
+          "moving_mae": 0.015449323691427708,
+          "moving_cos": 0.0
+        },
+        "bolt_to_tray:861415": {
+          "windows": 4,
+          "moving": 4,
+          "mae": 0.01379330549389124,
+          "moving_mae": 0.01379330549389124,
+          "moving_cos": 0.0
+        },
+        "lab_nut_sort:861601": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.011793229728937149,
+          "moving_mae": 0.011793229728937149,
+          "moving_cos": 0.0
+        },
+        "lab_nut_sort:861606": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.011965181678533554,
+          "moving_mae": 0.011965181678533554,
+          "moving_cos": 0.0
+        },
+        "lab_nut_sort:861608": {
+          "windows": 3,
+          "moving": 3,
+          "mae": 0.011128358542919159,
+          "moving_mae": 0.011128358542919159,
+          "moving_cos": 0.0
+        }
+      }
+    }
+  },
+  "rows": [
+    [
+      "bolt_and_nut_to_fixture:861500",
+      0,
+      "validation"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861500",
+      6,
+      "validation"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861500",
+      12,
+      "validation"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861500",
+      18,
+      "validation"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861502",
+      0,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861502",
+      6,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861502",
+      12,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861502",
+      18,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861503",
+      0,
+      "validation"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861503",
+      6,
+      "validation"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861503",
+      12,
+      "validation"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861503",
+      18,
+      "validation"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861504",
+      0,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861504",
+      6,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861504",
+      12,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861504",
+      18,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861505",
+      0,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861505",
+      8,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861505",
+      16,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861506",
+      0,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861506",
+      6,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861506",
+      12,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861506",
+      18,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861507",
+      0,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861507",
+      8,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861507",
+      16,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861508",
+      0,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861508",
+      6,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861508",
+      12,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861508",
+      18,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861509",
+      0,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861509",
+      6,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861509",
+      12,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861509",
+      18,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861510",
+      0,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861510",
+      6,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861510",
+      12,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861510",
+      18,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861511",
+      0,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861511",
+      6,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861511",
+      12,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861511",
+      18,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861512",
+      0,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861512",
+      8,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861512",
+      16,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861513",
+      0,
+      "validation"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861513",
+      6,
+      "validation"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861513",
+      12,
+      "validation"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861513",
+      18,
+      "validation"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861514",
+      0,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861514",
+      6,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861514",
+      12,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861514",
+      18,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861515",
+      0,
+      "validation"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861515",
+      8,
+      "validation"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861515",
+      16,
+      "validation"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861516",
+      0,
+      "validation"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861516",
+      6,
+      "validation"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861516",
+      12,
+      "validation"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861516",
+      18,
+      "validation"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861517",
+      0,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861517",
+      6,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861517",
+      12,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861517",
+      18,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861519",
+      0,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861519",
+      8,
+      "train"
+    ],
+    [
+      "bolt_and_nut_to_fixture:861519",
+      16,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861400",
+      0,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861400",
+      6,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861400",
+      12,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861400",
+      18,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861403",
+      0,
+      "validation"
+    ],
+    [
+      "bolt_to_tray:861403",
+      6,
+      "validation"
+    ],
+    [
+      "bolt_to_tray:861403",
+      12,
+      "validation"
+    ],
+    [
+      "bolt_to_tray:861403",
+      18,
+      "validation"
+    ],
+    [
+      "bolt_to_tray:861404",
+      0,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861404",
+      6,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861404",
+      12,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861404",
+      18,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861405",
+      0,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861405",
+      6,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861405",
+      12,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861405",
+      18,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861406",
+      0,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861406",
+      6,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861406",
+      12,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861406",
+      18,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861408",
+      0,
+      "validation"
+    ],
+    [
+      "bolt_to_tray:861408",
+      6,
+      "validation"
+    ],
+    [
+      "bolt_to_tray:861408",
+      12,
+      "validation"
+    ],
+    [
+      "bolt_to_tray:861408",
+      18,
+      "validation"
+    ],
+    [
+      "bolt_to_tray:861409",
+      0,
+      "validation"
+    ],
+    [
+      "bolt_to_tray:861409",
+      6,
+      "validation"
+    ],
+    [
+      "bolt_to_tray:861409",
+      12,
+      "validation"
+    ],
+    [
+      "bolt_to_tray:861409",
+      18,
+      "validation"
+    ],
+    [
+      "bolt_to_tray:861410",
+      0,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861410",
+      6,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861410",
+      12,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861410",
+      18,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861411",
+      0,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861411",
+      6,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861411",
+      12,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861411",
+      18,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861412",
+      0,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861412",
+      6,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861412",
+      12,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861412",
+      18,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861413",
+      0,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861413",
+      6,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861413",
+      12,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861413",
+      18,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861415",
+      0,
+      "validation"
+    ],
+    [
+      "bolt_to_tray:861415",
+      6,
+      "validation"
+    ],
+    [
+      "bolt_to_tray:861415",
+      12,
+      "validation"
+    ],
+    [
+      "bolt_to_tray:861415",
+      18,
+      "validation"
+    ],
+    [
+      "bolt_to_tray:861416",
+      0,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861416",
+      6,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861416",
+      12,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861416",
+      18,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861418",
+      0,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861418",
+      6,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861418",
+      12,
+      "train"
+    ],
+    [
+      "bolt_to_tray:861418",
+      18,
+      "train"
+    ],
+    [
+      "lab_nut_sort:861601",
+      0,
+      "validation"
+    ],
+    [
+      "lab_nut_sort:861601",
+      8,
+      "validation"
+    ],
+    [
+      "lab_nut_sort:861601",
+      16,
+      "validation"
+    ],
+    [
+      "lab_nut_sort:861602",
+      0,
+      "train"
+    ],
+    [
+      "lab_nut_sort:861602",
+      8,
+      "train"
+    ],
+    [
+      "lab_nut_sort:861602",
+      16,
+      "train"
+    ],
+    [
+      "lab_nut_sort:861603",
+      0,
+      "train"
+    ],
+    [
+      "lab_nut_sort:861603",
+      8,
+      "train"
+    ],
+    [
+      "lab_nut_sort:861603",
+      16,
+      "train"
+    ],
+    [
+      "lab_nut_sort:861604",
+      0,
+      "train"
+    ],
+    [
+      "lab_nut_sort:861604",
+      8,
+      "train"
+    ],
+    [
+      "lab_nut_sort:861604",
+      16,
+      "train"
+    ],
+    [
+      "lab_nut_sort:861605",
+      0,
+      "train"
+    ],
+    [
+      "lab_nut_sort:861605",
+      8,
+      "train"
+    ],
+    [
+      "lab_nut_sort:861605",
+      16,
+      "train"
+    ],
+    [
+      "lab_nut_sort:861606",
+      0,
+      "validation"
+    ],
+    [
+      "lab_nut_sort:861606",
+      8,
+      "validation"
+    ],
+    [
+      "lab_nut_sort:861606",
+      16,
+      "validation"
+    ],
+    [
+      "lab_nut_sort:861608",
+      0,
+      "validation"
+    ],
+    [
+      "lab_nut_sort:861608",
+      8,
+      "validation"
+    ],
+    [
+      "lab_nut_sort:861608",
+      16,
+      "validation"
+    ],
+    [
+      "lab_ordered_fixture:861701",
+      0,
+      "train"
+    ],
+    [
+      "lab_ordered_fixture:861701",
+      8,
+      "train"
+    ],
+    [
+      "lab_ordered_fixture:861701",
+      16,
+      "train"
+    ],
+    [
+      "lab_ordered_fixture:861703",
+      0,
+      "train"
+    ],
+    [
+      "lab_ordered_fixture:861703",
+      8,
+      "train"
+    ],
+    [
+      "lab_ordered_fixture:861703",
+      16,
+      "train"
+    ],
+    [
+      "lab_ordered_fixture:861708",
+      0,
+      "train"
+    ],
+    [
+      "lab_ordered_fixture:861708",
+      8,
+      "train"
+    ],
+    [
+      "lab_ordered_fixture:861708",
+      16,
+      "train"
+    ],
+    [
+      "lab_ordered_fixture:861709",
+      0,
+      "train"
+    ],
+    [
+      "lab_ordered_fixture:861709",
+      8,
+      "train"
+    ],
+    [
+      "lab_ordered_fixture:861709",
+      16,
+      "train"
+    ]
+  ],
+  "shuffle_donors": [
+    "bolt_and_nut_to_fixture:861503",
+    "bolt_and_nut_to_fixture:861503",
+    "bolt_and_nut_to_fixture:861503",
+    "bolt_and_nut_to_fixture:861503",
+    "bolt_and_nut_to_fixture:861513",
+    "bolt_and_nut_to_fixture:861513",
+    "bolt_and_nut_to_fixture:861513",
+    "bolt_and_nut_to_fixture:861513",
+    "bolt_and_nut_to_fixture:861515",
+    "bolt_and_nut_to_fixture:861515",
+    "bolt_and_nut_to_fixture:861515",
+    "bolt_and_nut_to_fixture:861515",
+    "bolt_and_nut_to_fixture:861516",
+    "bolt_and_nut_to_fixture:861516",
+    "bolt_and_nut_to_fixture:861516",
+    "bolt_to_tray:861403",
+    "bolt_to_tray:861403",
+    "bolt_to_tray:861403",
+    "bolt_to_tray:861403",
+    "bolt_to_tray:861408",
+    "bolt_to_tray:861408",
+    "bolt_to_tray:861408",
+    "bolt_to_tray:861408",
+    "bolt_to_tray:861409",
+    "bolt_to_tray:861409",
+    "bolt_to_tray:861409",
+    "bolt_to_tray:861409",
+    "bolt_to_tray:861415",
+    "bolt_to_tray:861415",
+    "bolt_to_tray:861415",
+    "bolt_to_tray:861415",
+    "lab_nut_sort:861601",
+    "lab_nut_sort:861601",
+    "lab_nut_sort:861601",
+    "lab_nut_sort:861601",
+    "lab_nut_sort:861606",
+    "lab_nut_sort:861606",
+    "lab_nut_sort:861606",
+    "lab_nut_sort:861608",
+    "lab_nut_sort:861608",
+    "lab_nut_sort:861608",
+    "bolt_and_nut_to_fixture:861500",
+    "bolt_and_nut_to_fixture:861500",
+    "bolt_and_nut_to_fixture:861500"
+  ],
+  "native_load_s": 42.525974465000004,
+  "feature_s": 47.082307312,
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "peak_cuda_bytes": 25929863680,
+  "trainable_native_parameters": 0
+}
