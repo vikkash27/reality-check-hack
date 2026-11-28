@@ -25,24 +25,26 @@ class PairedRolloutTests(unittest.TestCase):
             if route == "reset":
                 return {"episode_id": "a", "observation": obs, "step": 0, "done": False,
                         "simulator_state": {"target": state.copy()}}
-            self.assertEqual(body["action"]["values"][0], .05)
-            self.assertEqual(body["action"]["gripper"], 1.)
-            state[0] += .05
-            step = body["step"] + 1
+            self.assertEqual(body["action"]["actions"][0]["values"][0], .05)
+            self.assertEqual(body["action"]["actions"][1]["gripper"], 1.)
+            applied = min(2, 3-body["step"])
+            state[0] += .05 * applied
+            step = body["step"] + applied
             return {"episode_id": "a", "observation": dict(obs, step=step), "step": step,
-                    "simulator_state": {"target": state.copy()}, "info": {"applied": 1, "state_hash": str(step),
+                    "simulator_state": {"target": state.copy()}, "info": {"applied": applied, "state_hash": str(step),
+                    "substep_hashes": list(range(step-applied, step)),
                     "speed_scaled": {}}, "success": False, "quality": 0., "score": 0., "doneness": 0., "done": step == 3}
         def predict(observation):
             predicted.append(observation["step"])
-            return [[.2, 0., 0., 0., 0., 0., 1.3]]
+            return [[.2, 0., 0., 0., 0., 0., 1.3]] * 2
         with tempfile.TemporaryDirectory() as temp:
             result = rollout(request, predict, lambda: None, 0, 3, "x", Path(temp))
             rows = [json.loads(r) for r in (Path(temp) / "x.jsonl").read_text().splitlines()]
-            self.assertEqual(predicted, [0, 0, 1, 2])
-            self.assertEqual(len(rows), 3)
-            self.assertAlmostEqual(rows[2]["applied"][0], .05)
+            self.assertEqual(predicted, [0, 0, 2])
+            self.assertEqual(len(rows), 2)
+            self.assertAlmostEqual(rows[1]["net_target_change_rad"][0], .05)
             self.assertEqual(result["command_wrapper_clips_by_channel"], {0: 3, 6: 3})
-            self.assertEqual(result["prediction_calls"], 3)
+            self.assertEqual(result["prediction_calls"], 2)
 
 
 if __name__ == "__main__":

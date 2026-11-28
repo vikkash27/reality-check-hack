@@ -108,7 +108,7 @@ if __name__ == "__main__":
     p.add_argument("--fit-run")
     p.add_argument("--fit-source", type=Path)
     p.add_argument("--upstream", type=Path)
-    p.add_argument("--steps", type=int, default=256, choices=range(1, 257), metavar="1..256")
+    p.add_argument("--steps", type=int, default=1200, choices=[*range(1, 257), 1200], metavar="1..256|1200")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--output", required=True, type=Path)
     launch(p.parse_args())

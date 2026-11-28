@@ -2,6 +2,7 @@
 from collections import Counter
 from contextlib import ExitStack
 import base64
+import gc
 import hashlib
 import io
 import json
@@ -60,32 +61,31 @@ def rollout(request, predict, reset_policy, seed, max_steps, variant, output):
             t = payload["step"]
             started = time.monotonic()
             rows = predict(payload["observation"])
-            if len(rows) != 1:
-                raise ValueError("This evaluation expects the fitted one-step horizon")
             clips = []
-            action = format_actions(rows, max_actions=1, on_clip=lambda _, c, a, b: clips.append(c))
+            action = format_actions(rows, max_actions=16, on_clip=lambda i, c, a, b: clips.append((i, c)))
             timings.append(time.monotonic() - started)
-            clip_counts.update(clips)
             prev_target = payload["simulator_state"]["target"]
             payload = request("step", {"action": action, "step": t, "episode_id": payload["episode_id"]})
-            if payload["step"] != t + 1 or payload["info"]["applied"] != 1:
+            applied = payload["info"]["applied"]
+            if not 1 <= applied <= len(rows) or payload["step"] != t + applied:
                 raise ValueError("Wrong simulator action alignment")
+            clip_counts.update(c for i, c in clips if i < applied)
             target = payload["simulator_state"]["target"]
             engine_clamps.update(payload["info"]["speed_scaled"])
-            entry = {"step": t, "raw": rows[0], "command": action,
-                     "applied": [*[b - a for a, b in zip(prev_target, target, strict=True)], action["gripper"]],
-                     "state_hash": payload["info"]["state_hash"], "score": payload["score"],
+            entry = {"step": t, "raw_predictions": rows, "command": action, "applied_steps": applied,
+                     "net_target_change_rad": [b - a for a, b in zip(prev_target, target, strict=True)],
+                     "substep_hashes": payload["info"]["substep_hashes"], "score": payload["score"],
                      "doneness": payload["doneness"], "prediction_s": timings[-1]}
             palm = payload["observation"]["proprio"]["ee_pos"]
             max_palm_travel = max(max_palm_travel, math.dist(palm, start_palm))
             max_doneness = max(max_doneness, payload["doneness"])
             stream.write(json.dumps(entry, allow_nan=False) + "\n")
-            if payload["step"] % 64 == 0:
+            if payload["step"] % 256 == 0:
                 print(f"{variant}: {payload['step']} steps, score {payload['score']:.3f}", flush=True)
     ordered = sorted(timings)
     return {"variant": variant, "task": TASK, "seed": seed, "step_cap": max_steps, "success": payload["success"],
             "score": payload["score"], "doneness": payload["doneness"], "quality": payload["quality"],
-            "end_reason": "success" if payload["success"] else "development_step_cap",
+            "end_reason": "success" if payload["success"] else "step_limit",
             "max_palm_displacement_m": max_palm_travel, "max_doneness": max_doneness,
             "steps": payload["step"], "initial_observation_sha256": before, "state_hash": payload["info"]["state_hash"],
             "prediction_calls": len(timings), "prediction_seconds_total": sum(timings),
@@ -115,26 +115,25 @@ def main(fit_run, seed, steps, name):
         process = service(stack, "paired_engine", [sys.executable, "-m", "rc_engine", "--tasks", TASK],
                           {**os.environ, "PYTHONPATH": ENGINE_PATH})
         wait_ready(8090, process)
-        # Instantiate the exact initial head, then replace only its fitted parameters in place.
-        policy = load_policy(base, fit_dir, trained=False)
-        def predict(obs):
-            with torch.inference_mode():
-                prediction = policy.predict_action_chunk(make_observation(obs))
-            return prediction.detach().float().cpu().tolist()[0]
         for variant in ("initial", "fitted"):
-            if variant == "fitted":
-                from safetensors.torch import load_file
-                from training.flux_pilot_step import PROJECTION
-                artifact = fit_dir / "ur12e_projection.safetensors"
-                state = load_file(str(artifact))
-                if set(state) != {PROJECTION}:
-                    raise ValueError("Unexpected projection overlay tensors")
-                with torch.no_grad():
-                    policy.get_parameter(PROJECTION).copy_(state[PROJECTION])
+            start = time.monotonic()
+            policy = load_policy(base, fit_dir, device="cuda", trained=(variant == "fitted"))
+            policy.eval()
             policy.reset()
+            def predict(obs):
+                with torch.inference_mode():
+                    prediction = policy.predict_action_chunk(make_observation(obs))
+                if tuple(prediction.shape) != (1, 16, 7):
+                    raise ValueError(f"Expected the fitted (1,16,7) action chunk, got {tuple(prediction.shape)}")
+                return prediction.detach().float().cpu().tolist()[0]
+            load_s = time.monotonic() - start
             trial = rollout(request, predict, policy.reset, seed, steps, variant, output)
+            trial["load_s"] = load_s
             report["trials"].append(trial)
             print("TRIAL " + json.dumps(trial), flush=True)
+            del policy
+            gc.collect()
+            torch.cuda.empty_cache()
     if report["trials"][0]["initial_observation_sha256"] != report["trials"][1]["initial_observation_sha256"]:
         raise ValueError("Initial states/images differ between variants")
     report["cuda_peak_allocated_bytes"] = torch.cuda.max_memory_allocated()
