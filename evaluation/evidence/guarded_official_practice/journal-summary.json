@@ -1,0 +1,457 @@
+{
+  "started_utc": "2026-11-28T15:14:39Z",
+  "finished_utc": "2026-11-28T15:35:18Z",
+  "launcher_wall_seconds": 1239.0,
+  "team_act_gate_seconds": 60,
+  "judge_act_budget_seconds": 90.0,
+  "cases": [
+    {
+      "task": "bolt_to_tray",
+      "seed": 0,
+      "instruction": "Set the bolt down in the tray.",
+      "journal": "episode-1.jsonl",
+      "journal_bytes": 1128863,
+      "journal_sha256": "bab885baecb8c2a6a0d11399f99c5df8ba79085efffe75b77b2f18a0415b1f3f",
+      "started_at": "2026-11-28T15:14:42.509Z",
+      "finished_at": "2026-11-28T15:15:38.510Z",
+      "wall_s": 56.000847194000016,
+      "simulated_s": 11.100000000000001,
+      "policy_s_from_episode_end": 0.16103600099813775,
+      "max_delivered_act_ms": 25.9,
+      "terminal_state_sha256": "1db94a3e7dbd9b1cd2dc513ad808ed5ed673aa3eff7f3ffbe6d9d2729222855f",
+      "applied_physics_state_chain_sha256": "b1c809580343913572d042d5589f6ad5f59e9643a47fb81951019a653a73b392",
+      "terminal_engine": {
+        "done": true,
+        "success": true,
+        "step": 222,
+        "score": 99.34402824145775,
+        "quality": 1.0,
+        "quality_limit": null,
+        "doneness": 1.0,
+        "speed": 24.34402824145775,
+        "energy": 0.0
+      },
+      "outcome": "success",
+      "initial_current_images": {
+        "wrist": {
+          "sha256": "13cd2ffb7457210df0d6054c4e2cdd93c313ef09fcb2c7dfc432148d53145f11",
+          "bytes": 62523
+        },
+        "left": {
+          "sha256": "469785eadfc41c8ccd6ea643d6940394bc5d4d0cc07815efba4f787cead0dcdc",
+          "bytes": 51207
+        },
+        "right": {
+          "sha256": "cc64ef55b28ff9924254a3c29dec01da114e3cf3a98f57b494845dcc9f8e9b75",
+          "bytes": 54074
+        }
+      },
+      "initial_goal_images": {
+        "wrist": {
+          "sha256": "38d837c13dd92ee69dee6c75f5661c831427520bf68003290d669db7f2ff1503",
+          "bytes": 70296
+        },
+        "left": {
+          "sha256": "6333a9c66218cd17907b17781a1250a247c4ed6d002318aee7f469c6b7d1a6c4",
+          "bytes": 52606
+        },
+        "right": {
+          "sha256": "b9f46738cfcd5cefbaf9213b93fe19de6881394ed2de83bcafa8fd875a248744",
+          "bytes": 52939
+        }
+      }
+    },
+    {
+      "task": "bolt_to_tray",
+      "seed": 1,
+      "instruction": "Pick up the washer and put it in the tray.",
+      "journal": "episode-2.jsonl",
+      "journal_bytes": 1526581,
+      "journal_sha256": "1d3ab4f609cede727befe8a90b68600c58accd36c313f4bfaddd032a10b36b7a",
+      "started_at": "2026-11-28T15:15:40.368Z",
+      "finished_at": "2026-11-28T15:16:58.296Z",
+      "wall_s": 77.92721391099985,
+      "simulated_s": 14.9,
+      "policy_s_from_episode_end": 0.2548849560062081,
+      "max_delivered_act_ms": 28.9,
+      "terminal_state_sha256": "c2a7139d237a2c5bf944e69ec4dc7a31c0e561367bddf3f3d88de0db514abb3e",
+      "applied_physics_state_chain_sha256": "ba675678cb86da5c4978533adb7d312483a0644e6ce2e4f2fed908a49d59eb5d",
+      "terminal_engine": {
+        "done": true,
+        "success": true,
+        "step": 298,
+        "score": 95.0965017003372,
+        "quality": 1.0,
+        "quality_limit": null,
+        "doneness": 1.0,
+        "speed": 20.096501700337196,
+        "energy": 0.0
+      },
+      "outcome": "success",
+      "initial_current_images": {
+        "wrist": {
+          "sha256": "9416831092126e5b71bdff992048b34a85b0c05dacc79c6378e79b6f4c59efe0",
+          "bytes": 71229
+        },
+        "left": {
+          "sha256": "9388276c6137a4bf9e00db5e7968b6cace19ea9a235a7abf1cd13aef81941d32",
+          "bytes": 59774
+        },
+        "right": {
+          "sha256": "fc99b2d068fdf4d6d6eeca15b7df1cf0ae3b4ec18bc8329b3cea3c802d5077ad",
+          "bytes": 68097
+        }
+      },
+      "initial_goal_images": {
+        "wrist": {
+          "sha256": "b70948bce96f15dca119c33f5019b53ef4bab9e63d6ad7ac971e860aaf815396",
+          "bytes": 83835
+        },
+        "left": {
+          "sha256": "d1ed81820da2868480ba2bc694143bedcf1139342f1f8b592d24233e12c2161d",
+          "bytes": 60823
+        },
+        "right": {
+          "sha256": "9685dfc1e72a74a8904af5ded7dc857993bca6433ef11adfb2721bd415e45923",
+          "bytes": 67228
+        }
+      }
+    },
+    {
+      "task": "bolt_to_tray",
+      "seed": 2,
+      "instruction": "Place the bolt in the tray.",
+      "journal": "episode-3.jsonl",
+      "journal_bytes": 1113886,
+      "journal_sha256": "86ae0e15f2dbdaf17b77f0e7894f58e6d9ee5201ec21a52952c87cba8c9a2663",
+      "started_at": "2026-11-28T15:16:58.865Z",
+      "finished_at": "2026-11-28T15:17:50.788Z",
+      "wall_s": 51.92185360700023,
+      "simulated_s": 10.850000000000001,
+      "policy_s_from_episode_end": 0.1964213700102846,
+      "max_delivered_act_ms": 26.7,
+      "terminal_state_sha256": "8fe9f23cc7ffaa900c5ddce4826d7f8b8c542c639d738af69a0e008ca856e4d5",
+      "applied_physics_state_chain_sha256": "5dac0d71a35fee8ed80b9a41b93f681f75fbf3b92762f9b7eb26cabab5a42822",
+      "terminal_engine": {
+        "done": true,
+        "success": true,
+        "step": 217,
+        "score": 99.67267458051401,
+        "quality": 1.0,
+        "quality_limit": null,
+        "doneness": 1.0,
+        "speed": 24.672674580514016,
+        "energy": 0.0
+      },
+      "outcome": "success",
+      "initial_current_images": {
+        "wrist": {
+          "sha256": "836f4e2e1bca1d9e7c3fd43c032a0866eedc277d2e23f937bc1909137e3f6b19",
+          "bytes": 62377
+        },
+        "left": {
+          "sha256": "350601aacbe01344e0222dd933e677017ebc97869e62092607083c55892889f3",
+          "bytes": 61145
+        },
+        "right": {
+          "sha256": "79784996c1b777d381733f847e610d496f0557957e2abb44db6b2bcc0ce59496",
+          "bytes": 64121
+        }
+      },
+      "initial_goal_images": {
+        "wrist": {
+          "sha256": "26d2f28596c4d5851a4e8fb3cb766e984ea7356386b2eae722641920b2b71b3d",
+          "bytes": 77304
+        },
+        "left": {
+          "sha256": "92bcfe25142cbbc58ad0eab4ac71d56498bf070a1749703965b0ef2cc63e6502",
+          "bytes": 61948
+        },
+        "right": {
+          "sha256": "75b98506b413bc06866c6695d55f303c7fbe501b3664a9f5676652c7caee1d2c",
+          "bytes": 63068
+        }
+      }
+    },
+    {
+      "task": "bolt_to_tray",
+      "seed": 3,
+      "instruction": "Put the washer in the tray.",
+      "journal": "episode-4.jsonl",
+      "journal_bytes": 1540520,
+      "journal_sha256": "cefd280bf6039be99bfd82614e6fdfca08b01f558bd9f174817165df4948d908",
+      "started_at": "2026-11-28T15:17:51.360Z",
+      "finished_at": "2026-11-28T15:19:02.009Z",
+      "wall_s": 70.64876445000118,
+      "simulated_s": 15.25,
+      "policy_s_from_episode_end": 0.26743166899359494,
+      "max_delivered_act_ms": 30.5,
+      "terminal_state_sha256": "545d6af345ebf52cd531478f46ca0995fdb300ea07b68dc2e7d86d260092fbf9",
+      "applied_physics_state_chain_sha256": "494920576f5f715ad2a31656119e8cd9b2ca81ba5276949865e3dba1e9a3b4ff",
+      "terminal_engine": {
+        "done": true,
+        "success": true,
+        "step": 305,
+        "score": 94.76153258045632,
+        "quality": 1.0,
+        "quality_limit": null,
+        "doneness": 1.0,
+        "speed": 19.761532580456322,
+        "energy": 0.0
+      },
+      "outcome": "success",
+      "initial_current_images": {
+        "wrist": {
+          "sha256": "e6e203ef6a688928666af7d2ac6027a4958e2d1c8305ac8973d070205c07f9d5",
+          "bytes": 63275
+        },
+        "left": {
+          "sha256": "5010a2a7b70cba31d844154429b69ce43bf6faa5386e5e164e9946c17360f7de",
+          "bytes": 48894
+        },
+        "right": {
+          "sha256": "380820ddf6f77a578c318e0579072646b1aa0559dcaaf54bf669f5ae548447a8",
+          "bytes": 58962
+        }
+      },
+      "initial_goal_images": {
+        "wrist": {
+          "sha256": "8b2f8205e72e48c5ffde0e2fb15c6ecf3ac36159a62f260e1607f5b27b828428",
+          "bytes": 68093
+        },
+        "left": {
+          "sha256": "13423863b58800a5ba943d6c1b4889e89ed9d9478f5fbc36f570dd1f9dcfebc8",
+          "bytes": 50092
+        },
+        "right": {
+          "sha256": "434758acaf6e5062846fa19480af5f1d7e015b34685d79260837d0a54881a6a6",
+          "bytes": 58345
+        }
+      }
+    },
+    {
+      "task": "bolt_and_nut_to_fixture",
+      "seed": 0,
+      "instruction": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+      "journal": "episode-5.jsonl",
+      "journal_bytes": 3820478,
+      "journal_sha256": "51ace97f2d2685e060d6a904087375617de3f7f9de26e3f2a1987326c468c9a1",
+      "started_at": "2026-11-28T15:19:02.578Z",
+      "finished_at": "2026-11-28T15:21:58.019Z",
+      "wall_s": 175.4408252029989,
+      "simulated_s": 35.800000000000004,
+      "policy_s_from_episode_end": 0.5875007049853593,
+      "max_delivered_act_ms": 55.9,
+      "terminal_state_sha256": "459d5e8fec427414c40fe6906f919fefb7ce530ed10bfcd5f82f4854740cca77",
+      "applied_physics_state_chain_sha256": "737d03c4fb2f357444b0dc4f41b1e271b561bbe09efaa847344687f1bef31885",
+      "terminal_engine": {
+        "done": true,
+        "success": true,
+        "step": 716,
+        "score": 80.9727883493684,
+        "quality": 0.8813463994944877,
+        "quality_limit": "nut_m30 height",
+        "doneness": 1.0,
+        "speed": 7.450029132316245,
+        "energy": 0.0
+      },
+      "outcome": "success",
+      "initial_current_images": {
+        "wrist": {
+          "sha256": "473195318cae4786f8127cb3a74681f1d280944a88aa66e4be417f073befa1ac",
+          "bytes": 62926
+        },
+        "left": {
+          "sha256": "9da4a13c7b906c5026e8c4acd21da90287b042ea3e3d87a7f3b1da62aa65fa9c",
+          "bytes": 52541
+        },
+        "right": {
+          "sha256": "4d6cea4e3e67a8431f254e49de31dc9eaaa53ffccd1e05172a9dce761666fc3c",
+          "bytes": 54679
+        }
+      },
+      "initial_goal_images": {
+        "wrist": {
+          "sha256": "8815fafb5594019cdc970ed0cd28d834e82c13eb7dd913e3492bf711fb04473b",
+          "bytes": 70651
+        },
+        "left": {
+          "sha256": "31d6f2f69d118dedb45d202bcacf17a3b1c9767abe7737aca7ed6fc7521ff072",
+          "bytes": 52560
+        },
+        "right": {
+          "sha256": "44229251cb5b9fbd8e81db95680b4aa0c988efe2ed77ecdbc40f55172a9ad0d7",
+          "bytes": 53726
+        }
+      }
+    },
+    {
+      "task": "bolt_and_nut_to_fixture",
+      "seed": 1,
+      "instruction": "Place the nut in the hex pocket that matches its size and the smaller bolt in the hole that matches its size.",
+      "journal": "episode-6.jsonl",
+      "journal_bytes": 6384394,
+      "journal_sha256": "21e6f6599c5e8881abe95de5d22a30fdd6c8fcc7b17a658d09209dac1ad393ca",
+      "started_at": "2026-11-28T15:21:58.742Z",
+      "finished_at": "2026-11-28T15:27:35.402Z",
+      "wall_s": 336.66195061299914,
+      "simulated_s": 59.1,
+      "policy_s_from_episode_end": 0.8778452479909902,
+      "max_delivered_act_ms": 33.9,
+      "terminal_state_sha256": "99e8b1c4f624bdfadfb5a37d5a0bcdb75e616eddc15ad12e88d24bd193cd8905",
+      "applied_physics_state_chain_sha256": "621775e490f18efca6913e39dd6758b1b64c90e3df7b66db50270c68fd8b3ab9",
+      "terminal_engine": {
+        "done": true,
+        "success": true,
+        "step": 1182,
+        "score": 74.51991143876279,
+        "quality": 0.8662080457481101,
+        "quality_limit": "nut_m30 position",
+        "doneness": 1.0,
+        "speed": 0.21804370318348335,
+        "energy": 0.0
+      },
+      "outcome": "success",
+      "initial_current_images": {
+        "wrist": {
+          "sha256": "8ce4ad4047408a6567419e7c7fae9013370a657007bdb16ae39f851710bd2275",
+          "bytes": 71160
+        },
+        "left": {
+          "sha256": "01d1720df26146f3c80beb3bf25bfe43f60a1eb4cae021dc54971a141fdb2c33",
+          "bytes": 60507
+        },
+        "right": {
+          "sha256": "1cd95df207b984d0e2b411122df1dc319ec7e5a0261411ff5f5431966dfa2729",
+          "bytes": 68550
+        }
+      },
+      "initial_goal_images": {
+        "wrist": {
+          "sha256": "9e270fe51d77a0a3797f5c09436bd85d16a59537a593bde07b93d83f0b2d1a18",
+          "bytes": 84168
+        },
+        "left": {
+          "sha256": "815770c09cb58d11f652be83e04ebe7414b8a6c721c6be15a56ee475c981c2c8",
+          "bytes": 60636
+        },
+        "right": {
+          "sha256": "5f46e0fd8873352b6c4787a19ed23bac2101775825d72cf39922b507b4138b87",
+          "bytes": 67908
+        }
+      }
+    },
+    {
+      "task": "bolt_and_nut_to_fixture",
+      "seed": 2,
+      "instruction": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+      "journal": "episode-7.jsonl",
+      "journal_bytes": 4224847,
+      "journal_sha256": "7c06c57176eaebff390f0e8aad4918cba44e256a20dddd6d0fb71e48b212b169",
+      "started_at": "2026-11-28T15:27:35.950Z",
+      "finished_at": "2026-11-28T15:30:42.667Z",
+      "wall_s": 186.71491995799988,
+      "simulated_s": 39.400000000000006,
+      "policy_s_from_episode_end": 0.5659356730084255,
+      "max_delivered_act_ms": 31.2,
+      "terminal_state_sha256": "f9b20e1a7fd782b1db9842b75b88c1e71278a250969700df067c5ddd1710522e",
+      "applied_physics_state_chain_sha256": "683583fe4c5cf4ff48ba699647b556d95180fc2baca904b59a9108fad994aba2",
+      "terminal_engine": {
+        "done": true,
+        "success": true,
+        "step": 788,
+        "score": 74.68736002077151,
+        "quality": 0.423518280445909,
+        "quality_limit": "nut_m30 position",
+        "doneness": 1.0,
+        "speed": 6.067668710395046,
+        "energy": 0.0
+      },
+      "outcome": "success",
+      "initial_current_images": {
+        "wrist": {
+          "sha256": "238424006cd0cf7440de0d95bdec528c961b79ad09f2fd6def25ddbe4a7d4333",
+          "bytes": 62541
+        },
+        "left": {
+          "sha256": "b1bbf456039186fadb3dadff318e69214722768f0f03196701782942a32806a9",
+          "bytes": 61793
+        },
+        "right": {
+          "sha256": "c3ed7c5a287b9839bcd2c7eb1ae5b597d6c449a8604cc46b4066b7442af723f7",
+          "bytes": 64363
+        }
+      },
+      "initial_goal_images": {
+        "wrist": {
+          "sha256": "b3fc17a11eb0b014686b9d36c76645e3b4ce9fc5295ddb2646a5c6c04db9e53a",
+          "bytes": 77354
+        },
+        "left": {
+          "sha256": "09a9c78b88ad32eaa0e24d8d8af43947e32d4343797120c92052cdb6677e6b5f",
+          "bytes": 61502
+        },
+        "right": {
+          "sha256": "b1e1e268612459e68c31ea911e4fd91165c8b1c5ccb782cccfd0eb4a2cf99f3f",
+          "bytes": 63656
+        }
+      }
+    },
+    {
+      "task": "bolt_and_nut_to_fixture",
+      "seed": 3,
+      "instruction": "Put the smaller bolt in the hole that matches its size and the nut in the hex pocket that matches its size.",
+      "journal": "episode-8.jsonl",
+      "journal_bytes": 5514618,
+      "journal_sha256": "177f08e795c969e787cdaefd6e9a694caed041fe4d38e5a4e62710a9c446db1b",
+      "started_at": "2026-11-28T15:30:43.271Z",
+      "finished_at": "2026-11-28T15:35:18.038Z",
+      "wall_s": 274.7641992489989,
+      "simulated_s": 51.300000000000004,
+      "policy_s_from_episode_end": 1.041694577987073,
+      "max_delivered_act_ms": 54.0,
+      "terminal_state_sha256": "4102fc71b72b3357e31e17d8ea2601ae89cbfb6e9d4634802a7529f1cb22dc2a",
+      "applied_physics_state_chain_sha256": "2a001e363fe926e4601edcd01efe02eb6e3c078423936253415589f9281d7baa",
+      "terminal_engine": {
+        "done": true,
+        "success": true,
+        "step": 1026,
+        "score": 72.37575632983166,
+        "quality": 0.3272375074679143,
+        "quality_limit": "nut_m30 position",
+        "doneness": 1.0,
+        "speed": 2.2600367488882678,
+        "energy": 0.0
+      },
+      "outcome": "success",
+      "initial_current_images": {
+        "wrist": {
+          "sha256": "58fa20621f86e25b3b1dbd16bbe933a3763f695522a12178ff15421e99efb9dd",
+          "bytes": 63465
+        },
+        "left": {
+          "sha256": "0711c71d1de3d903d4462b72f691c44b692219ddfd0ce6d5fae72b7ee4342632",
+          "bytes": 49785
+        },
+        "right": {
+          "sha256": "752f248a8cf54a18cb5d7337695bae60b38b0b4436d21a868278831bf617ae9f",
+          "bytes": 59718
+        }
+      },
+      "initial_goal_images": {
+        "wrist": {
+          "sha256": "e93f12ab5e68cdcd32d6d8cf39b896a07c2987f433b35ae5183625dc5cdba993",
+          "bytes": 68348
+        },
+        "left": {
+          "sha256": "868d3958073315d8bb441f67a336a1cb8a307e6a57abc1a1617f2ff8a2714e99",
+          "bytes": 50314
+        },
+        "right": {
+          "sha256": "345ed5e24138a1f16663fa9cec461b70ead93f97323fa860e2db9ccfa891b289",
+          "bytes": 58656
+        }
+      }
+    }
+  ]
+}
