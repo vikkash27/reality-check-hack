@@ -24,6 +24,8 @@ docker run --rm --platform linux/arm64 --network none --entrypoint python \
   /submission/scripts/selftest.py --weights /weights
 ```
 
+The official practice launcher's shared checks rejected an empty local snapshot (`snapshot_empty`) and accepted a README describing the weight-free controller as the sole snapshot file. Vikkash can repeat the [local camera and scripted policy tests](../PRACTICE_LOCAL.md#docker-desktop-on-apple-silicon) while Kazy prepares the release.
+
 The dashboard requires a **public GitHub code repo** and a **team-owned public, ungated Hugging Face model repo**, including for this pipeline exercise. The shared development repository was private at the last check. Pin both revisions and record the acceptance timestamp, run ID, outcome and earliest next submission here. First submission status: awaiting Kazy's run. [Official submission guide](../competition/contestants/SUBMIT.md)
 
 ## Core work

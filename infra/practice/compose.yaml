@@ -1,0 +1,18 @@
+name: reality-check-local
+services:
+  engine:
+    build:
+      context: ../../.local/contestant-pack/engine
+      args:
+        RC_ENGINE_REVISION: ${RC_ENGINE_REVISION:?Import the participant pack with make pack first}
+    ports:
+      - "127.0.0.1:${LOCAL_ENGINE_PORT:-18091}:8090"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import json, urllib.request; assert json.load(urllib.request.urlopen('http://127.0.0.1:8090/readyz', timeout=2))['ready']"
+      interval: 3s
+      timeout: 4s
+      retries: 30
