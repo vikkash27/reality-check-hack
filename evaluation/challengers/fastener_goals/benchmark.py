@@ -35,6 +35,7 @@ def episode(eng, env, policy, room, seed, identifier):
     selected, contacts, scorer, stages = [], {}, [], []
     max_lift = dict.fromkeys(initial, 0.)
     action_hash = hashlib.sha256()
+    applied_hash = hashlib.sha256()
     previous = None
     elapsed = calls = 0
     while True:
@@ -63,7 +64,11 @@ def episode(eng, env, policy, room, seed, identifier):
         actions = eng.schema.parse_action(response)
         for i, action in enumerate(actions):
             env.render = i == len(actions) - 1
+            target_before = env.target.copy()
             result = env.step(action)
+            # Use the engine's post-limit commanded targets and include the terminal row.
+            row = np.asarray([*(env.target - target_before), action.gripper], dtype="<f8")
+            applied_hash.update(row.tobytes())
             ev = env.last_eval
             state = ([g.goal.part for g in ev.goals if g.met], ev.violations,
                      [g.wrong_seat for g in ev.goals], [g.pose_ok for g in ev.goals])
@@ -81,7 +86,8 @@ def episode(eng, env, policy, room, seed, identifier):
             break
         raw = result.obs
     return dict(seed=seed, room=room, instruction=packet['instruction'], initial_state=start_hash,
-                initial_images=image_hash, action_hash=action_hash.hexdigest(), calls=calls,
+                initial_images=image_hash, action_hash=action_hash.hexdigest(),
+                applied_sha256=applied_hash.hexdigest(), calls=calls,
                 in_process_act_s=round(elapsed, 4), steps=env.step_count, success=result.success,
                 score=result.score, selected=selected, inventory=diag.get('inventory', []),
                 reason=diag.get('grounding_reason') or diag.get('reason'),

@@ -1,0 +1,140 @@
+{
+  "arms": {
+    "train/clean": {
+      "scheduled": 96,
+      "resets": 96,
+      "success": 71,
+      "windows": 6562,
+      "steps": 71747,
+      "protective_stops": 2
+    },
+    "train/shift": {
+      "scheduled": 24,
+      "resets": 24,
+      "success": 18,
+      "windows": 1584,
+      "steps": 14791,
+      "protective_stops": 3
+    },
+    "validation/clean": {
+      "scheduled": 8,
+      "resets": 8,
+      "success": 6,
+      "windows": 535,
+      "steps": 5894,
+      "protective_stops": 0
+    }
+  },
+  "train_clean_subtypes": {
+    "bolt_to_tray": {
+      "parents": 24,
+      "success": 16,
+      "windows": 590
+    },
+    "fixture": {
+      "parents": 48,
+      "success": 44,
+      "windows": 5445
+    },
+    "washer_to_tray": {
+      "parents": 24,
+      "success": 11,
+      "windows": 527
+    }
+  },
+  "train_clean_goal_postures": {
+    "bolt_to_tray/bolt_m30x100/lying": {
+      "parents": 13,
+      "success": 8,
+      "windows": 243
+    },
+    "fixture/bolt_m16x50/leaning": {
+      "parents": 16,
+      "success": 13,
+      "windows": 2110
+    },
+    "fixture/nut_m30/flat": {
+      "parents": 33,
+      "success": 29,
+      "windows": 3361
+    },
+    "washer_to_tray/washer_m33/flat": {
+      "parents": 24,
+      "success": 11,
+      "windows": 527
+    },
+    "fixture/bolt_m16x50/lying": {
+      "parents": 32,
+      "success": 31,
+      "windows": 3335
+    },
+    "bolt_to_tray/bolt_m30x100/standing": {
+      "parents": 6,
+      "success": 3,
+      "windows": 133
+    },
+    "fixture/nut_m30/edge_or_tilted": {
+      "parents": 15,
+      "success": 15,
+      "windows": 2084
+    },
+    "bolt_to_tray/bolt_m30x100/leaning": {
+      "parents": 5,
+      "success": 5,
+      "windows": 214
+    }
+  },
+  "train_clean_rooms": {
+    "office": 24,
+    "workshop": 24,
+    "industrial_bay": 24,
+    "real_cell": 24
+  },
+  "train_clean_active_clutter": {
+    "1": 41,
+    "2": 34,
+    "0": 21
+  },
+  "train_clean_unique_variation": {
+    "fixture": 96,
+    "light_dir": 96,
+    "light_scale": 96,
+    "camera_offset": 96
+  },
+  "train_clean_fixture_yaw_deg": [
+    -104.85217349963051,
+    -75.55987239139003
+  ],
+  "windows_by_subtype": {
+    "train/clean": {
+      "bolt_to_tray": 590,
+      "fixture": 5445,
+      "washer_to_tray": 527
+    },
+    "train/shift": {
+      "bolt_to_tray": 194,
+      "fixture": 1245,
+      "washer_to_tray": 145
+    },
+    "validation/clean": {
+      "bolt_to_tray": 110,
+      "fixture": 376,
+      "washer_to_tray": 49
+    }
+  },
+  "failure_reasons_all": {
+    "incomplete_at_step_limit": 28,
+    "tcp_force_n": 5
+  },
+  "paired_corrections": {
+    "physical_pairs": 24,
+    "both_succeeded": 17,
+    "clean_only": 2,
+    "shift_only": 1,
+    "first16_different": 17
+  },
+  "max_settled_translation_residual_m": 2.7862288987081395e-05,
+  "unique_physics_resets": 128,
+  "sealed_parents_reserved": 32,
+  "sealed_episodes_executed": 0
+}
