@@ -4,6 +4,19 @@ This is the actionable ownership map for this repository. The machine-readable c
 
 Status values: `READY`, `WAITING`, `ACTIVE`, `VERIFY`, `DONE`, `BLOCKED`. A scaffold file's existence does not complete its corresponding model/training task.
 
+## Run 88 and the FLUX release decision
+
+Vikkash submitted Run 88 at 15:59 London on 28 November. It scored 14.52, with 76.19 on bolt-to-tray, 39.99 on the ordered fixture and zero on each of four hidden tasks. The team chose to wait for a qualified FLUX candidate for the next eligible slot at 16:59. Vikkash coordinates release. Kazy owns the scripted baseline.
+
+| Workstream | Measured result | Release implication |
+|---|---|---|
+| Evaluation, scripted controller | Completed 49 of 64 local public-task episodes against Run 88’s 38. Both completed 5 of 8 in the pinned AMD64 runtime panel. | Keep as a paired control. |
+| Learning, frozen FLUX with trained command retrieval | Placed 2 of 2 training bolts, missed contact on all 3 independent layouts. | Keep in development. |
+| Evaluation, size-aware grasp | Fresh M24 pocket placements improved from 0/8 to 3/8. M36 fell from 5/8 to 4/8. | Keep as an exploratory change. |
+| Data | 100 independent simulation layouts yielded 50 successful parents and 3,811 verified windows. | Split by parent layout for learning and validation. |
+
+The learning owner and evaluation owner must demonstrate that FLUX improves held-out placements under matched resets and meets runtime and safety checks before Vikkash uses the slot. The hidden tasks are assessed by the organiser. [Run 88 and paired evidence](../../evaluation/evidence/run88-handoff/README.md) · [FLUX film and measurements](../../training/evidence/fastener-phase-ace7ebde2ec9/README.md) · [Nut placements](../../evaluation/challengers/nut_pose_scale/README.md)
+
 ## First submission — Kazy
 
 **Accepted at 13:23 London on 28 November.** Kazy submitted [Dexterous run #33](https://aiengine.exchange/sessions/045d4495-f69a-4c4a-bd6c-91b3394e84c3/policy/33) using the public team repository. The dashboard confirmed both revisions below. The next hourly slot is around **14:23 London**. Vikkash coordinates the shared cooldown.
