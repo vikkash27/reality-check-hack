@@ -1,0 +1,565 @@
+{
+  "purpose": "Known development parent 918161, native macOS arm64; separate from blind scoring",
+  "arms": {
+    "champion": [
+      {
+        "seed": 918161,
+        "room": "real_cell",
+        "instruction": "Place the M30 nut in the tray.",
+        "goals": [
+          [
+            "a",
+            "tray"
+          ]
+        ],
+        "reset": {
+          "physics": "7a1ae9278cf14f0c25675883bce4eb76c387bc318f79f295993529fc692edd68",
+          "images": "0154b449c1d49cb9112d04cba0f7242f940669ee2d0a2e824003ca63d7eb6b42",
+          "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661",
+          "goal": "7b09fe3ee139c8bf5d4eee7a88388521f3f8551131eed89aba6f6f9112524c56"
+        },
+        "initial_xy": {
+          "a": [
+            0.6690243049323014,
+            -0.4169583593445331
+          ],
+          "b": [
+            0.7512293728172034,
+            -0.23868999286982667
+          ],
+          "ring": [
+            0.4936844684216231,
+            -0.4308685630913895
+          ]
+        },
+        "success": true,
+        "score": 97.23194141302002,
+        "steps": 257,
+        "stop": null,
+        "final": [
+          {
+            "part": "a",
+            "met": true,
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null
+          }
+        ],
+        "order_ok": true,
+        "hold": 6,
+        "met_timeline": [
+          [
+            1,
+            []
+          ],
+          [
+            252,
+            [
+              "a"
+            ]
+          ]
+        ],
+        "violations": [],
+        "first_touch": {
+          "a": 102
+        },
+        "contact_ticks": {
+          "a": 148
+        },
+        "max_move_mm": {
+          "a": 556.898,
+          "b": 0.001,
+          "ring": 0.0
+        },
+        "wrong_move_over_10mm": [],
+        "plan": [
+          {
+            "kind": "nut",
+            "seat": "tray",
+            "source_xy": [
+              0.66247,
+              -0.42405
+            ],
+            "target_xy": [
+              0.57218,
+              0.12015
+            ],
+            "pose": "lying",
+            "size": 30,
+            "nearest": "a"
+          }
+        ],
+        "reason": null,
+        "applied_sha256": "74d9635c6932d7760dbfc68fdec2299992bba2b6746d9c191b72b2e7cba27362",
+        "safety_peaks": {
+          "tcp_force_n": 47.71046705662674,
+          "momentum_kg_m_s": 3.774493425841284,
+          "power_w": 15.87060729788384
+        },
+        "native_act_s": 0.0941
+      },
+      {
+        "seed": 918161,
+        "room": "real_cell",
+        "instruction": "Place the M36 nut in the tray.",
+        "goals": [
+          [
+            "b",
+            "tray"
+          ]
+        ],
+        "reset": {
+          "physics": "7a1ae9278cf14f0c25675883bce4eb76c387bc318f79f295993529fc692edd68",
+          "images": "0154b449c1d49cb9112d04cba0f7242f940669ee2d0a2e824003ca63d7eb6b42",
+          "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661",
+          "goal": "8a19840c9fde166f5d515c176440392dd843d87485e399d09b9d0a268c392ac0"
+        },
+        "initial_xy": {
+          "a": [
+            0.6690243049323014,
+            -0.4169583593445331
+          ],
+          "b": [
+            0.7512293728172034,
+            -0.23868999286982667
+          ],
+          "ring": [
+            0.4936844684216231,
+            -0.4308685630913895
+          ]
+        },
+        "success": false,
+        "score": 0.0,
+        "steps": 1200,
+        "stop": null,
+        "final": [
+          {
+            "part": "b",
+            "met": false,
+            "pose_ok": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null
+          }
+        ],
+        "order_ok": true,
+        "hold": 0,
+        "met_timeline": [
+          [
+            1,
+            []
+          ]
+        ],
+        "violations": [],
+        "first_touch": {},
+        "contact_ticks": {},
+        "max_move_mm": {
+          "a": 0.0,
+          "b": 0.003,
+          "ring": 0.0
+        },
+        "wrong_move_over_10mm": [],
+        "plan": [],
+        "reason": "unrecognised_instruction",
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "safety_peaks": {
+          "tcp_force_n": 0.0,
+          "momentum_kg_m_s": 0.00034897191110780704,
+          "power_w": 7.114433170688747e-06
+        },
+        "native_act_s": 0.0008
+      },
+      {
+        "seed": 918161,
+        "room": "real_cell",
+        "instruction": "Place the M36 nut in its matching hex pocket.",
+        "goals": [
+          [
+            "b",
+            "hex_m36"
+          ]
+        ],
+        "reset": {
+          "physics": "7a1ae9278cf14f0c25675883bce4eb76c387bc318f79f295993529fc692edd68",
+          "images": "0154b449c1d49cb9112d04cba0f7242f940669ee2d0a2e824003ca63d7eb6b42",
+          "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661",
+          "goal": "29e8df12a072ccb4fbfb7547b18a511dbf5e1c41e9b96050b5307c42ef60f582"
+        },
+        "initial_xy": {
+          "a": [
+            0.6690243049323014,
+            -0.4169583593445331
+          ],
+          "b": [
+            0.7512293728172034,
+            -0.23868999286982667
+          ],
+          "ring": [
+            0.4936844684216231,
+            -0.4308685630913895
+          ]
+        },
+        "success": true,
+        "score": 91.76796571328111,
+        "steps": 232,
+        "stop": null,
+        "final": [
+          {
+            "part": "b",
+            "met": true,
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null
+          }
+        ],
+        "order_ok": true,
+        "hold": 6,
+        "met_timeline": [
+          [
+            1,
+            []
+          ],
+          [
+            227,
+            [
+              "b"
+            ]
+          ]
+        ],
+        "violations": [],
+        "first_touch": {
+          "b": 101
+        },
+        "contact_ticks": {
+          "b": 125
+        },
+        "max_move_mm": {
+          "a": 0.0,
+          "b": 325.197,
+          "ring": 0.0
+        },
+        "wrong_move_over_10mm": [],
+        "plan": [
+          {
+            "kind": "nut",
+            "seat": "hex_m36",
+            "source_xy": [
+              0.74735,
+              -0.24645
+            ],
+            "target_xy": [
+              0.58452,
+              -0.03028
+            ],
+            "pose": "lying",
+            "size": 36,
+            "nearest": "b"
+          }
+        ],
+        "reason": null,
+        "applied_sha256": "39f265af96599e42766aec5d21a4f5a9d9b2e7d4387eaf04cb6122bed28b9602",
+        "safety_peaks": {
+          "tcp_force_n": 39.90482307463783,
+          "momentum_kg_m_s": 3.823939021698063,
+          "power_w": 15.139069251918801
+        },
+        "native_act_s": 0.0878
+      }
+    ],
+    "challenger": [
+      {
+        "seed": 918161,
+        "room": "real_cell",
+        "instruction": "Place the M30 nut in the tray.",
+        "goals": [
+          [
+            "a",
+            "tray"
+          ]
+        ],
+        "reset": {
+          "physics": "7a1ae9278cf14f0c25675883bce4eb76c387bc318f79f295993529fc692edd68",
+          "images": "0154b449c1d49cb9112d04cba0f7242f940669ee2d0a2e824003ca63d7eb6b42",
+          "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661",
+          "goal": "7b09fe3ee139c8bf5d4eee7a88388521f3f8551131eed89aba6f6f9112524c56"
+        },
+        "initial_xy": {
+          "a": [
+            0.6690243049323014,
+            -0.4169583593445331
+          ],
+          "b": [
+            0.7512293728172034,
+            -0.23868999286982667
+          ],
+          "ring": [
+            0.4936844684216231,
+            -0.4308685630913895
+          ]
+        },
+        "success": true,
+        "score": 97.23194141302002,
+        "steps": 257,
+        "stop": null,
+        "final": [
+          {
+            "part": "a",
+            "met": true,
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null
+          }
+        ],
+        "order_ok": true,
+        "hold": 6,
+        "met_timeline": [
+          [
+            1,
+            []
+          ],
+          [
+            252,
+            [
+              "a"
+            ]
+          ]
+        ],
+        "violations": [],
+        "first_touch": {
+          "a": 103
+        },
+        "contact_ticks": {
+          "a": 147
+        },
+        "max_move_mm": {
+          "a": 557.422,
+          "b": 0.001,
+          "ring": 0.0
+        },
+        "wrong_move_over_10mm": [],
+        "plan": [
+          {
+            "kind": "nut",
+            "seat": "tray",
+            "source_xy": [
+              0.66264,
+              -0.42502
+            ],
+            "target_xy": [
+              0.57218,
+              0.12015
+            ],
+            "pose": "lying",
+            "size": 30,
+            "nearest": "a"
+          }
+        ],
+        "reason": null,
+        "applied_sha256": "c20533db425ce910c226fccfbe47aac33ab6e85a1f535b6bfa90ef1810c42522",
+        "safety_peaks": {
+          "tcp_force_n": 42.19139580430972,
+          "momentum_kg_m_s": 3.7917497778929095,
+          "power_w": 15.846506290680091
+        },
+        "native_act_s": 0.0798
+      },
+      {
+        "seed": 918161,
+        "room": "real_cell",
+        "instruction": "Place the M36 nut in the tray.",
+        "goals": [
+          [
+            "b",
+            "tray"
+          ]
+        ],
+        "reset": {
+          "physics": "7a1ae9278cf14f0c25675883bce4eb76c387bc318f79f295993529fc692edd68",
+          "images": "0154b449c1d49cb9112d04cba0f7242f940669ee2d0a2e824003ca63d7eb6b42",
+          "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661",
+          "goal": "8a19840c9fde166f5d515c176440392dd843d87485e399d09b9d0a268c392ac0"
+        },
+        "initial_xy": {
+          "a": [
+            0.6690243049323014,
+            -0.4169583593445331
+          ],
+          "b": [
+            0.7512293728172034,
+            -0.23868999286982667
+          ],
+          "ring": [
+            0.4936844684216231,
+            -0.4308685630913895
+          ]
+        },
+        "success": true,
+        "score": 98.15929354265919,
+        "steps": 241,
+        "stop": null,
+        "final": [
+          {
+            "part": "b",
+            "met": true,
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null
+          }
+        ],
+        "order_ok": true,
+        "hold": 6,
+        "met_timeline": [
+          [
+            1,
+            []
+          ],
+          [
+            236,
+            [
+              "b"
+            ]
+          ]
+        ],
+        "violations": [],
+        "first_touch": {
+          "b": 101
+        },
+        "contact_ticks": {
+          "b": 133
+        },
+        "max_move_mm": {
+          "a": 0.0,
+          "b": 419.487,
+          "ring": 0.0
+        },
+        "wrong_move_over_10mm": [],
+        "plan": [
+          {
+            "kind": "nut",
+            "seat": "tray",
+            "source_xy": [
+              0.74735,
+              -0.24645
+            ],
+            "target_xy": [
+              0.57218,
+              0.12015
+            ],
+            "pose": "lying",
+            "size": 36,
+            "nearest": "b"
+          }
+        ],
+        "reason": null,
+        "applied_sha256": "34aeffabe019ade34def73a3202776e80abb8a042fccaef5addcd82b09bb1db8",
+        "safety_peaks": {
+          "tcp_force_n": 39.90482307463783,
+          "momentum_kg_m_s": 3.823939021698063,
+          "power_w": 15.765305260821467
+        },
+        "native_act_s": 0.0828
+      },
+      {
+        "seed": 918161,
+        "room": "real_cell",
+        "instruction": "Place the M36 nut in its matching hex pocket.",
+        "goals": [
+          [
+            "b",
+            "hex_m36"
+          ]
+        ],
+        "reset": {
+          "physics": "7a1ae9278cf14f0c25675883bce4eb76c387bc318f79f295993529fc692edd68",
+          "images": "0154b449c1d49cb9112d04cba0f7242f940669ee2d0a2e824003ca63d7eb6b42",
+          "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661",
+          "goal": "29e8df12a072ccb4fbfb7547b18a511dbf5e1c41e9b96050b5307c42ef60f582"
+        },
+        "initial_xy": {
+          "a": [
+            0.6690243049323014,
+            -0.4169583593445331
+          ],
+          "b": [
+            0.7512293728172034,
+            -0.23868999286982667
+          ],
+          "ring": [
+            0.4936844684216231,
+            -0.4308685630913895
+          ]
+        },
+        "success": true,
+        "score": 91.76796571328111,
+        "steps": 232,
+        "stop": null,
+        "final": [
+          {
+            "part": "b",
+            "met": true,
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null
+          }
+        ],
+        "order_ok": true,
+        "hold": 6,
+        "met_timeline": [
+          [
+            1,
+            []
+          ],
+          [
+            227,
+            [
+              "b"
+            ]
+          ]
+        ],
+        "violations": [],
+        "first_touch": {
+          "b": 101
+        },
+        "contact_ticks": {
+          "b": 125
+        },
+        "max_move_mm": {
+          "a": 0.0,
+          "b": 325.197,
+          "ring": 0.0
+        },
+        "wrong_move_over_10mm": [],
+        "plan": [
+          {
+            "kind": "nut",
+            "seat": "hex_m36",
+            "source_xy": [
+              0.74735,
+              -0.24645
+            ],
+            "target_xy": [
+              0.58452,
+              -0.03028
+            ],
+            "pose": "lying",
+            "size": 36,
+            "nearest": "b"
+          }
+        ],
+        "reason": null,
+        "applied_sha256": "39f265af96599e42766aec5d21a4f5a9d9b2e7d4387eaf04cb6122bed28b9602",
+        "safety_peaks": {
+          "tcp_force_n": 39.90482307463783,
+          "momentum_kg_m_s": 3.823939021698063,
+          "power_w": 15.139069251918801
+        },
+        "native_act_s": 0.0891
+      }
+    ]
+  }
+}
