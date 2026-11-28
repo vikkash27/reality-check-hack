@@ -1,6 +1,5 @@
 """Compact each completed arm and verify reset identity and physical comparison coverage."""
 import argparse
-from collections import Counter
 import hashlib
 import json
 from pathlib import Path

@@ -10,8 +10,8 @@ import numpy as np
 
 from data_pipeline.sim import engine
 from evaluation.challengers.fastener_goals.benchmark import episode
-from .readout import CachedMaps, Head, install
-from .scenes import PACK, SPLITS, SIZES, digest, environment, observation, room
+from .readout import CachedMaps, Head, image_key, install
+from .scenes import PACK, SPLITS, SIZES, environment, observation, room
 from .score import rows
 
 
@@ -23,9 +23,25 @@ def run(a):
     eng = engine.load()
     if engine.provenance(eng)["bundle_published_from"] != PACK:
         raise ValueError("unexpected pack")
-    if a.mode not in ("disabled", "shipping"):
-        install(a.mode, Head(a.head) if a.head else None, CachedMaps(a.maps) if a.maps else None)
     cases = {(r["parent"], r["size"]): r for r in rows(a.dataset, "test")}
+    if a.mode not in ("disabled", "shipping"):
+        cache = CachedMaps(a.maps) if a.maps else None
+        encoder = cache
+        if a.swap == "native_goal":
+            # Change only the learned visual branch. Classical proposals, pocket
+            # confirmation, instruction, scoring and reset all retain the factual goal.
+            lookup = {r["goal"]["right"]: observation(a.dataset, cases[seed, 60-size])["goal"]["right"]
+                      for (seed, size), r in cases.items()}
+            def encoder(jpeg):
+                return cache(lookup.get(image_key(jpeg), jpeg))
+        head = Head(a.head) if a.head else None
+        if a.swap == "native_instruction":
+            original_predict = head.predict
+            def swapped_predict(key, x):
+                size, field = key.split("_")
+                return original_predict(f"{60-int(size)}_{field}", x)
+            head.predict = swapped_predict
+        install(a.mode, head, encoder)
     for seed in SPLITS["test"]:
         for size in SIZES:
             env = environment(eng, seed, size)
@@ -40,7 +56,7 @@ def run(a):
                     if packet["step"] == 0:
                         for key in ("images", "goal", "proprio", "instruction"):
                             assert packet[key] == expected[key], key
-                    if a.swap != "none":
+                    if a.swap in ("goal", "instruction"):
                         packet = dict(packet)
                         packet[a.swap] = other[a.swap]
                     return act(packet)
@@ -77,7 +93,7 @@ if __name__ == "__main__":
     cli.add_argument("output", type=Path)
     cli.add_argument("--maps", type=Path)
     cli.add_argument("--head", type=Path)
-    cli.add_argument("--swap", default="none", choices=("none", "instruction", "goal"))
+    cli.add_argument("--swap", default="none", choices=("none", "instruction", "goal", "native_goal", "native_instruction"))
     args = cli.parse_args()
     if args.output.exists():
         cli.error("use a new output")
