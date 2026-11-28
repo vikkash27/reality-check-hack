@@ -52,6 +52,57 @@ def counts(shards):
     )
 
 
+def publish_index(root, volume, doc):
+    checkpoint = root / "staging" / "index.json"
+    doc["train_counts"] = dict(counts(doc["shards"]))
+    dump(checkpoint, doc)
+    index_sha = digest(checkpoint)
+    index_path = f"{PREFIX}/indexes/{index_sha}.json"
+    upload(volume, checkpoint, index_path)
+    os.replace(checkpoint, root / "index.json")
+    dump(
+        root / "latest.json",
+        {
+            "volume": VOLUME,
+            "path": index_path,
+            "sha256": index_sha,
+            "train_counts": doc["train_counts"],
+        },
+    )
+    print(len(doc["shards"]), index_sha, doc["train_counts"], flush=True)
+
+
+def import_cloud(root, volume, doc, known, hashes):
+    receipts = doc.setdefault("cloud_jobs", {})
+    for path in sorted((root / "cloud").glob("*/*.ready.json")):
+        lease = path.name.removesuffix(".ready.json")
+        if lease in receipts:
+            continue
+        wire = json.loads(path.read_text())
+        result = wire["receipt"]
+        raw = (json.dumps(result, sort_keys=True) + "\n").encode()
+        if (
+            hashlib.sha256(raw).hexdigest() != wire["sha256"]
+            or result["lease"] != lease
+        ):
+            raise ValueError("Cloud receipt identity mismatch")
+        shard = result["shard"]
+        if shard:
+            for ep in shard["episodes"]:
+                if ep["seed"] in known or ep["initial_hash"] in hashes:
+                    raise ValueError("Cloud reset overlaps published corpus")
+                known.add(ep["seed"])
+                hashes.add(ep["initial_hash"])
+            doc["shards"].append(shard)
+        receipts[lease] = {k: wire[k] for k in ("path", "sha256")}
+        for m in result["attempts"]:
+            dest = root / "ledger" / (str(m["seed"]) + ".json")
+            if dest.exists() and json.loads(dest.read_text()) != m:
+                raise ValueError("Conflicting cloud attempt")
+            dump(dest, m)
+        publish_index(root, volume, doc)
+
+
 def run(root):
     volume = modal.Volume.from_name(VOLUME, environment_name="main")
     index = root / "index.json"
@@ -69,6 +120,7 @@ def run(root):
     known = {ep["seed"] for s in doc["shards"] for ep in s["episodes"]}
     hashes = {ep["initial_hash"] for s in doc["shards"] for ep in s["episodes"]}
     while True:
+        import_cloud(root, volume, doc, known, hashes)
         # Recovery for a crash after index publication but before pending cleanup.
         for seed in known:
             (root / "pending" / f"{seed}.tar").unlink(missing_ok=True)
@@ -141,26 +193,10 @@ def run(root):
                 "episodes": episodes,
             }
         )
-        checkpoint = root / "staging" / "index.json"
-        doc["train_counts"] = dict(counts(doc["shards"]))
-        dump(checkpoint, doc)
-        index_sha = digest(checkpoint)
-        index_path = f"{PREFIX}/indexes/{index_sha}.json"
-        upload(volume, checkpoint, index_path)
-        os.replace(checkpoint, index)
-        dump(
-            root / "latest.json",
-            {
-                "volume": VOLUME,
-                "path": index_path,
-                "sha256": index_sha,
-                "train_counts": doc["train_counts"],
-            },
-        )
+        publish_index(root, volume, doc)
         for ep in episodes:
             known.add(ep["seed"])
         archive.unlink()
-        print(len(doc["shards"]), index_sha, doc["train_counts"], flush=True)
 
 
 if __name__ == "__main__":

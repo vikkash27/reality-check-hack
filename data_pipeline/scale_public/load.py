@@ -123,32 +123,41 @@ def episode_windows(fileobj, ep, per_episode):
 
 
 def windows(source, split="train", per_episode=None):
-    for shard in index(source)["shards"]:
-        members = {str(e["seed"]) + ".tar": e for e in shard["episodes"]}
-        if not any(e["split"] == split for e in members.values()):
-            continue
-        with (
-            get(shard["path"], shard["sha256"]) as path,
-            subprocess.Popen(
-                ["zstd", "-dc", str(path)],
-                stdout=subprocess.PIPE,
-                stderr=subprocess.DEVNULL,
-            ) as z,
-        ):
-            try:
-                with tarfile.open(fileobj=z.stdout, mode="r|") as tar:
-                    for member in tar:
-                        ep = members.pop(member.name)
-                        if ep["split"] == split:
-                            yield from episode_windows(
-                                tar.extractfile(member), ep, per_episode
-                            )
-                # Drain any remaining tar padding before checking the decoder.
-                z.stdout.read()
-                if z.wait() or members:
-                    raise ValueError("Incomplete shard")
-            finally:
-                z.stdout.close()
+    doc = index(source)
+    selected = doc.get("selected_train_seeds")
+    selected = set(selected) if selected is not None and split == "train" else None
+    for shard in doc["shards"]:
+        yield from shard_windows(shard, split, per_episode, selected)
+
+
+def shard_windows(shard, split, per_episode, selected=None):
+    members = {str(e["seed"]) + ".tar": e for e in shard["episodes"]}
+    if split is not None and not any(e["split"] == split for e in members.values()):
+        return
+    with (
+        get(shard["path"], shard["sha256"]) as path,
+        subprocess.Popen(
+            ["zstd", "-dc", str(path)],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+        ) as z,
+    ):
+        try:
+            with tarfile.open(fileobj=z.stdout, mode="r|") as tar:
+                for member in tar:
+                    ep = members.pop(member.name)
+                    if (split is None or ep["split"] == split) and (
+                        selected is None or ep["seed"] in selected
+                    ):
+                        yield from episode_windows(
+                            tar.extractfile(member), ep, per_episode
+                        )
+            # Drain any remaining tar padding before checking the decoder.
+            z.stdout.read()
+            if z.wait() or members:
+                raise ValueError("Incomplete shard")
+        finally:
+            z.stdout.close()
 
 
 if __name__ == "__main__":

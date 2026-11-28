@@ -36,8 +36,25 @@ def collect(root, workers):
         for f in FAMILIES
     }
     flights = {}
+    external = {
+        p.name
+        for p in (root / "cloud").glob("*/*.ready.json")
+        if all(
+            (root / "ledger" / (str(m["seed"]) + ".json")).exists()
+            for m in json.loads(p.read_text())["receipt"]["attempts"]
+        )
+    }
     with ProcessPoolExecutor(workers) as pool:
         while True:
+            for path in (root / "cloud").glob("*/*.ready.json"):
+                if path.name in external:
+                    continue
+                for m in json.loads(path.read_text())["receipt"]["attempts"]:
+                    group = m["split"], m["family"]
+                    if m["ordinal"] not in assigned[group]:
+                        assigned[group].add(m["ordinal"])
+                        accepted[group] += m["admitted"]
+                external.add(path.name)
             while len(flights) < workers and pending_bytes(root) < 430 * 1024**2:
                 offered = accepted + Counter(flights.values())
                 eligible = [g for g in plan if offered[g] < plan[g]]

@@ -11,6 +11,7 @@ from functools import cache
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from .decisions import decisions
 from .protocol import stock
 
 
@@ -86,6 +87,10 @@ def one(case, root):
             finally:
                 env.close()
             meta["replayed"] = meta["admitted"] = True
+        if meta["steps"]:
+            meta["decision_pairs"] = decisions(
+                folder, meta, root / "events" / (key + ".tar")
+            )
         meta["seconds"] = round(time.monotonic() - start, 4)
         mod.write(folder / "episode.json", meta)
         if meta["admitted"]:
