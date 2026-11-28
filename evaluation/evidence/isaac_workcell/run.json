@@ -1,0 +1,1475 @@
+{
+  "name": "rc-isaac-cell-179c3f00ba",
+  "image": "nvcr.io/nvidia/isaac-sim@sha256:bcb96e0b87c28ad446a2a6a2f0fdb7d82b9867f18b96a94c796912c61f07337f",
+  "gpu": "L40S",
+  "cpu": 6,
+  "memory_mib": 32768,
+  "timeout_s": 420,
+  "worker_sha256": "3bedee9543eef0d4e2d8f372db6a37a115419336e4c5d5af221c95d08c3abbb3",
+  "manifest_sha256": "62195ba9d69ce352157895f1a6db574e7754d45b7746193185197c07c43a46b4",
+  "events": [
+    {
+      "event": "board",
+      "identity": "NVIDIA L40S, 620.70.06, 46068, 7"
+    },
+    {
+      "event": "kit_ready",
+      "elapsed_s": 40.768522704
+    },
+    {
+      "event": "warmup",
+      "environments": 1,
+      "products": 3
+    },
+    {
+      "event": "measurement",
+      "environments": 1,
+      "camera_products": 3,
+      "steps": 24,
+      "rgb_mask_pairs": 72,
+      "elapsed_s": 2.780429530999996,
+      "pairs_per_s": 25.89527955923588,
+      "sampled_vram_mib": 2586,
+      "samples": [
+        {
+          "seed": 10002,
+          "role": "wrist",
+          "step": 0,
+          "stem": "cells1_seed10002_wrist_step00",
+          "rgb_sha256": "15fc293c9e0bb844a2f0860aa42a014a2f41e84685b09a100b58f9facf2ddfa2",
+          "class_pixels": {
+            "background": 31578,
+            "table": 151596,
+            "pedestal": 3937,
+            "arm": 1832,
+            "gripper": 22490,
+            "fixture": 17654,
+            "small_bolt": 325,
+            "large_bolt": 753,
+            "nut": 0,
+            "washer": 235
+          },
+          "reference_overlap": {
+            "table": {
+              "isaac_px": 151596,
+              "mujoco_px": 151595,
+              "intersection_px": 151594,
+              "union_px": 151597
+            },
+            "pedestal": {
+              "isaac_px": 3937,
+              "mujoco_px": 3937,
+              "intersection_px": 3937,
+              "union_px": 3937
+            },
+            "arm": {
+              "isaac_px": 1832,
+              "mujoco_px": 1832,
+              "intersection_px": 1832,
+              "union_px": 1832
+            },
+            "gripper": {
+              "isaac_px": 22490,
+              "mujoco_px": 22490,
+              "intersection_px": 22490,
+              "union_px": 22490
+            },
+            "fixture": {
+              "isaac_px": 17654,
+              "mujoco_px": 17655,
+              "intersection_px": 17653,
+              "union_px": 17656
+            },
+            "small_bolt": {
+              "isaac_px": 325,
+              "mujoco_px": 325,
+              "intersection_px": 325,
+              "union_px": 325
+            },
+            "large_bolt": {
+              "isaac_px": 753,
+              "mujoco_px": 753,
+              "intersection_px": 753,
+              "union_px": 753
+            },
+            "nut": {
+              "isaac_px": 0,
+              "mujoco_px": 0,
+              "intersection_px": 0,
+              "union_px": 0
+            },
+            "washer": {
+              "isaac_px": 235,
+              "mujoco_px": 235,
+              "intersection_px": 235,
+              "union_px": 235
+            }
+          }
+        },
+        {
+          "seed": 10002,
+          "role": "left",
+          "step": 0,
+          "stem": "cells1_seed10002_left_step00",
+          "rgb_sha256": "05272bcb4d53525ab19d5b5857cceade2f5f3c4e65fde0210ba67dee21c0533a",
+          "class_pixels": {
+            "background": 115016,
+            "table": 81466,
+            "pedestal": 4522,
+            "arm": 11125,
+            "gripper": 0,
+            "fixture": 16539,
+            "small_bolt": 315,
+            "large_bolt": 424,
+            "nut": 993,
+            "washer": 0
+          },
+          "reference_overlap": {
+            "table": {
+              "isaac_px": 81466,
+              "mujoco_px": 81467,
+              "intersection_px": 81466,
+              "union_px": 81467
+            },
+            "pedestal": {
+              "isaac_px": 4522,
+              "mujoco_px": 4523,
+              "intersection_px": 4522,
+              "union_px": 4523
+            },
+            "arm": {
+              "isaac_px": 11125,
+              "mujoco_px": 11124,
+              "intersection_px": 11124,
+              "union_px": 11125
+            },
+            "gripper": {
+              "isaac_px": 0,
+              "mujoco_px": 0,
+              "intersection_px": 0,
+              "union_px": 0
+            },
+            "fixture": {
+              "isaac_px": 16539,
+              "mujoco_px": 16539,
+              "intersection_px": 16539,
+              "union_px": 16539
+            },
+            "small_bolt": {
+              "isaac_px": 315,
+              "mujoco_px": 315,
+              "intersection_px": 315,
+              "union_px": 315
+            },
+            "large_bolt": {
+              "isaac_px": 424,
+              "mujoco_px": 424,
+              "intersection_px": 424,
+              "union_px": 424
+            },
+            "nut": {
+              "isaac_px": 993,
+              "mujoco_px": 993,
+              "intersection_px": 993,
+              "union_px": 993
+            },
+            "washer": {
+              "isaac_px": 0,
+              "mujoco_px": 0,
+              "intersection_px": 0,
+              "union_px": 0
+            }
+          }
+        },
+        {
+          "seed": 10002,
+          "role": "right",
+          "step": 0,
+          "stem": "cells1_seed10002_right_step00",
+          "rgb_sha256": "923ec2aaaff64c725670990efbc96ee7ddf24eb746369f1e5336905a478470bf",
+          "class_pixels": {
+            "background": 45501,
+            "table": 166910,
+            "pedestal": 3164,
+            "arm": 2579,
+            "gripper": 0,
+            "fixture": 10363,
+            "small_bolt": 289,
+            "large_bolt": 688,
+            "nut": 732,
+            "washer": 174
+          },
+          "reference_overlap": {
+            "table": {
+              "isaac_px": 166910,
+              "mujoco_px": 166911,
+              "intersection_px": 166910,
+              "union_px": 166911
+            },
+            "pedestal": {
+              "isaac_px": 3164,
+              "mujoco_px": 3164,
+              "intersection_px": 3164,
+              "union_px": 3164
+            },
+            "arm": {
+              "isaac_px": 2579,
+              "mujoco_px": 2580,
+              "intersection_px": 2579,
+              "union_px": 2580
+            },
+            "gripper": {
+              "isaac_px": 0,
+              "mujoco_px": 0,
+              "intersection_px": 0,
+              "union_px": 0
+            },
+            "fixture": {
+              "isaac_px": 10363,
+              "mujoco_px": 10362,
+              "intersection_px": 10362,
+              "union_px": 10363
+            },
+            "small_bolt": {
+              "isaac_px": 289,
+              "mujoco_px": 289,
+              "intersection_px": 289,
+              "union_px": 289
+            },
+            "large_bolt": {
+              "isaac_px": 688,
+              "mujoco_px": 688,
+              "intersection_px": 688,
+              "union_px": 688
+            },
+            "nut": {
+              "isaac_px": 732,
+              "mujoco_px": 732,
+              "intersection_px": 732,
+              "union_px": 732
+            },
+            "washer": {
+              "isaac_px": 174,
+              "mujoco_px": 174,
+              "intersection_px": 174,
+              "union_px": 174
+            }
+          }
+        },
+        {
+          "seed": 10002,
+          "role": "wrist",
+          "step": 24,
+          "stem": "cells1_seed10002_wrist_step24",
+          "rgb_sha256": "f9121d6357946ac5901819c3454fadeb71062d5f41553a25dbfcac466f41a7ce",
+          "class_pixels": {
+            "background": 31311,
+            "table": 151647,
+            "pedestal": 3937,
+            "arm": 1832,
+            "gripper": 22490,
+            "fixture": 17890,
+            "small_bolt": 317,
+            "large_bolt": 745,
+            "nut": 0,
+            "washer": 231
+          }
+        },
+        {
+          "seed": 10002,
+          "role": "left",
+          "step": 24,
+          "stem": "cells1_seed10002_left_step24",
+          "rgb_sha256": "542ef76162b53382ff4c835d559e91f090609028172f5d01e76a7245d79ea1b4",
+          "class_pixels": {
+            "background": 114963,
+            "table": 81466,
+            "pedestal": 4522,
+            "arm": 11178,
+            "gripper": 0,
+            "fixture": 16539,
+            "small_bolt": 315,
+            "large_bolt": 424,
+            "nut": 993,
+            "washer": 0
+          }
+        },
+        {
+          "seed": 10002,
+          "role": "right",
+          "step": 24,
+          "stem": "cells1_seed10002_right_step24",
+          "rgb_sha256": "36854fb1382a5d418ada16595aad0024aa20972f289e4217b0df5d3051fa7f9d",
+          "class_pixels": {
+            "background": 45447,
+            "table": 166910,
+            "pedestal": 3164,
+            "arm": 2633,
+            "gripper": 0,
+            "fixture": 10363,
+            "small_bolt": 289,
+            "large_bolt": 688,
+            "nut": 732,
+            "washer": 174
+          }
+        }
+      ]
+    },
+    {
+      "event": "warmup",
+      "environments": 4,
+      "products": 12
+    },
+    {
+      "event": "measurement",
+      "environments": 4,
+      "camera_products": 12,
+      "steps": 24,
+      "rgb_mask_pairs": 288,
+      "elapsed_s": 8.136262013000007,
+      "pairs_per_s": 35.39709015513974,
+      "sampled_vram_mib": 3655,
+      "samples": [
+        {
+          "seed": 10002,
+          "role": "wrist",
+          "step": 0,
+          "stem": "cells4_seed10002_wrist_step00",
+          "rgb_sha256": "bf627abb2b5784cb19b03589789b020f5f3e13d2551c67668910ae5e7db602fb",
+          "class_pixels": {
+            "background": 31578,
+            "table": 151596,
+            "pedestal": 3937,
+            "arm": 1832,
+            "gripper": 22490,
+            "fixture": 17654,
+            "small_bolt": 325,
+            "large_bolt": 753,
+            "nut": 0,
+            "washer": 235
+          },
+          "reference_overlap": {
+            "table": {
+              "isaac_px": 151596,
+              "mujoco_px": 151595,
+              "intersection_px": 151594,
+              "union_px": 151597
+            },
+            "pedestal": {
+              "isaac_px": 3937,
+              "mujoco_px": 3937,
+              "intersection_px": 3937,
+              "union_px": 3937
+            },
+            "arm": {
+              "isaac_px": 1832,
+              "mujoco_px": 1832,
+              "intersection_px": 1832,
+              "union_px": 1832
+            },
+            "gripper": {
+              "isaac_px": 22490,
+              "mujoco_px": 22490,
+              "intersection_px": 22490,
+              "union_px": 22490
+            },
+            "fixture": {
+              "isaac_px": 17654,
+              "mujoco_px": 17655,
+              "intersection_px": 17653,
+              "union_px": 17656
+            },
+            "small_bolt": {
+              "isaac_px": 325,
+              "mujoco_px": 325,
+              "intersection_px": 325,
+              "union_px": 325
+            },
+            "large_bolt": {
+              "isaac_px": 753,
+              "mujoco_px": 753,
+              "intersection_px": 753,
+              "union_px": 753
+            },
+            "nut": {
+              "isaac_px": 0,
+              "mujoco_px": 0,
+              "intersection_px": 0,
+              "union_px": 0
+            },
+            "washer": {
+              "isaac_px": 235,
+              "mujoco_px": 235,
+              "intersection_px": 235,
+              "union_px": 235
+            }
+          }
+        },
+        {
+          "seed": 10002,
+          "role": "left",
+          "step": 0,
+          "stem": "cells4_seed10002_left_step00",
+          "rgb_sha256": "b72b1b3bcaadceb7e91fc9d067b1265f480106a429d5cdbee87286c13ee1b935",
+          "class_pixels": {
+            "background": 115016,
+            "table": 81466,
+            "pedestal": 4522,
+            "arm": 11125,
+            "gripper": 0,
+            "fixture": 16539,
+            "small_bolt": 315,
+            "large_bolt": 424,
+            "nut": 993,
+            "washer": 0
+          },
+          "reference_overlap": {
+            "table": {
+              "isaac_px": 81466,
+              "mujoco_px": 81467,
+              "intersection_px": 81466,
+              "union_px": 81467
+            },
+            "pedestal": {
+              "isaac_px": 4522,
+              "mujoco_px": 4523,
+              "intersection_px": 4522,
+              "union_px": 4523
+            },
+            "arm": {
+              "isaac_px": 11125,
+              "mujoco_px": 11124,
+              "intersection_px": 11124,
+              "union_px": 11125
+            },
+            "gripper": {
+              "isaac_px": 0,
+              "mujoco_px": 0,
+              "intersection_px": 0,
+              "union_px": 0
+            },
+            "fixture": {
+              "isaac_px": 16539,
+              "mujoco_px": 16539,
+              "intersection_px": 16539,
+              "union_px": 16539
+            },
+            "small_bolt": {
+              "isaac_px": 315,
+              "mujoco_px": 315,
+              "intersection_px": 315,
+              "union_px": 315
+            },
+            "large_bolt": {
+              "isaac_px": 424,
+              "mujoco_px": 424,
+              "intersection_px": 424,
+              "union_px": 424
+            },
+            "nut": {
+              "isaac_px": 993,
+              "mujoco_px": 993,
+              "intersection_px": 993,
+              "union_px": 993
+            },
+            "washer": {
+              "isaac_px": 0,
+              "mujoco_px": 0,
+              "intersection_px": 0,
+              "union_px": 0
+            }
+          }
+        },
+        {
+          "seed": 10002,
+          "role": "right",
+          "step": 0,
+          "stem": "cells4_seed10002_right_step00",
+          "rgb_sha256": "178d293e3675d836f196842d3a78ac724ab235b69e742389f6fc0f05e7a6ed59",
+          "class_pixels": {
+            "background": 45501,
+            "table": 166910,
+            "pedestal": 3164,
+            "arm": 2579,
+            "gripper": 0,
+            "fixture": 10363,
+            "small_bolt": 289,
+            "large_bolt": 688,
+            "nut": 732,
+            "washer": 174
+          },
+          "reference_overlap": {
+            "table": {
+              "isaac_px": 166910,
+              "mujoco_px": 166911,
+              "intersection_px": 166910,
+              "union_px": 166911
+            },
+            "pedestal": {
+              "isaac_px": 3164,
+              "mujoco_px": 3164,
+              "intersection_px": 3164,
+              "union_px": 3164
+            },
+            "arm": {
+              "isaac_px": 2579,
+              "mujoco_px": 2580,
+              "intersection_px": 2579,
+              "union_px": 2580
+            },
+            "gripper": {
+              "isaac_px": 0,
+              "mujoco_px": 0,
+              "intersection_px": 0,
+              "union_px": 0
+            },
+            "fixture": {
+              "isaac_px": 10363,
+              "mujoco_px": 10362,
+              "intersection_px": 10362,
+              "union_px": 10363
+            },
+            "small_bolt": {
+              "isaac_px": 289,
+              "mujoco_px": 289,
+              "intersection_px": 289,
+              "union_px": 289
+            },
+            "large_bolt": {
+              "isaac_px": 688,
+              "mujoco_px": 688,
+              "intersection_px": 688,
+              "union_px": 688
+            },
+            "nut": {
+              "isaac_px": 732,
+              "mujoco_px": 732,
+              "intersection_px": 732,
+              "union_px": 732
+            },
+            "washer": {
+              "isaac_px": 174,
+              "mujoco_px": 174,
+              "intersection_px": 174,
+              "union_px": 174
+            }
+          }
+        },
+        {
+          "seed": 10004,
+          "role": "wrist",
+          "step": 0,
+          "stem": "cells4_seed10004_wrist_step00",
+          "rgb_sha256": "a6148f1268ea86f7b77eff0160f02d846e7940802b6f2e18d071ba1171a80cd2",
+          "class_pixels": {
+            "background": 31578,
+            "table": 150968,
+            "pedestal": 3937,
+            "arm": 1832,
+            "gripper": 22490,
+            "fixture": 18321,
+            "small_bolt": 336,
+            "large_bolt": 764,
+            "nut": 0,
+            "washer": 174
+          },
+          "reference_overlap": {
+            "table": {
+              "isaac_px": 150968,
+              "mujoco_px": 150968,
+              "intersection_px": 150968,
+              "union_px": 150968
+            },
+            "pedestal": {
+              "isaac_px": 3937,
+              "mujoco_px": 3937,
+              "intersection_px": 3937,
+              "union_px": 3937
+            },
+            "arm": {
+              "isaac_px": 1832,
+              "mujoco_px": 1832,
+              "intersection_px": 1832,
+              "union_px": 1832
+            },
+            "gripper": {
+              "isaac_px": 22490,
+              "mujoco_px": 22490,
+              "intersection_px": 22490,
+              "union_px": 22490
+            },
+            "fixture": {
+              "isaac_px": 18321,
+              "mujoco_px": 18321,
+              "intersection_px": 18321,
+              "union_px": 18321
+            },
+            "small_bolt": {
+              "isaac_px": 336,
+              "mujoco_px": 336,
+              "intersection_px": 336,
+              "union_px": 336
+            },
+            "large_bolt": {
+              "isaac_px": 764,
+              "mujoco_px": 764,
+              "intersection_px": 764,
+              "union_px": 764
+            },
+            "nut": {
+              "isaac_px": 0,
+              "mujoco_px": 0,
+              "intersection_px": 0,
+              "union_px": 0
+            },
+            "washer": {
+              "isaac_px": 174,
+              "mujoco_px": 174,
+              "intersection_px": 174,
+              "union_px": 174
+            }
+          }
+        },
+        {
+          "seed": 10004,
+          "role": "left",
+          "step": 0,
+          "stem": "cells4_seed10004_left_step00",
+          "rgb_sha256": "60b06e86e029c2efa9dff2059bf11ff945e4fbe26ed3bc19f2c90e1605c64825",
+          "class_pixels": {
+            "background": 109473,
+            "table": 84314,
+            "pedestal": 4743,
+            "arm": 11099,
+            "gripper": 0,
+            "fixture": 19027,
+            "small_bolt": 326,
+            "large_bolt": 460,
+            "nut": 955,
+            "washer": 3
+          },
+          "reference_overlap": {
+            "table": {
+              "isaac_px": 84314,
+              "mujoco_px": 84314,
+              "intersection_px": 84314,
+              "union_px": 84314
+            },
+            "pedestal": {
+              "isaac_px": 4743,
+              "mujoco_px": 4743,
+              "intersection_px": 4743,
+              "union_px": 4743
+            },
+            "arm": {
+              "isaac_px": 11099,
+              "mujoco_px": 11098,
+              "intersection_px": 11098,
+              "union_px": 11099
+            },
+            "gripper": {
+              "isaac_px": 0,
+              "mujoco_px": 0,
+              "intersection_px": 0,
+              "union_px": 0
+            },
+            "fixture": {
+              "isaac_px": 19027,
+              "mujoco_px": 19027,
+              "intersection_px": 19027,
+              "union_px": 19027
+            },
+            "small_bolt": {
+              "isaac_px": 326,
+              "mujoco_px": 326,
+              "intersection_px": 326,
+              "union_px": 326
+            },
+            "large_bolt": {
+              "isaac_px": 460,
+              "mujoco_px": 460,
+              "intersection_px": 460,
+              "union_px": 460
+            },
+            "nut": {
+              "isaac_px": 955,
+              "mujoco_px": 955,
+              "intersection_px": 955,
+              "union_px": 955
+            },
+            "washer": {
+              "isaac_px": 3,
+              "mujoco_px": 3,
+              "intersection_px": 3,
+              "union_px": 3
+            }
+          }
+        },
+        {
+          "seed": 10004,
+          "role": "right",
+          "step": 0,
+          "stem": "cells4_seed10004_right_step00",
+          "rgb_sha256": "c772b5beb4f00610a491586246b40610cacb0c13639bf32630fa26b24b2bf00b",
+          "class_pixels": {
+            "background": 46542,
+            "table": 163772,
+            "pedestal": 3210,
+            "arm": 2546,
+            "gripper": 0,
+            "fixture": 12205,
+            "small_bolt": 315,
+            "large_bolt": 896,
+            "nut": 762,
+            "washer": 152
+          },
+          "reference_overlap": {
+            "table": {
+              "isaac_px": 163772,
+              "mujoco_px": 163772,
+              "intersection_px": 163772,
+              "union_px": 163772
+            },
+            "pedestal": {
+              "isaac_px": 3210,
+              "mujoco_px": 3210,
+              "intersection_px": 3210,
+              "union_px": 3210
+            },
+            "arm": {
+              "isaac_px": 2546,
+              "mujoco_px": 2546,
+              "intersection_px": 2546,
+              "union_px": 2546
+            },
+            "gripper": {
+              "isaac_px": 0,
+              "mujoco_px": 0,
+              "intersection_px": 0,
+              "union_px": 0
+            },
+            "fixture": {
+              "isaac_px": 12205,
+              "mujoco_px": 12205,
+              "intersection_px": 12205,
+              "union_px": 12205
+            },
+            "small_bolt": {
+              "isaac_px": 315,
+              "mujoco_px": 315,
+              "intersection_px": 315,
+              "union_px": 315
+            },
+            "large_bolt": {
+              "isaac_px": 896,
+              "mujoco_px": 896,
+              "intersection_px": 896,
+              "union_px": 896
+            },
+            "nut": {
+              "isaac_px": 762,
+              "mujoco_px": 762,
+              "intersection_px": 762,
+              "union_px": 762
+            },
+            "washer": {
+              "isaac_px": 152,
+              "mujoco_px": 152,
+              "intersection_px": 152,
+              "union_px": 152
+            }
+          }
+        },
+        {
+          "seed": 10006,
+          "role": "wrist",
+          "step": 0,
+          "stem": "cells4_seed10006_wrist_step00",
+          "rgb_sha256": "b0e25e9de39e51732503fd541425127cf2aad0c8f9405da4baefc6b81b4b7cf9",
+          "class_pixels": {
+            "background": 31578,
+            "table": 151172,
+            "pedestal": 3937,
+            "arm": 1832,
+            "gripper": 22490,
+            "fixture": 18183,
+            "small_bolt": 297,
+            "large_bolt": 829,
+            "nut": 0,
+            "washer": 82
+          },
+          "reference_overlap": {
+            "table": {
+              "isaac_px": 151172,
+              "mujoco_px": 151171,
+              "intersection_px": 151171,
+              "union_px": 151172
+            },
+            "pedestal": {
+              "isaac_px": 3937,
+              "mujoco_px": 3937,
+              "intersection_px": 3937,
+              "union_px": 3937
+            },
+            "arm": {
+              "isaac_px": 1832,
+              "mujoco_px": 1832,
+              "intersection_px": 1832,
+              "union_px": 1832
+            },
+            "gripper": {
+              "isaac_px": 22490,
+              "mujoco_px": 22490,
+              "intersection_px": 22490,
+              "union_px": 22490
+            },
+            "fixture": {
+              "isaac_px": 18183,
+              "mujoco_px": 18184,
+              "intersection_px": 18183,
+              "union_px": 18184
+            },
+            "small_bolt": {
+              "isaac_px": 297,
+              "mujoco_px": 297,
+              "intersection_px": 297,
+              "union_px": 297
+            },
+            "large_bolt": {
+              "isaac_px": 829,
+              "mujoco_px": 829,
+              "intersection_px": 829,
+              "union_px": 829
+            },
+            "nut": {
+              "isaac_px": 0,
+              "mujoco_px": 0,
+              "intersection_px": 0,
+              "union_px": 0
+            },
+            "washer": {
+              "isaac_px": 82,
+              "mujoco_px": 82,
+              "intersection_px": 82,
+              "union_px": 82
+            }
+          }
+        },
+        {
+          "seed": 10006,
+          "role": "left",
+          "step": 0,
+          "stem": "cells4_seed10006_left_step00",
+          "rgb_sha256": "3cafc2fbe553b42e867f444dc77f7198b7c03f07d5e3e91ecc892b55c5381539",
+          "class_pixels": {
+            "background": 115250,
+            "table": 75439,
+            "pedestal": 4562,
+            "arm": 10984,
+            "gripper": 0,
+            "fixture": 22291,
+            "small_bolt": 288,
+            "large_bolt": 546,
+            "nut": 1040,
+            "washer": 0
+          },
+          "reference_overlap": {
+            "table": {
+              "isaac_px": 75439,
+              "mujoco_px": 75438,
+              "intersection_px": 75438,
+              "union_px": 75439
+            },
+            "pedestal": {
+              "isaac_px": 4562,
+              "mujoco_px": 4562,
+              "intersection_px": 4562,
+              "union_px": 4562
+            },
+            "arm": {
+              "isaac_px": 10984,
+              "mujoco_px": 10984,
+              "intersection_px": 10984,
+              "union_px": 10984
+            },
+            "gripper": {
+              "isaac_px": 0,
+              "mujoco_px": 0,
+              "intersection_px": 0,
+              "union_px": 0
+            },
+            "fixture": {
+              "isaac_px": 22291,
+              "mujoco_px": 22292,
+              "intersection_px": 22291,
+              "union_px": 22292
+            },
+            "small_bolt": {
+              "isaac_px": 288,
+              "mujoco_px": 288,
+              "intersection_px": 288,
+              "union_px": 288
+            },
+            "large_bolt": {
+              "isaac_px": 546,
+              "mujoco_px": 546,
+              "intersection_px": 546,
+              "union_px": 546
+            },
+            "nut": {
+              "isaac_px": 1040,
+              "mujoco_px": 1040,
+              "intersection_px": 1040,
+              "union_px": 1040
+            },
+            "washer": {
+              "isaac_px": 0,
+              "mujoco_px": 0,
+              "intersection_px": 0,
+              "union_px": 0
+            }
+          }
+        },
+        {
+          "seed": 10006,
+          "role": "right",
+          "step": 0,
+          "stem": "cells4_seed10006_right_step00",
+          "rgb_sha256": "d9ae4eff08231cca05424f7396f9188c5d6388d6c5461f1d4abbff913b126ea1",
+          "class_pixels": {
+            "background": 51288,
+            "table": 158194,
+            "pedestal": 3246,
+            "arm": 4243,
+            "gripper": 0,
+            "fixture": 11125,
+            "small_bolt": 286,
+            "large_bolt": 1125,
+            "nut": 826,
+            "washer": 67
+          },
+          "reference_overlap": {
+            "table": {
+              "isaac_px": 158194,
+              "mujoco_px": 158194,
+              "intersection_px": 158194,
+              "union_px": 158194
+            },
+            "pedestal": {
+              "isaac_px": 3246,
+              "mujoco_px": 3246,
+              "intersection_px": 3246,
+              "union_px": 3246
+            },
+            "arm": {
+              "isaac_px": 4243,
+              "mujoco_px": 4243,
+              "intersection_px": 4243,
+              "union_px": 4243
+            },
+            "gripper": {
+              "isaac_px": 0,
+              "mujoco_px": 0,
+              "intersection_px": 0,
+              "union_px": 0
+            },
+            "fixture": {
+              "isaac_px": 11125,
+              "mujoco_px": 11125,
+              "intersection_px": 11125,
+              "union_px": 11125
+            },
+            "small_bolt": {
+              "isaac_px": 286,
+              "mujoco_px": 286,
+              "intersection_px": 286,
+              "union_px": 286
+            },
+            "large_bolt": {
+              "isaac_px": 1125,
+              "mujoco_px": 1125,
+              "intersection_px": 1125,
+              "union_px": 1125
+            },
+            "nut": {
+              "isaac_px": 826,
+              "mujoco_px": 826,
+              "intersection_px": 826,
+              "union_px": 826
+            },
+            "washer": {
+              "isaac_px": 67,
+              "mujoco_px": 67,
+              "intersection_px": 67,
+              "union_px": 67
+            }
+          }
+        },
+        {
+          "seed": 10008,
+          "role": "wrist",
+          "step": 0,
+          "stem": "cells4_seed10008_wrist_step00",
+          "rgb_sha256": "54f82a9edd70316094e04daea18285cd2ad39770ed08f8ab8f8ad6a0263ccfa1",
+          "class_pixels": {
+            "background": 31578,
+            "table": 151541,
+            "pedestal": 3937,
+            "arm": 1832,
+            "gripper": 22490,
+            "fixture": 18011,
+            "small_bolt": 214,
+            "large_bolt": 797,
+            "nut": 0,
+            "washer": 0
+          },
+          "reference_overlap": {
+            "table": {
+              "isaac_px": 151541,
+              "mujoco_px": 151540,
+              "intersection_px": 151540,
+              "union_px": 151541
+            },
+            "pedestal": {
+              "isaac_px": 3937,
+              "mujoco_px": 3937,
+              "intersection_px": 3937,
+              "union_px": 3937
+            },
+            "arm": {
+              "isaac_px": 1832,
+              "mujoco_px": 1832,
+              "intersection_px": 1832,
+              "union_px": 1832
+            },
+            "gripper": {
+              "isaac_px": 22490,
+              "mujoco_px": 22490,
+              "intersection_px": 22490,
+              "union_px": 22490
+            },
+            "fixture": {
+              "isaac_px": 18011,
+              "mujoco_px": 18012,
+              "intersection_px": 18011,
+              "union_px": 18012
+            },
+            "small_bolt": {
+              "isaac_px": 214,
+              "mujoco_px": 214,
+              "intersection_px": 214,
+              "union_px": 214
+            },
+            "large_bolt": {
+              "isaac_px": 797,
+              "mujoco_px": 797,
+              "intersection_px": 797,
+              "union_px": 797
+            },
+            "nut": {
+              "isaac_px": 0,
+              "mujoco_px": 0,
+              "intersection_px": 0,
+              "union_px": 0
+            },
+            "washer": {
+              "isaac_px": 0,
+              "mujoco_px": 0,
+              "intersection_px": 0,
+              "union_px": 0
+            }
+          }
+        },
+        {
+          "seed": 10008,
+          "role": "left",
+          "step": 0,
+          "stem": "cells4_seed10008_left_step00",
+          "rgb_sha256": "757af81b887d7a352b1871ab07ba006807057d8ff197c86d8cd7291c29a5f0cd",
+          "class_pixels": {
+            "background": 110789,
+            "table": 84331,
+            "pedestal": 4578,
+            "arm": 10913,
+            "gripper": 0,
+            "fixture": 18304,
+            "small_bolt": 0,
+            "large_bolt": 593,
+            "nut": 892,
+            "washer": 0
+          },
+          "reference_overlap": {
+            "table": {
+              "isaac_px": 84331,
+              "mujoco_px": 84332,
+              "intersection_px": 84331,
+              "union_px": 84332
+            },
+            "pedestal": {
+              "isaac_px": 4578,
+              "mujoco_px": 4578,
+              "intersection_px": 4578,
+              "union_px": 4578
+            },
+            "arm": {
+              "isaac_px": 10913,
+              "mujoco_px": 10912,
+              "intersection_px": 10912,
+              "union_px": 10913
+            },
+            "gripper": {
+              "isaac_px": 0,
+              "mujoco_px": 0,
+              "intersection_px": 0,
+              "union_px": 0
+            },
+            "fixture": {
+              "isaac_px": 18304,
+              "mujoco_px": 18303,
+              "intersection_px": 18303,
+              "union_px": 18304
+            },
+            "small_bolt": {
+              "isaac_px": 0,
+              "mujoco_px": 0,
+              "intersection_px": 0,
+              "union_px": 0
+            },
+            "large_bolt": {
+              "isaac_px": 593,
+              "mujoco_px": 593,
+              "intersection_px": 593,
+              "union_px": 593
+            },
+            "nut": {
+              "isaac_px": 892,
+              "mujoco_px": 892,
+              "intersection_px": 892,
+              "union_px": 892
+            },
+            "washer": {
+              "isaac_px": 0,
+              "mujoco_px": 0,
+              "intersection_px": 0,
+              "union_px": 0
+            }
+          }
+        },
+        {
+          "seed": 10008,
+          "role": "right",
+          "step": 0,
+          "stem": "cells4_seed10008_right_step00",
+          "rgb_sha256": "c1631d2889f5f6624e86b18fad2bc617f76acb973594b9ecf17fdacad7471ebf",
+          "class_pixels": {
+            "background": 41492,
+            "table": 170917,
+            "pedestal": 3288,
+            "arm": 1927,
+            "gripper": 0,
+            "fixture": 10870,
+            "small_bolt": 241,
+            "large_bolt": 909,
+            "nut": 756,
+            "washer": 0
+          },
+          "reference_overlap": {
+            "table": {
+              "isaac_px": 170917,
+              "mujoco_px": 170917,
+              "intersection_px": 170916,
+              "union_px": 170918
+            },
+            "pedestal": {
+              "isaac_px": 3288,
+              "mujoco_px": 3288,
+              "intersection_px": 3288,
+              "union_px": 3288
+            },
+            "arm": {
+              "isaac_px": 1927,
+              "mujoco_px": 1927,
+              "intersection_px": 1927,
+              "union_px": 1927
+            },
+            "gripper": {
+              "isaac_px": 0,
+              "mujoco_px": 0,
+              "intersection_px": 0,
+              "union_px": 0
+            },
+            "fixture": {
+              "isaac_px": 10870,
+              "mujoco_px": 10870,
+              "intersection_px": 10870,
+              "union_px": 10870
+            },
+            "small_bolt": {
+              "isaac_px": 241,
+              "mujoco_px": 241,
+              "intersection_px": 241,
+              "union_px": 241
+            },
+            "large_bolt": {
+              "isaac_px": 909,
+              "mujoco_px": 910,
+              "intersection_px": 909,
+              "union_px": 910
+            },
+            "nut": {
+              "isaac_px": 756,
+              "mujoco_px": 756,
+              "intersection_px": 756,
+              "union_px": 756
+            },
+            "washer": {
+              "isaac_px": 0,
+              "mujoco_px": 0,
+              "intersection_px": 0,
+              "union_px": 0
+            }
+          }
+        },
+        {
+          "seed": 10002,
+          "role": "wrist",
+          "step": 24,
+          "stem": "cells4_seed10002_wrist_step24",
+          "rgb_sha256": "1d611436a79c81f7920c326e40982efd23b3bcfc833208e2edf8f8af965f822a",
+          "class_pixels": {
+            "background": 31311,
+            "table": 151647,
+            "pedestal": 3937,
+            "arm": 1832,
+            "gripper": 22490,
+            "fixture": 17890,
+            "small_bolt": 317,
+            "large_bolt": 745,
+            "nut": 0,
+            "washer": 231
+          }
+        },
+        {
+          "seed": 10002,
+          "role": "left",
+          "step": 24,
+          "stem": "cells4_seed10002_left_step24",
+          "rgb_sha256": "922da58570e1411b6da99129d7600a6791f3d04d5f0c86e36b5f640ec0556d6b",
+          "class_pixels": {
+            "background": 114963,
+            "table": 81466,
+            "pedestal": 4522,
+            "arm": 11178,
+            "gripper": 0,
+            "fixture": 16539,
+            "small_bolt": 315,
+            "large_bolt": 424,
+            "nut": 993,
+            "washer": 0
+          }
+        },
+        {
+          "seed": 10002,
+          "role": "right",
+          "step": 24,
+          "stem": "cells4_seed10002_right_step24",
+          "rgb_sha256": "64f657c5b9ece8690ecafee8e0f8c47ee659fd1939793de3f877a950b41ef762",
+          "class_pixels": {
+            "background": 45447,
+            "table": 166910,
+            "pedestal": 3164,
+            "arm": 2633,
+            "gripper": 0,
+            "fixture": 10363,
+            "small_bolt": 289,
+            "large_bolt": 688,
+            "nut": 732,
+            "washer": 174
+          }
+        },
+        {
+          "seed": 10004,
+          "role": "wrist",
+          "step": 24,
+          "stem": "cells4_seed10004_wrist_step24",
+          "rgb_sha256": "95b3da387d1a94663981a0acb8acaeaaa5dec9758f0dcce08ecd1095325cdb7a",
+          "class_pixels": {
+            "background": 31311,
+            "table": 150864,
+            "pedestal": 3937,
+            "arm": 1832,
+            "gripper": 22490,
+            "fixture": 18724,
+            "small_bolt": 325,
+            "large_bolt": 749,
+            "nut": 0,
+            "washer": 168
+          }
+        },
+        {
+          "seed": 10004,
+          "role": "left",
+          "step": 24,
+          "stem": "cells4_seed10004_left_step24",
+          "rgb_sha256": "1ba23ebab0bdbcb835bb80a0ebdc11e68d140b56cc8bf1649c1645ce4fee33d4",
+          "class_pixels": {
+            "background": 109407,
+            "table": 84314,
+            "pedestal": 4743,
+            "arm": 11165,
+            "gripper": 0,
+            "fixture": 19027,
+            "small_bolt": 326,
+            "large_bolt": 460,
+            "nut": 955,
+            "washer": 3
+          }
+        },
+        {
+          "seed": 10004,
+          "role": "right",
+          "step": 24,
+          "stem": "cells4_seed10004_right_step24",
+          "rgb_sha256": "f4a922c844681f88ce32ac12203a27358a3953375b1c0dbfd5fb3f70c9f7a20e",
+          "class_pixels": {
+            "background": 46493,
+            "table": 163772,
+            "pedestal": 3210,
+            "arm": 2595,
+            "gripper": 0,
+            "fixture": 12205,
+            "small_bolt": 315,
+            "large_bolt": 896,
+            "nut": 762,
+            "washer": 152
+          }
+        },
+        {
+          "seed": 10006,
+          "role": "wrist",
+          "step": 24,
+          "stem": "cells4_seed10006_wrist_step24",
+          "rgb_sha256": "c7b806e0ca63a4a93df17b03aaac54b2e9960ff23a333f9d87e5e61d730d241c",
+          "class_pixels": {
+            "background": 31311,
+            "table": 151213,
+            "pedestal": 3937,
+            "arm": 1832,
+            "gripper": 22490,
+            "fixture": 18435,
+            "small_bolt": 290,
+            "large_bolt": 811,
+            "nut": 0,
+            "washer": 81
+          }
+        },
+        {
+          "seed": 10006,
+          "role": "left",
+          "step": 24,
+          "stem": "cells4_seed10006_left_step24",
+          "rgb_sha256": "de9ba4329f2b17a339eba27efe90c76fd859ddb6db45c4139e6efcd688c72fef",
+          "class_pixels": {
+            "background": 115188,
+            "table": 75439,
+            "pedestal": 4562,
+            "arm": 11046,
+            "gripper": 0,
+            "fixture": 22291,
+            "small_bolt": 288,
+            "large_bolt": 546,
+            "nut": 1040,
+            "washer": 0
+          }
+        },
+        {
+          "seed": 10006,
+          "role": "right",
+          "step": 24,
+          "stem": "cells4_seed10006_right_step24",
+          "rgb_sha256": "ae6bb3fd54c1e73ee1a231e4d1b2110430582a8a494fa37433fa6bed69812f4a",
+          "class_pixels": {
+            "background": 51224,
+            "table": 158194,
+            "pedestal": 3246,
+            "arm": 4307,
+            "gripper": 0,
+            "fixture": 11125,
+            "small_bolt": 286,
+            "large_bolt": 1125,
+            "nut": 826,
+            "washer": 67
+          }
+        },
+        {
+          "seed": 10008,
+          "role": "wrist",
+          "step": 24,
+          "stem": "cells4_seed10008_wrist_step24",
+          "rgb_sha256": "cc9ff78633c48fbc08fb7aa14cf2e6968cde6380b6215ed17c005d57812287c7",
+          "class_pixels": {
+            "background": 31311,
+            "table": 151516,
+            "pedestal": 3937,
+            "arm": 1832,
+            "gripper": 22490,
+            "fixture": 18338,
+            "small_bolt": 183,
+            "large_bolt": 793,
+            "nut": 0,
+            "washer": 0
+          }
+        },
+        {
+          "seed": 10008,
+          "role": "left",
+          "step": 24,
+          "stem": "cells4_seed10008_left_step24",
+          "rgb_sha256": "61a0260003d8b23bbcd82dedb2c1d4482535f92b9b04f0f38dce5a3e461be9a8",
+          "class_pixels": {
+            "background": 110730,
+            "table": 84331,
+            "pedestal": 4578,
+            "arm": 10972,
+            "gripper": 0,
+            "fixture": 18304,
+            "small_bolt": 0,
+            "large_bolt": 593,
+            "nut": 892,
+            "washer": 0
+          }
+        },
+        {
+          "seed": 10008,
+          "role": "right",
+          "step": 24,
+          "stem": "cells4_seed10008_right_step24",
+          "rgb_sha256": "db6d4356807a32795173f8218a7a5d808b149e280495d7380ac1a9fee1e7f325",
+          "class_pixels": {
+            "background": 41464,
+            "table": 170917,
+            "pedestal": 3288,
+            "arm": 1955,
+            "gripper": 0,
+            "fixture": 10870,
+            "small_bolt": 241,
+            "large_bolt": 909,
+            "nut": 756,
+            "washer": 0
+          }
+        }
+      ]
+    },
+    {
+      "event": "complete",
+      "sample_pngs": 60
+    }
+  ],
+  "cpu_image_build_s": 0.23058262499398552,
+  "app_id": "ap-bbrscGPlUi8i8j8jVNKfE9",
+  "modal_image": "im-b2ArWwdPhMXkI7N6Sigicy",
+  "sandbox_id": "sb-O0dn91gZAvci0WKK43aKkX",
+  "exit_code": 0,
+  "samples_zip_sha256": "ae5130f6d23113b7dc8f6ddb070503064908ae28a834ebfc991db0c8f7feedd1",
+  "create_to_terminate_s": 140.15205120900646
+}
