@@ -1,0 +1,166 @@
+[
+  {
+    "seed": 10038,
+    "guarded": false,
+    "steps": 360,
+    "reset": "c800aa85863c3f477aab3b0b12b42d496f8e8a5e94adb4bc7250a0c0707fab2f",
+    "end": "step_limit",
+    "first_pad": null,
+    "first_block": null,
+    "first_close": [
+      12,
+      0.0,
+      0.8693239572979
+    ],
+    "max_pad_lift_mm": 0.0,
+    "phases": [
+      [
+        0,
+        "archive"
+      ]
+    ],
+    "stop": null,
+    "archived_trace_sha256": "2c4d6cde2f6be6bd7aebb70bcf4d2c537acc10b377637de7d807e72a332cbedc"
+  },
+  {
+    "seed": 10038,
+    "guarded": true,
+    "steps": 108,
+    "reset": "c800aa85863c3f477aab3b0b12b42d496f8e8a5e94adb4bc7250a0c0707fab2f",
+    "end": "fresh_prediction_required",
+    "first_pad": [
+      89,
+      [
+        "gripper/left_pad1",
+        "gripper/right_pad1"
+      ]
+    ],
+    "first_block": 12,
+    "first_close": [
+      84,
+      0.0,
+      0.8696110056328841
+    ],
+    "max_pad_lift_mm": 69.16,
+    "phases": [
+      [
+        0,
+        "monitor"
+      ],
+      [
+        12,
+        "approach"
+      ],
+      [
+        72,
+        "descend"
+      ],
+      [
+        84,
+        "close"
+      ],
+      [
+        100,
+        "lift"
+      ]
+    ],
+    "stop": null,
+    "archived_trace_sha256": "2c4d6cde2f6be6bd7aebb70bcf4d2c537acc10b377637de7d807e72a332cbedc"
+  },
+  {
+    "seed": 861214,
+    "guarded": false,
+    "steps": 360,
+    "reset": "ce4304f61028886fb04a7a6ea575cb94d23dd430de3259fe0177c90813332872",
+    "end": "step_limit",
+    "first_pad": null,
+    "first_block": null,
+    "first_close": [
+      42,
+      0.0,
+      0.8694172367679637
+    ],
+    "max_pad_lift_mm": 0.0,
+    "phases": [
+      [
+        0,
+        "archive"
+      ]
+    ],
+    "stop": null,
+    "archived_trace_sha256": "c8dd09582d293c3b0cbe812df88537be43c4de020da585f1962c1a2ebf08a9aa"
+  },
+  {
+    "seed": 861214,
+    "guarded": true,
+    "steps": 360,
+    "reset": "ce4304f61028886fb04a7a6ea575cb94d23dd430de3259fe0177c90813332872",
+    "end": "step_limit",
+    "first_pad": null,
+    "first_block": 42,
+    "first_close": null,
+    "max_pad_lift_mm": 0.0,
+    "phases": [
+      [
+        0,
+        "monitor"
+      ],
+      [
+        42,
+        "approach"
+      ],
+      [
+        226,
+        "descend"
+      ]
+    ],
+    "stop": null,
+    "archived_trace_sha256": "c8dd09582d293c3b0cbe812df88537be43c4de020da585f1962c1a2ebf08a9aa"
+  },
+  {
+    "seed": 861222,
+    "guarded": false,
+    "steps": 228,
+    "reset": "aa855c063d7cb714645aecdf75ca9c744c74f86d21d38a1dd9af67d230319c2d",
+    "end": "protective_stop",
+    "first_pad": null,
+    "first_block": null,
+    "first_close": [
+      0,
+      0.0,
+      0.8696490664474985
+    ],
+    "max_pad_lift_mm": 0.0,
+    "phases": [
+      [
+        0,
+        "archive"
+      ]
+    ],
+    "stop": {
+      "limit": "plane:left",
+      "value": 0.451,
+      "step": 228
+    },
+    "archived_trace_sha256": "5bc58ef213bf8c1e031d33b96281efed1c3353cad19d9ecfd3a77fc58476f604"
+  },
+  {
+    "seed": 861222,
+    "guarded": true,
+    "steps": 0,
+    "reset": "aa855c063d7cb714645aecdf75ca9c744c74f86d21d38a1dd9af67d230319c2d",
+    "end": "unmatched_source",
+    "first_pad": null,
+    "first_block": null,
+    "first_close": null,
+    "max_pad_lift_mm": 0.0,
+    "phases": [
+      [
+        0,
+        "abstain"
+      ]
+    ],
+    "stop": null,
+    "archived_trace_sha256": "5bc58ef213bf8c1e031d33b96281efed1c3353cad19d9ecfd3a77fc58476f604"
+  }
+]
