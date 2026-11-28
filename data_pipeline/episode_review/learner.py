@@ -17,6 +17,7 @@ def file_digest(path):
 
 
 def local(root, name):
+    root = root.resolve()
     path = (root / name).resolve()
     if not path.is_relative_to(root):
         raise ValueError("Source artifact escaped the declared shard")
@@ -60,6 +61,8 @@ def materialise(store, output):
                 rows_by_key[key] = (by_id[key[0]], manifest["sources"], decision)
 
     windows = []
+    unique_windows = {}
+    duplicate_windows = 0
     withheld = 0
     for key, gates in sorted(decisions.items()):
         row, sources, decision = rows_by_key[key]
@@ -117,10 +120,24 @@ def materialise(store, output):
             ):
                 raise ValueError("Review window differs from producer index")
             matched.add(w["file"])
+            sample_key = (w["instruction"], w["sha256"])
+            if sample_key in unique_windows:
+                unique_windows[sample_key]["also_recorded_at"].append(
+                    {"episode": key[0], "frame": w["frame"]}
+                )
+                duplicate_windows += 1
+                continue
+            sample = dict(
+                w,
+                file=f"{key[0]}-{w['frame']:04}.npz",
+                parent=key[0],
+                also_recorded_at=[],
+            )
+            unique_windows[sample_key] = sample
             windows.append(
                 (
                     local(shard, w["file"]),
-                    dict(w, file=f"{key[0]}-{w['frame']:04}.npz", parent=key[0]),
+                    sample,
                 )
             )
         if not approved or matched != set(approved):
@@ -153,6 +170,7 @@ def materialise(store, output):
     return {
         "dataset": str(dest),
         "windows": len(windows),
+        "duplicate_windows_removed": duplicate_windows,
         "imitation_episodes": len(episodes),
         "review_or_recovery_episodes": len(queue),
         "excluded_episodes": withheld,

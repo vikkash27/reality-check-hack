@@ -88,6 +88,54 @@ class EpisodeReviewTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             batch(self.store, [self.row, dict(self.row, action_hash="c" * 64)], {})
 
+    def test_same_learner_window_deduplicates_with_episode_provenance(self):
+        payload = b"fixture-applied-window"
+        sha = hashlib.sha256(payload).hexdigest()
+        records = []
+        for parent in ["one", "two"]:
+            shard = self.root / parent
+            shard.mkdir()
+            (shard / "window.npz").write_bytes(payload)
+            window = {
+                "parent": parent,
+                "file": "window.npz",
+                "sha256": sha,
+                "split": "train",
+                "instruction": "place the washer",
+                "frame": 0,
+            }
+            producer = {
+                "source": {"episodes": {parent: {"split": "train"}}},
+                "windows": [window],
+            }
+            path = shard / "manifest.json"
+            path.write_text(json.dumps(producer))
+            records.append(
+                dict(
+                    self.row,
+                    episode_hash=hashlib.sha256(parent.encode()).hexdigest(),
+                    parent=parent,
+                    split="train",
+                    gate="imitation",
+                    source={
+                        "shard": parent,
+                        "manifest": "manifest.json",
+                        "manifest_sha256": hashlib.sha256(
+                            path.read_bytes()
+                        ).hexdigest(),
+                        "windows": [window],
+                    },
+                )
+            )
+        batch(self.store, records, {"native_root": str(self.root)})
+        result = materialise(self.store, self.root / "learner")
+        self.assertEqual(
+            (result["windows"], result["duplicate_windows_removed"]), (1, 1)
+        )
+        [sample] = read(Path(result["dataset"]) / "manifest.json")["windows"]
+        self.assertEqual(len(sample["also_recorded_at"]), 1)
+        self.assertNotEqual(sample["also_recorded_at"][0]["episode"], sample["parent"])
+
     def test_candidate_is_diagnostic_and_enrollment_is_pinned(self):
         from data_pipeline.episode_review.candidate import review_candidate
 
