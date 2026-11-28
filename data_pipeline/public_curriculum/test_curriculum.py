@@ -1,10 +1,11 @@
+import tempfile
 import unittest
 from collections import Counter
 from pathlib import Path
-import tempfile
 
 from .protocol import FIXTURE, ROOMS, TRAY, cases
-from .publish import publish, routing
+from .publish import publish
+from .routing import routing
 
 
 class PublicCurriculumTests(unittest.TestCase):
@@ -52,6 +53,12 @@ class PublicCurriculumTests(unittest.TestCase):
             self.assertEqual(list(Path(tmp).iterdir()), [])
 
     def test_wire_route(self):
+        self.assertEqual(
+            routing(
+                "Put the smaller of the two bolts in its matching hole, then the nut in its matching hex pocket."
+            ),
+            "fixture",
+        )
         self.assertEqual(
             routing(
                 "Insert the bolt nearer the tray into the hole that matches its size, then seat the nut in the hex pocket that matches its size."
