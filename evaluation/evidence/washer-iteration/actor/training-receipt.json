@@ -1,0 +1,58 @@
+{
+  "train": {
+    "count": 160,
+    "sha256": "07733f66c7e840c4d47c2fab5bb78a520d6197abe954d4570e28b28290e5093f"
+  },
+  "scenes": {
+    "count": 800,
+    "sha256": "3a099ba90a783c0dca09a8b7c36a0417688d6d8f3d5e278331dcf203f3507032"
+  },
+  "initial_vision_fit_scene_count": 624,
+  "reset_map_scene_count": 800,
+  "teacher_counts": {
+    "Put the bolt in the tray. complete=True": 18,
+    "Put the washer in the tray. complete=True": 19,
+    "Put the washer in the tray. complete=False": 103,
+    "Put the bolt in the tray. complete=False": 3,
+    "Put the nut in the tray. complete=False": 8,
+    "Put the nut in the tray. complete=True": 9
+  },
+  "washer": {
+    "checkpoint_sha256": "d430b8fa594170dfb19e4a18110bc684815f7a264d69ea84aaa4c1d1c0b1dfbb",
+    "initial_hash": "cc50d594f69a8692218b60e12c5896e707a5c66c93973b88fa51dbfd7ae5dc83",
+    "initial_observation_sha256": "5d5896f55f5f19822edb79661d94be5ef74644f7a4f66d6e4c92ff7899abbdbe",
+    "terminal_hash": "82541e9aff7192f3a9044f98b860d185a273df3ca5b920c4cfa4abbc5e41de8a",
+    "result": true,
+    "score": 101.58963082164934,
+    "stop": null,
+    "safety_peaks": {
+      "tcp_force_n": 1.2896733606503035,
+      "momentum_kg_m_s": 4.419447343455697,
+      "power_w": 25.498194005938934
+    },
+    "limits": {
+      "tcp_speed": 0,
+      "elbow_speed": 0,
+      "joint_clamp": 0
+    },
+    "contact_geoms_at_stop": [],
+    "first_requested_contact": 74,
+    "first_contact": {
+      "part": 74
+    },
+    "max_target_lift_mm": 190.97355148938377,
+    "violations": [],
+    "goals": [
+      {
+        "met": true,
+        "released": true,
+        "at_rest": true,
+        "pose_ok": true
+      }
+    ],
+    "steps": 190,
+    "act_s": 0.016688335002982058,
+    "end_reason": "settled",
+    "elapsed_s": 1.797993416999816
+  }
+}

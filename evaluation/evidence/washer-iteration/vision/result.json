@@ -1,0 +1,182 @@
+{
+  "pack": "b19c5a62c68c830ffa174b880e1d592a42abd9bc",
+  "input_code": "584f39fa0507e0676a8cf2ee47b66126cbf7304d",
+  "teacher": {
+    "initial": "cc50d594f69a8692218b60e12c5896e707a5c66c93973b88fa51dbfd7ae5dc83",
+    "first_part_contact": 74,
+    "max_lift_mm": 193.29427642292092,
+    "success": true,
+    "score": 94.7143084780323,
+    "steps": 306,
+    "stop": null
+  },
+  "training_contact_proxy": {
+    "method": "TCP position reconstructed from demonstrated measured joints at the first near-closed command for washer-worded episodes; not a measured part center.",
+    "n": 108,
+    "nearest_mm": 8.9679085366371,
+    "count_within_20mm": 2,
+    "median_mm": 98.5309846234488
+  },
+  "models": [
+    {
+      "checkpoint_sha256": "d0a85031e1fe5b2c7b909c86981107dc7eea12021c356b1ee594e6a9d275ae89",
+      "initial_hash": "cc50d594f69a8692218b60e12c5896e707a5c66c93973b88fa51dbfd7ae5dc83",
+      "initial_observation_sha256": "5d5896f55f5f19822edb79661d94be5ef74644f7a4f66d6e4c92ff7899abbdbe",
+      "terminal_hash": "8db86ccb5610cdf52ff3872fdbfb0068df9d2766b7acefefa50688be1f7947e4",
+      "steps": 1200,
+      "act_s": 1.2952540019832668,
+      "result": false,
+      "score": 0.0,
+      "stop": null,
+      "safety_peaks": {
+        "tcp_force_n": 0.0,
+        "momentum_kg_m_s": 3.6137743027102665,
+        "power_w": 10.605935209153436
+      },
+      "limits": {
+        "tcp_speed": 0,
+        "elbow_speed": 0,
+        "joint_clamp": 0
+      },
+      "first_requested_contact": null,
+      "max_target_lift_mm": 0.00025262306879410626,
+      "goals": [
+        {
+          "met": false,
+          "released": true,
+          "at_rest": true,
+          "pose_ok": false
+        }
+      ],
+      "violations": [],
+      "end_reason": "step_limit",
+      "variant": "v1-washer",
+      "min_tcp_target_xy_mm": 71.26829237517784,
+      "min_tcp_target_xy_step": 53,
+      "error_xy_mm_at_teacher_contact": 78.46795012712677,
+      "teacher_contact_sample_step": 74,
+      "movie_sha256": "e7ec894e2596543b14af5ef2e73a789efd47832ebeca1e8b320804d03a2817a4"
+    },
+    {
+      "checkpoint_sha256": "d9423b2f9b8f6d0d1671d0e7ff5e0e4fcfad9e09632d7a76f06c7358c4453590",
+      "initial_hash": "cc50d594f69a8692218b60e12c5896e707a5c66c93973b88fa51dbfd7ae5dc83",
+      "initial_observation_sha256": "5d5896f55f5f19822edb79661d94be5ef74644f7a4f66d6e4c92ff7899abbdbe",
+      "terminal_hash": "2ab62521a1c22a95b128c38376a7e4d2adaedbeb12cc39193cbb50d88e443c7a",
+      "steps": 1181,
+      "act_s": 1.6428169599985267,
+      "result": false,
+      "score": 0.0,
+      "stop": {
+        "limit": "joint:J3",
+        "value": -160.001,
+        "step": 1181
+      },
+      "safety_peaks": {
+        "tcp_force_n": 100.70760390160004,
+        "momentum_kg_m_s": 3.5477352834347116,
+        "power_w": 12.55919984100064
+      },
+      "limits": {
+        "tcp_speed": 0,
+        "elbow_speed": 0,
+        "joint_clamp": 0
+      },
+      "first_requested_contact": null,
+      "max_target_lift_mm": 0.00025262306879410626,
+      "goals": [
+        {
+          "met": false,
+          "released": true,
+          "at_rest": true,
+          "pose_ok": false
+        }
+      ],
+      "violations": [],
+      "end_reason": "protective_stop",
+      "variant": "v2-washer",
+      "min_tcp_target_xy_mm": 66.89854614262218,
+      "min_tcp_target_xy_step": 72,
+      "error_xy_mm_at_teacher_contact": 67.05859633316113,
+      "teacher_contact_sample_step": 74,
+      "movie_sha256": "8eef8a92abd8624d649492816b29bc3406eaeacf723c33e6e2dc7b245f9b6064"
+    },
+    {
+      "checkpoint_sha256": "8fdb497c4dc491089f3a6cf1c10058fee51737381b550ea0b8ee1c26744f3716",
+      "initial_hash": "cc50d594f69a8692218b60e12c5896e707a5c66c93973b88fa51dbfd7ae5dc83",
+      "initial_observation_sha256": "5d5896f55f5f19822edb79661d94be5ef74644f7a4f66d6e4c92ff7899abbdbe",
+      "terminal_hash": "c3c851956d2e5895aa05984faff296249b9a000b94c8f598eacd892230536057",
+      "steps": 1200,
+      "act_s": 1.0896329679999326,
+      "result": false,
+      "score": 0.0,
+      "stop": null,
+      "safety_peaks": {
+        "tcp_force_n": 0.0,
+        "momentum_kg_m_s": 2.9873834848248224,
+        "power_w": 14.81326273600798
+      },
+      "limits": {
+        "tcp_speed": 0,
+        "elbow_speed": 0,
+        "joint_clamp": 0
+      },
+      "first_requested_contact": null,
+      "max_target_lift_mm": 0.00025262306879410626,
+      "goals": [
+        {
+          "met": false,
+          "released": true,
+          "at_rest": true,
+          "pose_ok": false
+        }
+      ],
+      "violations": [],
+      "end_reason": "step_limit",
+      "variant": "v3-washer",
+      "min_tcp_target_xy_mm": 15.069731497222596,
+      "min_tcp_target_xy_step": 208,
+      "error_xy_mm_at_teacher_contact": 63.16300111898327,
+      "teacher_contact_sample_step": 74,
+      "movie_sha256": "c3db5adc6cce602f7aa01ae6a9f1961467db0eb7599b34f1b3bd4967d238b535"
+    },
+    {
+      "checkpoint_sha256": "d298a967dd63fbd4412535adb7eb3b680753032d097c0d454b16951fff11c03b",
+      "initial_hash": "cc50d594f69a8692218b60e12c5896e707a5c66c93973b88fa51dbfd7ae5dc83",
+      "initial_observation_sha256": "5d5896f55f5f19822edb79661d94be5ef74644f7a4f66d6e4c92ff7899abbdbe",
+      "terminal_hash": "ad9820ed3536d0f795f75aad736c08cef1bcdc2c9ed452010f6d9e1a5e75aff8",
+      "steps": 1200,
+      "act_s": 1.3026128330129723,
+      "result": false,
+      "score": 0.0,
+      "stop": null,
+      "safety_peaks": {
+        "tcp_force_n": 0.0,
+        "momentum_kg_m_s": 3.4821466028979713,
+        "power_w": 13.670073556043182
+      },
+      "limits": {
+        "tcp_speed": 0,
+        "elbow_speed": 0,
+        "joint_clamp": 0
+      },
+      "first_requested_contact": null,
+      "max_target_lift_mm": 0.00025262306879410626,
+      "goals": [
+        {
+          "met": false,
+          "released": true,
+          "at_rest": true,
+          "pose_ok": false
+        }
+      ],
+      "violations": [],
+      "end_reason": "step_limit",
+      "variant": "v4-washer",
+      "min_tcp_target_xy_mm": 36.09804590102226,
+      "min_tcp_target_xy_step": 100,
+      "error_xy_mm_at_teacher_contact": 73.7734770181075,
+      "teacher_contact_sample_step": 74,
+      "movie_sha256": "d56ac20e328c0ee6924c07e4c01c823d8c45e67d02e9fdc4c32b7453e87af2a2"
+    }
+  ]
+}
