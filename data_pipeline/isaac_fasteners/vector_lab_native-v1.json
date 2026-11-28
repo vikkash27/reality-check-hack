@@ -1,0 +1,420 @@
+{
+  "task": "DATA-03",
+  "input_code": "14a9bc0e1d552dc79e16c80a8580e5ff4b7f4672",
+  "split": "independent_development_probes",
+  "training_action_windows": 0,
+  "audit": {
+    "case_count": 3,
+    "unique_seeds": 3,
+    "unique_resets": 3,
+    "sources_checked": 306,
+    "source_hashes_digest": "ec2e9a26f783b1c45f9a375d8c0648fc6d0cf225b7ac4f592811696b3660b90f",
+    "hits": []
+  },
+  "catalog_revision": "827f45cdffe63ae699351fdba58c50de73e4d40a",
+  "attribution": "SimReady Hardware by Project Sim (Kaedim), CC BY 4.0",
+  "source": "local_catalog_derivative",
+  "native_runtime": {
+    "engine_dir": "/Users/vikkash/.t3/projects/reality-check-hack/.local/contestant-pack/engine",
+    "bundle_published_from": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+    "engine_image_id": "sha256:099424b5ca365e5f197f37301ebe0935b0f8a232a02c7ec01eb13351a9b43d17",
+    "engine_uv_lock_sha256": "127c8fa9b70ff84d1aff4c0008c981c83edce80c09a38ee6774e608cbea01e2a",
+    "mujoco": "4.0.1",
+    "numpy": "2.4.6",
+    "python": "3.12.13",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "mujoco_gl": "cgl"
+  },
+  "frozen_input_manifest_sha256": "32f6272f31ca8c596141efe1258e82e5cf9e730f8f95e255c8709dad0a87e426",
+  "native_trace_sha256": "1756e7fbec6717faab0769afb06d0d8e840041634084b5738095a9da4700f669",
+  "usd_sha256": "ff0385b1d1b629ef00dfb2efe13d71b1c617d79fb5aa07f29d82ebbb826af2d5",
+  "cases": [
+    {
+      "seed": 13717011,
+      "reset": "46e4093bc7826bc6b28e5825f5b02f77eed1fd8a00e910e5c55261881fdb7aff",
+      "target": "nut_shallow_chamfer",
+      "initial_xyz": [
+        0.6119147443134026,
+        -0.4026379684269243,
+        0.009546248469756942
+      ],
+      "yaw_spawn_deg": 8,
+      "lateral_offset_m": 0.0,
+      "source": {
+        "id": "nut_shallow_chamfer",
+        "kind": "nut",
+        "source": "nut_iso4032_m24x3_nylon",
+        "mesh": "nut_shallow_chamfer.obj",
+        "sha256": "64e7ee14652b66d173be684ec4aa491e23b56782b6802fe5579236d4a739f485",
+        "vertices": 5527,
+        "triangles": 11054,
+        "dimensions": {
+          "across_flats_mm": 35.00040146160258,
+          "chamfer_depth_mm": 0.6952185976755159,
+          "bore_vertex_diameter_mm": 20.174176321828302,
+          "thickness_mm": 20.0
+        },
+        "bounds_m": [
+          [
+            -0.017500016729462255,
+            -0.02020578822889382,
+            -0.01
+          ],
+          [
+            0.017500384732140318,
+            0.02020561538630402,
+            0.01
+          ]
+        ]
+      },
+      "mass_kg": 0.00938650079088101,
+      "colliders": [
+        [
+          "part_target_hit_0",
+          "mjGEOM_MESH"
+        ]
+      ],
+      "native": {
+        "steps": 1080,
+        "seconds": 5.4,
+        "arm_range_deg": [
+          0.20320033628197473,
+          6.9344600028472865,
+          0.4921205563151766,
+          7.445361856877661,
+          0.3323879628053285,
+          0.040536506694820104
+        ],
+        "fingers_range_deg": [
+          32.03772660116526,
+          32.03727934884909
+        ],
+        "peak_lift_mm": 55.81420411346189,
+        "min_hold_lift_mm": 54.11710806059903,
+        "phased_bilateral": {
+          "close": {
+            "samples": 200,
+            "bilateral": 19
+          },
+          "lift": {
+            "samples": 410,
+            "bilateral": 410
+          },
+          "hold": {
+            "samples": 250,
+            "bilateral": 250
+          },
+          "release": {
+            "samples": 220,
+            "bilateral": 11
+          }
+        },
+        "retained_35mm_entire_hold": true,
+        "released_to_table": true,
+        "close_lift_hold_release_pass": true,
+        "hold_s": 1.25,
+        "hold_slip_relative_to_pad_midpoint_mm": 0.0496266887786287,
+        "peak_pad_normal_N": [
+          44.78081887035037,
+          44.73176619369937
+        ],
+        "final_displacement_mm": [
+          -13.125414313183704,
+          2.202354777547433,
+          -0.2115885286393549
+        ],
+        "hold_mean_normal_N": [
+          44.7254718634877,
+          44.72520810062351
+        ]
+      },
+      "stop": null,
+      "safety": {
+        "tcp_force_n": 94.24270510758654,
+        "momentum_kg_m_s": 1.59336813542351,
+        "power_w": 2.1210844840373975
+      },
+      "decoys_clear": true,
+      "placement_practice_score": 0.0,
+      "placement_success": false
+    },
+    {
+      "seed": 13717012,
+      "reset": "f8b03af7b183ac3dd1f8b1bf7aac57091215ac59e75f788dca978e5737a39f04",
+      "target": "nut_deep_chamfer",
+      "initial_xyz": [
+        0.6275513888032525,
+        -0.3764917151712989,
+        0.010434834767118902
+      ],
+      "yaw_spawn_deg": 32,
+      "lateral_offset_m": 0.0015,
+      "source": {
+        "id": "nut_deep_chamfer",
+        "kind": "nut",
+        "source": "nut_iso4032_m24x3_nylon",
+        "mesh": "nut_deep_chamfer.obj",
+        "sha256": "d3cd2f11b2ce148bfccd3997627fb1dc3a5c290b9306a165f9f15b7a667d7c2b",
+        "vertices": 5527,
+        "triangles": 11054,
+        "dimensions": {
+          "across_flats_mm": 36.000412931934065,
+          "chamfer_depth_mm": 1.7968725474122542,
+          "bore_vertex_diameter_mm": 20.750581359594833,
+          "thickness_mm": 21.0
+        },
+        "bounds_m": [
+          [
+            -0.01800001720744689,
+            -0.02078309646400507,
+            -0.0105
+          ],
+          [
+            0.01800039572448718,
+            0.020782918683055564,
+            0.0105
+          ]
+        ]
+      },
+      "mass_kg": 0.010331647745262143,
+      "colliders": [
+        [
+          "part_target_hit_0",
+          "mjGEOM_MESH"
+        ]
+      ],
+      "native": {
+        "steps": 1080,
+        "seconds": 5.4,
+        "arm_range_deg": [
+          0.22816606031129202,
+          6.963924313527014,
+          0.4930428303368136,
+          7.6050490839765805,
+          0.6066131533119383,
+          0.05689072571233495
+        ],
+        "fingers_range_deg": [
+          31.563003850410094,
+          31.5625241126224
+        ],
+        "peak_lift_mm": 55.6964150830551,
+        "min_hold_lift_mm": 54.01129329329898,
+        "phased_bilateral": {
+          "close": {
+            "samples": 200,
+            "bilateral": 0
+          },
+          "lift": {
+            "samples": 410,
+            "bilateral": 343
+          },
+          "hold": {
+            "samples": 250,
+            "bilateral": 250
+          },
+          "release": {
+            "samples": 220,
+            "bilateral": 11
+          }
+        },
+        "retained_35mm_entire_hold": true,
+        "released_to_table": true,
+        "close_lift_hold_release_pass": true,
+        "hold_s": 1.25,
+        "hold_slip_relative_to_pad_midpoint_mm": 0.041634587150281996,
+        "peak_pad_normal_N": [
+          44.95539549451743,
+          44.82105050854975
+        ],
+        "final_displacement_mm": [
+          -7.065010687858253,
+          -3.3585866514289076,
+          8.167659604207955e-08
+        ],
+        "hold_mean_normal_N": [
+          44.815572794616415,
+          44.81525266419202
+        ]
+      },
+      "stop": null,
+      "safety": {
+        "tcp_force_n": 93.7295124159404,
+        "momentum_kg_m_s": 1.620588048376133,
+        "power_w": 2.043640895931837
+      },
+      "decoys_clear": true,
+      "placement_practice_score": 0.0,
+      "placement_success": false
+    },
+    {
+      "seed": 13717013,
+      "reset": "eb51f165a7008cbf93618c5bbc851a77855bc2f14bfe829045135c608020614b",
+      "target": "washer_narrow_rim",
+      "initial_xyz": [
+        0.6456703111955134,
+        -0.37662730281674883,
+        0.001696157393566824
+      ],
+      "yaw_spawn_deg": 67,
+      "lateral_offset_m": -0.001,
+      "source": {
+        "id": "washer_narrow_rim",
+        "kind": "washer",
+        "source": "washer_iso7089_m30_brass",
+        "mesh": "washer_narrow_rim.obj",
+        "sha256": "678b4f4a860174485c5289caa52854e2c976e89db42906a113f6892174d84354",
+        "vertices": 504,
+        "triangles": 1008,
+        "dimensions": {
+          "outside_mm": 58.00000000000001,
+          "bore_mm": 36.00000000000001,
+          "radial_rim_mm": 11.000000000000004,
+          "thickness_mm": 3.4
+        },
+        "bounds_m": [
+          [
+            -0.028999999308499464,
+            -0.02899098451495827,
+            -0.0017
+          ],
+          [
+            0.028999999308499464,
+            0.02899098451495827,
+            0.0017
+          ]
+        ]
+      },
+      "mass_kg": 0.0037536013522081247,
+      "colliders": [
+        [
+          "part_target_hit_0",
+          "mjGEOM_BOX"
+        ],
+        [
+          "part_target_hit_1",
+          "mjGEOM_BOX"
+        ],
+        [
+          "part_target_hit_2",
+          "mjGEOM_BOX"
+        ],
+        [
+          "part_target_hit_3",
+          "mjGEOM_BOX"
+        ],
+        [
+          "part_target_hit_4",
+          "mjGEOM_BOX"
+        ],
+        [
+          "part_target_hit_5",
+          "mjGEOM_BOX"
+        ],
+        [
+          "part_target_hit_6",
+          "mjGEOM_BOX"
+        ],
+        [
+          "part_target_hit_7",
+          "mjGEOM_BOX"
+        ],
+        [
+          "part_target_hit_8",
+          "mjGEOM_BOX"
+        ],
+        [
+          "part_target_hit_9",
+          "mjGEOM_BOX"
+        ],
+        [
+          "part_target_hit_10",
+          "mjGEOM_BOX"
+        ],
+        [
+          "part_target_hit_11",
+          "mjGEOM_BOX"
+        ],
+        [
+          "part_target_hit_12",
+          "mjGEOM_BOX"
+        ],
+        [
+          "part_target_hit_13",
+          "mjGEOM_BOX"
+        ],
+        [
+          "part_target_hit_14",
+          "mjGEOM_BOX"
+        ],
+        [
+          "part_target_hit_15",
+          "mjGEOM_BOX"
+        ]
+      ],
+      "native": {
+        "steps": 1080,
+        "seconds": 5.4,
+        "arm_range_deg": [
+          0.12209889120408622,
+          6.752855456889966,
+          0.46964686062511674,
+          7.418209770152179,
+          0.3626105433762212,
+          0.05196370525491453
+        ],
+        "fingers_range_deg": [
+          26.258099096967754,
+          26.254598694162127
+        ],
+        "peak_lift_mm": 57.14048826916137,
+        "min_hold_lift_mm": 55.46286899949689,
+        "phased_bilateral": {
+          "close": {
+            "samples": 200,
+            "bilateral": 0
+          },
+          "lift": {
+            "samples": 410,
+            "bilateral": 365
+          },
+          "hold": {
+            "samples": 250,
+            "bilateral": 250
+          },
+          "release": {
+            "samples": 220,
+            "bilateral": 10
+          }
+        },
+        "retained_35mm_entire_hold": true,
+        "released_to_table": true,
+        "close_lift_hold_release_pass": true,
+        "hold_s": 1.25,
+        "hold_slip_relative_to_pad_midpoint_mm": 0.029309364922766513,
+        "peak_pad_normal_N": [
+          46.18718856130498,
+          46.170162606676236
+        ],
+        "final_displacement_mm": [
+          -1.581319267113357,
+          -2.3726970622480748,
+          -3.43084935461313e-10
+        ],
+        "hold_mean_normal_N": [
+          46.02564046434565,
+          46.02243779072969
+        ]
+      },
+      "stop": null,
+      "safety": {
+        "tcp_force_n": 93.38242637942668,
+        "momentum_kg_m_s": 1.6708458573258098,
+        "power_w": 2.1915388266545355
+      },
+      "decoys_clear": true,
+      "placement_practice_score": 0.0,
+      "placement_success": false
+    }
+  ]
+}
