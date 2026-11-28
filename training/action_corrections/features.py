@@ -24,11 +24,11 @@ def context(instruction):
 
 def extract(obs):
     from fixture import perception
-    from fastener_goals import grounding
-    from kit_choice import kit_models, tray_from_registration
+    from . import runtime_vision as grounding
+    from .runtime_vision import kit_models, tray_from_registration
     from kinematics import rz
     from vision import decode
-    from washer import side_washer
+    from .runtime_vision import side_washer
     from washer_rim import side_prior
     from bolt_transport.pose import estimate
 
