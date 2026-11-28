@@ -1,0 +1,88 @@
+{
+  "runs": {
+    "shared_cache_readback": {
+      "sandbox": "sb-U1xTnn15UNGTMvNrQnoiEd",
+      "app": "ap-0LW3TUSEANNCnGRtQv9n6r",
+      "created": 1795890623.463637,
+      "started": 1795890625.930844,
+      "finished": 1795890722.543966,
+      "queue_s": 2.4672069549560547,
+      "gpu_seconds": 0.0,
+      "cpu_core_seconds": 192.001727581,
+      "memory_gib_seconds": 1536.013820648,
+      "gpu": ""
+    },
+    "native_h100": {
+      "sandbox": "sb-plbO5eR8FtUDsCGu38HiRA",
+      "app": "ap-g8Z4u0vzunDwaCEYaNHX6N",
+      "created": 1795890320.529252,
+      "started": 1795890322.650941,
+      "finished": 1795890587.169417,
+      "queue_s": 2.1216888427734375,
+      "gpu_seconds": 261.999466657,
+      "cpu_core_seconds": 523.998933315,
+      "memory_gib_seconds": 4191.991466522,
+      "gpu": "H100"
+    },
+    "queued_rtx": {
+      "sandbox": "sb-u30dpe0QGPocKcTdgwUe4h",
+      "app": "ap-xneFqQWOy6yeqmlr5LV2y7",
+      "created": 1795889905.726365,
+      "started": 0.0,
+      "finished": 0.0,
+      "queue_s": null,
+      "gpu_seconds": 0.0,
+      "cpu_core_seconds": 0.0,
+      "memory_gib_seconds": 0.0,
+      "gpu": "",
+      "state": "Cancelled while waiting for allocation; zero metered GPU time"
+    },
+    "collect": {
+      "sandbox": "sb-3YCBpa6lhk6uT6WaZEdYd8",
+      "app": "ap-YYUJgKBn8LKnR2EcCMOasH",
+      "created": 1795889874.465404,
+      "started": 1795889875.946542,
+      "finished": 1795889894.591013,
+      "queue_s": 1.481137990951538,
+      "gpu_seconds": 0.0,
+      "cpu_core_seconds": 36.182808876,
+      "memory_gib_seconds": 289.462471008,
+      "gpu": ""
+    },
+    "linux": {
+      "sandbox": "sb-1ZNwBz5aIKIighW6usKZZy",
+      "app": "ap-kl2wZeLrM7EBgqS0amnCfM",
+      "created": 1795890020.807196,
+      "started": 1795890021.806525,
+      "finished": 1795890074.527866,
+      "queue_s": 0.9993290901184082,
+      "gpu_seconds": 0.0,
+      "cpu_core_seconds": 149.999223947,
+      "memory_gib_seconds": 299.998447895,
+      "gpu": ""
+    }
+  },
+  "rates_usd": {
+    "h100_second": 0.001097,
+    "sandbox_core_second": 3.942e-05,
+    "sandbox_gib_second": 6.67e-06
+  },
+  "price_source": "https://modal.com/pricing",
+  "estimated_compute_usd": 0.3651,
+  "excludes": [
+    "existing hybrid cache production",
+    "local Mac processing",
+    "storage and network",
+    "credits"
+  ],
+  "observed_native_encoder": {
+    "device": "NVIDIA H100 80GB HBM3",
+    "three_views_ms_p50_p95": [
+      311.0014114999906,
+      320.59312699999583
+    ],
+    "peak_torch_bytes": 39629074944,
+    "decisions": 210,
+    "process_exit": 0
+  }
+}

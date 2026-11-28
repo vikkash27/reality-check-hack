@@ -130,7 +130,13 @@ def reuse_coarse(volume, output):
     import numpy as np
 
     cache = volume / "runs/act-flux-bolt/encoder-swap01/cache"
-    marker = json.loads((cache / "complete.json").read_bytes())
+    marker_path = cache / "complete.json"
+    if (
+        digest(marker_path)
+        != "dc605d6d969cfc0ccec61ba7ef60a40007daffd3de4df4ac0e7a488d00fbe389"
+    ):
+        raise ValueError("Unexpected published cache digest")
+    marker = json.loads(marker_path.read_bytes())
     if (
         marker["base"] != BASE
         or marker["source"] != DATA
