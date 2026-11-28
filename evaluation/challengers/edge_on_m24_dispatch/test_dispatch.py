@@ -5,7 +5,7 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-from .export import export
+from .export import TREES, export
 
 
 class DispatchTest(unittest.TestCase):
@@ -25,6 +25,13 @@ class DispatchTest(unittest.TestCase):
         for path in self.shipping.rglob("*"):
             if path.is_file() and path.name != "manifest.json":
                 self.assertEqual(path.read_bytes(), (self.source/path.relative_to(self.shipping)).read_bytes())
+
+    def test_previous_control_export_inside_checkout(self):
+        from .bench import digest
+        with TemporaryDirectory(dir=Path(__file__).parent) as tmp:
+            dest = Path(tmp)/"previous"
+            export(dest, "previous")
+            self.assertEqual(digest(dest), TREES["previous"])
 
     def test_route_state_and_duplicate_calls(self):
         # Separate interpreter prevents an unrelated participant export from supplying modules.

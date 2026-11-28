@@ -7,6 +7,7 @@ from pathlib import Path
 from statistics import mean
 
 from .bench import BANKS, PUBLIC
+from .export import TREES
 
 ARMS = ("shipping", "previous", "candidate")
 
@@ -56,6 +57,7 @@ def compare(root, out):
             paths = ([root/f"known-{arm}.log"] if bank == "known"
                      else sorted((root/"fresh").glob(f"{arm}-*.log")))
             meta, rows = read_arm(paths)
+            assert meta["source"] == TREES[arm]
             assert meta["arm"] == arm and meta["bank"] == bank and set(keys) == set(rows)
             by_arm[arm], metadata[arm] = rows, meta
             compact(out/f"{bank}-{arm}.jsonl.gz", (rows[k] for k in keys))
@@ -119,7 +121,13 @@ def compare(root, out):
             for v in grouped["M24 edge"]:
                 seed = v["case"][0]
                 s,p = (probes[arm][seed] for arm in ("shipping","previous"))
-                diagnosis.append(dict(seed=seed, gate=v["gate"], first_packet_diff=s["reset_response"]!=p["reset_response"],
+                candidate = by_arm["candidate"][seed,24]
+                stages = [stage.split("/")[-1] for _,stage in candidate["stages"]]
+                diagnosis.append(dict(seed=seed, room=v["room"], gate=v["gate"],
+                    touched="m24" in candidate["first_contact"], sweep="push_across" in stages,
+                    reobserve="reobserve" in stages, lifted_mm=candidate["bilateral_lift_mm"].get("m24",0.),
+                    candidate_failure=candidate["reason"] or [item["reason"] for item in candidate["finished"] if not item["done"]],
+                    first_packet_diff=s["reset_response"]!=p["reset_response"],
                     shipping_initial_motion=s["moves"], shipping_stage=s["stage"], previous_stage=p["stage"],
                     previous_placed=by_arm["previous"][seed,24]["success"],
                     candidate_placed=by_arm["candidate"][seed,24]["success"],

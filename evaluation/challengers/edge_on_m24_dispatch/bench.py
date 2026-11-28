@@ -12,6 +12,8 @@ from evaluation.challengers.fastener_goals.benchmark import encoded_digest, epis
 from evaluation.challengers.nut_pose_scale.bench import Instrument, PUBLIC, digest
 from training.nut_perception.scenes import PACK, environment, room
 
+from .export import TREES
+
 BANKS = {
     "known": [(98173044, 36), (98173045, 24), (98173044, 24), (98173048, 24)],
     "fresh": [(seed, size) for seed in range(98178000, 98178080) for size in (24, 36)]
@@ -59,6 +61,7 @@ def run(source, arm, bank, shard, shards):
     eng = engine.load()
     runtime = engine.provenance(eng)
     assert runtime["bundle_published_from"] == PACK
+    assert digest(source) == TREES[arm], f"unexpected {arm} export"
     print("META " + json.dumps(dict(runtime=runtime, arm=arm, bank=bank, source=digest(source),
           weights=digest(Path(os.environ["RC_WEIGHTS_DIR"])), opencv=cv2.__version__)), flush=True)
     for seed, variant in BANKS[bank][shard::shards]:

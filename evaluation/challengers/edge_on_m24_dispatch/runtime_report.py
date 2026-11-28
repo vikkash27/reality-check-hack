@@ -4,11 +4,12 @@ import ast
 import json
 from pathlib import Path
 
+from .export import TREES
+
 ARMS = ("shipping", "previous", "candidate")
 
 
-def collect(root, paired, out):
-    sources = json.loads(paired.read_text())["fresh"]["meta"]
+def collect(root, out):
     panels = {}
     for study, name, cases in (
         ("known", "runtime2", [(98173044,24),(98173045,24),(98173044,36)]),
@@ -23,7 +24,7 @@ def collect(root, paired, out):
             assert "ALL PASS" in lines and (path/(arm+".err")).read_text() == ""
             def value(prefix):
                 return next(line[len(prefix):] for line in lines if line.startswith(prefix))
-            assert value("SOURCE ") == sources[arm]["source"]
+            assert value("SOURCE ") == TREES[arm]
             info = json.loads((path/(arm+".json")).read_text())
             info.update(source=value("SOURCE "), device=value("DEVICE "), ready=ast.literal_eval(value("READY ")),
                         selftest="ALL PASS", loader=[s for s in lines if s.startswith("PASS ")],
@@ -46,6 +47,6 @@ def collect(root, paired, out):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
-    for arg in ("root","paired","out"):
+    for arg in ("root","out"):
         cli.add_argument(arg, type=Path)
     collect(**vars(cli.parse_args()))

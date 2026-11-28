@@ -1,6 +1,7 @@
 """Assemble a participant in a new directory using immutable Git objects."""
 import argparse
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -9,6 +10,11 @@ from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
 PREVIOUS = "245a09ec7a067cf252afe32477116be463fee657"
+TREES = {
+    "shipping": "89af0a077bef7774df19ccc9b65c1721236b2fda49b2a0c2b17ca6ed2edd18f6",
+    "previous": "beca5c7096ada5bedab5177ccb25b7c96f311fc439f006ef46397b17c5067e30",
+    "candidate": "14c6db7170fa28da612d4a71429bded1ac5d5352a47f6714599a52ff27114765",
+}
 PRIOR_DIR = "evaluation/challengers/edge_on_nut"
 
 
@@ -22,9 +28,11 @@ def export(root, arm):
                 ["git", "show", f"{PREVIOUS}:{PRIOR_DIR}/{name}"]))
         def prior(destination, selection):
             subprocess.run([sys.executable, str(tmp / "export.py"), str(destination), selection],
-                           check=True)
+                           env=dict(os.environ, GIT_CEILING_DIRECTORIES=str(tmp)), check=True)
         if arm == "previous":
-            prior(root, "candidate")
+            # The historical git-apply command must run outside the scaffold.
+            prior(tmp / "standalone", "candidate")
+            shutil.copytree(tmp / "standalone", root)
             return
         prior(root, "shipping")
         if arm == "shipping":

@@ -1,0 +1,1835 @@
+{
+  "known": {
+    "arms": {
+      "shipping": {
+        "app": "ap-x8DBw1UqSoVHD9IZvSVaGh",
+        "id": "sb-n232K3gupZIk6IkEumEL8M",
+        "task": "ta-01M8HPP4RJ2KV1483FBYGP6RRS",
+        "image": "im-Zv7bXueZNCVGu54cpYUrUG",
+        "exitcode": 0,
+        "base": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+        "source": "89af0a077bef7774df19ccc9b65c1721236b2fda49b2a0c2b17ca6ed2edd18f6",
+        "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 620.70.06",
+        "ready": [
+          {
+            "ready": true,
+            "contract": "v0",
+            "schema_version": 3,
+            "capabilities": {
+              "chunking": true,
+              "caching": false
+            }
+          },
+          0.428
+        ],
+        "selftest": "ALL PASS",
+        "loader": [
+          "PASS manifest.json is valid (model link is supplied in the dashboard; weights not downloaded)",
+          "PASS entry point resolved by rc_runtime.loader (path appended last, shadow checks, Policy resolved)",
+          "PASS load() in 0.0 s, act() in 77 ms on a step-0 observation: valid action_chunk (6 actions)",
+          "PASS /healthz 200 {} immediately (after 22 ms, pre-weights)",
+          "PASS /readyz not-ready before load, contract v0, schema_version 3, capabilities",
+          "PASS /readyz flips ready after load() completes",
+          "PASS /act echoes episode_id/step verbatim (body + X-RC-* headers) + action",
+          "PASS malformed /act (missing step) -> 400 with readable message",
+          "PASS /act rejects schema v2 and incomplete goal views",
+          "PASS a failed load() stays not-ready and exposes only a bounded error"
+        ],
+        "peaks": {
+          "summed_rss_kib": 2046048,
+          "device_used_mib": 420
+        },
+        "rows": [
+          {
+            "seed": 98173044,
+            "size": 24,
+            "state": "f5fcf760279caf5c045b90b38b8efdd0b98f814e3b1e4f758d00b9d7394c784b",
+            "reset": "557aaedd76a1ea0163ede6d8d240c8091e813a5b2b7fd1b3792573a8887e9843",
+            "applied": "6d0cafc1232d497386db538cf15074dbd6d3dbe5432bd7418d075660cd5ce76a",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 96,
+            "elapsed_s": 0.621670889000006
+          },
+          {
+            "seed": 98173045,
+            "size": 24,
+            "state": "5b5c57c5626cb1f12d96ccb62f7b7be836f720c65327020db88c086de72b60b3",
+            "reset": "41681f0832bbc5b0b756eb5ec8f5362492c1e5bf5f83796e73e6e9b3b2c369a2",
+            "applied": "923db48cb64d28b2e3210747ceed0d19c34a4c9b1ec23b49b7704ab0e2f7a2da",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 103,
+            "elapsed_s": 0.8660463679999975
+          },
+          {
+            "seed": 98173044,
+            "size": 36,
+            "state": "f5fcf760279caf5c045b90b38b8efdd0b98f814e3b1e4f758d00b9d7394c784b",
+            "reset": "64346a2e0447c737fa7c88fdec68dadd2fda991c133328b930ae2943d95045ab",
+            "applied": "c84d62e562d9671aaf0c561ee44dcf10e354f66c4a97f182845aaa1722a2550c",
+            "success": true,
+            "score": 83.1517578761631,
+            "stop": null,
+            "steps": 232,
+            "calls": 29,
+            "elapsed_s": 0.23677356800000204
+          }
+        ]
+      },
+      "previous": {
+        "app": "ap-x8DBw1UqSoVHD9IZvSVaGh",
+        "id": "sb-7VDtesmOgLSLkSnVrPMvGq",
+        "task": "ta-01M8HPWSBM1BG2NN0TJ7PC0RYS",
+        "image": "im-Zv7bXueZNCVGu54cpYUrUG",
+        "exitcode": 0,
+        "base": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+        "source": "beca5c7096ada5bedab5177ccb25b7c96f311fc439f006ef46397b17c5067e30",
+        "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 620.70.06",
+        "ready": [
+          {
+            "ready": true,
+            "contract": "v0",
+            "schema_version": 3,
+            "capabilities": {
+              "chunking": true,
+              "caching": false
+            }
+          },
+          0.443
+        ],
+        "selftest": "ALL PASS",
+        "loader": [
+          "PASS manifest.json is valid (model link is supplied in the dashboard; weights not downloaded)",
+          "PASS entry point resolved by rc_runtime.loader (path appended last, shadow checks, Policy resolved)",
+          "PASS load() in 0.0 s, act() in 108 ms on a step-0 observation: valid action_chunk (6 actions)",
+          "PASS /healthz 200 {} immediately (after 28 ms, pre-weights)",
+          "PASS /readyz not-ready before load, contract v0, schema_version 3, capabilities",
+          "PASS /readyz flips ready after load() completes",
+          "PASS /act echoes episode_id/step verbatim (body + X-RC-* headers) + action",
+          "PASS malformed /act (missing step) -> 400 with readable message",
+          "PASS /act rejects schema v2 and incomplete goal views",
+          "PASS a failed load() stays not-ready and exposes only a bounded error"
+        ],
+        "peaks": {
+          "summed_rss_kib": 1996716,
+          "device_used_mib": 420
+        },
+        "rows": [
+          {
+            "seed": 98173044,
+            "size": 24,
+            "state": "f5fcf760279caf5c045b90b38b8efdd0b98f814e3b1e4f758d00b9d7394c784b",
+            "reset": "557aaedd76a1ea0163ede6d8d240c8091e813a5b2b7fd1b3792573a8887e9843",
+            "applied": "5b0ac39a3603eda41eb80c8c71de7ff9af22a91615eadf28019d56a22181fd9c",
+            "success": true,
+            "score": 83.46045234685786,
+            "stop": null,
+            "steps": 400,
+            "calls": 50,
+            "elapsed_s": 0.6628166639999957
+          },
+          {
+            "seed": 98173045,
+            "size": 24,
+            "state": "5b5c57c5626cb1f12d96ccb62f7b7be836f720c65327020db88c086de72b60b3",
+            "reset": "41681f0832bbc5b0b756eb5ec8f5362492c1e5bf5f83796e73e6e9b3b2c369a2",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.3040361389999955
+          },
+          {
+            "seed": 98173044,
+            "size": 36,
+            "state": "f5fcf760279caf5c045b90b38b8efdd0b98f814e3b1e4f758d00b9d7394c784b",
+            "reset": "64346a2e0447c737fa7c88fdec68dadd2fda991c133328b930ae2943d95045ab",
+            "applied": "93927fa8ee5734c06fa962d62091901e34dea89b6098229e421edfcc1e7e142a",
+            "success": true,
+            "score": 90.26150470772464,
+            "stop": null,
+            "steps": 232,
+            "calls": 29,
+            "elapsed_s": 0.2857738169999937
+          }
+        ]
+      },
+      "candidate": {
+        "app": "ap-x8DBw1UqSoVHD9IZvSVaGh",
+        "id": "sb-8eOk4DXLM69gc2eO2NHPb5",
+        "task": "ta-01M8HPNASEJCHKYG4G3MQ555CS",
+        "image": "im-Zv7bXueZNCVGu54cpYUrUG",
+        "exitcode": 0,
+        "base": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+        "source": "14c6db7170fa28da612d4a71429bded1ac5d5352a47f6714599a52ff27114765",
+        "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 620.70.06",
+        "ready": [
+          {
+            "ready": true,
+            "contract": "v0",
+            "schema_version": 3,
+            "capabilities": {
+              "chunking": true,
+              "caching": false
+            }
+          },
+          0.426
+        ],
+        "selftest": "ALL PASS",
+        "loader": [
+          "PASS manifest.json is valid (model link is supplied in the dashboard; weights not downloaded)",
+          "PASS entry point resolved by rc_runtime.loader (path appended last, shadow checks, Policy resolved)",
+          "PASS load() in 0.0 s, act() in 69 ms on a step-0 observation: valid action_chunk (6 actions)",
+          "PASS /healthz 200 {} immediately (after 15 ms, pre-weights)",
+          "PASS /readyz not-ready before load, contract v0, schema_version 3, capabilities",
+          "PASS /readyz flips ready after load() completes",
+          "PASS /act echoes episode_id/step verbatim (body + X-RC-* headers) + action",
+          "PASS malformed /act (missing step) -> 400 with readable message",
+          "PASS /act rejects schema v2 and incomplete goal views",
+          "PASS a failed load() stays not-ready and exposes only a bounded error"
+        ],
+        "peaks": {
+          "summed_rss_kib": 2124916,
+          "device_used_mib": 420
+        },
+        "rows": [
+          {
+            "seed": 98173044,
+            "size": 24,
+            "state": "f5fcf760279caf5c045b90b38b8efdd0b98f814e3b1e4f758d00b9d7394c784b",
+            "reset": "557aaedd76a1ea0163ede6d8d240c8091e813a5b2b7fd1b3792573a8887e9843",
+            "applied": "5b0ac39a3603eda41eb80c8c71de7ff9af22a91615eadf28019d56a22181fd9c",
+            "success": true,
+            "score": 83.46045234685786,
+            "stop": null,
+            "steps": 400,
+            "calls": 50,
+            "elapsed_s": 0.549326419999999
+          },
+          {
+            "seed": 98173045,
+            "size": 24,
+            "state": "5b5c57c5626cb1f12d96ccb62f7b7be836f720c65327020db88c086de72b60b3",
+            "reset": "41681f0832bbc5b0b756eb5ec8f5362492c1e5bf5f83796e73e6e9b3b2c369a2",
+            "applied": "923db48cb64d28b2e3210747ceed0d19c34a4c9b1ec23b49b7704ab0e2f7a2da",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 103,
+            "elapsed_s": 0.7227688140000046
+          },
+          {
+            "seed": 98173044,
+            "size": 36,
+            "state": "f5fcf760279caf5c045b90b38b8efdd0b98f814e3b1e4f758d00b9d7394c784b",
+            "reset": "64346a2e0447c737fa7c88fdec68dadd2fda991c133328b930ae2943d95045ab",
+            "applied": "c84d62e562d9671aaf0c561ee44dcf10e354f66c4a97f182845aaa1722a2550c",
+            "success": true,
+            "score": 83.1517578761631,
+            "stop": null,
+            "steps": 232,
+            "calls": 29,
+            "elapsed_s": 0.19068558199999863
+          }
+        ]
+      }
+    },
+    "parity": [
+      {
+        "seed": 98173044,
+        "size": 24,
+        "shipping": false,
+        "previous": true
+      },
+      {
+        "seed": 98173045,
+        "size": 24,
+        "shipping": true,
+        "previous": false
+      },
+      {
+        "seed": 98173044,
+        "size": 36,
+        "shipping": true,
+        "previous": false
+      }
+    ]
+  },
+  "replicate": {
+    "arms": {
+      "shipping": {
+        "app": "ap-3IyL0SLSs9NyM7AHfcjetE",
+        "id": "sb-eprsStB5FeUHHitctionC3",
+        "task": "ta-01M8HPTGJQRYYKXWQAS3NZQ19S",
+        "image": "im-Zv7bXueZNCVGu54cpYUrUG",
+        "exitcode": 0,
+        "base": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+        "source": "89af0a077bef7774df19ccc9b65c1721236b2fda49b2a0c2b17ca6ed2edd18f6",
+        "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 620.70.06",
+        "ready": [
+          {
+            "ready": true,
+            "contract": "v0",
+            "schema_version": 3,
+            "capabilities": {
+              "chunking": true,
+              "caching": false
+            }
+          },
+          0.426
+        ],
+        "selftest": "ALL PASS",
+        "loader": [
+          "PASS manifest.json is valid (model link is supplied in the dashboard; weights not downloaded)",
+          "PASS entry point resolved by rc_runtime.loader (path appended last, shadow checks, Policy resolved)",
+          "PASS load() in 0.0 s, act() in 70 ms on a step-0 observation: valid action_chunk (6 actions)",
+          "PASS /healthz 200 {} immediately (after 16 ms, pre-weights)",
+          "PASS /readyz not-ready before load, contract v0, schema_version 3, capabilities",
+          "PASS /readyz flips ready after load() completes",
+          "PASS /act echoes episode_id/step verbatim (body + X-RC-* headers) + action",
+          "PASS malformed /act (missing step) -> 400 with readable message",
+          "PASS /act rejects schema v2 and incomplete goal views",
+          "PASS a failed load() stays not-ready and exposes only a bounded error"
+        ],
+        "peaks": {
+          "summed_rss_kib": 2073848,
+          "device_used_mib": 417
+        },
+        "rows": [
+          {
+            "seed": 98178000,
+            "size": 24,
+            "state": "fc92953f422df13b247f8505afb1e6af65e043425bd6b62cbc1d293d8bfd7d8c",
+            "reset": "1aa83d0c1e42b11912a8412fc3735b28139962fbb5c12a58cb00b54c06c5f1f1",
+            "applied": "b1fe0b29c5befb66c6972db33fcff2fc3d16901e8a97eca635a3bec92bbb0eb6",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 96,
+            "elapsed_s": 0.5982526999999997
+          },
+          {
+            "seed": 98178000,
+            "size": 36,
+            "state": "fc92953f422df13b247f8505afb1e6af65e043425bd6b62cbc1d293d8bfd7d8c",
+            "reset": "05edee29cbb208d95fa6fce2a228d850c57e41e1b81e64f0dc9d2e7bcb4e10c2",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.24960054299999967
+          },
+          {
+            "seed": 98178001,
+            "size": 24,
+            "state": "4d4ee187b18c3faff942a3cadf3343cfffded079f316c56c81a0ea5bacfddfb3",
+            "reset": "40af560acbf5e8837540f4288638ddc5e8acd78eefc02680df52eb440d9dabe7",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.2031865669999977
+          },
+          {
+            "seed": 98178001,
+            "size": 36,
+            "state": "4d4ee187b18c3faff942a3cadf3343cfffded079f316c56c81a0ea5bacfddfb3",
+            "reset": "dc6f9a6dc133b0cecd0b9889cc12812913256086617bc839a4a811a9667d24fe",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.20892279399999758
+          },
+          {
+            "seed": 98178002,
+            "size": 24,
+            "state": "cf2b55856a6f5c29d891746965cbf20b0dcc2ad53fd4ae5e2566b7ab8b5af3f2",
+            "reset": "c9f44d7aa7c6e147f3af1a3ce2df174f83841287a14dd0caf5ac4c84b5f691de",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.24161159299998936
+          },
+          {
+            "seed": 98178002,
+            "size": 36,
+            "state": "cf2b55856a6f5c29d891746965cbf20b0dcc2ad53fd4ae5e2566b7ab8b5af3f2",
+            "reset": "9409441001aba05038fba139d86e3b4db850f28917b4c22348384982e934e3d7",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.2234845590000063
+          },
+          {
+            "seed": 98178003,
+            "size": 24,
+            "state": "71427a1afc741e648ea8dec16cae29f9192e8f49d14546d00ead50827b49e046",
+            "reset": "7d67c4670ea36c3e19fd9f5bd8daa666d0ec0a6dfe6b58259deae2304b94f708",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.19990040599997272
+          },
+          {
+            "seed": 98178003,
+            "size": 36,
+            "state": "71427a1afc741e648ea8dec16cae29f9192e8f49d14546d00ead50827b49e046",
+            "reset": "86b087aa130d6a7c85e275b99cf9fea04d00687d3069979307b51202a90c95dd",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.2185371710000119
+          },
+          {
+            "seed": 98178004,
+            "size": 24,
+            "state": "a17a556b1e98c23f1764e9b126d07077a361e3f500fc56984a94a063c4752822",
+            "reset": "c9551f107f9de77679496b8967bbb0e405f84202f89119c457fe3c0398cb0983",
+            "applied": "d3e12a6aedf409ed10faa9ffa9937a164fd5ececd000452c533aa06ad14deeb7",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 96,
+            "elapsed_s": 0.4797625449999998
+          },
+          {
+            "seed": 98178004,
+            "size": 36,
+            "state": "a17a556b1e98c23f1764e9b126d07077a361e3f500fc56984a94a063c4752822",
+            "reset": "009c6504b19527c87b42c5a42bc70db0ece9696555793821ce588fff5a0e8ebb",
+            "applied": "49ff479b58619759edf4b6a36b738cb422d5a08a048a66402dce4f1bab46c74e",
+            "success": true,
+            "score": 81.15635875581606,
+            "stop": null,
+            "steps": 232,
+            "calls": 29,
+            "elapsed_s": 0.21355427299997842
+          },
+          {
+            "seed": 98178005,
+            "size": 24,
+            "state": "0f5498c9e246cff5b4a3cd6921da5385e774a29586d9ec8fced932c2b5046f6e",
+            "reset": "36b7e966632e7bfabf1aee214434101e80646ada4190c0666c1d2593162e8c38",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.20340577300000717
+          },
+          {
+            "seed": 98178005,
+            "size": 36,
+            "state": "0f5498c9e246cff5b4a3cd6921da5385e774a29586d9ec8fced932c2b5046f6e",
+            "reset": "896778d38cb1c5fc1cb79db15516987b22c4dc9f5b4e3451efe8225bef60a3c1",
+            "applied": "21acf16349b6be65eebdf1204f78294939104e5f11a10af19c26746c69fa36e5",
+            "success": true,
+            "score": 80.82712072856272,
+            "stop": null,
+            "steps": 232,
+            "calls": 29,
+            "elapsed_s": 0.2156735599999955
+          },
+          {
+            "seed": 98178006,
+            "size": 24,
+            "state": "c0c1f0b730b13f2c2b08b231f0d2180d503c77d3ffa60649c820547d5cfe77fa",
+            "reset": "3b5b947aaab8baa958fc60e8117717116172b5a440c1491abd3d88ce9364bf7f",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.20236824099998785
+          },
+          {
+            "seed": 98178006,
+            "size": 36,
+            "state": "c0c1f0b730b13f2c2b08b231f0d2180d503c77d3ffa60649c820547d5cfe77fa",
+            "reset": "e11e8807b0f5050e8cc6ae376c183896e0975bffb2bce0355c3c67fb3e2e18b7",
+            "applied": "2d5239ccbd5a3eec70fca68af0fd61bc2e57ea44de19f02cd0ec154f98f286fc",
+            "success": true,
+            "score": 77.84955769962811,
+            "stop": null,
+            "steps": 424,
+            "calls": 53,
+            "elapsed_s": 0.34463670300002747
+          },
+          {
+            "seed": 98178007,
+            "size": 24,
+            "state": "95e7048a52d57526aa54a8e6b25efb1e26fe228d646cceb2577acff3c8309d8f",
+            "reset": "3efeb4e6057ebb10c7f76f0ef79593df70097c33f86419230a8c4db2e8b35064",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.21251525300002072
+          },
+          {
+            "seed": 98178007,
+            "size": 36,
+            "state": "95e7048a52d57526aa54a8e6b25efb1e26fe228d646cceb2577acff3c8309d8f",
+            "reset": "054868db91296cde2cae13b542a77c328474adeff7c5f440a912623954cb6701",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.2140802530000343
+          },
+          {
+            "seed": 98178008,
+            "size": 24,
+            "state": "83c4853cab369fa71d74a70fd5023a5dd27b531b31e7cb3848dcc047f5b70158",
+            "reset": "a5a98ac184a62440f2d86c311407d96ded47b84fe38e3fc67707921e33328707",
+            "applied": "308e177fd4ba46ff14999aa5a7c63d9b4328fb46d023e6ceed238f36625cfd85",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 97,
+            "elapsed_s": 0.5103137620000169
+          },
+          {
+            "seed": 98178008,
+            "size": 36,
+            "state": "83c4853cab369fa71d74a70fd5023a5dd27b531b31e7cb3848dcc047f5b70158",
+            "reset": "88ef719ca276066a65bf194a32e040231b462d4c0f6a1d891af3dfb5a20bdeca",
+            "applied": "6b524f386303a28a6451bc3c677af494db2a55d315ad151b1459d845cdf40d40",
+            "success": true,
+            "score": 98.56838371350247,
+            "stop": null,
+            "steps": 232,
+            "calls": 29,
+            "elapsed_s": 0.22319394699999862
+          },
+          {
+            "seed": 98178009,
+            "size": 24,
+            "state": "6da869837bd2e6df6817038e683eb618f4e52cff44646fc409e3bd468d21212d",
+            "reset": "09d40559b35738f98f9535291b54f21f64abd18eacff163d0ee8d1febf5b3687",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.20465648000001835
+          },
+          {
+            "seed": 98178009,
+            "size": 36,
+            "state": "6da869837bd2e6df6817038e683eb618f4e52cff44646fc409e3bd468d21212d",
+            "reset": "c759ff9d7c946ef5400ff427dc57d19e358c29ab726ed1fe128e9c4d5353d582",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.19566041699999204
+          },
+          {
+            "seed": 98178010,
+            "size": 24,
+            "state": "4b7284c6a5e86e670e00544ad0f481089ad87cc3416a20541f28d2013f7aa9a5",
+            "reset": "ec8861b106ebeafb4f5f5d75e59531e7156d28679d7cd1161a640243c1d33f9f",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.20858883199997535
+          },
+          {
+            "seed": 98178010,
+            "size": 36,
+            "state": "4b7284c6a5e86e670e00544ad0f481089ad87cc3416a20541f28d2013f7aa9a5",
+            "reset": "121ca7783f31af064bb18203a4093c6151ac43120942e393a40d591f42eeaf33",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.1972612150000117
+          },
+          {
+            "seed": 98178011,
+            "size": 24,
+            "state": "06e70aeb236ab2e7b9adacf6eeacccec9fcb75f08739f716284899aed7c90cca",
+            "reset": "f49116980321fdd70ba4989f20a0315e4e8453998347d59c2b889ead2ac4c753",
+            "applied": "57745d787e5fff2942a0b1d7baee9acd6149f3606b267a7ff727ad4a4983082c",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 101,
+            "elapsed_s": 0.6247787760000065
+          },
+          {
+            "seed": 98178011,
+            "size": 36,
+            "state": "06e70aeb236ab2e7b9adacf6eeacccec9fcb75f08739f716284899aed7c90cca",
+            "reset": "1abdbd68a4b1faf1e7b4b655eba252fa7195be4847a8dd3b5456bb52ac321cc1",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.19053981499999395
+          },
+          {
+            "seed": 98178012,
+            "size": 24,
+            "state": "fe1c41b524dad2c29c6e2727599defa4d94df1e2cb8446450fe9eeace671af79",
+            "reset": "502bc3f3afe39b2a43edc856e65278158947c7db5337559963d5a0f1f37794d9",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.1913186930000066
+          },
+          {
+            "seed": 98178012,
+            "size": 36,
+            "state": "fe1c41b524dad2c29c6e2727599defa4d94df1e2cb8446450fe9eeace671af79",
+            "reset": "6687df1f1ae7e6d39c163aa62d6c3517040944acae1c9e5060799518cbcd4e2f",
+            "applied": "2a21b567b6cd588193d1f9ebdf5b60e05277640b7497a9aaa73d98bb09a3d738",
+            "success": true,
+            "score": 88.99131859268175,
+            "stop": null,
+            "steps": 240,
+            "calls": 30,
+            "elapsed_s": 0.22203188500000692
+          },
+          {
+            "seed": 98178013,
+            "size": 24,
+            "state": "5e8eea712fa260ed85f9b97b2626956c5066b420e97568c5e7adffba8493ca59",
+            "reset": "e2e8322610a860bba74222768a6a345b6d3fb447411bbeb32d652285ac923553",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.2151654260000342
+          },
+          {
+            "seed": 98178013,
+            "size": 36,
+            "state": "5e8eea712fa260ed85f9b97b2626956c5066b420e97568c5e7adffba8493ca59",
+            "reset": "e3e17e94022a7886890cd01f548762d833d7e3b6ed7b07d51575ddd2840e810f",
+            "applied": "181fa7e02acff5ad4efade25fceaca86ea3bed1bb9d3c3daa7f32ec4d0234007",
+            "success": true,
+            "score": 93.28282277574588,
+            "stop": null,
+            "steps": 240,
+            "calls": 30,
+            "elapsed_s": 0.23393229599999898
+          },
+          {
+            "seed": 98178014,
+            "size": 24,
+            "state": "a6256d334d6cc48920d7c89416eced93025e58931f55c7fc68bef03c26b02c9e",
+            "reset": "e7eb6c7974f664c3c91fc263f38ac8f18c087e5ef3d64d8f059827d7230e7d9a",
+            "applied": "f57fd87514690183328c0c8e54e9aa93f8b0354360b54b7e5cf47e268ff4727f",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 97,
+            "elapsed_s": 0.5222594059999182
+          },
+          {
+            "seed": 98178014,
+            "size": 36,
+            "state": "a6256d334d6cc48920d7c89416eced93025e58931f55c7fc68bef03c26b02c9e",
+            "reset": "1ac374c286881ab028985a1b2b24422868510ff225857584b779b5472d3f90f4",
+            "applied": "3bf159dad65d75e0fa97c629381d4b543caf93b0f7163603a1cadf617241aa16",
+            "success": true,
+            "score": 90.24915117051216,
+            "stop": null,
+            "steps": 417,
+            "calls": 53,
+            "elapsed_s": 0.34617513099989594
+          },
+          {
+            "seed": 98178015,
+            "size": 24,
+            "state": "e53c9374f293260ec7b2233445deeaeb2cb9a8b2ca7f37f6f710df7f8aef57e0",
+            "reset": "bbfb199722b6047665b166df5c838c264981e8448bebe715f845674633f9fb1c",
+            "applied": "a5382e821938b3f77f5359753cd4a3f714d63c79c1e947eed67bafddc74101dc",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 95,
+            "elapsed_s": 0.47139681399991673
+          },
+          {
+            "seed": 98178015,
+            "size": 36,
+            "state": "e53c9374f293260ec7b2233445deeaeb2cb9a8b2ca7f37f6f710df7f8aef57e0",
+            "reset": "5581923aac5043244fabc439a19fb40f19d98663407c6a37e4b91f0717378fe1",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.21584804399995505
+          }
+        ]
+      },
+      "previous": {
+        "app": "ap-3IyL0SLSs9NyM7AHfcjetE",
+        "id": "sb-pHu1550H0BbASW6KZ3VE7c",
+        "task": "ta-01M8HQ0YCZ4M2JWFFC06FKS68S",
+        "image": "im-Zv7bXueZNCVGu54cpYUrUG",
+        "exitcode": 0,
+        "base": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+        "source": "beca5c7096ada5bedab5177ccb25b7c96f311fc439f006ef46397b17c5067e30",
+        "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 620.70.06",
+        "ready": [
+          {
+            "ready": true,
+            "contract": "v0",
+            "schema_version": 3,
+            "capabilities": {
+              "chunking": true,
+              "caching": false
+            }
+          },
+          0.427
+        ],
+        "selftest": "ALL PASS",
+        "loader": [
+          "PASS manifest.json is valid (model link is supplied in the dashboard; weights not downloaded)",
+          "PASS entry point resolved by rc_runtime.loader (path appended last, shadow checks, Policy resolved)",
+          "PASS load() in 0.0 s, act() in 66 ms on a step-0 observation: valid action_chunk (6 actions)",
+          "PASS /healthz 200 {} immediately (after 15 ms, pre-weights)",
+          "PASS /readyz not-ready before load, contract v0, schema_version 3, capabilities",
+          "PASS /readyz flips ready after load() completes",
+          "PASS /act echoes episode_id/step verbatim (body + X-RC-* headers) + action",
+          "PASS malformed /act (missing step) -> 400 with readable message",
+          "PASS /act rejects schema v2 and incomplete goal views",
+          "PASS a failed load() stays not-ready and exposes only a bounded error"
+        ],
+        "peaks": {
+          "summed_rss_kib": 2289268,
+          "device_used_mib": 421
+        },
+        "rows": [
+          {
+            "seed": 98178000,
+            "size": 24,
+            "state": "fc92953f422df13b247f8505afb1e6af65e043425bd6b62cbc1d293d8bfd7d8c",
+            "reset": "1aa83d0c1e42b11912a8412fc3735b28139962fbb5c12a58cb00b54c06c5f1f1",
+            "applied": "06584b9537b05378362f2c6d0f5bdb0554cc629171aeb69d6f99ffb911e379a3",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 78,
+            "elapsed_s": 0.43082867899999844
+          },
+          {
+            "seed": 98178000,
+            "size": 36,
+            "state": "fc92953f422df13b247f8505afb1e6af65e043425bd6b62cbc1d293d8bfd7d8c",
+            "reset": "05edee29cbb208d95fa6fce2a228d850c57e41e1b81e64f0dc9d2e7bcb4e10c2",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.20128179399999802
+          },
+          {
+            "seed": 98178001,
+            "size": 24,
+            "state": "4d4ee187b18c3faff942a3cadf3343cfffded079f316c56c81a0ea5bacfddfb3",
+            "reset": "40af560acbf5e8837540f4288638ddc5e8acd78eefc02680df52eb440d9dabe7",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.1970343010000022
+          },
+          {
+            "seed": 98178001,
+            "size": 36,
+            "state": "4d4ee187b18c3faff942a3cadf3343cfffded079f316c56c81a0ea5bacfddfb3",
+            "reset": "dc6f9a6dc133b0cecd0b9889cc12812913256086617bc839a4a811a9667d24fe",
+            "applied": "9f4f8ea984accdc60b23aee3192627bce532a525bc6f15bcaecde9e46ae69d0f",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 78,
+            "elapsed_s": 0.30374561500000397
+          },
+          {
+            "seed": 98178002,
+            "size": 24,
+            "state": "cf2b55856a6f5c29d891746965cbf20b0dcc2ad53fd4ae5e2566b7ab8b5af3f2",
+            "reset": "c9f44d7aa7c6e147f3af1a3ce2df174f83841287a14dd0caf5ac4c84b5f691de",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.19621177500001075
+          },
+          {
+            "seed": 98178002,
+            "size": 36,
+            "state": "cf2b55856a6f5c29d891746965cbf20b0dcc2ad53fd4ae5e2566b7ab8b5af3f2",
+            "reset": "9409441001aba05038fba139d86e3b4db850f28917b4c22348384982e934e3d7",
+            "applied": "9879ea6acc777076b3f462633a539cdb610d714bf2bc7698520b5141db3cdbe3",
+            "success": false,
+            "score": 4.039651114953702,
+            "stop": null,
+            "steps": 1200,
+            "calls": 94,
+            "elapsed_s": 0.4138403270000133
+          },
+          {
+            "seed": 98178003,
+            "size": 24,
+            "state": "71427a1afc741e648ea8dec16cae29f9192e8f49d14546d00ead50827b49e046",
+            "reset": "7d67c4670ea36c3e19fd9f5bd8daa666d0ec0a6dfe6b58259deae2304b94f708",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.20292701000001045
+          },
+          {
+            "seed": 98178003,
+            "size": 36,
+            "state": "71427a1afc741e648ea8dec16cae29f9192e8f49d14546d00ead50827b49e046",
+            "reset": "86b087aa130d6a7c85e275b99cf9fea04d00687d3069979307b51202a90c95dd",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.19852140799999773
+          },
+          {
+            "seed": 98178004,
+            "size": 24,
+            "state": "a17a556b1e98c23f1764e9b126d07077a361e3f500fc56984a94a063c4752822",
+            "reset": "c9551f107f9de77679496b8967bbb0e405f84202f89119c457fe3c0398cb0983",
+            "applied": "d9449e0a0b070f34753bac29d3aca181d307ef42e90261f81dfd617e40e933c2",
+            "success": true,
+            "score": 86.93085853396019,
+            "stop": null,
+            "steps": 392,
+            "calls": 49,
+            "elapsed_s": 0.434139768000005
+          },
+          {
+            "seed": 98178004,
+            "size": 36,
+            "state": "a17a556b1e98c23f1764e9b126d07077a361e3f500fc56984a94a063c4752822",
+            "reset": "009c6504b19527c87b42c5a42bc70db0ece9696555793821ce588fff5a0e8ebb",
+            "applied": "e92f1c7aebe250f27f5cc0a664085c13a2c2b2f1803c925bb78b24b950a1b473",
+            "success": true,
+            "score": 82.54794127249662,
+            "stop": null,
+            "steps": 232,
+            "calls": 29,
+            "elapsed_s": 0.22742868100000635
+          },
+          {
+            "seed": 98178005,
+            "size": 24,
+            "state": "0f5498c9e246cff5b4a3cd6921da5385e774a29586d9ec8fced932c2b5046f6e",
+            "reset": "36b7e966632e7bfabf1aee214434101e80646ada4190c0666c1d2593162e8c38",
+            "applied": "63bb18697d3b525d165e9756be1c3cf55990afc37f8f493765ff72096fb388d0",
+            "success": true,
+            "score": 97.2881869049588,
+            "stop": null,
+            "steps": 256,
+            "calls": 32,
+            "elapsed_s": 0.2939961999999987
+          },
+          {
+            "seed": 98178005,
+            "size": 36,
+            "state": "0f5498c9e246cff5b4a3cd6921da5385e774a29586d9ec8fced932c2b5046f6e",
+            "reset": "896778d38cb1c5fc1cb79db15516987b22c4dc9f5b4e3451efe8225bef60a3c1",
+            "applied": "6c9462436d9bf14bdd6c6ea7dfd675d9199c733890d97c1b8df05e43ec437311",
+            "success": true,
+            "score": 83.72904048416879,
+            "stop": null,
+            "steps": 248,
+            "calls": 31,
+            "elapsed_s": 0.23162566599999934
+          },
+          {
+            "seed": 98178006,
+            "size": 24,
+            "state": "c0c1f0b730b13f2c2b08b231f0d2180d503c77d3ffa60649c820547d5cfe77fa",
+            "reset": "3b5b947aaab8baa958fc60e8117717116172b5a440c1491abd3d88ce9364bf7f",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.19120578899999074
+          },
+          {
+            "seed": 98178006,
+            "size": 36,
+            "state": "c0c1f0b730b13f2c2b08b231f0d2180d503c77d3ffa60649c820547d5cfe77fa",
+            "reset": "e11e8807b0f5050e8cc6ae376c183896e0975bffb2bce0355c3c67fb3e2e18b7",
+            "applied": "86c922ccb148b31a4c0c60be850c3c7b93f8f8c89e76be03c6572d90fe00da57",
+            "success": false,
+            "score": 4.089629031855934,
+            "stop": null,
+            "steps": 1200,
+            "calls": 94,
+            "elapsed_s": 0.4032132820000136
+          },
+          {
+            "seed": 98178007,
+            "size": 24,
+            "state": "95e7048a52d57526aa54a8e6b25efb1e26fe228d646cceb2577acff3c8309d8f",
+            "reset": "3efeb4e6057ebb10c7f76f0ef79593df70097c33f86419230a8c4db2e8b35064",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.2038463359999838
+          },
+          {
+            "seed": 98178007,
+            "size": 36,
+            "state": "95e7048a52d57526aa54a8e6b25efb1e26fe228d646cceb2577acff3c8309d8f",
+            "reset": "054868db91296cde2cae13b542a77c328474adeff7c5f440a912623954cb6701",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.20375057299999355
+          },
+          {
+            "seed": 98178008,
+            "size": 24,
+            "state": "83c4853cab369fa71d74a70fd5023a5dd27b531b31e7cb3848dcc047f5b70158",
+            "reset": "a5a98ac184a62440f2d86c311407d96ded47b84fe38e3fc67707921e33328707",
+            "applied": "899ceb0680358b09b298cfb469a7fe24cd4ffee10bbacd6d34651c1132b2d71e",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 78,
+            "elapsed_s": 0.37991497300002663
+          },
+          {
+            "seed": 98178008,
+            "size": 36,
+            "state": "83c4853cab369fa71d74a70fd5023a5dd27b531b31e7cb3848dcc047f5b70158",
+            "reset": "88ef719ca276066a65bf194a32e040231b462d4c0f6a1d891af3dfb5a20bdeca",
+            "applied": "e3a6f75d9d955a729604af43f1516a909e14dba25d04e1ff9889370347677f80",
+            "success": true,
+            "score": 86.76162596512532,
+            "stop": null,
+            "steps": 232,
+            "calls": 29,
+            "elapsed_s": 0.22811876399997288
+          },
+          {
+            "seed": 98178009,
+            "size": 24,
+            "state": "6da869837bd2e6df6817038e683eb618f4e52cff44646fc409e3bd468d21212d",
+            "reset": "09d40559b35738f98f9535291b54f21f64abd18eacff163d0ee8d1febf5b3687",
+            "applied": "ee66f7728c55f4d86c8549b38cbc0fb17d91ca7cb390ac5b82e50945ed5ac506",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 78,
+            "elapsed_s": 0.378121209000021
+          },
+          {
+            "seed": 98178009,
+            "size": 36,
+            "state": "6da869837bd2e6df6817038e683eb618f4e52cff44646fc409e3bd468d21212d",
+            "reset": "c759ff9d7c946ef5400ff427dc57d19e358c29ab726ed1fe128e9c4d5353d582",
+            "applied": "595a83c789f1a3b752a6ae313a16230c307c36abffb5d1aef4047e2561ca376f",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 78,
+            "elapsed_s": 0.32865104299996517
+          },
+          {
+            "seed": 98178010,
+            "size": 24,
+            "state": "4b7284c6a5e86e670e00544ad0f481089ad87cc3416a20541f28d2013f7aa9a5",
+            "reset": "ec8861b106ebeafb4f5f5d75e59531e7156d28679d7cd1161a640243c1d33f9f",
+            "applied": "19042216b9b7da01f29811572077be2e58536f7d908113c16e855f7652303db8",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 78,
+            "elapsed_s": 0.37270381199999036
+          },
+          {
+            "seed": 98178010,
+            "size": 36,
+            "state": "4b7284c6a5e86e670e00544ad0f481089ad87cc3416a20541f28d2013f7aa9a5",
+            "reset": "121ca7783f31af064bb18203a4093c6151ac43120942e393a40d591f42eeaf33",
+            "applied": "043e291b3ad5cb4be98afdd81ef45f4408403b6683efe17b9987981ab9f74914",
+            "success": false,
+            "score": 4.08892017617565,
+            "stop": null,
+            "steps": 1200,
+            "calls": 94,
+            "elapsed_s": 0.3706159840000751
+          },
+          {
+            "seed": 98178011,
+            "size": 24,
+            "state": "06e70aeb236ab2e7b9adacf6eeacccec9fcb75f08739f716284899aed7c90cca",
+            "reset": "f49116980321fdd70ba4989f20a0315e4e8453998347d59c2b889ead2ac4c753",
+            "applied": "a9c2d37a0e3d3dbe398754adb37ca9f25c27c71859a1604b1e47907c791873b4",
+            "success": true,
+            "score": 96.57311605596743,
+            "stop": null,
+            "steps": 240,
+            "calls": 30,
+            "elapsed_s": 0.2895821169999948
+          },
+          {
+            "seed": 98178011,
+            "size": 36,
+            "state": "06e70aeb236ab2e7b9adacf6eeacccec9fcb75f08739f716284899aed7c90cca",
+            "reset": "1abdbd68a4b1faf1e7b4b655eba252fa7195be4847a8dd3b5456bb52ac321cc1",
+            "applied": "c1c892172d1139ee4262ac91e19e2079b0086303ddd3d6347c19776ad650bddc",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 78,
+            "elapsed_s": 0.30254648700002207
+          },
+          {
+            "seed": 98178012,
+            "size": 24,
+            "state": "fe1c41b524dad2c29c6e2727599defa4d94df1e2cb8446450fe9eeace671af79",
+            "reset": "502bc3f3afe39b2a43edc856e65278158947c7db5337559963d5a0f1f37794d9",
+            "applied": "17234d2fbf3f87560b33691056d0a992c640a0c229cba51c02e1ba224d200b42",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 79,
+            "elapsed_s": 0.3614246639999976
+          },
+          {
+            "seed": 98178012,
+            "size": 36,
+            "state": "fe1c41b524dad2c29c6e2727599defa4d94df1e2cb8446450fe9eeace671af79",
+            "reset": "6687df1f1ae7e6d39c163aa62d6c3517040944acae1c9e5060799518cbcd4e2f",
+            "applied": "57c4900bcdd7bf1464cb276ba6b7e0819a99e0b277909ea1265367731d919f03",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 79,
+            "elapsed_s": 0.31338014100003164
+          },
+          {
+            "seed": 98178013,
+            "size": 24,
+            "state": "5e8eea712fa260ed85f9b97b2626956c5066b420e97568c5e7adffba8493ca59",
+            "reset": "e2e8322610a860bba74222768a6a345b6d3fb447411bbeb32d652285ac923553",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.19115605200001085
+          },
+          {
+            "seed": 98178013,
+            "size": 36,
+            "state": "5e8eea712fa260ed85f9b97b2626956c5066b420e97568c5e7adffba8493ca59",
+            "reset": "e3e17e94022a7886890cd01f548762d833d7e3b6ed7b07d51575ddd2840e810f",
+            "applied": "8c34f9fe4bb3cf91bb57cdfe324be86accc2190f96521a7a9edf2f28081a0e39",
+            "success": true,
+            "score": 98.21928094887363,
+            "stop": null,
+            "steps": 240,
+            "calls": 30,
+            "elapsed_s": 0.22686051100000526
+          },
+          {
+            "seed": 98178014,
+            "size": 24,
+            "state": "a6256d334d6cc48920d7c89416eced93025e58931f55c7fc68bef03c26b02c9e",
+            "reset": "e7eb6c7974f664c3c91fc263f38ac8f18c087e5ef3d64d8f059827d7230e7d9a",
+            "applied": "54e949dc96fa97c6f3c0a0675841cfb62be5cbd74128f332a0f46eb6cdfe0674",
+            "success": true,
+            "score": 83.33944887571022,
+            "stop": null,
+            "steps": 232,
+            "calls": 29,
+            "elapsed_s": 0.28607716900002345
+          },
+          {
+            "seed": 98178014,
+            "size": 36,
+            "state": "a6256d334d6cc48920d7c89416eced93025e58931f55c7fc68bef03c26b02c9e",
+            "reset": "1ac374c286881ab028985a1b2b24422868510ff225857584b779b5472d3f90f4",
+            "applied": "3dae3d08d4fe560501855eac32127c9c7d310ebf942748a4abcfc6d59be49775",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 78,
+            "elapsed_s": 0.2954430800000054
+          },
+          {
+            "seed": 98178015,
+            "size": 24,
+            "state": "e53c9374f293260ec7b2233445deeaeb2cb9a8b2ca7f37f6f710df7f8aef57e0",
+            "reset": "bbfb199722b6047665b166df5c838c264981e8448bebe715f845674633f9fb1c",
+            "applied": "e7a31ce1bd6bc120fef9d6eea3f6bf601833d9cb3f22757821582e1ed34c2f1b",
+            "success": true,
+            "score": 95.2101996396554,
+            "stop": null,
+            "steps": 240,
+            "calls": 30,
+            "elapsed_s": 0.29098792899998926
+          },
+          {
+            "seed": 98178015,
+            "size": 36,
+            "state": "e53c9374f293260ec7b2233445deeaeb2cb9a8b2ca7f37f6f710df7f8aef57e0",
+            "reset": "5581923aac5043244fabc439a19fb40f19d98663407c6a37e4b91f0717378fe1",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.19469910399995882
+          }
+        ]
+      },
+      "candidate": {
+        "app": "ap-3IyL0SLSs9NyM7AHfcjetE",
+        "id": "sb-U373ZI37ycZhdH0k0gm0wL",
+        "task": "ta-01M8HPTXJZB0FB3HQ4DMDFQ9JS",
+        "image": "im-Zv7bXueZNCVGu54cpYUrUG",
+        "exitcode": 0,
+        "base": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+        "source": "14c6db7170fa28da612d4a71429bded1ac5d5352a47f6714599a52ff27114765",
+        "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 620.70.06",
+        "ready": [
+          {
+            "ready": true,
+            "contract": "v0",
+            "schema_version": 3,
+            "capabilities": {
+              "chunking": true,
+              "caching": false
+            }
+          },
+          0.424
+        ],
+        "selftest": "ALL PASS",
+        "loader": [
+          "PASS manifest.json is valid (model link is supplied in the dashboard; weights not downloaded)",
+          "PASS entry point resolved by rc_runtime.loader (path appended last, shadow checks, Policy resolved)",
+          "PASS load() in 0.0 s, act() in 66 ms on a step-0 observation: valid action_chunk (6 actions)",
+          "PASS /healthz 200 {} immediately (after 14 ms, pre-weights)",
+          "PASS /readyz not-ready before load, contract v0, schema_version 3, capabilities",
+          "PASS /readyz flips ready after load() completes",
+          "PASS /act echoes episode_id/step verbatim (body + X-RC-* headers) + action",
+          "PASS malformed /act (missing step) -> 400 with readable message",
+          "PASS /act rejects schema v2 and incomplete goal views",
+          "PASS a failed load() stays not-ready and exposes only a bounded error"
+        ],
+        "peaks": {
+          "summed_rss_kib": 2248132,
+          "device_used_mib": 418
+        },
+        "rows": [
+          {
+            "seed": 98178000,
+            "size": 24,
+            "state": "fc92953f422df13b247f8505afb1e6af65e043425bd6b62cbc1d293d8bfd7d8c",
+            "reset": "1aa83d0c1e42b11912a8412fc3735b28139962fbb5c12a58cb00b54c06c5f1f1",
+            "applied": "06584b9537b05378362f2c6d0f5bdb0554cc629171aeb69d6f99ffb911e379a3",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 78,
+            "elapsed_s": 0.5275617560000008
+          },
+          {
+            "seed": 98178000,
+            "size": 36,
+            "state": "fc92953f422df13b247f8505afb1e6af65e043425bd6b62cbc1d293d8bfd7d8c",
+            "reset": "05edee29cbb208d95fa6fce2a228d850c57e41e1b81e64f0dc9d2e7bcb4e10c2",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.2098336870000077
+          },
+          {
+            "seed": 98178001,
+            "size": 24,
+            "state": "4d4ee187b18c3faff942a3cadf3343cfffded079f316c56c81a0ea5bacfddfb3",
+            "reset": "40af560acbf5e8837540f4288638ddc5e8acd78eefc02680df52eb440d9dabe7",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.22734424999998737
+          },
+          {
+            "seed": 98178001,
+            "size": 36,
+            "state": "4d4ee187b18c3faff942a3cadf3343cfffded079f316c56c81a0ea5bacfddfb3",
+            "reset": "dc6f9a6dc133b0cecd0b9889cc12812913256086617bc839a4a811a9667d24fe",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.189463304000002
+          },
+          {
+            "seed": 98178002,
+            "size": 24,
+            "state": "cf2b55856a6f5c29d891746965cbf20b0dcc2ad53fd4ae5e2566b7ab8b5af3f2",
+            "reset": "c9f44d7aa7c6e147f3af1a3ce2df174f83841287a14dd0caf5ac4c84b5f691de",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.25539123500001004
+          },
+          {
+            "seed": 98178002,
+            "size": 36,
+            "state": "cf2b55856a6f5c29d891746965cbf20b0dcc2ad53fd4ae5e2566b7ab8b5af3f2",
+            "reset": "9409441001aba05038fba139d86e3b4db850f28917b4c22348384982e934e3d7",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.1790562859999909
+          },
+          {
+            "seed": 98178003,
+            "size": 24,
+            "state": "71427a1afc741e648ea8dec16cae29f9192e8f49d14546d00ead50827b49e046",
+            "reset": "7d67c4670ea36c3e19fd9f5bd8daa666d0ec0a6dfe6b58259deae2304b94f708",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.2565377060000067
+          },
+          {
+            "seed": 98178003,
+            "size": 36,
+            "state": "71427a1afc741e648ea8dec16cae29f9192e8f49d14546d00ead50827b49e046",
+            "reset": "86b087aa130d6a7c85e275b99cf9fea04d00687d3069979307b51202a90c95dd",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.23022086600001757
+          },
+          {
+            "seed": 98178004,
+            "size": 24,
+            "state": "a17a556b1e98c23f1764e9b126d07077a361e3f500fc56984a94a063c4752822",
+            "reset": "c9551f107f9de77679496b8967bbb0e405f84202f89119c457fe3c0398cb0983",
+            "applied": "d9449e0a0b070f34753bac29d3aca181d307ef42e90261f81dfd617e40e933c2",
+            "success": true,
+            "score": 86.93085853396019,
+            "stop": null,
+            "steps": 392,
+            "calls": 49,
+            "elapsed_s": 0.5301018599999949
+          },
+          {
+            "seed": 98178004,
+            "size": 36,
+            "state": "a17a556b1e98c23f1764e9b126d07077a361e3f500fc56984a94a063c4752822",
+            "reset": "009c6504b19527c87b42c5a42bc70db0ece9696555793821ce588fff5a0e8ebb",
+            "applied": "49ff479b58619759edf4b6a36b738cb422d5a08a048a66402dce4f1bab46c74e",
+            "success": true,
+            "score": 81.15635875581606,
+            "stop": null,
+            "steps": 232,
+            "calls": 29,
+            "elapsed_s": 0.21403332299999178
+          },
+          {
+            "seed": 98178005,
+            "size": 24,
+            "state": "0f5498c9e246cff5b4a3cd6921da5385e774a29586d9ec8fced932c2b5046f6e",
+            "reset": "36b7e966632e7bfabf1aee214434101e80646ada4190c0666c1d2593162e8c38",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.2626254490000193
+          },
+          {
+            "seed": 98178005,
+            "size": 36,
+            "state": "0f5498c9e246cff5b4a3cd6921da5385e774a29586d9ec8fced932c2b5046f6e",
+            "reset": "896778d38cb1c5fc1cb79db15516987b22c4dc9f5b4e3451efe8225bef60a3c1",
+            "applied": "21acf16349b6be65eebdf1204f78294939104e5f11a10af19c26746c69fa36e5",
+            "success": true,
+            "score": 80.82712072856272,
+            "stop": null,
+            "steps": 232,
+            "calls": 29,
+            "elapsed_s": 0.2094571099999918
+          },
+          {
+            "seed": 98178006,
+            "size": 24,
+            "state": "c0c1f0b730b13f2c2b08b231f0d2180d503c77d3ffa60649c820547d5cfe77fa",
+            "reset": "3b5b947aaab8baa958fc60e8117717116172b5a440c1491abd3d88ce9364bf7f",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.22737467200000339
+          },
+          {
+            "seed": 98178006,
+            "size": 36,
+            "state": "c0c1f0b730b13f2c2b08b231f0d2180d503c77d3ffa60649c820547d5cfe77fa",
+            "reset": "e11e8807b0f5050e8cc6ae376c183896e0975bffb2bce0355c3c67fb3e2e18b7",
+            "applied": "2d5239ccbd5a3eec70fca68af0fd61bc2e57ea44de19f02cd0ec154f98f286fc",
+            "success": true,
+            "score": 77.84955769962811,
+            "stop": null,
+            "steps": 424,
+            "calls": 53,
+            "elapsed_s": 0.32029147200000807
+          },
+          {
+            "seed": 98178007,
+            "size": 24,
+            "state": "95e7048a52d57526aa54a8e6b25efb1e26fe228d646cceb2577acff3c8309d8f",
+            "reset": "3efeb4e6057ebb10c7f76f0ef79593df70097c33f86419230a8c4db2e8b35064",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.25682116400000154
+          },
+          {
+            "seed": 98178007,
+            "size": 36,
+            "state": "95e7048a52d57526aa54a8e6b25efb1e26fe228d646cceb2577acff3c8309d8f",
+            "reset": "054868db91296cde2cae13b542a77c328474adeff7c5f440a912623954cb6701",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.22738877200001895
+          },
+          {
+            "seed": 98178008,
+            "size": 24,
+            "state": "83c4853cab369fa71d74a70fd5023a5dd27b531b31e7cb3848dcc047f5b70158",
+            "reset": "a5a98ac184a62440f2d86c311407d96ded47b84fe38e3fc67707921e33328707",
+            "applied": "899ceb0680358b09b298cfb469a7fe24cd4ffee10bbacd6d34651c1132b2d71e",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 78,
+            "elapsed_s": 0.4501807420000006
+          },
+          {
+            "seed": 98178008,
+            "size": 36,
+            "state": "83c4853cab369fa71d74a70fd5023a5dd27b531b31e7cb3848dcc047f5b70158",
+            "reset": "88ef719ca276066a65bf194a32e040231b462d4c0f6a1d891af3dfb5a20bdeca",
+            "applied": "6b524f386303a28a6451bc3c677af494db2a55d315ad151b1459d845cdf40d40",
+            "success": true,
+            "score": 98.56838371350247,
+            "stop": null,
+            "steps": 232,
+            "calls": 29,
+            "elapsed_s": 0.20922777299998785
+          },
+          {
+            "seed": 98178009,
+            "size": 24,
+            "state": "6da869837bd2e6df6817038e683eb618f4e52cff44646fc409e3bd468d21212d",
+            "reset": "09d40559b35738f98f9535291b54f21f64abd18eacff163d0ee8d1febf5b3687",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.22594893199999433
+          },
+          {
+            "seed": 98178009,
+            "size": 36,
+            "state": "6da869837bd2e6df6817038e683eb618f4e52cff44646fc409e3bd468d21212d",
+            "reset": "c759ff9d7c946ef5400ff427dc57d19e358c29ab726ed1fe128e9c4d5353d582",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.18350616199998626
+          },
+          {
+            "seed": 98178010,
+            "size": 24,
+            "state": "4b7284c6a5e86e670e00544ad0f481089ad87cc3416a20541f28d2013f7aa9a5",
+            "reset": "ec8861b106ebeafb4f5f5d75e59531e7156d28679d7cd1161a640243c1d33f9f",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.2645692089999798
+          },
+          {
+            "seed": 98178010,
+            "size": 36,
+            "state": "4b7284c6a5e86e670e00544ad0f481089ad87cc3416a20541f28d2013f7aa9a5",
+            "reset": "121ca7783f31af064bb18203a4093c6151ac43120942e393a40d591f42eeaf33",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.1978968150000071
+          },
+          {
+            "seed": 98178011,
+            "size": 24,
+            "state": "06e70aeb236ab2e7b9adacf6eeacccec9fcb75f08739f716284899aed7c90cca",
+            "reset": "f49116980321fdd70ba4989f20a0315e4e8453998347d59c2b889ead2ac4c753",
+            "applied": "57745d787e5fff2942a0b1d7baee9acd6149f3606b267a7ff727ad4a4983082c",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 101,
+            "elapsed_s": 0.6651476200000062
+          },
+          {
+            "seed": 98178011,
+            "size": 36,
+            "state": "06e70aeb236ab2e7b9adacf6eeacccec9fcb75f08739f716284899aed7c90cca",
+            "reset": "1abdbd68a4b1faf1e7b4b655eba252fa7195be4847a8dd3b5456bb52ac321cc1",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.179104860999999
+          },
+          {
+            "seed": 98178012,
+            "size": 24,
+            "state": "fe1c41b524dad2c29c6e2727599defa4d94df1e2cb8446450fe9eeace671af79",
+            "reset": "502bc3f3afe39b2a43edc856e65278158947c7db5337559963d5a0f1f37794d9",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.2616050169999866
+          },
+          {
+            "seed": 98178012,
+            "size": 36,
+            "state": "fe1c41b524dad2c29c6e2727599defa4d94df1e2cb8446450fe9eeace671af79",
+            "reset": "6687df1f1ae7e6d39c163aa62d6c3517040944acae1c9e5060799518cbcd4e2f",
+            "applied": "2a21b567b6cd588193d1f9ebdf5b60e05277640b7497a9aaa73d98bb09a3d738",
+            "success": true,
+            "score": 88.99131859268175,
+            "stop": null,
+            "steps": 240,
+            "calls": 30,
+            "elapsed_s": 0.2165181050000058
+          },
+          {
+            "seed": 98178013,
+            "size": 24,
+            "state": "5e8eea712fa260ed85f9b97b2626956c5066b420e97568c5e7adffba8493ca59",
+            "reset": "e2e8322610a860bba74222768a6a345b6d3fb447411bbeb32d652285ac923553",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.23535562200002857
+          },
+          {
+            "seed": 98178013,
+            "size": 36,
+            "state": "5e8eea712fa260ed85f9b97b2626956c5066b420e97568c5e7adffba8493ca59",
+            "reset": "e3e17e94022a7886890cd01f548762d833d7e3b6ed7b07d51575ddd2840e810f",
+            "applied": "181fa7e02acff5ad4efade25fceaca86ea3bed1bb9d3c3daa7f32ec4d0234007",
+            "success": true,
+            "score": 93.28282277574588,
+            "stop": null,
+            "steps": 240,
+            "calls": 30,
+            "elapsed_s": 0.21005537100003124
+          },
+          {
+            "seed": 98178014,
+            "size": 24,
+            "state": "a6256d334d6cc48920d7c89416eced93025e58931f55c7fc68bef03c26b02c9e",
+            "reset": "e7eb6c7974f664c3c91fc263f38ac8f18c087e5ef3d64d8f059827d7230e7d9a",
+            "applied": "f57fd87514690183328c0c8e54e9aa93f8b0354360b54b7e5cf47e268ff4727f",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 97,
+            "elapsed_s": 0.5447147849999752
+          },
+          {
+            "seed": 98178014,
+            "size": 36,
+            "state": "a6256d334d6cc48920d7c89416eced93025e58931f55c7fc68bef03c26b02c9e",
+            "reset": "1ac374c286881ab028985a1b2b24422868510ff225857584b779b5472d3f90f4",
+            "applied": "3bf159dad65d75e0fa97c629381d4b543caf93b0f7163603a1cadf617241aa16",
+            "success": true,
+            "score": 90.24915117051216,
+            "stop": null,
+            "steps": 417,
+            "calls": 53,
+            "elapsed_s": 0.3268020639999918
+          },
+          {
+            "seed": 98178015,
+            "size": 24,
+            "state": "e53c9374f293260ec7b2233445deeaeb2cb9a8b2ca7f37f6f710df7f8aef57e0",
+            "reset": "bbfb199722b6047665b166df5c838c264981e8448bebe715f845674633f9fb1c",
+            "applied": "a5382e821938b3f77f5359753cd4a3f714d63c79c1e947eed67bafddc74101dc",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 95,
+            "elapsed_s": 0.5166488840000412
+          },
+          {
+            "seed": 98178015,
+            "size": 36,
+            "state": "e53c9374f293260ec7b2233445deeaeb2cb9a8b2ca7f37f6f710df7f8aef57e0",
+            "reset": "5581923aac5043244fabc439a19fb40f19d98663407c6a37e4b91f0717378fe1",
+            "applied": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+            "success": false,
+            "score": 0.0,
+            "stop": null,
+            "steps": 1200,
+            "calls": 75,
+            "elapsed_s": 0.2042803369999504
+          }
+        ]
+      }
+    },
+    "parity": [
+      {
+        "seed": 98178000,
+        "size": 24,
+        "shipping": false,
+        "previous": true
+      },
+      {
+        "seed": 98178000,
+        "size": 36,
+        "shipping": true,
+        "previous": true
+      },
+      {
+        "seed": 98178001,
+        "size": 24,
+        "shipping": true,
+        "previous": true
+      },
+      {
+        "seed": 98178001,
+        "size": 36,
+        "shipping": true,
+        "previous": false
+      },
+      {
+        "seed": 98178002,
+        "size": 24,
+        "shipping": true,
+        "previous": true
+      },
+      {
+        "seed": 98178002,
+        "size": 36,
+        "shipping": true,
+        "previous": false
+      },
+      {
+        "seed": 98178003,
+        "size": 24,
+        "shipping": true,
+        "previous": true
+      },
+      {
+        "seed": 98178003,
+        "size": 36,
+        "shipping": true,
+        "previous": true
+      },
+      {
+        "seed": 98178004,
+        "size": 24,
+        "shipping": false,
+        "previous": true
+      },
+      {
+        "seed": 98178004,
+        "size": 36,
+        "shipping": true,
+        "previous": false
+      },
+      {
+        "seed": 98178005,
+        "size": 24,
+        "shipping": true,
+        "previous": false
+      },
+      {
+        "seed": 98178005,
+        "size": 36,
+        "shipping": true,
+        "previous": false
+      },
+      {
+        "seed": 98178006,
+        "size": 24,
+        "shipping": true,
+        "previous": true
+      },
+      {
+        "seed": 98178006,
+        "size": 36,
+        "shipping": true,
+        "previous": false
+      },
+      {
+        "seed": 98178007,
+        "size": 24,
+        "shipping": true,
+        "previous": true
+      },
+      {
+        "seed": 98178007,
+        "size": 36,
+        "shipping": true,
+        "previous": true
+      },
+      {
+        "seed": 98178008,
+        "size": 24,
+        "shipping": false,
+        "previous": true
+      },
+      {
+        "seed": 98178008,
+        "size": 36,
+        "shipping": true,
+        "previous": false
+      },
+      {
+        "seed": 98178009,
+        "size": 24,
+        "shipping": true,
+        "previous": false
+      },
+      {
+        "seed": 98178009,
+        "size": 36,
+        "shipping": true,
+        "previous": false
+      },
+      {
+        "seed": 98178010,
+        "size": 24,
+        "shipping": true,
+        "previous": false
+      },
+      {
+        "seed": 98178010,
+        "size": 36,
+        "shipping": true,
+        "previous": false
+      },
+      {
+        "seed": 98178011,
+        "size": 24,
+        "shipping": true,
+        "previous": false
+      },
+      {
+        "seed": 98178011,
+        "size": 36,
+        "shipping": true,
+        "previous": false
+      },
+      {
+        "seed": 98178012,
+        "size": 24,
+        "shipping": true,
+        "previous": false
+      },
+      {
+        "seed": 98178012,
+        "size": 36,
+        "shipping": true,
+        "previous": false
+      },
+      {
+        "seed": 98178013,
+        "size": 24,
+        "shipping": true,
+        "previous": true
+      },
+      {
+        "seed": 98178013,
+        "size": 36,
+        "shipping": true,
+        "previous": false
+      },
+      {
+        "seed": 98178014,
+        "size": 24,
+        "shipping": true,
+        "previous": false
+      },
+      {
+        "seed": 98178014,
+        "size": 36,
+        "shipping": true,
+        "previous": false
+      },
+      {
+        "seed": 98178015,
+        "size": 24,
+        "shipping": true,
+        "previous": false
+      },
+      {
+        "seed": 98178015,
+        "size": 36,
+        "shipping": true,
+        "previous": true
+      }
+    ]
+  }
+}
