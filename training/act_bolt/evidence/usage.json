@@ -1,0 +1,133 @@
+{
+  "billing_read_utc": "2026-11-28T18:14:37.532045+00:00",
+  "source": "modal billing report --resolution h --show-resources; Modal SandboxList; modal billing rates",
+  "hourly_usd": {
+    "gpu_hour_cost_rtx6000": "3.03000",
+    "cpu_hour_cost_sandbox": "0.141900",
+    "mem_gib_hour_cost_sandbox": "0.024000"
+  },
+  "sandboxes": [
+    {
+      "run": "prep01a",
+      "app": "ap-xjZLPkeOBods69vSQddvtX",
+      "sandbox": "sb-bvlMl2YmgdanmGFsUOlrzt",
+      "started_at": 1795889018.926053,
+      "finished_at": 1795889022.167733,
+      "observed_wall_s": 3.2416799068450928,
+      "billing_report_rows": [
+        {
+          "object_id": "ap-xjZLPkeOBods69vSQddvtX",
+          "description": "dex12-act-prep01a",
+          "environment": "main",
+          "interval_start": "2026-11-28T18:00:00",
+          "resource": "CPU",
+          "cost": "0.00015766"
+        },
+        {
+          "object_id": "ap-xjZLPkeOBods69vSQddvtX",
+          "description": "dex12-act-prep01a",
+          "environment": "main",
+          "interval_start": "2026-11-28T18:00:00",
+          "resource": "Memory",
+          "cost": "0.00010666"
+        }
+      ],
+      "reported_cost_usd": "0.00026432",
+      "wall_time_at_max_compute_allocation_usd": 0.0008568840553760528
+    },
+    {
+      "run": "prep02a",
+      "app": "ap-dEhwScRuQbix53QInq141D",
+      "sandbox": "sb-M0LRtDAg4fwS3d6qzI2jiF",
+      "started_at": 1795889045.184347,
+      "finished_at": 1795889111.951937,
+      "observed_wall_s": 66.76759004592896,
+      "billing_report_rows": [
+        {
+          "object_id": "ap-dEhwScRuQbix53QInq141D",
+          "description": "dex12-act-prep02a",
+          "environment": "main",
+          "interval_start": "2026-11-28T18:00:00",
+          "resource": "CPU",
+          "cost": "0.00504537"
+        },
+        {
+          "object_id": "ap-dEhwScRuQbix53QInq141D",
+          "description": "dex12-act-prep02a",
+          "environment": "main",
+          "interval_start": "2026-11-28T18:00:00",
+          "resource": "Memory",
+          "cost": "0.00341336"
+        }
+      ],
+      "reported_cost_usd": "0.00845873",
+      "wall_time_at_max_compute_allocation_usd": 0.017648899635473888
+    },
+    {
+      "run": "standalone01a",
+      "app": "ap-4NReQw8eiCQaUJ3KWwzQl5",
+      "sandbox": "sb-KV9T0RjghUrM2X5KPUg7NK",
+      "started_at": 1795889120.27619,
+      "finished_at": 1795889476.908294,
+      "observed_wall_s": 356.6321039199829,
+      "billing_report_rows": [
+        {
+          "object_id": "ap-4NReQw8eiCQaUJ3KWwzQl5",
+          "description": "dex12-act-standalone01a",
+          "environment": "main",
+          "interval_start": "2026-11-28T18:00:00",
+          "resource": "CPU",
+          "cost": "0.00930234"
+        },
+        {
+          "object_id": "ap-4NReQw8eiCQaUJ3KWwzQl5",
+          "description": "dex12-act-standalone01a",
+          "environment": "main",
+          "interval_start": "2026-11-28T18:00:00",
+          "resource": "RTX-PRO-6000",
+          "cost": "0.29795025"
+        },
+        {
+          "object_id": "ap-4NReQw8eiCQaUJ3KWwzQl5",
+          "description": "dex12-act-standalone01a",
+          "environment": "main",
+          "interval_start": "2026-11-28T18:00:00",
+          "resource": "Memory",
+          "cost": "0.00629334"
+        }
+      ],
+      "reported_cost_usd": "0.31354593",
+      "wall_time_at_max_compute_allocation_usd": 0.3944351069355011
+    },
+    {
+      "run": "diag01a",
+      "app": "ap-oG0Bi7HilebrkbWULxXAaz",
+      "sandbox": "sb-wCf7UovtzTy17hoLcux3hI",
+      "started_at": 1795889478.122007,
+      "finished_at": 1795889624.739187,
+      "observed_wall_s": 146.61718010902405,
+      "billing_report_rows": [
+        {
+          "object_id": "ap-oG0Bi7HilebrkbWULxXAaz",
+          "description": "dex12-act-diag01a",
+          "environment": "main",
+          "interval_start": "2026-11-28T18:00:00",
+          "resource": "CPU",
+          "cost": "0.00788336"
+        },
+        {
+          "object_id": "ap-oG0Bi7HilebrkbWULxXAaz",
+          "description": "dex12-act-diag01a",
+          "environment": "main",
+          "interval_start": "2026-11-28T18:00:00",
+          "resource": "Memory",
+          "cost": "0.00533335"
+        }
+      ],
+      "reported_cost_usd": "0.01321671",
+      "wall_time_at_max_compute_allocation_usd": 0.038755807942152026
+    }
+  ],
+  "reported_cost_usd": "0.33548569",
+  "wall_time_at_max_compute_allocation_usd": 0.45169669856850303
+}
