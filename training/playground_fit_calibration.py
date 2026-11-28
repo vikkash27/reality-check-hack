@@ -3,18 +3,18 @@
 from __future__ import annotations
 
 import argparse
-from collections import Counter, defaultdict
 import gc
 import hashlib
 import json
-from pathlib import Path
 import tempfile
 import time
+from collections import Counter, defaultdict
+from pathlib import Path
 
 from training.flux_pilot_step import CAMERAS, PROJECTION
 from training.playground_fit import SEED, load_policy, make_batch, predict, read_manifest, save_json
-from training.playground_fit_data import HORIZON, sha256
 from training.playground_fit_calibration_data import FRESH, PROSPECTIVE_NUT
+from training.playground_fit_data import HORIZON, sha256
 
 LAMBDAS = (0.0001, 0.003, 0.1, 1.0, 10.0)
 
@@ -204,7 +204,7 @@ def run(weights, v1, inputs, output):
     captured = []
 
     def capture(module, args):
-        if args[0].shape != (1, HORIZON, head.in_features):
+        if args[0].shape != (1, HORIZON, module.in_features):
             raise ValueError("Unexpected native readout feature shape")
         captured.append(args[0].detach()[0])
 
@@ -216,7 +216,7 @@ def run(weights, v1, inputs, output):
     if len(captured) != len(train):
         raise ValueError("Expect one native readout per window")
     x = torch.stack(captured).float()
-    del captured
+    captured.clear()
     span = np.subtract(config.action_normalization["q99"], config.action_normalization["q01"])
     span = np.where(span > 1e-6, span, 1.0)
     # Euler integrates v from t=1 to t=0, so d(actions)/d(head) is negative.
