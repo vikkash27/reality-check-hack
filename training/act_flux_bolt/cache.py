@@ -21,7 +21,7 @@ def prepare():
     frozen = json.loads(Path("/team/training/act_bolt/parents.json").read_bytes())
     encoder = SpatialEncoder(Path("/volume/models") / BASE)
     cache = RUN / "cache"
-    cache.mkdir(parents=True, exist_ok=True)
+    cache.mkdir(parents=True, exist_ok=False)
     rows = {}
     sums = {}
     start = time.monotonic()
