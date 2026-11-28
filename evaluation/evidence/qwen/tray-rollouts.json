@@ -1,0 +1,105 @@
+{
+  "task": "bolt_to_tray",
+  "step_limit": 1200,
+  "upstream_code": "4437ceb9dcab7be8e8e52ee15bed89dd37d857a3",
+  "weights": "ab823f483316f619f091c7a2201249b8ef1f5127",
+  "engine": {
+    "engine_dir": "/Users/vikkash/Downloads/reality-check-practice/engine",
+    "bundle_published_from": "f864e36a1fd1d948222db176a43043a7e3b8db03",
+    "engine_image_id": "sha256:1d180a3cf031c755bc3b64f88d189ae85237a1baee856ac895958ffbbb96ae45",
+    "engine_uv_lock_sha256": "127c8fa9b70ff84d1aff4c0008c981c83edce80c09a38ee6774e608cbea01e2a",
+    "mujoco": "4.0.1",
+    "numpy": "2.4.6",
+    "python": "3.11.15",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "mujoco_gl": "cgl"
+  },
+  "exported_source_sha256": {
+    "challenger.py": "06003d31a1ea0ae7b65b5827895a231f38bb34a9636d80df232fb20748b456e4",
+    "hybrid/__init__.py": "89b2d99dc40d9a007ba2ddd06ba212ede9a7e49bc1dd688d11018a64c93353c6",
+    "hybrid/planner.py": "b16826da0072edaed1b394e218b6eaf3bbe6598bbcf1cfc1c7500f12105a3b07",
+    "hybrid/policy.py": "9d9beb176a15edd165b515104dd024acc4a728f73303cc8c2258305f937c4cdb",
+    "kinematics.py": "50556d2e72ec56760f7d5f016e6f9d17c334085c04c4a39fd534b6284d94ded5",
+    "parameters.py": "46bcd900fb9959da8637933469694ee8992967ef90dcc205c4219c8f27c9636d",
+    "tray.py": "7478608f9b1b145a18e2a28e56072e0505fc06610db9dbfa3b9b2c7ebc28f00c",
+    "vision.py": "954b554113f5b4f4a5f153f0842f3e0ea68ccd171953a075c46ed45c2d9427f3",
+    "washer.py": "c1ab1c7b4383152690a62ca1d1fe1ea7e54a4565f230d8def3ccb0c53fa572da"
+  },
+  "planner": {
+    "model": "Qwen/Qwen3.5-0.8B",
+    "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+    "suite_sha256": "20d7fc1b498276f7d6579e933ae278c17c76bb336f14becd195d685db3ada8f9",
+    "predictions_sha256": "873fc717fcac8558351fa3a0388273273a3966cd35ff066af09aa277db18718b"
+  },
+  "episodes": [
+    {
+      "seed": 4,
+      "instruction": "Drop the bolt into the tray.",
+      "steps": 1200,
+      "success": false,
+      "action_sha256": "f64a9e643753436f3d1e531decf09730580c77417e07b78f87633e52ba064ec6",
+      "score": 0.0,
+      "quality": 0.0,
+      "policy_s": 0.0004,
+      "wall_s": 2.783,
+      "speed_scalings": 0,
+      "diagnostics": {
+        "plan_source": "recorded",
+        "plan": {
+          "skills": []
+        },
+        "stage": "hold",
+        "reason": "planner_abstained",
+        "grasp_observed": false,
+        "release_observed": false
+      },
+      "case_id": "404a9b958345"
+    },
+    {
+      "seed": 10005,
+      "instruction": "Place the washer in the tray.",
+      "steps": 1200,
+      "success": false,
+      "action_sha256": "f64a9e643753436f3d1e531decf09730580c77417e07b78f87633e52ba064ec6",
+      "score": 0.0,
+      "quality": 0.0,
+      "policy_s": 0.0004,
+      "wall_s": 3.04,
+      "speed_scalings": 0,
+      "diagnostics": {
+        "plan_source": "recorded",
+        "plan": {
+          "skills": []
+        },
+        "stage": "hold",
+        "reason": "planner_abstained",
+        "grasp_observed": false,
+        "release_observed": false
+      },
+      "case_id": "ce5d1258700e"
+    },
+    {
+      "seed": 10009,
+      "instruction": "Place the washer in the tray.",
+      "steps": 1200,
+      "success": false,
+      "action_sha256": "f64a9e643753436f3d1e531decf09730580c77417e07b78f87633e52ba064ec6",
+      "score": 0.0,
+      "quality": 0.0,
+      "policy_s": 0.0003,
+      "wall_s": 2.967,
+      "speed_scalings": 0,
+      "diagnostics": {
+        "plan_source": "recorded",
+        "plan": {
+          "skills": []
+        },
+        "stage": "hold",
+        "reason": "planner_abstained",
+        "grasp_observed": false,
+        "release_observed": false
+      },
+      "case_id": "ce5d1258700e"
+    }
+  ]
+}

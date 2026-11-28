@@ -19,3 +19,8 @@ python normalize.py planner.json new-results
 ```
 
 After inference is complete, pass `new-results/submission.json` to `python -m evaluation.planner_bench compare`. The committed submission can be imported directly into the planner tester.
+
+
+## Matched native tray episodes
+
+The hybrid executor replayed the frozen Qwen submission on public seeds 4, 10005 and 10009 with the same source hashes, calibration and MuJoCo build as the Astra and Neon comparison. All three reached 1,200 steps with a score of zero. Qwen had returned an empty list for “Drop the bolt into the tray.” and “Place the washer in the tray.” The latter phrasing occurred on both washer seeds. Each episode recorded `plan_source=recorded` and `reason=planner_abstained`, so the executor held the arm throughout. Replay excluded model-generation time and made zero additional model requests. [Native episode records](tray-rollouts.json)
