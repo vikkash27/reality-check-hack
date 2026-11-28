@@ -1,0 +1,622 @@
+{
+  "actors": {
+    "actor": {
+      "entry": "actor:LearnedActor",
+      "model_sha256": "d430b8fa594170dfb19e4a18110bc684815f7a264d69ea84aaa4c1d1c0b1dfbb",
+      "package_file_manifest_sha256": "077af96df25e33c9bb9af6302c7a621c7bcff59975f9a0f62c384408b1628c7f",
+      "root_manifest_sha256": "e5991d716f48e9f9fb81d63a9a947d0dee22e45776498a7e68af298682e667b7",
+      "selftest_script_sha256": "e079a54c1a25707cb2e4fa2048993d96959e63f47fdc3393adc4ff280785a906",
+      "offline": {
+        "app": "ap-RGnGnwbIUCJ3Z4D4ETpLCo",
+        "sandbox": "sb-n7pSks22TUyzxasGjAqgo4",
+        "image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+        "network_blocked": true,
+        "cpu": 2,
+        "ram_mib": 4096,
+        "gpu": 0,
+        "exit_code": 0,
+        "elapsed_s": 8.114553542000067,
+        "selftest_log_sha256": "d584772dad5293f4120d1c8d816df194de646e51b71634f0f5c7925c1a82ca91",
+        "stderr_sha256": "15ee69c50c08cb6c535ed95063c2ba320b7ca6a61b258a45c0896815990648dc",
+        "source_of_truth": [
+          "16 passed \u00b7 0 skipped \u00b7 0 notes",
+          "ALL PASS"
+        ]
+      },
+      "harness_inputs": {
+        "worker_original": "4f6a53278eee0b65555e77135e93e0371551c870b9c6664fdde3b3268801af49",
+        "worker_with_enforce": "836982afb345eeaf728f4b3fdab4bdb98de77c034e92bc978647fbc282591440",
+        "runner": "a7465b5f660019bda5c7ec11c3da587d1f2d9269fa076062fda31fe3291a3328",
+        "model_files": {
+          "config.json": "b84a0f005b8dc1712a6cc5b44c93ed621d31bbd2528c7738fadd4a9e73afd41c",
+          "model.npz": "d430b8fa594170dfb19e4a18110bc684815f7a264d69ea84aaa4c1d1c0b1dfbb"
+        },
+        "root_manifest": "e5991d716f48e9f9fb81d63a9a947d0dee22e45776498a7e68af298682e667b7",
+        "protocol": {
+          "cumulative_act_s": 60,
+          "steps": 1200,
+          "safety": "enforce",
+          "camera": "three_view",
+          "no_retries": true
+        }
+      },
+      "cases": [
+        {
+          "case": "washer",
+          "seed": 7792101,
+          "steps": 190,
+          "end": null,
+          "native_start_hash": "cc50d594f69a8692218b60e12c5896e707a5c66c93973b88fa51dbfd7ae5dc83",
+          "native_terminal_hash": "82541e9aff7192f3a9044f98b860d185a273df3ca5b920c4cfa4abbc5e41de8a",
+          "reset_camera_hashes": {
+            "images": {
+              "wrist": "abb185bdafaae9b2541d02f6e984510750d74cbbcbfb712aff1966b57c6b6476",
+              "left": "4a92675e85434f1f51de80b7dbbb3cceef9fb6ced038b05865bab55d97f3c846",
+              "right": "0f7c55df9d2bfdfce12e1e4e0814fb4bc15fca88cd171024345a329253e3f29f"
+            },
+            "goal": {
+              "wrist": "1c3ebd05bcbb9d80fba7741d3bc0d40e66c058aec5c371af7d1854fb44fc2b6b",
+              "left": "a374a768ed5cc6d850e44f7484e30ed955e58e2665869089026626eee058eae9",
+              "right": "5c445456f800d0e1d4ecd1ec7bbde777b5380e5f7bee29f2028a8223b5eed308"
+            }
+          },
+          "success": true,
+          "score": 101.58963082164934,
+          "stop": null,
+          "safety": {
+            "tcp_force_n": 1.2896733606503035,
+            "momentum_kg_m_s": 4.419447343455697,
+            "power_w": 25.498194005938934
+          },
+          "target_contact": {
+            "part": 74
+          },
+          "other_contact": {},
+          "lift_mm": {
+            "part": 190.97355148938377
+          },
+          "goals": [
+            {
+              "part": "part",
+              "met": true,
+              "released": true,
+              "at_rest": true,
+              "pose_ok": true
+            }
+          ],
+          "http_act_s": 0.12248012500458572,
+          "act_calls": 32,
+          "holds": {},
+          "clamps": {},
+          "diagnostics": {
+            "stage": "learned",
+            "latent": 0,
+            "xy": [
+              0.5885917743326685,
+              -0.4149974862160753,
+              0.6050176504788993,
+              0.06296254323048897
+            ]
+          },
+          "sdk_startup": {
+            "readyz_s": 0.0,
+            "warmup_s": 0.08,
+            "warmup_acts": 3
+          },
+          "env_seed_matches_earlier_native": true,
+          "receipt_sha256": "57c62c280dbf29895f5015b01b8690efccf8c7e4fb2f75babbbafae8065ebb11",
+          "journal_sha256": "a8a1ff9c91a07e524e9b59adb32509a18cbc09e563ad3935e25f8827bcff9fef",
+          "native_diagnostics_sha256": "6cbbe5954ee18746fcbf196e793906d9d3e01ae49c640cd0e0e32ea590112a56"
+        },
+        {
+          "case": "mixed",
+          "seed": 7738911,
+          "steps": 1200,
+          "end": null,
+          "native_start_hash": "614b44bae3f8b198c174a55c954904fd038026f84295f54166753d74d0296f8f",
+          "native_terminal_hash": "e92ffcbe972e30fa7c2c2384ce586b0e118dcf8f61064c9a58bc93cc97475f95",
+          "reset_camera_hashes": {
+            "images": {
+              "wrist": "269de319d42faae46e47e3dd9298075d075eae90d75ce9709533cef26fd45955",
+              "left": "39b6ed2b36fee97751e133c13655520414d5c22a2865f3330c52c58152da54cd",
+              "right": "f04a5166f966e1c238aa307e7b7e178ce9846b9f51e149f0730dbdd827939463"
+            },
+            "goal": {
+              "wrist": "e6e5bbfb1f7ae6c0005b893bd846cb84bb9484e2613739d4ae13db8d510cfd83",
+              "left": "2af358182973ddb61269c3b9684479f76200045fb2b2c95943699e0c76949d74",
+              "right": "f371d75bed155a5fa721893d347ffa6611bd1848adbe451a71366255bceaebf6"
+            }
+          },
+          "success": false,
+          "score": 0.0,
+          "stop": null,
+          "safety": {
+            "tcp_force_n": 106.75635238874034,
+            "momentum_kg_m_s": 3.8193047786894945,
+            "power_w": 21.360048052041662
+          },
+          "target_contact": {},
+          "other_contact": {},
+          "lift_mm": {
+            "nut": 0.00018614723918536358
+          },
+          "goals": [
+            {
+              "part": "nut",
+              "met": false,
+              "released": true,
+              "at_rest": true,
+              "pose_ok": false
+            }
+          ],
+          "http_act_s": 0.5795300809950277,
+          "act_calls": 200,
+          "holds": {},
+          "clamps": {},
+          "diagnostics": {
+            "stage": "learned",
+            "latent": 21,
+            "xy": [
+              0.43679073281642705,
+              -0.5059556320742793,
+              0.719342799368173,
+              0.018621461435468438
+            ]
+          },
+          "sdk_startup": {
+            "readyz_s": 0.0,
+            "warmup_s": 0.09,
+            "warmup_acts": 3
+          },
+          "env_seed_matches_earlier_native": true,
+          "receipt_sha256": "d155a434c24a99f64c727872ef807587ddb873ea82bb53efe40d6fc38a10076f",
+          "journal_sha256": "210cc564e322ce26352e73de958f12785cd1ac5b946c056f6cb72ffb98fc1633",
+          "native_diagnostics_sha256": "968d3bfa1ef91c2b9be38f6bb8f2f71bb04cab2e3f448d19e05aa8b41ae052ae"
+        },
+        {
+          "case": "tray",
+          "seed": 918164,
+          "steps": 185,
+          "end": "protective_stop",
+          "native_start_hash": "932c5777d6368c11e244bb163abdcd81e58a22dbe014753fe31b32594c302828",
+          "native_terminal_hash": "1ef7ffcff23089204ac92bfe60cfee03b00d0bb051b66512019d142e625bc0ce",
+          "reset_camera_hashes": {
+            "images": {
+              "wrist": "f9da1fa64cfda146791755f977261e01366a5864104f0334066e355bc3b216dc",
+              "left": "c4fe25236307df5de12268426c5b51e7df9ff66f3b64effd680dc2adc635b1dc",
+              "right": "717838080e258caaac05ac4c7a0a72f4fc0f1cda396ed649088f340696926ffa"
+            },
+            "goal": {
+              "wrist": "4727b4495fb81e82699d0cc05c6d80e001bbaa941abc7504ff5b0311b2b450a2",
+              "left": "ac8dab6062099054f90c2f5f0e1dbaced8c13e3a4fd81d188ecb2f432cd26c34",
+              "right": "a679e2dc4b6ef82b25a298449eeb0eab3d33f7bf052e19ff98d454259a3dde30"
+            }
+          },
+          "success": false,
+          "score": 0.0,
+          "stop": {
+            "limit": "tcp_force_n",
+            "value": 158.6,
+            "step": 185
+          },
+          "safety": {
+            "tcp_force_n": 158.59796732199393,
+            "momentum_kg_m_s": 3.6708631946425307,
+            "power_w": 32.62016066006697
+          },
+          "target_contact": {},
+          "other_contact": {},
+          "lift_mm": {
+            "bolt": 0.002103969541075723
+          },
+          "goals": [
+            {
+              "part": "bolt",
+              "met": false,
+              "released": true,
+              "at_rest": true,
+              "pose_ok": false
+            }
+          ],
+          "http_act_s": 0.08153999999740336,
+          "act_calls": 31,
+          "holds": {},
+          "clamps": {},
+          "diagnostics": {
+            "stage": "learned",
+            "latent": 22,
+            "xy": [
+              0.6942281551088544,
+              -0.30093978171467956,
+              0.566517689881709,
+              0.05622387815251751
+            ]
+          },
+          "sdk_startup": {
+            "readyz_s": 0.0,
+            "warmup_s": 0.09,
+            "warmup_acts": 3
+          },
+          "env_seed_matches_earlier_native": true,
+          "receipt_sha256": "0ec9a5bceaa00c763cd2c09cbf6728d14e035ed4603903ef94927a25ba4aec26",
+          "journal_sha256": "73eb73a6d0209c0a4d5b964827b71c13c21b245a83aa04dc0fc575b1a902e2e1",
+          "native_diagnostics_sha256": "983a9f5945eb0fd3863d1565d0584755d3fa1cfad89ad8dcf24c3b68919918ea"
+        },
+        {
+          "case": "fixture",
+          "seed": 918166,
+          "steps": 1200,
+          "end": null,
+          "native_start_hash": "6d0824e762db51e6c2de1938726ec366afb4a0c5d31b1fc0299d3f91d0769797",
+          "native_terminal_hash": "ec9a1f601dd620eb6e1730fd9f3b57e2f51e1c9275c94282c51e677c3da775f9",
+          "reset_camera_hashes": {
+            "images": {
+              "wrist": "6d5459c8070135d39bdbc8c33a29f8285bb26ef10126cb82864d4e37ffe5c601",
+              "left": "91f567a1422cc63f55ef4f969fbad2ea5df01fda64c79b453fd3041c991feffc",
+              "right": "f0480f6524880ac76e16375bbba9f47750acb574d83932869eaa23050c195c2d"
+            },
+            "goal": {
+              "wrist": "d7044e462d588ae1244c5121ab7ba2ca1476995f217f728b614baaf56b32cba1",
+              "left": "eeb811631bf559f407b961dc05cfd84d6baa17dfbd7b3e6f80efd3acdff23f76",
+              "right": "d7571f1f107f4edec8afa3eb25455723b2d1a9dfcf96ca6d45990aa272d9c299"
+            }
+          },
+          "success": false,
+          "score": 0.0,
+          "stop": null,
+          "safety": {
+            "tcp_force_n": 49.82723691846526,
+            "momentum_kg_m_s": 4.176559242426027,
+            "power_w": 23.350096816172243
+          },
+          "target_contact": {},
+          "other_contact": {},
+          "lift_mm": {
+            "small_bolt": 0.05967692609990145,
+            "nut": 0.00018614723919577192
+          },
+          "goals": [
+            {
+              "part": "small_bolt",
+              "met": false,
+              "released": true,
+              "at_rest": true,
+              "pose_ok": false
+            },
+            {
+              "part": "nut",
+              "met": false,
+              "released": true,
+              "at_rest": true,
+              "pose_ok": false
+            }
+          ],
+          "http_act_s": 0.49626600299961865,
+          "act_calls": 200,
+          "holds": {},
+          "clamps": {},
+          "diagnostics": {
+            "stage": "learned",
+            "latent": 8,
+            "xy": [
+              0.6570376256325129,
+              -0.30100733502688876,
+              0.7223872618562602,
+              0.013766859588159574
+            ]
+          },
+          "sdk_startup": {
+            "readyz_s": 0.01,
+            "warmup_s": 0.14,
+            "warmup_acts": 3
+          },
+          "env_seed_matches_earlier_native": true,
+          "receipt_sha256": "3361c81cf17a34edfcc0ab00593f57320280e0f56dac74a05142e764bfc93a5a",
+          "journal_sha256": "b43ddde7c879480768934c4b86db7ae2c93aa836a12777c6d873bc8a7f7c1273",
+          "native_diagnostics_sha256": "d45ce8afef0c4c7b5e0eddcd598d4c98902ccd73c4c9cf14336b0c37412997d1"
+        }
+      ]
+    },
+    "direct_recovery": {
+      "entry": "training.pure_vla.participant:PurePolicy",
+      "model_sha256": "3a0d10f0ad071333bebe3b8930aa5bede796fd1301ffdb402d0aeb4cafa45ec5",
+      "package_file_manifest_sha256": "77d35c2ecc33021f49a76ac318a7fccd495440725dac633fcc6cc20eff80135b",
+      "root_manifest_sha256": "bad6c8c252f7f12ee313286b9b0fe673bb0e3c8d3b2c48b746e31ab7ce3a9d36",
+      "selftest_script_sha256": "e079a54c1a25707cb2e4fa2048993d96959e63f47fdc3393adc4ff280785a906",
+      "offline": {
+        "app": "ap-Ad7DzHpTd3YDhZnbwonU2n",
+        "sandbox": "sb-EhGtd0hlEMR83l2OuFQA94",
+        "image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+        "network_blocked": true,
+        "cpu": 2,
+        "ram_mib": 4096,
+        "gpu": 0,
+        "exit_code": 0,
+        "elapsed_s": 12.279657790999408,
+        "selftest_log_sha256": "52a6d7a42ebc916f6b2fe7d8e4171f8ee4cc1e34c49ac28ac8b228b42e6fd228",
+        "stderr_sha256": "edef839faa06fa0d583b1a59eb7854222efe1b76675699464c32fa6ad3756419",
+        "source_of_truth": [
+          "16 passed \u00b7 0 skipped \u00b7 0 notes",
+          "ALL PASS"
+        ]
+      },
+      "harness_inputs": {
+        "worker_original": "4f6a53278eee0b65555e77135e93e0371551c870b9c6664fdde3b3268801af49",
+        "worker_with_enforce": "836982afb345eeaf728f4b3fdab4bdb98de77c034e92bc978647fbc282591440",
+        "runner": "a7465b5f660019bda5c7ec11c3da587d1f2d9269fa076062fda31fe3291a3328",
+        "model_files": {
+          "model.pt": "3a0d10f0ad071333bebe3b8930aa5bede796fd1301ffdb402d0aeb4cafa45ec5"
+        },
+        "root_manifest": "bad6c8c252f7f12ee313286b9b0fe673bb0e3c8d3b2c48b746e31ab7ce3a9d36",
+        "protocol": {
+          "cumulative_act_s": 60,
+          "steps": 1200,
+          "safety": "enforce",
+          "camera": "three_view",
+          "no_retries": true
+        }
+      },
+      "cases": [
+        {
+          "case": "washer",
+          "seed": 7792101,
+          "steps": 313,
+          "end": "protective_stop",
+          "native_start_hash": "cc50d594f69a8692218b60e12c5896e707a5c66c93973b88fa51dbfd7ae5dc83",
+          "native_terminal_hash": "2ecba18d2e2d0af4e4f895e09ae3f86e3c1a2446622a49d573112c4bae29e9f1",
+          "reset_camera_hashes": {
+            "images": {
+              "wrist": "abb185bdafaae9b2541d02f6e984510750d74cbbcbfb712aff1966b57c6b6476",
+              "left": "4a92675e85434f1f51de80b7dbbb3cceef9fb6ced038b05865bab55d97f3c846",
+              "right": "0f7c55df9d2bfdfce12e1e4e0814fb4bc15fca88cd171024345a329253e3f29f"
+            },
+            "goal": {
+              "wrist": "1c3ebd05bcbb9d80fba7741d3bc0d40e66c058aec5c371af7d1854fb44fc2b6b",
+              "left": "a374a768ed5cc6d850e44f7484e30ed955e58e2665869089026626eee058eae9",
+              "right": "5c445456f800d0e1d4ecd1ec7bbde777b5380e5f7bee29f2028a8223b5eed308"
+            }
+          },
+          "success": false,
+          "score": 0.0,
+          "stop": {
+            "limit": "plane:left",
+            "value": 0.45,
+            "step": 313
+          },
+          "safety": {
+            "tcp_force_n": 45.976024888010684,
+            "momentum_kg_m_s": 4.234986718495881,
+            "power_w": 15.741588257397947
+          },
+          "target_contact": {},
+          "other_contact": {},
+          "lift_mm": {
+            "part": 0.00025262306879410626
+          },
+          "goals": [
+            {
+              "part": "part",
+              "met": false,
+              "released": true,
+              "at_rest": true,
+              "pose_ok": false
+            }
+          ],
+          "http_act_s": 0.6477542100055871,
+          "act_calls": 53,
+          "holds": {},
+          "clamps": {},
+          "diagnostics": {
+            "error": "'PurePolicy' object has no attribute 'diagnostics'"
+          },
+          "sdk_startup": {
+            "readyz_s": 0.01,
+            "warmup_s": 0.14,
+            "warmup_acts": 3
+          },
+          "env_seed_matches_earlier_native": true,
+          "receipt_sha256": "8fdd70259f9d5b825aa349cd932d12960881aa5198f941b33e0ce18a1dcc6765",
+          "journal_sha256": "7628c8a509107222f9b5ef5dbbc7419c84425fbf37806f9ad4f7f55699b82963",
+          "native_diagnostics_sha256": "37352b910b0675881e996a93a2afc9b5d1107e5bf8e2e2d4941beed7a41ac38a"
+        },
+        {
+          "case": "mixed",
+          "seed": 7738911,
+          "steps": 842,
+          "end": "protective_stop",
+          "native_start_hash": "614b44bae3f8b198c174a55c954904fd038026f84295f54166753d74d0296f8f",
+          "native_terminal_hash": "422eb55bba3d79df762edc648892d4c619491c2a71112a26c28c0b3ce14c750d",
+          "reset_camera_hashes": {
+            "images": {
+              "wrist": "269de319d42faae46e47e3dd9298075d075eae90d75ce9709533cef26fd45955",
+              "left": "39b6ed2b36fee97751e133c13655520414d5c22a2865f3330c52c58152da54cd",
+              "right": "f04a5166f966e1c238aa307e7b7e178ce9846b9f51e149f0730dbdd827939463"
+            },
+            "goal": {
+              "wrist": "e6e5bbfb1f7ae6c0005b893bd846cb84bb9484e2613739d4ae13db8d510cfd83",
+              "left": "2af358182973ddb61269c3b9684479f76200045fb2b2c95943699e0c76949d74",
+              "right": "f371d75bed155a5fa721893d347ffa6611bd1848adbe451a71366255bceaebf6"
+            }
+          },
+          "success": false,
+          "score": 0.0,
+          "stop": {
+            "limit": "tcp_force_n",
+            "value": 152.2,
+            "step": 842
+          },
+          "safety": {
+            "tcp_force_n": 152.22918935524743,
+            "momentum_kg_m_s": 2.6551922151780243,
+            "power_w": 5.620041874834299
+          },
+          "target_contact": {},
+          "other_contact": {},
+          "lift_mm": {
+            "nut": 0.00018614723918536358
+          },
+          "goals": [
+            {
+              "part": "nut",
+              "met": false,
+              "released": true,
+              "at_rest": true,
+              "pose_ok": false
+            }
+          ],
+          "http_act_s": 1.993922793002639,
+          "act_calls": 141,
+          "holds": {},
+          "clamps": {},
+          "diagnostics": {
+            "error": "'PurePolicy' object has no attribute 'diagnostics'"
+          },
+          "sdk_startup": {
+            "readyz_s": 0.0,
+            "warmup_s": 0.13,
+            "warmup_acts": 3
+          },
+          "env_seed_matches_earlier_native": true,
+          "receipt_sha256": "dfee2282d71f651daa0a018d89a5bcaaeec5d18e3b393441a2c7c7244332ffb9",
+          "journal_sha256": "b05b37ab10824de6639fce254d4ab9eb446c973a21a1685eb00c9d1fb2b3d98c",
+          "native_diagnostics_sha256": "41bc82b6e894c38927d1677918ee45319cd3f0aff7be0fd0dc0e1d84d85469a3"
+        },
+        {
+          "case": "tray",
+          "seed": 918164,
+          "steps": 243,
+          "end": "protective_stop",
+          "native_start_hash": "932c5777d6368c11e244bb163abdcd81e58a22dbe014753fe31b32594c302828",
+          "native_terminal_hash": "08b2bec5f3aff4ea740726a03c3127b912450c9bd30e5e1c5e7107432a0a543c",
+          "reset_camera_hashes": {
+            "images": {
+              "wrist": "f9da1fa64cfda146791755f977261e01366a5864104f0334066e355bc3b216dc",
+              "left": "c4fe25236307df5de12268426c5b51e7df9ff66f3b64effd680dc2adc635b1dc",
+              "right": "717838080e258caaac05ac4c7a0a72f4fc0f1cda396ed649088f340696926ffa"
+            },
+            "goal": {
+              "wrist": "4727b4495fb81e82699d0cc05c6d80e001bbaa941abc7504ff5b0311b2b450a2",
+              "left": "ac8dab6062099054f90c2f5f0e1dbaced8c13e3a4fd81d188ecb2f432cd26c34",
+              "right": "a679e2dc4b6ef82b25a298449eeb0eab3d33f7bf052e19ff98d454259a3dde30"
+            }
+          },
+          "success": false,
+          "score": 0.0,
+          "stop": {
+            "limit": "plane:right",
+            "value": -0.6,
+            "step": 243
+          },
+          "safety": {
+            "tcp_force_n": 0.0,
+            "momentum_kg_m_s": 3.028917688104861,
+            "power_w": 6.092232510061811
+          },
+          "target_contact": {},
+          "other_contact": {},
+          "lift_mm": {
+            "bolt": 0.002103969541075723
+          },
+          "goals": [
+            {
+              "part": "bolt",
+              "met": false,
+              "released": true,
+              "at_rest": true,
+              "pose_ok": false
+            }
+          ],
+          "http_act_s": 0.5121889610090875,
+          "act_calls": 41,
+          "holds": {},
+          "clamps": {},
+          "diagnostics": {
+            "error": "'PurePolicy' object has no attribute 'diagnostics'"
+          },
+          "sdk_startup": {
+            "readyz_s": 0.0,
+            "warmup_s": 0.22,
+            "warmup_acts": 3
+          },
+          "env_seed_matches_earlier_native": true,
+          "receipt_sha256": "6088b464589f26e1185b4b80a693c7bdd9e43535dfaaea0dd8ed316f2c7236ac",
+          "journal_sha256": "c1549e3dc9cb0c16e1a5972bb374ba65dde8be12a7a2435358415a10a7d36adc",
+          "native_diagnostics_sha256": "570fdc4d1fcec0c41c03935f1c3c9b562800fad9cbc23e00d8508cd10b7584d2"
+        },
+        {
+          "case": "fixture",
+          "seed": 918166,
+          "steps": 194,
+          "end": "protective_stop",
+          "native_start_hash": "6d0824e762db51e6c2de1938726ec366afb4a0c5d31b1fc0299d3f91d0769797",
+          "native_terminal_hash": "08d7e5afc91213cb1d18c0f10735a574c713e8894d600144b3f51086adce6a66",
+          "reset_camera_hashes": {
+            "images": {
+              "wrist": "6d5459c8070135d39bdbc8c33a29f8285bb26ef10126cb82864d4e37ffe5c601",
+              "left": "91f567a1422cc63f55ef4f969fbad2ea5df01fda64c79b453fd3041c991feffc",
+              "right": "f0480f6524880ac76e16375bbba9f47750acb574d83932869eaa23050c195c2d"
+            },
+            "goal": {
+              "wrist": "d7044e462d588ae1244c5121ab7ba2ca1476995f217f728b614baaf56b32cba1",
+              "left": "eeb811631bf559f407b961dc05cfd84d6baa17dfbd7b3e6f80efd3acdff23f76",
+              "right": "d7571f1f107f4edec8afa3eb25455723b2d1a9dfcf96ca6d45990aa272d9c299"
+            }
+          },
+          "success": false,
+          "score": 0.0,
+          "stop": {
+            "limit": "tcp_force_n",
+            "value": 153.8,
+            "step": 194
+          },
+          "safety": {
+            "tcp_force_n": 153.8178537018229,
+            "momentum_kg_m_s": 1.515193053098113,
+            "power_w": 2.9230809480198086
+          },
+          "target_contact": {},
+          "other_contact": {},
+          "lift_mm": {
+            "small_bolt": 0.05967692609990145,
+            "nut": 0.00018614723917668996
+          },
+          "goals": [
+            {
+              "part": "small_bolt",
+              "met": false,
+              "released": true,
+              "at_rest": true,
+              "pose_ok": false
+            },
+            {
+              "part": "nut",
+              "met": false,
+              "released": true,
+              "at_rest": true,
+              "pose_ok": false
+            }
+          ],
+          "http_act_s": 0.5510796280032082,
+          "act_calls": 33,
+          "holds": {},
+          "clamps": {},
+          "diagnostics": {
+            "error": "'PurePolicy' object has no attribute 'diagnostics'"
+          },
+          "sdk_startup": {
+            "readyz_s": 0.0,
+            "warmup_s": 0.15,
+            "warmup_acts": 3
+          },
+          "env_seed_matches_earlier_native": true,
+          "receipt_sha256": "44d655be7105d18584b714b4a82af7a173ef9fbfecd881e09d8cb6243bddb928",
+          "journal_sha256": "a455b62b1e074a35eab08a7b1d1592233bb851d13ca7ee2e3292fcec4808976e",
+          "native_diagnostics_sha256": "65d12c91b5d7087d393606e85b1b98652b9233da39b5f5ab901d55795a2f29b7"
+        }
+      ]
+    }
+  },
+  "paired_all_four_reset_hashes_verified": true,
+  "actor_washer_native_http_terminal_hash_verified": true,
+  "scope": "4 development starts, SDK HTTP on local macOS; separate cold v13 AMD64 CPU tests"
+}

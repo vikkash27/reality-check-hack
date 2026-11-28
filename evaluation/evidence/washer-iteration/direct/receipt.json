@@ -1,0 +1,926 @@
+{
+  "input_commit": "584f39fa0507e0676a8cf2ee47b66126cbf7304d",
+  "frozen_source_commit": "98fcb1d",
+  "pack": "b19c5a62c68c830ffa174b880e1d592a42abd9bc",
+  "entrypoint": "direct_policy:DirectActor",
+  "source_sha256": {
+    "actor.py": "bd7af30cbfd4a37c76faa642859bd19ba93a22bdc8833da6967ead9200513a9c",
+    "vision.py": "fc2a58484568a08a1c05ef3c5fc3c4a858c4fe80a9ec0f4c10583676355f3544",
+    "direct_policy.py": "e76a1a6deba2dd171006ad01f806977a86679a10270b62180f7d9ef7a3044108",
+    "manifest.json": "b97fd6fcd1dd536c4fb00c1c523414503c459981e4a11c5eeb9defe9445f23e5"
+  },
+  "learned_outputs": {
+    "joint_matrix": [
+      [
+        0.02800000126253663,
+        -2.9452666866257918e-09,
+        6.349581487514282e-11,
+        2.8897818378977737e-09,
+        4.232422777552563e-13,
+        -1.9196683987571394e-09
+      ],
+      [
+        -7.693796286813736e-08,
+        0.028000131851433588,
+        4.75669758212656e-08,
+        -1.7565232659783287e-07,
+        -5.3809439125584634e-11,
+        -5.885788030165976e-09
+      ],
+      [
+        -8.169418869621431e-08,
+        1.1857225487776949e-07,
+        0.02800005126965758,
+        -1.6604428769316206e-07,
+        -5.2546113026121744e-11,
+        -4.826610952624662e-09
+      ],
+      [
+        -7.761420984776273e-08,
+        1.2236880480025095e-07,
+        4.6920973042244685e-08,
+        0.027999834480069104,
+        -5.3901266967326434e-11,
+        -5.257576388737999e-09
+      ],
+      [
+        -4.0083677235832953e-07,
+        5.262770078911681e-06,
+        1.052287839232049e-06,
+        -6.309867997289586e-06,
+        0.028000006060585347,
+        -1.833404231042042e-06
+      ],
+      [
+        -3.5202691704755045e-10,
+        -1.2581676532213812e-10,
+        3.1097422166748356e-10,
+        -1.809348227655549e-10,
+        1.1619373120604875e-13,
+        0.02800000501968329
+      ],
+      [
+        0.027999996562576155,
+        6.953511954950499e-09,
+        1.0551944594001886e-09,
+        -8.018608075673113e-09,
+        -4.323813327202937e-13,
+        1.2703319638915493e-09
+      ],
+      [
+        1.8031850432934178e-07,
+        0.027996926014899056,
+        -5.940142008442439e-07,
+        3.6599225150433316e-06,
+        -4.155465471008771e-10,
+        -1.6264110966928044e-07
+      ],
+      [
+        1.851839944913437e-07,
+        -3.0366334218428544e-06,
+        0.02799940441435618,
+        3.624111108001672e-06,
+        -4.154323104799348e-10,
+        -1.658447375809513e-07
+      ],
+      [
+        1.80371269382209e-07,
+        -3.0206908042885242e-06,
+        -5.857359500492026e-07,
+        0.02800359836312068,
+        -4.1218190624778006e-10,
+        -1.6132029879036823e-07
+      ],
+      [
+        1.672619651376424e-06,
+        -1.539526037741128e-05,
+        -3.733168233693576e-06,
+        1.912009610715333e-05,
+        0.02799999593254268,
+        3.4159477827843666e-06
+      ],
+      [
+        1.4517974694823047e-09,
+        -7.725618630442129e-11,
+        -1.0963738815630435e-09,
+        1.1687487886218068e-09,
+        5.818569340316571e-14,
+        0.027999993978115662
+      ]
+    ],
+    "grip_affine": [
+      6.772215229668016e-06,
+      0.9999849240557186
+    ],
+    "radius_knots": [
+      0.0,
+      0.1680000841617584,
+      1.4152452802620428
+    ],
+    "joint_matrix_layout": "12 features by 6 independent output coordinates. Features 0..5 and 6..11 contain normalized endpoint errors multiplied by two learned-radius interpolation weights. Aperture affine order is [bias, endpoint aperture]. The six joint outputs receive the SDK 0.05 rad bounds and the aperture receives the [0,1] bounds. Each decision repeats this single learned seven-channel vector six times."
+  },
+  "distillation": {
+    "sha256": "d430b8fa594170dfb19e4a18110bc684815f7a264d69ea84aaa4c1d1c0b1dfbb",
+    "direct_sha256": "73a51460fa3cce3b74cb5f94baf5bb84889c092b17a75c386d7483c8d9389bac",
+    "teacher": "native execution of frozen learned endpoint policy",
+    "seeds": [
+      {
+        "seed": 49709200,
+        "sha256": "03a55328d7a84f491e057ccfd8ff6a7d77734f5d70533f6555a7932f9732c0eb",
+        "accepted": false,
+        "validation": false,
+        "force": 161.161191153673,
+        "success": false,
+        "stop": {
+          "limit": "tcp_force_n",
+          "value": 161.2,
+          "step": 174
+        }
+      },
+      {
+        "seed": 49709201,
+        "sha256": "7eeb5b4485dd872f434a227552785cec060508befa22b4272ee71f964a06043b",
+        "accepted": false,
+        "validation": false,
+        "force": 168.64552359811555,
+        "success": false,
+        "stop": {
+          "limit": "tcp_force_n",
+          "value": 168.6,
+          "step": 354
+        }
+      },
+      {
+        "seed": 49709202,
+        "sha256": "f13c6c85243a9d7c2676118d3b6eccd2101305a371fbe5f5a2832ead768d1cb7",
+        "accepted": true,
+        "validation": true,
+        "force": 27.952080869706606,
+        "success": true,
+        "stop": null
+      },
+      {
+        "seed": 49709203,
+        "sha256": "0bfb1f675d63c65336434176c467eeb7fde8f85af67b537bbcdd79d6b7324d2e",
+        "accepted": true,
+        "validation": false,
+        "force": 16.84643653959106,
+        "success": true,
+        "stop": null
+      },
+      {
+        "seed": 49709204,
+        "sha256": "479832b965330b9bd652b8217cf790577d67fb3fe79560752d518a644166b208",
+        "accepted": true,
+        "validation": false,
+        "force": 90.97195844165387,
+        "success": true,
+        "stop": null
+      },
+      {
+        "seed": 49709205,
+        "sha256": "63c0558410c6b320abe44ede31d6371e4b17a313ee1a5d58b043845528663fe6",
+        "accepted": true,
+        "validation": false,
+        "force": 38.30590327474386,
+        "success": true,
+        "stop": null
+      },
+      {
+        "seed": 49709206,
+        "sha256": "ed56f309b6d9d5174f1759c897b46661a63c97be006d198a803ce18007155aff",
+        "accepted": false,
+        "validation": false,
+        "force": 165.72447766329486,
+        "success": false,
+        "stop": {
+          "limit": "tcp_force_n",
+          "value": 165.7,
+          "step": 193
+        }
+      },
+      {
+        "seed": 49709207,
+        "sha256": "9679e6f1c2c6182c02a691b0f1e9686316971a76d8dc2aecbab3db2a23c185c4",
+        "accepted": true,
+        "validation": false,
+        "force": 1.5071304030942512,
+        "success": true,
+        "stop": null
+      },
+      {
+        "seed": 49709208,
+        "sha256": "60b883f9702ddaad942f33b038aeb22adbd4b696cfb2f78f793896bbc99becf2",
+        "accepted": false,
+        "validation": true,
+        "force": 22.20530609902699,
+        "success": false,
+        "stop": null
+      },
+      {
+        "seed": 49709209,
+        "sha256": "b272b7b51bd5731a16e7039b91e0b81893cc919dfd2a1fbb79313eaad0082d69",
+        "accepted": false,
+        "validation": false,
+        "force": 63.86128797072051,
+        "success": false,
+        "stop": null
+      },
+      {
+        "seed": 49709210,
+        "sha256": "e73e0d21402b14c88f1c8314205cb60128565c177f2a789cb7b78615b3a2a174",
+        "accepted": true,
+        "validation": false,
+        "force": 14.177061174631604,
+        "success": true,
+        "stop": null
+      },
+      {
+        "seed": 49709211,
+        "sha256": "1635e1787182b42edbdebc88714c92da673ba0904df373824e50f8bf7fc91065",
+        "accepted": false,
+        "validation": false,
+        "force": 7.7095526734908315,
+        "success": false,
+        "stop": null
+      },
+      {
+        "seed": 49709212,
+        "sha256": "afe923b51d04b26576e63d1b00ac4d644d72aac5fc97152842cdacf6cb94b8ef",
+        "accepted": true,
+        "validation": false,
+        "force": 140.93047348164953,
+        "success": true,
+        "stop": null
+      },
+      {
+        "seed": 49709213,
+        "sha256": "4126daa2712e4b3bfeace6fd4e31a22c30fb9ae46e46284e6b03318160908d72",
+        "accepted": true,
+        "validation": false,
+        "force": 1.2249179216572383,
+        "success": true,
+        "stop": null
+      },
+      {
+        "seed": 49709214,
+        "sha256": "629fa6ab2004af1dfdabcf002845aaf7d59173122fd2aab6bbfd871312f7f5d5",
+        "accepted": true,
+        "validation": true,
+        "force": 87.98232618297065,
+        "success": true,
+        "stop": null
+      },
+      {
+        "seed": 49709215,
+        "sha256": "1e907080be3c88eea70d206ed16a41e6119e94bb8a75137059fb21aa411dc897",
+        "accepted": true,
+        "validation": false,
+        "force": 30.17530632212837,
+        "success": true,
+        "stop": null
+      },
+      {
+        "seed": 49709216,
+        "sha256": "ad45ba176b9b869b7574a847d19c6bc93640ae9ed52d67fb348826aad39c4001",
+        "accepted": false,
+        "validation": false,
+        "force": 156.89600450789393,
+        "success": false,
+        "stop": {
+          "limit": "tcp_force_n",
+          "value": 156.9,
+          "step": 177
+        }
+      },
+      {
+        "seed": 49709217,
+        "sha256": "cffd9b2ae2fe68b6ffbfa47ecd7e3a2dd15030bf58e596a1ec6b3ece233b9691",
+        "accepted": true,
+        "validation": false,
+        "force": 2.692141363122738,
+        "success": true,
+        "stop": null
+      },
+      {
+        "seed": 49709218,
+        "sha256": "35b6389fb7659a14cb874359029af58157424c38daae15fad5f5b54ab8384317",
+        "accepted": false,
+        "validation": false,
+        "force": 173.19232133379234,
+        "success": false,
+        "stop": {
+          "limit": "tcp_force_n",
+          "value": 173.2,
+          "step": 185
+        }
+      },
+      {
+        "seed": 49709219,
+        "sha256": "56ac03ee3e8c505392c95048e09bbb8cc204a1c0e9fcb90ba0a15fcdc90929bd",
+        "accepted": false,
+        "validation": false,
+        "force": 88.5928145846417,
+        "success": false,
+        "stop": null
+      },
+      {
+        "seed": 49709220,
+        "sha256": "b4563cde62c1e5ff4b47057caf703bbcf4b069e332dec4be6e51ecd35da0be82",
+        "accepted": true,
+        "validation": true,
+        "force": 1.235091166601972,
+        "success": true,
+        "stop": null
+      },
+      {
+        "seed": 49709221,
+        "sha256": "182c65185d6177280b737dad19d434c718a888e5338d326cd1bab293a82b68a3",
+        "accepted": false,
+        "validation": false,
+        "force": 0.0,
+        "success": false,
+        "stop": null
+      },
+      {
+        "seed": 49709222,
+        "sha256": "59c135fc90b179e0a2c30689f63ed4a621380bfe8ed983c6b49f08db833b631c",
+        "accepted": true,
+        "validation": false,
+        "force": 6.948443049770296,
+        "success": true,
+        "stop": null
+      },
+      {
+        "seed": 49709223,
+        "sha256": "2b317e78c8118bb84de923eb955e2ffeae56c58e00e06fbb20b5f2aaede107e4",
+        "accepted": true,
+        "validation": false,
+        "force": 29.466047214099472,
+        "success": true,
+        "stop": null
+      }
+    ],
+    "train_windows": 417,
+    "validation_windows": 125,
+    "train_mae": [
+      5.128852561194937e-10,
+      9.384616677799137e-10,
+      2.6013596246859195e-10,
+      1.0037046245905563e-09,
+      2.6494958157081977e-13,
+      8.320294827219126e-10,
+      9.843075881048634e-06
+    ],
+    "validation_mae": [
+      4.2634289405667963e-10,
+      1.0393880180601479e-09,
+      2.6265847784218714e-10,
+      1.1293658376759038e-09,
+      5.765287028943574e-13,
+      7.573408243355787e-10,
+      0.004057714927799631
+    ],
+    "validation_max": [
+      6.616679211479681e-09,
+      1.298755471917934e-08,
+      3.0454922706965593e-09,
+      1.5023753647397387e-08,
+      8.121328899635648e-12,
+      6.801753955204548e-09,
+      0.01681747518773707
+    ],
+    "learned_knots": [
+      0.1680000841617584,
+      1.4152452802620428
+    ],
+    "seven_raw_outputs": true
+  },
+  "selftest": {
+    "result": "ALL PASS",
+    "sha256": "1aca211a55122497a254659abe6b42cf59de7fd157636fb832de4265b7d51049",
+    "local_runtime": "native Apple Silicon with organiser SDK, weights supplied",
+    "test_log": ".local/washer-iteration/direct/distilled-selftest.log"
+  },
+  "models": [
+    {
+      "checkpoint_sha256": "3d4b2a4ea7bf67d8d089f2ec663eb759fd996154ec3954b30a0543bcb382d5c3",
+      "initial_hash": "cc50d594f69a8692218b60e12c5896e707a5c66c93973b88fa51dbfd7ae5dc83",
+      "initial_observation_sha256": "5d5896f55f5f19822edb79661d94be5ef74644f7a4f66d6e4c92ff7899abbdbe",
+      "terminal_hash": "9df843f245f9a36d4ced28efbe0d805dab0b9fe980a8e108c124e63ea8d286b3",
+      "result": false,
+      "score": 3.289948239851218,
+      "stop": {
+        "limit": "tcp_force_n",
+        "value": 179.3,
+        "step": 459
+      },
+      "safety_peaks": {
+        "tcp_force_n": 179.3186857673348,
+        "momentum_kg_m_s": 3.6485667162938555,
+        "power_w": 18.059446918701987
+      },
+      "limits": {
+        "tcp_speed": 0,
+        "elbow_speed": 0,
+        "joint_clamp": 0
+      },
+      "contact_geoms_at_stop": [
+        [
+          "fixture_box_81",
+          "gripper/left_pad1"
+        ],
+        [
+          "fixture_box_83",
+          "gripper/left_pad1"
+        ],
+        [
+          "fixture_box_85",
+          "gripper/left_pad1"
+        ],
+        [
+          "part_part_hit_0",
+          "table"
+        ],
+        [
+          "part_part_hit_1",
+          "table"
+        ],
+        [
+          "part_part_hit_10",
+          "table"
+        ],
+        [
+          "part_part_hit_11",
+          "table"
+        ],
+        [
+          "part_part_hit_12",
+          "table"
+        ],
+        [
+          "part_part_hit_13",
+          "table"
+        ],
+        [
+          "part_part_hit_14",
+          "table"
+        ],
+        [
+          "part_part_hit_15",
+          "table"
+        ],
+        [
+          "part_part_hit_2",
+          "table"
+        ],
+        [
+          "part_part_hit_3",
+          "table"
+        ],
+        [
+          "part_part_hit_4",
+          "table"
+        ],
+        [
+          "part_part_hit_5",
+          "table"
+        ],
+        [
+          "part_part_hit_6",
+          "table"
+        ],
+        [
+          "part_part_hit_7",
+          "table"
+        ],
+        [
+          "part_part_hit_8",
+          "table"
+        ],
+        [
+          "part_part_hit_9",
+          "table"
+        ]
+      ],
+      "first_requested_contact": 74,
+      "first_contact": {
+        "part": 74
+      },
+      "max_target_lift_mm": 193.13883128491403,
+      "violations": [],
+      "goals": [
+        {
+          "met": false,
+          "released": true,
+          "at_rest": true,
+          "pose_ok": false
+        }
+      ],
+      "steps": 459,
+      "act_s": 0.021163165010875673,
+      "end_reason": "protective_stop",
+      "elapsed_s": 3.37293629099986,
+      "name": "dense",
+      "trace_sha256": "c90c47625957277c3dd7ec4f56964c1a1d1147601cf4cc1d855eaeba847748d6",
+      "six_view_recording_sha256": "6a3592531f30fcd55dbbcf4c614a7410c918243e238bb6078ff3413b20349e4f"
+    },
+    {
+      "checkpoint_sha256": "24faefef40a20f7240ef3e9e824634c9e5ffdb6f48e751aece4737d000616e12",
+      "initial_hash": "cc50d594f69a8692218b60e12c5896e707a5c66c93973b88fa51dbfd7ae5dc83",
+      "initial_observation_sha256": "5d5896f55f5f19822edb79661d94be5ef74644f7a4f66d6e4c92ff7899abbdbe",
+      "terminal_hash": "6895e7716b8474d67e9cd52a412f3cf7223a8f53ee636a84df39cb2574150ea5",
+      "result": false,
+      "score": 0.0,
+      "stop": {
+        "limit": "tcp_force_n",
+        "value": 165.4,
+        "step": 406
+      },
+      "safety_peaks": {
+        "tcp_force_n": 165.38820647163067,
+        "momentum_kg_m_s": 3.8998626850053126,
+        "power_w": 12.94585110199183
+      },
+      "limits": {
+        "tcp_speed": 0,
+        "elbow_speed": 0,
+        "joint_clamp": 0
+      },
+      "contact_geoms_at_stop": [
+        [
+          "fixture_box_81",
+          "gripper/left_pad1"
+        ],
+        [
+          "fixture_box_83",
+          "gripper/left_pad1"
+        ],
+        [
+          "part_part_hit_0",
+          "table"
+        ],
+        [
+          "part_part_hit_1",
+          "table"
+        ],
+        [
+          "part_part_hit_10",
+          "table"
+        ],
+        [
+          "part_part_hit_11",
+          "table"
+        ],
+        [
+          "part_part_hit_12",
+          "table"
+        ],
+        [
+          "part_part_hit_13",
+          "table"
+        ],
+        [
+          "part_part_hit_14",
+          "table"
+        ],
+        [
+          "part_part_hit_15",
+          "table"
+        ],
+        [
+          "part_part_hit_2",
+          "table"
+        ],
+        [
+          "part_part_hit_3",
+          "table"
+        ],
+        [
+          "part_part_hit_4",
+          "table"
+        ],
+        [
+          "part_part_hit_5",
+          "table"
+        ],
+        [
+          "part_part_hit_6",
+          "table"
+        ],
+        [
+          "part_part_hit_7",
+          "table"
+        ],
+        [
+          "part_part_hit_8",
+          "table"
+        ],
+        [
+          "part_part_hit_9",
+          "table"
+        ]
+      ],
+      "first_requested_contact": 113,
+      "first_contact": {
+        "part": 113
+      },
+      "max_target_lift_mm": 0.00025262306879410626,
+      "violations": [],
+      "goals": [
+        {
+          "met": false,
+          "released": true,
+          "at_rest": true,
+          "pose_ok": false
+        }
+      ],
+      "steps": 406,
+      "act_s": 0.01977320699916163,
+      "end_reason": "protective_stop",
+      "elapsed_s": 2.9568593750009313,
+      "name": "diagonal",
+      "trace_sha256": "4742df2c69da57ad1d04982fd930e64f983444f0214683a3e79d3d74f41f72dd",
+      "six_view_recording_sha256": "6eb149ead4a647fa73cc315b5f60ad8e077f0d72162c59da47f82c372cf9c18c"
+    },
+    {
+      "checkpoint_sha256": "d8126ce790adbe64d4aae8ece246d63629226c4d8180df84c7a32a39581dd2a4",
+      "initial_hash": "cc50d594f69a8692218b60e12c5896e707a5c66c93973b88fa51dbfd7ae5dc83",
+      "initial_observation_sha256": "5d5896f55f5f19822edb79661d94be5ef74644f7a4f66d6e4c92ff7899abbdbe",
+      "terminal_hash": "30116524a6c388b44c77c80d5820cf6950bad04c231635b2f7083b752a008474",
+      "result": false,
+      "score": 0.0,
+      "stop": {
+        "limit": "tcp_force_n",
+        "value": 155.5,
+        "step": 857
+      },
+      "safety_peaks": {
+        "tcp_force_n": 155.52803843429234,
+        "momentum_kg_m_s": 2.551336236666562,
+        "power_w": 27.478771584032774
+      },
+      "limits": {
+        "tcp_speed": 0,
+        "elbow_speed": 0,
+        "joint_clamp": 0
+      },
+      "contact_geoms_at_stop": [
+        [
+          "fixture_box_113",
+          "geom_120"
+        ],
+        [
+          "gripper/left_pad1",
+          "gripper/right_pad1"
+        ],
+        [
+          "part_part_hit_0",
+          "table"
+        ],
+        [
+          "part_part_hit_1",
+          "table"
+        ],
+        [
+          "part_part_hit_10",
+          "table"
+        ],
+        [
+          "part_part_hit_11",
+          "table"
+        ],
+        [
+          "part_part_hit_12",
+          "table"
+        ],
+        [
+          "part_part_hit_13",
+          "table"
+        ],
+        [
+          "part_part_hit_14",
+          "table"
+        ],
+        [
+          "part_part_hit_15",
+          "table"
+        ],
+        [
+          "part_part_hit_2",
+          "table"
+        ],
+        [
+          "part_part_hit_3",
+          "table"
+        ],
+        [
+          "part_part_hit_4",
+          "table"
+        ],
+        [
+          "part_part_hit_5",
+          "table"
+        ],
+        [
+          "part_part_hit_6",
+          "table"
+        ],
+        [
+          "part_part_hit_7",
+          "table"
+        ],
+        [
+          "part_part_hit_8",
+          "table"
+        ],
+        [
+          "part_part_hit_9",
+          "table"
+        ]
+      ],
+      "first_requested_contact": null,
+      "first_contact": {},
+      "max_target_lift_mm": 0.00025262306879410626,
+      "violations": [],
+      "goals": [
+        {
+          "met": false,
+          "released": true,
+          "at_rest": true,
+          "pose_ok": false
+        }
+      ],
+      "steps": 857,
+      "act_s": 0.03056541298792581,
+      "end_reason": "protective_stop",
+      "elapsed_s": 5.930626000001212,
+      "name": "shared",
+      "trace_sha256": "3dd2227029c8cc01e379e5e9f4d159b8251bc2c617c8bc88a9fd549d52a5ce3f",
+      "six_view_recording_sha256": "dc8ecf20c26f2e2290d5f56a55fbaca01154f882b9bc6191b14ed79c8bd33c6c"
+    },
+    {
+      "checkpoint_sha256": "44ab65553f933a13179de5e469228a577159f87fefe987db56105b7625682dc3",
+      "initial_hash": "cc50d594f69a8692218b60e12c5896e707a5c66c93973b88fa51dbfd7ae5dc83",
+      "initial_observation_sha256": "5d5896f55f5f19822edb79661d94be5ef74644f7a4f66d6e4c92ff7899abbdbe",
+      "terminal_hash": "ecf2df2aa70142bd9df6c1ed5d5f9ec9adcddf0cd4cb62d77667e4c30dac2715",
+      "result": false,
+      "score": 3.897201051304558,
+      "stop": {
+        "limit": "tcp_force_n",
+        "value": 167.3,
+        "step": 579
+      },
+      "safety_peaks": {
+        "tcp_force_n": 167.29166177632936,
+        "momentum_kg_m_s": 4.055459096912947,
+        "power_w": 23.859149788900943
+      },
+      "limits": {
+        "tcp_speed": 0,
+        "elbow_speed": 0,
+        "joint_clamp": 0
+      },
+      "contact_geoms_at_stop": [
+        [
+          "fixture_box_81",
+          "gripper/left_pad1"
+        ],
+        [
+          "fixture_box_83",
+          "gripper/left_pad1"
+        ],
+        [
+          "fixture_box_85",
+          "gripper/left_pad1"
+        ],
+        [
+          "part_part_hit_0",
+          "table"
+        ],
+        [
+          "part_part_hit_1",
+          "table"
+        ],
+        [
+          "part_part_hit_10",
+          "table"
+        ],
+        [
+          "part_part_hit_11",
+          "table"
+        ],
+        [
+          "part_part_hit_12",
+          "table"
+        ],
+        [
+          "part_part_hit_13",
+          "table"
+        ],
+        [
+          "part_part_hit_14",
+          "table"
+        ],
+        [
+          "part_part_hit_15",
+          "table"
+        ],
+        [
+          "part_part_hit_2",
+          "table"
+        ],
+        [
+          "part_part_hit_3",
+          "table"
+        ],
+        [
+          "part_part_hit_4",
+          "table"
+        ],
+        [
+          "part_part_hit_5",
+          "table"
+        ],
+        [
+          "part_part_hit_6",
+          "table"
+        ],
+        [
+          "part_part_hit_7",
+          "table"
+        ],
+        [
+          "part_part_hit_8",
+          "table"
+        ],
+        [
+          "part_part_hit_9",
+          "table"
+        ]
+      ],
+      "first_requested_contact": 62,
+      "first_contact": {
+        "part": 62
+      },
+      "max_target_lift_mm": 191.59629297621646,
+      "violations": [],
+      "goals": [
+        {
+          "met": false,
+          "released": true,
+          "at_rest": true,
+          "pose_ok": false
+        }
+      ],
+      "steps": 579,
+      "act_s": 0.02637399399645801,
+      "end_reason": "protective_stop",
+      "elapsed_s": 4.414099665998947,
+      "name": "aligned",
+      "trace_sha256": "a60372af18a6deb421d7dc5b88148943b112e9832ffb362361e6a783a0fc462d",
+      "six_view_recording_sha256": "e77777d8056c1c3b09f5b7e92c9bcb1af4d24acb9fed9d57260d196fade81603"
+    },
+    {
+      "checkpoint_sha256": "73a51460fa3cce3b74cb5f94baf5bb84889c092b17a75c386d7483c8d9389bac",
+      "initial_hash": "cc50d594f69a8692218b60e12c5896e707a5c66c93973b88fa51dbfd7ae5dc83",
+      "initial_observation_sha256": "5d5896f55f5f19822edb79661d94be5ef74644f7a4f66d6e4c92ff7899abbdbe",
+      "terminal_hash": "a733d8d0584a3cc9fabe11725e5b2ab054fea2fd8480ef28eadf082350ca6c0e",
+      "result": true,
+      "score": 101.58963082164934,
+      "stop": null,
+      "safety_peaks": {
+        "tcp_force_n": 1.2894776210276349,
+        "momentum_kg_m_s": 4.419447745370707,
+        "power_w": 25.498200315140522
+      },
+      "limits": {
+        "tcp_speed": 0,
+        "elbow_speed": 0,
+        "joint_clamp": 0
+      },
+      "contact_geoms_at_stop": [],
+      "first_requested_contact": 74,
+      "first_contact": {
+        "part": 74
+      },
+      "max_target_lift_mm": 190.97564560462214,
+      "violations": [],
+      "goals": [
+        {
+          "met": true,
+          "released": true,
+          "at_rest": true,
+          "pose_ok": true
+        }
+      ],
+      "steps": 190,
+      "act_s": 0.01328621099855809,
+      "end_reason": "settled",
+      "elapsed_s": 1.5728934590006247,
+      "name": "distilled",
+      "trace_sha256": "6600a821437ce006d7e3ef1eb12ded150ccc071e0bb315ba86e5c0d36183bca0",
+      "six_view_recording_sha256": "e8e4a5723f76cbde1b0d3ddbd2b46acf1e50145b605b46d49ad07010a6d6991f"
+    }
+  ]
+}
