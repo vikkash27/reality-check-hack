@@ -1,0 +1,562 @@
+{
+  "source": {
+    "canonical_split": "development/train",
+    "world_version": "transfer-world-v1",
+    "code_revision": "ece3f4a07df1815773b771d6f3c28a38e19fa848",
+    "source_sha256": {
+      "ik": "bc28802c93c4412d4f45fcb0710f97287cb791a9726cbf532547c6b95028c350",
+      "writer": "fb3dc0524eb523a882f66cf8c84bd064d4b276d2b3426ca2944d1ccfbcec8318",
+      "expert": "bdaba831374f354ae4038096b31f0091b5119894e9d1148da9184d7edfa18942",
+      "world/__init__.py": "956dc98c51c89c30a20c59d78265527a6176cb71dc2b80477116be8b30261ba7",
+      "world/catalog.py": "84343357fac3b83a6d476d5d3c67e2805c12c7dd5ad595f0326b8864f381dba9",
+      "world/geometry.py": "7c7eacc403394cf0e1f5e00c0a90866b41b06bb99dcaa18def94dc189f10fb82",
+      "world/world.py": "ccaa6344b5d62240efc7fe5d40ec72a45ea37857a5d50f7fe351a0b0c20cd313",
+      "collector": "df0c96df62e423341ed525cff8f7990d682e97b8a088ade34eb48ad1bb0a507d"
+    },
+    "runtime": {
+      "bundle_published_from": "f864e36a1fd1d948222db176a43043a7e3b8db03",
+      "engine_image_id": "sha256:1d180a3cf031c755bc3b64f88d189ae85237a1baee856ac895958ffbbb96ae45",
+      "engine_uv_lock_sha256": "127c8fa9b70ff84d1aff4c0008c981c83edce80c09a38ee6774e608cbea01e2a",
+      "mujoco": "4.0.1",
+      "numpy": "2.4.6",
+      "python": "3.11.15",
+      "platform": "macOS-27.0-arm64-arm-64bit",
+      "mujoco_gl": "cgl"
+    },
+    "attempts": [
+      [
+        {
+          "parent": "cf-color_sort-60300-item0",
+          "scene_group": "color_sort-60300",
+          "split": "train",
+          "catalog_split": "development",
+          "seed": 60300,
+          "family": "color_sort",
+          "task": "color_sort",
+          "object_id": "block",
+          "panel": "train",
+          "reset": {
+            "current": {
+              "wrist": "f2bd815520e465db8206a10f7fdca3a5da98dcb48591c2706768ebcc4a8a2d33",
+              "left": "d1b2438f56e7a23921f4da40e51db00b0b417c87b8f8d6ceaf5a69b097a4ff18",
+              "right": "04e64aaa268775badb6bd6eb637a04c6c5945502efbac301b2749fcc164b3814"
+            },
+            "goal": {
+              "wrist": "9c3b19edca8f345eae82fb20e317e7fae5cfa16e1c06d43931e835b9e9dca76a",
+              "left": "c534e53d129de23b76ce27ad5144a2e9c60ac450f9917942c21efbc671eba7d9",
+              "right": "8ef8fb232707fee0e8a3c938caa3a1097b0095c9f15227be9d8ca883c6c6cdb9"
+            },
+            "proprio": "c471a984b999bff0955822d2c379f79d3cd04fb6610a1faecbace3f1a5002245",
+            "physics": "53e6f27c93a46a892dfaba89f42ef18e0e288a91e70d0a3e454aa492250392e3",
+            "instruction": "Place only the violet block into the violet bin."
+          },
+          "physical": {
+            "success": true,
+            "accepted": true,
+            "released": true,
+            "objects": {
+              "item0": {
+                "pad_contact_steps": 129,
+                "max_contact_lift_m": 0.13564587659213045
+              }
+            },
+            "steps": 264,
+            "last_phase": "item0.release",
+            "world_score": {
+              "success": true,
+              "placed": 1,
+              "total": 1,
+              "progress": 0.9779003333424091,
+              "steps": 264,
+              "done": true,
+              "hold_steps": 6,
+              "decoys_clear": true
+            }
+          },
+          "replayed": true,
+          "goal_object": "item0",
+          "goal_support": "target0",
+          "other_xy_error_m": 0.2820257489355162,
+          "other_tolerance_m": 0.024,
+          "trajectory": "cf-color_sort-60300-item0-trajectory.npz",
+          "trajectory_sha256": "b06b2d678c66d3f593e7bf1450df9c4126f7ae26adbbb1740584e1b12582f285"
+        },
+        {
+          "parent": "cf-color_sort-60300-item1",
+          "scene_group": "color_sort-60300",
+          "split": "train",
+          "catalog_split": "development",
+          "seed": 60300,
+          "family": "color_sort",
+          "task": "color_sort",
+          "object_id": "block",
+          "panel": "train",
+          "reset": {
+            "current": {
+              "wrist": "f2bd815520e465db8206a10f7fdca3a5da98dcb48591c2706768ebcc4a8a2d33",
+              "left": "d1b2438f56e7a23921f4da40e51db00b0b417c87b8f8d6ceaf5a69b097a4ff18",
+              "right": "04e64aaa268775badb6bd6eb637a04c6c5945502efbac301b2749fcc164b3814"
+            },
+            "goal": {
+              "wrist": "617e3fda43448f7dc55c018904ee034c2a74c39f9b5cfe69da20d33ae3f4542e",
+              "left": "d69040d39efdb2abc003cc5013ee4237f13231d551070f558959e197511ef5a8",
+              "right": "e1c3e9bae045ce0e65796ad5c75b30ce9137ea163138c8550a72d56443986ebd"
+            },
+            "proprio": "c471a984b999bff0955822d2c379f79d3cd04fb6610a1faecbace3f1a5002245",
+            "physics": "53e6f27c93a46a892dfaba89f42ef18e0e288a91e70d0a3e454aa492250392e3",
+            "instruction": "Place only the blue block into the blue bin."
+          },
+          "physical": {
+            "success": true,
+            "accepted": true,
+            "released": true,
+            "objects": {
+              "item1": {
+                "pad_contact_steps": 133,
+                "max_contact_lift_m": 0.13488217711239572
+              }
+            },
+            "steps": 260,
+            "last_phase": "item1.release",
+            "world_score": {
+              "success": true,
+              "placed": 1,
+              "total": 1,
+              "progress": 0.9549715076951842,
+              "steps": 260,
+              "done": true,
+              "hold_steps": 6,
+              "decoys_clear": true
+            }
+          },
+          "replayed": true,
+          "goal_object": "item1",
+          "goal_support": "target1",
+          "other_xy_error_m": 0.31503836183263223,
+          "other_tolerance_m": 0.024,
+          "trajectory": "cf-color_sort-60300-item1-trajectory.npz",
+          "trajectory_sha256": "7fe3b63e7f066eeb60c456844c5526a1a8e1e190ecb1b4da6f7e5209e07c96b5"
+        }
+      ],
+      [
+        {
+          "parent": "cf-color_sort-60301-item0",
+          "scene_group": "color_sort-60301",
+          "split": "train",
+          "catalog_split": "development",
+          "seed": 60301,
+          "family": "color_sort",
+          "task": "color_sort",
+          "object_id": "puck",
+          "panel": "train",
+          "reset": {
+            "current": {
+              "wrist": "399013b8133255737609e0346685085cf003a03365f8343e87037587d3020763",
+              "left": "a67fe7d911f3ba5918d28c6b0348959a676b531058aa0b7b6130125965866109",
+              "right": "d21eb748315eaf7bfb141f2c3a680fafb3e29bba54c659fb7e91c8f235fe68e5"
+            },
+            "goal": {
+              "wrist": "bea43e85d797ad0723463e8123382dfdbb0afc5484ca7ecdbcebe2e0f30be2e3",
+              "left": "387849aab85e81bd3fa8c7e6f1a6e7f27160730e991892945b6bb2bee472b7be",
+              "right": "d2f6faf096ecf9d1590bbe7a05b91250075f2c5bff8fc8c73d4a4655de47329d"
+            },
+            "proprio": "3025982e3730982b97d48ded08836b020671d774b8fe8fb82be9af1713aaa8a3",
+            "physics": "bc98ab06961140b2e1a20d287d5b514b6a0d522edd80e6d23da87a12c3669250",
+            "instruction": "Place only the violet puck into the violet bin."
+          },
+          "physical": {
+            "success": true,
+            "accepted": true,
+            "released": true,
+            "objects": {
+              "item0": {
+                "pad_contact_steps": 125,
+                "max_contact_lift_m": 0.13674148676459297
+              }
+            },
+            "steps": 258,
+            "last_phase": "item0.release",
+            "world_score": {
+              "success": true,
+              "placed": 1,
+              "total": 1,
+              "progress": 0.9718193079650967,
+              "steps": 258,
+              "done": true,
+              "hold_steps": 6,
+              "decoys_clear": true
+            }
+          },
+          "replayed": true,
+          "goal_object": "item0",
+          "goal_support": "target0",
+          "other_xy_error_m": 0.30346768815227193,
+          "other_tolerance_m": 0.024,
+          "trajectory": "cf-color_sort-60301-item0-trajectory.npz",
+          "trajectory_sha256": "731fd556ca49123617f9fdac77959f465d8965a2f0125601a2a18d94143167f2"
+        },
+        {
+          "parent": "cf-color_sort-60301-item1",
+          "scene_group": "color_sort-60301",
+          "split": "train",
+          "catalog_split": "development",
+          "seed": 60301,
+          "family": "color_sort",
+          "task": "color_sort",
+          "object_id": "puck",
+          "panel": "train",
+          "reset": {
+            "current": {
+              "wrist": "399013b8133255737609e0346685085cf003a03365f8343e87037587d3020763",
+              "left": "a67fe7d911f3ba5918d28c6b0348959a676b531058aa0b7b6130125965866109",
+              "right": "d21eb748315eaf7bfb141f2c3a680fafb3e29bba54c659fb7e91c8f235fe68e5"
+            },
+            "goal": {
+              "wrist": "b1e6b8f20d41825ea7c3592fadbc3cb0dd0f1d80f99758f0f507822f51af5edc",
+              "left": "3e70ca1382e20777091ae75ecf542d9bb1738ff340cda24b4d587e8d15bbbf72",
+              "right": "aad83bbf1fed82f1651571c3764729c039667ad88746b5ef8424e5a5efcaac25"
+            },
+            "proprio": "3025982e3730982b97d48ded08836b020671d774b8fe8fb82be9af1713aaa8a3",
+            "physics": "bc98ab06961140b2e1a20d287d5b514b6a0d522edd80e6d23da87a12c3669250",
+            "instruction": "Place only the white puck into the white bin."
+          },
+          "physical": {
+            "success": true,
+            "accepted": true,
+            "released": true,
+            "objects": {
+              "item1": {
+                "pad_contact_steps": 143,
+                "max_contact_lift_m": 0.13574339305788977
+              }
+            },
+            "steps": 265,
+            "last_phase": "item1.release",
+            "world_score": {
+              "success": true,
+              "placed": 1,
+              "total": 1,
+              "progress": 0.9722035339415279,
+              "steps": 265,
+              "done": true,
+              "hold_steps": 6,
+              "decoys_clear": true
+            }
+          },
+          "replayed": true,
+          "goal_object": "item1",
+          "goal_support": "target1",
+          "other_xy_error_m": 0.2846075135236709,
+          "other_tolerance_m": 0.024,
+          "trajectory": "cf-color_sort-60301-item1-trajectory.npz",
+          "trajectory_sha256": "a8ba5eb25ddbd15969d6fa25b3a0780b9b9fdc6eb38ad0933b94b471a1264b04"
+        }
+      ],
+      [
+        {
+          "parent": "cf-color_sort-60302-item0",
+          "scene_group": "color_sort-60302",
+          "split": "train",
+          "catalog_split": "development",
+          "seed": 60302,
+          "family": "color_sort",
+          "task": "color_sort",
+          "object_id": "block",
+          "panel": "train",
+          "reset": {
+            "current": {
+              "wrist": "30b896f7ddf4d2332580291b698b8e5abc4613a67f9cfeeaa025c9a6b84fc650",
+              "left": "1e1f79c3ab6b88255dd7d95babe36bbc07e6905960be2f041b237e3f10c95977",
+              "right": "3a7f5f438a44bd602c84daf5cb79e32219a011cef382c95f0ca2a14d339198a4"
+            },
+            "goal": {
+              "wrist": "bf6494c6b26555e620eae2b61fa19f1c5e5c08650a6432d0f06de5225a8e7cd2",
+              "left": "d83e1460f837a7caee4849bed43f8c1a6cd24caca1cf184f75a1ce8e7db5b6f2",
+              "right": "695ede256359caf099ef57bb99dd40e86a19e752d29c4cc8b7dd6ec8880ea207"
+            },
+            "proprio": "3025982e3730982b97d48ded08836b020671d774b8fe8fb82be9af1713aaa8a3",
+            "physics": "daefa06ee841e86fe7003845f4b5329267e8b27dd2bac5267219d9e5cc5783f4",
+            "instruction": "Place only the white block into the white bin."
+          },
+          "physical": {
+            "success": true,
+            "accepted": true,
+            "released": true,
+            "objects": {
+              "item0": {
+                "pad_contact_steps": 126,
+                "max_contact_lift_m": 0.13527051002595442
+              }
+            },
+            "steps": 256,
+            "last_phase": "item0.release",
+            "world_score": {
+              "success": true,
+              "placed": 1,
+              "total": 1,
+              "progress": 0.9499265182911614,
+              "steps": 256,
+              "done": true,
+              "hold_steps": 6,
+              "decoys_clear": true
+            }
+          },
+          "replayed": true,
+          "goal_object": "item0",
+          "goal_support": "target0",
+          "other_xy_error_m": 0.2612652642952471,
+          "other_tolerance_m": 0.024,
+          "trajectory": "cf-color_sort-60302-item0-trajectory.npz",
+          "trajectory_sha256": "bc9cb321c81043007d1e62e7bc49ca837602dc555e631600bd53a0d4763cdcc5"
+        },
+        {
+          "parent": "cf-color_sort-60302-item1",
+          "scene_group": "color_sort-60302",
+          "split": "train",
+          "catalog_split": "development",
+          "seed": 60302,
+          "family": "color_sort",
+          "task": "color_sort",
+          "object_id": "block",
+          "panel": "train",
+          "reset": {
+            "current": {
+              "wrist": "30b896f7ddf4d2332580291b698b8e5abc4613a67f9cfeeaa025c9a6b84fc650",
+              "left": "1e1f79c3ab6b88255dd7d95babe36bbc07e6905960be2f041b237e3f10c95977",
+              "right": "3a7f5f438a44bd602c84daf5cb79e32219a011cef382c95f0ca2a14d339198a4"
+            },
+            "goal": {
+              "wrist": "2ecb7e4e4e90a85b6b9de0841b57cd650e37e698d8fca15ae27c4398fdad1d5f",
+              "left": "106095cfb32a4249f203460c71eed9d318b5c25d02051655872e04a2f93d5b4b",
+              "right": "f646f3b4ec66e39195f21a6318f033d95e3dc2a4414112435ff1fc0be2cb4527"
+            },
+            "proprio": "3025982e3730982b97d48ded08836b020671d774b8fe8fb82be9af1713aaa8a3",
+            "physics": "daefa06ee841e86fe7003845f4b5329267e8b27dd2bac5267219d9e5cc5783f4",
+            "instruction": "Place only the violet block into the violet bin."
+          },
+          "physical": {
+            "success": true,
+            "accepted": true,
+            "released": true,
+            "objects": {
+              "item1": {
+                "pad_contact_steps": 119,
+                "max_contact_lift_m": 0.1357598769335165
+              }
+            },
+            "steps": 254,
+            "last_phase": "item1.release",
+            "world_score": {
+              "success": true,
+              "placed": 1,
+              "total": 1,
+              "progress": 0.9790669702300947,
+              "steps": 254,
+              "done": true,
+              "hold_steps": 6,
+              "decoys_clear": true
+            }
+          },
+          "replayed": true,
+          "goal_object": "item1",
+          "goal_support": "target1",
+          "other_xy_error_m": 0.26219825279920694,
+          "other_tolerance_m": 0.024,
+          "trajectory": "cf-color_sort-60302-item1-trajectory.npz",
+          "trajectory_sha256": "47d34d034310a968aee5378ee4fc25df8bb6e516454978200976a3d17a8e0c37"
+        }
+      ]
+    ],
+    "horizon": 16,
+    "fps": 20,
+    "render_hw": [
+      108,
+      192
+    ],
+    "goal_source": "separate native MjData single-object reference"
+  },
+  "audit": {
+    "sources": [
+      {
+        "manifest": "manifest.json",
+        "sha256": "5834b18e44c5edf17224bb4ba767b53d0e8d133bd0ee9f6f37655ea866da34c8",
+        "windows": 108
+      }
+    ],
+    "counts": {
+      "windows": 108,
+      "goal_triplets": 108,
+      "goal_identical_to_current_all_views": 0,
+      "duplicate_roles_within_current_triplet": 0,
+      "duplicate_roles_within_goal_triplet": 0
+    },
+    "by_split": {
+      "train": 108
+    },
+    "by_variant": {
+      "native_ik": 108
+    },
+    "split_overlap": {
+      "parent": {
+        "groups": 6,
+        "cross_split": 0,
+        "examples": {}
+      },
+      "scene_group": {
+        "groups": 3,
+        "cross_split": 0,
+        "examples": {}
+      },
+      "current_rgb_and_state": {
+        "groups": 105,
+        "cross_split": 0,
+        "examples": {}
+      }
+    },
+    "unique_current_inputs": 105,
+    "repeated_current_input_groups": 3,
+    "different_condition_groups": 3,
+    "different_condition_and_action_groups": 3,
+    "same_condition_different_action_groups": 0,
+    "condition_pairs": {
+      "instruction_only": {
+        "pairs": 0,
+        "distinct_action": 0
+      },
+      "goal_only": {
+        "pairs": 0,
+        "distinct_action": 0
+      },
+      "both": {
+        "pairs": 3,
+        "distinct_action": 3
+      }
+    },
+    "pair_counts": {
+      "different_condition": 3,
+      "different_condition_and_action": 3,
+      "same_condition_different_action": 0
+    },
+    "action_thresholds": {
+      "max_one_joint_step_rad": 0.005,
+      "max_abs_gripper_change": 0.1
+    },
+    "reset_contrasts": {
+      "color_sort-60300": {
+        "max_joint_step_difference_rad": 0.009281361475586891,
+        "first_joint_step_difference_rad": 0.0,
+        "frames": [
+          "cf-color_sort-60300-item0_0000.npz",
+          "cf-color_sort-60300-item1_0000.npz"
+        ]
+      },
+      "color_sort-60301": {
+        "max_joint_step_difference_rad": 0.0064133103005588055,
+        "first_joint_step_difference_rad": 0.0,
+        "frames": [
+          "cf-color_sort-60301-item0_0000.npz",
+          "cf-color_sort-60301-item1_0000.npz"
+        ]
+      },
+      "color_sort-60302": {
+        "max_joint_step_difference_rad": 0.006549253594130278,
+        "first_joint_step_difference_rad": 0.0,
+        "frames": [
+          "cf-color_sort-60302-item0_0000.npz",
+          "cf-color_sort-60302-item1_0000.npz"
+        ]
+      }
+    }
+  },
+  "target_contrasts": {
+    "color_sort-60300": {
+      "max_joint_step_difference_in_chunk_rad": 0.0092813614342796,
+      "max_target_difference_through_chunk_rad": 0.07901766001064481,
+      "max_target_difference_through_shorter_trajectory_rad": 0.3750301243835733
+    },
+    "color_sort-60301": {
+      "max_joint_step_difference_in_chunk_rad": 0.0064133102162906575,
+      "max_target_difference_through_chunk_rad": 0.052931797317755436,
+      "max_target_difference_through_shorter_trajectory_rad": 0.3293092461672864
+    },
+    "color_sort-60302": {
+      "max_joint_step_difference_in_chunk_rad": 0.006549253946833922,
+      "max_target_difference_through_chunk_rad": 0.05441519030397801,
+      "max_target_difference_through_shorter_trajectory_rad": 0.3314476223710803
+    }
+  },
+  "combined_trainer_read_windows": 2310,
+  "combined_audit": {
+    "action_thresholds": {
+      "max_abs_gripper_change": 0.1,
+      "max_one_joint_step_rad": 0.005
+    },
+    "by_split": {
+      "train": 2103,
+      "validation": 207
+    },
+    "by_variant": {
+      "native_ik": 2310
+    },
+    "condition_pairs": {
+      "both": {
+        "distinct_action": 6,
+        "pairs": 60
+      },
+      "goal_only": {
+        "distinct_action": 0,
+        "pairs": 0
+      },
+      "instruction_only": {
+        "distinct_action": 0,
+        "pairs": 0
+      }
+    },
+    "counts": {
+      "duplicate_roles_within_current_triplet": 0,
+      "duplicate_roles_within_goal_triplet": 0,
+      "goal_identical_to_current_all_views": 0,
+      "goal_triplets": 2310,
+      "windows": 2310
+    },
+    "different_condition_and_action_groups": 3,
+    "different_condition_groups": 54,
+    "pair_counts": {
+      "different_condition": 60,
+      "different_condition_and_action": 6,
+      "same_condition_different_action": 0
+    },
+    "repeated_current_input_groups": 54,
+    "same_condition_different_action_groups": 0,
+    "sources": [
+      {
+        "manifest": "v1/manifest.json",
+        "sha256": "5834b18e44c5edf17224bb4ba767b53d0e8d133bd0ee9f6f37655ea866da34c8",
+        "windows": 108
+      },
+      {
+        "manifest": "expanded-v1/manifest.json",
+        "sha256": "d73eb9b6cc02ec6bc318f1a2b97a12bfb14ffe4d637cd1ede21422a5be859e25",
+        "windows": 2202
+      }
+    ],
+    "split_overlap": {
+      "current_rgb_and_state": {
+        "cross_split": 0,
+        "examples": {},
+        "groups": 2253
+      },
+      "parent": {
+        "cross_split": 0,
+        "examples": {},
+        "groups": 98
+      },
+      "scene_group": {
+        "cross_split": 0,
+        "examples": {},
+        "groups": 92
+      }
+    },
+    "unique_current_inputs": 2253
+  }
+}

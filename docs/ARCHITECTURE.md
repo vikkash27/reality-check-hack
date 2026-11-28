@@ -113,3 +113,5 @@ Each evaluation shard has its own simulator and stateful policy instance. Traini
 Recovery examples, goal conditioning and native variation are the first improvement paths. BFL/Cosmos appearance variants, a progress critic or candidate ranking belong in separate modules/configurations and require matched rollout evidence. Preserve the champion's simple path while a challenger is under evaluation.
 
 Competition facts: [API](competition/docs/api.md), [rules](competition/contestants/RULES.md), [practice](competition/contestants/PRACTICE.md), [submission](competition/contestants/SUBMIT.md), [runtime notes](competition/contestants/KNOWN-ISSUES.md).
+
+See the [policy alternatives and promotion experiments](team/ROAD_TO_80.md) for camera-guided control, geometric planning, FLUX recovery and the latest paired fixture evidence.
