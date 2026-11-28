@@ -1,0 +1,115 @@
+{
+  "input_commit": "75ad4f5fda481132d64b980386e895d50316e29e",
+  "origin_main_observed": "f9b931eecc4407231d894b8780c8025e2bca1522",
+  "prior_diagnosis_commit": "b7b49662c66832930bc4b642e11c28ad57862dd6",
+  "prior_component_source": "81ca49d9e4cb5c2bba4afc3a88d08440f28f6709",
+  "base_code": "4437ceb9dcab7be8e8e52ee15bed89dd37d857a3",
+  "combined_matches_participant": "5f6c0f14038ce57dca7b5281bd7c621c5ee68670",
+  "combined_file_count": 38,
+  "combined_sha256": "1d7df8d163858ac6c390dfb5f028cf65b72c095690f7d2e37eaa868f9f337884",
+  "incumbent": "7dc723c6ce81fac35d72a179f6be42bc5663d0c3",
+  "incumbent_files": 48,
+  "incumbent_sha256": "89af0a077bef7774df19ccc9b65c1721236b2fda49b2a0c2b17ca6ed2edd18f6",
+  "unchanged_files": 32,
+  "missing_from_combined": [
+    "clipped_tray.py",
+    "kit_choice.py",
+    "registration.py",
+    "transfer_dispatch/__init__.py",
+    "transfer_dispatch/constraints/__init__.py",
+    "transfer_dispatch/constraints/controller.py",
+    "transfer_dispatch/constraints/vision.py",
+    "transfer_dispatch/goals.py",
+    "transfer_dispatch/observer.py",
+    "transfer_dispatch/policy.py"
+  ],
+  "changed_from_combined": {
+    "fastener_goals/grounding.py": {
+      "component": "d7e10f5abc5b72a5545cdbe5ca545c95601bf8b752a321dc8c8552871b272cd8",
+      "incumbent": "fee0e207dee02ee9f8e5d1f5b6e0d9d57ba870c834d6bd3399e2a9ef9fd1adf4"
+    },
+    "fastener_goals/policy.py": {
+      "component": "158f1f59d9988e4a743be419a201e2f9432d3c102432e9ae9ca10843e4465550",
+      "incumbent": "147e2be8762194a17d2906dd651b06b53849797643911adb057cbaf6414250e2"
+    },
+    "fixture/bolt.py": {
+      "component": "e908e8e6bcf4dc91ee1a78a1d11173a977d1cd99ea9f41236bb5f5d0f32f7d16",
+      "incumbent": "4a707c438dec16ac8352a5c195fcb11753f1bc1bad929f7265657bf0faf3cddb"
+    },
+    "fixture/perception.py": {
+      "component": "e060bb51e4e281da579aa97e0e9b3299e20beb2f8a77377195ba86cd775352ed",
+      "incumbent": "423af34469c92a7eebaceddfe57637523d97af6b799ebee2891ae118be1fc419"
+    },
+    "manifest.json": {
+      "component": "e31517bd2c4491e225e1921a56c9a24c6404da01e2e9a1fb1d68938618716bf4",
+      "incumbent": "c7a33c0904f8a090a51a7ba79fffaf7958c15540553550b478233e9a2b1c8590"
+    },
+    "tray.py": {
+      "component": "7478608f9b1b145a18e2a28e56072e0505fc06610db9dbfa3b9b2c7ebc28f00c",
+      "incumbent": "8dfa3c187ac148cbe1f1e9b3c40b2c3fd2e7ab3a34972058d9b27658454d6f94"
+    }
+  },
+  "common_non_python_assets": {
+    "ATTRIBUTION.md": "2666253b3a1e2eaf3e88f7041b89d29564fe8c363da04d7a9653010359bf1a6d",
+    "scripts/sample_obs/goal-left.jpg": "c7d2f1cc8901850485118a52fcbfa646f30daa6eba915896c4d051c6d2dd6729",
+    "scripts/sample_obs/goal-right.jpg": "5614c888da0bcdbba654f455f5c1675f2a0dbefff9b62435b56661043b3ee316",
+    "scripts/sample_obs/goal-wrist.jpg": "c1f576964927283877fece2f186abd979816a88d9d2f668f4f079ca203f4f8f9",
+    "scripts/sample_obs/left.jpg": "01ce1527c5614c943ee4ecafe782c14ba3350689479f11f32a2d3896951cfba2",
+    "scripts/sample_obs/right.jpg": "fe0fda38b20502cc0191b6c18a47f5a2d5f72bbf72e9451ee8e4400fee143376",
+    "scripts/sample_obs/wrist.jpg": "5d3dc7a3d2d11a9e8c94e740dd59a99edcedfdb2a3b8200a22db6e343f9f5217"
+  },
+  "prior_cases": [
+    {
+      "case": {
+        "seed": 25161000,
+        "task": "bolt_to_tray",
+        "room": "office",
+        "dx_m": 0
+      },
+      "initial_physics": "a2434047ce21478ab78c2273a474d278daf5958a29bddf4d02bdf0c3a5599db2",
+      "component_start": "missing",
+      "frozen_start": "approach",
+      "component_score": 0.0,
+      "frozen_score": 0.0
+    },
+    {
+      "case": {
+        "seed": 25161001,
+        "task": "bolt_to_tray",
+        "room": "workshop",
+        "dx_m": 0
+      },
+      "initial_physics": "04264a68c5e2b4c95881be30ce5c248e0dce91f5f50fc2911f55a79855d11c4f",
+      "component_start": "missing",
+      "frozen_start": "approach",
+      "component_score": 0.0,
+      "frozen_score": 4.036674959260677
+    },
+    {
+      "case": {
+        "seed": 25161016,
+        "task": "bolt_and_nut_to_fixture",
+        "room": "industrial_bay",
+        "dx_m": 0
+      },
+      "initial_physics": "263b585cebbaa93191ffd063542c1b65ef604177d06bc1d80ed23fef53b0f3ae",
+      "component_start": "smaller_bolt_to_hole/failed",
+      "frozen_start": "smaller_bolt_to_hole/approach",
+      "component_score": 0.0,
+      "frozen_score": 78.21720453127396
+    },
+    {
+      "case": {
+        "seed": 25161017,
+        "task": "bolt_and_nut_to_fixture",
+        "room": "real_cell",
+        "dx_m": 0
+      },
+      "initial_physics": "b75e6ff8730e267f93c3f98bae17abe4b17d4cde39a7a2848d9b74c07b119c6d",
+      "component_start": "nut_to_pocket/failed",
+      "frozen_start": "nut_to_pocket/observe",
+      "component_score": 0.0,
+      "frozen_score": 7.5
+    }
+  ]
+}
