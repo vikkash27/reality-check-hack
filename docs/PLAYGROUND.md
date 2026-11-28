@@ -41,3 +41,17 @@ The first [capture report](../data_pipeline/sim/evidence/playground_recovery_v1.
 Choose [Recordings](http://127.0.0.1:8771/recordings) to compare the saved clean and disturbed trajectories at the same frame. The viewer shows when the gripper fault was injected, when the assisted retry started, and which steps qualified as imitation targets. The captured JPEGs live in the Mac's ignored data directory. After a fresh clone, run the recorder to populate it.
 
 Compare two complete full-duration screens or matrices with `python3 -m evaluation.skill_matrix compare BASELINE/summary.json CANDIDATE/summary.json`. It pairs task, room and seed and lists exactly which completions were gained or lost. Kazy's submitted controller completed zero of four full [hard public cases](../evaluation/evidence/playground/kazy_pressure_screen.json) and zero of four full [team skill cases](../evaluation/evidence/playground/kazy_skill_screen.json). Most of these instructions deliberately exercise skills its bolt-to-tray controller does not implement.
+
+### Record nut seating
+
+The training-only nut teacher uses the simulator part pose to pinch two opposing flats, transport the nut, rotate to the nearest equivalent pocket orientation, and release it. The exported learner inputs are the current camera frames, instruction and arm state. Four of five consecutive development layouts started with a flat nut and produced scored, replay-verified placements. One started on edge and the teacher declined it. These [nut alignment results](../data_pipeline/sim/evidence/nut_alignment_v1.json) measure the privileged teacher.
+
+```sh
+"$ENGINE_PYTHON" -m data_pipeline.sim.record --task lab_nut_alignment \
+  --seed 11001 --engine-dir .local/contestant-pack/engine \
+  --out .local/playground/nut-demos --run-id nut_11001
+"$ENGINE_PYTHON" -m data_pipeline.sim.imitation .local/playground/nut-demos/nut_11001 \
+  --output .local/playground/nut-training
+```
+
+The exporter checks replay success and scores, pairs frame `t` with the command sent after frame `t`, computes joint increments from the change in the commanded target, and keeps the absolute gripper command. Development parents 11001, 11002 and 11003 went to training. Parent 11004 went to validation.

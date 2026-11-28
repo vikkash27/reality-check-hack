@@ -29,7 +29,7 @@ def wire_action(row: np.ndarray) -> dict:
 
 def replay_fast(eng, task_id: str, seed: int, profile: str, max_steps: int, actions: np.ndarray,
                 expected_hashes: list[str] | None = None) -> dict:
-    env = eng.TabletopEnv(task_id)
+    env = engine_mod.task_env(eng, task_id)
     env.render = False
     env.configure_episode("three_view", max_steps, None)
     started = time.perf_counter()
@@ -55,7 +55,7 @@ def replay_fast(eng, task_id: str, seed: int, profile: str, max_steps: int, acti
 
 def replay_rendered(eng, episode_dir: Path, meta: dict, actions: np.ndarray, expected_hashes: list[str]) -> dict:
     task_id = meta["task_id"]
-    env = eng.TabletopEnv(task_id)
+    env = engine_mod.task_env(eng, task_id)
     manager = eng.EpisodeManager({task_id: env}, meta["jpeg_quality"])
     reset = manager.reset(meta["reset_request"])
     image_mismatch = _image_mismatches(episode_dir, 0, reset["observation"]["images"])

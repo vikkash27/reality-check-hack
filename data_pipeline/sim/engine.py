@@ -37,6 +37,17 @@ def load(explicit: str | Path | None = None) -> SimpleNamespace:
                            TabletopEnv=TabletopEnv, HOLD_STEPS=HOLD_STEPS, engine_image_id=engine_image_id)
 
 
+def task_env(eng, task_id):
+    if task_id.startswith("lab_"):
+        from rc_engine.packs import load_packs
+        from rc_engine.tasks import builtin_catalog
+
+        catalog = builtin_catalog()
+        load_packs(Path(__file__).resolve().parents[2] / "configs/playground_tasks", catalog)
+        return catalog.make(task_id)
+    return eng.TabletopEnv(task_id)
+
+
 def provenance(eng: SimpleNamespace) -> dict:
     bundle = eng.dir.parent
     published = bundle / "PUBLISHED_FROM"

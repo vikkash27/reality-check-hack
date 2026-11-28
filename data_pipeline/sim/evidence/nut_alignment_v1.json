@@ -1,0 +1,60 @@
+{
+  "task": "lab_nut_alignment",
+  "teacher": "NutToPocketTeacher",
+  "teacher_source_sha256": "3d06aa6d5967aff8e4cc4d8d325502850887d5eaa724bbee21585790971d8a62",
+  "pack_sha256": "b9d80464ea1a01051ce526e0736f78cb4c3013b1ca489bdc6ac24a21f93148c7",
+  "scope": "Training data generated using simulator poses. Contiguous development seeds 11000 through 11004. The on-edge start at 11000 was rejected before motion. Four flat starts were recorded and replayed. The controller only observed commanded joints and privileged geometry during demonstration generation.",
+  "unsupported": [
+    {
+      "seed": 11000,
+      "reason": "nut resting on edge",
+      "steps": 0
+    }
+  ],
+  "episodes": [
+    {
+      "seed": 11001,
+      "split": "train",
+      "room": "real_cell",
+      "steps": 338,
+      "score": 79.37911459085899,
+      "quality": 0.4028934420811146,
+      "success": true,
+      "state_hashes_reproduced": 338,
+      "episode_sha256": "131b1759d9d5f448ae30306e1273af2fe9ce02dbfc5f71b6ecc80c17c61db7b6"
+    },
+    {
+      "seed": 11002,
+      "split": "train",
+      "room": "industrial_bay",
+      "steps": 499,
+      "score": 75.46584024143543,
+      "quality": 0.30951752799667287,
+      "success": true,
+      "state_hashes_reproduced": 499,
+      "episode_sha256": "43d4291489418e922a72c57f2f185ffb99b2b760d926410b806da1a142d461b1"
+    },
+    {
+      "seed": 11003,
+      "split": "train",
+      "room": "workshop",
+      "steps": 328,
+      "score": 72.913858879594,
+      "quality": 0.12288195574743435,
+      "success": true,
+      "state_hashes_reproduced": 328,
+      "episode_sha256": "f549ac7ee7fcbc004aed13cff1a259a438fa78a083b62a802bcf5820bdfb475e"
+    },
+    {
+      "seed": 11004,
+      "split": "validation",
+      "room": "industrial_bay",
+      "steps": 341,
+      "score": 83.70446813203266,
+      "quality": 0.5919368874520332,
+      "success": true,
+      "state_hashes_reproduced": 341,
+      "episode_sha256": "f1f98972fd94a03c0031addb0c1b274e6d6a8532cd3f0fd167ab9fbf07d1484e"
+    }
+  ]
+}

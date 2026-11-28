@@ -18,6 +18,8 @@ state hash and the outcome. Seeds in the evaluation banks (configs/evaluation.js
 from __future__ import annotations
 
 import argparse
+import hashlib
+import inspect
 import base64
 import json
 import platform
@@ -35,6 +37,7 @@ from .replay import CAMERAS, replay_fast, wire_action
 from .teacher import BoltToTrayTeacher, UnsupportedScene
 
 from .seeds import REPO, check_seed
+from .nut_teacher import NutToPocketTeacher
 
 MAX_STEPS = 1200
 
@@ -58,6 +61,8 @@ def proprio_row(proprio: dict) -> dict:
 
 def record(eng, task_id: str, seed: int, out_root: Path, *, profile: str = "public", max_steps: int = MAX_STEPS,
            jpeg_quality: int = 90, run_id: str | None = None, argv: list[str] | None = None) -> dict:
+    check_seed(seed)
+    teacher_type = {"bolt_to_tray": BoltToTrayTeacher, "lab_nut_alignment": NutToPocketTeacher}[task_id]
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     run_id = run_id or f"{task_id}_s{seed}_{stamp}"
     out = out_root / run_id
@@ -67,7 +72,7 @@ def record(eng, task_id: str, seed: int, out_root: Path, *, profile: str = "publ
     (out / "goal").mkdir()
 
     t_start = time.perf_counter()
-    env = eng.TabletopEnv(task_id)
+    env = engine_mod.task_env(eng, task_id)
     manager = eng.EpisodeManager({task_id: env}, jpeg_quality)
     t_built = time.perf_counter()
     reset_request = {"task_id": task_id, "seed": seed, "camera_configuration": "three_view",
@@ -87,14 +92,16 @@ def record(eng, task_id: str, seed: int, out_root: Path, *, profile: str = "publ
             "goal_metadata": reset["goal_metadata"], "scene": scene,
             "action_convention": "values: six commanded-target increments (rad, engine clamps to 0.05); "
                                  "gripper: absolute opening, 1 open, 0 closed",
-            "teacher": {"name": "BoltToTrayTeacher", "module": "data_pipeline.sim.teacher",
-                        "privileged_state": True}}
+            "teacher": {"name": teacher_type.__name__, "module": teacher_type.__module__,
+                        "privileged_state": True, "source_sha256": hashlib.sha256(
+                            Path(inspect.getfile(teacher_type)).read_bytes()).hexdigest()}}
     try:
-        teacher = BoltToTrayTeacher(env, eng.mujoco)
+        teacher = teacher_type(env, eng.mujoco)
     except UnsupportedScene as exc:
         meta = {**base, "outcome": {"success": False, "steps": 0, "failure_phase": "plan", "reason": str(exc)},
                 "accepted": False, "provenance": _provenance(eng, argv)}
         (out / "episode.json").write_text(json.dumps(meta, indent=2))
+        env.close()
         return meta
     base["teacher"]["plan"] = teacher.plan_info
 
@@ -143,6 +150,7 @@ def record(eng, task_id: str, seed: int, out_root: Path, *, profile: str = "publ
                                       for k in ("tcp_speed", "elbow_speed", "joint_clamp")},
                "final_part_pos": parts[-1], "teacher_checks": teacher.state.checks,
                "failure_phase": None if success else teacher.failure_phase(phase)}
+    env.close()
     replay = replay_fast(eng, task_id, seed, profile, max_steps, np.array(actions), [r["state_hash"] for r in rows])
     reproduced = replay["hashes_match"] and replay["success"] == success and replay["steps"] == step
     meta = {**base, "outcome": outcome,
@@ -177,7 +185,7 @@ def summary(meta: dict, out_root: Path) -> dict:
 def main(argv: list[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--task", default="bolt_to_tray", choices=["bolt_to_tray"])
+    parser.add_argument("--task", default="bolt_to_tray", choices=["bolt_to_tray", "lab_nut_alignment"])
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--profile", default="public", choices=["public"])
     parser.add_argument("--out", type=Path, default=REPO / ".local" / "sim_demos")
