@@ -1,9 +1,9 @@
-"""Camera-only bolt pickup and tray placement; native-practice challenger."""
+"""Camera-only bolt/washer pickup and tray placement; native-practice challenger."""
 import numpy as np
 from rc_sdk.policy import Policy
 
 from kinematics import HOME, TABLE_Z, arm, servo
-from vision import decode, side_target, wrist_target
+from vision import decode, side_target, wrist_target, wrist_washer
 from tray import detect_tray
 from parameters import load_parameters
 
@@ -40,13 +40,18 @@ class VisionIK(Policy):
 
     def advance(self, obs):
         words = obs["instruction"].lower().split()
-        if "bolt" not in words or "tray" not in obs["instruction"].lower():
+        washer = "washer" in words
+        if not ("bolt" in words or washer) or "tray" not in obs["instruction"].lower():
+            return chunk(np.zeros(6), 1., 16)
+        if washer and self.parameters.washer is None:
+            # Legacy schema-1 snapshots deliberately retain bolt-only behavior.
             return chunk(np.zeros(6), 1., 16)
         state = obs["proprio"]
         measured = np.asarray(state["ee_pos"])
         if self.stage == "detect":
             current, goal = decode(obs["images"]["right"]), decode(obs["goal"]["right"])
-            self.target = side_target(current, goal)
+            self.target = (wrist_washer(decode(obs["images"]["wrist"]), state, None)
+                           if washer else side_target(current, goal))
             destination = detect_tray(current, goal, goal_wrist=decode(obs["goal"]["wrist"]),
                                       goal_arm_q=self.parameters.goal_arm_q)
             if self.target is None or destination is None:
@@ -60,7 +65,12 @@ class VisionIK(Policy):
         if self.stage in ("missing", "finished"):
             return chunk(np.zeros(6), 1., 16)
         if self.stage == "approach":
-            detection = wrist_target(decode(obs["images"]["wrist"]), state, self.target)
+            wrist = decode(obs["images"]["wrist"])
+            if washer:
+                centre = wrist_washer(wrist, state, self.target)
+                detection = None if centre is None else (centre, self.heading)
+            else:
+                detection = wrist_target(wrist, state, self.target)
             if detection is not None:
                 self.target, angle = detection
                 # Parallel-jaw symmetry allows the nearer orientation.
@@ -69,13 +79,22 @@ class VisionIK(Policy):
         # The open fingertips extend 115 mm below the palm. Keep them above
         # the table at grasp, and above the 22 mm tray rim at release.
         heights, control = self.parameters.heights, self.parameters.control
+        if washer:
+            grasp, release = self.parameters.washer["grasp_m"], self.parameters.washer["release_m"]
+            heights = heights | {"descend": grasp, "close": grasp,
+                                 "lower": release, "release": release}
         placing = self.stage in ("transfer", "lower", "release", "retreat")
         xy = self.tray if placing else self.target
         goal = np.r_[xy, TABLE_Z + heights[self.stage]]
         heading = self.heading
         if placing:
-            heading += (self.tray_heading - heading + np.pi / 2) % np.pi - np.pi / 2
-        near = np.linalg.norm(goal - measured) < control["near_m"]
+            # A washer has no preferred yaw. Open along the tray's long axis
+            # so the spreading fingers clear the adjacent tall fixture block.
+            destination_heading = self.tray_heading + (np.pi / 2 if washer else 0.)
+            heading += (destination_heading - heading + np.pi / 2) % np.pi - np.pi / 2
+        tolerance = (self.parameters.washer["near_m"]
+                     if washer and self.stage == "descend" else control["near_m"])
+        near = np.linalg.norm(goal - measured) < tolerance
         grip = float(self.stage in ("approach", "descend", "release", "retreat", "retry"))
         delta = servo(self.command, goal, heading)
         n = int(control["chunk_steps"])

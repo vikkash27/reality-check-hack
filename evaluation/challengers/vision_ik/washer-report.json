@@ -1,0 +1,219 @@
+{
+  "task": "eval/washer-pickup",
+  "input_commit": "a57584c72fa6714431e67f9361070750d7716c20",
+  "pack_revision": "f864e36a1fd1d948222db176a43043a7e3b8db03",
+  "public_task": "bolt_to_tray",
+  "candidate": "local unpublished schema-2 VisionIK",
+  "runtime_source_sha256": {
+    "kinematics.py": "50556d2e72ec56760f7d5f016e6f9d17c334085c04c4a39fd534b6284d94ded5",
+    "tray.py": "7478608f9b1b145a18e2a28e56072e0505fc06610db9dbfa3b9b2c7ebc28f00c",
+    "vision.py": "4618952bf1081d2305359dec18256b7a92cbf2245c3ecc88b30582e68699429b",
+    "parameters.py": "c4144218d798f18044da828ce76da319aeeb631ab9b870afb0c7ad7543636486",
+    "challenger.py": "a521cbc93a418f957fb37ab160136009e076ec38159c5d391a2b3b6ce0b41150"
+  },
+  "manifest_sha256": "2cc875a2b9c2ef0153536efe50cf6be8af050f9d455942b425004f248c63b0ee",
+  "calibration_sha256": "565f018bcde88ca9b114ab06653fcccc8a85cb213b1cc3c41e47350bd65b442f",
+  "config_sha256": "7147ce40962b945b3b9383eff5204e9209443e39dbf3b8bde121d034c822fecf",
+  "validation": {
+    "unit_tests_passed": 21,
+    "official_selftest": "10 passed, 0 skipped, ALL PASS",
+    "judged_image_tested": false,
+    "cloud_cost_usd": 0
+  },
+  "native_official_runner": {
+    "environment": "native Apple M4 Pro arm64 / MuJoCo4.0.1 CGL / rc_sdk",
+    "case_role": "development washers 1/3, bolt regressions 0/2",
+    "steps_cap": 1200,
+    "conservative_act_budget_s": 60,
+    "reported_act_budget_s": 90,
+    "mean_points": 99.615064,
+    "episodes": [
+      {
+        "task": "bolt_to_tray",
+        "seed": 0,
+        "success": true,
+        "score": 99.34402824145775,
+        "steps": 222,
+        "quality": 1.0,
+        "quality_limit": null,
+        "end_reason": null,
+        "failure_code": null,
+        "clamps": {},
+        "held": {},
+        "act": {
+          "calls": 37,
+          "total_s": 0.153,
+          "p50_ms": 2.1,
+          "p95_ms": 12.6
+        },
+        "safety_peaks": {
+          "tcp_force_n": 98.679126459498,
+          "momentum_kg_m_s": 3.1490420123938536,
+          "power_w": 17.602994685121324
+        },
+        "instruction": "Set the bolt down in the tray.",
+        "part": "bolt"
+      },
+      {
+        "task": "bolt_to_tray",
+        "seed": 1,
+        "success": true,
+        "score": 99.21463768438277,
+        "steps": 224,
+        "quality": 1.0,
+        "quality_limit": null,
+        "end_reason": null,
+        "failure_code": null,
+        "clamps": {},
+        "held": {},
+        "act": {
+          "calls": 38,
+          "total_s": 0.186,
+          "p50_ms": 2.7,
+          "p95_ms": 13.5
+        },
+        "safety_peaks": {
+          "tcp_force_n": 93.740202661185,
+          "momentum_kg_m_s": 3.94980314346884,
+          "power_w": 14.475776552796868
+        },
+        "instruction": "Pick up the washer and put it in the tray.",
+        "part": "washer"
+      },
+      {
+        "task": "bolt_to_tray",
+        "seed": 2,
+        "success": true,
+        "score": 98.15929354265919,
+        "steps": 241,
+        "quality": 1.0,
+        "quality_limit": null,
+        "end_reason": null,
+        "failure_code": null,
+        "clamps": {},
+        "held": {},
+        "act": {
+          "calls": 41,
+          "total_s": 0.663,
+          "p50_ms": 4.4,
+          "p95_ms": 35.8
+        },
+        "safety_peaks": {
+          "tcp_force_n": 46.607040787610686,
+          "momentum_kg_m_s": 4.004089286311034,
+          "power_w": 17.831992517691557
+        },
+        "instruction": "Place the bolt in the tray.",
+        "part": "bolt"
+      },
+      {
+        "task": "bolt_to_tray",
+        "seed": 3,
+        "success": true,
+        "score": 101.74229838818243,
+        "steps": 188,
+        "quality": 1.0,
+        "quality_limit": null,
+        "end_reason": null,
+        "failure_code": null,
+        "clamps": {},
+        "held": {},
+        "act": {
+          "calls": 32,
+          "total_s": 0.133,
+          "p50_ms": 2.1,
+          "p95_ms": 10.6
+        },
+        "safety_peaks": {
+          "tcp_force_n": 88.61537250608231,
+          "momentum_kg_m_s": 3.942210801174548,
+          "power_w": 17.90275090564982
+        },
+        "instruction": "Put the washer in the tray.",
+        "part": "washer"
+      }
+    ],
+    "elapsed_wall_seconds": 56.811
+  },
+  "independent_native_callback": {
+    "case_role": "previously unused washer evaluation seeds 5/7; not used to tune candidate",
+    "policy_http_measured": false,
+    "episodes": [
+      {
+        "task": "bolt_to_tray",
+        "seed": 5,
+        "max_steps": 1200,
+        "steps": 188,
+        "mode": "public_simulator_callback",
+        "policy_http_measured": false,
+        "instruction": "Move the washer to the tray.",
+        "success": true,
+        "score": 101.74229838818243,
+        "quality": 1.0,
+        "doneness": 1.0,
+        "final_palm_displacement_m": 0.46021200806718887,
+        "end_reason": "engine_done",
+        "status": "completed",
+        "callback_calls": 32,
+        "callback_total_s": 0.1035868730978109,
+        "callback_median_s": 0.00039885452133603394,
+        "callback_max_s": 0.028617291012778878,
+        "policy_clip_counts": {},
+        "engine_scaling_counts": {
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "wall_s": 13.507012000016402
+      },
+      {
+        "task": "bolt_to_tray",
+        "seed": 7,
+        "max_steps": 1200,
+        "steps": 190,
+        "mode": "public_simulator_callback",
+        "policy_http_measured": false,
+        "instruction": "Drop the washer into the tray.",
+        "success": true,
+        "score": 101.58963082164934,
+        "quality": 1.0,
+        "doneness": 1.0,
+        "final_palm_displacement_m": 0.4494001019142341,
+        "end_reason": "engine_done",
+        "status": "completed",
+        "callback_calls": 32,
+        "callback_total_s": 0.1142179609159939,
+        "callback_median_s": 0.0006121040205471218,
+        "callback_max_s": 0.029532834014389664,
+        "policy_clip_counts": {},
+        "engine_scaling_counts": {
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "wall_s": 17.78122512495611
+      }
+    ]
+  },
+  "limitations": [
+    "Native Mac CGL only; no judged-image or real-arm claim.",
+    "Goal wrist capture pose assumes the published practice renderer.",
+    "M33 flat washers and existing bolt-to-tray behavior only; fixture task and hidden tasks untested.",
+    "Known v1 bolt seed6 failure is not fixed by this washer-only addition.",
+    "Schema1 snapshots retain bolt-only behavior; new schema2 calibration is required to enable washers."
+  ],
+  "failed_development_attempts": [
+    {
+      "attempt": "side-difference initialization",
+      "seed": 1,
+      "result": "wrong background prior; no grasp",
+      "correction": "use live wrist geometry and M33 projected size"
+    },
+    {
+      "attempt": "bolt-aligned tray release",
+      "seed": 1,
+      "result": "closed gripper collided with adjacent tall block, then retry dropped washer",
+      "correction": "orient finger opening along tray long axis, release at table+170mm"
+    }
+  ]
+}

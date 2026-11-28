@@ -33,7 +33,7 @@ class ParameterTests(unittest.TestCase):
     def test_malformed_numeric_calibration_is_rejected(self):
         write_snapshot(self.root)
         arrays = {key: np.array(self.template[key], dtype=float)
-                  for key in ('stage_heights', 'goal_arm_q', 'control')}
+                  for key in ('stage_heights', 'goal_arm_q', 'control', 'washer_control')}
         for key, bad in [('goal_arm_q', np.zeros(5)), ('control', np.full(8, np.nan)),
                          ('stage_heights', np.zeros(9)), ('control', np.ones(8, dtype=object))]:
             with self.subTest(key=key, dtype=str(bad.dtype)):

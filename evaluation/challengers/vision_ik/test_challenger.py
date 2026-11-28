@@ -59,7 +59,7 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(self.policy.act(self.obs | {"episode_id": "b"}), action)
 
     def test_other_instruction_has_no_arm_motion(self):
-        response = self.policy.act(self.obs | {"instruction": "Put the washer in the tray."})
+        response = self.policy.act(self.obs | {"instruction": "Put the nut in the tray."})
         for action in response["actions"]:
             self.assertEqual(action['values'], [0.] * 6)
             self.assertEqual(action['gripper'], 1.)
