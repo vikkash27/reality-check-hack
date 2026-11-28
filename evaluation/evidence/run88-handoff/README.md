@@ -48,3 +48,5 @@ The evaluator froze 11 fresh parent layouts and both participant revisions befor
 Neither participant hit a protective stop or touched a decoy. The challenger grounded the correct M24 and pocket on one matched alternative but misclassified the flat nut's posture and failed to acquire it. These authored episodes use the stock current-pack engine and parts, with anonymous episode/task identifiers at the policy boundary. [Protocol](sealed-kit-protocol.json) · [Results](sealed-kit-summary.json)
 
 A separate development cohort tested M24 and M36 pocket placements from 12 identical starts with M12 nuts and M16 washers as distractors. The candidate placed 8/12 M36 and 0/12 M24. Eight replay-verified M36 trajectories furnished 325 development windows. Keep these out of any independent evaluation of a later fit that consumes them. [Data and failure breakdown](size-training-pilot.json)
+
+The [original 64 native pairs](native-reset-pairs/) include the reset state and the six current/goal JPEG digests for both arms. All 64 matched exactly.
