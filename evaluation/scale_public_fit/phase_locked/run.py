@@ -116,7 +116,7 @@ def trial(job):
                                 learned_changes_row=bool(changed), gate=state["gate"],
                                 action=[*command.values, command.gripper],
                                 offline_only=dict(goals=goal_states,
-                                                  contact_parts=list(touching),
+                                                  contact_parts=[name for name, pads in touching.items() if pads],
                                                   protective_stop=env.protective_stop)))
             return result
 

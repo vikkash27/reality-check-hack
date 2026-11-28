@@ -56,7 +56,7 @@ OUT=/tmp/phase-locked-300-new-run
 make check PYTHON="$SCALE_PY"
 ```
 
-`evidence/v1` and `evidence/v2` contain immutable pre-run code/model/case freezes, all terminal rows, summary and receipt hashes. The first version is commit f258025. The final controller and second evaluator are commit b2dd80c. All compressed step journals remain in the receipt's local trace directories. No model weights or demonstrations are committed. The actual participant self-test log is included.
+`evidence/v1` and `evidence/v2` contain immutable pre-run code/model/case freezes, all terminal rows, summary and receipt hashes. The first version is commit f258025. The final controller and second evaluator are commit b2dd80c. All compressed step journals remain in the receipt's local trace directories. A logging-only correction removed a per-step contact-name field that had included empty target keys through defaultdict access. The first-pad, bilateral and lift summaries were calculated from actual nonempty pad sets and are preserved. Future journals filter those empty keys correctly. No model weights or demonstrations are committed. The actual participant self-test log is included.
 
 ## Handoff
 
