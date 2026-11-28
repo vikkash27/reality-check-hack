@@ -1,0 +1,72 @@
+{
+  "scorer": "engine-v2",
+  "total": 99.508351,
+  "breakdown": {
+    "bolt_to_tray": 99.508351
+  },
+  "episodes": [
+    {
+      "task": "bolt_to_tray",
+      "seed": 0,
+      "success": true,
+      "score": 99.34402824145775,
+      "steps": 222,
+      "quality": 1.0,
+      "quality_limit": null,
+      "end_reason": null,
+      "failure_code": null,
+      "clamps": {},
+      "held": {},
+      "act": {
+        "calls": 37,
+        "total_s": 0.195,
+        "p50_ms": 2.3,
+        "p95_ms": 16.6
+      },
+      "safety_peaks": {
+        "tcp_force_n": 98.07267540107583,
+        "momentum_kg_m_s": 3.149282503801005,
+        "power_w": 17.608122456047326
+      }
+    },
+    {
+      "task": "bolt_to_tray",
+      "seed": 2,
+      "success": true,
+      "score": 99.67267458051401,
+      "steps": 217,
+      "quality": 1.0,
+      "quality_limit": null,
+      "end_reason": null,
+      "failure_code": null,
+      "clamps": {},
+      "held": {},
+      "act": {
+        "calls": 37,
+        "total_s": 0.263,
+        "p50_ms": 2.4,
+        "p95_ms": 17.9
+      },
+      "safety_peaks": {
+        "tcp_force_n": 43.72227171024248,
+        "momentum_kg_m_s": 3.9981482916993394,
+        "power_w": 17.845040908088645
+      }
+    }
+  ],
+  "startup": {
+    "readyz_s": 0.61,
+    "warmup_s": 0.69,
+    "warmup_acts": 3
+  },
+  "act_budget_s": 90.0,
+  "label": "PRACTICE RESULT: functional check on aarch64 host, GPU: none requested (a GPU-dependent policy may fail on this host; pass --gpus all), image linux/arm64. It is not proof of judged RTX PRO 6000 behavior, timing or memory, and not a hidden-task score. Practice is optional and never a submission prerequisite.",
+  "provenance": {
+    "git_sha": "692c91bfe4b9bf86ffc587d22283911e1527cd5d",
+    "hf_repo": null,
+    "hf_sha": null,
+    "image_platform_digest": "sha256:44c732f59be0be553e9ed6a1b2094f01d6065a0394280f4b6038f02816a40375",
+    "image_manifest_digest": "sha256:2f1c2229eb45fd94bba7bdaf0bee623246d96f2664f24396ff41adc872842f99",
+    "tree_sha256": "sha256:56eb8ecf1f12c3e6c8d1ee6da767414c7fb5b75dcddcc67e0b64d68d88189635"
+  }
+}

@@ -16,6 +16,8 @@ Open [the local console](http://127.0.0.1:8765). Choose a candidate and a suite.
 
 ### Test Kazy's candidate before pushing
 
+Kazy's published bolt-placement policy is available at code `4437ceb9` and calibration `ab823f48`. Run `python3 -m evaluation.kazy_release` from the team checkout and open [Kazy's local console](http://127.0.0.1:8767/). The first launch stages the public code and calibration and checks each file. Subsequent starts reuse the pinned local copy. Select **Team release · 4437ceb9**. The other camera/IK option is the earlier grasp-only reference.
+
 A local Git commit is enough. Start a console with the release checkout and its snapshot. Use a second port if the default console is already open:
 
 ```sh

@@ -26,7 +26,8 @@ SUITES = [
     {"id": "pressure_screen", "name": "Pressure screen", "description": "Four difficult public diagnostic cases.", "cases": 4},
     {"id": "pressure", "name": "Pressure suite", "description": "64 reproducible public diagnostic cases.", "cases": 64},
 ]
-CANDIDATES = [{"id": "hold", "name": "Hold plumbing check"}, {"id": "vision_ik", "name": "Camera and IK prototype"}]
+GRASP_ONLY_COMMIT = "9e4192158ff564f372e09e57379057ffc400d86c"
+CANDIDATES = [{"id": "hold", "name": "Hold plumbing check"}, {"id": "vision_ik", "name": "Original grasp-only prototype"}]
 JOB_ID = re.compile(r"[a-f0-9]{32}\Z")
 
 
@@ -106,7 +107,7 @@ class BenchStore:
         self.directory.mkdir(parents=True, exist_ok=True)
         self.engine = engine_url(engine)
         self.release = release
-        self.candidates = CANDIDATES + ([{"id": "release", "name": "Configured team release"}] if release else [])
+        self.candidates = CANDIDATES + ([{"id": "release", "name": f"Team release · {release['revision'][:8]}"}] if release else [])
         self.lock = threading.Lock()
         self.children = {}
 
@@ -217,6 +218,8 @@ class BenchStore:
             launcher_revision = revision
             if request["candidate"] == "release":
                 revision = self.release["revision"]
+            elif request["candidate"] == "vision_ik":
+                revision = GRASP_ONLY_COMMIT
             identifier = uuid.uuid4().hex
             directory = self.job_path(identifier)
             directory.mkdir()

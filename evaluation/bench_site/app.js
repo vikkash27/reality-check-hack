@@ -484,6 +484,7 @@ async function refresh() {
     const payload = await response.json();
     if (!Array.isArray(payload.runs) || !Array.isArray(payload.suites))
       throw new Error("Runner unavailable");
+    const firstConnection = !state.connected;
     state.connected = true;
     state.busy = Boolean(payload.busy);
     state.runs = payload.runs;
@@ -499,7 +500,9 @@ async function refresh() {
             ),
         ),
       );
-      if (payload.candidates.some((candidate) => candidate.id === chosen))
+      if (firstConnection && payload.candidates.some((candidate) => candidate.id === "release"))
+        $("candidate").value = "release";
+      else if (payload.candidates.some((candidate) => candidate.id === chosen))
         $("candidate").value = chosen;
     }
     $("last-sync").textContent =
