@@ -1,0 +1,79 @@
+{
+  "task": "bolt_to_tray",
+  "model_scope": "M30 bolt only (even seed)",
+  "pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+  "champion": "7dc723c6ce81fac35d72a179f6be42bc5663d0c3",
+  "fit300_sha256": "44cd49f53f5df8d9b8c60f8ce98f0068f1bad2579652d1c04216bc347a37b24b",
+  "profile": "public",
+  "safety": "enforce",
+  "dx_m": 0,
+  "cases": [
+    {
+      "seed": 93618200,
+      "room": "office"
+    },
+    {
+      "seed": 93618202,
+      "room": "workshop"
+    },
+    {
+      "seed": 93618204,
+      "room": "industrial_bay"
+    },
+    {
+      "seed": 93618206,
+      "room": "real_cell"
+    },
+    {
+      "seed": 93618208,
+      "room": "office"
+    },
+    {
+      "seed": 93618210,
+      "room": "workshop"
+    },
+    {
+      "seed": 93618212,
+      "room": "industrial_bay"
+    },
+    {
+      "seed": 93618214,
+      "room": "real_cell"
+    },
+    {
+      "seed": 93618216,
+      "room": "office"
+    },
+    {
+      "seed": 93618218,
+      "room": "workshop"
+    },
+    {
+      "seed": 93618220,
+      "room": "industrial_bay"
+    },
+    {
+      "seed": 93618222,
+      "room": "real_cell"
+    },
+    {
+      "seed": 93618224,
+      "room": "office"
+    },
+    {
+      "seed": 93618226,
+      "room": "workshop"
+    },
+    {
+      "seed": 93618228,
+      "room": "industrial_bay"
+    },
+    {
+      "seed": 93618230,
+      "room": "real_cell"
+    }
+  ],
+  "decision": "Compare one frozen ACT checkpoint selected without this panel against champion on full completion, two-pad-supported lift and safety stops. All assigned resets count; no replacement or retuning.",
+  "wire": "quality 90 JPEGs, all six views, task_id masked per frozen paired 300 evaluation",
+  "budget": "60 s conservative local gate; report measured participant-call time excluding engine and network"
+}
