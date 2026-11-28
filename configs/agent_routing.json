@@ -42,7 +42,8 @@
         "explicit_model_options": {
           "contextWindow": "500k",
           "reasoning_effort": "high"
-        }
+        },
+        "allocation": "reserved; no routine launches while quota is exhausted"
       },
       "Antigravity": {
         "preferred": "gemini-4-neon",
@@ -52,7 +53,8 @@
         }
       }
     },
-    "context_window": "Use the largest supported context for the selected model when the provider exposes a setting. Auto and provider-managed windows have no explicit override."
+    "context_window": "Use the largest supported context for the selected model when the provider exposes a setting. Auto and provider-managed windows have no explicit override.",
+    "allocation": "Use Codex and direct Antigravity for active implementation. Reserve Cursor while its model allowance is exhausted. Keep paid and token-intensive work tied to distinct experiments."
   },
   "devin": {
     "role": "lightweight_qa",
