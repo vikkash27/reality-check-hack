@@ -41,11 +41,20 @@ The frozen champion freshly completed both public controls (918164 tray at 96.68
 ## Decision ledger
 
 - **Retain** the untouched grey-kit export as champion.
-- **Evaluate** the identical-nut source selection as an isolated overlay. Pilot on development layouts, then freeze and run the fresh screen. Keep a distinct confirmation bank unused for combined-winner evaluation.
+- **Qualify** the spatial selector as an isolated challenger for Vikkash to review. Across both fresh panels it gained seven settled placements with zero losses and preserved both public controls. Keep a distinct confirmation bank unused for comparing combined winners before any replacement of the champion.
 - **Quarantine** the previous M36 tray contrast until it has a larger independent confirmation. Preserve its evidence and source pin. Do not add the wrist correction to this panel.
 
 The first development authoring inverted the near/far labels in the robot frame. Quarantine those rows. The corrected evaluator checks the actual distance to the tray against the authored intent before invoking either policy. The fresh local block is 7144201–7144204 across the four public rooms. A disjoint 7144251–7144252 portability block is reserved for bounded Modal CPU shards using the published AMD64 v13 image and the same pack. Keep 7144300–7144399 untouched for later combined-winner confirmation. These are evaluation scenarios with no training use.
 
 The fresh local screen verified **7/8** settled placements versus **2/8**, with five gains, zero losses, zero observed protective stops, decoy displacements, scorer violations or clamps, and identical applied actions on both public controls. The remaining local failure bound the right nut but misread its pose as edge-on and failed to make contact. Nine contradictory requests elicited no contact from the challenger. The champion contacted a nut on four text-only swaps. See the [evidence and reproduction](../../evaluation/challengers/day2_camera_binding/README.md).
 
-The independently loadable participant is [c11228afb56e525935cc41873a57bb8172a947c1](https://github.com/vikkash27/reality-check-hack/tree/c11228afb56e525935cc41873a57bb8172a947c1). The upload destination is [vikkash27/reality-check-adaptive-policy](https://huggingface.co/vikkash27/reality-check-adaptive-policy). The prepared snapshot contains `calibration.npz`, `config.json`, `ATTRIBUTION.md` and a [model card](../../evaluation/challengers/day2_camera_binding/MODEL_CARD.md). The release handoff records the Hugging Face commit after the upload is verified. All adaptation in this candidate is geometric code.
+The disjoint Modal AMD64 CPU screen verified **3/4** versus **1/4**, with two gains and zero losses. The challenger abstained when it could see only one candidate in the industrial-bay near request. Across both screens, 14 contradictory requests produced no challenger contact. The public and authored HTTP controls used 0.5369 s and 0.3485 s, respectively, in the offline v13 runtime using the prepared snapshot. The organiser self-test passed all ten checks with that snapshot. These results qualify the spatial challenger for review. Broader scene coverage and combined-winner performance remain to be tested.
+
+## Release fields at the 22:30 review
+
+- GitHub repository `https://github.com/vikkash27/reality-check-hack`
+- Code revision `c11228afb56e525935cc41873a57bb8172a947c1`
+- Model repository `https://huggingface.co/vikkash27/reality-check-adaptive-policy`
+- Model revision pending verification of the new upload
+
+The prepared snapshot contains `calibration.npz`, `config.json`, `ATTRIBUTION.md` and a [model card](../../evaluation/challengers/day2_camera_binding/MODEL_CARD.md). Verify those files at the new immutable upload revision before using the slot. The preceding official submission's calibration snapshot remains available as a provenance pin. All adaptation in this candidate is geometric code.

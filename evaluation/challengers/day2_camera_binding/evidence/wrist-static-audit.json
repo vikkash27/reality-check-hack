@@ -1,0 +1,191 @@
+{
+  "summary": {
+    "source": "evaluation/challengers/fixture/held_bolt.py",
+    "source_sha256": "af062600c70fb36988c4dd8bd6273779a7289c2bfece5ed0f7fbe35fbc4b20c2",
+    "case_labels_sha256": "a677b407b1df7eae2513a1d9c4d9d83e32070a60e9a7a70530eab7a6efef8905",
+    "runtime": "3.11.15 (main, Jun 11 2026, 04:04:09) [Clang 22.1.3 ]",
+    "numpy": "2.4.6",
+    "decoder": "Pillow fallback",
+    "positive_count": 6,
+    "accepted": 6,
+    "lateral_error_mm_median": 0.29491965410593096,
+    "lateral_error_mm_max": 0.5575142151857109,
+    "prior_lateral_error_mm_median": 6.647618125774154,
+    "axis_error_degrees_max": 1.0306542738329283,
+    "initial_and_goal_unheld_count": 12,
+    "initial_and_goal_unheld_accepted": 1,
+    "median_seconds": 0.07640831250000701,
+    "limitations": [
+      "Six teacher-grasp development frames selected and fitted by existing work.",
+      "Static-frame reproduction, no policy or physical comparison.",
+      "Negative initial and goal frames test raw estimator outside its deployed grasp phase.",
+      "Pillow decoder differs from deployed OpenCV colour ordering but estimator uses colour-invariant channels."
+    ]
+  },
+  "positive_rows": [
+    {
+      "seed": 10000,
+      "step": 339,
+      "path": "evaluation/challengers/fixture/held_bolt_evidence/frames/s10000_0339_wrist.jpg",
+      "sha256": "4b61401650f0ccca07efc7a0998525949a227e68f1618aa931dc86f690b0212a",
+      "ok": true,
+      "method": "head_and_pivot",
+      "reason": null,
+      "tip_lateral_error_mm": 0.23369870733859796,
+      "prior_lateral_error_mm": 5.4011383545179275,
+      "axis_error_degrees": 1.0306542738329283,
+      "seconds": 0.1048991659999956
+    },
+    {
+      "seed": 10001,
+      "step": 396,
+      "path": "evaluation/challengers/fixture/held_bolt_evidence/frames/s10001_0396_wrist.jpg",
+      "sha256": "309d5eaf2bad636e2b0138a25f75ddb4bd8d4ec0100283749af169d0f1ae4eee",
+      "ok": true,
+      "method": "head_and_pivot",
+      "reason": null,
+      "tip_lateral_error_mm": 0.2748158256727395,
+      "prior_lateral_error_mm": 6.739588584132648,
+      "axis_error_degrees": 0.3334240989214886,
+      "seconds": 0.07471029200041812
+    },
+    {
+      "seed": 10002,
+      "step": 384,
+      "path": "evaluation/challengers/fixture/held_bolt_evidence/frames/s10002_0384_wrist.jpg",
+      "sha256": "23d2a4b90e6ce33d23109645dc281e92899908a5d550fa34a56d5895eaffcddc",
+      "ok": true,
+      "method": "head_and_pivot",
+      "reason": null,
+      "tip_lateral_error_mm": 0.5575142151857109,
+      "prior_lateral_error_mm": 9.398204787085566,
+      "axis_error_degrees": 0.2008908959899043,
+      "seconds": 0.07630658300058712
+    },
+    {
+      "seed": 10004,
+      "step": 330,
+      "path": "evaluation/challengers/fixture/held_bolt_evidence/frames/s10004_0330_wrist.jpg",
+      "sha256": "2fe73f97f6284a5b16b7cfbee5ff813983c34611946c79c8dd0aaca5142f660b",
+      "ok": true,
+      "method": "head_and_pivot",
+      "reason": null,
+      "tip_lateral_error_mm": 0.12477632155217568,
+      "prior_lateral_error_mm": 6.643232715744123,
+      "axis_error_degrees": 0.409960240564808,
+      "seconds": 0.07667987500008167
+    },
+    {
+      "seed": 10006,
+      "step": 342,
+      "path": "evaluation/challengers/fixture/held_bolt_evidence/frames/s10006_0342_wrist.jpg",
+      "sha256": "7bfb99506c7dfda7ca40240efe9482317bd3ca3344bcc887541bf3aece2f6783",
+      "ok": true,
+      "method": "head_and_pivot",
+      "reason": null,
+      "tip_lateral_error_mm": 0.41257750573790136,
+      "prior_lateral_error_mm": 5.040508970415787,
+      "axis_error_degrees": 0.7194014468427298,
+      "seconds": 0.0765100419994269
+    },
+    {
+      "seed": 10007,
+      "step": 432,
+      "path": "evaluation/challengers/fixture/held_bolt_evidence/frames/s10007_0432_wrist.jpg",
+      "sha256": "d948732d2bd7b5932660836d2755ea49f003c6c8a52921be6a16b61f9bb1cd0c",
+      "ok": true,
+      "method": "head_and_pivot",
+      "reason": null,
+      "tip_lateral_error_mm": 0.31502348253912243,
+      "prior_lateral_error_mm": 6.652003535804186,
+      "axis_error_degrees": 0.06357880650517146,
+      "seconds": 0.07355083299989928
+    }
+  ],
+  "negative_rows": [
+    {
+      "path": "evaluation/challengers/fastener_goals/evidence/ordered-office-reset/goal-left.jpg",
+      "sha256": "a9abd49185a282f533ad1792770426a9af6f00b39a3c5c24bd4be5207b0290e2",
+      "ok": false,
+      "method": "prior",
+      "reason": "shank_edges_not_visible"
+    },
+    {
+      "path": "evaluation/challengers/fastener_goals/evidence/ordered-office-reset/goal-right.jpg",
+      "sha256": "29707fce6073da14d98ce019565f39f9ebe718dcb74f2df7e2c3d7273ee84601",
+      "ok": false,
+      "method": "prior",
+      "reason": "shank_end_not_found"
+    },
+    {
+      "path": "evaluation/challengers/fastener_goals/evidence/ordered-office-reset/goal-wrist.jpg",
+      "sha256": "889100b68b6ca3c3427e17ac748c3b315725026520da07738fe66003a0cd8034",
+      "ok": false,
+      "method": "prior",
+      "reason": "shank_end_not_found"
+    },
+    {
+      "path": "evaluation/challengers/fastener_goals/evidence/ordered-office-reset/images-left.jpg",
+      "sha256": "4579cfb882f43da0667a34221258817e4ac8f371c066d40de82ee39171e9087e",
+      "ok": false,
+      "method": "prior",
+      "reason": "shank_edges_not_visible"
+    },
+    {
+      "path": "evaluation/challengers/fastener_goals/evidence/ordered-office-reset/images-right.jpg",
+      "sha256": "9aabdfe680ebc0e93421dfc5614a7d14fda78210c5ef8a70b641a2e8ee4bd5b5",
+      "ok": false,
+      "method": "prior",
+      "reason": "shank_end_not_found"
+    },
+    {
+      "path": "evaluation/challengers/fastener_goals/evidence/ordered-office-reset/images-wrist.jpg",
+      "sha256": "067b17ab6638620b46088824523188fcbb45f0c29073e31feb2cf6e2cb358ed4",
+      "ok": false,
+      "method": "prior",
+      "reason": "shank_edges_not_visible"
+    },
+    {
+      "path": "evaluation/challengers/fastener_goals/evidence/sort-office-reset/goal-left.jpg",
+      "sha256": "5bee646f379de93cb5d1e0f7c9995a71638bfe05ebc999ba07783931bf4a1aa8",
+      "ok": false,
+      "method": "prior",
+      "reason": "shank_edges_not_visible"
+    },
+    {
+      "path": "evaluation/challengers/fastener_goals/evidence/sort-office-reset/goal-right.jpg",
+      "sha256": "120c64526b17701ddd9048a191d538ed7ce13b6a10946a7b1f73bd86026a4c60",
+      "ok": false,
+      "method": "prior",
+      "reason": "shank_end_not_found"
+    },
+    {
+      "path": "evaluation/challengers/fastener_goals/evidence/sort-office-reset/goal-wrist.jpg",
+      "sha256": "68ed69996835fb50073cf80f6f30c2b1e0cc23c4a2c0d1bdb4421f2636c498a8",
+      "ok": true,
+      "method": "tip_ray_prior",
+      "reason": null
+    },
+    {
+      "path": "evaluation/challengers/fastener_goals/evidence/sort-office-reset/images-left.jpg",
+      "sha256": "165fc012bbfd29ac035bd5ecce0810ea920de713576fa95b6b1a6cdadfc90d35",
+      "ok": false,
+      "method": "prior",
+      "reason": "shank_edges_not_visible"
+    },
+    {
+      "path": "evaluation/challengers/fastener_goals/evidence/sort-office-reset/images-right.jpg",
+      "sha256": "51cd5a6e1cabffc0b83261280913a54528fd6144d34a5dcf4cc3d0ffdda41cc6",
+      "ok": false,
+      "method": "prior",
+      "reason": "shank_end_not_found"
+    },
+    {
+      "path": "evaluation/challengers/fastener_goals/evidence/sort-office-reset/images-wrist.jpg",
+      "sha256": "b7217c1d412813a2e817635d18a233b3ce5f155e3877de4e3ad04f53fa47d420",
+      "ok": false,
+      "method": "prior",
+      "reason": "shank_edges_not_visible"
+    }
+  ]
+}
