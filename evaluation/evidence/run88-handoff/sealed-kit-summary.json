@@ -1,0 +1,236 @@
+{
+  "manifest_sha256": "cc75c08d12630fa043d3fa425b5ae74a67d3d13f52b839e2e9d0058fdda7827a",
+  "sources": {
+    "submitted": "e795998212f7024918f1ca918c84eac8495aa3fffa80f678aab148f7e45584c8",
+    "challenger": "89af0a077bef7774df19ccc9b65c1721236b2fda49b2a0c2b17ca6ed2edd18f6"
+  },
+  "coverage": {
+    "bolt_m16x50": {
+      "target_cases": 1,
+      "decoy_cases": 0,
+      "parent_ids": [
+        "parent-00"
+      ],
+      "physically_instantiated": true
+    },
+    "bolt_m24x70": {
+      "target_cases": 3,
+      "decoy_cases": 0,
+      "parent_ids": [
+        "parent-01",
+        "parent-06",
+        "parent-08"
+      ],
+      "physically_instantiated": true
+    },
+    "bolt_m30x100": {
+      "target_cases": 2,
+      "decoy_cases": 0,
+      "parent_ids": [
+        "parent-02",
+        "parent-10"
+      ],
+      "physically_instantiated": true
+    },
+    "nut_m24": {
+      "target_cases": 2,
+      "decoy_cases": 3,
+      "parent_ids": [
+        "parent-03",
+        "parent-04",
+        "parent-07"
+      ],
+      "physically_instantiated": true
+    },
+    "nut_m30": {
+      "target_cases": 2,
+      "decoy_cases": 1,
+      "parent_ids": [
+        "parent-04",
+        "parent-09"
+      ],
+      "physically_instantiated": true
+    },
+    "nut_m36": {
+      "target_cases": 3,
+      "decoy_cases": 1,
+      "parent_ids": [
+        "parent-03",
+        "parent-06",
+        "parent-09"
+      ],
+      "physically_instantiated": true
+    },
+    "washer_m33": {
+      "target_cases": 1,
+      "decoy_cases": 0,
+      "parent_ids": [
+        "parent-05"
+      ],
+      "physically_instantiated": true
+    },
+    "nut_m12": {
+      "target_cases": 0,
+      "decoy_cases": 3,
+      "parent_ids": [
+        "parent-00",
+        "parent-05",
+        "parent-08"
+      ],
+      "physically_instantiated": true
+    },
+    "nut_m16": {
+      "target_cases": 0,
+      "decoy_cases": 3,
+      "parent_ids": [
+        "parent-01",
+        "parent-06",
+        "parent-10"
+      ],
+      "physically_instantiated": true
+    },
+    "nut_m20": {
+      "target_cases": 0,
+      "decoy_cases": 2,
+      "parent_ids": [
+        "parent-02",
+        "parent-07"
+      ],
+      "physically_instantiated": true
+    },
+    "washer_m12": {
+      "target_cases": 0,
+      "decoy_cases": 5,
+      "parent_ids": [
+        "parent-00",
+        "parent-03",
+        "parent-08",
+        "parent-10"
+      ],
+      "physically_instantiated": true
+    },
+    "washer_m16": {
+      "target_cases": 0,
+      "decoy_cases": 4,
+      "parent_ids": [
+        "parent-01",
+        "parent-04",
+        "parent-07"
+      ],
+      "physically_instantiated": true
+    },
+    "washer_m20": {
+      "target_cases": 0,
+      "decoy_cases": 3,
+      "parent_ids": [
+        "parent-02",
+        "parent-05",
+        "parent-09"
+      ],
+      "physically_instantiated": true
+    }
+  },
+  "summaries": {
+    "submitted": {
+      "completions": 1,
+      "physical_cases": 13,
+      "independent_parents": 11,
+      "parents_all_siblings_passed": 1,
+      "parents_any_sibling_passed": 1,
+      "protective_stops": 0,
+      "decoy_contacts": 0,
+      "cases_with_decoy_displacement_over_2cm": 0,
+      "cases_with_wrong_seat": 0,
+      "peak_tcp_force_n": 0.5495617398177745,
+      "max_cumulative_http_act_s": 0.307,
+      "failure_cases": {
+        "unrecognised_instruction": 7,
+        "unobserved fixture": 4,
+        "unresolved washer": 1
+      },
+      "families": {
+        "bolt_insert": {
+          "completions": 1,
+          "physical_cases": 3,
+          "independent_parents": 3,
+          "mean_authored_score": 28.32780071089357
+        },
+        "nut_pocket": {
+          "completions": 0,
+          "physical_cases": 5,
+          "independent_parents": 3,
+          "mean_authored_score": 0.0
+        },
+        "ordered": {
+          "completions": 0,
+          "physical_cases": 1,
+          "independent_parents": 1,
+          "mean_authored_score": 0.0
+        },
+        "tray": {
+          "completions": 0,
+          "physical_cases": 4,
+          "independent_parents": 4,
+          "mean_authored_score": 0.0
+        }
+      },
+      "first_action_conflicts": {
+        "probes": 3,
+        "zero_arm_response": 3
+      }
+    },
+    "challenger": {
+      "completions": 5,
+      "physical_cases": 13,
+      "independent_parents": 11,
+      "parents_all_siblings_passed": 3,
+      "parents_any_sibling_passed": 4,
+      "protective_stops": 0,
+      "decoy_contacts": 0,
+      "cases_with_decoy_displacement_over_2cm": 0,
+      "cases_with_wrong_seat": 0,
+      "peak_tcp_force_n": 38.753116532154515,
+      "max_cumulative_http_act_s": 0.332,
+      "failure_cases": {
+        "unrecognised_instruction": 4,
+        "edge nut remained upright after two pushes": 1,
+        "unresolved washer": 1,
+        "unsupported part size or destination": 1,
+        "unresolved bolt": 1
+      },
+      "families": {
+        "bolt_insert": {
+          "completions": 1,
+          "physical_cases": 3,
+          "independent_parents": 3,
+          "mean_authored_score": 28.32780071089357
+        },
+        "nut_pocket": {
+          "completions": 4,
+          "physical_cases": 5,
+          "independent_parents": 3,
+          "mean_authored_score": 71.47219948605466
+        },
+        "ordered": {
+          "completions": 0,
+          "physical_cases": 1,
+          "independent_parents": 1,
+          "mean_authored_score": 0.0
+        },
+        "tray": {
+          "completions": 0,
+          "physical_cases": 4,
+          "independent_parents": 4,
+          "mean_authored_score": 0.0
+        }
+      },
+      "first_action_conflicts": {
+        "probes": 3,
+        "zero_arm_response": 3
+      }
+    }
+  },
+  "counterfactual_pairing_verified": true,
+  "paraphrase_pairing_verified": true,
+  "limit": "Independent fresh layouts. Size-heldout model generalisation is unproven because source/data have previously exposed these shipped sizes. Parent grouping preserves sibling dependence. Small kit geometries exercised as decoys, without claimed grasp execution."
+}

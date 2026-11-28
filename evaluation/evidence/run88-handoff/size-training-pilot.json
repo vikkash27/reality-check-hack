@@ -1,0 +1,101 @@
+{
+  "task": "DEX-11 size breadth development shard",
+  "teacher": "7dc723c",
+  "teacher_scaffold": "b9b7b55",
+  "pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+  "independent_development_parents": 12,
+  "unique_initial_physics": 12,
+  "all_training_split": true,
+  "total_attempts": 24,
+  "replayed_steps": 21865,
+  "by_size": {
+    "m24": {
+      "attempted": 12,
+      "completed": 0,
+      "admitted_trajectories": 0,
+      "windows": 0,
+      "contact_attempts": 1,
+      "max_contact_lift_m": 0,
+      "failure_classes": {
+        "no selected-part pad contact": 6,
+        "goal pocket unconfirmed": 2,
+        "nut size or position unresolved": 3,
+        "contact without sustained lift": 1
+      },
+      "teacher_reasons": {
+        "edge nut remained upright after two pushes": 5,
+        "goal pocket unconfirmed": 2,
+        "nut size or position unresolved": 3,
+        "no local wrist refinement": 2
+      },
+      "by_declared_posture": {
+        "lying": {
+          "attempted": 8,
+          "completed": 0
+        },
+        "on_edge": {
+          "attempted": 4,
+          "completed": 0
+        }
+      }
+    },
+    "m36": {
+      "attempted": 12,
+      "completed": 8,
+      "admitted_trajectories": 8,
+      "windows": 325,
+      "contact_attempts": 10,
+      "max_contact_lift_m": 0.18941941802587975,
+      "failure_classes": {
+        "nut size or position unresolved": 2,
+        "lift without verified placement": 2
+      },
+      "teacher_reasons": {
+        "nut size or position unresolved": 2,
+        "placement unmet at horizon": 2
+      },
+      "by_declared_posture": {
+        "lying": {
+          "attempted": 8,
+          "completed": 5
+        },
+        "on_edge": {
+          "attempted": 4,
+          "completed": 3
+        }
+      }
+    }
+  },
+  "rooms": {
+    "office": 3,
+    "workshop": 3,
+    "industrial_bay": 3,
+    "real_cell": 3
+  },
+  "distractor_parents": {
+    "nut_m12": 6,
+    "washer_m16": 6
+  },
+  "distractor_pad_contacts": 0,
+  "max_distractor_displacement_m": 3.0980478046795967e-07,
+  "protective_stops": 0,
+  "max_force_all_n": 43.61059612113151,
+  "max_force_accepted_n": 37.803471618739835,
+  "in_process_policy_s": 2.480566744634416,
+  "matched_current_image_pairs": 12,
+  "pairs_with_both_goals_physically_successful": 0,
+  "contradictory_same_six_view_instruction_controls_held": 12,
+  "contradictory_goal_only_controls_held": 12,
+  "controls_with_successful_consistent_reference": 8,
+  "positive_windows": 325,
+  "positive_manifest_sha256": "c1c5920e2b233f63de5622cda8dd34fa470c317a00a6eae6906940267e4b6d80",
+  "negative_episodes_are_imitation_targets": false,
+  "prior_banks_unchanged": true,
+  "paid_jobs": 0,
+  "gaps": [
+    "M24 has no successful demonstration in this shard and contributes zero positive windows",
+    "Same-start goal alternatives are physically matched but no layout completed both requests",
+    "M36 data is development-only; independent evaluation is owned separately",
+    "No teacher change, autonomous recovery, HTTP qualification or official submission was performed"
+  ]
+}
