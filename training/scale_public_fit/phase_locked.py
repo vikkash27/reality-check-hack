@@ -11,7 +11,7 @@ class PhaseLockedCorrection:
     targets and the targets integrated by the action interface.
     """
 
-    MOTION_PHASES = frozenset({"approach", "orient", "lift", "transfer", "retreat", "retract"})
+    MOTION_PHASES = frozenset({"approach", "orient"})
     TARGET_LIMIT = 0.015
     MIN_CLEARANCE = 0.12
     TABLE_Z = -0.187
@@ -32,9 +32,7 @@ class PhaseLockedCorrection:
         alignment = float(base_motion @ predicted_motion / product) if product > 1e-12 else 0.0
         grip = float(np.median(expanded[:, 6]))
         commanded_grip = float(np.median(base[:, 6]))
-        grip_agrees = (commanded_grip >= 0.8 and grip >= 0.8) or (
-            commanded_grip <= 0.2 and grip <= 0.2
-        )
+        grip_agrees = commanded_grip >= 0.8 and grip >= 0.8
         clearance = float(proprio["ee_pos"][2]) - self.TABLE_Z
         phase_name = phase.rsplit("/", 1)[-1]
         enabled = bool(

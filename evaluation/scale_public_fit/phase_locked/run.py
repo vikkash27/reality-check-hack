@@ -22,7 +22,7 @@ def cases():
     fresh = [
         dict(seed=seed, task="bolt_to_tray" if i < 2 else "bolt_and_nut_to_fixture",
              room=runner.ROLES[i], dx_m=0, panel="fresh")
-        for i, seed in enumerate((27193400, 27193401, 27193416, 27193417))
+        for i, seed in enumerate((27193500, 27193501, 27193516, 27193517))
     ]
     return original + fresh
 
@@ -155,7 +155,7 @@ def run(weights, dest, loader, workers):
     config = dict(cases=selected, arms=ARMS, models=models, fit=digest(weights / "fit.json"),
                   evaluator=digest(Path(__file__)),
                   controller=digest(Path(__file__).parents[3] / "training/scale_public_fit/phase_locked.py"),
-                  hypothesis="Use learned target directions only during high-clearance motion when gripper phase and direction agree. Retain matched-zero target-history lag and phase gripper authority.",
+                  hypothesis="Use learned target directions only during high-clearance open-gripper approach/orient when gripper phase and direction agree. Retain matched-zero target-history lag and phase gripper authority.",
                   sealed_cases_used=False)
     dest.mkdir(parents=True, exist_ok=False)
     (dest / "freeze.json").write_text(json.dumps(config, indent=2))

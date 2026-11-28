@@ -50,5 +50,32 @@ class PhaseLockedTests(unittest.TestCase):
             self.assertLessEqual(np.max(np.abs(actual[:, :6])), 0.05)
 
 
+class PhaseParticipantTests(unittest.TestCase):
+    def test_duplicate_request_preserves_controller_state_and_response(self):
+        from threading import RLock
+        from types import SimpleNamespace
+        from training.scale_public_fit.phase_participant import PhaseLockedPolicy
+
+        base = dict(type="joint_delta", values=[0.01, 0, 0, 0, 0, 0], gripper=1.0)
+        student = SimpleNamespace(goal=None, predict=lambda packet: np.tile(
+            [0.02, 0, 0, 0, 0, 0, 1.0], (6, 1)))
+        policy = PhaseLockedPolicy()
+        policy.executor = SimpleNamespace(act=lambda packet: base,
+                                          diagnostics=lambda: dict(stage="approach"))
+        policy.student, policy.episode = student, None
+        policy.responses, policy.lock = {}, RLock()
+        policy.controller = PhaseLockedCorrection()
+        packet = dict(episode_id="one", step=0,
+                      proprio=dict(gripper=1.0, ee_pos=[0.5, 0, 0.1]))
+        first = policy.act(packet)
+        offset = policy.controller.offset.copy()
+        second = policy.act(packet)
+        self.assertEqual(first, second)
+        np.testing.assert_array_equal(offset, policy.controller.offset)
+        second["actions"][0]["values"][0] = 999
+        self.assertEqual(first, policy.act(packet))
+        self.assertEqual(first, policy.act(dict(packet, episode_id="two")))
+
+
 if __name__ == "__main__":
     unittest.main()
