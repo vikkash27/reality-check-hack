@@ -140,19 +140,20 @@ def train(files, stem, dest, epochs=14, device="cpu"):
         modes={},
     )
     for mode in MODES:
+        run_device = device if mode == "flux" else "cpu"
         start = time.monotonic()
         torch.manual_seed(1729)
-        model = Net(mode, tensors(stem)).to(device)
+        model = Net(mode, tensors(stem)).to(run_device)
         opt = torch.optim.AdamW(model.parameters(), lr=0.0015)
         losses = []
         for epoch in range(epochs):
             total = 0.0
             for ids in torch.randperm(len(y)).split(128):
                 pred = model(
-                    raw[ids].to(device) if mode != "state" else None,
-                    ctx[ids].to(device),
+                    raw[ids].to(run_device) if mode != "state" else None,
+                    ctx[ids].to(run_device),
                 )
-                target = y[ids].to(device)
+                target = y[ids].to(run_device)
                 loss = (pred[:, :, :6] - target[:, :, :6]).square().mean() + 0.5 * (
                     pred[:, :, 6] - target[:, :, 6]
                 ).square().mean()
@@ -163,7 +164,9 @@ def train(files, stem, dest, epochs=14, device="cpu"):
             losses.append(total / len(y))
         weights = model.export()
         with torch.no_grad():
-            reference = model(raw[:2].to(device), ctx[:2].to(device)).cpu().numpy()
+            reference = (
+                model(raw[:2].to(run_device), ctx[:2].to(run_device)).cpu().numpy()
+            )
         reference[:, :, :6] *= 0.05
         parity = float(
             np.max(np.abs(reference - infer(weights, probe, ctx[:2].numpy())))
@@ -174,6 +177,7 @@ def train(files, stem, dest, epochs=14, device="cpu"):
         np.savez_compressed(file, **weights)
         report["modes"][mode] = dict(
             seconds=time.monotonic() - start,
+            device=run_device,
             fit_losses=losses,
             weights_sha256=digest(file),
             forward_max_error=parity,
