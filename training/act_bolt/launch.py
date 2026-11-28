@@ -1,4 +1,5 @@
 """Launch one bounded offline sandbox and retain its identity and output."""
+
 import argparse
 import json
 import shutil
@@ -33,20 +34,66 @@ def launch(stage, run, cache, evidence):
         for name in ("selftest.py", "make_example_weights.py"):
             shutil.copyfile(ROOT / "scripts" / name, scripts / name)
         shutil.copytree(ROOT / "scripts/sample_obs", scripts / "sample_obs")
-        (Path(tmp) / "manifest.json").write_text(json.dumps(dict(schema_version=3, contract="v0", entry_point="training.act_bolt.participant:Participant")))
-        img = modal.Image.from_registry(IMAGE, setup_dockerfile_commands=["USER root", "ENTRYPOINT []"]).add_local_dir(tmp, "/team")
-        args = ["training.act_bolt.data", "/volume", cache_dir] if stage == "prep" else ["training.act_bolt.fit", cache_dir, remote]
+        (Path(tmp) / "manifest.json").write_text(
+            json.dumps(
+                {
+                    "schema_version": 3,
+                    "contract": "v0",
+                    "entry_point": "training.act_bolt.participant:Participant",
+                }
+            )
+        )
+        img = modal.Image.from_registry(
+            IMAGE, setup_dockerfile_commands=["USER root", "ENTRYPOINT []"]
+        ).add_local_dir(tmp, "/team")
+        args = (
+            ["training.act_bolt.data", "/volume", cache_dir]
+            if stage == "prep"
+            else ["training.act_bolt.fit", cache_dir, remote]
+        )
         timeout = 600 if stage == "prep" else 6600
-        with modal.enable_output(), modal.App(f"dex12-act-{run}").run(environment_name="main") as app:
+        with (
+            modal.enable_output(),
+            modal.App(f"dex12-act-{run}").run(environment_name="main") as app,
+        ):
             img.build(app)
             sb = modal.Sandbox.create(
-                "/opt/venv/bin/python", "-u", "-m", *args,
-                app=app, image=img, workdir="/team", timeout=timeout, gpu=None if stage == "prep" else "RTX-PRO-6000",
-                cpu=(2, 4), memory=(8192, 16384), block_network=True, volumes={"/volume": volume},
-                env={"PYTHONPATH": "/team", "OMP_NUM_THREADS": "2", "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1", "PYTHONDONTWRITEBYTECODE": "1"},
+                "/opt/venv/bin/python",
+                "-u",
+                "-m",
+                *args,
+                app=app,
+                image=img,
+                workdir="/team",
+                timeout=timeout,
+                gpu=None if stage == "prep" else "RTX-PRO-6000",
+                cpu=(2, 4),
+                memory=(8192, 16384),
+                block_network=True,
+                volumes={"/volume": volume},
+                env={
+                    "PYTHONPATH": "/team",
+                    "OMP_NUM_THREADS": "2",
+                    "HF_HUB_OFFLINE": "1",
+                    "TRANSFORMERS_OFFLINE": "1",
+                    "PYTHONDONTWRITEBYTECODE": "1",
+                },
             )
-            receipt = dict(stage=stage, run=run, cache=cache, sandbox=sb.object_id, app=app.app_id, image=IMAGE, modal_image=img.object_id, timeout_s=timeout,
-                           code=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(), remote=remote, volume=VOLUME)
+            receipt = {
+                "stage": stage,
+                "run": run,
+                "cache": cache,
+                "sandbox": sb.object_id,
+                "app": app.app_id,
+                "image": IMAGE,
+                "modal_image": img.object_id,
+                "timeout_s": timeout,
+                "code": subprocess.check_output(
+                    ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
+                ).strip(),
+                "remote": remote,
+                "volume": VOLUME,
+            }
             (evidence / "launch.json").write_text(json.dumps(receipt, indent=2) + "\n")
             print(receipt, flush=True)
             for line in sb.stdout:
