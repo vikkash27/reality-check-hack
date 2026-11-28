@@ -91,3 +91,16 @@ byId("pair-step").onchange = event => {
   byId("pair-win").src = "assets/washer-pair/10005-" + step + ".jpg";
   byId("pair-miss").src = "assets/washer-pair/10009-" + step + ".jpg";
 };
+
+checked("data/paired-policy-bank.json").then(bank => {
+  if (!bank.paired_cases?.length) return;
+  byId("paired-count").textContent = bank.completed_pairs + " / " + bank.expected_pairs + " matched cases";
+  byId("paired-protocol").textContent = "Full native GPU rollouts on identical starting observations and physics states. Values are the organiser’s episode scores.";
+  for (const pair of bank.paired_cases) {
+    const tr = document.createElement("tr");
+    const task = pair.task === "bolt_to_tray" ? "Bolt or washer to tray" : "Bolt and nut to fixture";
+    tr.append(...[task, pair.seed, pair.hybrid.toFixed(2), pair.flux_v1.toFixed(2)].map(v => node("td", v)));
+    byId("paired-rows").append(tr);
+  }
+  byId("paired-bank").hidden = false;
+}).catch(() => {});

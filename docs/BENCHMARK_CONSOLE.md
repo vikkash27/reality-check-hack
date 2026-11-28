@@ -56,7 +56,7 @@ Replace `PRACTICE_RUN` with the directory printed by the launcher. Repeat `--rep
 
 ## Compare planners and direct-action models
 
-Open **Model comparison** from the practice console. Download the blind case packet for a planner, then select one or more saved responses with **Score model responses** on the Mac. **Save comparison** exports a portable result that the hosted viewer can open. The saved Astra and Neon comparison is included in both views. To run just this console without starting Docker, run the following from the repo and open [Model comparison on the Mac](http://127.0.0.1:8772/planners.html).
+Open **Model comparison** from the practice console. Download the blind case packet for a planner, then select one or more saved responses with **Score model responses** on the Mac. **Save comparison** exports a portable result that the hosted viewer can open. The saved Astra, Neon and Qwen comparison is included in both views. Under **Robot trials**, choose a saved planner and seed to execute its plan on the Mac. Inspect the paired washer camera frames or download the Rerun recording when generated locally. The eight-case classical versus FLUX comparison is available in both views. To run just this console without starting Docker, run the following from the repo and open [Model comparison on the Mac](http://127.0.0.1:8772/planners.html).
 
 ```sh
 python3 -m evaluation.bench_server --port 8772

@@ -14,6 +14,24 @@ We run three candidates through the same action contract. Each official submissi
 
 [Direct FLUX evidence](../evaluation/evidence/flux_playground/README.md) · [Hybrid policy and trials](../evaluation/challengers/hybrid/README.md) · [Planner and perception results](../evaluation/evidence/planners/README.md)
 
+### Baselines frozen before additional tuning
+
+| Role in the pipeline | Frozen candidate | Decision |
+|---|---|---|
+| Release reference | Kazy’s official run 33 at `4437ceb9`; team-held washer v2 at `93a3cea2` | Kazy retains the release decision. Preserve both and track washer v2 through the existing review. |
+| Motion baseline | Classical hybrid export at `2395282f` with calibration `ab823f48` | Select the validated camera/IK tray skill. Mark fixture execution unavailable until the camera-only subskills pass. |
+| Direct VLA control | FLUX base `d540a6a8` plus fitted UR12e V1 snapshot `b1b3aa44…` | Benchmark this exact fit before modifying training. Record complete task progress and time budgets. |
+| Planner comparison | The same frozen 31-case packet for the local reference, Astra, Neon and Qwen3.5-0.8B `2fc06364` | Replay the actual choices through identical controllers. Astra and Neon each scored 30/31 and completed 2/3 physical cases. Qwen scored 11/31 after formatting normalization and abstained on all three robot trials. Keep Qwen in the tester; this configuration has no measured advantage in the control path. |
+| Learned specialist | FLUX at close, grasp verification or reacquisition | Train after reviewing the closed-loop baselines. Keep direct FLUX and forced-zero correction as controls. |
+
+The roles can coexist in one offline entry point: an onboard planner can request a skill, a local supervisor can select an executor whose prerequisites are satisfied, and a verifier can switch to a learned recovery skill at an observed failure. Give one executor ownership of a command chunk at a time. During transfer, re-observe before applying a new controller and carry forward the commanded target and last gripper request. Record the selected executor and why control changed. This routing design is proposed. The working hybrid currently routes the two tray skills. [Frozen classical and FLUX comparison](../evaluation/evidence/classical_vs_flux/README.md) · [Qwen results](../evaluation/evidence/qwen/README.md) · [Kazy’s release review](https://linear.app/dexterous-reality-check/issue/DEX-5)
+
+### Decision from the eight-case baseline
+
+The classical hybrid completed all four tray trials and scored 97.09 on that task. It held on all four fixture cases. FLUX V1 scored zero on every case. Initial camera observations and simulator states matched between controllers on every pair. The mean across the eight public practice episodes was 48.54 for the hybrid and zero for V1. The official portal also evaluates four hidden tasks with different weights. These practice numbers establish a starting point for engineering decisions. [Paired evidence](../evaluation/evidence/paired_policy_bank/README.md)
+
+Freeze the tray executor and prioritise **fixture perception, nut seating and bolt insertion**. First test the same fixture executor with estimated pose and evaluator-only reference pose. For learning, prepare one specialist for a demonstrated failure phase and compare it against the unchanged controller using the same clean and disturbed starts. Expand the number of independent training scene parents before scaling optimizer steps. Require the candidate to preserve the four tray wins and add repeatable task progress on fresh fixture seeds. The 64-case promotion bank and exact-image runtime check still precede a release decision.
+
 ## Inference during a repetition
 
 | Stage | Interface and operating rule | Current status |

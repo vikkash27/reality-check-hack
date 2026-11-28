@@ -1,0 +1,30 @@
+{
+  "engine": {
+    "build": {
+      "jpeg_quality": 90,
+      "mujoco": "4.0.1",
+      "mujoco_gl": "egl",
+      "pillow": "13.0.0",
+      "render_offsamples": "0",
+      "safety_stop": "measure"
+    },
+    "ready": true,
+    "schema_version": 3,
+    "scorer": "engine-v2",
+    "tasks": [
+      "bolt_to_tray",
+      "bolt_and_nut_to_fixture"
+    ]
+  },
+  "engine_start_s": 2.517,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "policy_load_s": {
+    "flux_v1": 50.027,
+    "hybrid": 0.155
+  },
+  "torch": "2.14.1+cu130",
+  "warm_act_s": {
+    "flux_v1": 18.153,
+    "hybrid": 0.036
+  }
+}
