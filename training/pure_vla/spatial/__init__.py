@@ -1,3 +1,6 @@
-from .model import SpatialPolicy, load_policy
+"""Offline prediction entry point, also importable by the thin Modal client."""
 
-__all__ = ["SpatialPolicy", "load_policy"]
+
+def load_policy(path, device="cpu"):
+    from .model import load_policy as load
+    return load(path, device)
