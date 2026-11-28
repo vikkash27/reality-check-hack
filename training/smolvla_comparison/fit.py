@@ -41,9 +41,11 @@ def run(assets, panel, fit, dest, device, steps):
     train, val = splits["train"], splits["validation"]
     parents = [v[0]["seed"] for v in train]
     assert sorted(parents) == sorted(wanted) and len(set(parents)) == 100
-    assert Counter(v[0]["family"] for v in train) == dict(
-        bolt=34, washer=33, fixture=33
-    )
+    assert Counter(v[0]["family"] for v in train) == {
+        "bolt": 34,
+        "washer": 33,
+        "fixture": 33,
+    }
     assert len(val) == 6 and not set(parents).intersection(v[0]["seed"] for v in val)
     assert not {25161000, 25161001, 25161016, 25161017}.intersection(
         v[0]["seed"] for v in train + val
@@ -65,7 +67,7 @@ def run(assets, panel, fit, dest, device, steps):
     order = []
     losses = []
 
-    def error():
+    def error(model):
         guesses = [
             predict(model, tiles, state, row["instruction"], stats)
             for row, tiles, state, _ in val
@@ -76,7 +78,7 @@ def run(assets, panel, fit, dest, device, steps):
             .tolist()
         )
 
-    before = error()
+    before = error(model)
     for i in range(steps):
         if not order:
             order = rng.permutation(len(train)).tolist()
@@ -107,23 +109,23 @@ def run(assets, panel, fit, dest, device, steps):
         },
         str(path),
     )
-    report = dict(
-        stats={k: v.tolist() for k, v in stats.items()},
-        updates=steps,
-        batch_size=4,
-        epochs=steps * 4 / 100,
-        loss=losses,
-        parents=parents,
-        validation=[v[0]["seed"] for v in val],
-        val_before_mae=before,
-        val_after_mae=error(),
-        trainable=sum(p.numel() for p in model.parameters() if p.requires_grad),
-        total=sum(p.numel() for p in model.parameters()),
-        panel_sha256=PANEL,
-        index_sha256=INDEX,
-        hardware=torch.cuda.get_device_name() if device == "cuda" else device,
-        load_s=load_s,
-        deps={
+    report = {
+        "stats": {k: v.tolist() for k, v in stats.items()},
+        "updates": steps,
+        "batch_size": 4,
+        "epochs": steps * 4 / 100,
+        "loss": losses,
+        "parents": parents,
+        "validation": [v[0]["seed"] for v in val],
+        "val_before_mae": before,
+        "val_after_mae": error(model),
+        "trainable": sum(p.numel() for p in model.parameters() if p.requires_grad),
+        "total": sum(p.numel() for p in model.parameters()),
+        "panel_sha256": PANEL,
+        "index_sha256": INDEX,
+        "hardware": torch.cuda.get_device_name() if device == "cuda" else device,
+        "load_s": load_s,
+        "deps": {
             k: importlib.metadata.version(k)
             for k in (
                 "lerobot",
@@ -136,8 +138,8 @@ def run(assets, panel, fit, dest, device, steps):
                 "pillow",
             )
         },
-        projection_sha256=digest(path),
-    )
+        "projection_sha256": digest(path),
+    }
     (dest / "export.json").write_text(json.dumps(report, indent=2))
     row, tiles, state, _ = val[0]
     ref = predict(model, tiles, state, row["instruction"], stats)

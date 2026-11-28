@@ -5,6 +5,7 @@ import asyncio
 import json
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 from pathlib import Path
@@ -31,12 +32,12 @@ async def usage(sb):
         m.cpu_core_nanosecs / 1e9,
         m.mem_gib_nanosecs / 1e9,
     )
-    return dict(
-        gpu_s=gpu,
-        cpu_core_s=cpu,
-        memory_gib_s=ram,
-        list_price_usd=gpu * 0.000842 + cpu * 0.0000131 + ram * 0.00000222,
-    )
+    return {
+        "gpu_s": gpu,
+        "cpu_core_s": cpu,
+        "memory_gib_s": ram,
+        "list_price_usd": gpu * 0.000842 + cpu * 0.00003942 + ram * 0.00000667,
+    }
 
 
 def launch(assets, fit, dest):
@@ -63,11 +64,11 @@ def launch(assets, fit, dest):
             shutil.copyfile(ROOT / "scripts" / name, stage / "scripts" / name)
         (stage / "manifest.json").write_text(
             json.dumps(
-                dict(
-                    schema_version=3,
-                    contract="v0",
-                    entry_point="smol_ur.participant:Participant",
-                )
+                {
+                    "schema_version": 3,
+                    "contract": "v0",
+                    "entry_point": "smol_ur.participant:Participant",
+                }
             )
         )
         img = modal.Image.from_registry(
@@ -75,7 +76,7 @@ def launch(assets, fit, dest):
         ).add_local_dir(stage, "/team")
         with modal.App(run).run(environment_name="main") as app:
             img.build(app)
-            # One hard lifetime, no retry; GPU and CPU capacity plus RAM at list rates < $1.05.
+            # One hard lifetime, no retry; GPU and CPU capacity plus RAM at list rates < $1.22.
             cmd = f"/opt/venv/bin/python -u /team/smol_ur/fit.py {mount} {mount}/native-100.tar {mount}/fit.json {mount}/adapted && /opt/venv/bin/python -u /team/scripts/selftest.py --weights {mount}"
             sb = modal.Sandbox.create(
                 "bash",
@@ -89,28 +90,28 @@ def launch(assets, fit, dest):
                 timeout=1000,
                 block_network=True,
                 volumes={"/volume": vol},
-                env=dict(
-                    HF_HUB_OFFLINE="1",
-                    TRANSFORMERS_OFFLINE="1",
-                    OMP_NUM_THREADS="2",
-                    PYTHONDONTWRITEBYTECODE="1",
-                ),
+                env={
+                    "HF_HUB_OFFLINE": "1",
+                    "TRANSFORMERS_OFFLINE": "1",
+                    "OMP_NUM_THREADS": "2",
+                    "PYTHONDONTWRITEBYTECODE": "1",
+                },
             )
-            record = dict(
-                run=run,
-                remote=remote,
-                volume=VOLUME,
-                sandbox=sb.object_id,
-                app=app.app_id,
-                image=IMAGE,
-                image_id=img.object_id,
-                cap_s=1000,
-                cpu_max=4,
-                memory_max_mib=32768,
-                code=subprocess.check_output(
+            record = {
+                "run": run,
+                "remote": remote,
+                "volume": VOLUME,
+                "sandbox": sb.object_id,
+                "app": app.app_id,
+                "image": IMAGE,
+                "image_id": img.object_id,
+                "cap_s": 1000,
+                "cpu_max": 4,
+                "memory_max_mib": 32768,
+                "code": subprocess.check_output(
                     ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
                 ).strip(),
-            )
+            }
             log = dest / "launch.json"
             log.write_text(json.dumps(record, indent=2))
             start = time.monotonic()
@@ -123,11 +124,13 @@ def launch(assets, fit, dest):
                 sb.terminate()
                 record["client_s"] = time.monotonic() - start
                 log.write_text(json.dumps(record, indent=2))
-    (dest / "usage.json").write_text(
-        json.dumps(asyncio.run(usage(record["sandbox"])), indent=2)
-    )
     for name in ("export.json", "projection.safetensors"):
         (dest / name).write_bytes(b"".join(vol.read_file(remote + "/adapted/" + name)))
+    # The synchronous Modal client owns its own event loop. Fetch the meter
+    # in a fresh process after the sandbox has stopped and the export is safe.
+    subprocess.run(
+        [sys.executable, __file__, "--meter", str(dest)], check=True, timeout=60
+    )
     if record["exit"] or not (dest / "stdout.log").read_text().strip().endswith(
         "ALL PASS"
     ):
@@ -135,6 +138,12 @@ def launch(assets, fit, dest):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--meter":
+        dest = Path(sys.argv[2])
+        record = json.loads((dest / "launch.json").read_bytes())
+        meter = asyncio.run(asyncio.wait_for(usage(record["sandbox"]), timeout=45))
+        (dest / "usage.json").write_text(json.dumps(meter, indent=2))
+        sys.exit(0)
     p = argparse.ArgumentParser()
     for k in ("assets", "fit", "dest"):
         p.add_argument(k, type=Path)

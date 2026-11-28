@@ -1,0 +1,32 @@
+Reducing the number of VLM layers to 16 ...
+updates 1 2.389270782470703
+updates 26 1.8388822078704834
+updates 51 0.6331567764282227
+updates 76 1.5010459423065186
+updates 101 0.8698047399520874
+updates 126 0.8721901178359985
+updates 151 1.4200825691223145
+Reducing the number of VLM layers to 16 ...
+RELOAD PASS
+
+[1/4] manifest.json
+PASS manifest.json is valid (model link is supplied in the dashboard; weights not downloaded)
+
+[2/4] your entry point (smol_ur.participant:Participant)
+PASS entry point resolved by rc_runtime.loader (path appended last, shadow checks, Policy resolved)
+Reducing the number of VLM layers to 16 ...
+PASS load() in 5.6 s, act() in 15441 ms on a step-0 observation: valid action_chunk (6 actions)
+
+[3/4] example servers in examples/
+
+[4/4] SDK server HTTP contract
+PASS /healthz 200 {} immediately (after 15 ms, pre-weights)
+PASS /readyz not-ready before load, contract v0, schema_version 3, capabilities
+PASS /readyz flips ready after load() completes
+PASS /act echoes episode_id/step verbatim (body + X-RC-* headers) + action
+PASS malformed /act (missing step) -> 400 with readable message
+PASS /act rejects schema v2 and incomplete goal views
+PASS a failed load() stays not-ready and exposes only a bounded error
+
+10 passed · 0 skipped · 0 notes
+ALL PASS
