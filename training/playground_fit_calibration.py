@@ -10,7 +10,7 @@ from pathlib import Path
 import tempfile
 import time
 
-from training.flux_pilot_step import PROJECTION
+from training.flux_pilot_step import CAMERAS, PROJECTION
 from training.playground_fit import SEED, load_policy, make_batch, predict, read_manifest, save_json
 from training.playground_fit_data import HORIZON, sha256
 from training.playground_fit_calibration_data import FRESH, PROSPECTIVE_NUT
@@ -110,6 +110,37 @@ def fit_matrices(x, y, weights, penalties):
     return [(vectors @ (coords / (values[:,None].clamp_min(0) + p*penalty_scale))).float() for p in penalties]
 
 
+
+def sensitivity(policy, windows, arrays, predictions):
+    """Same-slot spread, then an RGB-only exchange between independent parents of the same task."""
+    import numpy as np
+    groups = defaultdict(list)
+    for i,w in enumerate(windows):
+        groups[(w["panel"],w["source"],w["task"])].append(i)
+    result = {}
+    for key, indices in sorted(groups.items()):
+        values = np.stack([predictions[i] for i in indices])
+        residual = values-values.mean(axis=0)
+        group = {"windows":len(indices), "same_slot_joint_rms_rad":float(np.sqrt(np.mean(residual[:,:,:6]**2))),
+                 "same_slot_grip_std_mean":float(values[:,:,6].std(axis=0).mean()), "rgb_swaps":[]}
+        ordered = sorted(indices,key=lambda i:windows[i]["file"])
+        for i in ordered:
+            donor = next((k for k in ordered if windows[k]["parent"] != windows[i]["parent"]), None)
+            if donor is None:
+                break
+            batch = make_batch(windows[i],arrays)
+            donor_batch = make_batch(windows[donor],arrays)
+            for camera in CAMERAS:
+                batch[camera] = donor_batch[camera]
+            gap = np.abs(predict(policy,batch)-predictions[i])
+            group["rgb_swaps"].append({"observation":windows[i]["file"],"donor":windows[donor]["file"],
+                                       "joint_mae_change_rad":float(gap[:,:6].mean()),
+                                       "grip_mae_change":float(gap[:,6].mean())})
+            if len(group["rgb_swaps"]) == 3:
+                break
+        result["/".join(key)] = group
+    return result
+
 def run(weights, v1, inputs, output):
     import numpy as np
     import torch
@@ -177,9 +208,11 @@ def run(weights, v1, inputs, output):
     new_weight = (original_weight.float() + delta.T).to(head.weight.dtype)
     print(json.dumps({"chosen_penalty":chosen,"cv_scores":cv_scores}),flush=True)
     prior_tests = [predict(model,make_batch(w,arrays)) for w in tests]
+    v1_sensitivity = sensitivity(model, tests, arrays, prior_tests)
     with torch.no_grad():
         head.weight.copy_(new_weight)
     actual_tests = [predict(model,make_batch(w,arrays)) for w in tests]
+    after_sensitivity = sensitivity(model, tests, arrays, actual_tests)
     panel_metrics = {}
     gate = True
     for panel in sorted({w["panel"] for w in tests}):
@@ -214,6 +247,7 @@ def run(weights, v1, inputs, output):
               "v1_sha256":sha256(v1/"projection.safetensors"), "candidate_sha256":recipe["projection_sha256"],
               "seed": SEED, "selected_penalty":chosen, "cv_scores":cv_scores, "panels":panel_metrics,
               "published_for_closed_loop":bool(gate), "cold_reload_max_abs":0.0,
+              "sensitivity":{"v1":v1_sensitivity, "candidate":after_sensitivity},
               "declined_prospective_seeds":[12050], "gpu":torch.cuda.get_device_name(),
               "train_folds":dict(zip([w["parent"] for w in train],fold.tolist())),
               "counts":dict(Counter(w["panel"]+"/"+w["task"] for w in windows)),
