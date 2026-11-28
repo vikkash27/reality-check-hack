@@ -1,0 +1,25 @@
+{
+  "method": "POST",
+  "url": "https://api.projectsim.ai/v1/assets/standard",
+  "headers": {
+    "Content-Type": "application/json",
+    "Idempotency-Key": "dex17-grey-washer-recon-v1"
+  },
+  "body": {
+    "name": "DEX17 thin grey washer",
+    "inputs": {
+      "text": "Single matte grey polymer washer, flat ring, circular through bore, 60 mm outside diameter, 34 mm bore, 2.5 mm thick, blunt rim; no markings or background props."
+    },
+    "params": {
+      "physics": {
+        "body": "rigid",
+        "simulator": "mujoco",
+        "collision": "convex_decomposition",
+        "articulated": false,
+        "collision_granularity": null
+      }
+    }
+  },
+  "credits_reserved": 6,
+  "credits_settled_on_reconstruction": 4
+}
