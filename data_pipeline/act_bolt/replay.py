@@ -4,6 +4,7 @@ import argparse
 import base64
 import io
 import json
+import os
 from pathlib import Path
 import tarfile
 
@@ -13,19 +14,27 @@ from .raw import ROLES, digest, require
 
 
 def replay(source, raw_tar):
-    from data_pipeline.scale_public.protocol import stock
+    from data_pipeline.sim import engine
     from data_pipeline.sim.replay import wire_action
 
-    mod = stock()
-    eng, _ = mod.runtime()
+    eng = engine.load()
+    require((eng.dir.parent / "PUBLISHED_FROM").read_text().strip() ==
+            "60b22acaa2deda6b93b18d8af04e178f62a7c561", "Wrong pack")
+    require(os.environ.get("RC_SAFETY_STOP") == "enforce", "Require the recorded safety setting")
     meta = json.loads((source / "episode.json").read_text())
-    env = mod.make_env(eng, meta)
+    require(meta["seed"] == 23681000 and meta["dx_m"] == 0, "Expected the unchanged reference layout")
+    require(digest((source / "trajectory.npz").read_bytes()) ==
+            "b8a74db7294e7f225f79dbc6e637b20de35604038fde81a09e36c1cc8f8c5dae", "Unexpected reference journal")
+    env = eng.TabletopEnv(meta["task"])
+    env.configure_episode("three_view", 1200, None)
     try:
         env.render = True
-        obs = mod.reset(env, meta)
+        obs = env.reset(meta["seed"], options={"profile": "public", "room": meta["room"]})
         require(env.state_hash() == meta["initial_hash"], "Reset diverged")
-        with np.load(source / "trajectory.npz", allow_pickle=False) as journal, tarfile.open(raw_tar) as tar:
-            with np.load(io.BytesIO(tar.extractfile("trajectory.npz").read())) as data:
+        with np.load(source / "trajectory.npz", allow_pickle=False) as traces, tarfile.open(raw_tar) as tar:
+            journal = dict(traces)
+            with np.load(io.BytesIO(tar.extractfile("trajectory.npz").read())) as exported:
+                data = dict(exported)
                 calls = set(data["call_step"].tolist())
                 np.testing.assert_array_equal(data["phase"], [c["phase"] for c in meta["calls"]])
                 jpeg_count = 0
@@ -35,6 +44,7 @@ def replay(source, raw_tar):
                     np.testing.assert_array_equal(np.float32(measured), data["state"][step])
                     if step in calls:
                         packet = eng.schema.encode_obs(env.spec, step, obs, 90)
+                        require(packet["instruction"] == meta["instruction"], "Instruction divergence")
                         for role in ROLES:
                             require(base64.b64decode(packet["images"][role]) == tar.extractfile(f"{step}-{role}.jpg").read(), "Current JPEG divergence")
                             require(base64.b64decode(packet["goal"][role]) == tar.extractfile(f"goal-{role}.jpg").read(), "Goal JPEG divergence")
