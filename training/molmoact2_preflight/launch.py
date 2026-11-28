@@ -63,8 +63,9 @@ with modal.enable_output(), app.run(environment_name="main"):
         (args.output / "launch.json").write_text(json.dumps(record, indent=2) + "\n")
         for name in ("result.json", "action-output-update.safetensors"):
             try:
-                with box.open("/scratch/probe-output/" + name, "rb") as file:
-                    (args.output / name).write_bytes(file.read())
+                (args.output / name).write_bytes(
+                    box.filesystem.read_bytes("/scratch/probe-output/" + name)
+                )
             except Exception as exc:
                 print("No artifact", name, str(exc), flush=True)
         if process.returncode:
