@@ -19,7 +19,7 @@ VOLUME = "reality-check-flux3-pilot"
 OWNER = "vikkash27"
 REPO = Path(__file__).resolve().parents[2]
 SOURCE_DIRS = ("configs", "data_pipeline", "training", "evaluation", "policy", "rc_sdk")
-FAMILIES = ("mixed", "nut", "assembly", "thin_washer", "leaning_bolt", "ordered")
+FAMILIES = ("mixed", "nut", "assembly", "thin_washer", "leaning_bolt", "ordered", "bolt_then_nut")
 SMOKE = """
 import io, json
 import mujoco, numpy as np

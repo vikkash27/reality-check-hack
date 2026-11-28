@@ -33,7 +33,7 @@ WINDOW = 16
 MAX_STEPS = 1200
 MAX_DECOY_DRIFT = 0.004
 TEST_LIFT = 0.025
-FAMILIES = ("mixed", "nut", "assembly", "thin_washer", "leaning_bolt", "ordered")
+FAMILIES = ("mixed", "nut", "assembly", "thin_washer", "leaning_bolt", "ordered", "bolt_then_nut")
 
 
 def wire_step(eng, env, requested):
@@ -377,8 +377,9 @@ def collect_mixed(eng, output, seeds, *, curriculum=mixed, prefix="mixed"):
                 factory = curriculum.factory_for(fork, seed)
             if recovery_exercise:
                 factory = partial(factory, exercise_recovery=True)
+            rollout_for_case = getattr(curriculum, "rollout", rollout)
             with closing(curriculum.environment(eng, seed, fork)) as env:
-                meta, journal = rollout(eng, env, seed, room, target, factory)
+                meta, journal = rollout_for_case(eng, env, seed, room, target, factory)
             if hasattr(curriculum, "audit"):
                 curriculum.audit(meta, journal)
             with closing(curriculum.environment(eng, seed, fork)) as env:

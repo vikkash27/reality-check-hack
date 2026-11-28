@@ -48,3 +48,32 @@ class OrderedReplayTest(unittest.TestCase):
         ep["release_geometry"]["washer"]["lateral_distance_to_bore_m"] += 0.001
         with self.assertRaisesRegex(ValueError, "recorded release geometry mismatch"):
             audit.audit_episode(engine.load(), PILOT, "ordered", ep, rows)
+
+
+class NutSequenceLayoutTest(unittest.TestCase):
+    def test_rejects_washer_and_prematurely_seated_nut(self):
+        def part(shape, asset):
+            return SimpleNamespace(part=SimpleNamespace(shape=shape, part_id=asset))
+
+        bodies = {
+            "bolt": part("bolt", "bolt_m24x70"),
+            "nut": part("nut", "nut_m24"),
+            "other": part("nut", "nut_m36"),
+        }
+        goals = [
+            SimpleNamespace(part="bolt", seat="bore_m24", on=""),
+            SimpleNamespace(part="nut", seat="hex_m24", on=""),
+        ]
+        env = SimpleNamespace(
+            part_body=bodies,
+            _parts=bodies,
+            task=SimpleNamespace(ordered=True, goals=goals),
+            evaluate=lambda: SimpleNamespace(
+                goals=[SimpleNamespace(pose_ok=False), SimpleNamespace(pose_ok=True)]
+            ),
+        )
+        with self.assertRaisesRegex(ValueError, "already occupied"):
+            audit.nut_sequence_layout(env)
+        bodies["other"] = part("washer", "washer_m33")
+        with self.assertRaisesRegex(ValueError, "one bolt and two nuts"):
+            audit.nut_sequence_layout(env)

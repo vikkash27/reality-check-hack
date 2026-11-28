@@ -38,7 +38,12 @@ def make_env(eng, family, ep):
         env = eng.TabletopEnv(task)
         env.configure_episode("three_view", 1200, None)
     else:
-        curriculum = {"thin_washer": thin_washer, "leaning_bolt": leaning_bolt}[family]
+        if family == "bolt_then_nut":
+            from . import bolt_then_nut as curriculum
+        else:
+            curriculum = {"thin_washer": thin_washer, "leaning_bolt": leaning_bolt}[
+                family
+            ]
         _, forks, room = curriculum.plan(seed)
         require(ep["room"] == room, "wrong room for declared seed")
         (fork,) = [
@@ -121,6 +126,34 @@ def release_point(env, seat, stage, contact, requested, step):
     }
 
 
+def nut_sequence_layout(env):
+    """Verify the live world starts with two loose matching fasteners and one decoy."""
+    parts = {name: env._parts[name].part for name in env.part_body}
+    require(
+        {name: part.shape for name, part in parts.items()}
+        == {"bolt": "bolt", "nut": "nut", "other": "nut"},
+        "no-washer task requires exactly one bolt and two nuts",
+    )
+    nut = parts["nut"].part_id
+    size = nut.removeprefix("nut_")
+    require(
+        nut in ("nut_m24", "nut_m30")
+        and parts["bolt"].part_id.startswith("bolt_" + size + "x")
+        and parts["other"].part_id != nut,
+        "matching bolt and nut or distinct decoy mismatch",
+    )
+    require(
+        env.task.ordered
+        and [(g.part, g.seat, g.on) for g in env.task.goals]
+        == [("bolt", "bore_" + size, ""), ("nut", "hex_" + size, "")],
+        "wrong native bolt/nut goal order or seats",
+    )
+    require(
+        not any(g.pose_ok for g in env.evaluate().goals),
+        "goal already occupied at reset",
+    )
+
+
 def audit_episode(eng, shard, family, ep, windows, render=False):
     from rc_engine.arm_limits import SAFETY_LIMITS
 
@@ -144,8 +177,12 @@ def audit_episode(eng, shard, family, ep, windows, render=False):
         len(rows) == len(windows) == ep["windows"] and set(rows) == samples,
         "window frames and count",
     )
-    sequence = family == "ordered"
-    stages = ("washer", "bolt") if sequence else (ep["target"],)
+    no_washer = family == "bolt_then_nut"
+    stages = {"ordered": ("washer", "bolt"), "bolt_then_nut": ("bolt", "nut")}.get(
+        family, (ep["target"],)
+    )
+    sequence = len(stages) == 2
+    first_stage, last_stage = stages[0], stages[-1]
     with closing(make_env(eng, family, ep)) as env:
         require(env.enforce_safety_stop, "native protective stop disabled")
         env.render = render
@@ -159,11 +196,13 @@ def audit_episode(eng, shard, family, ep, windows, render=False):
             "instruction differs from reset task",
         )
         seat = env.seats[ep["seat"]]
+        if no_washer:
+            nut_sequence_layout(env)
         if sequence:
             require(
                 env.task.ordered
                 and ep["seat"] == env.task.goals[0].seat
-                and ep["room"] == "workshop",
+                and (no_washer or ep["room"] == "workshop"),
                 "ordered goal metadata",
             )
         require(
@@ -210,7 +249,7 @@ def audit_episode(eng, shard, family, ep, windows, render=False):
         lifts, drift, releases, holding = Counter(), Counter(), {}, set()
         placed = None
         handoff = None
-        consecutive_washer_holds = 0
+        consecutive_first_holds = 0
         after_handoff_unmet = 0
         test_start = {stage: initial[stage][2] for stage in stages}
         for i, requested in enumerate(journal["requested"]):
@@ -219,20 +258,32 @@ def audit_episode(eng, shard, family, ep, windows, render=False):
             require(stage in stages, "unknown task stage")
             if i == retry:
                 test_start = {s: env.part_pose(s)[0][2] for s in stages}
-            if sequence and stage == "bolt" and handoff is None:
+            if sequence and stage == last_stage and handoff is None:
                 require(
-                    consecutive_washer_holds >= 6 and "washer" in releases,
-                    "premature bolt handoff",
+                    consecutive_first_holds >= 6 and first_stage in releases,
+                    "second stage started before settled release",
                 )
-                handoff, placed = i, env.part_pose("washer")[0].copy()
+                handoff, placed = i, env.part_pose(first_stage)[0].copy()
             if sequence and handoff is not None:
-                require(stage == "bolt", "washer stage after bolt handoff")
+                require(stage == last_stage, "first stage resumed after handoff")
             if i >= retry and phase == "lift":
                 require(lifts[stage] >= 0.025, stage + " missing bilateral test lift")
                 holding.add(stage)
             if i >= retry and phase == "release" and stage not in releases:
                 require(stage in holding, "release before transport")
-                releases[stage] = release_point(env, seat, stage, contact, requested, i)
+                destination = (
+                    env.seats[env.task.goals[1].seat]
+                    if no_washer and stage == "nut"
+                    else seat
+                )
+                evidence = release_point(env, destination, stage, contact, requested, i)
+                if no_washer:
+                    evidence["explicit_open"] = True
+                    evidence["lateral_distance_to_seat_m"] = evidence.pop(
+                        "lateral_distance_to_bore_m"
+                    )
+                    del evidence["reference"]
+                releases[stage] = evidence
                 holding.remove(stage)
                 if sequence:
                     require(
@@ -281,6 +332,8 @@ def audit_episode(eng, shard, family, ep, windows, render=False):
                 lifts[stage] = max(
                     lifts[stage], float(env.part_pose(stage)[0][2] - test_start[stage])
                 )
+                if no_washer and lifts[stage] >= 0.025:
+                    holding.add(stage)
             if stage in holding:
                 grasp_steps[stage] += 1
                 bilateral_steps[stage] += int(stage in contact)
@@ -291,36 +344,45 @@ def audit_episode(eng, shard, family, ep, windows, render=False):
                     stage + " lost bilateral hold during transport",
                 )
             if sequence:
-                for key, observed in (
-                    ("washer_xyz", env.part_pose("washer")[0]),
-                    ("bolt_tip_xyz", env.bolt_points("bolt")["tip"]),
-                    ("bilateral", [s in contact for s in stages]),
-                    ("native_goal_met", [g.met for g in env.last_eval.goals]),
-                ):
+                tracked = ("bolt", "nut", "other") if no_washer else ("washer",)
+                geometry = {name + "_xyz": env.part_pose(name)[0] for name in tracked}
+                geometry.update(
+                    bolt_tip_xyz=env.bolt_points("bolt")["tip"],
+                    bilateral=[s in contact for s in stages],
+                    native_goal_met=[g.met for g in env.last_eval.goals],
+                )
+                for key, observed in geometry.items():
                     require(np.array_equal(journal[key][i], observed), f"{key} at {i}")
                 require(env.last_eval.order_ok, "native order violated")
                 if handoff is None:
-                    consecutive_washer_holds = (
-                        consecutive_washer_holds + 1
-                        if env.last_eval.goals[0].met
-                        else 0
+                    consecutive_first_holds = (
+                        consecutive_first_holds + 1 if env.last_eval.goals[0].met else 0
                     )
-                    drift["bolt_before_handoff"] = max(
-                        drift["bolt_before_handoff"],
+                    key = last_stage + "_before_handoff"
+                    drift[key] = max(
+                        drift[key],
                         float(
-                            np.linalg.norm(env.part_pose("bolt")[0] - initial["bolt"])
+                            np.linalg.norm(
+                                env.part_pose(last_stage)[0] - initial[last_stage]
+                            )
                         ),
                     )
                 else:
-                    washer_goal = env.last_eval.goals[0]
+                    first_goal = env.last_eval.goals[0]
                     require(
-                        washer_goal.pose_ok and washer_goal.wrong_seat is None,
-                        "washer left its goal during bolt placement",
+                        first_goal.pose_ok and first_goal.wrong_seat is None,
+                        "first placement left its native goal",
                     )
-                    after_handoff_unmet += int(not washer_goal.met)
-                    drift["washer_after_handoff"] = max(
-                        drift["washer_after_handoff"],
-                        float(np.linalg.norm(env.part_pose("washer")[0] - placed)),
+                    if no_washer:
+                        require(
+                            first_goal.met,
+                            "seated bolt lost released rest before nut completion",
+                        )
+                    after_handoff_unmet += int(not first_goal.met)
+                    key = first_stage + "_after_handoff"
+                    drift[key] = max(
+                        drift[key],
+                        float(np.linalg.norm(env.part_pose(first_stage)[0] - placed)),
                     )
             for name in initial.keys() - set(stages):
                 drift[name] = max(
@@ -365,7 +427,12 @@ def audit_episode(eng, shard, family, ep, windows, render=False):
             clearance = seat.radius - env.task.part("bolt").part.diameter / 2
             guided = (
                 r["height_above_fixture_m"] < 0
-                and r["lateral_distance_to_bore_m"] <= clearance
+                and r[
+                    "lateral_distance_to_seat_m"
+                    if no_washer
+                    else "lateral_distance_to_bore_m"
+                ]
+                <= clearance
             )
         if sequence:
             require(
@@ -373,15 +440,31 @@ def audit_episode(eng, shard, family, ep, windows, render=False):
                 and ep["geometry_part_order"] == list(stages),
                 "geometry alignment metadata",
             )
-            require(
-                np.array_equal(ep["fixture_bore_xyz_m"], [*seat.xy, seat.top_z]),
-                "recorded fixture bore mismatch",
-            )
+            if no_washer:
+                for s in stages:
+                    require(
+                        ep["transport_grasp"][s]
+                        == {
+                            "transport_steps": grasp_steps[s],
+                            "bilateral_steps": bilateral_steps[s],
+                            "maximum_consecutive_missed_contacts": longest_gap[s],
+                        },
+                        "reported transport contact history mismatch",
+                    )
+                require(
+                    ep["safety_sample_count"] == safety_calls and ep["native_order_ok"],
+                    "recorded orders or safety sample mismatch",
+                )
+            else:
+                require(
+                    np.array_equal(ep["fixture_bore_xyz_m"], [*seat.xy, seat.top_z]),
+                    "recorded fixture bore mismatch",
+                )
             require(guided, "bolt not held in bore before opening")
             require(
-                handoff == ep["washer_to_bolt_handoff_step"]
-                and consecutive_washer_holds == ep["washer_hold_before_handoff"],
-                "recorded washer handoff mismatch",
+                handoff == ep[f"{first_stage}_to_{last_stage}_handoff_step"]
+                and consecutive_first_holds == ep[f"{first_stage}_hold_before_handoff"],
+                "recorded first placement handoff mismatch",
             )
         return {
             "steps": steps,
@@ -394,12 +477,22 @@ def audit_episode(eng, shard, family, ep, windows, render=False):
             "release_geometry": releases,
             "guided_bolt_at_release": guided,
             "post_action_geometry_independently_verified": sequence,
-            "washer_hold_before_handoff": consecutive_washer_holds
-            if sequence
-            else None,
-            "washer_unmet_steps_after_handoff": after_handoff_unmet
-            if sequence
-            else None,
+            **(
+                {
+                    "bolt_hold_before_handoff": consecutive_first_holds,
+                    "bolt_to_nut_handoff_step": handoff,
+                    "bolt_unmet_steps_after_handoff": after_handoff_unmet,
+                }
+                if no_washer
+                else {
+                    "washer_hold_before_handoff": consecutive_first_holds
+                    if sequence
+                    else None,
+                    "washer_unmet_steps_after_handoff": after_handoff_unmet
+                    if sequence
+                    else None,
+                }
+            ),
             "max_displacement_m": dict(drift),
             "substep_peaks": peak_record,
             "native_hold_steps": env.hold,
@@ -421,7 +514,8 @@ def audit_shard(eng, shard, render=False):
     )
     family = source["family"]
     require(
-        family in ("leaning_bolt", "ordered", "thin_washer"), "unsupported audit family"
+        family in ("leaning_bolt", "ordered", "thin_washer", "bolt_then_nut"),
+        "unsupported audit family",
     )
     episodes = [ep for ep in report["episodes"] if ep["accepted"]]
     rows = defaultdict(list)

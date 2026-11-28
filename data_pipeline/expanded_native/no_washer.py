@@ -53,7 +53,58 @@ def goal_assets(ep):
     raise ValueError(f"Successful episode lacks an identifiable goal: {ep['parent']}")
 
 
+def verified_order(ep):
+    """Require the independent stage-by-stage replay of the bolt and nut."""
+    proof = ep.get("independent_audit", {})
+    require(
+        ep["family"] == "bolt_then_nut" and proof.get("accepted") is True,
+        "Missing independently accepted bolt-then-nut replay",
+    )
+    require(
+        proof.get("trajectory_sha256") == ep["trajectory_sha256"]
+        and proof.get("post_action_geometry_independently_verified") is True,
+        "Ordered trajectory geometry was not independently verified",
+    )
+    require(
+        [g["goal"]["part"] for g in ep["goals"]] == ["bolt", "nut"]
+        and ep["native_order_ok"],
+        "Unexpected native goal order",
+    )
+    stages = {"bolt", "nut"}
+    lifts = proof["verified_bilateral_lift_m"]
+    releases = proof["release_geometry"]
+    require(
+        set(lifts) == set(releases) == stages
+        and lifts == ep["verified_test_lift_m"]
+        and all(
+            lifts[s] >= 0.025
+            and releases[s]["bilateral_before_open"]
+            and proof["transport_steps"][s] > 0
+            and proof["longest_bilateral_gap"][s] <= 2
+            for s in stages
+        ),
+        "Missing ordered bilateral lift, carry or explicit release",
+    )
+    handoff = proof["bolt_to_nut_handoff_step"]
+    require(
+        releases["bolt"]["step"] < handoff < releases["nut"]["step"]
+        and handoff == ep["bolt_to_nut_handoff_step"]
+        and proof["guided_bolt_at_release"]
+        and proof["bolt_hold_before_handoff"] == ep["bolt_hold_before_handoff"] >= 6,
+        "Missing stable first placement before nut grasp",
+    )
+    require(
+        proof["native_hold_steps"] == ep["hold_steps"] >= 6
+        and proof["bolt_unmet_steps_after_handoff"] == 0
+        and proof["max_displacement_m"]["bolt_after_handoff"] <= 0.004,
+        "Seated bolt was not preserved while placing nut",
+    )
+
+
 def stage_class(ep, phases, paired):
+    if len(goal_assets(ep)) > 1:
+        verified_order(ep)
+        return "hard", "independently verified bolt insertion followed by nut placement"
     if (
         ep.get("verified_edge_test_lift_m", 0) >= 0.025
         and ep["verified_test_lift_m"] >= 0.025
@@ -66,10 +117,6 @@ def stage_class(ep, phases, paired):
         and ep.get("verified_test_lift_m", 0) >= 0.025
     ):
         return "hard", "reacquired after an unsuccessful first grasp"
-    if len(goal_assets(ep)) > 1:
-        raise ValueError(
-            "A non-washer multistage task requires a verified handoff before difficulty assignment"
-        )
     if ep["family"] in ("bolt_bore", "bolt_tray_standing", "nut_size_selection"):
         return "medium", {
             "bolt_bore": "matching bore insertion",
@@ -118,16 +165,35 @@ def check_completion(ep):
         witness = ep["native_physical_witness"]
         drift = witness["max_non_target_displacement_m"]
         lift = witness["max_bilateral_lift_m"]
+    lifts = list(lift.values()) if isinstance(lift, dict) else [lift]
     require(
-        all(v <= 0.004 for v in drift.values()) and lift >= 0.025,
+        all(0 <= v <= 0.004 for v in drift.values())
+        and lifts
+        and all(value >= 0.025 for value in lifts),
         "Missing physical preservation or test lift",
     )
 
 
-def select_release(inputs, output, validation):
+def recover_nut_scene(ep, scenes):
+    spec = scenes.description(ep["seed"], ep["size"])
+    require(
+        scenes.room(ep["seed"]) == ep["room"]
+        and spec["instructions"] == [ep["instruction"]]
+        and spec["goals"] == [{"part": ep["target"], "seat": ep["seat"]}],
+        "Pinned nut scene differs from archived instruction, room, or destination",
+    )
+    return {**ep, "scene_parts": spec["parts"], "source_goal_spec": spec["goals"]}
+
+
+def select_release(inputs, output, validation, nut_source=None):
     if output.exists():
         raise FileExistsError(output)
     output.parent.mkdir(parents=True, exist_ok=True)
+    nut_scenes = None
+    if nut_source is not None:
+        from data_pipeline.expanded_native.nut import MODULE_BLOBS, external
+
+        nut_scenes = external(nut_source, "scenes")
     with TemporaryDirectory(dir=output.parent) as tmp:
         stage = Path(tmp) / "release"
         stage.mkdir()
@@ -165,6 +231,8 @@ def select_release(inputs, output, validation):
             )
             eligible = []
             for ep in report["attempts"]:
+                if ep["family"] == "nut_size_selection" and nut_scenes is not None:
+                    ep = recover_nut_scene(ep, nut_scenes)
                 assets = goal_assets(ep)
                 if any(asset.split("_")[0] == "washer" for asset in assets):
                     continue
@@ -263,7 +331,19 @@ def select_release(inputs, output, validation):
             "action": "Six applied commanded-target increments in radians and absolute gripper opening at 20 Hz.",
             "selection": "Every moved goal body is a nut or bolt. A stationary washer can be present as a distractor. Null clutter means the source did not identify the decoy asset.",
         }
+        if nut_scenes is not None:
+            source["nut_scene_recipe_git_blob"] = MODULE_BLOBS["scenes"]
         write(stage / "manifest.json", {"source": source, "windows": windows})
+        reference = json.loads((validation / "manifest.json").read_text())
+        validation_groups = {
+            row["scene_group"]
+            for row in reference["windows"]
+            if row["split"] == "validation"
+        }
+        require(
+            not validation_groups.intersection(row["scene_group"] for row in windows),
+            "A selected scene group is used for reference validation",
+        )
         check = verify_loader(stage, windows, validation)
         combined, arrays, origins = read([validation, stage])
         require(len(combined) == len(arrays), "Transfer loader incomplete")
@@ -273,11 +353,12 @@ def select_release(inputs, output, validation):
         selected = [e for e in attempts if e["accepted"]]
         coverage = {}
         for name in ("family", "curriculum_difficulty"):
-            coverage[name] = {
-                k: {"parents": len(items), "windows": sum(e["windows"] for e in items)}
-                for k in sorted({e[name] for e in selected})
-                if (items := [e for e in selected if e[name] == k])
-            }
+            counts = {}
+            for episode in selected:
+                count = counts.setdefault(episode[name], {"parents": 0, "windows": 0})
+                count["parents"] += 1
+                count["windows"] += episode["windows"]
+            coverage[name] = counts
         result = {
             "manifest_sha256": sha256(stage / "manifest.json"),
             "n_accepted": len(selected),
@@ -303,9 +384,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--validation", required=True, type=Path)
+    parser.add_argument(
+        "--nut-source",
+        type=Path,
+        help="Checkout containing the pinned v1 two-nut scene recipe",
+    )
     parser.add_argument("releases", nargs="+", type=Path)
     args = parser.parse_args()
-    result = select_release(args.releases, args.out, args.validation)
+    result = select_release(args.releases, args.out, args.validation, args.nut_source)
     print(
         json.dumps(
             {
