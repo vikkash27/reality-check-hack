@@ -61,3 +61,24 @@ The Linux replay of the M24 nut matched 324/324 measured states, applied action 
 The original collection used a live producer working tree. Its mixed.py checksum differed from the pinned replay commit, and the replay attestation records both replay source hashes. The full per-step equivalence checks above passed on the Linux runtime. New recording jobs also preserve the allowlisted producer source beside the capture as `producer-source/`.
 
 The private replay receipt is `datasets/episode-review/v1/media/378333f38a5fb76bceb93a069269447b2f5a0113e47caef5db5151d00b1fe268.json`. It references a 16.2-second MP4 with 42 synchronised camera samples, 324 held output frames and SHA-256 `73088f3ed0e7b3883a2b6714373808b0212eb5f11d28be7743115489cce21855`. A private local readback matched the MP4, metadata, review-manifest and replay-attestation checksums. An independent FFmpeg binary decoded all 324 frames. The local readback and review inventory are in `.local/encord-intake/modal-failure-21860403/`. Compact learner and capture receipts are in `.local/episode-review/modal-pilot/`.
+
+## Bespoke learner release on private Modal
+
+The reviewed union from 270 distinct episode/action pairs is available unpacked on `reality-check-flux3-pilot` in `main`. Its 95 admitted episodes supply 2,638 imitation windows after removing 153 duplicate samples. Families contribute 773 washer-bore, 604 washer-tray, 573 nut-pocket, 294 bolt-bore, 293 washer-on-bolt and 101 upright bolt-tray windows. The private recovery queue contains 147 critic/recovery entries, of which 146 qualify for training, and 20 manual-review entries. Eight held-out entries are excluded.
+
+The release root is `datasets/episode-review/v1/learner-releases/9aead42938359f1b9874716e32badd36a9d258ecf865dd9ccc6fd6196a2070a1`. All 2,640 files, totalling 614,821,047 bytes, matched their expected SHA-256 after commit and volume reload. A second independent API read matched the manifest SHA-256 `1f05ed6f6099fd06bf8c423f3a1b0bc667761e0d48dd7096162cb6cc1c6f71c3` and recovery queue SHA-256 `f8e111a661d5c57b0046604fe9c1ec745d9c6b3c2b45bd87fce16980dc3a2976`. The verification receipt is `datasets/episode-review/v1/learner-receipts/4b0e5e7b8e4da0004c2204174407f91509f28cd39107bd714a19541e7b71790e.json`.
+
+The review audit index is `datasets/episode-review/v1/learner-audits/9aead42938359f1b9874716e32badd36a9d258ecf865dd9ccc6fd6196a2070a1/17b361466225352f2b90710c24501ad2c7c6c00433733403194ef2ef053d87f2/index.json`. The index resolves each of three review batches to its canonical manifest, selected feedback and receipt with relative paths and SHA-256. All 16 files passed independent volume readback. Held-out rows carry identifiers and gate metadata only. Queue entries preserve their original evidence locations. Raw local journals outside the five remotely filmed successes and the separately re-rendered failure still require their producer source to replay.
+
+For future releases, materialise the reviewed dataset locally, then run the two one-shot publishers from the repository root.
+
+```sh
+python -m data_pipeline.episode_review.learner --store .local/bespoke-review-v1 \
+  --out .local/bespoke-training-inputs > .local/bespoke-training-inputs/latest.json
+"$py" -m data_pipeline.episode_review.modal_worker publish-learner \
+  --receipt .local/bespoke-training-inputs/latest.json
+"$py" -m data_pipeline.episode_review.modal_worker publish-audit \
+  --store .local/bespoke-review-v1 --receipt .local/bespoke-training-inputs/latest.json
+```
+
+The frozen-source retry of the six-episode Modal pilot returned the same job key and function call ID on consecutive CLI invocations; the repeat reported a cache hit. Both receipts are under `.local/episode-review/modal-pilot/frozen-{first,retry}.json`. The larger release and audit proofs are `.local/episode-review/modal-pilot/bespoke-{published,audit}.json`.
