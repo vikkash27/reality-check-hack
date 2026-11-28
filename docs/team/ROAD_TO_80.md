@@ -30,3 +30,7 @@ The [precision vision review](FIXTURE_VISION_RESEARCH.md) covers the sensors, er
 ## Sunday release
 
 Keep one known deployable champion and immutable alternatives. The independent evaluator owns paired practice results. The learning owner owns FLUX exports, and the data owner owns parent splits, camera alignment and action labels. Sunday London milestones are the 10:30 feature freeze, 11:15 target accepted submission and 12:30 deadline.
+
+### Decision after 128 native promotion episodes
+
+The guarded candidate completed 23/32 fixtures and 13/32 tray tasks. Its mean public score of 49.16 would require an average 90.28 across hidden tasks to reach 80 if the public scores carried across. Unseen fixture gains were modest, with two gains and one lost completion. Keep the submission slot available. Improve the tray controller and test selection, placement and recovery across new grey shapes and compositions. The final seed bank stays sealed. [Native evidence](../../evaluation/challengers/fixture/evidence/promotion-native.json)

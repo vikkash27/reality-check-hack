@@ -1,0 +1,4283 @@
+{
+  "protocol": "official public MuJoCo dynamics, native Mac in-process, 1200-step cap; 32 identical initial states per task",
+  "candidate_git": "2637ee875d63eb2c7878e96d3536b3ec94a93b4d",
+  "engine": {
+    "engine_dir": "/Users/vikkash/Downloads/reality-check-practice/engine",
+    "bundle_published_from": "f864e36a1fd1d948222db176a43043a7e3b8db03",
+    "engine_image_id": "sha256:1d180a3cf031c755bc3b64f88d189ae85237a1baee856ac895958ffbbb96ae45",
+    "engine_uv_lock_sha256": "127c8fa9b70ff84d1aff4c0008c981c83edce80c09a38ee6774e608cbea01e2a",
+    "mujoco": "4.0.1",
+    "numpy": "2.4.6",
+    "python": "3.11.15",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "mujoco_gl": "cgl"
+  },
+  "tasks": {
+    "bolt_to_tray": {
+      "summary": {
+        "frozen": {
+          "score": 40.65758289957967,
+          "complete": 13,
+          "episodes": 32
+        },
+        "guarded": {
+          "score": 40.65758289957967,
+          "complete": 13,
+          "episodes": 32
+        }
+      },
+      "identical_action_sequences": 32,
+      "variants": {
+        "frozen": {
+          "sources": {
+            "challenger.py": "06003d31a1ea0ae7b65b5827895a231f38bb34a9636d80df232fb20748b456e4",
+            "fixture/__init__.py": "41cf7a68dd805a5d0db3494c2e295423545867ed5e346138b36383ac466bb6f1",
+            "fixture/bolt.py": "e908e8e6bcf4dc91ee1a78a1d11173a977d1cd99ea9f41236bb5f5d0f32f7d16",
+            "fixture/nut.py": "d3d6053c9be143896aec933c7c9ba2c46be3ac7448964a1e3ff0bd070183b1b8",
+            "fixture/perception.py": "e060bb51e4e281da579aa97e0e9b3299e20beb2f8a77377195ba86cd775352ed",
+            "fixture/policy.py": "88754a0811dd8aacc7f8ce430f3240f6dbbab1662149f5071ace9ed165c903ea",
+            "hybrid/__init__.py": "89b2d99dc40d9a007ba2ddd06ba212ede9a7e49bc1dd688d11018a64c93353c6",
+            "hybrid/planner.py": "b16826da0072edaed1b394e218b6eaf3bbe6598bbcf1cfc1c7500f12105a3b07",
+            "hybrid/policy.py": "9d9beb176a15edd165b515104dd024acc4a728f73303cc8c2258305f937c4cdb",
+            "kinematics.py": "50556d2e72ec56760f7d5f016e6f9d17c334085c04c4a39fd534b6284d94ded5",
+            "parameters.py": "46bcd900fb9959da8637933469694ee8992967ef90dcc205c4219c8f27c9636d",
+            "scripts/make_example_weights.py": "4e45a043fb78e6bb1302d71a9a1c7b26cdc467b8d9a45a5abc85a00182d7623d",
+            "scripts/selftest.py": "e079a54c1a25707cb2e4fa2048993d96959e63f47fdc3393adc4ff280785a906",
+            "tray.py": "7478608f9b1b145a18e2a28e56072e0505fc06610db9dbfa3b9b2c7ebc28f00c",
+            "vision.py": "954b554113f5b4f4a5f153f0842f3e0ea68ccd171953a075c46ed45c2d9427f3",
+            "washer.py": "c1ab1c7b4383152690a62ca1d1fe1ea7e54a4565f230d8def3ccb0c53fa572da"
+          },
+          "raw_sha256": "619284d54a173e668c3928768cb1158a1c987c7aa9629e36919a208046b1a4ff",
+          "episodes": [
+            {
+              "seed": 100,
+              "instruction": "Set the bolt down in the tray.",
+              "steps": 1200,
+              "success": false,
+              "score": 0.0,
+              "quality": 0.0,
+              "policy_s": 0.1559,
+              "action_sha256": "7560837b42d3b7f13294c12b6ce09443e3c05abc36525e395ed527b5ba783985",
+              "initial_state_hash": "179dd6ba403c9147f20af75def905a8f99d5909c756003ec186482250f63f462",
+              "first_met_at_chunk_end": {},
+              "final": {
+                "goals": {
+                  "bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.35173,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 101,
+              "instruction": "Set the washer down in the tray.",
+              "steps": 1200,
+              "success": false,
+              "score": 4.035644608248794,
+              "quality": 0.0,
+              "policy_s": 0.1394,
+              "action_sha256": "0720bd6b187e2edaa0a7573b4eb36a90ae55ac366b9f5a1925b02f0032472cb7",
+              "initial_state_hash": "2592286a4d5d395b6c96b85d303612ad022d5d754c7e73feef1533eff63e254e",
+              "first_met_at_chunk_end": {},
+              "final": {
+                "goals": {
+                  "washer": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.02289,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 102,
+              "instruction": "Drop the bolt into the tray.",
+              "steps": 1200,
+              "success": false,
+              "score": 0.0,
+              "quality": 0.0,
+              "policy_s": 0.0828,
+              "action_sha256": "d45c95baba924732b069c3b85edf37ee297e8129ccc0da25ac1333c67e58b486",
+              "initial_state_hash": "c72b9bfd5295b65fb8114a7a87597d24d805ae81c684d49899a4abe6312775d2",
+              "first_met_at_chunk_end": {},
+              "final": {
+                "goals": {
+                  "bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.64618,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 103,
+              "instruction": "Place the washer in the tray.",
+              "steps": 1200,
+              "success": false,
+              "score": 3.9458591621089667,
+              "quality": 0.0,
+              "policy_s": 0.1401,
+              "action_sha256": "3e17165dfe3a3ce57dd2c9e9b976b81845f5da39b1629fc6633a1fb8078a94cb",
+              "initial_state_hash": "5aed6768b579b34c915bbc81605244e894a79ac8bf80456402c52c4e190d6d52",
+              "first_met_at_chunk_end": {},
+              "final": {
+                "goals": {
+                  "washer": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.03486,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 104,
+              "instruction": "Pick up the bolt and put it in the tray.",
+              "steps": 207,
+              "success": true,
+              "score": 100.35331732996556,
+              "quality": 1.0,
+              "policy_s": 0.0704,
+              "action_sha256": "6010ecba101c39876f268a0befde083cf798d86d4a9e88a8a6fd2c3e8df95279",
+              "initial_state_hash": "321392c05a4993f9387cb22c3a0a9e34163ee1486476ff3cf82b68feb03069ff",
+              "first_met_at_chunk_end": {
+                "bolt": 204
+              },
+              "final": {
+                "goals": {
+                  "bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.0,
+                    "quality": 1.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 105,
+              "instruction": "Place the washer in the tray.",
+              "steps": 1200,
+              "success": false,
+              "score": 3.7262494975698885,
+              "quality": 0.0,
+              "policy_s": 0.1238,
+              "action_sha256": "597b6fd5be1910f064c1e3f31a20aa9e348d5913023affd01289dee0c61e5605",
+              "initial_state_hash": "f0f4cca4b7c5efdf0c40e86d47b9d75173034cff5c25e6fade67306b85890dd4",
+              "first_met_at_chunk_end": {},
+              "final": {
+                "goals": {
+                  "washer": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.03997,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 106,
+              "instruction": "Drop the bolt into the tray.",
+              "steps": 1200,
+              "success": false,
+              "score": 1.0766544596890812,
+              "quality": 0.0,
+              "policy_s": 0.1183,
+              "action_sha256": "4ba80fd904148cba5fecb95f58b43ba6bc05a9e5e6155cca4cdfb25b689ea3ac",
+              "initial_state_hash": "627419e0a4e7815454ae9d34944a5ec10ef3cce89420be650a709c137be539d7",
+              "first_met_at_chunk_end": {},
+              "final": {
+                "goals": {
+                  "bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.31327,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 107,
+              "instruction": "Carry the washer over to the tray.",
+              "steps": 1200,
+              "success": false,
+              "score": 3.9861586008235825,
+              "quality": 0.0,
+              "policy_s": 0.1373,
+              "action_sha256": "7fda7ae25447bce70e42a731bf833d6f68ec0df3713dada641a3efdc4819dda4",
+              "initial_state_hash": "8539c0358bcc5630a9c58c9bdceec484b98713294cb9f1928f0c904c1d218b2d",
+              "first_met_at_chunk_end": {},
+              "final": {
+                "goals": {
+                  "washer": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.02372,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 108,
+              "instruction": "Move the bolt to the tray.",
+              "steps": 1200,
+              "success": false,
+              "score": 0.25619200193870184,
+              "quality": 0.0,
+              "policy_s": 0.0895,
+              "action_sha256": "18318cb53b716c7204acc345c7bc9d345e953af0fff0676f2c2a73abbdeba95e",
+              "initial_state_hash": "ef25ca67789cdbaa7fde077593a7030ba04b9aaa091cbd243d366a49385a1a15",
+              "first_met_at_chunk_end": {},
+              "final": {
+                "goals": {
+                  "bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.34059,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 109,
+              "instruction": "Place the washer in the tray.",
+              "steps": 297,
+              "success": true,
+              "score": 95.14499569695116,
+              "quality": 1.0,
+              "policy_s": 0.135,
+              "action_sha256": "8619257c8b8be8dc4e239ec49f0149c786b5bf6b551cd47d56e508665fca56ac",
+              "initial_state_hash": "8895f559d37278165d1f3dd513f7bcc6c07f0fda882b58aeee78dee4fb5e3489",
+              "first_met_at_chunk_end": {
+                "washer": 297
+              },
+              "final": {
+                "goals": {
+                  "washer": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.0,
+                    "quality": 1.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 110,
+              "instruction": "Place the bolt in the tray.",
+              "steps": 248,
+              "success": true,
+              "score": 97.74622380109005,
+              "quality": 1.0,
+              "policy_s": 0.1121,
+              "action_sha256": "21a5b4919c84d2984731412f790a7203721078700f95349c3b3e0508c5a1a210",
+              "initial_state_hash": "ac080e9c60ba82245f4c35f8ff23007270691bac153ec81ca89a24d937ebc9b6",
+              "first_met_at_chunk_end": {
+                "bolt": 246
+              },
+              "final": {
+                "goals": {
+                  "bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.0,
+                    "quality": 1.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 111,
+              "instruction": "Pick up the washer and put it in the tray.",
+              "steps": 309,
+              "success": true,
+              "score": 94.57355662591507,
+              "quality": 1.0,
+              "policy_s": 0.1301,
+              "action_sha256": "8afd3c6c742ca46d3c4262393c0380591840d8b2726f922fb82ef32ef3a708e1",
+              "initial_state_hash": "ed74ca6d37e680c776373a2f3d0609847639b240baed54191973a970077792bf",
+              "first_met_at_chunk_end": {
+                "washer": 309
+              },
+              "final": {
+                "goals": {
+                  "washer": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.0,
+                    "quality": 1.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 112,
+              "instruction": "Move the bolt to the tray.",
+              "steps": 343,
+              "success": true,
+              "score": 93.06753924323068,
+              "quality": 1.0,
+              "policy_s": 0.181,
+              "action_sha256": "706fb8bc7c1e154e91af112c87000a8930cb7bc83a57fc74e657e3aad3fcd77c",
+              "initial_state_hash": "a43d609b56bff0c6ec1f14033bc7532a340d81e53ff393c76933bc15d89cec85",
+              "first_met_at_chunk_end": {
+                "bolt": 336
+              },
+              "final": {
+                "goals": {
+                  "bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.03632,
+                    "quality": 1.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 113,
+              "instruction": "Pick up the washer and put it in the tray.",
+              "steps": 298,
+              "success": true,
+              "score": 95.0965017003372,
+              "quality": 1.0,
+              "policy_s": 0.1254,
+              "action_sha256": "12142ba37e17c8436eb7add18f1371152384d444cde1f6ccd7e7a5ec58df8bfc",
+              "initial_state_hash": "7e192f6abded91be16c068a20f747e093be0dda87470cf1226bb464428f7b9f6",
+              "first_met_at_chunk_end": {
+                "washer": 294
+              },
+              "final": {
+                "goals": {
+                  "washer": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.01936,
+                    "quality": 1.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 114,
+              "instruction": "Carry the bolt over to the tray.",
+              "steps": 1200,
+              "success": false,
+              "score": 0.0,
+              "quality": 0.0,
+              "policy_s": 0.2321,
+              "action_sha256": "632338ffac1348e68adb2e1483dc71204c7c90942349608b35e0c8f0fe962759",
+              "initial_state_hash": "790142c1b1d2ca77adcd7b112174b1a5c8af45fe54ae1cea5efedcc2ae3ac73e",
+              "first_met_at_chunk_end": {},
+              "final": {
+                "goals": {
+                  "bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.22902,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 115,
+              "instruction": "Pick up the washer and place it in the tray.",
+              "steps": 1200,
+              "success": false,
+              "score": 3.7543213808650533,
+              "quality": 0.0,
+              "policy_s": 0.1256,
+              "action_sha256": "5ac79c896ddbfa71a471ac9854eaf6ab5643cd2c6f9e0344cca65b60051f231a",
+              "initial_state_hash": "890637e91bcf49d7c0029d540ea599fdfcf21dc61dd2e2acd6d1d0a828353ccc",
+              "first_met_at_chunk_end": {},
+              "final": {
+                "goals": {
+                  "washer": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.0441,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 116,
+              "instruction": "Set the bolt down in the tray.",
+              "steps": 1200,
+              "success": false,
+              "score": 0.0,
+              "quality": 0.0,
+              "policy_s": 0.1884,
+              "action_sha256": "a107b61a0d5ac9396418f4e09d6c06847e798d7fba5bf5c823092419441827ee",
+              "initial_state_hash": "1f606331f7022459569de6ed4d397a6c8cdfba6a459a4f2103e684e5ad4d23f3",
+              "first_met_at_chunk_end": {},
+              "final": {
+                "goals": {
+                  "bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.19704,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 117,
+              "instruction": "Carry the washer over to the tray.",
+              "steps": 299,
+              "success": true,
+              "score": 95.04817016297775,
+              "quality": 1.0,
+              "policy_s": 0.1244,
+              "action_sha256": "f7d81ab5cf6447968345178778baaf77163bf7289c2752e93cd1bd1f8a077da7",
+              "initial_state_hash": "06a0abc91fc05dabe8c1b5845a72f18430cfb5290a75aa49b04ecea6b8ec4f88",
+              "first_met_at_chunk_end": {
+                "washer": 299
+              },
+              "final": {
+                "goals": {
+                  "washer": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.0,
+                    "quality": 1.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 118,
+              "instruction": "Pick up the bolt and put it in the tray.",
+              "steps": 210,
+              "success": true,
+              "score": 100.14573172829759,
+              "quality": 1.0,
+              "policy_s": 0.0684,
+              "action_sha256": "4337c46cc74f0352216ec81c27f7caef3fbb443ddf1dd31eb3332f612bba7890",
+              "initial_state_hash": "9249cecfe3c33f9b7559e86561164a0d2353ee19672385f12b0ac7c8676c20d4",
+              "first_met_at_chunk_end": {
+                "bolt": 192
+              },
+              "final": {
+                "goals": {
+                  "bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.0,
+                    "quality": 1.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 119,
+              "instruction": "Carry the washer over to the tray.",
+              "steps": 1200,
+              "success": false,
+              "score": 3.851569229859831,
+              "quality": 0.0,
+              "policy_s": 0.1357,
+              "action_sha256": "5cd4c794c16552d83b848457324b5ccd160e3593c981c139363db7c20f342b1d",
+              "initial_state_hash": "a299bb4372ad120eb2c56b033b518391b88512f78d75871fd9a953be554222ef",
+              "first_met_at_chunk_end": {},
+              "final": {
+                "goals": {
+                  "washer": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.03449,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 120,
+              "instruction": "Carry the bolt over to the tray.",
+              "steps": 1200,
+              "success": false,
+              "score": 3.254269720992019,
+              "quality": 0.0,
+              "policy_s": 0.0915,
+              "action_sha256": "8f537e35ac06634f68a379052246e0472a57996dcc330addc618265c47cd998d",
+              "initial_state_hash": "8eacdc8ad98817fb345d75b20fc5c01639511ad0d8e23ebe977be8c0293e4dfc",
+              "first_met_at_chunk_end": {},
+              "final": {
+                "goals": {
+                  "bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.11001,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 121,
+              "instruction": "Pick up the washer and put it in the tray.",
+              "steps": 204,
+              "success": true,
+              "score": 100.56393348524385,
+              "quality": 1.0,
+              "policy_s": 0.1501,
+              "action_sha256": "8152146f440976f8685c2562e713f0aa025642cb289cdbb9b3c9ee1455e2e037",
+              "initial_state_hash": "17e2ab3a4dec46facf38bd6cee6ef8ef312df4d2530f6d1088b70706568d9ce8",
+              "first_met_at_chunk_end": {
+                "washer": 204
+              },
+              "final": {
+                "goals": {
+                  "washer": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.01906,
+                    "quality": 1.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 122,
+              "instruction": "Pick up the bolt and put it in the tray.",
+              "steps": 1200,
+              "success": false,
+              "score": 0.38437252157454654,
+              "quality": 0.0,
+              "policy_s": 0.0915,
+              "action_sha256": "ed6346582b9f74f5db7fe5598aac3940076f5152bf94e32305a8b6cc800ce3fe",
+              "initial_state_hash": "6012c0abf778d14e47419d273233836a9ca669e3fa372f67fcbe8b8db41cb165",
+              "first_met_at_chunk_end": {},
+              "final": {
+                "goals": {
+                  "bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.38571,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 123,
+              "instruction": "Put the washer in the tray.",
+              "steps": 1200,
+              "success": false,
+              "score": 4.031684456407655,
+              "quality": 0.0,
+              "policy_s": 0.1429,
+              "action_sha256": "d67f7a4004614c5395edc043cca48174ab89b6aec0903737a305e1e59dd85ff9",
+              "initial_state_hash": "aa3d3a3d0bb5ff2be4bbf91d24ab545ae2a7f707fd93ecb27f1c80b6ac49d42b",
+              "first_met_at_chunk_end": {},
+              "final": {
+                "goals": {
+                  "washer": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.02398,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 124,
+              "instruction": "Pick up the bolt and place it in the tray.",
+              "steps": 1200,
+              "success": false,
+              "score": 0.0,
+              "quality": 0.0,
+              "policy_s": 0.1237,
+              "action_sha256": "9c3e54bb67cf43ad9343ac95edeacb04dd283f74f5c383b4ca8b87a6c6c40ef3",
+              "initial_state_hash": "e3fdcfed9d614b7dfc8306cf4a64e5ec8943b945ab6096a407774108efeb304c",
+              "first_met_at_chunk_end": {},
+              "final": {
+                "goals": {
+                  "bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.34068,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 125,
+              "instruction": "Pick up the washer and put it in the tray.",
+              "steps": 298,
+              "success": true,
+              "score": 95.0965017003372,
+              "quality": 1.0,
+              "policy_s": 0.1434,
+              "action_sha256": "3ce54848926a567ad107e81459c3564df422762d75a553f11e04949fdf91cf8b",
+              "initial_state_hash": "c7dd5f54aa4d46b8fd6dad2a22f8e496a8b67fee6e926ca54ca4a2642015fd70",
+              "first_met_at_chunk_end": {
+                "washer": 298
+              },
+              "final": {
+                "goals": {
+                  "washer": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.0,
+                    "quality": 1.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 126,
+              "instruction": "Move the bolt to the tray.",
+              "steps": 1200,
+              "success": false,
+              "score": 4.147239846831529,
+              "quality": 0.0,
+              "policy_s": 0.0936,
+              "action_sha256": "69de022526178e9789643e6c703f679aef23e1297bb48d36b10e51b7fa4867d8",
+              "initial_state_hash": "2a19216457d2107014cce90f65dea452751d5afcd37331c27eadcee2799da4cd",
+              "first_met_at_chunk_end": {},
+              "final": {
+                "goals": {
+                  "bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00604,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 127,
+              "instruction": "Pick up the washer and put it in the tray.",
+              "steps": 1200,
+              "success": false,
+              "score": 4.103123004829303,
+              "quality": 0.0,
+              "policy_s": 0.144,
+              "action_sha256": "aa0124ff1d379fa5bc0325d5cd068eeacc11e48ec9e2d19a7f742952acd9a3a2",
+              "initial_state_hash": "6b3fe810d8c0871c5d0cb300b0e84dd9cf7d58991fed40d6b0e0539c2f4b9e1d",
+              "first_met_at_chunk_end": {},
+              "final": {
+                "goals": {
+                  "washer": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.01802,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 128,
+              "instruction": "Place the bolt in the tray.",
+              "steps": 1200,
+              "success": false,
+              "score": 3.4451691311504606,
+              "quality": 0.0,
+              "policy_s": 0.1625,
+              "action_sha256": "c76e6a47ba881fb8bc7235fac03066cb3aab61ba9c83190789b77d9f15be77a4",
+              "initial_state_hash": "091900c07d1835062c929ff3a237a9699a28de0edd3d0c1e23212e75894bc22b",
+              "first_met_at_chunk_end": {},
+              "final": {
+                "goals": {
+                  "bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.0367,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 129,
+              "instruction": "Drop the washer into the tray.",
+              "steps": 309,
+              "success": true,
+              "score": 94.57355662591507,
+              "quality": 1.0,
+              "policy_s": 0.139,
+              "action_sha256": "e8c1423fdefa4996c6670c8eceec2cd8e936f7351ea92d3662dc8491b99a49e5",
+              "initial_state_hash": "177e99cdeb9ced1e8713dd94f30cc3cfeae9eba37f14559b0c98feace6af04e9",
+              "first_met_at_chunk_end": {
+                "washer": 309
+              },
+              "final": {
+                "goals": {
+                  "washer": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.0,
+                    "quality": 1.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 130,
+              "instruction": "Pick up the bolt and put it in the tray.",
+              "steps": 201,
+              "success": true,
+              "score": 100.77766999316952,
+              "quality": 1.0,
+              "policy_s": 0.0733,
+              "action_sha256": "1c46622188ef9925b1652d4d47b95fc8e7fc70713a48db6322887056ec3fa648",
+              "initial_state_hash": "d1cb2e87417ee716abd9770b619a1c6491203cea040efc302c38c79874aeb93a",
+              "first_met_at_chunk_end": {
+                "bolt": 198
+              },
+              "final": {
+                "goals": {
+                  "bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.0,
+                    "quality": 1.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 131,
+              "instruction": "Carry the washer over to the tray.",
+              "steps": 303,
+              "success": true,
+              "score": 94.8564470702293,
+              "quality": 1.0,
+              "policy_s": 0.1323,
+              "action_sha256": "89a957390eb174a412768ae072afe64edf5fa45b21e719e789ae6fb3fd57fadb",
+              "initial_state_hash": "0c1c2e5ae8fc914630f8c2c25a22162313926058dc8c9d23e984f63bf0227049",
+              "first_met_at_chunk_end": {
+                "washer": 303
+              },
+              "final": {
+                "goals": {
+                  "washer": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.0,
+                    "quality": 1.0
+                  }
+                },
+                "violations": []
+              }
+            }
+          ]
+        },
+        "guarded": {
+          "sources": {
+            "challenger.py": "06003d31a1ea0ae7b65b5827895a231f38bb34a9636d80df232fb20748b456e4",
+            "fixture/__init__.py": "41cf7a68dd805a5d0db3494c2e295423545867ed5e346138b36383ac466bb6f1",
+            "fixture/bolt.py": "e908e8e6bcf4dc91ee1a78a1d11173a977d1cd99ea9f41236bb5f5d0f32f7d16",
+            "fixture/bolt_identity.py": "34b2b52483f5302865021c5dbe97a547c4766d6a7820811fe453d0856a4e6fcc",
+            "fixture/clearance.py": "787534493da8f79c83cbe3d72a5d769e4c2043019f284820a2a512957a29a059",
+            "fixture/guarded.py": "a7eda9b25628414a320aef5cd9b44a850f46ab65ca5d188fe8ce405c5f8a707a",
+            "fixture/nut.py": "d3d6053c9be143896aec933c7c9ba2c46be3ac7448964a1e3ff0bd070183b1b8",
+            "fixture/perception.py": "e060bb51e4e281da579aa97e0e9b3299e20beb2f8a77377195ba86cd775352ed",
+            "fixture/policy.py": "88754a0811dd8aacc7f8ce430f3240f6dbbab1662149f5071ace9ed165c903ea",
+            "hybrid/__init__.py": "89b2d99dc40d9a007ba2ddd06ba212ede9a7e49bc1dd688d11018a64c93353c6",
+            "hybrid/planner.py": "b16826da0072edaed1b394e218b6eaf3bbe6598bbcf1cfc1c7500f12105a3b07",
+            "hybrid/policy.py": "9d9beb176a15edd165b515104dd024acc4a728f73303cc8c2258305f937c4cdb",
+            "kinematics.py": "50556d2e72ec56760f7d5f016e6f9d17c334085c04c4a39fd534b6284d94ded5",
+            "parameters.py": "46bcd900fb9959da8637933469694ee8992967ef90dcc205c4219c8f27c9636d",
+            "scripts/make_example_weights.py": "4e45a043fb78e6bb1302d71a9a1c7b26cdc467b8d9a45a5abc85a00182d7623d",
+            "scripts/selftest.py": "e079a54c1a25707cb2e4fa2048993d96959e63f47fdc3393adc4ff280785a906",
+            "tray.py": "7478608f9b1b145a18e2a28e56072e0505fc06610db9dbfa3b9b2c7ebc28f00c",
+            "vision.py": "954b554113f5b4f4a5f153f0842f3e0ea68ccd171953a075c46ed45c2d9427f3",
+            "washer.py": "c1ab1c7b4383152690a62ca1d1fe1ea7e54a4565f230d8def3ccb0c53fa572da"
+          },
+          "raw_sha256": "c4e9e4fb840150cc1e56367013036610c6713a45d706f01d8b763b7a4486783a",
+          "episodes": [
+            {
+              "seed": 100,
+              "instruction": "Set the bolt down in the tray.",
+              "steps": 1200,
+              "success": false,
+              "score": 0.0,
+              "quality": 0.0,
+              "policy_s": 0.1543,
+              "action_sha256": "7560837b42d3b7f13294c12b6ce09443e3c05abc36525e395ed527b5ba783985",
+              "initial_state_hash": "179dd6ba403c9147f20af75def905a8f99d5909c756003ec186482250f63f462",
+              "first_met_at_chunk_end": {},
+              "final": {
+                "goals": {
+                  "bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.35173,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 101,
+              "instruction": "Set the washer down in the tray.",
+              "steps": 1200,
+              "success": false,
+              "score": 4.035644608248794,
+              "quality": 0.0,
+              "policy_s": 0.1365,
+              "action_sha256": "0720bd6b187e2edaa0a7573b4eb36a90ae55ac366b9f5a1925b02f0032472cb7",
+              "initial_state_hash": "2592286a4d5d395b6c96b85d303612ad022d5d754c7e73feef1533eff63e254e",
+              "first_met_at_chunk_end": {},
+              "final": {
+                "goals": {
+                  "washer": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.02289,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 102,
+              "instruction": "Drop the bolt into the tray.",
+              "steps": 1200,
+              "success": false,
+              "score": 0.0,
+              "quality": 0.0,
+              "policy_s": 0.0837,
+              "action_sha256": "d45c95baba924732b069c3b85edf37ee297e8129ccc0da25ac1333c67e58b486",
+              "initial_state_hash": "c72b9bfd5295b65fb8114a7a87597d24d805ae81c684d49899a4abe6312775d2",
+              "first_met_at_chunk_end": {},
+              "final": {
+                "goals": {
+                  "bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.64618,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 103,
+              "instruction": "Place the washer in the tray.",
+              "steps": 1200,
+              "success": false,
+              "score": 3.9458591621089667,
+              "quality": 0.0,
+              "policy_s": 0.14,
+              "action_sha256": "3e17165dfe3a3ce57dd2c9e9b976b81845f5da39b1629fc6633a1fb8078a94cb",
+              "initial_state_hash": "5aed6768b579b34c915bbc81605244e894a79ac8bf80456402c52c4e190d6d52",
+              "first_met_at_chunk_end": {},
+              "final": {
+                "goals": {
+                  "washer": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.03486,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 104,
+              "instruction": "Pick up the bolt and put it in the tray.",
+              "steps": 207,
+              "success": true,
+              "score": 100.35331732996556,
+              "quality": 1.0,
+              "policy_s": 0.0723,
+              "action_sha256": "6010ecba101c39876f268a0befde083cf798d86d4a9e88a8a6fd2c3e8df95279",
+              "initial_state_hash": "321392c05a4993f9387cb22c3a0a9e34163ee1486476ff3cf82b68feb03069ff",
+              "first_met_at_chunk_end": {
+                "bolt": 204
+              },
+              "final": {
+                "goals": {
+                  "bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.0,
+                    "quality": 1.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 105,
+              "instruction": "Place the washer in the tray.",
+              "steps": 1200,
+              "success": false,
+              "score": 3.7262494975698885,
+              "quality": 0.0,
+              "policy_s": 0.1263,
+              "action_sha256": "597b6fd5be1910f064c1e3f31a20aa9e348d5913023affd01289dee0c61e5605",
+              "initial_state_hash": "f0f4cca4b7c5efdf0c40e86d47b9d75173034cff5c25e6fade67306b85890dd4",
+              "first_met_at_chunk_end": {},
+              "final": {
+                "goals": {
+                  "washer": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.03997,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 106,
+              "instruction": "Drop the bolt into the tray.",
+              "steps": 1200,
+              "success": false,
+              "score": 1.0766544596890812,
+              "quality": 0.0,
+              "policy_s": 0.1198,
+              "action_sha256": "4ba80fd904148cba5fecb95f58b43ba6bc05a9e5e6155cca4cdfb25b689ea3ac",
+              "initial_state_hash": "627419e0a4e7815454ae9d34944a5ec10ef3cce89420be650a709c137be539d7",
+              "first_met_at_chunk_end": {},
+              "final": {
+                "goals": {
+                  "bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.31327,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 107,
+              "instruction": "Carry the washer over to the tray.",
+              "steps": 1200,
+              "success": false,
+              "score": 3.9861586008235825,
+              "quality": 0.0,
+              "policy_s": 0.1409,
+              "action_sha256": "7fda7ae25447bce70e42a731bf833d6f68ec0df3713dada641a3efdc4819dda4",
+              "initial_state_hash": "8539c0358bcc5630a9c58c9bdceec484b98713294cb9f1928f0c904c1d218b2d",
+              "first_met_at_chunk_end": {},
+              "final": {
+                "goals": {
+                  "washer": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.02372,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 108,
+              "instruction": "Move the bolt to the tray.",
+              "steps": 1200,
+              "success": false,
+              "score": 0.25619200193870184,
+              "quality": 0.0,
+              "policy_s": 0.0903,
+              "action_sha256": "18318cb53b716c7204acc345c7bc9d345e953af0fff0676f2c2a73abbdeba95e",
+              "initial_state_hash": "ef25ca67789cdbaa7fde077593a7030ba04b9aaa091cbd243d366a49385a1a15",
+              "first_met_at_chunk_end": {},
+              "final": {
+                "goals": {
+                  "bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.34059,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 109,
+              "instruction": "Place the washer in the tray.",
+              "steps": 297,
+              "success": true,
+              "score": 95.14499569695116,
+              "quality": 1.0,
+              "policy_s": 0.1338,
+              "action_sha256": "8619257c8b8be8dc4e239ec49f0149c786b5bf6b551cd47d56e508665fca56ac",
+              "initial_state_hash": "8895f559d37278165d1f3dd513f7bcc6c07f0fda882b58aeee78dee4fb5e3489",
+              "first_met_at_chunk_end": {
+                "washer": 297
+              },
+              "final": {
+                "goals": {
+                  "washer": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.0,
+                    "quality": 1.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 110,
+              "instruction": "Place the bolt in the tray.",
+              "steps": 248,
+              "success": true,
+              "score": 97.74622380109005,
+              "quality": 1.0,
+              "policy_s": 0.1605,
+              "action_sha256": "21a5b4919c84d2984731412f790a7203721078700f95349c3b3e0508c5a1a210",
+              "initial_state_hash": "ac080e9c60ba82245f4c35f8ff23007270691bac153ec81ca89a24d937ebc9b6",
+              "first_met_at_chunk_end": {
+                "bolt": 246
+              },
+              "final": {
+                "goals": {
+                  "bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.0,
+                    "quality": 1.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 111,
+              "instruction": "Pick up the washer and put it in the tray.",
+              "steps": 309,
+              "success": true,
+              "score": 94.57355662591507,
+              "quality": 1.0,
+              "policy_s": 0.1273,
+              "action_sha256": "8afd3c6c742ca46d3c4262393c0380591840d8b2726f922fb82ef32ef3a708e1",
+              "initial_state_hash": "ed74ca6d37e680c776373a2f3d0609847639b240baed54191973a970077792bf",
+              "first_met_at_chunk_end": {
+                "washer": 309
+              },
+              "final": {
+                "goals": {
+                  "washer": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.0,
+                    "quality": 1.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 112,
+              "instruction": "Move the bolt to the tray.",
+              "steps": 343,
+              "success": true,
+              "score": 93.06753924323068,
+              "quality": 1.0,
+              "policy_s": 0.1792,
+              "action_sha256": "706fb8bc7c1e154e91af112c87000a8930cb7bc83a57fc74e657e3aad3fcd77c",
+              "initial_state_hash": "a43d609b56bff0c6ec1f14033bc7532a340d81e53ff393c76933bc15d89cec85",
+              "first_met_at_chunk_end": {
+                "bolt": 336
+              },
+              "final": {
+                "goals": {
+                  "bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.03632,
+                    "quality": 1.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 113,
+              "instruction": "Pick up the washer and put it in the tray.",
+              "steps": 298,
+              "success": true,
+              "score": 95.0965017003372,
+              "quality": 1.0,
+              "policy_s": 0.1344,
+              "action_sha256": "12142ba37e17c8436eb7add18f1371152384d444cde1f6ccd7e7a5ec58df8bfc",
+              "initial_state_hash": "7e192f6abded91be16c068a20f747e093be0dda87470cf1226bb464428f7b9f6",
+              "first_met_at_chunk_end": {
+                "washer": 294
+              },
+              "final": {
+                "goals": {
+                  "washer": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.01936,
+                    "quality": 1.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 114,
+              "instruction": "Carry the bolt over to the tray.",
+              "steps": 1200,
+              "success": false,
+              "score": 0.0,
+              "quality": 0.0,
+              "policy_s": 0.2266,
+              "action_sha256": "632338ffac1348e68adb2e1483dc71204c7c90942349608b35e0c8f0fe962759",
+              "initial_state_hash": "790142c1b1d2ca77adcd7b112174b1a5c8af45fe54ae1cea5efedcc2ae3ac73e",
+              "first_met_at_chunk_end": {},
+              "final": {
+                "goals": {
+                  "bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.22902,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 115,
+              "instruction": "Pick up the washer and place it in the tray.",
+              "steps": 1200,
+              "success": false,
+              "score": 3.7543213808650533,
+              "quality": 0.0,
+              "policy_s": 0.1234,
+              "action_sha256": "5ac79c896ddbfa71a471ac9854eaf6ab5643cd2c6f9e0344cca65b60051f231a",
+              "initial_state_hash": "890637e91bcf49d7c0029d540ea599fdfcf21dc61dd2e2acd6d1d0a828353ccc",
+              "first_met_at_chunk_end": {},
+              "final": {
+                "goals": {
+                  "washer": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.0441,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 116,
+              "instruction": "Set the bolt down in the tray.",
+              "steps": 1200,
+              "success": false,
+              "score": 0.0,
+              "quality": 0.0,
+              "policy_s": 0.1887,
+              "action_sha256": "a107b61a0d5ac9396418f4e09d6c06847e798d7fba5bf5c823092419441827ee",
+              "initial_state_hash": "1f606331f7022459569de6ed4d397a6c8cdfba6a459a4f2103e684e5ad4d23f3",
+              "first_met_at_chunk_end": {},
+              "final": {
+                "goals": {
+                  "bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.19704,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 117,
+              "instruction": "Carry the washer over to the tray.",
+              "steps": 299,
+              "success": true,
+              "score": 95.04817016297775,
+              "quality": 1.0,
+              "policy_s": 0.1277,
+              "action_sha256": "f7d81ab5cf6447968345178778baaf77163bf7289c2752e93cd1bd1f8a077da7",
+              "initial_state_hash": "06a0abc91fc05dabe8c1b5845a72f18430cfb5290a75aa49b04ecea6b8ec4f88",
+              "first_met_at_chunk_end": {
+                "washer": 299
+              },
+              "final": {
+                "goals": {
+                  "washer": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.0,
+                    "quality": 1.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 118,
+              "instruction": "Pick up the bolt and put it in the tray.",
+              "steps": 210,
+              "success": true,
+              "score": 100.14573172829759,
+              "quality": 1.0,
+              "policy_s": 0.0689,
+              "action_sha256": "4337c46cc74f0352216ec81c27f7caef3fbb443ddf1dd31eb3332f612bba7890",
+              "initial_state_hash": "9249cecfe3c33f9b7559e86561164a0d2353ee19672385f12b0ac7c8676c20d4",
+              "first_met_at_chunk_end": {
+                "bolt": 192
+              },
+              "final": {
+                "goals": {
+                  "bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.0,
+                    "quality": 1.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 119,
+              "instruction": "Carry the washer over to the tray.",
+              "steps": 1200,
+              "success": false,
+              "score": 3.851569229859831,
+              "quality": 0.0,
+              "policy_s": 0.1335,
+              "action_sha256": "5cd4c794c16552d83b848457324b5ccd160e3593c981c139363db7c20f342b1d",
+              "initial_state_hash": "a299bb4372ad120eb2c56b033b518391b88512f78d75871fd9a953be554222ef",
+              "first_met_at_chunk_end": {},
+              "final": {
+                "goals": {
+                  "washer": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.03449,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 120,
+              "instruction": "Carry the bolt over to the tray.",
+              "steps": 1200,
+              "success": false,
+              "score": 3.254269720992019,
+              "quality": 0.0,
+              "policy_s": 0.0891,
+              "action_sha256": "8f537e35ac06634f68a379052246e0472a57996dcc330addc618265c47cd998d",
+              "initial_state_hash": "8eacdc8ad98817fb345d75b20fc5c01639511ad0d8e23ebe977be8c0293e4dfc",
+              "first_met_at_chunk_end": {},
+              "final": {
+                "goals": {
+                  "bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.11001,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 121,
+              "instruction": "Pick up the washer and put it in the tray.",
+              "steps": 204,
+              "success": true,
+              "score": 100.56393348524385,
+              "quality": 1.0,
+              "policy_s": 0.1455,
+              "action_sha256": "8152146f440976f8685c2562e713f0aa025642cb289cdbb9b3c9ee1455e2e037",
+              "initial_state_hash": "17e2ab3a4dec46facf38bd6cee6ef8ef312df4d2530f6d1088b70706568d9ce8",
+              "first_met_at_chunk_end": {
+                "washer": 204
+              },
+              "final": {
+                "goals": {
+                  "washer": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.01906,
+                    "quality": 1.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 122,
+              "instruction": "Pick up the bolt and put it in the tray.",
+              "steps": 1200,
+              "success": false,
+              "score": 0.38437252157454654,
+              "quality": 0.0,
+              "policy_s": 0.0944,
+              "action_sha256": "ed6346582b9f74f5db7fe5598aac3940076f5152bf94e32305a8b6cc800ce3fe",
+              "initial_state_hash": "6012c0abf778d14e47419d273233836a9ca669e3fa372f67fcbe8b8db41cb165",
+              "first_met_at_chunk_end": {},
+              "final": {
+                "goals": {
+                  "bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.38571,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 123,
+              "instruction": "Put the washer in the tray.",
+              "steps": 1200,
+              "success": false,
+              "score": 4.031684456407655,
+              "quality": 0.0,
+              "policy_s": 0.1388,
+              "action_sha256": "d67f7a4004614c5395edc043cca48174ab89b6aec0903737a305e1e59dd85ff9",
+              "initial_state_hash": "aa3d3a3d0bb5ff2be4bbf91d24ab545ae2a7f707fd93ecb27f1c80b6ac49d42b",
+              "first_met_at_chunk_end": {},
+              "final": {
+                "goals": {
+                  "washer": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.02398,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 124,
+              "instruction": "Pick up the bolt and place it in the tray.",
+              "steps": 1200,
+              "success": false,
+              "score": 0.0,
+              "quality": 0.0,
+              "policy_s": 0.1267,
+              "action_sha256": "9c3e54bb67cf43ad9343ac95edeacb04dd283f74f5c383b4ca8b87a6c6c40ef3",
+              "initial_state_hash": "e3fdcfed9d614b7dfc8306cf4a64e5ec8943b945ab6096a407774108efeb304c",
+              "first_met_at_chunk_end": {},
+              "final": {
+                "goals": {
+                  "bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.34068,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 125,
+              "instruction": "Pick up the washer and put it in the tray.",
+              "steps": 298,
+              "success": true,
+              "score": 95.0965017003372,
+              "quality": 1.0,
+              "policy_s": 0.1415,
+              "action_sha256": "3ce54848926a567ad107e81459c3564df422762d75a553f11e04949fdf91cf8b",
+              "initial_state_hash": "c7dd5f54aa4d46b8fd6dad2a22f8e496a8b67fee6e926ca54ca4a2642015fd70",
+              "first_met_at_chunk_end": {
+                "washer": 298
+              },
+              "final": {
+                "goals": {
+                  "washer": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.0,
+                    "quality": 1.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 126,
+              "instruction": "Move the bolt to the tray.",
+              "steps": 1200,
+              "success": false,
+              "score": 4.147239846831529,
+              "quality": 0.0,
+              "policy_s": 0.098,
+              "action_sha256": "69de022526178e9789643e6c703f679aef23e1297bb48d36b10e51b7fa4867d8",
+              "initial_state_hash": "2a19216457d2107014cce90f65dea452751d5afcd37331c27eadcee2799da4cd",
+              "first_met_at_chunk_end": {},
+              "final": {
+                "goals": {
+                  "bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00604,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 127,
+              "instruction": "Pick up the washer and put it in the tray.",
+              "steps": 1200,
+              "success": false,
+              "score": 4.103123004829303,
+              "quality": 0.0,
+              "policy_s": 0.1452,
+              "action_sha256": "aa0124ff1d379fa5bc0325d5cd068eeacc11e48ec9e2d19a7f742952acd9a3a2",
+              "initial_state_hash": "6b3fe810d8c0871c5d0cb300b0e84dd9cf7d58991fed40d6b0e0539c2f4b9e1d",
+              "first_met_at_chunk_end": {},
+              "final": {
+                "goals": {
+                  "washer": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.01802,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 128,
+              "instruction": "Place the bolt in the tray.",
+              "steps": 1200,
+              "success": false,
+              "score": 3.4451691311504606,
+              "quality": 0.0,
+              "policy_s": 0.1592,
+              "action_sha256": "c76e6a47ba881fb8bc7235fac03066cb3aab61ba9c83190789b77d9f15be77a4",
+              "initial_state_hash": "091900c07d1835062c929ff3a237a9699a28de0edd3d0c1e23212e75894bc22b",
+              "first_met_at_chunk_end": {},
+              "final": {
+                "goals": {
+                  "bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.0367,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 129,
+              "instruction": "Drop the washer into the tray.",
+              "steps": 309,
+              "success": true,
+              "score": 94.57355662591507,
+              "quality": 1.0,
+              "policy_s": 0.1916,
+              "action_sha256": "e8c1423fdefa4996c6670c8eceec2cd8e936f7351ea92d3662dc8491b99a49e5",
+              "initial_state_hash": "177e99cdeb9ced1e8713dd94f30cc3cfeae9eba37f14559b0c98feace6af04e9",
+              "first_met_at_chunk_end": {
+                "washer": 309
+              },
+              "final": {
+                "goals": {
+                  "washer": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.0,
+                    "quality": 1.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 130,
+              "instruction": "Pick up the bolt and put it in the tray.",
+              "steps": 201,
+              "success": true,
+              "score": 100.77766999316952,
+              "quality": 1.0,
+              "policy_s": 0.0702,
+              "action_sha256": "1c46622188ef9925b1652d4d47b95fc8e7fc70713a48db6322887056ec3fa648",
+              "initial_state_hash": "d1cb2e87417ee716abd9770b619a1c6491203cea040efc302c38c79874aeb93a",
+              "first_met_at_chunk_end": {
+                "bolt": 198
+              },
+              "final": {
+                "goals": {
+                  "bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.0,
+                    "quality": 1.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 131,
+              "instruction": "Carry the washer over to the tray.",
+              "steps": 303,
+              "success": true,
+              "score": 94.8564470702293,
+              "quality": 1.0,
+              "policy_s": 0.1373,
+              "action_sha256": "89a957390eb174a412768ae072afe64edf5fa45b21e719e789ae6fb3fd57fadb",
+              "initial_state_hash": "0c1c2e5ae8fc914630f8c2c25a22162313926058dc8c9d23e984f63bf0227049",
+              "first_met_at_chunk_end": {
+                "washer": 303
+              },
+              "final": {
+                "goals": {
+                  "washer": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.0,
+                    "quality": 1.0
+                  }
+                },
+                "violations": []
+              }
+            }
+          ]
+        }
+      }
+    },
+    "bolt_and_nut_to_fixture": {
+      "summary": {
+        "frozen": {
+          "score": 55.11140659424975,
+          "complete": 22,
+          "episodes": 32
+        },
+        "guarded": {
+          "score": 57.661953013430924,
+          "complete": 23,
+          "episodes": 32
+        }
+      },
+      "identical_action_sequences": 27,
+      "variants": {
+        "frozen": {
+          "sources": {
+            "challenger.py": "06003d31a1ea0ae7b65b5827895a231f38bb34a9636d80df232fb20748b456e4",
+            "fixture/__init__.py": "41cf7a68dd805a5d0db3494c2e295423545867ed5e346138b36383ac466bb6f1",
+            "fixture/bolt.py": "e908e8e6bcf4dc91ee1a78a1d11173a977d1cd99ea9f41236bb5f5d0f32f7d16",
+            "fixture/nut.py": "d3d6053c9be143896aec933c7c9ba2c46be3ac7448964a1e3ff0bd070183b1b8",
+            "fixture/perception.py": "e060bb51e4e281da579aa97e0e9b3299e20beb2f8a77377195ba86cd775352ed",
+            "fixture/policy.py": "88754a0811dd8aacc7f8ce430f3240f6dbbab1662149f5071ace9ed165c903ea",
+            "hybrid/__init__.py": "89b2d99dc40d9a007ba2ddd06ba212ede9a7e49bc1dd688d11018a64c93353c6",
+            "hybrid/planner.py": "b16826da0072edaed1b394e218b6eaf3bbe6598bbcf1cfc1c7500f12105a3b07",
+            "hybrid/policy.py": "9d9beb176a15edd165b515104dd024acc4a728f73303cc8c2258305f937c4cdb",
+            "kinematics.py": "50556d2e72ec56760f7d5f016e6f9d17c334085c04c4a39fd534b6284d94ded5",
+            "parameters.py": "46bcd900fb9959da8637933469694ee8992967ef90dcc205c4219c8f27c9636d",
+            "scripts/make_example_weights.py": "4e45a043fb78e6bb1302d71a9a1c7b26cdc467b8d9a45a5abc85a00182d7623d",
+            "scripts/selftest.py": "e079a54c1a25707cb2e4fa2048993d96959e63f47fdc3393adc4ff280785a906",
+            "tray.py": "7478608f9b1b145a18e2a28e56072e0505fc06610db9dbfa3b9b2c7ebc28f00c",
+            "vision.py": "954b554113f5b4f4a5f153f0842f3e0ea68ccd171953a075c46ed45c2d9427f3",
+            "washer.py": "c1ab1c7b4383152690a62ca1d1fe1ea7e54a4565f230d8def3ccb0c53fa572da"
+          },
+          "raw_sha256": "56d9a186c3b076f789bf6cc3213dd8b98d715bfa3daef1ff810bfc68c21ac4b6",
+          "episodes": [
+            {
+              "seed": 100,
+              "instruction": "Put the smaller bolt in the hole that matches its size and the nut in the hex pocket that matches its size.",
+              "steps": 1200,
+              "success": false,
+              "score": 7.5,
+              "quality": 0.0,
+              "policy_s": 0.4929,
+              "action_sha256": "921187028e2a3af6154c05f08a2e2d660b0f0f0ce71f7cd300068a828f4d4760",
+              "initial_state_hash": "31407fc07d30cfd4ff66551eadc9cd7d967fdec85ac8a29c6c769b067bfd8d10",
+              "first_met_at_chunk_end": {
+                "nut": 916
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.24736,
+                    "quality": 0.0
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00137,
+                    "quality": 0.8124
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 101,
+              "instruction": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+              "steps": 674,
+              "success": true,
+              "score": 75.69952448565707,
+              "quality": 0.42782352337034546,
+              "policy_s": 0.316,
+              "action_sha256": "cee089905c9184b1431e99c3dc2a95966f055a3fff4f8e30ab69c2171e9089a1",
+              "initial_state_hash": "8d1e78692d9a81fa4b5899b466cb7f25a29455d1e7930ae91f42dc185c9db769",
+              "first_met_at_chunk_end": {
+                "small_bolt": 360,
+                "nut": 674
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00045,
+                    "quality": 0.9537
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00238,
+                    "quality": 0.4283
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 102,
+              "instruction": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+              "steps": 1012,
+              "success": true,
+              "score": 76.84479411994297,
+              "quality": 0.9177478707708283,
+              "policy_s": 0.3038,
+              "action_sha256": "0b18e1c1d99116b8b6036910944b7de394785ea42d59f1ff3204d03d17f12e0f",
+              "initial_state_hash": "dd755c84500e616d79ace929d39eb6b90b2ce3693ff127f358e5d71fd98cb3b5",
+              "first_met_at_chunk_end": {
+                "small_bolt": 690,
+                "nut": 1012
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.0002,
+                    "quality": 1.0
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00106,
+                    "quality": 0.9315
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 103,
+              "instruction": "Insert the smaller bolt into its hole and seat the nut in its hex pocket.",
+              "steps": 860,
+              "success": true,
+              "score": 77.19098566040091,
+              "quality": 0.7333057482713357,
+              "policy_s": 0.4459,
+              "action_sha256": "13257cc78bde6ce8ebdc8a1c42640448ba894a64da4debb93c3e4db3692b2a7b",
+              "initial_state_hash": "1d39438b4035df36410ec71d9c0a64bde259c016db4b197a5b88eeee4aaafc13",
+              "first_met_at_chunk_end": {
+                "small_bolt": 426,
+                "nut": 860
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00027,
+                    "quality": 1.0
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00157,
+                    "quality": 0.7341
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 104,
+              "instruction": "Put the smaller of the two bolts in its matching hole, then the nut in its matching hex pocket.",
+              "steps": 708,
+              "success": true,
+              "score": 75.48225518831367,
+              "quality": 0.43468110287202905,
+              "policy_s": 0.2709,
+              "action_sha256": "98b0285946f11a54abb473bea252eff2a836adb912766ed1a6b7e38faea2c093",
+              "initial_state_hash": "fc6e0016f62aeb1daf045dfd7275032f4e893850d5039b053ff4568a4ceb3161",
+              "first_met_at_chunk_end": {
+                "small_bolt": 402,
+                "nut": 708
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00078,
+                    "quality": 0.682
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00235,
+                    "quality": 0.4379
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 105,
+              "instruction": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+              "steps": 1200,
+              "success": false,
+              "score": 8.989397026319413,
+              "quality": 0.0,
+              "policy_s": 0.4294,
+              "action_sha256": "75ed9e257b5e13136fa9852af946e16f23585e82eecb4b7cfff6b889595c53c3",
+              "initial_state_hash": "376b3e6ed88dc0a807942e61d584c1c08a4bcf7efdec6ded2e7b21a44001b790",
+              "first_met_at_chunk_end": {
+                "nut": 1004
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.04953,
+                    "quality": 0.0
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00205,
+                    "quality": 0.5534
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 106,
+              "instruction": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+              "steps": 700,
+              "success": true,
+              "score": 75.7939664652092,
+              "quality": 0.4535012598524193,
+              "policy_s": 0.2827,
+              "action_sha256": "1feab0febd1797d184f570c358f9a48e4993957810a6369bd08713163011e456",
+              "initial_state_hash": "934a9dbff69ed8813c729df6bccd49be531f75ca8e7b7ff24df287cf2affcd09",
+              "first_met_at_chunk_end": {
+                "small_bolt": 402,
+                "nut": 700
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00105,
+                    "quality": 0.4538
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00111,
+                    "quality": 0.9099
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 107,
+              "instruction": "Put the smaller of the two bolts in its matching hole, then the nut in its matching hex pocket.",
+              "steps": 1200,
+              "success": false,
+              "score": 0.0,
+              "quality": 0.0,
+              "policy_s": 0.4757,
+              "action_sha256": "613ac543c78c0c9c6551e06eb0f3a1a7ed690b79f9db4d39cc77339d2e49ae42",
+              "initial_state_hash": "cef3457a91e0b6bf5ae22d5be3c06e6b90ce864875368ddc67091e6bfee92872",
+              "first_met_at_chunk_end": {
+                "nut": 1116
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": "hex_m36",
+                    "distance_m": 0.05753,
+                    "quality": 0.0
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00219,
+                    "quality": 0.4989
+                  }
+                },
+                "violations": [
+                  "decoy large_bolt in bore_m16"
+                ]
+              }
+            },
+            {
+              "seed": 108,
+              "instruction": "Insert the smaller bolt into its hole and seat the nut in its hex pocket.",
+              "steps": 846,
+              "success": true,
+              "score": 75.58816747035029,
+              "quality": 0.556421443209531,
+              "policy_s": 0.3256,
+              "action_sha256": "2cc473da530efe500889c34f97e3d5a545859dea8e1c83fd8c27aa53b629e01c",
+              "initial_state_hash": "254ae5b01e6af8f06711056f58d974437891df6842e4282c9adfc841d53245eb",
+              "first_met_at_chunk_end": {
+                "small_bolt": 396,
+                "nut": 846
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00054,
+                    "quality": 0.8944
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00198,
+                    "quality": 0.579
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 109,
+              "instruction": "Put the smaller of the two bolts in its matching hole, then the nut in its matching hex pocket.",
+              "steps": 1200,
+              "success": false,
+              "score": 9.396864669756704,
+              "quality": 0.0,
+              "policy_s": 0.2166,
+              "action_sha256": "2a97e8e5d49d788bc848ef1b00ef0193696902b9f6dbeae664bc1292e8136759",
+              "initial_state_hash": "8c5711b08186937aabe4e9aaa745473987502422495b3ecf909c07f23d622930",
+              "first_met_at_chunk_end": {
+                "nut": 676
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.04953,
+                    "quality": 0.0
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.0006,
+                    "quality": 1.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 110,
+              "instruction": "Place the nut in the hex pocket that matches its size and the smaller bolt in the hole that matches its size.",
+              "steps": 667,
+              "success": true,
+              "score": 76.3094534491165,
+              "quality": 0.4683119620592135,
+              "policy_s": 0.296,
+              "action_sha256": "68f1a975601537876967d20c264ad08ef5ed3d7c539ccfbf09ad1a8a3a7576f3",
+              "initial_state_hash": "dbe248cf176edebb05f44fee217233ec603ec93be9885899923f24407cde2902",
+              "first_met_at_chunk_end": {
+                "nut": 224,
+                "small_bolt": 664
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00088,
+                    "quality": 0.588
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00227,
+                    "quality": 0.4683
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 111,
+              "instruction": "Seat the nut in its hex pocket and the smaller bolt in its hole.",
+              "steps": 1200,
+              "success": false,
+              "score": 9.441355482460853,
+              "quality": 0.0,
+              "policy_s": 0.2743,
+              "action_sha256": "ec9b4d41099c8294ee689454cc2322687aad2bb5110b403fa3aa8b5a223cc89d",
+              "initial_state_hash": "5cc573ab72dc168f6928d878134e60fe1c246297eedfdfcc7ba82de997de6f86",
+              "first_met_at_chunk_end": {
+                "nut": 408
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.04955,
+                    "quality": 0.0
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.0014,
+                    "quality": 0.7995
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 112,
+              "instruction": "Insert the smaller bolt into its hole and seat the nut in its hex pocket.",
+              "steps": 1120,
+              "success": true,
+              "score": 74.41843152840113,
+              "quality": 0.7369755834930986,
+              "policy_s": 0.4181,
+              "action_sha256": "15819998b85218e29f29a64c3abd0897a627066ead3db01b57b0e9b6e921954a",
+              "initial_state_hash": "887c965542cbe8407f0e00067403ee1213000e761b4209dc37fdab1dc654ff0d",
+              "first_met_at_chunk_end": {
+                "small_bolt": 678,
+                "nut": 1120
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00071,
+                    "quality": 0.7371
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00129,
+                    "quality": 0.8436
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 113,
+              "instruction": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+              "steps": 708,
+              "success": true,
+              "score": 78.76122057226138,
+              "quality": 0.6946661346545453,
+              "policy_s": 0.3515,
+              "action_sha256": "2248d98c818802b25a7224cce9daf98b1cafee662be56790a67d079466d743d5",
+              "initial_state_hash": "4931844901b3a918381d2f2d6811ae9126d944a7fae58e267dcd3de854c68c22",
+              "first_met_at_chunk_end": {
+                "small_bolt": 402,
+                "nut": 708
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00049,
+                    "quality": 0.9291
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00166,
+                    "quality": 0.6992
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 114,
+              "instruction": "Seat the nut in its hex pocket and the smaller bolt in its hole.",
+              "steps": 1200,
+              "success": false,
+              "score": 9.582392378618472,
+              "quality": 0.0,
+              "policy_s": 0.2394,
+              "action_sha256": "9c8c518f56e59ce5215f368833880ae4dc388ff6e55056fc5f08e2ab09d57f12",
+              "initial_state_hash": "8b5cd07c4999803ac1f97f13de32e60095f8ca5e33b27b13dec21a7825fd2dec",
+              "first_met_at_chunk_end": {
+                "nut": 224,
+                "small_bolt": 970
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00011,
+                    "quality": 1.0
+                  },
+                  "nut": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00608,
+                    "quality": 0.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 115,
+              "instruction": "Insert the smaller bolt into its hole and seat the nut in its hex pocket.",
+              "steps": 666,
+              "success": true,
+              "score": 77.22670165887965,
+              "quality": 0.5355332528184484,
+              "policy_s": 0.2867,
+              "action_sha256": "759d3edf47588bda07edf28d976d412c5f425b0dc7d485838a37cb177737a476",
+              "initial_state_hash": "25f3b60be7ed607273c4d370bf8c0affe3c28dfe6a180e9294a2fa8c749d630a",
+              "first_met_at_chunk_end": {
+                "small_bolt": 360,
+                "nut": 666
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00095,
+                    "quality": 0.5357
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00115,
+                    "quality": 0.8959
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 116,
+              "instruction": "Place the nut in the hex pocket that matches its size and the smaller bolt in the hole that matches its size.",
+              "steps": 801,
+              "success": true,
+              "score": 77.32777437563517,
+              "quality": 0.6765180240803711,
+              "policy_s": 0.275,
+              "action_sha256": "c77426b6bd81be461fcbf697b32f0456504e7a31a52b19c09cae075b4dcd5a9f",
+              "initial_state_hash": "7be8a0f750f7c0fb1e996b1d1705cdca5deaaae2e63cb711ba32ee25571f82b4",
+              "first_met_at_chunk_end": {
+                "nut": 400,
+                "small_bolt": 798
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00057,
+                    "quality": 0.85
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00172,
+                    "quality": 0.6768
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 117,
+              "instruction": "Insert the bolt nearer the tray into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+              "steps": 1200,
+              "success": false,
+              "score": 0.0,
+              "quality": 0.0,
+              "policy_s": 0.6178,
+              "action_sha256": "ad3ff5495dca6ff5bed71b335517a846f1e2df9f87d289848168566acc93dac8",
+              "initial_state_hash": "250387239ddb6b25869c796c9888e5ea2902e53c8607316f164bff002c30227e",
+              "first_met_at_chunk_end": {
+                "nut": 1132
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.22689,
+                    "quality": 0.0
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.0017,
+                    "quality": 0.6844
+                  }
+                },
+                "violations": [
+                  "decoy large_bolt in bore_m16"
+                ]
+              }
+            },
+            {
+              "seed": 118,
+              "instruction": "Put the smaller of the two bolts in its matching hole, then the nut in its matching hex pocket.",
+              "steps": 708,
+              "success": true,
+              "score": 82.61213140412883,
+              "quality": 1.0,
+              "policy_s": 0.3249,
+              "action_sha256": "31af22bd3498ff374787d4d8a88915ff8218884248003944ab38f56ced78221e",
+              "initial_state_hash": "822780f34ed3452bc78d975c74f4fffe8d37581bd17f657163307eacb04013f6",
+              "first_met_at_chunk_end": {
+                "small_bolt": 402,
+                "nut": 708
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00031,
+                    "quality": 1.0
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00067,
+                    "quality": 1.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 119,
+              "instruction": "Insert the smaller bolt into its hole and seat the nut in its hex pocket.",
+              "steps": 1020,
+              "success": true,
+              "score": 77.13886468730945,
+              "quality": 0.9719812682707943,
+              "policy_s": 0.2974,
+              "action_sha256": "79353a73f7ab0822c8294d520e6661a082e0e595ca99bb40e0477339448dbad9",
+              "initial_state_hash": "f3262ff8bda900f54970b2666f7d07c2a8fa397fd847d1dea0699f571276e46d",
+              "first_met_at_chunk_end": {
+                "small_bolt": 714,
+                "nut": 1020
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00038,
+                    "quality": 1.0
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00095,
+                    "quality": 0.9723
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 120,
+              "instruction": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+              "steps": 852,
+              "success": true,
+              "score": 79.56059574423051,
+              "quality": 0.9617250289883623,
+              "policy_s": 0.3468,
+              "action_sha256": "3131499add0fad2e748f5dc43798e75b169ba8a8ec657b1a4b0e4f5c18b3187b",
+              "initial_state_hash": "ca1a34c64535000bec1c89ad26830c91928401e629c2af47f34d35c83065b868",
+              "first_met_at_chunk_end": {
+                "small_bolt": 402,
+                "nut": 852
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00024,
+                    "quality": 1.0
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00097,
+                    "quality": 0.9647
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 121,
+              "instruction": "Put the smaller bolt in the hole that matches its size and the nut in the hex pocket that matches its size.",
+              "steps": 648,
+              "success": true,
+              "score": 79.67733117116943,
+              "quality": 0.6967278137718473,
+              "policy_s": 0.2621,
+              "action_sha256": "4afda77984ed22370fce548ed1dc7d8d5086cd7163616ecccbf427ee24b577b3",
+              "initial_state_hash": "d1b2063c776c30c2d424626628f7d0932280f7e723f2e41a7ec307abc5792c89",
+              "first_met_at_chunk_end": {
+                "small_bolt": 342,
+                "nut": 648
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.0006,
+                    "quality": 0.8329
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00166,
+                    "quality": 0.7016
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 122,
+              "instruction": "Insert the bolt nearer the tray into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+              "steps": 716,
+              "success": true,
+              "score": 75.80753334317151,
+              "quality": 0.4664674501119874,
+              "policy_s": 0.2837,
+              "action_sha256": "37bd83e1495139cf7d50e5ca4a37ad55cd4cfa734d29f8b36a50ad0deeedd536",
+              "initial_state_hash": "57cda6034ea413a835db07a2eed5dca48f4564c44b237ee2666e71c7a00e1b20",
+              "first_met_at_chunk_end": {
+                "small_bolt": 402,
+                "nut": 716
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00044,
+                    "quality": 0.9781
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00225,
+                    "quality": 0.4754
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 123,
+              "instruction": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+              "steps": 722,
+              "success": true,
+              "score": 82.3296366360871,
+              "quality": 1.0,
+              "policy_s": 0.3071,
+              "action_sha256": "3ecd7ebbc539f70c08bb9d3576e09351b6e66e0dad69a5c4b78e9ff64920dbb0",
+              "initial_state_hash": "a1ad41bc3f2df2919c81c43215038d2a7a1d155d8bb6816b1dfef406426d4412",
+              "first_met_at_chunk_end": {
+                "small_bolt": 408,
+                "nut": 722
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00036,
+                    "quality": 1.0
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00058,
+                    "quality": 1.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 124,
+              "instruction": "Put the smaller bolt in the hole that matches its size and the nut in the hex pocket that matches its size.",
+              "steps": 1136,
+              "success": true,
+              "score": 73.2770754335067,
+              "quality": 0.5659188946018046,
+              "policy_s": 0.3491,
+              "action_sha256": "738c195ace64ae7822655834dee23f5b5e25c11e3db3ed232ffddffc673b0006",
+              "initial_state_hash": "2f4271ceace808676d14cf5169e5b730e6e44fedcd1338c0318025fac652e548",
+              "first_met_at_chunk_end": {
+                "small_bolt": 702,
+                "nut": 1136
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.0002,
+                    "quality": 1.0
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00201,
+                    "quality": 0.5682
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 125,
+              "instruction": "Seat the nut in its hex pocket and the smaller bolt in its hole.",
+              "steps": 689,
+              "success": true,
+              "score": 74.24536111028063,
+              "quality": 0.3264510979934994,
+              "policy_s": 0.2956,
+              "action_sha256": "a0070b8bf75160eada7192b485475990350a4f1fc00b8e972ae2eca4741dfe11",
+              "initial_state_hash": "98ff4217a5173bb9d2fee31069f41d8368dfdfb04d1d1d47cb1181b28023f394",
+              "first_met_at_chunk_end": {
+                "nut": 240,
+                "small_bolt": 686
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00104,
+                    "quality": 0.4673
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00171,
+                    "quality": 0.6803
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 126,
+              "instruction": "Insert the shorter bolt into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+              "steps": 714,
+              "success": true,
+              "score": 80.59938198133541,
+              "quality": 0.8486033541272565,
+              "policy_s": 0.2779,
+              "action_sha256": "9f9a3d1a7749b4a05e494119877ccea2abde9e8dcc8cb70443c5a15f778576f3",
+              "initial_state_hash": "df0fd8708fb0fbd225279bdbb2aad8d62acb8c53f7fb10d53d7c4ec0913a98ba",
+              "first_met_at_chunk_end": {
+                "small_bolt": 408,
+                "nut": 714
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00037,
+                    "quality": 1.0
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00127,
+                    "quality": 0.8493
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 127,
+              "instruction": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+              "steps": 1200,
+              "success": false,
+              "score": 7.5,
+              "quality": 0.0,
+              "policy_s": 0.3337,
+              "action_sha256": "fabb117bb563d3edddd7e613552a1c6e5d9a42b86ca385436bad85a8db11ba20",
+              "initial_state_hash": "90fdb6ed06dc622af6b3636aab72282a01b6e06c29e911236c7769ced32d97a4",
+              "first_met_at_chunk_end": {
+                "nut": 380
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.50845,
+                    "quality": 0.0
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00112,
+                    "quality": 0.9063
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 128,
+              "instruction": "Place the nut in the hex pocket that matches its size and the smaller bolt in the hole that matches its size.",
+              "steps": 1200,
+              "success": false,
+              "score": 9.310469301978602,
+              "quality": 0.0,
+              "policy_s": 0.234,
+              "action_sha256": "461ef9f0a7280348cc31dd8dc83c6640b0cd5619a3e2640a5322213fd5c17262",
+              "initial_state_hash": "d58f64e7f4322c7c32942c3b7b52f06662ab5fd23939d66ae222802176fc6260",
+              "first_met_at_chunk_end": {
+                "nut": 416
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.04957,
+                    "quality": 0.0
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00171,
+                    "quality": 0.6818
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 129,
+              "instruction": "Insert the smaller bolt into its hole and seat the nut in its hex pocket.",
+              "steps": 1158,
+              "success": true,
+              "score": 74.35766706572383,
+              "quality": 0.7902926665581551,
+              "policy_s": 0.3292,
+              "action_sha256": "5ac7850a8bfca6a7f99e49beef3e77b3e96de496dccaae91f4a2b42aafc4ad94",
+              "initial_state_hash": "46b6af80af2c9249ec56174b8cc340689f5cb4679dcd511ce68eb452c0afd179",
+              "first_met_at_chunk_end": {
+                "small_bolt": 684,
+                "nut": 1158
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00016,
+                    "quality": 1.0
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00142,
+                    "quality": 0.7915
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 130,
+              "instruction": "Insert the shorter bolt into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+              "steps": 1200,
+              "success": false,
+              "score": 7.5,
+              "quality": 0.0,
+              "policy_s": 0.3573,
+              "action_sha256": "6d84cbe5f95e8e13912493867413c641b73bd4d7b9bfc9bc2ff7e36dd80515fd",
+              "initial_state_hash": "45ffe233d39988296925ada0e3dc8aa4e03e95720cb555bf877e31691f979a32",
+              "first_met_at_chunk_end": {
+                "nut": 576
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.40957,
+                    "quality": 0.0
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00228,
+                    "quality": 0.466
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 131,
+              "instruction": "Place the nut in the hex pocket that matches its size and the smaller bolt in the hole that matches its size.",
+              "steps": 1032,
+              "success": true,
+              "score": 74.09567860574668,
+              "quality": 0.5707535521702778,
+              "policy_s": 0.2875,
+              "action_sha256": "b726e9194a3570d7a8de20fe9d9b216e87ce1c035691a41caf3c0865a8a3fee0",
+              "initial_state_hash": "28e71a569a4db5adbbf5e492eada9e360e67985e1fb6f531a39c88694997a9f5",
+              "first_met_at_chunk_end": {
+                "nut": 248,
+                "small_bolt": 1030
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.0009,
+                    "quality": 0.5762
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00197,
+                    "quality": 0.5829
+                  }
+                },
+                "violations": []
+              }
+            }
+          ]
+        },
+        "guarded": {
+          "sources": {
+            "challenger.py": "06003d31a1ea0ae7b65b5827895a231f38bb34a9636d80df232fb20748b456e4",
+            "fixture/__init__.py": "41cf7a68dd805a5d0db3494c2e295423545867ed5e346138b36383ac466bb6f1",
+            "fixture/bolt.py": "e908e8e6bcf4dc91ee1a78a1d11173a977d1cd99ea9f41236bb5f5d0f32f7d16",
+            "fixture/bolt_identity.py": "34b2b52483f5302865021c5dbe97a547c4766d6a7820811fe453d0856a4e6fcc",
+            "fixture/clearance.py": "787534493da8f79c83cbe3d72a5d769e4c2043019f284820a2a512957a29a059",
+            "fixture/guarded.py": "a7eda9b25628414a320aef5cd9b44a850f46ab65ca5d188fe8ce405c5f8a707a",
+            "fixture/nut.py": "d3d6053c9be143896aec933c7c9ba2c46be3ac7448964a1e3ff0bd070183b1b8",
+            "fixture/perception.py": "e060bb51e4e281da579aa97e0e9b3299e20beb2f8a77377195ba86cd775352ed",
+            "fixture/policy.py": "88754a0811dd8aacc7f8ce430f3240f6dbbab1662149f5071ace9ed165c903ea",
+            "hybrid/__init__.py": "89b2d99dc40d9a007ba2ddd06ba212ede9a7e49bc1dd688d11018a64c93353c6",
+            "hybrid/planner.py": "b16826da0072edaed1b394e218b6eaf3bbe6598bbcf1cfc1c7500f12105a3b07",
+            "hybrid/policy.py": "9d9beb176a15edd165b515104dd024acc4a728f73303cc8c2258305f937c4cdb",
+            "kinematics.py": "50556d2e72ec56760f7d5f016e6f9d17c334085c04c4a39fd534b6284d94ded5",
+            "parameters.py": "46bcd900fb9959da8637933469694ee8992967ef90dcc205c4219c8f27c9636d",
+            "scripts/make_example_weights.py": "4e45a043fb78e6bb1302d71a9a1c7b26cdc467b8d9a45a5abc85a00182d7623d",
+            "scripts/selftest.py": "e079a54c1a25707cb2e4fa2048993d96959e63f47fdc3393adc4ff280785a906",
+            "tray.py": "7478608f9b1b145a18e2a28e56072e0505fc06610db9dbfa3b9b2c7ebc28f00c",
+            "vision.py": "954b554113f5b4f4a5f153f0842f3e0ea68ccd171953a075c46ed45c2d9427f3",
+            "washer.py": "c1ab1c7b4383152690a62ca1d1fe1ea7e54a4565f230d8def3ccb0c53fa572da"
+          },
+          "raw_sha256": "c92f7b3c1dbac52025532e827f10fdef02705dba10e9201eed33a99c3df71677",
+          "episodes": [
+            {
+              "seed": 100,
+              "instruction": "Put the smaller bolt in the hole that matches its size and the nut in the hex pocket that matches its size.",
+              "steps": 1200,
+              "success": false,
+              "score": 7.5,
+              "quality": 0.0,
+              "policy_s": 0.504,
+              "action_sha256": "921187028e2a3af6154c05f08a2e2d660b0f0f0ce71f7cd300068a828f4d4760",
+              "initial_state_hash": "31407fc07d30cfd4ff66551eadc9cd7d967fdec85ac8a29c6c769b067bfd8d10",
+              "first_met_at_chunk_end": {
+                "nut": 916
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.24736,
+                    "quality": 0.0
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00137,
+                    "quality": 0.8124
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 101,
+              "instruction": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+              "steps": 674,
+              "success": true,
+              "score": 75.69952448565707,
+              "quality": 0.42782352337034546,
+              "policy_s": 0.3187,
+              "action_sha256": "cee089905c9184b1431e99c3dc2a95966f055a3fff4f8e30ab69c2171e9089a1",
+              "initial_state_hash": "8d1e78692d9a81fa4b5899b466cb7f25a29455d1e7930ae91f42dc185c9db769",
+              "first_met_at_chunk_end": {
+                "small_bolt": 360,
+                "nut": 674
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00045,
+                    "quality": 0.9537
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00238,
+                    "quality": 0.4283
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 102,
+              "instruction": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+              "steps": 1012,
+              "success": true,
+              "score": 76.84479411994297,
+              "quality": 0.9177478707708283,
+              "policy_s": 0.3096,
+              "action_sha256": "0b18e1c1d99116b8b6036910944b7de394785ea42d59f1ff3204d03d17f12e0f",
+              "initial_state_hash": "dd755c84500e616d79ace929d39eb6b90b2ce3693ff127f358e5d71fd98cb3b5",
+              "first_met_at_chunk_end": {
+                "small_bolt": 690,
+                "nut": 1012
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.0002,
+                    "quality": 1.0
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00106,
+                    "quality": 0.9315
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 103,
+              "instruction": "Insert the smaller bolt into its hole and seat the nut in its hex pocket.",
+              "steps": 860,
+              "success": true,
+              "score": 77.19098566040091,
+              "quality": 0.7333057482713357,
+              "policy_s": 0.4477,
+              "action_sha256": "13257cc78bde6ce8ebdc8a1c42640448ba894a64da4debb93c3e4db3692b2a7b",
+              "initial_state_hash": "1d39438b4035df36410ec71d9c0a64bde259c016db4b197a5b88eeee4aaafc13",
+              "first_met_at_chunk_end": {
+                "small_bolt": 426,
+                "nut": 860
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00027,
+                    "quality": 1.0
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00157,
+                    "quality": 0.7341
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 104,
+              "instruction": "Put the smaller of the two bolts in its matching hole, then the nut in its matching hex pocket.",
+              "steps": 708,
+              "success": true,
+              "score": 75.48225518831367,
+              "quality": 0.43468110287202905,
+              "policy_s": 0.2724,
+              "action_sha256": "98b0285946f11a54abb473bea252eff2a836adb912766ed1a6b7e38faea2c093",
+              "initial_state_hash": "fc6e0016f62aeb1daf045dfd7275032f4e893850d5039b053ff4568a4ceb3161",
+              "first_met_at_chunk_end": {
+                "small_bolt": 402,
+                "nut": 708
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00078,
+                    "quality": 0.682
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00235,
+                    "quality": 0.4379
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 105,
+              "instruction": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+              "steps": 1200,
+              "success": false,
+              "score": 7.5,
+              "quality": 0.0,
+              "policy_s": 0.23,
+              "action_sha256": "71022ddbf7eb385a9aeb47e468d27ed6aadec0c618da42c8bd56f840c284fe3c",
+              "initial_state_hash": "376b3e6ed88dc0a807942e61d584c1c08a4bcf7efdec6ded2e7b21a44001b790",
+              "first_met_at_chunk_end": {
+                "nut": 562
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.25932,
+                    "quality": 0.0
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00103,
+                    "quality": 0.9417
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 106,
+              "instruction": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+              "steps": 700,
+              "success": true,
+              "score": 75.7939664652092,
+              "quality": 0.4535012598524193,
+              "policy_s": 0.3031,
+              "action_sha256": "1feab0febd1797d184f570c358f9a48e4993957810a6369bd08713163011e456",
+              "initial_state_hash": "934a9dbff69ed8813c729df6bccd49be531f75ca8e7b7ff24df287cf2affcd09",
+              "first_met_at_chunk_end": {
+                "small_bolt": 402,
+                "nut": 700
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00105,
+                    "quality": 0.4538
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00111,
+                    "quality": 0.9099
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 107,
+              "instruction": "Put the smaller of the two bolts in its matching hole, then the nut in its matching hex pocket.",
+              "steps": 1158,
+              "success": true,
+              "score": 72.64389217883603,
+              "quality": 0.47948789308379813,
+              "policy_s": 0.406,
+              "action_sha256": "3063fda76d1398d90a8e67ca8edc9dbc8d54e02099960030ef7857b2d28b9019",
+              "initial_state_hash": "cef3457a91e0b6bf5ae22d5be3c06e6b90ce864875368ddc67091e6bfee92872",
+              "first_met_at_chunk_end": {
+                "small_bolt": 708,
+                "nut": 1158
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00018,
+                    "quality": 1.0
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00224,
+                    "quality": 0.4798
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 108,
+              "instruction": "Insert the smaller bolt into its hole and seat the nut in its hex pocket.",
+              "steps": 846,
+              "success": true,
+              "score": 75.58816747035029,
+              "quality": 0.556421443209531,
+              "policy_s": 0.3199,
+              "action_sha256": "2cc473da530efe500889c34f97e3d5a545859dea8e1c83fd8c27aa53b629e01c",
+              "initial_state_hash": "254ae5b01e6af8f06711056f58d974437891df6842e4282c9adfc841d53245eb",
+              "first_met_at_chunk_end": {
+                "small_bolt": 396,
+                "nut": 846
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00054,
+                    "quality": 0.8944
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00198,
+                    "quality": 0.579
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 109,
+              "instruction": "Put the smaller of the two bolts in its matching hole, then the nut in its matching hex pocket.",
+              "steps": 1200,
+              "success": false,
+              "score": 9.396864669756704,
+              "quality": 0.0,
+              "policy_s": 0.2182,
+              "action_sha256": "2a97e8e5d49d788bc848ef1b00ef0193696902b9f6dbeae664bc1292e8136759",
+              "initial_state_hash": "8c5711b08186937aabe4e9aaa745473987502422495b3ecf909c07f23d622930",
+              "first_met_at_chunk_end": {
+                "nut": 676
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.04953,
+                    "quality": 0.0
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.0006,
+                    "quality": 1.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 110,
+              "instruction": "Place the nut in the hex pocket that matches its size and the smaller bolt in the hole that matches its size.",
+              "steps": 667,
+              "success": true,
+              "score": 76.3094534491165,
+              "quality": 0.4683119620592135,
+              "policy_s": 0.2892,
+              "action_sha256": "68f1a975601537876967d20c264ad08ef5ed3d7c539ccfbf09ad1a8a3a7576f3",
+              "initial_state_hash": "dbe248cf176edebb05f44fee217233ec603ec93be9885899923f24407cde2902",
+              "first_met_at_chunk_end": {
+                "nut": 224,
+                "small_bolt": 664
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00088,
+                    "quality": 0.588
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00227,
+                    "quality": 0.4683
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 111,
+              "instruction": "Seat the nut in its hex pocket and the smaller bolt in its hole.",
+              "steps": 1200,
+              "success": false,
+              "score": 9.441355482460853,
+              "quality": 0.0,
+              "policy_s": 0.2425,
+              "action_sha256": "ec9b4d41099c8294ee689454cc2322687aad2bb5110b403fa3aa8b5a223cc89d",
+              "initial_state_hash": "5cc573ab72dc168f6928d878134e60fe1c246297eedfdfcc7ba82de997de6f86",
+              "first_met_at_chunk_end": {
+                "nut": 408
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.04955,
+                    "quality": 0.0
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.0014,
+                    "quality": 0.7995
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 112,
+              "instruction": "Insert the smaller bolt into its hole and seat the nut in its hex pocket.",
+              "steps": 1120,
+              "success": true,
+              "score": 74.41843152840113,
+              "quality": 0.7369755834930986,
+              "policy_s": 0.3947,
+              "action_sha256": "15819998b85218e29f29a64c3abd0897a627066ead3db01b57b0e9b6e921954a",
+              "initial_state_hash": "887c965542cbe8407f0e00067403ee1213000e761b4209dc37fdab1dc654ff0d",
+              "first_met_at_chunk_end": {
+                "small_bolt": 678,
+                "nut": 1120
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00071,
+                    "quality": 0.7371
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00129,
+                    "quality": 0.8436
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 113,
+              "instruction": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+              "steps": 708,
+              "success": true,
+              "score": 78.76122057226138,
+              "quality": 0.6946661346545453,
+              "policy_s": 0.3831,
+              "action_sha256": "2248d98c818802b25a7224cce9daf98b1cafee662be56790a67d079466d743d5",
+              "initial_state_hash": "4931844901b3a918381d2f2d6811ae9126d944a7fae58e267dcd3de854c68c22",
+              "first_met_at_chunk_end": {
+                "small_bolt": 402,
+                "nut": 708
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00049,
+                    "quality": 0.9291
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00166,
+                    "quality": 0.6992
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 114,
+              "instruction": "Seat the nut in its hex pocket and the smaller bolt in its hole.",
+              "steps": 930,
+              "success": true,
+              "score": 77.74311051152594,
+              "quality": 0.8923391593847498,
+              "policy_s": 0.2626,
+              "action_sha256": "ab019d9b779589b105bc184697fcb0ee5571a1a1990261f984b460f2916fd3f0",
+              "initial_state_hash": "8b5cd07c4999803ac1f97f13de32e60095f8ca5e33b27b13dec21a7825fd2dec",
+              "first_met_at_chunk_end": {
+                "nut": 224,
+                "small_bolt": 928
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00014,
+                    "quality": 1.0
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00116,
+                    "quality": 0.8923
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 115,
+              "instruction": "Insert the smaller bolt into its hole and seat the nut in its hex pocket.",
+              "steps": 666,
+              "success": true,
+              "score": 77.22670165887965,
+              "quality": 0.5355332528184484,
+              "policy_s": 0.2588,
+              "action_sha256": "759d3edf47588bda07edf28d976d412c5f425b0dc7d485838a37cb177737a476",
+              "initial_state_hash": "25f3b60be7ed607273c4d370bf8c0affe3c28dfe6a180e9294a2fa8c749d630a",
+              "first_met_at_chunk_end": {
+                "small_bolt": 360,
+                "nut": 666
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00095,
+                    "quality": 0.5357
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00115,
+                    "quality": 0.8959
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 116,
+              "instruction": "Place the nut in the hex pocket that matches its size and the smaller bolt in the hole that matches its size.",
+              "steps": 801,
+              "success": true,
+              "score": 77.32777437563517,
+              "quality": 0.6765180240803711,
+              "policy_s": 0.3366,
+              "action_sha256": "c77426b6bd81be461fcbf697b32f0456504e7a31a52b19c09cae075b4dcd5a9f",
+              "initial_state_hash": "7be8a0f750f7c0fb1e996b1d1705cdca5deaaae2e63cb711ba32ee25571f82b4",
+              "first_met_at_chunk_end": {
+                "nut": 400,
+                "small_bolt": 798
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00057,
+                    "quality": 0.85
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00172,
+                    "quality": 0.6768
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 117,
+              "instruction": "Insert the bolt nearer the tray into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+              "steps": 1200,
+              "success": false,
+              "score": 8.897950734120103,
+              "quality": 0.0,
+              "policy_s": 0.5128,
+              "action_sha256": "dff4441903713fa8e68cb7e6f94884dd4fc254231bc8878af3d58f4aca1450b0",
+              "initial_state_hash": "250387239ddb6b25869c796c9888e5ea2902e53c8607316f164bff002c30227e",
+              "first_met_at_chunk_end": {
+                "nut": 1060
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.04951,
+                    "quality": 0.0
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.0017,
+                    "quality": 0.6844
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 118,
+              "instruction": "Put the smaller of the two bolts in its matching hole, then the nut in its matching hex pocket.",
+              "steps": 708,
+              "success": true,
+              "score": 82.61213140412883,
+              "quality": 1.0,
+              "policy_s": 0.3071,
+              "action_sha256": "31af22bd3498ff374787d4d8a88915ff8218884248003944ab38f56ced78221e",
+              "initial_state_hash": "822780f34ed3452bc78d975c74f4fffe8d37581bd17f657163307eacb04013f6",
+              "first_met_at_chunk_end": {
+                "small_bolt": 402,
+                "nut": 708
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00031,
+                    "quality": 1.0
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00067,
+                    "quality": 1.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 119,
+              "instruction": "Insert the smaller bolt into its hole and seat the nut in its hex pocket.",
+              "steps": 1020,
+              "success": true,
+              "score": 77.13886468730945,
+              "quality": 0.9719812682707943,
+              "policy_s": 0.3175,
+              "action_sha256": "79353a73f7ab0822c8294d520e6661a082e0e595ca99bb40e0477339448dbad9",
+              "initial_state_hash": "f3262ff8bda900f54970b2666f7d07c2a8fa397fd847d1dea0699f571276e46d",
+              "first_met_at_chunk_end": {
+                "small_bolt": 714,
+                "nut": 1020
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00038,
+                    "quality": 1.0
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00095,
+                    "quality": 0.9723
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 120,
+              "instruction": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+              "steps": 852,
+              "success": true,
+              "score": 79.56059574423051,
+              "quality": 0.9617250289883623,
+              "policy_s": 0.353,
+              "action_sha256": "3131499add0fad2e748f5dc43798e75b169ba8a8ec657b1a4b0e4f5c18b3187b",
+              "initial_state_hash": "ca1a34c64535000bec1c89ad26830c91928401e629c2af47f34d35c83065b868",
+              "first_met_at_chunk_end": {
+                "small_bolt": 402,
+                "nut": 852
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00024,
+                    "quality": 1.0
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00097,
+                    "quality": 0.9647
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 121,
+              "instruction": "Put the smaller bolt in the hole that matches its size and the nut in the hex pocket that matches its size.",
+              "steps": 648,
+              "success": true,
+              "score": 79.67733117116943,
+              "quality": 0.6967278137718473,
+              "policy_s": 0.2627,
+              "action_sha256": "4afda77984ed22370fce548ed1dc7d8d5086cd7163616ecccbf427ee24b577b3",
+              "initial_state_hash": "d1b2063c776c30c2d424626628f7d0932280f7e723f2e41a7ec307abc5792c89",
+              "first_met_at_chunk_end": {
+                "small_bolt": 342,
+                "nut": 648
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.0006,
+                    "quality": 0.8329
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00166,
+                    "quality": 0.7016
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 122,
+              "instruction": "Insert the bolt nearer the tray into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+              "steps": 716,
+              "success": true,
+              "score": 75.80753334317151,
+              "quality": 0.4664674501119874,
+              "policy_s": 0.3028,
+              "action_sha256": "37bd83e1495139cf7d50e5ca4a37ad55cd4cfa734d29f8b36a50ad0deeedd536",
+              "initial_state_hash": "57cda6034ea413a835db07a2eed5dca48f4564c44b237ee2666e71c7a00e1b20",
+              "first_met_at_chunk_end": {
+                "small_bolt": 402,
+                "nut": 716
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00044,
+                    "quality": 0.9781
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00225,
+                    "quality": 0.4754
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 123,
+              "instruction": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+              "steps": 722,
+              "success": true,
+              "score": 82.3296366360871,
+              "quality": 1.0,
+              "policy_s": 0.3196,
+              "action_sha256": "3ecd7ebbc539f70c08bb9d3576e09351b6e66e0dad69a5c4b78e9ff64920dbb0",
+              "initial_state_hash": "a1ad41bc3f2df2919c81c43215038d2a7a1d155d8bb6816b1dfef406426d4412",
+              "first_met_at_chunk_end": {
+                "small_bolt": 408,
+                "nut": 722
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00036,
+                    "quality": 1.0
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00058,
+                    "quality": 1.0
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 124,
+              "instruction": "Put the smaller bolt in the hole that matches its size and the nut in the hex pocket that matches its size.",
+              "steps": 1136,
+              "success": true,
+              "score": 73.2770754335067,
+              "quality": 0.5659188946018046,
+              "policy_s": 0.3793,
+              "action_sha256": "738c195ace64ae7822655834dee23f5b5e25c11e3db3ed232ffddffc673b0006",
+              "initial_state_hash": "2f4271ceace808676d14cf5169e5b730e6e44fedcd1338c0318025fac652e548",
+              "first_met_at_chunk_end": {
+                "small_bolt": 702,
+                "nut": 1136
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.0002,
+                    "quality": 1.0
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00201,
+                    "quality": 0.5682
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 125,
+              "instruction": "Seat the nut in its hex pocket and the smaller bolt in its hole.",
+              "steps": 689,
+              "success": true,
+              "score": 74.24536111028063,
+              "quality": 0.3264510979934994,
+              "policy_s": 0.3085,
+              "action_sha256": "a0070b8bf75160eada7192b485475990350a4f1fc00b8e972ae2eca4741dfe11",
+              "initial_state_hash": "98ff4217a5173bb9d2fee31069f41d8368dfdfb04d1d1d47cb1181b28023f394",
+              "first_met_at_chunk_end": {
+                "nut": 240,
+                "small_bolt": 686
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00104,
+                    "quality": 0.4673
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00171,
+                    "quality": 0.6803
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 126,
+              "instruction": "Insert the shorter bolt into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+              "steps": 714,
+              "success": true,
+              "score": 80.59938198133541,
+              "quality": 0.8486033541272565,
+              "policy_s": 0.2712,
+              "action_sha256": "9f9a3d1a7749b4a05e494119877ccea2abde9e8dcc8cb70443c5a15f778576f3",
+              "initial_state_hash": "df0fd8708fb0fbd225279bdbb2aad8d62acb8c53f7fb10d53d7c4ec0913a98ba",
+              "first_met_at_chunk_end": {
+                "small_bolt": 408,
+                "nut": 714
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00037,
+                    "quality": 1.0
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00127,
+                    "quality": 0.8493
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 127,
+              "instruction": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+              "steps": 1200,
+              "success": false,
+              "score": 7.5,
+              "quality": 0.0,
+              "policy_s": 0.3149,
+              "action_sha256": "fabb117bb563d3edddd7e613552a1c6e5d9a42b86ca385436bad85a8db11ba20",
+              "initial_state_hash": "90fdb6ed06dc622af6b3636aab72282a01b6e06c29e911236c7769ced32d97a4",
+              "first_met_at_chunk_end": {
+                "nut": 380
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.50845,
+                    "quality": 0.0
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00112,
+                    "quality": 0.9063
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 128,
+              "instruction": "Place the nut in the hex pocket that matches its size and the smaller bolt in the hole that matches its size.",
+              "steps": 1200,
+              "success": false,
+              "score": 9.310469301978602,
+              "quality": 0.0,
+              "policy_s": 0.2507,
+              "action_sha256": "461ef9f0a7280348cc31dd8dc83c6640b0cd5619a3e2640a5322213fd5c17262",
+              "initial_state_hash": "d58f64e7f4322c7c32942c3b7b52f06662ab5fd23939d66ae222802176fc6260",
+              "first_met_at_chunk_end": {
+                "nut": 416
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.04957,
+                    "quality": 0.0
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00171,
+                    "quality": 0.6818
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 129,
+              "instruction": "Insert the smaller bolt into its hole and seat the nut in its hex pocket.",
+              "steps": 1158,
+              "success": true,
+              "score": 74.35766706572383,
+              "quality": 0.7902926665581551,
+              "policy_s": 0.3422,
+              "action_sha256": "5ac7850a8bfca6a7f99e49beef3e77b3e96de496dccaae91f4a2b42aafc4ad94",
+              "initial_state_hash": "46b6af80af2c9249ec56174b8cc340689f5cb4679dcd511ce68eb452c0afd179",
+              "first_met_at_chunk_end": {
+                "small_bolt": 684,
+                "nut": 1158
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00016,
+                    "quality": 1.0
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00142,
+                    "quality": 0.7915
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 130,
+              "instruction": "Insert the shorter bolt into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+              "steps": 1200,
+              "success": false,
+              "score": 7.5,
+              "quality": 0.0,
+              "policy_s": 0.3294,
+              "action_sha256": "6d84cbe5f95e8e13912493867413c641b73bd4d7b9bfc9bc2ff7e36dd80515fd",
+              "initial_state_hash": "45ffe233d39988296925ada0e3dc8aa4e03e95720cb555bf877e31691f979a32",
+              "first_met_at_chunk_end": {
+                "nut": 576
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.40957,
+                    "quality": 0.0
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00228,
+                    "quality": 0.466
+                  }
+                },
+                "violations": []
+              }
+            },
+            {
+              "seed": 131,
+              "instruction": "Place the nut in the hex pocket that matches its size and the smaller bolt in the hole that matches its size.",
+              "steps": 1200,
+              "success": false,
+              "score": 7.5,
+              "quality": 0.0,
+              "policy_s": 0.2568,
+              "action_sha256": "753a06c5c731ac68abc7c2f3b84043ac4060b9e7edabc45773d3f758d42551d7",
+              "initial_state_hash": "28e71a569a4db5adbbf5e492eada9e360e67985e1fb6f531a39c88694997a9f5",
+              "first_met_at_chunk_end": {
+                "nut": 248
+              },
+              "final": {
+                "goals": {
+                  "small_bolt": {
+                    "met": false,
+                    "pose_ok": false,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.29543,
+                    "quality": 0.0
+                  },
+                  "nut": {
+                    "met": true,
+                    "pose_ok": true,
+                    "released": true,
+                    "at_rest": true,
+                    "wrong_seat": null,
+                    "distance_m": 0.00226,
+                    "quality": 0.4715
+                  }
+                },
+                "violations": []
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -41,3 +41,7 @@ uv run --no-project --python 3.12 --with rerun-sdk python -m evaluation.rerun_jo
   .local/fixture-review --out .local/fixture-review.rrd
 uv run --no-project --python 3.12 --with rerun-sdk rerun .local/fixture-review.rrd
 ```
+
+## Native promotion bank
+
+On the 32 predeclared seeds 100–131 for each public task (128 independent native episodes across both policies), guarded fixtures completed **23/32** versus **22/32** for the original fixture controller. Average fixture score rose from 55.11 to 57.66. Seeds 107 and 114 gained completion and seed 131 lost completion. Twenty-seven fixture action sequences matched exactly. Tray control produced identical actions in every pair, completed **13/32**, and averaged 40.66. The candidate's mean across public tasks was 49.16. All 64 initial-state hashes matched between the two candidates. This native test uses the official task dynamics and scoring with Mac rendering; it does not measure the hosted judging environment or hidden tasks. [Per-episode evidence](evidence/promotion-native.json)
