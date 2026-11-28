@@ -29,7 +29,7 @@ The [Modal pinned amd64 v13 gate](https://modal.com/apps/kazybekkh/main/ap-ozSmQ
 
 ## Core work
 
-The learning owner completed the first actual FLUX GPU update on a real three-camera training transition. The output projection survived save/reload, and the model produced a seven-channel prediction on the pinned amd64 runtime. Multi-window adaptation, a complete export, and public rollouts are the next learning milestones. [Measured GPU run](../../infra/modal/evidence/ur12e-20261128T132210Z-f05f3d1f/report.json)
+V1 has completed multi-window training, immutable export, official offline model checks and a paired full GPU rollout. Both the initial projection and V1 scored zero on the bolt episode. V2 improved label fit across all three panels but missed the stationary-control gate. Teammate 2 owns the next visual adapter fit. Teammate 3 owns new demonstration parents and Teammate 4 owns the paired performance test. [Run 33 and FLUX evidence](RUN_33_ANALYSIS.md#next-model-decision)
 
 The four humans and Codex/Cursor/Antigravity workers own these capabilities. Start the ready work, with one writer per owned scope; the thirteen rows do not require thirteen live threads. Core owners operate heavy jobs on Modal.
 

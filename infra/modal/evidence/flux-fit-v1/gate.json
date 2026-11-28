@@ -1,0 +1,87 @@
+{
+  "export": {
+    "volume": "reality-check-flux3-pilot",
+    "subpath": "exports/ur12e_projection/b1b3aa4421be4d4491ec9b34f041c62c4fcd7c43ef6c550b27a1a01665af3c7e",
+    "cpu_stage_app": "ap-Cn5WsdhMy92rZjPEzm7sYG",
+    "cpu_stage_sandbox": "sb-mBtNc2IDGRoFtSo2Tzg0yM",
+    "snapshot_manifest_sha256": "b998d9c4d406bc93662e887f21b9ad82f9e0df81958db380bfcf794e837cddbb",
+    "payload_files": 22,
+    "payload_bytes": 25367770462
+  },
+  "gpu_gate": {
+    "app_id": "ap-Y7ZTwWhXGUgcuHoWlC0zHW",
+    "sandbox_id": "sb-gzJZck60hzbpy7QR9Wh6Jg",
+    "image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+    "gpu": "RTX-PRO-6000",
+    "timeout_s": 519,
+    "no_network": true,
+    "fit": "playground-20261128T134511Z-3485b12f",
+    "volume": "reality-check-flux3-pilot",
+    "snapshot_subpath": "exports/ur12e_projection/b1b3aa4421be4d4491ec9b34f041c62c4fcd7c43ef6c550b27a1a01665af3c7e",
+    "snapshot_manifest_sha256": "b998d9c4d406bc93662e887f21b9ad82f9e0df81958db380bfcf794e837cddbb",
+    "source_revision": "b6e55cbbca09eab346ba4ea947afa1b0a1194b74",
+    "source_manifest_sha256": "fdd1a94b78c9136012225c9003a5c5d95184b557ffb7327fc82e9b404ac0969a",
+    "audit_make_deb_sha256": "a1a83af8cbd854af887b72ad196b1f4af58387815e21ced1000253a116a46e2a",
+    "status": 0,
+    "elapsed_s": 128.09
+  },
+  "cpu_preflight": {
+    "sandbox_id": "sb-wZO2H0X2yiU2lH606IuBGN",
+    "exit_code": 0,
+    "uid": 10001,
+    "gid": 10001,
+    "arch": "x86_64",
+    "external_pythonpath": null,
+    "source_tests_passed": 17,
+    "actual_snapshot_validated": true
+  },
+  "prior_attempt": {
+    "sandbox_id": "sb-awvJ8YLFsYE0qI2wrs1NUp",
+    "elapsed_s": 80.54,
+    "status": 1,
+    "stopped_before_load": true,
+    "reason": "Modal prepended /pkg and /root to PYTHONPATH. Removed it after setpriv and verified on CPU."
+  },
+  "selftest": {
+    "contract": "v0",
+    "schema_version": 3,
+    "passed": 10,
+    "skipped": 0,
+    "notes": 0,
+    "result": "ALL PASS",
+    "actual_load_s": 44.8,
+    "first_act_s": 17.766,
+    "chunk_rows": 16,
+    "joint_values_clipped": 0,
+    "gripper_values_clipped": 1
+  },
+  "http": {
+    "ready": {
+      "ready": true,
+      "contract": "v0",
+      "schema_version": 3,
+      "capabilities": {
+        "chunking": true,
+        "caching": false
+      }
+    },
+    "load_s": 38.315,
+    "act_s": 17.663,
+    "rows": 16,
+    "first_row": {
+      "type": "joint_delta",
+      "values": [
+        0.0051103923469781876,
+        0.010722100734710693,
+        0.006849255412817001,
+        0.006747853010892868,
+        0.00018893741071224213,
+        0.011143844574689865
+      ],
+      "gripper": 0.567999541759491
+    },
+    "action_sha256": "e511e5193dce958076315032a7982f435a80d253f64a13dbe3a3ebd0eb17080d",
+    "duplicate_identical": true
+  },
+  "result": "Actual source/weights passed the private offline contract gate. Task completion and full-episode act time were not measured by this gate."
+}

@@ -9,6 +9,10 @@ custom-embodiment dataset plug (`training/ur12e_dataset_plug.py`),
 atomic immutable snapshot exporter/verifier (`training/export_snapshot.py`),
 and Modal GPU pilot specification (`training/modal_pilot.py`).
 
+## Latest measured candidates
+
+V1 is the first fitted UR12e projection served offline through the official runtime. It passed the real-weight model check and returned 16 valid actions. Its full seed-zero bolt rollout scored zero. The second output-head calibration improved label fit but lost to holding position on the three validation panels. The next experiment trains deeper adapters with visual goals, then checks whether the robot grasps and places more objects on paired seeds. [Offline package and gate](../infra/modal/evidence/flux-fit-v1/README.md) · [Rollouts](../evaluation/evidence/flux_playground/README.md) · [V2 ablations](evidence/playground-calibration-v2/README.md) · [Goal windows](evidence/goal_views.json)
+
 ## Verified upstream pins
 
 | Component | Source | Pin | Notes |
