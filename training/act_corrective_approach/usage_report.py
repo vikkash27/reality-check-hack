@@ -18,18 +18,21 @@ async def report(root, rates):
         "memory_gib_s": "mem_gib_hour_cost_sandbox",
     }
     rows = []
+    app_sandboxes = {}
     for group in ("collect", "fit"):
         for f in sorted((root / group).glob("*.json")):
             receipt = json.loads(f.read_bytes())
             sb = receipt["sandbox"]
-            group_rows = await client.stub.SandboxList(
-                api_pb2.SandboxListRequest(
-                    app_id=receipt["app"],
-                    environment_name="main",
-                    include_finished=True,
+            app_id = receipt["app"]
+            if app_id not in app_sandboxes:
+                reply = await client.stub.SandboxList(
+                    api_pb2.SandboxListRequest(
+                        app_id=app_id, environment_name="main", include_finished=True
+                    )
                 )
-            )
-            task = next(e.task_info for e in group_rows.sandboxes if e.id == sb)
+                app_sandboxes[app_id] = {s.id: s for s in reply.sandboxes}
+            entry = app_sandboxes[app_id][sb]
+            task = entry.task_info
             if not task.finished_at:
                 raise ValueError(f"Worker still running {sb}")
             m = await client.stub.SandboxGetResourceUsage(
@@ -40,6 +43,7 @@ async def report(root, rates):
                 "sandbox": sb,
                 "allocation_s": task.finished_at - task.started_at,
                 "status": task.result.status,
+                "queue_s": task.started_at - entry.created_at,
                 "cpu_core_s": m.cpu_core_nanosecs / 1e9,
                 "gpu_s": m.gpu_nanosecs / 1e9,
                 "memory_gib_s": m.mem_gib_nanosecs / 1e9,
