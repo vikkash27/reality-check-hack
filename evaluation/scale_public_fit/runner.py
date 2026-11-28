@@ -1,6 +1,7 @@
 """Terminal, paired public physics tests. Runs on private immutable model files."""
 
 import argparse
+import base64
 from concurrent.futures import ProcessPoolExecutor
 import hashlib
 import json
@@ -73,6 +74,14 @@ def trial(args):
             packet = eng.schema.encode_obs(env.spec, env.step_count, raw, 90)
             packet.pop("task_id", None)
             packet["episode_id"] = "episode"
+            if not calls:
+                reset_cameras = {
+                    group: {
+                        k: hashlib.sha256(base64.b64decode(v)).hexdigest()
+                        for k, v in packet[group].items()
+                    }
+                    for group in ("images", "goal")
+                }
             tick = time.monotonic()
             pred = student.predict(packet)
             if not calls and arm == "flux":
@@ -136,6 +145,7 @@ def trial(args):
             subtype=subtype,
             arm=arm,
             initial_hash=initial,
+            reset_camera_sha256=reset_cameras,
             applied_sha256=applied_hash.hexdigest(),
             first_applied=first_applied,
             goal_to_current_max_delta=goal_ablation,
@@ -220,6 +230,18 @@ def run(panel, weights, dest, loader, workers):
         for r in selected
     ):
         raise ValueError("same-seed controls had unequal initial state")
+    if any(
+        len(
+            {
+                json.dumps(x.get("reset_camera_sha256"), sort_keys=True)
+                for x in rows
+                if x["seed"] == r["seed"]
+            }
+        )
+        != 1
+        for r in selected
+    ):
+        raise ValueError("paired reset cameras differ")
     summary = {}
     for arm in ARMS:
         summary[arm] = {}
