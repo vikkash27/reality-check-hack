@@ -1,0 +1,71 @@
+{
+  "sources": [
+    {
+      "manifest": "/Users/vikkash/.t3/projects/reality-check-hack/.local/flux-lead-data/pilot100/windows-v2/manifest.json",
+      "sha256": "f895910e0de4ddba823f44e386f54636f150f8990271e810f84712f3b2a8a197",
+      "windows": 3549
+    }
+  ],
+  "counts": {
+    "windows": 3549,
+    "goal_triplets": 3549,
+    "goal_identical_to_current_all_views": 0,
+    "duplicate_roles_within_current_triplet": 0,
+    "duplicate_roles_within_goal_triplet": 0
+  },
+  "by_split": {
+    "validation": 966,
+    "train": 2583
+  },
+  "by_variant": {
+    "clean": 3344,
+    "assisted_recovery": 26,
+    "missed_grasp": 131,
+    "alternative_washer_simple": 48
+  },
+  "split_overlap": {
+    "parent": {
+      "groups": 43,
+      "cross_split": 0,
+      "examples": {}
+    },
+    "scene_group": {
+      "groups": 43,
+      "cross_split": 0,
+      "examples": {}
+    },
+    "current_rgb_and_state": {
+      "groups": 3548,
+      "cross_split": 0,
+      "examples": {}
+    }
+  },
+  "unique_current_inputs": 3548,
+  "repeated_current_input_groups": 1,
+  "different_condition_groups": 1,
+  "different_condition_and_action_groups": 1,
+  "same_condition_different_action_groups": 0,
+  "condition_pairs": {
+    "instruction_only": {
+      "pairs": 0,
+      "distinct_action": 0
+    },
+    "goal_only": {
+      "pairs": 0,
+      "distinct_action": 0
+    },
+    "both": {
+      "pairs": 1,
+      "distinct_action": 1
+    }
+  },
+  "pair_counts": {
+    "different_condition": 1,
+    "different_condition_and_action": 1,
+    "same_condition_different_action": 0
+  },
+  "action_thresholds": {
+    "max_one_joint_step_rad": 0.005,
+    "max_abs_gripper_change": 0.1
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "source": "Modal SandboxList, SandboxGetResourceUsage and modal billing rates --json",
+  "meter_read_utc": "2026-11-28T16:32:18.985766+00:00",
+  "hourly_usd": {
+    "cpu_hour_cost_sandbox": "0.141900",
+    "mem_gib_hour_cost_sandbox": "0.024000",
+    "gpu_hour_cost_rtx6000": "3.03000",
+    "gpu_hour_cost_a10g": "1.10000",
+    "gpu_hour_cost_l40s": "1.95000"
+  },
+  "sandboxes": [
+    {
+      "provider_returned_nonzero_counters": true,
+      "sandbox_id": "sb-T6ZfcfmIUKRpfmwIjlQdvd",
+      "task": "baseline",
+      "gpu": "RTX-PRO-6000",
+      "started_utc": "2026-11-28T16:28:39.222194+00:00",
+      "finished_utc": "2026-11-28T16:30:22.144628+00:00",
+      "gpu_seconds": 21.999595165,
+      "cpu_core_seconds": 87.998380661,
+      "mem_gib_seconds": 263.995141983,
+      "estimated_compute_usd": 0.0237449
+    },
+    {
+      "provider_returned_nonzero_counters": true,
+      "sandbox_id": "sb-krjgUqKQU91v1CRZRnuMyQ",
+      "task": "candidate",
+      "gpu": "RTX-PRO-6000",
+      "started_utc": "2026-11-28T16:26:48.482051+00:00",
+      "finished_utc": "2026-11-28T16:28:34.424345+00:00",
+      "gpu_seconds": 103.999919891,
+      "cpu_core_seconds": 415.999679565,
+      "mem_gib_seconds": 1247.999038696,
+      "estimated_compute_usd": 0.11225058
+    }
+  ],
+  "estimated_compute_usd": 0.13599548
+}
