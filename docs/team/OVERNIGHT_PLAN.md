@@ -55,6 +55,22 @@ Native policy/simulator work must be distinguishable from exact image-based prac
 
 Give each exploratory job a resource/time envelope and an explicit promotion rule. A well-supported rejection is a useful result. Avoid growing the number of unmeasured model branches faster than the evaluator can rank them.
 
+### Saturday comparison with the teammate plan
+
+Keep the four owner lanes running. The vision and inverse-kinematics (IK) experiment gives the team a second way to move a part if FLUX adaptation takes longer than expected. Its value depends on what the cameras can locate in unfamiliar scenes. The four hidden tasks carry 75% of the total.
+
+| Decision | Owner and first experiment | Evidence that changes the decision |
+|---|---|---|
+| Start a scripted vision + IK comparison alongside FLUX | Teammate 4 evaluates a bolt-to-tray prototype using contestant images, goal views, instruction and proprioception. Teammate 3 can use privileged state in a separate demonstration generator. | Score the standalone controller on the same public seeds as FLUX. Record missed detection, grasp, transport and release. Try a FLUX-to-IK handoff only if the scripted finish works from varied approach poses and paired runs improve. |
+| Profile full requests early | Vikkash and Teammate 2 time observation decode, conditioning, model inference and serialization on the intended GPU. Log cold start and steady-state p50/p95. GB10 can provide a functional check. RTX PRO 6000 timings are the judging comparison. | At 1,200 steps and 16 applied actions per call, 75 calls get an average 1.2 s each under the published 90 s budget, or 0.8 s under the team's 60 s gate. At contact compare shorter chunks against this budget and completion. Treat 32 as a possible trained horizon, returning at most 16 actions per request. |
+| Use light adaptation as the first training experiment | Teammate 2 fits UR-specific state/action projections and trains a small LoRA adapter where supported. Log trainable parameters, actual visual batch, loss, peak memory and windows/s. Export and reload offline. | Joint increments and absolute gripper remain the first output representation. An end-effector challenger needs validated forward kinematics, consistent palm frames and IK back to the event commands. Compare on the same cases. |
+| Retain failed attempts with their provenance | Teammate 3 records attempts, verified completions, failed starts and successful recoveries separately. Use the supplied engine's native scene variation and generation seeds outside the evaluation banks. | Imitation uses accepted demonstrations and recovery segments. Failed transitions can supervise future-state or progress prediction once a baseline exists. Check the failure mask and parent-episode split before such training. |
+| Defer expensive inference changes | The inspected BFL action path already returns actions after joint latent denoising. Profile it before adding a new cache or distilled action-only head. Cache episode-constant inputs first where the implementation permits. | Test cross-chunk reuse only if the measured bottleneck warrants it. Compare full-request latency, placement accuracy and recovery after stale observations. Distillation needs a working teacher and repeatable gain within the remaining time. |
+
+The reported 2.5× cache result used Fast-WAM. It supplies a hypothesis for FLUX. The paper on failure-aware training supports masking failed actions in imitation. The BFL implementation is the authority for operations executed by our chosen model. [C³ache](https://arxiv.org/abs/2606.08962) · [FACT](https://arxiv.org/abs/2608.10232) · [BFL inference source](https://github.com/black-forest-labs/flux-action/blob/aea7863fbbbda1e282fa7bde2054e290bf09b3f8/src/flux_action/policy.py)
+
+Keep Sunday's 10:30 freeze and 11:15 accepted-submission target. Acceptance at 11:15 would make 12:15 the earliest next acceptance under the hourly cooldown, leaving 15 minutes before the 12:30 deadline. Vikkash records the actual acceptance timestamp. Sponsor credit, any organiser advice and an accepted baseline each need separate confirmation.
+
 ## Coordination rhythm
 
 Use short owner updates at milestones and when evidence changes the plan: completed artifacts, blockers, next measurable result and resource changes. A ten-minute four-owner checkpoint roughly every two hours is a working default; agents continue their bounded jobs between checkpoints. Keep a release candidate available while the team works on challengers.

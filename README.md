@@ -28,7 +28,7 @@ The [role map](docs/team/ROLES.md) defines 13 core capabilities and their handof
 
 ## Critical data distinction
 
-The new pack identifies [w3joe/reality-check-dataset](https://huggingface.co/datasets/w3joe/reality-check-dataset), revision `v3.0`: 93 real-cell episodes with human demonstrations and some policy rollouts. Its actions are **next absolute joint positions plus gripper**. The runner expects **increments of its commanded joint target plus absolute gripper opening**. DATA-01 and ML-01 must validate the conversion before long training. Goal-image availability/derivation in the dataset remains unverified. Read [the pack update](docs/PACK_UPDATE.md) and [official rules](docs/competition/contestants/RULES.md).
+The live `v3.0` dataset audit resolved to `39a058fa` with 90 episodes and 22,410 rows. Its first six action values are the next measured joint pose, followed by the current gripper command. The event expects increments to the commanded target and an absolute gripper command. DATA-01 and ML-01 are validating proxy increments through replay. The real dataset has no precomputed goal views. [Data contract and revision](docs/DATA_CONTRACT.md#observed-at-the-resolved-revision)
 
 ## Commands
 

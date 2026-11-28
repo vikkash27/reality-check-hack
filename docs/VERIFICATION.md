@@ -1,6 +1,13 @@
 # Scaffold verification — 28 November 2026
 
-## Latest setup review
+## Integrated branch evidence
+
+- The scaffold archive SHA-256 is `67a1fa27b4d8638b7d464ad52cb98a9c90d51e08376e76029c01ed4d132209a3`. All four downloaded copies matched. The 16 competition references matched the official participant archive byte for byte. GitHub Actions passed on scaffold commit `5ce09465`.
+- Two independent CPU QA tickets covered the fixed scaffold revision. The Python 3.12 hold self-test ended in ALL PASS (13 passed, the optional FastAPI example skipped); 27 unit tests passed. A packaging-document path from the second review was corrected in `b22b03d1`.
+- At `b22b03d1` the arm64 v13 policy image completed three warmup calls and one 16-step repetition per public task at seed 0. The hold scored zero on both, with zero clamped or malformed steps. Full-request p50 was 2.7 ms and p95 was 3.0 ms across two calls; the launcher could not read peak memory. See [local practice](PRACTICE_LOCAL.md#docker-desktop-on-apple-silicon) for reproduction.
+- Two native starter smokes reproduced the same applied commands and physical-state hashes over 16 steps on both public tasks at seed 0. Separate native and official-image evidence is retained for the evaluation owner.
+
+## Historical archive verification
 
 The user supplied the existing repository URL and restricted Devin to lightweight QA. The current handoff preserves that repository; core Codex/Cursor/Antigravity workers own implementation and GPU jobs. Devin reviews small artifacts and runs cheap checks only.
 
@@ -14,7 +21,7 @@ The subsequent review fixed:
 
 Added an actual-model gate: `make model-check WEIGHTS=...` rejects hold configurations before attempting the supplied model. This gate does not establish GPU runtime or task performance.
 
-**Current verification:** `make check` passed with the real TeamPolicy smoke path, official self-test **16 passed / 0 skipped / ALL PASS**, and **27 unit tests passed**. Source preflight, JSON parsing and current documentation links passed. A hold snapshot was explicitly refused by the actual-model gate. Full imported-pack integrity was rechecked successfully.
+**Archive-builder verification:** `make check` passed with the real TeamPolicy smoke path, official self-test **16 passed / 0 skipped / ALL PASS**, and **27 unit tests passed**. Source preflight, JSON parsing and current documentation links passed. A hold snapshot was explicitly refused by the actual-model gate. Full imported-pack integrity was rechecked successfully.
 
 The earlier clean-standard-library check below records the initial scaffold revision; it is not a second current GPU/model validation.
 
@@ -31,7 +38,7 @@ The earlier clean-standard-library check below records the initial scaffold revi
 
 All policy smoke checks used the explicitly configured **hold backend**, which has no manipulation capability. These are local scaffold checks.
 
-## Not completed in this environment
+## Outstanding when the original archive was prepared
 
 - Real FLUX inference, adaptation, training or export.
 - Dataset download, actual contents audit or target-conversion replay.

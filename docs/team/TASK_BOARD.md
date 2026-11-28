@@ -10,19 +10,30 @@ The four humans and Codex/Cursor/Antigravity workers own these capabilities. Sta
 
 | Task | Owner | Initial status | Deliverable | Acceptance / dependency |
 |---|---|---|---|---|
-| LEAD | Vikkash | READY | Named owners, shared interfaces, ready queue and run naming | `make check`; every active task has a writable scope |
-| RT-01 | Vikkash | READY | Verified wrapper and real backend contract | Smoke plus real-model self-test; duplicate request/reset checks |
-| RT-02 | Vikkash | READY | Offline snapshot inventory and exact-image launch | Clean load in v13 after ML-01 produces a working model |
-| RT-03 | Vikkash | READY | Modal training/evaluation/data launch paths | Independent workers, unique outputs, resume and resource report |
-| ML-01 | Teammate 2 | READY | Real FLUX backend and seven-channel UR output | Loads local model, handles six views, legal actions; measured latency |
-| ML-02 | Teammate 2 | WAITING | Trainer, resume and export pipeline | DATA-01 audited batch; backward pass; exported model reloads via ML-01 |
+| LEAD | Vikkash | ACTIVE | Named owners, shared interfaces, ready queue and run naming | `make check`; every active task has a writable scope |
+| RT-01 | Vikkash | ACTIVE | Verified wrapper and real backend contract | Smoke plus real-model self-test; duplicate request/reset checks |
+| RT-02 | Vikkash | ACTIVE | Offline snapshot inventory and exact-image launch | Clean load in v13 after ML-01 produces a working model |
+| RT-03 | Vikkash | ACTIVE | Modal training/evaluation/data launch paths | Independent workers, unique outputs, resume and resource report |
+| ML-01 | Teammate 2 | ACTIVE | Real FLUX backend and seven-channel UR output | Loads local model, handles six views, legal actions; measured latency |
+| ML-02 | Teammate 2 | ACTIVE | Trainer, resume and export pipeline | DATA-01 audited batch; backward pass; exported model reloads via ML-01 |
 | ML-03 | Teammate 2 | WAITING | Goal/recovery challenger | Baseline plus failure evidence; controlled paired gain or rejection |
-| DATA-01 | Teammate 3 | READY | Dataset audit and verified absolute-target conversion | Check success/failure mix, timestamps, camera order, command replay and grouped splits |
-| DATA-02 | Teammate 3 | READY | Simulator teacher and successful trajectories | Official public task success; save original commanded actions and outcomes |
+| DATA-01 | Teammate 3 | ACTIVE | Dataset audit and verified absolute-target conversion | Check success/failure mix, timestamps, camera order, command replay and grouped splits |
+| DATA-02 | Teammate 3 | ACTIVE | Simulator teacher and successful trajectories | Official public task success; save original commanded actions and outcomes |
 | DATA-03 | Teammate 3 | WAITING | Coverage report and bounded augmentation | Accepted source trajectories; inherit parent split; validate labels and geometry |
-| EVAL-01 | Teammate 4 | READY | Public evaluation loop and fixed seed banks | One complete recorded run, then 8-case quick screen and paired comparison |
+| EVAL-01 | Teammate 4 | ACTIVE | Public evaluation loop and fixed seed banks | One complete recorded run, then 8-case quick screen and paired comparison |
 | EVAL-02 | Teammate 4 | WAITING | Rerun timeline and failure atlas | First rollout; synchronized images/state/commands and first failure timestamp |
 | EVAL-03 | Teammate 4 | WAITING | Independent candidate review | Candidate artifact plus repeatable result; deployment/gain assessment |
+
+### First active assignments
+
+| Human owner | Current work | First handoff |
+|---|---|---|
+| Vikkash | RT-01/02 official offline image practice; RT-03 separate Modal pilot | Measured hold runtime, then a validated FLUX export and runtime record |
+| Teammate 2 | ML-01 FLUX UR adapter; ML-02 visual training windows | Load/act on actual weights, one backward pass and immutable export |
+| Teammate 3 | DATA-01 real label replay; DATA-02 recorded simulator attempt | Pinned audit, usable windows and an engine-scored demonstration |
+| Teammate 4 | EVAL-01 fixed-bank comparison; standalone camera + IK challenger | Paired report and first failed or successful placement with its evidence |
+
+The evaluation comparator is available via `python3 -m evaluation.compare --help`. A hold run has exercised both public tasks. Candidate promotion awaits a working model and complete matching seed banks. See the [teammate plan comparison](OVERNIGHT_PLAN.md#saturday-comparison-with-the-teammate-plan) for the scripted fallback, latency and training experiments.
 
 ### Encord review handoff
 

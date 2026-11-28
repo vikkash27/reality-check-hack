@@ -17,6 +17,12 @@ The uploaded [rules](competition/contestants/RULES.md#data-parts-and-models) ide
 
 The earlier assumption that the demonstration dataset was unknown is superseded. These are pack-described properties; the team still needs to inspect actual downloaded episodes and metadata.
 
+### Observed at the resolved revision
+
+The audited `v3.0` resolved to `39a058fa0a71ab0ae60dbdc14a83bab9e4964551`: 90 episodes and 22,410 frames. The publisher describes the first six action values as the next *measured* positions. In consecutive retained rows they equal the next observed state. The seventh value is the current absolute gripper command. Preserve this distinction in every training export. A difference of two achieved poses supplies a proxy action label; reconstructing actual historical controller commands requires additional measurements. [Pinned conversion configuration](https://huggingface.co/datasets/w3joe/reality-check-dataset/blob/39a058fa0a71ab0ae60dbdc14a83bab9e4964551/conversion_config.json)
+
+The audit found 59 human demonstrations, 31 policy rollouts, 14 rollout starts away from home, and no precomputed goal feature. All 90 selected recordings have provisional success labels from sampled review. Identify source episodes and review final frames before deriving goals. Keep off-home starts and transitions outside the step limits explicit in replay and filtering. [Pinned dataset card and curation](https://huggingface.co/datasets/w3joe/reality-check-dataset/tree/39a058fa0a71ab0ae60dbdc14a83bab9e4964551)
+
 ## Shared model-output boundary
 
 The backend emits seven-channel **event commands**. The first six numbers add to the previous commanded target, not the current measured joints. The seventh is an absolute gripper opening. See the [API](competition/docs/api.md#how-actions-move-the-arm).
