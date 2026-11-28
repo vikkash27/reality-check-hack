@@ -1,0 +1,894 @@
+{
+  "runtime": "native arm64 macOS, MuJoCo 4.0.1, OpenCV 4.13.0, pack 60b22ac, public office, no training",
+  "base": {
+    "route": "public",
+    "seed": 3,
+    "room": "office",
+    "yaw": 0,
+    "state": "ff093aea154f26627a123194edad1792ac9800fdc9c7248b74e524625b4ff441",
+    "stages": [
+      [
+        0,
+        "smaller_bolt_to_hole/approach"
+      ],
+      [
+        66,
+        "smaller_bolt_to_hole/descend"
+      ],
+      [
+        90,
+        "smaller_bolt_to_hole/close"
+      ],
+      [
+        120,
+        "smaller_bolt_to_hole/lift"
+      ],
+      [
+        150,
+        "smaller_bolt_to_hole/carry_out"
+      ],
+      [
+        174,
+        "smaller_bolt_to_hole/lay_flat"
+      ],
+      [
+        270,
+        "smaller_bolt_to_hole/drop"
+      ],
+      [
+        294,
+        "smaller_bolt_to_hole/reobserve"
+      ],
+      [
+        336,
+        "smaller_bolt_to_hole/approach"
+      ],
+      [
+        354,
+        "smaller_bolt_to_hole/descend"
+      ],
+      [
+        378,
+        "smaller_bolt_to_hole/close"
+      ],
+      [
+        408,
+        "smaller_bolt_to_hole/lift"
+      ],
+      [
+        438,
+        "smaller_bolt_to_hole/retry"
+      ],
+      [
+        462,
+        "smaller_bolt_to_hole/approach"
+      ],
+      [
+        474,
+        "smaller_bolt_to_hole/descend"
+      ],
+      [
+        498,
+        "smaller_bolt_to_hole/close"
+      ],
+      [
+        528,
+        "smaller_bolt_to_hole/lift"
+      ],
+      [
+        558,
+        "smaller_bolt_to_hole/orient"
+      ],
+      [
+        690,
+        "smaller_bolt_to_hole/pivot"
+      ],
+      [
+        780,
+        "smaller_bolt_to_hole/align"
+      ],
+      [
+        804,
+        "smaller_bolt_to_hole/insert"
+      ],
+      [
+        840,
+        "smaller_bolt_to_hole/open"
+      ],
+      [
+        870,
+        "smaller_bolt_to_hole/retreat"
+      ],
+      [
+        888,
+        "smaller_bolt_to_hole/finished"
+      ],
+      [
+        894,
+        "nut_to_pocket/observe"
+      ],
+      [
+        966,
+        "nut_to_pocket/orient"
+      ],
+      [
+        998,
+        "nut_to_pocket/descend"
+      ],
+      [
+        1022,
+        "nut_to_pocket/close"
+      ],
+      [
+        1054,
+        "nut_to_pocket/lift"
+      ],
+      [
+        1086,
+        "nut_to_pocket/transfer"
+      ],
+      [
+        1134,
+        "nut_to_pocket/lower"
+      ],
+      [
+        1158,
+        "nut_to_pocket/release"
+      ],
+      [
+        1190,
+        "nut_to_pocket/retreat"
+      ]
+    ],
+    "checkpoints": [
+      {
+        "step": 558,
+        "phase": "orient",
+        "tip_minus_seat_mm": [
+          -14.77,
+          -204.49,
+          141.85
+        ],
+        "tip_palm_mm": [
+          -65.64,
+          -0.1,
+          109.68
+        ],
+        "axis_palm": [
+          0.9999,
+          0.0128,
+          0.0059
+        ],
+        "hole_error_mm": [
+          0.28,
+          0.91
+        ],
+        "measured_tip_mm": [],
+        "gripper": 0.21061302860328243,
+        "tilt_deg": 90.33
+      },
+      {
+        "step": 690,
+        "phase": "pivot",
+        "tip_minus_seat_mm": [
+          1.65,
+          -19.37,
+          175.89
+        ],
+        "tip_palm_mm": [
+          -65.88,
+          0.53,
+          109.87
+        ],
+        "axis_palm": [
+          1.0,
+          0.0017,
+          0.0034
+        ],
+        "hole_error_mm": [
+          0.28,
+          0.91
+        ],
+        "measured_tip_mm": [],
+        "gripper": 0.21061379006257597,
+        "tilt_deg": 90.19
+      },
+      {
+        "step": 780,
+        "phase": "align",
+        "tip_minus_seat_mm": [
+          1.42,
+          -22.97,
+          138.64
+        ],
+        "tip_palm_mm": [
+          -66.01,
+          0.62,
+          110.63
+        ],
+        "axis_palm": [
+          1.0,
+          0.0,
+          0.0036
+        ],
+        "hole_error_mm": [
+          0.28,
+          0.91
+        ],
+        "measured_tip_mm": [],
+        "gripper": 0.21061250130211998,
+        "tilt_deg": 7.45
+      },
+      {
+        "step": 804,
+        "phase": "insert",
+        "tip_minus_seat_mm": [
+          1.04,
+          -23.48,
+          18.88
+        ],
+        "tip_palm_mm": [
+          -66.08,
+          0.63,
+          110.64
+        ],
+        "axis_palm": [
+          1.0,
+          -0.0,
+          0.0025
+        ],
+        "hole_error_mm": [
+          0.28,
+          0.91
+        ],
+        "measured_tip_mm": [],
+        "gripper": 0.21061557584010487,
+        "tilt_deg": 7.05
+      },
+      {
+        "step": 840,
+        "phase": "open",
+        "tip_minus_seat_mm": [
+          8.54,
+          -19.43,
+          -1.85
+        ],
+        "tip_palm_mm": [
+          -51.26,
+          -0.9,
+          113.51
+        ],
+        "axis_palm": [
+          0.9988,
+          0.0282,
+          -0.0393
+        ],
+        "hole_error_mm": [
+          0.28,
+          0.91
+        ],
+        "measured_tip_mm": [],
+        "gripper": 0.21068190081241694,
+        "tilt_deg": 4.7
+      },
+      {
+        "step": 870,
+        "phase": "retreat",
+        "tip_minus_seat_mm": [
+          8.48,
+          -19.61,
+          -0.01
+        ],
+        "tip_palm_mm": [
+          -38.55,
+          8.2,
+          111.2
+        ],
+        "axis_palm": [
+          0.9929,
+          0.0003,
+          -0.1194
+        ],
+        "hole_error_mm": [
+          0.28,
+          0.91
+        ],
+        "measured_tip_mm": [],
+        "gripper": 0.9967845459312926,
+        "tilt_deg": 0.03
+      }
+    ],
+    "images": "bddb12770135b8339def19b5e652ad3873ac029423b5590ebab6d44aa3565488",
+    "instruction": "Put the smaller bolt in the hole that matches its size and the nut in the hex pocket that matches its size.",
+    "initial_axis": [
+      -0.11628,
+      -0.56167,
+      -0.81915
+    ],
+    "first_bolt_fixture_contact": {
+      "step": 814,
+      "stage": "smaller_bolt_to_hole/insert"
+    },
+    "steps": 1200,
+    "success": false,
+    "score": 8.83160749448476,
+    "goals": {
+      "small_bolt": {
+        "met": false,
+        "released": true,
+        "at_rest": true,
+        "pose_ok": false,
+        "wrong_seat": null,
+        "distance_mm": 58.2,
+        "xyz_m": [
+          0.5902,
+          -0.04484,
+          0.14499
+        ],
+        "rotation": [
+          [
+            0.00028,
+            0.87281,
+            -0.48806
+          ],
+          [
+            0.00035,
+            0.48806,
+            0.87281
+          ],
+          [
+            1.0,
+            -0.00042,
+            -0.00017
+          ]
+        ],
+        "measures": {
+          "bolt_m16x50 tilt": {
+            "error": 0.0004498546786447784,
+            "tolerance": 0.17453292519943295
+          },
+          "bolt_m16x50 position": {
+            "error": 0.021361907589746217,
+            "tolerance": 0.003
+          },
+          "bolt_m16x50 height": {
+            "error": 0.05413733882616968,
+            "tolerance": 0.003
+          }
+        }
+      },
+      "nut": {
+        "met": true,
+        "released": true,
+        "at_rest": true,
+        "pose_ok": true,
+        "wrong_seat": null,
+        "distance_mm": 1.26,
+        "xyz_m": [
+          0.63876,
+          -0.10936,
+          0.11477
+        ],
+        "rotation": [
+          [
+            0.9796,
+            0.20098,
+            0.0
+          ],
+          [
+            -0.20098,
+            0.9796,
+            -0.0
+          ],
+          [
+            -0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "measures": {
+          "nut_m30 tilt": {
+            "error": 1.0106459234841571e-07,
+            "tolerance": 0.17453292519943295
+          },
+          "nut_m30 height": {
+            "error": 2.7301129017040515e-05,
+            "tolerance": 0.002
+          },
+          "nut_m30 position": {
+            "error": 0.0012641722024013262,
+            "tolerance": 0.0035000000000000022
+          },
+          "nut_m30 flat alignment": {
+            "error": 0.0017938597097453268,
+            "tolerance": 0.25782493805217516
+          }
+        }
+      }
+    },
+    "first_met": {
+      "nut": 1169
+    },
+    "bolt_fixture_steps": 75,
+    "contacts": {
+      "small_bolt": 561,
+      "large_bolt": 17,
+      "nut": 132
+    },
+    "partner_contacts": 0,
+    "max_part_motion_mm": {
+      "small_bolt": 307.58,
+      "large_bolt": 41.64,
+      "nut": 277.77,
+      "clutter0": 0,
+      "clutter1": 0,
+      "clutter2": 0
+    },
+    "clamps": {
+      "tcp_speed": 0,
+      "elbow_speed": 0,
+      "joint_clamp": 0
+    },
+    "safety": {
+      "tcp_force_n": 62.415421782329396,
+      "momentum_kg_m_s": 3.9904164346971767,
+      "power_w": 40.07611129426162
+    },
+    "stop": null,
+    "violations": [],
+    "actions": "4004400a643062ce92e6f0457ff617d77b386a676edb541760bf8cd5697c5fc3",
+    "act_s": 0.5014
+  },
+  "candidate": {
+    "route": "public",
+    "seed": 3,
+    "room": "office",
+    "yaw": 0,
+    "state": "ff093aea154f26627a123194edad1792ac9800fdc9c7248b74e524625b4ff441",
+    "stages": [
+      [
+        0,
+        "smaller_bolt_to_hole/approach"
+      ],
+      [
+        66,
+        "smaller_bolt_to_hole/descend"
+      ],
+      [
+        90,
+        "smaller_bolt_to_hole/close"
+      ],
+      [
+        120,
+        "smaller_bolt_to_hole/lift"
+      ],
+      [
+        150,
+        "smaller_bolt_to_hole/carry_out"
+      ],
+      [
+        174,
+        "smaller_bolt_to_hole/lay_flat"
+      ],
+      [
+        270,
+        "smaller_bolt_to_hole/drop"
+      ],
+      [
+        294,
+        "smaller_bolt_to_hole/reobserve"
+      ],
+      [
+        336,
+        "smaller_bolt_to_hole/approach"
+      ],
+      [
+        354,
+        "smaller_bolt_to_hole/descend"
+      ],
+      [
+        378,
+        "smaller_bolt_to_hole/close"
+      ],
+      [
+        408,
+        "smaller_bolt_to_hole/lift"
+      ],
+      [
+        438,
+        "smaller_bolt_to_hole/retry"
+      ],
+      [
+        462,
+        "smaller_bolt_to_hole/approach"
+      ],
+      [
+        474,
+        "smaller_bolt_to_hole/descend"
+      ],
+      [
+        498,
+        "smaller_bolt_to_hole/close"
+      ],
+      [
+        528,
+        "smaller_bolt_to_hole/lift"
+      ],
+      [
+        558,
+        "smaller_bolt_to_hole/orient"
+      ],
+      [
+        690,
+        "smaller_bolt_to_hole/pivot"
+      ],
+      [
+        780,
+        "smaller_bolt_to_hole/align"
+      ],
+      [
+        804,
+        "smaller_bolt_to_hole/insert"
+      ],
+      [
+        822,
+        "smaller_bolt_to_hole/open"
+      ],
+      [
+        852,
+        "smaller_bolt_to_hole/retreat"
+      ],
+      [
+        870,
+        "smaller_bolt_to_hole/finished"
+      ],
+      [
+        876,
+        "nut_to_pocket/observe"
+      ],
+      [
+        948,
+        "nut_to_pocket/orient"
+      ],
+      [
+        972,
+        "nut_to_pocket/descend"
+      ],
+      [
+        996,
+        "nut_to_pocket/close"
+      ],
+      [
+        1028,
+        "nut_to_pocket/lift"
+      ],
+      [
+        1060,
+        "nut_to_pocket/transfer"
+      ],
+      [
+        1100,
+        "nut_to_pocket/lower"
+      ],
+      [
+        1124,
+        "nut_to_pocket/release"
+      ]
+    ],
+    "checkpoints": [
+      {
+        "step": 558,
+        "phase": "orient",
+        "tip_minus_seat_mm": [
+          -14.77,
+          -204.49,
+          141.85
+        ],
+        "tip_palm_mm": [
+          -65.64,
+          -0.1,
+          109.68
+        ],
+        "axis_palm": [
+          0.9999,
+          0.0128,
+          0.0059
+        ],
+        "hole_error_mm": [
+          0.28,
+          0.91
+        ],
+        "measured_tip_mm": [],
+        "gripper": 0.21061302860328243,
+        "tilt_deg": 90.33
+      },
+      {
+        "step": 690,
+        "phase": "pivot",
+        "tip_minus_seat_mm": [
+          1.65,
+          -19.37,
+          175.89
+        ],
+        "tip_palm_mm": [
+          -65.88,
+          0.53,
+          109.87
+        ],
+        "axis_palm": [
+          1.0,
+          0.0017,
+          0.0034
+        ],
+        "hole_error_mm": [
+          0.28,
+          0.91
+        ],
+        "measured_tip_mm": [],
+        "gripper": 0.21061379006257597,
+        "tilt_deg": 90.19
+      },
+      {
+        "step": 780,
+        "phase": "align",
+        "tip_minus_seat_mm": [
+          0.93,
+          1.61,
+          153.15
+        ],
+        "tip_palm_mm": [
+          -66.0,
+          0.62,
+          110.6
+        ],
+        "axis_palm": [
+          1.0,
+          0.0001,
+          0.0041
+        ],
+        "hole_error_mm": [
+          0.28,
+          0.91
+        ],
+        "measured_tip_mm": [
+          -65.48,
+          0.65,
+          110.64
+        ],
+        "gripper": 0.21061209757280056,
+        "tilt_deg": 7.61
+      },
+      {
+        "step": 804,
+        "phase": "insert",
+        "tip_minus_seat_mm": [
+          0.38,
+          0.81,
+          33.66
+        ],
+        "tip_palm_mm": [
+          -66.1,
+          0.63,
+          110.64
+        ],
+        "axis_palm": [
+          1.0,
+          -0.0,
+          0.0025
+        ],
+        "hole_error_mm": [
+          0.28,
+          0.91
+        ],
+        "measured_tip_mm": [
+          -65.48,
+          0.65,
+          110.64
+        ],
+        "gripper": 0.21061562432962574,
+        "tilt_deg": 7.05
+      },
+      {
+        "step": 822,
+        "phase": "open",
+        "tip_minus_seat_mm": [
+          0.51,
+          0.75,
+          -10.83
+        ],
+        "tip_palm_mm": [
+          -66.11,
+          0.65,
+          110.63
+        ],
+        "axis_palm": [
+          1.0,
+          -0.0004,
+          0.0024
+        ],
+        "hole_error_mm": [
+          0.28,
+          0.91
+        ],
+        "measured_tip_mm": [
+          -65.48,
+          0.65,
+          110.64
+        ],
+        "gripper": 0.2106160155407577,
+        "tilt_deg": 7.05
+      },
+      {
+        "step": 852,
+        "phase": "retreat",
+        "tip_minus_seat_mm": [
+          -0.04,
+          -1.95,
+          -54.19
+        ],
+        "tip_palm_mm": [
+          -107.71,
+          0.34,
+          112.86
+        ],
+        "axis_palm": [
+          0.996,
+          0.0001,
+          -0.0894
+        ],
+        "hole_error_mm": [
+          0.28,
+          0.91
+        ],
+        "measured_tip_mm": [
+          -65.48,
+          0.65,
+          110.64
+        ],
+        "gripper": 0.9967845459134308,
+        "tilt_deg": 1.75
+      }
+    ],
+    "images": "bddb12770135b8339def19b5e652ad3873ac029423b5590ebab6d44aa3565488",
+    "instruction": "Put the smaller bolt in the hole that matches its size and the nut in the hex pocket that matches its size.",
+    "initial_axis": [
+      -0.11628,
+      -0.56167,
+      -0.81915
+    ],
+    "first_bolt_fixture_contact": {
+      "step": 817,
+      "stage": "smaller_bolt_to_hole/insert"
+    },
+    "steps": 1140,
+    "success": true,
+    "score": 72.73196497659781,
+    "goals": {
+      "small_bolt": {
+        "met": true,
+        "released": true,
+        "at_rest": true,
+        "pose_ok": true,
+        "wrong_seat": null,
+        "distance_mm": 1.02,
+        "xyz_m": [
+          0.58168,
+          -0.02626,
+          0.09079
+        ],
+        "rotation": [
+          [
+            9e-05,
+            0.86718,
+            -0.49799
+          ],
+          [
+            0.03021,
+            0.49776,
+            0.86679
+          ],
+          [
+            0.99954,
+            -0.01512,
+            -0.02616
+          ]
+        ],
+        "measures": {
+          "bolt_m16x50 tilt": {
+            "error": 0.030218645067558978,
+            "tolerance": 0.17453292519943295
+          },
+          "bolt_m16x50 position": {
+            "error": 0.0019287779228819575,
+            "tolerance": 0.003
+          },
+          "bolt_m16x50 height": {
+            "error": 7.438143509919115e-05,
+            "tolerance": 0.003
+          }
+        }
+      },
+      "nut": {
+        "met": true,
+        "released": true,
+        "at_rest": true,
+        "pose_ok": true,
+        "wrong_seat": null,
+        "distance_mm": 2.13,
+        "xyz_m": [
+          0.6384,
+          -0.11039,
+          0.11477
+        ],
+        "rotation": [
+          [
+            0.9797,
+            0.20047,
+            -0.0
+          ],
+          [
+            -0.20047,
+            0.9797,
+            -0.0
+          ],
+          [
+            -0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "measures": {
+          "nut_m30 tilt": {
+            "error": 1.0215721428991925e-07,
+            "tolerance": 0.17453292519943295
+          },
+          "nut_m30 height": {
+            "error": 2.730123563314535e-05,
+            "tolerance": 0.002
+          },
+          "nut_m30 position": {
+            "error": 0.002128503330134127,
+            "tolerance": 0.0035000000000000022
+          },
+          "nut_m30 flat alignment": {
+            "error": 0.0023182183463486827,
+            "tolerance": 0.25782493805217516
+          }
+        }
+      }
+    },
+    "first_met": {
+      "small_bolt": 832,
+      "nut": 1135
+    },
+    "bolt_fixture_steps": 41,
+    "contacts": {
+      "small_bolt": 543,
+      "large_bolt": 17,
+      "nut": 124
+    },
+    "partner_contacts": 0,
+    "max_part_motion_mm": {
+      "small_bolt": 311.84,
+      "large_bolt": 41.64,
+      "nut": 278.07,
+      "clutter0": 0,
+      "clutter1": 0,
+      "clutter2": 0
+    },
+    "clamps": {
+      "tcp_speed": 0,
+      "elbow_speed": 0,
+      "joint_clamp": 0
+    },
+    "safety": {
+      "tcp_force_n": 43.493416572847885,
+      "momentum_kg_m_s": 3.982121279694983,
+      "power_w": 40.07611129426162
+    },
+    "stop": null,
+    "violations": [],
+    "actions": "f9698ae11b2c83b2c8aa845069c7bdddae4a3c83435ddee51e7e25b592347543",
+    "act_s": 0.4438
+  }
+}
