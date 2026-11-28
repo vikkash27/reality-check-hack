@@ -1,0 +1,146 @@
+{"ok": true, "entry_point": "evaluation.challengers.act_bolt.participant:PickupAndTransport"}
+
+[1/4] manifest.json
+PASS manifest.json is valid (model link is supplied in the dashboard; weights not downloaded)
+
+[2/4] your entry point (evaluation.challengers.act_bolt.participant:PickupAndTransport)
+PASS entry point resolved by rc_runtime.loader (path appended last, shadow checks, Policy resolved)
+PASS load() in 21.2 s, act() in 15855 ms on a step-0 observation: valid action_chunk (4 actions)
+
+[3/4] example servers in examples/
+PASS examples/server_fastapi: /healthz 200 {} (rc_runtime runs it as __main__)
+PASS examples/server_fastapi: /readyz ready after weights load, contract v0, schema_version 3
+PASS examples/server_fastapi: /act echoes episode_id/step (body + headers) and returns a valid joint_delta (1 action)
+PASS examples/server_stdlib: /healthz 200 {} (rc_runtime runs it as __main__)
+PASS examples/server_stdlib: /readyz ready after weights load, contract v0, schema_version 3
+PASS examples/server_stdlib: /act echoes episode_id/step (body + headers) and returns a valid joint_delta (1 action)
+
+[4/4] SDK server HTTP contract
+PASS /healthz 200 {} immediately (after 1 ms, pre-weights)
+PASS /readyz not-ready before load, contract v0, schema_version 3, capabilities
+PASS /readyz flips ready after load() completes
+PASS /act echoes episode_id/step verbatim (body + X-RC-* headers) + action
+PASS malformed /act (missing step) -> 400 with readable message
+PASS /act rejects schema v2 and incomplete goal views
+PASS a failed load() stays not-ready and exposes only a bounded error
+
+16 passed · 0 skipped · 0 notes
+ALL PASS
+
+[rc_runtime] serving HTTP contract v0, schema 3, on port 8080
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] ready
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+BENCHMARK {"platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.39", "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 620.70.06, 97887 MiB", "uid": 10001, "lerobot": "0.7.0", "torch": "2.14.1", "ready": {"ready": true, "contract": "v0", "schema_version": 3, "capabilities": {"chunking": true, "caching": false}}, "startup_s": 17.830923860000006, "public_reset_http_calls": 30, "p50_ms": 19.085062500003858, "p95_nearest_rank_ms": 23.153411999999207, "max_ms": 23.42350099999635, "samples_ms": [21.07071500000046, 19.72630600000258, 18.029477999995436, 19.226380000006316, 18.913289000003886, 18.348126999995884, 19.287909999995634, 19.37638100000072, 18.047524000003534, 18.483867000000487, 18.26493399999407, 18.45371299999954, 18.885558000000913, 18.206648000003156, 18.597353999993516, 18.790949000006663, 20.69667499999639, 18.860612000011656, 23.153411999999207, 18.589982999998256, 19.17084900000532, 23.42350099999635, 20.486314999999422, 19.689332999988096, 18.27680200000259, 22.90295399998854, 18.999276000002396, 19.89631700000416, 21.928408999997373, 19.264816999992718], "gpu_memory_after_warmup": "863 MiB"}

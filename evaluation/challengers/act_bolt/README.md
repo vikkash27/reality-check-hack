@@ -1,5 +1,20 @@
 # DEX-16 · M30 bolt pickup and tray placement
 
+**Retain the geometric champion.** It completed 14 of the 16 paired stock resets. The independently selected ACT pickup followed by deterministic transport completed two. Both ACT completions were leaning bolts and both were also completed by the champion.
+
+| Verified on the same resets | Frozen champion | ACT pickup and transport |
+|---|---:|---:|
+| Rested placement and completion | 14/16 | 2/16 |
+| Mean simulator score | 86.496 | 10.257 |
+| At least one target pad contact | 16/16 | 7/16 |
+| Two pads on the bolt simultaneously | 16/16 | 4/16 |
+| Two-pad-supported lift ≥10 mm | 16/16 | 3/16 |
+| Two-pad-supported lift ≥55 mm | 16/16 | 2/16 |
+| Protective stops | 1 | 6 |
+| Maximum cumulative local policy seconds | 0.190 | 8.994 |
+
+ACT issued a close command on 14 starts. Two reached the guarded handoff (steps 700 and 572) and both completed. A third reached a 10 mm bilateral lift and timed out. Three ACT runs hit the force threshold, two crossed the front workspace plane and one crossed the left plane. The champion had one force stop. The limiting stage on this panel was learned pickup. Twelve cases succeeded only with the champion, two with both and two with neither. The paired comparison verified all initial states, all six JPEGs per reset, 32 applied-row digests and zero nonterminal commanded-target reconstruction error. [Paired summary](evidence/selected/summary.json) · [Selected snapshot and case freeze](evidence/selected/act-freeze.json)
+
 ## Frozen comparison
 
 The panel commit `b053687` reserves 16 consecutive even seeds, 93618200 through 93618230, cycling through office, workshop, industrial_bay and real_cell. These are unmodified stock public resets with the native M30 bolt, clutter, goal and camera randomisation. Nine bolts lie on their sides, four lean and three stand. The prior repository history had no reference to this seed block. The panel was checked against the 300-parent fit, prior public development panels and the promotion/final seed banks. The bundle builder separately checks the ACT train and validation manifests for any overlap. No sealed cases were opened.
@@ -51,3 +66,14 @@ Native physics used macOS ARM64, MuJoCo 4.0.1, OpenCV 4.13.0 and an Apple M4 Pro
 Each report has a corresponding JSON trace. The local runner compresses its output and the evidence publisher verifies and expands it before committing. `calls` contains request step, phase, row count and wall seconds. `rows` contains post-step index, seven applied command values, number of contacting target pads, change in bolt height from reset in metres, goal predicate, at-rest predicate and release predicate. Extended traces also include the vector from the bolt body origin to pad midpoint in world metres, measured gripper and palm position. The first open-gripper movement is reported as approach, the first gripper command below 0.5 as close, and rest placement requires every goal, rest and release predicate. The organiser's consecutive-success hold determines final completion.
 
 Optional recording uses `ACT_CAPTURE_DIR` and `ACT_CAPTURE_SEED` to save actual decision JPEGs during a run. Pass that directory, an output RRD path and the corresponding extended report paths to `python -m evaluation.challengers.act_bolt.recording` in an environment with `rerun-sdk==0.26.2`. Each arm has camera views, goals, gripper and action traces and terminal events. Capture, reporting and Rerun never execute inside the participant.
+
+
+## Handoff
+
+DEX-16 evaluation, core lane, Vikkash Sureshkumar integration owner. Input integration commit `f9b931e`, panel preregistration `b053687`, participant freeze `e2fa168`, first complete paired results `c713d2b`. Owned scope is this directory. The 101 training and four validation parents belong to the learning workstream. The step-10000 result was selected there before evaluation. Immutable weights are in private Modal volume `reality-check-flux3-pilot` at `runs/act-bolt/standalone01a/step-10000`. The selected model SHA-256 is `520a842a76111cd40dc9ce1745bc9d41564c8865caf3153bcf307ca6ffc16443`.
+
+The eight scoped tests pass in the learner environment. The repository check passes 283 tests with 16 skips. Native ARM64 organiser v13 selfcheck resolved the candidate with the real loader and actual weights, followed by 16 self-test passes and zero skips. [Scoped tests](evidence/selected/scoped-tests.txt) · [ARM64 actual-snapshot result](evidence/selected/organiser-arm64.txt)
+
+The paired native runs used local compute. No demonstration generation, submission, calibration refit or change to production entry points was performed. No runtime dependencies were added to the repository. ROS or real-arm behavior and hidden-task generalization were outside this test. A separate hybrid checkpoint requires an independent freeze before comparison.
+
+The selected export also passed the native AMD64 v13 organiser self-test on an RTX PRO 6000 Blackwell Server Edition (16 passes, zero skips). The service took 17.83 s to reach ready. After three warmups, 30 full loopback HTTP calls cycled three earlier public reset packets, each with a fresh episode ID. Median was 19.09 ms, p95 was 23.15 ms, and GPU memory after warmup was 863 MiB. These are reset-request timings. The matched closed-loop measurements above come from the native Mac engine. Modal metered 64.0 GPU seconds, 256.0 CPU-core seconds and 768.0 GiB-seconds of memory for the deployment probe, estimated at $0.0691 using the account's listed rates. [AMD64 actual-snapshot self-test and HTTP timings](evidence/selected/amd64/organiser.txt) · [Metered usage](evidence/selected/amd64/usage.json)
