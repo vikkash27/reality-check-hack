@@ -1,0 +1,1089 @@
+{
+  "schema_version": 2,
+  "status": "CURRENT_TEAM_TASK_CATALOG",
+  "source_priority": "Uploaded pack + docs/team/ROLES.md",
+  "core_count": 13,
+  "burst_count": 32,
+  "reserve_count": 5,
+  "capacity_note": "13 core capability roles plus 37 lightweight QA task templates. Devin can expand distinct case/artifact shards to 2–50 concurrent QA sessions. It does not operate heavy jobs.",
+  "human_owners": [
+    {
+      "id": "H1",
+      "name": "Vikkash Sureshkumar",
+      "github": null,
+      "workstream": "runtime_integration",
+      "core_agents": [
+        "LEAD",
+        "RT-01",
+        "RT-02",
+        "RT-03"
+      ],
+      "owns": [
+        "manifest.json",
+        "policy/entrypoint.py",
+        "policy/actions.py",
+        "policy/backends/base.py",
+        "infra/",
+        "tools/",
+        "shared configuration and build files"
+      ]
+    },
+    {
+      "id": "H2",
+      "name": "Teammate 2",
+      "github": null,
+      "workstream": "learning",
+      "core_agents": [
+        "ML-01",
+        "ML-02",
+        "ML-03"
+      ],
+      "owns": [
+        "policy/backends/flux.py",
+        "training/",
+        "training configurations"
+      ]
+    },
+    {
+      "id": "H3",
+      "name": "Teammate 3",
+      "github": null,
+      "workstream": "simulation_data",
+      "core_agents": [
+        "DATA-01",
+        "DATA-02",
+        "DATA-03"
+      ],
+      "owns": [
+        "data_pipeline/",
+        "data configurations and manifests"
+      ]
+    },
+    {
+      "id": "H4",
+      "name": "Teammate 4",
+      "github": null,
+      "workstream": "evaluation",
+      "core_agents": [
+        "EVAL-01",
+        "EVAL-02",
+        "EVAL-03"
+      ],
+      "owns": [
+        "evaluation/",
+        "evaluation configurations and result summaries"
+      ]
+    }
+  ],
+  "participant_pack": {
+    "archive_name": "reality-check-contestant-pack.zip",
+    "archive_sha256": "c0273d7860575cea92398587577cbc1ff540fd40af9e31ec07301dc9effcdffe",
+    "archive_root": "reality-check-practice",
+    "published_from": "f864e36a1fd1d948222db176a43043a7e3b8db03",
+    "source_priority": "Uploaded participant pack; newer than the earlier research snapshot.",
+    "import_destination": ".local/contestant-pack",
+    "reference_files": {
+      "README.md": "a494abcab6cc88dd4d665200bc1cf719d524b7815d1cd8e05e2482f1b3ff64af",
+      "contestants/RULES.md": "59978d426515de7770521b4d65cc6e90ea4c0db5bae16cc53f2257622458afb3",
+      "docs/api.md": "7b4a1e347a068eda7e87038ca1ba6e7c66275c0037043241e5d91f55c06f5c9d",
+      "runtime/release.json": "8769968e2581d0870ac0db0c5ed7cc15526cec0919071f1f060a08fe8c8942df",
+      "contestants/KNOWN-ISSUES.md": "a88e359f8c22849ab2e6fa2cefa590802b02a3e06a910c5648272953a5fc8326"
+    }
+  },
+  "handoff_template": "docs/team/HANDOFF_TEMPLATE.md",
+  "tasks": [
+    {
+      "id": "LEAD",
+      "human_owner": "H1",
+      "kind": "core",
+      "title": "Integration and experiment coordinator",
+      "owned_paths": [
+        "docs/team/TASK_BOARD.md",
+        "planning/agent_tasks.json"
+      ],
+      "deliverable": "Ready tasks, compatible interfaces, recorded champion and resource envelopes.",
+      "acceptance": "make check",
+      "depends_on": [],
+      "status": "READY",
+      "execution_pool": "core",
+      "providers": [
+        "Codex",
+        "Cursor",
+        "Antigravity"
+      ]
+    },
+    {
+      "id": "RT-01",
+      "human_owner": "H1",
+      "kind": "core",
+      "title": "Policy contract",
+      "owned_paths": [
+        "policy/entrypoint.py",
+        "policy/actions.py",
+        "policy/backends/base.py",
+        "tests/test_policy.py"
+      ],
+      "deliverable": "Actual backend output passes contract, duplicate and reset checks.",
+      "acceptance": "make check",
+      "depends_on": [],
+      "status": "READY",
+      "execution_pool": "core",
+      "providers": [
+        "Codex",
+        "Cursor",
+        "Antigravity"
+      ]
+    },
+    {
+      "id": "RT-02",
+      "human_owner": "H1",
+      "kind": "core",
+      "title": "Offline package",
+      "owned_paths": [
+        "tools/preflight.py",
+        "tools/run_checks.py",
+        "release tooling"
+      ],
+      "deliverable": "Complete candidate snapshot loads in the pinned offline image.",
+      "acceptance": "make preflight; actual snapshot self-test and image practice",
+      "depends_on": [],
+      "status": "READY",
+      "execution_pool": "core",
+      "providers": [
+        "Codex",
+        "Cursor",
+        "Antigravity"
+      ]
+    },
+    {
+      "id": "RT-03",
+      "human_owner": "H1",
+      "kind": "core",
+      "title": "Compute and latency",
+      "owned_paths": [
+        "infra/modal/",
+        "latency tooling"
+      ],
+      "deliverable": "Restartable independent workers and measured end-to-end request budget.",
+      "acceptance": "Recorded bounded GPU pilot and latency artifact",
+      "depends_on": [],
+      "status": "READY",
+      "execution_pool": "core",
+      "providers": [
+        "Codex",
+        "Cursor",
+        "Antigravity"
+      ]
+    },
+    {
+      "id": "ML-01",
+      "human_owner": "H2",
+      "kind": "core",
+      "title": "FLUX embodiment",
+      "owned_paths": [
+        "policy/backends/flux.py",
+        "model preprocessing"
+      ],
+      "deliverable": "Real FLUX checkpoint produces audited seven-channel commands.",
+      "acceptance": "Actual model load/act plus action-conversion fixture",
+      "depends_on": [],
+      "status": "READY",
+      "acceptance_dependencies": [
+        "DATA-01"
+      ],
+      "execution_pool": "core",
+      "providers": [
+        "Codex",
+        "Cursor",
+        "Antigravity"
+      ]
+    },
+    {
+      "id": "ML-02",
+      "human_owner": "H2",
+      "kind": "core",
+      "title": "Trainer and exporter",
+      "owned_paths": [
+        "training/",
+        "training configs"
+      ],
+      "deliverable": "Full backward pilot, resumable run and export reload.",
+      "acceptance": "Four full updates and offline reload of their export",
+      "depends_on": [
+        "DATA-01",
+        "ML-01"
+      ],
+      "status": "WAITING_FOR_INPUTS",
+      "execution_pool": "core",
+      "providers": [
+        "Codex",
+        "Cursor",
+        "Antigravity"
+      ]
+    },
+    {
+      "id": "ML-03",
+      "human_owner": "H2",
+      "kind": "core",
+      "title": "Goal and recovery modelling",
+      "owned_paths": [
+        "training/experiments/",
+        "policy experimental modules"
+      ],
+      "deliverable": "Controlled hypothesis accepted or rejected using matched rollouts.",
+      "acceptance": "Paired comparison artifact",
+      "depends_on": [
+        "ML-02",
+        "EVAL-01"
+      ],
+      "status": "WAITING_FOR_INPUTS",
+      "execution_pool": "core",
+      "providers": [
+        "Codex",
+        "Cursor",
+        "Antigravity"
+      ]
+    },
+    {
+      "id": "DATA-01",
+      "human_owner": "H3",
+      "kind": "core",
+      "title": "Real-data audit and conversion",
+      "owned_paths": [
+        "data_pipeline/ingest/",
+        "data_pipeline/conversion/",
+        "data manifests"
+      ],
+      "deliverable": "Dataset audit, success labels, goal decision, validated command conversion and grouped splits.",
+      "acceptance": "Replayed sample episode and documented schema",
+      "depends_on": [],
+      "status": "READY",
+      "execution_pool": "core",
+      "providers": [
+        "Codex",
+        "Cursor",
+        "Antigravity"
+      ]
+    },
+    {
+      "id": "DATA-02",
+      "human_owner": "H3",
+      "kind": "core",
+      "title": "Simulator demonstrations",
+      "owned_paths": [
+        "data_pipeline/simulation/"
+      ],
+      "deliverable": "Successful generated and corrective episodes with attempted/accepted counts.",
+      "acceptance": "Official engine rollout and audited exported commands",
+      "depends_on": [],
+      "status": "READY",
+      "execution_pool": "core",
+      "providers": [
+        "Codex",
+        "Cursor",
+        "Antigravity"
+      ]
+    },
+    {
+      "id": "DATA-03",
+      "human_owner": "H3",
+      "kind": "core",
+      "title": "Coverage and augmentation",
+      "owned_paths": [
+        "data_pipeline/augmentation/",
+        "coverage reports"
+      ],
+      "deliverable": "Verified training-only variants and measurable coverage/utility.",
+      "acceptance": "Geometry/time audit plus paired candidate result",
+      "depends_on": [
+        "DATA-01",
+        "DATA-02"
+      ],
+      "status": "WAITING_FOR_INPUTS",
+      "execution_pool": "core",
+      "providers": [
+        "Codex",
+        "Cursor",
+        "Antigravity"
+      ]
+    },
+    {
+      "id": "EVAL-01",
+      "human_owner": "H4",
+      "kind": "core",
+      "title": "Evaluation runner",
+      "owned_paths": [
+        "evaluation/",
+        "configs/evaluation.json"
+      ],
+      "deliverable": "Repeatable quick/promotion/final seed suites with per-episode results.",
+      "acceptance": "Actual public run; paired immutable-checkpoint comparison",
+      "depends_on": [],
+      "status": "READY",
+      "execution_pool": "core",
+      "providers": [
+        "Codex",
+        "Cursor",
+        "Antigravity"
+      ]
+    },
+    {
+      "id": "EVAL-02",
+      "human_owner": "H4",
+      "kind": "core",
+      "title": "Rerun and failure diagnosis",
+      "owned_paths": [
+        "evaluation/review/"
+      ],
+      "deliverable": "Synchronized rollouts and ranked recovery/data tasks.",
+      "acceptance": "Viewable recorded rollout and failure report",
+      "depends_on": [
+        "EVAL-01"
+      ],
+      "status": "WAITING_FOR_INPUTS",
+      "execution_pool": "core",
+      "providers": [
+        "Codex",
+        "Cursor",
+        "Antigravity"
+      ]
+    },
+    {
+      "id": "EVAL-03",
+      "human_owner": "H4",
+      "kind": "core",
+      "title": "Independent verification",
+      "owned_paths": [
+        "evaluation/reviews/"
+      ],
+      "deliverable": "Reproduced result and retain/promote recommendation.",
+      "acceptance": "Reproduction on matching revisions and cases",
+      "depends_on": [
+        "EVAL-01"
+      ],
+      "status": "WAITING_FOR_INPUTS",
+      "execution_pool": "core",
+      "providers": [
+        "Codex",
+        "Cursor",
+        "Antigravity"
+      ]
+    },
+    {
+      "id": "QA-CONTRACT-01",
+      "kind": "burst",
+      "execution_pool": "devin_qa",
+      "provider": "Devin",
+      "human_owner": "H1",
+      "title": "Reproduce one contract/unit regression on a fixed revision",
+      "depends_on": [
+        "RT-01"
+      ],
+      "owned_paths": [
+        "runs/qa/QA-CONTRACT-01/ (report artifacts only)"
+      ],
+      "status": "WAITING_FOR_REVIEW_INPUT",
+      "deliverable": "Reproducible finding or explicit no-issue result, severity, revision, command and evidence",
+      "acceptance": "Core owner reproduces material findings; QA does not merge fixes",
+      "timebox_minutes": 20,
+      "compute": "CPU only; no cloud/GPU job launch"
+    },
+    {
+      "id": "QA-CONTRACT-02",
+      "kind": "burst",
+      "execution_pool": "devin_qa",
+      "provider": "Devin",
+      "human_owner": "H1",
+      "title": "Reproduce one contract/unit regression on a fixed revision",
+      "depends_on": [
+        "RT-01"
+      ],
+      "owned_paths": [
+        "runs/qa/QA-CONTRACT-02/ (report artifacts only)"
+      ],
+      "status": "WAITING_FOR_REVIEW_INPUT",
+      "deliverable": "Reproducible finding or explicit no-issue result, severity, revision, command and evidence",
+      "acceptance": "Core owner reproduces material findings; QA does not merge fixes",
+      "timebox_minutes": 20,
+      "compute": "CPU only; no cloud/GPU job launch"
+    },
+    {
+      "id": "QA-CONTRACT-03",
+      "kind": "burst",
+      "execution_pool": "devin_qa",
+      "provider": "Devin",
+      "human_owner": "H1",
+      "title": "Reproduce one contract/unit regression on a fixed revision",
+      "depends_on": [
+        "RT-01"
+      ],
+      "owned_paths": [
+        "runs/qa/QA-CONTRACT-03/ (report artifacts only)"
+      ],
+      "status": "WAITING_FOR_REVIEW_INPUT",
+      "deliverable": "Reproducible finding or explicit no-issue result, severity, revision, command and evidence",
+      "acceptance": "Core owner reproduces material findings; QA does not merge fixes",
+      "timebox_minutes": 20,
+      "compute": "CPU only; no cloud/GPU job launch"
+    },
+    {
+      "id": "QA-CONTRACT-04",
+      "kind": "burst",
+      "execution_pool": "devin_qa",
+      "provider": "Devin",
+      "human_owner": "H1",
+      "title": "Reproduce one contract/unit regression on a fixed revision",
+      "depends_on": [
+        "RT-01"
+      ],
+      "owned_paths": [
+        "runs/qa/QA-CONTRACT-04/ (report artifacts only)"
+      ],
+      "status": "WAITING_FOR_REVIEW_INPUT",
+      "deliverable": "Reproducible finding or explicit no-issue result, severity, revision, command and evidence",
+      "acceptance": "Core owner reproduces material findings; QA does not merge fixes",
+      "timebox_minutes": 20,
+      "compute": "CPU only; no cloud/GPU job launch"
+    },
+    {
+      "id": "QA-CONTRACT-05",
+      "kind": "burst",
+      "execution_pool": "devin_qa",
+      "provider": "Devin",
+      "human_owner": "H1",
+      "title": "Reproduce one contract/unit regression on a fixed revision",
+      "depends_on": [
+        "RT-01"
+      ],
+      "owned_paths": [
+        "runs/qa/QA-CONTRACT-05/ (report artifacts only)"
+      ],
+      "status": "WAITING_FOR_REVIEW_INPUT",
+      "deliverable": "Reproducible finding or explicit no-issue result, severity, revision, command and evidence",
+      "acceptance": "Core owner reproduces material findings; QA does not merge fixes",
+      "timebox_minutes": 20,
+      "compute": "CPU only; no cloud/GPU job launch"
+    },
+    {
+      "id": "QA-CONTRACT-06",
+      "kind": "burst",
+      "execution_pool": "devin_qa",
+      "provider": "Devin",
+      "human_owner": "H1",
+      "title": "Reproduce one contract/unit regression on a fixed revision",
+      "depends_on": [
+        "RT-01"
+      ],
+      "owned_paths": [
+        "runs/qa/QA-CONTRACT-06/ (report artifacts only)"
+      ],
+      "status": "WAITING_FOR_REVIEW_INPUT",
+      "deliverable": "Reproducible finding or explicit no-issue result, severity, revision, command and evidence",
+      "acceptance": "Core owner reproduces material findings; QA does not merge fixes",
+      "timebox_minutes": 20,
+      "compute": "CPU only; no cloud/GPU job launch"
+    },
+    {
+      "id": "QA-CONTRACT-07",
+      "kind": "burst",
+      "execution_pool": "devin_qa",
+      "provider": "Devin",
+      "human_owner": "H1",
+      "title": "Reproduce one contract/unit regression on a fixed revision",
+      "depends_on": [
+        "RT-01"
+      ],
+      "owned_paths": [
+        "runs/qa/QA-CONTRACT-07/ (report artifacts only)"
+      ],
+      "status": "WAITING_FOR_REVIEW_INPUT",
+      "deliverable": "Reproducible finding or explicit no-issue result, severity, revision, command and evidence",
+      "acceptance": "Core owner reproduces material findings; QA does not merge fixes",
+      "timebox_minutes": 20,
+      "compute": "CPU only; no cloud/GPU job launch"
+    },
+    {
+      "id": "QA-CONTRACT-08",
+      "kind": "burst",
+      "execution_pool": "devin_qa",
+      "provider": "Devin",
+      "human_owner": "H1",
+      "title": "Reproduce one contract/unit regression on a fixed revision",
+      "depends_on": [
+        "RT-01"
+      ],
+      "owned_paths": [
+        "runs/qa/QA-CONTRACT-08/ (report artifacts only)"
+      ],
+      "status": "WAITING_FOR_REVIEW_INPUT",
+      "deliverable": "Reproducible finding or explicit no-issue result, severity, revision, command and evidence",
+      "acceptance": "Core owner reproduces material findings; QA does not merge fixes",
+      "timebox_minutes": 20,
+      "compute": "CPU only; no cloud/GPU job launch"
+    },
+    {
+      "id": "QA-DATA-01",
+      "kind": "burst",
+      "execution_pool": "devin_qa",
+      "provider": "Devin",
+      "human_owner": "H3",
+      "title": "Review one small exported data manifest or audit sample",
+      "depends_on": [
+        "DATA-01"
+      ],
+      "owned_paths": [
+        "runs/qa/QA-DATA-01/ (report artifacts only)"
+      ],
+      "status": "WAITING_FOR_REVIEW_INPUT",
+      "deliverable": "Reproducible finding or explicit no-issue result, severity, revision, command and evidence",
+      "acceptance": "Core owner reproduces material findings; QA does not merge fixes",
+      "timebox_minutes": 20,
+      "compute": "CPU only; no cloud/GPU job launch"
+    },
+    {
+      "id": "QA-DATA-02",
+      "kind": "burst",
+      "execution_pool": "devin_qa",
+      "provider": "Devin",
+      "human_owner": "H3",
+      "title": "Review one small exported data manifest or audit sample",
+      "depends_on": [
+        "DATA-01"
+      ],
+      "owned_paths": [
+        "runs/qa/QA-DATA-02/ (report artifacts only)"
+      ],
+      "status": "WAITING_FOR_REVIEW_INPUT",
+      "deliverable": "Reproducible finding or explicit no-issue result, severity, revision, command and evidence",
+      "acceptance": "Core owner reproduces material findings; QA does not merge fixes",
+      "timebox_minutes": 20,
+      "compute": "CPU only; no cloud/GPU job launch"
+    },
+    {
+      "id": "QA-DATA-03",
+      "kind": "burst",
+      "execution_pool": "devin_qa",
+      "provider": "Devin",
+      "human_owner": "H3",
+      "title": "Review one small exported data manifest or audit sample",
+      "depends_on": [
+        "DATA-01"
+      ],
+      "owned_paths": [
+        "runs/qa/QA-DATA-03/ (report artifacts only)"
+      ],
+      "status": "WAITING_FOR_REVIEW_INPUT",
+      "deliverable": "Reproducible finding or explicit no-issue result, severity, revision, command and evidence",
+      "acceptance": "Core owner reproduces material findings; QA does not merge fixes",
+      "timebox_minutes": 20,
+      "compute": "CPU only; no cloud/GPU job launch"
+    },
+    {
+      "id": "QA-DATA-04",
+      "kind": "burst",
+      "execution_pool": "devin_qa",
+      "provider": "Devin",
+      "human_owner": "H3",
+      "title": "Review one small exported data manifest or audit sample",
+      "depends_on": [
+        "DATA-01"
+      ],
+      "owned_paths": [
+        "runs/qa/QA-DATA-04/ (report artifacts only)"
+      ],
+      "status": "WAITING_FOR_REVIEW_INPUT",
+      "deliverable": "Reproducible finding or explicit no-issue result, severity, revision, command and evidence",
+      "acceptance": "Core owner reproduces material findings; QA does not merge fixes",
+      "timebox_minutes": 20,
+      "compute": "CPU only; no cloud/GPU job launch"
+    },
+    {
+      "id": "QA-DATA-05",
+      "kind": "burst",
+      "execution_pool": "devin_qa",
+      "provider": "Devin",
+      "human_owner": "H3",
+      "title": "Review one small exported data manifest or audit sample",
+      "depends_on": [
+        "DATA-01"
+      ],
+      "owned_paths": [
+        "runs/qa/QA-DATA-05/ (report artifacts only)"
+      ],
+      "status": "WAITING_FOR_REVIEW_INPUT",
+      "deliverable": "Reproducible finding or explicit no-issue result, severity, revision, command and evidence",
+      "acceptance": "Core owner reproduces material findings; QA does not merge fixes",
+      "timebox_minutes": 20,
+      "compute": "CPU only; no cloud/GPU job launch"
+    },
+    {
+      "id": "QA-DATA-06",
+      "kind": "burst",
+      "execution_pool": "devin_qa",
+      "provider": "Devin",
+      "human_owner": "H3",
+      "title": "Review one small exported data manifest or audit sample",
+      "depends_on": [
+        "DATA-01"
+      ],
+      "owned_paths": [
+        "runs/qa/QA-DATA-06/ (report artifacts only)"
+      ],
+      "status": "WAITING_FOR_REVIEW_INPUT",
+      "deliverable": "Reproducible finding or explicit no-issue result, severity, revision, command and evidence",
+      "acceptance": "Core owner reproduces material findings; QA does not merge fixes",
+      "timebox_minutes": 20,
+      "compute": "CPU only; no cloud/GPU job launch"
+    },
+    {
+      "id": "QA-ARTIFACT-01",
+      "kind": "burst",
+      "execution_pool": "devin_qa",
+      "provider": "Devin",
+      "human_owner": "H1",
+      "title": "Inspect one snapshot/config/source inventory from a core export",
+      "depends_on": [
+        "RT-02"
+      ],
+      "owned_paths": [
+        "runs/qa/QA-ARTIFACT-01/ (report artifacts only)"
+      ],
+      "status": "WAITING_FOR_REVIEW_INPUT",
+      "deliverable": "Reproducible finding or explicit no-issue result, severity, revision, command and evidence",
+      "acceptance": "Core owner reproduces material findings; QA does not merge fixes",
+      "timebox_minutes": 20,
+      "compute": "CPU only; no cloud/GPU job launch"
+    },
+    {
+      "id": "QA-ARTIFACT-02",
+      "kind": "burst",
+      "execution_pool": "devin_qa",
+      "provider": "Devin",
+      "human_owner": "H1",
+      "title": "Inspect one snapshot/config/source inventory from a core export",
+      "depends_on": [
+        "RT-02"
+      ],
+      "owned_paths": [
+        "runs/qa/QA-ARTIFACT-02/ (report artifacts only)"
+      ],
+      "status": "WAITING_FOR_REVIEW_INPUT",
+      "deliverable": "Reproducible finding or explicit no-issue result, severity, revision, command and evidence",
+      "acceptance": "Core owner reproduces material findings; QA does not merge fixes",
+      "timebox_minutes": 20,
+      "compute": "CPU only; no cloud/GPU job launch"
+    },
+    {
+      "id": "QA-ARTIFACT-03",
+      "kind": "burst",
+      "execution_pool": "devin_qa",
+      "provider": "Devin",
+      "human_owner": "H1",
+      "title": "Inspect one snapshot/config/source inventory from a core export",
+      "depends_on": [
+        "RT-02"
+      ],
+      "owned_paths": [
+        "runs/qa/QA-ARTIFACT-03/ (report artifacts only)"
+      ],
+      "status": "WAITING_FOR_REVIEW_INPUT",
+      "deliverable": "Reproducible finding or explicit no-issue result, severity, revision, command and evidence",
+      "acceptance": "Core owner reproduces material findings; QA does not merge fixes",
+      "timebox_minutes": 20,
+      "compute": "CPU only; no cloud/GPU job launch"
+    },
+    {
+      "id": "QA-ARTIFACT-04",
+      "kind": "burst",
+      "execution_pool": "devin_qa",
+      "provider": "Devin",
+      "human_owner": "H1",
+      "title": "Inspect one snapshot/config/source inventory from a core export",
+      "depends_on": [
+        "RT-02"
+      ],
+      "owned_paths": [
+        "runs/qa/QA-ARTIFACT-04/ (report artifacts only)"
+      ],
+      "status": "WAITING_FOR_REVIEW_INPUT",
+      "deliverable": "Reproducible finding or explicit no-issue result, severity, revision, command and evidence",
+      "acceptance": "Core owner reproduces material findings; QA does not merge fixes",
+      "timebox_minutes": 20,
+      "compute": "CPU only; no cloud/GPU job launch"
+    },
+    {
+      "id": "QA-ARTIFACT-05",
+      "kind": "burst",
+      "execution_pool": "devin_qa",
+      "provider": "Devin",
+      "human_owner": "H1",
+      "title": "Inspect one snapshot/config/source inventory from a core export",
+      "depends_on": [
+        "RT-02"
+      ],
+      "owned_paths": [
+        "runs/qa/QA-ARTIFACT-05/ (report artifacts only)"
+      ],
+      "status": "WAITING_FOR_REVIEW_INPUT",
+      "deliverable": "Reproducible finding or explicit no-issue result, severity, revision, command and evidence",
+      "acceptance": "Core owner reproduces material findings; QA does not merge fixes",
+      "timebox_minutes": 20,
+      "compute": "CPU only; no cloud/GPU job launch"
+    },
+    {
+      "id": "QA-ARTIFACT-06",
+      "kind": "burst",
+      "execution_pool": "devin_qa",
+      "provider": "Devin",
+      "human_owner": "H1",
+      "title": "Inspect one snapshot/config/source inventory from a core export",
+      "depends_on": [
+        "RT-02"
+      ],
+      "owned_paths": [
+        "runs/qa/QA-ARTIFACT-06/ (report artifacts only)"
+      ],
+      "status": "WAITING_FOR_REVIEW_INPUT",
+      "deliverable": "Reproducible finding or explicit no-issue result, severity, revision, command and evidence",
+      "acceptance": "Core owner reproduces material findings; QA does not merge fixes",
+      "timebox_minutes": 20,
+      "compute": "CPU only; no cloud/GPU job launch"
+    },
+    {
+      "id": "QA-RESULTS-01",
+      "kind": "burst",
+      "execution_pool": "devin_qa",
+      "provider": "Devin",
+      "human_owner": "H4",
+      "title": "Check one saved evaluation shard or comparison for consistency",
+      "depends_on": [
+        "EVAL-01"
+      ],
+      "owned_paths": [
+        "runs/qa/QA-RESULTS-01/ (report artifacts only)"
+      ],
+      "status": "WAITING_FOR_REVIEW_INPUT",
+      "deliverable": "Reproducible finding or explicit no-issue result, severity, revision, command and evidence",
+      "acceptance": "Core owner reproduces material findings; QA does not merge fixes",
+      "timebox_minutes": 20,
+      "compute": "CPU only; no cloud/GPU job launch"
+    },
+    {
+      "id": "QA-RESULTS-02",
+      "kind": "burst",
+      "execution_pool": "devin_qa",
+      "provider": "Devin",
+      "human_owner": "H4",
+      "title": "Check one saved evaluation shard or comparison for consistency",
+      "depends_on": [
+        "EVAL-01"
+      ],
+      "owned_paths": [
+        "runs/qa/QA-RESULTS-02/ (report artifacts only)"
+      ],
+      "status": "WAITING_FOR_REVIEW_INPUT",
+      "deliverable": "Reproducible finding or explicit no-issue result, severity, revision, command and evidence",
+      "acceptance": "Core owner reproduces material findings; QA does not merge fixes",
+      "timebox_minutes": 20,
+      "compute": "CPU only; no cloud/GPU job launch"
+    },
+    {
+      "id": "QA-RESULTS-03",
+      "kind": "burst",
+      "execution_pool": "devin_qa",
+      "provider": "Devin",
+      "human_owner": "H4",
+      "title": "Check one saved evaluation shard or comparison for consistency",
+      "depends_on": [
+        "EVAL-01"
+      ],
+      "owned_paths": [
+        "runs/qa/QA-RESULTS-03/ (report artifacts only)"
+      ],
+      "status": "WAITING_FOR_REVIEW_INPUT",
+      "deliverable": "Reproducible finding or explicit no-issue result, severity, revision, command and evidence",
+      "acceptance": "Core owner reproduces material findings; QA does not merge fixes",
+      "timebox_minutes": 20,
+      "compute": "CPU only; no cloud/GPU job launch"
+    },
+    {
+      "id": "QA-RESULTS-04",
+      "kind": "burst",
+      "execution_pool": "devin_qa",
+      "provider": "Devin",
+      "human_owner": "H4",
+      "title": "Check one saved evaluation shard or comparison for consistency",
+      "depends_on": [
+        "EVAL-01"
+      ],
+      "owned_paths": [
+        "runs/qa/QA-RESULTS-04/ (report artifacts only)"
+      ],
+      "status": "WAITING_FOR_REVIEW_INPUT",
+      "deliverable": "Reproducible finding or explicit no-issue result, severity, revision, command and evidence",
+      "acceptance": "Core owner reproduces material findings; QA does not merge fixes",
+      "timebox_minutes": 20,
+      "compute": "CPU only; no cloud/GPU job launch"
+    },
+    {
+      "id": "QA-RESULTS-05",
+      "kind": "burst",
+      "execution_pool": "devin_qa",
+      "provider": "Devin",
+      "human_owner": "H4",
+      "title": "Check one saved evaluation shard or comparison for consistency",
+      "depends_on": [
+        "EVAL-01"
+      ],
+      "owned_paths": [
+        "runs/qa/QA-RESULTS-05/ (report artifacts only)"
+      ],
+      "status": "WAITING_FOR_REVIEW_INPUT",
+      "deliverable": "Reproducible finding or explicit no-issue result, severity, revision, command and evidence",
+      "acceptance": "Core owner reproduces material findings; QA does not merge fixes",
+      "timebox_minutes": 20,
+      "compute": "CPU only; no cloud/GPU job launch"
+    },
+    {
+      "id": "QA-RESULTS-06",
+      "kind": "burst",
+      "execution_pool": "devin_qa",
+      "provider": "Devin",
+      "human_owner": "H4",
+      "title": "Check one saved evaluation shard or comparison for consistency",
+      "depends_on": [
+        "EVAL-01"
+      ],
+      "owned_paths": [
+        "runs/qa/QA-RESULTS-06/ (report artifacts only)"
+      ],
+      "status": "WAITING_FOR_REVIEW_INPUT",
+      "deliverable": "Reproducible finding or explicit no-issue result, severity, revision, command and evidence",
+      "acceptance": "Core owner reproduces material findings; QA does not merge fixes",
+      "timebox_minutes": 20,
+      "compute": "CPU only; no cloud/GPU job launch"
+    },
+    {
+      "id": "QA-DOCS-01",
+      "kind": "burst",
+      "execution_pool": "devin_qa",
+      "provider": "Devin",
+      "human_owner": "H1",
+      "title": "Verify one onboarding/command/interface documentation slice",
+      "depends_on": [
+        "LEAD"
+      ],
+      "owned_paths": [
+        "runs/qa/QA-DOCS-01/ (report artifacts only)"
+      ],
+      "status": "WAITING_FOR_REVIEW_INPUT",
+      "deliverable": "Reproducible finding or explicit no-issue result, severity, revision, command and evidence",
+      "acceptance": "Core owner reproduces material findings; QA does not merge fixes",
+      "timebox_minutes": 20,
+      "compute": "CPU only; no cloud/GPU job launch"
+    },
+    {
+      "id": "QA-DOCS-02",
+      "kind": "burst",
+      "execution_pool": "devin_qa",
+      "provider": "Devin",
+      "human_owner": "H1",
+      "title": "Verify one onboarding/command/interface documentation slice",
+      "depends_on": [
+        "LEAD"
+      ],
+      "owned_paths": [
+        "runs/qa/QA-DOCS-02/ (report artifacts only)"
+      ],
+      "status": "WAITING_FOR_REVIEW_INPUT",
+      "deliverable": "Reproducible finding or explicit no-issue result, severity, revision, command and evidence",
+      "acceptance": "Core owner reproduces material findings; QA does not merge fixes",
+      "timebox_minutes": 20,
+      "compute": "CPU only; no cloud/GPU job launch"
+    },
+    {
+      "id": "QA-DOCS-03",
+      "kind": "burst",
+      "execution_pool": "devin_qa",
+      "provider": "Devin",
+      "human_owner": "H1",
+      "title": "Verify one onboarding/command/interface documentation slice",
+      "depends_on": [
+        "LEAD"
+      ],
+      "owned_paths": [
+        "runs/qa/QA-DOCS-03/ (report artifacts only)"
+      ],
+      "status": "WAITING_FOR_REVIEW_INPUT",
+      "deliverable": "Reproducible finding or explicit no-issue result, severity, revision, command and evidence",
+      "acceptance": "Core owner reproduces material findings; QA does not merge fixes",
+      "timebox_minutes": 20,
+      "compute": "CPU only; no cloud/GPU job launch"
+    },
+    {
+      "id": "QA-DOCS-04",
+      "kind": "burst",
+      "execution_pool": "devin_qa",
+      "provider": "Devin",
+      "human_owner": "H1",
+      "title": "Verify one onboarding/command/interface documentation slice",
+      "depends_on": [
+        "LEAD"
+      ],
+      "owned_paths": [
+        "runs/qa/QA-DOCS-04/ (report artifacts only)"
+      ],
+      "status": "WAITING_FOR_REVIEW_INPUT",
+      "deliverable": "Reproducible finding or explicit no-issue result, severity, revision, command and evidence",
+      "acceptance": "Core owner reproduces material findings; QA does not merge fixes",
+      "timebox_minutes": 20,
+      "compute": "CPU only; no cloud/GPU job launch"
+    },
+    {
+      "id": "QA-DOCS-05",
+      "kind": "burst",
+      "execution_pool": "devin_qa",
+      "provider": "Devin",
+      "human_owner": "H1",
+      "title": "Verify one onboarding/command/interface documentation slice",
+      "depends_on": [
+        "LEAD"
+      ],
+      "owned_paths": [
+        "runs/qa/QA-DOCS-05/ (report artifacts only)"
+      ],
+      "status": "WAITING_FOR_REVIEW_INPUT",
+      "deliverable": "Reproducible finding or explicit no-issue result, severity, revision, command and evidence",
+      "acceptance": "Core owner reproduces material findings; QA does not merge fixes",
+      "timebox_minutes": 20,
+      "compute": "CPU only; no cloud/GPU job launch"
+    },
+    {
+      "id": "QA-DOCS-06",
+      "kind": "burst",
+      "execution_pool": "devin_qa",
+      "provider": "Devin",
+      "human_owner": "H1",
+      "title": "Verify one onboarding/command/interface documentation slice",
+      "depends_on": [
+        "LEAD"
+      ],
+      "owned_paths": [
+        "runs/qa/QA-DOCS-06/ (report artifacts only)"
+      ],
+      "status": "WAITING_FOR_REVIEW_INPUT",
+      "deliverable": "Reproducible finding or explicit no-issue result, severity, revision, command and evidence",
+      "acceptance": "Core owner reproduces material findings; QA does not merge fixes",
+      "timebox_minutes": 20,
+      "compute": "CPU only; no cloud/GPU job launch"
+    },
+    {
+      "id": "R-01",
+      "kind": "reserve",
+      "execution_pool": "devin_qa",
+      "provider": "Devin",
+      "human_owner": "H1",
+      "title": "Review complete snapshot file inventory",
+      "depends_on": [
+        "RT-02",
+        "EVAL-03"
+      ],
+      "status": "WAITING_FOR_RELEASE_ARTIFACTS",
+      "owned_paths": [
+        "runs/qa/R-01/"
+      ],
+      "deliverable": "Evidence-backed release QA report",
+      "acceptance": "Core owner handles fixes and performs heavy/runtime gates",
+      "timebox_minutes": 20,
+      "compute": "CPU only; review existing artifacts"
+    },
+    {
+      "id": "R-02",
+      "kind": "reserve",
+      "execution_pool": "devin_qa",
+      "provider": "Devin",
+      "human_owner": "H1",
+      "title": "Check final source/manifest with cheap tools",
+      "depends_on": [
+        "RT-02",
+        "EVAL-03"
+      ],
+      "status": "WAITING_FOR_RELEASE_ARTIFACTS",
+      "owned_paths": [
+        "runs/qa/R-02/"
+      ],
+      "deliverable": "Evidence-backed release QA report",
+      "acceptance": "Core owner handles fixes and performs heavy/runtime gates",
+      "timebox_minutes": 20,
+      "compute": "CPU only; review existing artifacts"
+    },
+    {
+      "id": "R-03",
+      "kind": "reserve",
+      "execution_pool": "devin_qa",
+      "provider": "Devin",
+      "human_owner": "H1",
+      "title": "Audit saved latency/memory measurements",
+      "depends_on": [
+        "RT-02",
+        "EVAL-03"
+      ],
+      "status": "WAITING_FOR_RELEASE_ARTIFACTS",
+      "owned_paths": [
+        "runs/qa/R-03/"
+      ],
+      "deliverable": "Evidence-backed release QA report",
+      "acceptance": "Core owner handles fixes and performs heavy/runtime gates",
+      "timebox_minutes": 20,
+      "compute": "CPU only; review existing artifacts"
+    },
+    {
+      "id": "R-04",
+      "kind": "reserve",
+      "execution_pool": "devin_qa",
+      "provider": "Devin",
+      "human_owner": "H4",
+      "title": "Verify paired result calculations",
+      "depends_on": [
+        "RT-02",
+        "EVAL-03"
+      ],
+      "status": "WAITING_FOR_RELEASE_ARTIFACTS",
+      "owned_paths": [
+        "runs/qa/R-04/"
+      ],
+      "deliverable": "Evidence-backed release QA report",
+      "acceptance": "Core owner handles fixes and performs heavy/runtime gates",
+      "timebox_minutes": 20,
+      "compute": "CPU only; review existing artifacts"
+    },
+    {
+      "id": "R-05",
+      "kind": "reserve",
+      "execution_pool": "devin_qa",
+      "provider": "Devin",
+      "human_owner": "H1",
+      "title": "Check recorded release revisions and handoff",
+      "depends_on": [
+        "RT-02",
+        "EVAL-03"
+      ],
+      "status": "WAITING_FOR_RELEASE_ARTIFACTS",
+      "owned_paths": [
+        "runs/qa/R-05/"
+      ],
+      "deliverable": "Evidence-backed release QA report",
+      "acceptance": "Core owner handles fixes and performs heavy/runtime gates",
+      "timebox_minutes": 20,
+      "compute": "CPU only; review existing artifacts"
+    }
+  ],
+  "routing": "configs/agent_routing.json",
+  "repository": {
+    "url": "https://github.com/vikkash27/reality-check-hack",
+    "clone_url": "https://github.com/vikkash27/reality-check-hack.git",
+    "status": "Existing user repository; remote contents not inspected without authentication",
+    "scaffold_integration_branch": "setup/team-scaffold",
+    "preserve_existing_work": true
+  }
+}

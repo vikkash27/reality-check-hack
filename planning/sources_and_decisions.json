@@ -1,0 +1,826 @@
+{
+  "document": {
+    "title": "Reality Check: source register and implementation decisions",
+    "status": "UPDATED_FOR_UPLOADED_PARTICIPANT_PACK",
+    "research_date": "2026-11-28",
+    "scope": "Public event package, assets, deployment contract, Modal orchestration, and selected offline augmentation findings",
+    "verification_note": "Public GitHub API and raw files were retrieved without authentication. The web search fetcher returned DisabledError for several newly published GitHub repositories; successful public HTTP source reads, not search snippets, underpin those findings. No accounts, credits, GPU jobs or real hardware were used."
+  },
+  "pins": {
+    "contestant_pack": {
+      "repository": "https://github.com/lucasucal/reality-check-contestants",
+      "commit": "8eda78fe605407ff01de3f8d2ab461b2601a3c72",
+      "published_from": "d2d6c871a9060acb7b6a440af7eaf8979afe7d21",
+      "authority": "Repository identifies itself as the organiser-generated contestant package",
+      "verification": "Unauthenticated GitHub git-tree API plus README and PUBLISHED_FROM raw-file reads"
+    },
+    "policy_runtime": {
+      "release_id": "rc-policy-v13",
+      "created_at": "2026-11-27T21:00:31Z",
+      "repository": "ghcr.io/lucasucal/rc-policy",
+      "tag": "v13",
+      "multiarch_manifest_digest": "sha256:2f1c2229eb45fd94bba7bdaf0bee623246d96f2664f24396ff41adc872842f99",
+      "linux_amd64_digest": "sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+      "linux_arm64_digest": "sha256:44c732f59be0be553e9ed6a1b2094f01d6065a0394280f4b6038f02816a40375",
+      "source_id": "event_runtime"
+    },
+    "projectsim_hardware": {
+      "repository": "https://huggingface.co/datasets/projectsim/simready-hardware",
+      "revision": "827f45cdffe63ae699351fdba58c50de73e4d40a",
+      "license": "CC-BY-4.0",
+      "verification": "HF repository and commit pages; event rules independently identify this exact source revision"
+    },
+    "uploaded_participant_pack": {
+      "archive_name": "reality-check-contestant-pack.zip",
+      "archive_sha256": "c0273d7860575cea92398587577cbc1ff540fd40af9e31ec07301dc9effcdffe",
+      "archive_root": "reality-check-practice",
+      "published_from": "f864e36a1fd1d948222db176a43043a7e3b8db03",
+      "source_priority": "Uploaded participant pack; newer than the earlier research snapshot.",
+      "import_destination": ".local/contestant-pack",
+      "reference_files": {
+        "README.md": "a494abcab6cc88dd4d665200bc1cf719d524b7815d1cd8e05e2482f1b3ff64af",
+        "contestants/RULES.md": "59978d426515de7770521b4d65cc6e90ea4c0db5bae16cc53f2257622458afb3",
+        "docs/api.md": "7b4a1e347a068eda7e87038ca1ba6e7c66275c0037043241e5d91f55c06f5c9d",
+        "runtime/release.json": "8769968e2581d0870ac0db0c5ed7cc15526cec0919071f1f060a08fe8c8942df",
+        "contestants/KNOWN-ISSUES.md": "a88e359f8c22849ab2e6fa2cefa590802b02a3e06a910c5648272953a5fc8326"
+      }
+    },
+    "earlier_contestant_pack_status": "Earlier public mirror snapshot retained as research provenance; use uploaded pack for scaffold facts"
+  },
+  "sources": [
+    {
+      "id": "event_root",
+      "url": "https://github.com/lucasucal/reality-check-contestants/blob/8eda78fe605407ff01de3f8d2ab461b2601a3c72/README.md",
+      "authority": "organiser-generated public contestant package",
+      "supports": [
+        "Complete public simulator and practice tool exist",
+        "Assets already vendored",
+        "PUBLISHED_FROM provenance"
+      ]
+    },
+    {
+      "id": "event_api",
+      "url": "https://github.com/lucasucal/reality-check-contestants/blob/8eda78fe605407ff01de3f8d2ab461b2601a3c72/docs/api.md",
+      "authority": "current public policy contract",
+      "supports": [
+        "Schema v3",
+        "Six image inputs",
+        "Joint action semantics",
+        "Coordinate frames",
+        "HTTP routes",
+        "Budgets and limits"
+      ]
+    },
+    {
+      "id": "event_rules",
+      "url": "https://github.com/lucasucal/reality-check-contestants/blob/8eda78fe605407ff01de3f8d2ab461b2601a3c72/contestants/RULES.md",
+      "authority": "current public event rules; dashboard final limits take precedence where explicitly stated",
+      "supports": [
+        "Allowed data and approaches",
+        "Exact parts",
+        "Scene variation",
+        "Scoring",
+        "Final deployment",
+        "Memory and budget qualifications"
+      ]
+    },
+    {
+      "id": "event_practice",
+      "url": "https://github.com/lucasucal/reality-check-contestants/blob/8eda78fe605407ff01de3f8d2ab461b2601a3c72/contestants/PRACTICE.md",
+      "authority": "organiser public practice instructions",
+      "supports": [
+        "Docker acceptance harness",
+        "Native runner alternative",
+        "Measured cell",
+        "Camera configuration",
+        "Architecture distinction"
+      ]
+    },
+    {
+      "id": "event_runtime",
+      "url": "https://github.com/lucasucal/reality-check-contestants/blob/8eda78fe605407ff01de3f8d2ab461b2601a3c72/runtime/release.json",
+      "authority": "published runtime release manifest",
+      "supports": [
+        "v13 image digests",
+        "Python and installed package inventory",
+        "Platform digests"
+      ]
+    },
+    {
+      "id": "event_known_issues",
+      "url": "https://github.com/lucasucal/reality-check-contestants/blob/8eda78fe605407ff01de3f8d2ab461b2601a3c72/contestants/KNOWN-ISSUES.md",
+      "authority": "organiser runtime compatibility notes; dated 2026-11-27",
+      "supports": [
+        "NATTEN 0.21.7 flex-fna",
+        "No compiled NATTEN kernels",
+        "No FlashAttention",
+        "SO-101 FLUX smoke test"
+      ]
+    },
+    {
+      "id": "event_engine_dependencies",
+      "url": "https://github.com/lucasucal/reality-check-contestants/blob/8eda78fe605407ff01de3f8d2ab461b2601a3c72/engine/pyproject.toml",
+      "authority": "public simulator dependency pins",
+      "supports": [
+        "MuJoCo 4.0.1",
+        "NumPy 2.4.6",
+        "Pillow 13.0.0"
+      ]
+    },
+    {
+      "id": "event_engine_dockerfile",
+      "url": "https://github.com/lucasucal/reality-check-contestants/blob/8eda78fe605407ff01de3f8d2ab461b2601a3c72/engine/Dockerfile",
+      "authority": "public simulator build source",
+      "supports": [
+        "EGL/OSMesa libraries",
+        "UR12e plus 2F140 embodiment",
+        "Port 8090"
+      ]
+    },
+    {
+      "id": "event_engine_entrypoint",
+      "url": "https://github.com/lucasucal/reality-check-contestants/blob/8eda78fe605407ff01de3f8d2ab461b2601a3c72/engine/docker-entrypoint.sh",
+      "authority": "public engine startup implementation",
+      "supports": [
+        "GPU EGL probe",
+        "Software rendering fallback"
+      ]
+    },
+    {
+      "id": "native_runner",
+      "url": "https://github.com/lucasucal/reality-check-contestants/blob/8eda78fe605407ff01de3f8d2ab461b2601a3c72/runner/rc_runner/practice.py",
+      "authority": "public practice implementation",
+      "supports": [
+        "No-Docker HTTP runner",
+        "Budget and seed flags",
+        "Default ready timeout",
+        "Warmup",
+        "Journals and scoring"
+      ]
+    },
+    {
+      "id": "runtime_build",
+      "url": "https://github.com/lucasucal/rc-policy-image/blob/main/runtime/Dockerfile",
+      "authority": "organiser generated build-context mirror, main inspected on research date",
+      "supports": [
+        "Entrypoint python -I -m rc_runtime",
+        "uid 10001",
+        "Offline environment",
+        "Scratch paths"
+      ]
+    },
+    {
+      "id": "runtime_cli",
+      "url": "https://github.com/lucasucal/rc-policy-image/blob/main/runtime/rc_runtime/cli.py",
+      "authority": "organiser runtime CLI implementation, main inspected on research date",
+      "supports": [
+        "Native loader invocation",
+        "--submission and --port flags"
+      ]
+    },
+    {
+      "id": "projectsim_hardware",
+      "url": "https://huggingface.co/datasets/projectsim/simready-hardware",
+      "authority": "ProjectSim official dataset card",
+      "web_refs": [
+        "turn815502942view2",
+        "turn830634653view0"
+      ],
+      "supports": [
+        "204 assets",
+        "51 sizes and four materials",
+        "Physics variants off by default",
+        "Cosmetic threads",
+        "Three rooms",
+        "Validation exceptions"
+      ]
+    },
+    {
+      "id": "projectsim_files",
+      "url": "https://huggingface.co/datasets/projectsim/simready-hardware/tree/main",
+      "authority": "ProjectSim official repository file inventory",
+      "web_refs": [
+        "turn856138748view0"
+      ],
+      "supports": [
+        "592 MB repository",
+        "Current revision",
+        "Catalog, packages, masters, scenes, props"
+      ]
+    },
+    {
+      "id": "projectsim_physics_example",
+      "url": "https://huggingface.co/datasets/projectsim/simready-hardware/blob/main/packages/bolt_iso4017_m10x1p5_l30_aluminum/simready_usd/bolt_iso4017_m10x1p5_l30_aluminum.json",
+      "authority": "official per-asset metadata",
+      "web_refs": [
+        "turn468322597view2"
+      ],
+      "supports": [
+        "Friction is an estimate for dry steel contact",
+        "Nominal dimensions and authored mass/inertia"
+      ]
+    },
+    {
+      "id": "event_marketing",
+      "url": "https://www.aiengine.build/reality-check-hack",
+      "authority": "official marketing page, less specific and partly stale relative to contestant package",
+      "web_refs": [
+        "turn532462827view0"
+      ],
+      "supports": [
+        "Older Isaac/GB10 context must not override exact contestant package"
+      ]
+    },
+    {
+      "id": "modal_images",
+      "url": "https://modal.com/docs/guide/existing-images",
+      "authority": "Modal official platform documentation",
+      "web_refs": [
+        "turn874161474view0"
+      ],
+      "supports": [
+        "Public GHCR image import",
+        "linux/amd64 requirement",
+        "USER ignored",
+        "Entrypoint must forward Modal function arguments"
+      ]
+    },
+    {
+      "id": "modal_sandboxes",
+      "url": "https://modal.com/docs/guide/sandboxes",
+      "authority": "Modal official platform documentation",
+      "web_refs": [
+        "turn491323277view0",
+        "turn760377139view1"
+      ],
+      "supports": [
+        "Docker available in VM Sandbox",
+        "GPU Sandboxes only gVisor",
+        "Do not assume Docker GPU nesting"
+      ]
+    },
+    {
+      "id": "modal_pricing",
+      "url": "https://modal.com/pricing",
+      "authority": "Modal public list pricing on research date",
+      "web_refs": [
+        "turn491323277view1"
+      ],
+      "supports": [
+        "H100 0.001097 USD/s",
+        "RTX PRO 6000 0.000842 USD/s",
+        "CPU/RAM billed additionally"
+      ]
+    },
+    {
+      "id": "modal_gpu",
+      "url": "https://modal.com/docs/guide/gpu",
+      "authority": "Modal official GPU documentation",
+      "web_refs": [
+        "turn440565885search13"
+      ],
+      "supports": [
+        "RTX-PRO-6000 selector",
+        "GPU configuration"
+      ]
+    },
+    {
+      "id": "bfl_inference",
+      "url": "https://docs.bfl.ai/flux_3/flux3_action_inference",
+      "authority": "BFL official model documentation",
+      "web_refs": [
+        "turn793388758view1",
+        "turn157299003view3"
+      ],
+      "supports": [
+        "Local Python action inference",
+        "Queued action semantics",
+        "Action-only public return interface"
+      ]
+    },
+    {
+      "id": "bfl_setup",
+      "url": "https://github.com/black-forest-labs/flux-action/blob/main/docs/setup.md",
+      "authority": "BFL official implementation documentation",
+      "web_refs": [
+        "turn764744272view2"
+      ],
+      "supports": [
+        "NATTEN dependency",
+        "Offline encoders",
+        "BF16 export",
+        "Standalone RTC prerequisites"
+      ]
+    },
+    {
+      "id": "cosmos_transfer",
+      "url": "https://huggingface.co/nvidia/Cosmos3-Nano-Sim-Transfer",
+      "authority": "NVIDIA official model card",
+      "web_refs": [
+        "turn543896025view0",
+        "turn997136063view1"
+      ],
+      "supports": [
+        "Offline spatial-control video augmentation",
+        "Annotation alignment must be validated",
+        "No automatic precision or multiview guarantee"
+      ]
+    },
+    {
+      "id": "cosmos_robot_multiview",
+      "url": "https://github.com/nvidia-cosmos/cosmos-transfer2.5/blob/main/docs/inference_robot_multiview_control.md",
+      "authority": "NVIDIA official repository documentation",
+      "web_refs": [
+        "turn105816835view0"
+      ],
+      "supports": [
+        "Described robot multiview checkpoint is internal-only, not a public executable shortcut"
+      ]
+    },
+    {
+      "id": "t3_usage",
+      "url": "https://github.com/pingdotgg/t3code/blob/main/docs/user/usage.md",
+      "authority": "T3 official documentation",
+      "supports": [
+        "API-equivalent costs versus subscription bill",
+        "Account quota deduplication"
+      ]
+    },
+    {
+      "id": "t3_worktrees",
+      "url": "https://github.com/pingdotgg/t3code/blob/main/docs/user/thread-sidebar.md",
+      "authority": "T3 official documentation",
+      "supports": [
+        "Threads versus isolated worktrees",
+        "Multiple-model worktree fanout"
+      ]
+    },
+    {
+      "id": "t3_codex",
+      "url": "https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-codex.md",
+      "authority": "T3 official documentation",
+      "supports": [
+        "Codex connection-dependent speed availability"
+      ]
+    },
+    {
+      "id": "rerun_lerobot",
+      "url": "https://rerun.io/docs/logging-and-ingestion/import/lerobot",
+      "authority": "Rerun official documentation",
+      "supports": [
+        "LeRobot episode inspection"
+      ]
+    },
+    {
+      "id": "uploaded_pack",
+      "local_reference": "docs/competition/README.md",
+      "authority": "User-supplied participant ZIP",
+      "supports": [
+        "Real dataset identity and action semantics",
+        "Current API, runtime and submission rules"
+      ],
+      "archive_sha256": "c0273d7860575cea92398587577cbc1ff540fd40af9e31ec07301dc9effcdffe"
+    }
+  ],
+  "confirmed_facts": [
+    {
+      "fact": "A complete matching public simulator, exact fixture, UR12e/2F140 description, task assets and practice harness are released.",
+      "confidence": "high",
+      "source_ids": [
+        "event_root",
+        "event_practice"
+      ],
+      "consequence": "Use the supplied environment rather than reconstructing it."
+    },
+    {
+      "fact": "The current engine is MuJoCo 4.0.1; the public package already converts the chosen ProjectSim assets.",
+      "confidence": "high",
+      "source_ids": [
+        "event_engine_dependencies",
+        "event_rules"
+      ],
+      "consequence": "No Isaac migration or USD conversion is necessary for core training."
+    },
+    {
+      "fact": "Current contract is schema v3, with current and goal wrist/left/right images: six 640x360 RGB JPEGs total, plus instruction and proprioception.",
+      "confidence": "high",
+      "source_ids": [
+        "event_api"
+      ],
+      "consequence": "FLUX input adaptation must explicitly account for three goal views."
+    },
+    {
+      "fact": "Actions are six joint increments added to the commanded target, not observed joint position; gripper is absolute opening, zero closed and one open. Chunks contain 1-16 steps at 20 Hz.",
+      "confidence": "high",
+      "source_ids": [
+        "event_api"
+      ],
+      "consequence": "Track target state and reset by episode; convert learned actions correctly."
+    },
+    {
+      "fact": "End-effector state is palm pose in UR base_link, metres and wxyz; simulated palm and real native palm require explicit frame conversion.",
+      "confidence": "high",
+      "source_ids": [
+        "event_api"
+      ],
+      "consequence": "Use the provided embodiment and frame definitions for IK and training labels."
+    },
+    {
+      "fact": "The actual task kit is grey PLA, differentiated by shape, size and position, not material or colour. A decoy in a goal seat scores zero.",
+      "confidence": "high",
+      "source_ids": [
+        "event_rules"
+      ],
+      "consequence": "Prioritise correct identity, target matching and clutter rejection."
+    },
+    {
+      "fact": "Public rules allow any public data, team-collected sim/real data and pretrained models; any approach is permitted.",
+      "confidence": "high",
+      "source_ids": [
+        "event_rules"
+      ],
+      "consequence": "Geometry-assisted control and simulator-generated teacher data are viable approaches within the public contract."
+    },
+    {
+      "fact": "Judging uses amd64 RTX PRO 6000 Blackwell Server Edition with 96 GB GPU memory; ARM64 v13 is available for Spark practice. Final combined memory cap is dashboard-defined.",
+      "confidence": "high for published hardware, unresolved for final memory cap",
+      "source_ids": [
+        "event_rules",
+        "event_practice",
+        "event_runtime"
+      ],
+      "consequence": "Evaluate on matching GPU family and preserve a separate ARM64 portability gate when using Spark."
+    },
+    {
+      "fact": "v13 includes NATTEN 0.21.7 flex-fna, without compiled NATTEN kernels; FlashAttention is absent. An official SO-101 FLUX checkpoint produced a finite action in the organiser smoke test.",
+      "confidence": "high",
+      "source_ids": [
+        "event_known_issues"
+      ],
+      "consequence": "Use the supplied flex-fna backend and measure the actual adapted UR policy; the smoke test is not task-performance evidence."
+    },
+    {
+      "fact": "Best submission runs unchanged in the real final, once per public task, with the fixture fixed at its nominal pose.",
+      "confidence": "high",
+      "source_ids": [
+        "event_rules"
+      ],
+      "consequence": "Include real_cell validation and deployment settings in the submitted artifact, not a later real-only patch."
+    },
+    {
+      "fact": "The uploaded pack specifies w3joe/reality-check-dataset v3.0, 93 episodes with absolute target actions and mixed human/policy rollouts. Actual contents and goals remain unaudited.",
+      "source_ids": [
+        "uploaded_pack"
+      ],
+      "consequence": "DATA-01 and ML-01 jointly verify command conversion before training."
+    }
+  ],
+  "conflicts_and_authority": [
+    {
+      "issue": "Cumulative /act budget",
+      "earlier_evidence": "User's Run Rules v7 screenshot: 60 seconds per repetition",
+      "public_package": "Current schema-v3 API, RULES and PRACTICE consistently specify 90 seconds",
+      "decision": "Develop and report the stricter 60-second check with --judged --scenario-seconds 60; also retain 90-second results if useful. Do not silently claim the dashboard has changed.",
+      "source_ids": [
+        "event_api",
+        "event_rules",
+        "event_practice"
+      ]
+    },
+    {
+      "issue": "Model size units",
+      "earlier_evidence": "Screenshot says 107.4 GB",
+      "public_package": "100 GiB model snapshot limit",
+      "decision": "These are approximately the same byte limit: 107374182400 bytes. Distinguish snapshot size from combined runtime memory.",
+      "source_ids": [
+        "event_rules"
+      ]
+    },
+    {
+      "issue": "Engine and execution hardware",
+      "earlier_evidence": "Older marketing inventory mentioned Isaac Sim and GB10 local evaluation",
+      "public_package": "MuJoCo 4.0.1 public engine; judged amd64 RTX PRO 6000; ARM64 available for practice",
+      "decision": "Use specific package implementation and current rules for engineering. Do not claim all scoring runs on GB10.",
+      "source_ids": [
+        "event_engine_dependencies",
+        "event_rules",
+        "event_practice"
+      ]
+    },
+    {
+      "issue": "Adjacent physical runner",
+      "earlier_evidence": "w3joe/ai-engine-hackathon-2026/API.md describes one top camera and a 15-second bench task",
+      "public_package": "The contestant package describes fasteners, schema v3 and three current plus three goal views",
+      "decision": "Do not use the adjacent bench API as the current competition contract.",
+      "source_ids": [
+        "event_api"
+      ]
+    },
+    {
+      "issue": "ProjectSim materials and scene names",
+      "earlier_evidence": "General library has four materials; older scenes-and-worlds has bedroom/kitchen/garage",
+      "public_package": "Event converts selected parts to grey PLA; relevant supplied rooms are workshop, office, industrial bay and real_cell",
+      "decision": "Train on the actual event asset definitions and variations, not generic material labels or the wrong room collection.",
+      "source_ids": [
+        "event_rules",
+        "event_practice",
+        "projectsim_hardware"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D01",
+      "decision": "Pin the complete contestant pack and use its MuJoCo environment as the training and evaluation foundation.",
+      "supersedes": "Assumption that only a black-box evaluator or an independently reconstructed Isaac scene is available.",
+      "source_ids": [
+        "event_root",
+        "event_engine_dependencies"
+      ]
+    },
+    {
+      "id": "D02",
+      "decision": "Use vendored exact fastener and fixture geometry first; only add external assets when they address an observed generalisation failure.",
+      "supersedes": "Bulk-downloading NVIDIA or ProjectSim libraries before matching the task.",
+      "source_ids": [
+        "event_rules",
+        "projectsim_files"
+      ]
+    },
+    {
+      "id": "D03",
+      "decision": "Implement schema v3 with six image inputs and explicit goal conditioning.",
+      "supersedes": "One goal image, schema v2, or unmodified DROID camera assumptions.",
+      "source_ids": [
+        "event_api",
+        "bfl_inference"
+      ]
+    },
+    {
+      "id": "D04",
+      "decision": "Represent and convert actions against accumulated commanded joint targets; reset state per episode and use the provided kinematics.",
+      "supersedes": "Treating joint_delta as measured-position-relative or directly returning DROID joint commands.",
+      "source_ids": [
+        "event_api"
+      ]
+    },
+    {
+      "id": "D05",
+      "decision": "Use short observed-control intervals near contact, longer chunks only after latency and success tests support them; max transmitted chunk is 16.",
+      "supersedes": "Always executing the entire pretrained 32-step action horizon.",
+      "source_ids": [
+        "event_api",
+        "bfl_inference"
+      ]
+    },
+    {
+      "id": "D06",
+      "decision": "Prioritise task completion, identity selection, clutter exclusion and recovery before speed bonuses.",
+      "supersedes": "Optimising nominal rollout speed before reliable placement.",
+      "source_ids": [
+        "event_rules"
+      ]
+    },
+    {
+      "id": "D07",
+      "decision": "Use public simulator state during offline data generation as an implementation route; submitted policy consumes only authorised observation fields. Geometry-assisted control is within the published any-approach rule.",
+      "supersedes": "Waiting for a mentor to authorise ordinary public-data and hybrid-method development.",
+      "source_ids": [
+        "event_rules",
+        "event_api"
+      ]
+    },
+    {
+      "id": "D08",
+      "decision": "Develop to a 60-second cumulative request budget and measure it explicitly, while documenting the current public 90-second v3 rule.",
+      "supersedes": "Silently choosing whichever conflicting budget is more convenient.",
+      "source_ids": [
+        "event_api",
+        "native_runner"
+      ]
+    },
+    {
+      "id": "D09",
+      "decision": "Import the pinned v13 amd64 image into Modal, clear its inherited policy entrypoint in the development wrapper, and start engine, runtime policy server and native runner as localhost subprocesses.",
+      "supersedes": "Assuming the Docker-spawning practice launcher works unchanged inside a standard Modal GPU worker.",
+      "source_ids": [
+        "modal_images",
+        "modal_sandboxes",
+        "native_runner",
+        "runtime_build",
+        "runtime_cli"
+      ]
+    },
+    {
+      "id": "D10",
+      "decision": "Keep an exact unmodified Docker practice gate for release candidates on a suitable Linux GPU host; use Modal native runs for rapid comparative evaluation.",
+      "supersedes": "Calling a root-running native Modal process an exact replica of read-only uid-10001 Docker containment.",
+      "source_ids": [
+        "event_practice",
+        "modal_images"
+      ]
+    },
+    {
+      "id": "D11",
+      "decision": "Use the supplied NATTEN flex-fna backend and SDPA-compatible model path; validate adapted FLUX offline load, full episodes and memory in v13.",
+      "supersedes": "Installing arbitrary compiled kernels or assuming the BFL reference environment can replace the pinned runtime.",
+      "source_ids": [
+        "event_known_issues",
+        "bfl_setup"
+      ]
+    },
+    {
+      "id": "D12",
+      "decision": "Keep FLUX inference local and bundle all encoders, configuration and tokenizer assets under the pinned public weights snapshot.",
+      "supersedes": "Assuming sponsor API credits provide an offline action endpoint or automatic GPU training entitlement.",
+      "source_ids": [
+        "event_api",
+        "bfl_inference",
+        "bfl_setup"
+      ]
+    },
+    {
+      "id": "D13",
+      "decision": "Use Cosmos only as a bounded offline visual-augmentation experiment after simulator-labelled data and the baseline work; validate action/image alignment and all camera views.",
+      "supersedes": "Treating generated videos as automatically accurate contact trajectories or assuming public three-camera robot-transfer checkpoints exist.",
+      "source_ids": [
+        "cosmos_transfer",
+        "cosmos_robot_multiview"
+      ]
+    },
+    {
+      "id": "D14",
+      "decision": "Separate training, demonstration generation and evaluation allocations. Scale independent seed shards with isolated engine and policy state, using measured throughput and explicit spend ceilings.",
+      "supersedes": "Unlimited worker launch, a shared stateful policy server for simultaneous episodes, or unmeasured overnight throughput promises.",
+      "source_ids": [
+        "event_api",
+        "native_runner",
+        "modal_pricing"
+      ]
+    },
+    {
+      "id": "D15",
+      "decision": "Adopt uploaded pack provenance; unify runtime/learning/data/evaluation roles and verify dataset absolute-target conversion.",
+      "source_ids": [
+        "uploaded_pack"
+      ],
+      "supersedes": "Missing-dataset assumption and earlier role/path assignments"
+    },
+    {
+      "id": "D16",
+      "decision": "Existing user repository is the shared home; Devin supports lightweight QA only, with core providers operating ML/GPU work.",
+      "source": "Latest user instruction",
+      "supersedes": "Devin training-operation and construction assignments"
+    }
+  ],
+  "modal_execution": {
+    "development_base": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+    "proposed_processes": [
+      {
+        "role": "engine",
+        "command": [
+          "python",
+          "-m",
+          "rc_engine"
+        ],
+        "working_directory": "pinned pack engine directory",
+        "environment": {
+          "MUJOCO_GL": "egl",
+          "RC_ENGINE_HOST": "127.0.0.1",
+          "RC_ENGINE_PORT": "8090",
+          "RC_EMBODIMENT": "ur12e_robotiq_2f140"
+        }
+      },
+      {
+        "role": "policy",
+        "command": [
+          "python",
+          "-I",
+          "-m",
+          "rc_runtime",
+          "--submission",
+          "/submission",
+          "--port",
+          "8080"
+        ],
+        "environment": {
+          "RC_WEIGHTS_DIR": "/weights",
+          "HF_HUB_OFFLINE": "1",
+          "TRANSFORMERS_OFFLINE": "1"
+        }
+      },
+      {
+        "role": "native evaluation",
+        "command": [
+          "python",
+          "-m",
+          "rc_runner.practice",
+          "--engine",
+          "http://127.0.0.1:8090",
+          "--policy",
+          "http://127.0.0.1:8080",
+          "--tasks",
+          "bolt_to_tray,bolt_and_nut_to_fixture",
+          "--seeds",
+          "100-107",
+          "--judged",
+          "--scenario-seconds",
+          "60",
+          "--ready-timeout",
+          "1800",
+          "--journal-dir",
+          "/results/run-id"
+        ],
+        "working_directory": "pinned pack runner directory"
+      }
+    ],
+    "integration_requirements": [
+      "Supply runner/checks source imports without changing policy packages.",
+      "Override inherited ENTRYPOINT for Modal's development worker, then launch the actual runtime manually.",
+      "Keep independent policy and engine state per evaluation shard.",
+      "Measure EGL startup and render throughput; do not silently benchmark software-rendered workers.",
+      "The native path is a development architecture proposal, not an executed validation result.",
+      "Run exact Docker repository/snapshot/offline/mount/uid checks before candidate submission."
+    ],
+    "verified_gpu_prices_usd_per_second": {
+      "RTX-PRO-6000": 0.000842,
+      "H100": 0.001097,
+      "H200": 0.001261,
+      "B200": 0.001736,
+      "L4": 0.000222
+    },
+    "calculated_gpu_prices_usd_per_hour": {
+      "RTX-PRO-6000": 3.0312,
+      "H100": 3.9492,
+      "H200": 4.5396,
+      "B200": 6.2496,
+      "L4": 0.7992
+    },
+    "pricing_note": "Public list prices on 2026-11-28; CPU, RAM, storage and egress additional. Account credits, quota, allocation latency and availability were not verified. No jobs were launched."
+  },
+  "publicly_resolved": [
+    "Complete simulator availability and exact fixture CAD",
+    "MuJoCo version and public reset/step environment",
+    "Current image and goal dimensions and views",
+    "Joint command semantics, ordering, gripper polarity and pose frame",
+    "Maximum action chunk length",
+    "Allowed public data and general hybrid approaches",
+    "Actual grey-PLA part families and instruction distinctions",
+    "Published runtime package inventory and FLUX NATTEN support",
+    "Public practice workflow and native runner alternative",
+    "ProjectSim exact pack, revision and converted event assets",
+    "Modal image import and Docker-versus-GPU runtime distinction"
+  ],
+  "remaining_empirical_or_account_facts": [
+    {
+      "item": "Actual adapted FLUX offline startup, full-observation memory and p50/p95 inference latency in v13",
+      "owner": "policy/runtime engineering",
+      "resolution": "Execute pinned-image smoke test and complete held-out episodes; do not infer from SO-101 smoke test."
+    },
+    {
+      "item": "Fine-tuning backward-pass memory and examples/second",
+      "owner": "training engineering",
+      "resolution": "Run bounded forward/backward pilot before choosing full fine-tuning, LoRA or multi-GPU allocation."
+    },
+    {
+      "item": "Native Modal engine rendering and episode throughput",
+      "owner": "compute engineering",
+      "resolution": "One EGL worker pilot, then scale independent seed shards; no assumed MJX or GPU-batched physics."
+    },
+    {
+      "item": "Modal credit balance, GPU concurrency, availability and actual spend",
+      "owner": "team compute operator",
+      "resolution": "Read authorised account state or console; enforce configured budget. Public list prices are not account entitlements."
+    },
+    {
+      "item": "Final dashboard combined memory limit and whether its displayed /act budget has updated",
+      "owner": "submission operator",
+      "resolution": "Use observed platform values when submitting; conservative 60-second local gate remains useful without blocking development."
+    },
+    {
+      "item": "Generalisation to held-out starts, fixture pose, camera perturbations, clutter and recovery",
+      "owner": "evaluation engineering",
+      "resolution": "Fixed paired seed suite with episode failure taxonomy and confidence-aware comparisons."
+    },
+    {
+      "item": "Real-arm perception and frame agreement, contact response and grasp reliability",
+      "owner": "robotics engineering",
+      "resolution": "Validate against supplied measured cell and any permitted real rehearsal; do not alter hardware calibration or assume simulated mass exactly matches prints."
+    },
+    {
+      "item": "Any proposed world-model augmentation's effect on success",
+      "owner": "augmentation experiment",
+      "resolution": "Small paired ablation, reject geometry/action mismatches, keep only measured improvements."
+    },
+    {
+      "item": "Exact Docker containment and snapshot portability of the final candidate",
+      "owner": "release engineering",
+      "resolution": "Unmodified practice harness with pinned code, weights and image, followed by authorised hosted evaluation."
+    },
+    {
+      "item": "Dataset actual success labels, goal-image availability and absolute target alignment",
+      "owner": "H3 with H2",
+      "resolution": "Download pinned dataset and visually/replay-audit sample episodes"
+    }
+  ]
+}

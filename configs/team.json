@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "team_name": "Reality Check Hack",
+  "timezone": "Europe/London",
+  "owners": [
+    {
+      "id": "H1",
+      "name": "Vikkash Sureshkumar",
+      "github": null,
+      "workstream": "runtime_integration",
+      "core_agents": [
+        "LEAD",
+        "RT-01",
+        "RT-02",
+        "RT-03"
+      ],
+      "owns": [
+        "manifest.json",
+        "policy/entrypoint.py",
+        "policy/actions.py",
+        "policy/backends/base.py",
+        "infra/",
+        "tools/",
+        "shared configuration and build files"
+      ]
+    },
+    {
+      "id": "H2",
+      "name": "Teammate 2",
+      "github": null,
+      "workstream": "learning",
+      "core_agents": [
+        "ML-01",
+        "ML-02",
+        "ML-03"
+      ],
+      "owns": [
+        "policy/backends/flux.py",
+        "training/",
+        "training configurations"
+      ]
+    },
+    {
+      "id": "H3",
+      "name": "Teammate 3",
+      "github": null,
+      "workstream": "simulation_data",
+      "core_agents": [
+        "DATA-01",
+        "DATA-02",
+        "DATA-03"
+      ],
+      "owns": [
+        "data_pipeline/",
+        "data configurations and manifests"
+      ]
+    },
+    {
+      "id": "H4",
+      "name": "Teammate 4",
+      "github": null,
+      "workstream": "evaluation",
+      "core_agents": [
+        "EVAL-01",
+        "EVAL-02",
+        "EVAL-03"
+      ],
+      "owns": [
+        "evaluation/",
+        "evaluation configurations and result summaries"
+      ]
+    }
+  ],
+  "official_submission_owner": "H1",
+  "collaboration": "One worktree/checkout per writing task; owners merge verified changes within scope; coordinate shared interfaces.",
+  "core_agent_roles": 13,
+  "status": "Three teammate names/handles still to be filled. Existing user repository is known; no remote changes or invitations made here.",
+  "repository": {
+    "url": "https://github.com/vikkash27/reality-check-hack",
+    "clone_url": "https://github.com/vikkash27/reality-check-hack.git",
+    "status": "Existing user repository; remote contents not inspected without authentication",
+    "scaffold_integration_branch": "setup/team-scaffold",
+    "preserve_existing_work": true
+  },
+  "core_role_note": "Capability roles across four owners; launch ready work, not thirteen mandatory simultaneous sessions.",
+  "implementation_providers": [
+    "Codex",
+    "Cursor",
+    "Antigravity"
+  ],
+  "devin_qa_sessions": {
+    "minimum_when_useful": 2,
+    "available_maximum": 50,
+    "scope": "Lightweight CPU QA and independent review only"
+  }
+}

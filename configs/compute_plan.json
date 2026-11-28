@@ -1,0 +1,44 @@
+{
+  "status": "PROPOSED_NO_CLOUD_JOBS_LAUNCHED",
+  "owner": "H1",
+  "sponsor_credit_reported_usd": 2000,
+  "actual_balance_usd": null,
+  "gpu_quota": null,
+  "initial_parallel_jobs": [
+    "one FLUX memory/throughput pilot",
+    "one evaluation worker",
+    "one data worker"
+  ],
+  "scale_after_pilot": {
+    "continuing_training_runs": 1,
+    "challenger_training_runs": 1,
+    "evaluation_workers": [
+      4,
+      8
+    ],
+    "data_workers": [
+      2,
+      8
+    ]
+  },
+  "planning_pools_usd": {
+    "core": 1200,
+    "refinement": 400,
+    "reserve": 400
+  },
+  "required_job_fields": [
+    "run_id",
+    "human_owner",
+    "task_id",
+    "code_revision",
+    "dataset_revision",
+    "weights_revision",
+    "hardware",
+    "timeout",
+    "spend_limit",
+    "output_uri"
+  ],
+  "overnight": "Keep verified training/data/evaluation pipelines running in parallel. Scale using actual throughput and quota. Resume from immutable checkpoints.",
+  "operators": "Human workstream owners and core Codex/Cursor/Antigravity agents. Devin does not operate these jobs.",
+  "devin_compute": "Lightweight CPU QA only"
+}

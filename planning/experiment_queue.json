@@ -1,0 +1,496 @@
+{
+  "title": "Reality Check: prioritized FLUX experiment queue",
+  "status": "PROPOSED_NOT_RUN",
+  "created_date": "2026-11-28",
+  "execution_policy": "Core human owners and Codex/Cursor/Antigravity implement and operate these experiments. Devin is lightweight QA only and reviews bounded saved artifacts. Maintain a champion, measured pilots, independent GPU allocations and immutable outputs.",
+  "source_pins": {
+    "contestant_pack": "https://github.com/lucasucal/reality-check-contestants/tree/8eda78fe605407ff01de3f8d2ab461b2601a3c72",
+    "event_api": "https://github.com/lucasucal/reality-check-contestants/blob/8eda78fe605407ff01de3f8d2ab461b2601a3c72/docs/api.md",
+    "flux_repository": "https://github.com/black-forest-labs/flux-action/tree/aea7863fbbbda1e282fa7bde2054e290bf09b3f8",
+    "flux_configuration": "https://github.com/black-forest-labs/flux-action/blob/aea7863fbbbda1e282fa7bde2054e290bf09b3f8/src/flux_action/config.py",
+    "flux_custom_dataset": "https://github.com/black-forest-labs/flux-action/blob/aea7863fbbbda1e282fa7bde2054e290bf09b3f8/docs/embodiments.md",
+    "bfl_video_edit": "https://docs.bfl.ai/flux_tools/flux_video_edit",
+    "uploaded_participant_pack": {
+      "archive_name": "reality-check-contestant-pack.zip",
+      "archive_sha256": "c0273d7860575cea92398587577cbc1ff540fd40af9e31ec07301dc9effcdffe",
+      "archive_root": "reality-check-practice",
+      "published_from": "f864e36a1fd1d948222db176a43043a7e3b8db03",
+      "source_priority": "Uploaded participant pack; newer than the earlier research snapshot.",
+      "import_destination": ".local/contestant-pack",
+      "reference_files": {
+        "README.md": "a494abcab6cc88dd4d665200bc1cf719d524b7815d1cd8e05e2482f1b3ff64af",
+        "contestants/RULES.md": "59978d426515de7770521b4d65cc6e90ea4c0db5bae16cc53f2257622458afb3",
+        "docs/api.md": "7b4a1e347a068eda7e87038ca1ba6e7c66275c0037043241e5d91f55c06f5c9d",
+        "runtime/release.json": "8769968e2581d0870ac0db0c5ed7cc15526cec0919071f1f060a08fe8c8942df",
+        "contestants/KNOWN-ISSUES.md": "a88e359f8c22849ab2e6fa2cefa590802b02a3e06a910c5648272953a5fc8326"
+      }
+    },
+    "earlier_contestant_pack_status": "Earlier public mirror research snapshot; uploaded pack now authoritative"
+  },
+  "verified_event_contract": {
+    "schema_version": 3,
+    "simulator": "Published event MuJoCo environment; MuJoCo 4.0.1",
+    "images": "Current and goal wrist, left and right views; six 640x360 RGB JPEGs",
+    "goal_semantics": "Fixed within an episode; same parts, variant, fixture pose and lighting as its finished scene",
+    "joint_order": [
+      "shoulder_pan",
+      "shoulder_lift",
+      "elbow",
+      "wrist_1",
+      "wrist_2",
+      "wrist_3"
+    ],
+    "control_hz": 20,
+    "maximum_chunk_actions": 16,
+    "action_semantics": "Six joint increments added to the commanded target, plus an absolute gripper opening target",
+    "joint_increment_limit_rad": 0.05,
+    "gripper_closed": 0.0,
+    "gripper_open": 1.0,
+    "simulation_seconds_per_repetition": 60,
+    "cumulative_act_http_budget_seconds": 90,
+    "additional_limits": "The runner also clamps joint targets and scales steps exceeding its TCP or elbow speed boundary. Never assume commanded-target tracking remains exact after unmodelled scaling.",
+    "dataset_availability": "Uploaded pack identifies w3joe/reality-check-dataset v3.0, 93 episodes. Raw actions are absolute targets; goals/quality/timing require actual audit.",
+    "local_acceptance_act_http_budget_seconds": 60,
+    "budget_conflict": "Public v3 docs say90 seconds; an earlier user dashboard says60. Use the stricter60-second local acceptance gate until a current authoritative run establishes the enforced limit."
+  },
+  "proposed_minimal_flux_configuration": {
+    "status": "PROPOSED_NOT_RUN; architecture fields are supported, effectiveness and runtime are unmeasured",
+    "initialization": "black-forest-labs/flux-3-action-base; resolve and record an immutable accessible model revision",
+    "action_modality": "ur12e",
+    "action_dim": 7,
+    "state_vector": [
+      "measured_joint_pos_0",
+      "measured_joint_pos_1",
+      "measured_joint_pos_2",
+      "measured_joint_pos_3",
+      "measured_joint_pos_4",
+      "measured_joint_pos_5",
+      "measured_gripper_open_fraction"
+    ],
+    "action_vector": [
+      "runner_joint_increment_0",
+      "runner_joint_increment_1",
+      "runner_joint_increment_2",
+      "runner_joint_increment_3",
+      "runner_joint_increment_4",
+      "runner_joint_increment_5",
+      "absolute_gripper_open_fraction"
+    ],
+    "action_parameterization": "absolute",
+    "parameterization_warning": "Applies only AFTER verified conversion of real absolute-target labels into event increments. Preserve converted commands with absolute parameterization. Do not apply this directly to raw absolute labels or difference measured joints.",
+    "absolute_action_dims": [],
+    "gripper_flip_dims": [],
+    "state_normalization": "Fit independently on the training partition; do not reuse DROID bounds",
+    "action_normalization": "Fit independently on the training partition in event-increment and open-fraction units; persist with the export",
+    "action_mask": "Omit: all seven channels are real. The documented mask is for padded dimensions, not failed-trajectory filtering.",
+    "camera_keys": [
+      "images.current_wrist",
+      "images.current_left",
+      "images.current_right",
+      "images.goal_wrist",
+      "images.goal_left",
+      "images.goal_right"
+    ],
+    "camera_layout": "grid",
+    "grid_rows": 2,
+    "grid_columns": 3,
+    "canvas_hw": [
+      384,
+      1024
+    ],
+    "canvas_pixels": 393216,
+    "approximate_tile_hw": [
+      192,
+      341.33
+    ],
+    "resolution_alternative": {
+      "canvas_hw": [
+        576,
+        1536
+      ],
+      "canvas_pixels": 884736,
+      "tile_hw": [
+        288,
+        512
+      ],
+      "pixel_multiplier": 2.25
+    },
+    "goal_conditioning_status": "Proposed adaptation using supported camera streams, not a published pretrained goal interface. Repeat the three fixed goal frames throughout each training window.",
+    "fps": 20,
+    "chunk_size": 16,
+    "n_action_steps": 16,
+    "window_frames": 17,
+    "training_alignment": "Frame/state at s conditions actions s through s+15; current-camera frames s+1 through s+16 are future targets. Windows never cross episode, failure-filter or independent video-edit boundaries.",
+    "inference_profile": "default",
+    "single_frame_encode": true,
+    "encoding_note": "This is a proposed new-embodiment setting. Preserve it identically in training, export and inference; it changes the conditioning latents.",
+    "augment": false,
+    "caption_dropout": 0.0,
+    "frozen_encoders": [
+      "video VAE",
+      "Qwen text encoder"
+    ],
+    "precision": "BF16 compute; no assumption that DROID-specific FP8r supports this custom embodiment",
+    "proposed_training_schedule": {
+      "optimizer_updates": 3000,
+      "trunk_lr": 5e-05,
+      "head_lr_multiplier": 5,
+      "frozen_steps": 200,
+      "trunk_warmup_steps": 600,
+      "heads_warmup_steps": 200,
+      "max_grad_norm": 1.0,
+      "activation_checkpointing": true
+    },
+    "schedule_note": "Starting hypothesis based on the short custom-embodiment recipe, not a UR12e result. Actual update count and batch are chosen after a full-backward memory and throughput pilot.",
+    "memory_pilot": "Four complete optimizer updates with the trunk unfrozen from update zero, actual six-view canvas and 17-frame windows. Include optimizer state and chosen EMA allocations; inference-only memory is insufficient.",
+    "goal_training_dependency": "Inspect real-data goal availability; derive from confirmed successful finals only or collect paired simulator goals."
+  },
+  "shared_protocol": {
+    "split": "Split by original episode or scene family before creating windows or augmentations. Keep every derivative, edit and replay of a source episode in its source partition. Proposed original-demo split: 80 percent train, 10 percent validation, 10 percent untouched confirmation, stratified by task and recovery type where counts permit.",
+    "sim_split": "Use disjoint recorded generation seeds and scene families for training, quick validation and final confirmation. Public-task validation cannot establish hidden-task success. Synthetic task variants are labeled separately from official public tasks.",
+    "quick_eval": "8 matched public episodes, four per task, using identical seeds for champion and challenger. Early elimination only.",
+    "promotion_eval": "64 matched public episodes,32 per task, plus a separately reported64-episode composition/perturbation panel. Keep a separate untouched final confirmation bank.",
+    "primary_metrics": [
+      "fraction of fully completed repetitions",
+      "mean official local score",
+      "precision among completed repetitions",
+      "simulated completion time"
+    ],
+    "operational_metrics": [
+      "cumulative act HTTP seconds per repetition",
+      "act latency p50 and p95",
+      "malformed and held steps",
+      "joint and speed clamp counts",
+      "peak GPU memory",
+      "load and warmup success"
+    ],
+    "default_promotion_rule": "Promote using 64 paired public episodes plus separately reported difficult composition cases, no budget violations and no material hard-case regression. Report paired uncertainty; completion and official local score determine the decision. Keep an untouched final bank.",
+    "default_stop_rule": "Reject malformed, misaligned or privilege-leaking data immediately. Stop a challenger with clear quick-panel regression, budget violations, or no useful improvement after its bounded pilot. Preserve the incumbent.",
+    "inference_privilege_boundary": "Deployment uses only the allowed observation and its own episode history. Object poses, success flags and other simulator internals may support legitimate offline data generation and evaluation, but are not passed to the submitted policy.",
+    "parallelism": "Train and measure inference on separate GPU workers. Use immutable checkpoint exports plus a ready manifest; bound the evaluation queue and eliminate weak checkpoints before confirmation.",
+    "budget_classes": {
+      "C0": "CPU or data audit; target at most 30 minutes of engineer time",
+      "C1": "Small GPU smoke or inference comparison; target at most 30 GPU-minutes before deciding",
+      "C2": "Bounded adaptation or data-generation pilot; target at most 60 GPU-minutes, then explicit measured-throughput decision",
+      "C3": "One main overnight training allocation; provision only after pilot and actual credit/quota checks, cap at six hours initially",
+      "CX": "Optional research branch; at most 60 minutes of engineering and one small GPU pilot, run only after a stable incumbent"
+    },
+    "budget_note": "These are proposed caps, not prices, reservations, measured runtimes or spending already incurred. Full fine-tuning may require multiple GPUs within one training worker."
+  },
+  "experiments": [
+    {
+      "id": "E01",
+      "priority": 1,
+      "name": "Exact event-to-FLUX contract replay",
+      "status": "NOT_RUN",
+      "hypothesis": "Correct units, temporal alignment and gripper convention remove larger failure risks than model changes.",
+      "baseline": "The official six-image step-zero observation and a recorded valid short public rollout.",
+      "variable_change": "Audit raw real absolute targets against timestamps, convert deliberately to event commanded-target increments, and validate replay. Verify gripper, initial target, clipping and no double differencing. Scaffold-only hold checks are not this experiment.",
+      "data_split": "Dedicated contract fixtures excluded from model selection; no hidden episodes.",
+      "metric": "Exact channel mapping, correct 20 Hz frame/action alignment, deterministic repeated request handling, valid bounds and zero malformed responses.",
+      "promotion_rule": "All contract fixtures and the official self-test pass with real load and act execution; one recorded command sequence replays correctly.",
+      "stop_rule": "Any frame offset, double differencing, measured-state accumulation, gripper inversion or missing goal stream blocks training.",
+      "dependencies": [
+        "DATA-01"
+      ],
+      "budgetclass": "C0",
+      "execution_pool": "core",
+      "qa_review": "Optional Devin review of small saved artifacts only; no training, generation or GPU operations."
+    },
+    {
+      "id": "E02",
+      "priority": 2,
+      "name": "Four-update full-backward memory pilot",
+      "status": "NOT_RUN",
+      "hypothesis": "The actual six-camera, 17-frame training configuration can fit a measured sharded GPU allocation with adequate overnight throughput.",
+      "baseline": "Proposed minimal FLUX configuration with real training windows.",
+      "variable_change": "Set trunk frozen_steps to zero for this pilot; run four complete optimizer updates including optimizer and EMA allocations. Adjust microbatch or sharding only as needed.",
+      "data_split": "Training partition only; not a learning-quality benchmark.",
+      "metric": "Peak memory per GPU, seconds per optimizer update, finite gradients and losses, checkpoint/export success.",
+      "promotion_rule": "All four updates complete with finite values; measured throughput and allocation support the bounded training plan. Export loads offline in the judged runtime.",
+      "stop_rule": "OOM, incompatible kernels, nonfinite gradients or an export that requires network access. Reduce batch, enable checkpointing or adjust sharding before any long run.",
+      "dependencies": [
+        "E01"
+      ],
+      "budgetclass": "C1",
+      "execution_pool": "core",
+      "qa_review": "Optional Devin review of small saved artifacts only; no training, generation or GPU operations."
+    },
+    {
+      "id": "E03",
+      "priority": 3,
+      "name": "Original-demonstration FLUX incumbent",
+      "status": "NOT_RUN",
+      "hypothesis": "Fine-tuning the new UR head and base on clean original demonstrations establishes the strongest interpretable first baseline.",
+      "baseline": "Untuned UR heads are a contract check only, not a meaningful scoring baseline.",
+      "variable_change": "Train on quality-audited original demonstrations and compatible simulator data. Six-view goal supervision requires verified successful final frames or paired simulator goals; inspect actual schema first. Export immutable checkpoints.",
+      "data_split": "Episode-grouped original-demo split and shared disjoint public evaluation seeds.",
+      "metric": "Shared primary and operational metrics; validation action loss is diagnostic rather than the promotion objective.",
+      "promotion_rule": "Choose the best valid checkpoint by completed episodes and official local score, with cumulative HTTP time below the event budget; retain as incumbent even if early success is low.",
+      "stop_rule": "If no training-window learning or meaningful public progress appears in the bounded pilot, inspect data and adapter before spending the main allocation.",
+      "dependencies": [
+        "E01",
+        "E02"
+      ],
+      "budgetclass": "C3",
+      "execution_pool": "core",
+      "qa_review": "Optional Devin review of small saved artifacts only; no training, generation or GPU operations."
+    },
+    {
+      "id": "E04",
+      "priority": 4,
+      "name": "Goal-use and instruction-use audit",
+      "status": "NOT_RUN",
+      "hypothesis": "The six-view model uses the requested finished arrangement and instruction instead of a memorized public task path.",
+      "baseline": "The original-demo incumbent with correct goals and instructions.",
+      "variable_change": "Diagnostic inference with goals blanked, shuffled among incompatible scenes, or instruction phrasing changed; compare against correct conditioning. Do not treat incorrect-goal rollouts as task-success evaluations.",
+      "data_split": "Validation only; use naturally distinct goal arrangements where available and do not fabricate impossible goal labels.",
+      "metric": "Action sensitivity to meaningful goal changes, correct-goal completion, language paraphrase stability and video review of changed behavior.",
+      "promotion_rule": "Correct goals improve behavior on goal-dependent examples while paraphrases preserve success. If ignored, improve goal-diverse demonstrations before adding a custom encoder.",
+      "stop_rule": "Do not conclude that goal conditioning works from loss reduction alone, or from a task where language already uniquely determines every target.",
+      "dependencies": [
+        "E03"
+      ],
+      "budgetclass": "C1",
+      "execution_pool": "core",
+      "qa_review": "Optional Devin review of small saved artifacts only; no training, generation or GPU operations."
+    },
+    {
+      "id": "E05",
+      "priority": 5,
+      "name": "Six-view grid resolution comparison",
+      "status": "NOT_RUN",
+      "hypothesis": "Larger tiles improve fastener identification and seating enough to justify their runtime cost.",
+      "baseline": "Two-by-three grid at canvas [384,1024], approximately [192,341] per tile.",
+      "variable_change": "Train a matched short challenger at [576,1536], exactly [288,512] per tile, keeping dataset, sample count and optimizer choices fixed; report additional compute.",
+      "data_split": "Same training partition and matched public validation plus a small-fastener visibility panel.",
+      "metric": "Small-part completion and seating precision, official score, full-backward memory and cumulative act HTTP time.",
+      "promotion_rule": "Promote higher resolution only for reproducible completion or precision gains and valid total request time. Visual readability is an entry gate, not a success claim.",
+      "stop_rule": "Stop if additional pixels only improve visual reconstruction, exceed memory/runtime limits, or reduce rollout completion.",
+      "dependencies": [
+        "E02",
+        "E03"
+      ],
+      "budgetclass": "C2",
+      "execution_pool": "core",
+      "qa_review": "Optional Devin review of small saved artifacts only; no training, generation or GPU operations."
+    },
+    {
+      "id": "E06",
+      "priority": 6,
+      "name": "Sixteen versus eight returned actions",
+      "status": "NOT_RUN",
+      "hypothesis": "Replanning every eight steps improves contact corrections enough to compensate for twice as many HTTP calls.",
+      "baseline": "Same 16-step predictor, returning all 16 actions per call.",
+      "variable_change": "Return only the first eight predicted actions, then reobserve; do not change the training horizon or weights.",
+      "data_split": "Matched validation seeds, followed by confirmation only if the quick comparison improves.",
+      "metric": "Completion, seating precision, score, cumulative HTTP seconds and counts of slip or overshoot failures.",
+      "promotion_rule": "Eight-action execution must improve task outcomes while remaining below 90 seconds cumulative HTTP time. At the full 1,200-step horizon its nominal mean allowance is 0.6 seconds per call.",
+      "stop_rule": "Revert to 16 if the request budget is exceeded or if extra observations give no useful gain. Do not infer feasibility from GPU-only model timing.",
+      "dependencies": [
+        "E03"
+      ],
+      "budgetclass": "C1",
+      "execution_pool": "core",
+      "qa_review": "Optional Devin review of small saved artifacts only; no training, generation or GPU operations."
+    },
+    {
+      "id": "E07",
+      "priority": 7,
+      "name": "Coherent native-simulator randomization",
+      "status": "NOT_RUN",
+      "hypothesis": "Successful trajectories across varied public scenes improve robustness more reliably than unpaired visual edits.",
+      "baseline": "Original-demo incumbent and its original training-data mixture.",
+      "variable_change": "Add success-filtered native MuJoCo trajectories with permitted variation in parts, fixture pose, cameras, materials and lighting; regenerate all three goal views from each corresponding finished scene.",
+      "data_split": "Original demos stay anchored; synthetic seeds and scene families are disjoint across train, validation and confirmation. All rerenders of one trajectory remain in one split.",
+      "metric": "Completion and score on nominal and held-out perturbation panels; accepted trajectory coverage by variation bucket; original-domain regression.",
+      "promotion_rule": "Improve held-out robustness without reducing nominal completion. Start with a conservative synthetic fraction and increase only after a matched comparison.",
+      "stop_rule": "Reject physically invalid trajectories, wrong goal scenes, hidden evaluation leakage, or apparent gains caused by selecting only easy synthetic successes.",
+      "dependencies": [
+        "E03"
+      ],
+      "budgetclass": "C2",
+      "execution_pool": "core",
+      "qa_review": "Optional Devin review of small saved artifacts only; no training, generation or GPU operations."
+    },
+    {
+      "id": "E08",
+      "priority": 8,
+      "name": "Calibrated hybrid teacher for data generation",
+      "status": "NOT_RUN",
+      "hypothesis": "A constrained geometric teacher can generate valid demonstrations of rare placements and seating states more efficiently than unguided policy sampling.",
+      "baseline": "Existing clean demonstration collection, including manual teleoperation where available.",
+      "variable_change": "Use official MuJoCo kinematics and collision geometry with a staged approach, grasp, lift, transport and seat controller to collect trajectories; simulator object poses are training-time teacher inputs only.",
+      "data_split": "Teacher development scenes separate from synthetic confirmation scenes. Keep teacher identity and generation seed in provenance.",
+      "metric": "Verified successful trajectories per full wall-clock hour including rendering, valid goal generation and export; success by task and variation bucket; student rollout improvement.",
+      "promotion_rule": "Scale only after a small end-to-end pilot produces physically valid, replayable successes across multiple scene buckets and a student pilot benefits.",
+      "stop_rule": "Stop extending the controller if it consumes the engineering cap without usable trajectories, relies on collisions or clamping, or needs task-specific hidden information at inference.",
+      "dependencies": [
+        "E01",
+        "E07"
+      ],
+      "budgetclass": "C2",
+      "execution_pool": "core",
+      "qa_review": "Optional Devin review of small saved artifacts only; no training, generation or GPU operations."
+    },
+    {
+      "id": "E09",
+      "priority": 9,
+      "name": "Failure filtering and recovery-label audit",
+      "status": "NOT_RUN",
+      "hypothesis": "Removing bad action labels while retaining expert corrections improves learning more than merely increasing the episode count.",
+      "baseline": "The candidate clean-data manifest, before it is allowed into the next training run.",
+      "variable_change": "Audit failure and intervention boundaries, remove erroneous commands from behavior-cloning targets, and keep valid corrective segments with accurate starting observations. Do not train a deliberately unsafe unfiltered baseline.",
+      "data_split": "Audit all training sources; hold out complete recovery episodes for validation and never split neighboring windows across partitions.",
+      "metric": "Incorrect-label count, boundary-crossing window count, accepted recovery coverage and later recovery completion.",
+      "promotion_rule": "Every retained correction has a verified action/observation sequence and outcome; no window silently crosses a discarded failure region.",
+      "stop_rule": "Exclude ambiguous or unrecoverable clips from supervised action training; store them only for failure analysis or explicitly designed outcome learning.",
+      "dependencies": [
+        "E01",
+        "E03"
+      ],
+      "budgetclass": "C0",
+      "execution_pool": "core",
+      "qa_review": "Optional Devin review of small saved artifacts only; no training, generation or GPU operations."
+    },
+    {
+      "id": "E10",
+      "priority": 10,
+      "name": "Targeted corrective-recovery training",
+      "status": "NOT_RUN",
+      "hypothesis": "Corrections from the incumbent's actual near-miss states reduce compounding errors on unseen starts.",
+      "baseline": "Incumbent trained on clean demonstrations and the currently accepted synthetic mixture.",
+      "variable_change": "Collect expert corrections after missed grasps, dropped parts, poor approach angles and incomplete seating; add a small recovery-balanced fraction while preserving original demonstrations.",
+      "data_split": "Group each failed rollout and its correction under one source ID; evaluate on separate disturbance seeds and intact unseen episodes.",
+      "metric": "Recovery success by failure type, full task completion, total score and nominal regression.",
+      "promotion_rule": "Improve recovery and end-to-end completion on held-out disturbances without merely increasing retries or losing nominal success.",
+      "stop_rule": "Stop adding a failure category once its pilot fails to improve or it dominates the sampling mixture. Failed commands are not expert labels.",
+      "dependencies": [
+        "E09",
+        "E03"
+      ],
+      "budgetclass": "C2",
+      "execution_pool": "core",
+      "qa_review": "Optional Devin review of small saved artifacts only; no training, generation or GPU operations."
+    },
+    {
+      "id": "E11",
+      "priority": 11,
+      "name": "Balance scene difficulty and manipulation phases",
+      "status": "NOT_RUN",
+      "hypothesis": "The learner needs more representative seating and difficult-scene exposure, not additional easy approach frames.",
+      "baseline": "Uniform window sampling from the accepted training manifest.",
+      "variable_change": "Use capped stratified sampling over task, scene difficulty, fastener type and phase; include rejected generation attempts in coverage reports, not as expert action targets.",
+      "data_split": "Same source-grouped partitions; sampling weights fitted without looking at confirmation outcomes.",
+      "metric": "Per-bucket completion, precision-limiting failure counts, nominal score and effective source-episode diversity.",
+      "promotion_rule": "Improve weak but relevant buckets and total completion without collapsing sample diversity or hurting common tasks.",
+      "stop_rule": "Reject apparent improvement limited to oversampled memorized scenes or a loss of nominal completion.",
+      "dependencies": [
+        "E07",
+        "E09"
+      ],
+      "budgetclass": "C2",
+      "execution_pool": "core",
+      "qa_review": "Optional Devin review of small saved artifacts only; no training, generation or GPU operations."
+    },
+    {
+      "id": "E12",
+      "priority": 12,
+      "name": "Camera-pose and view-dropout robustness",
+      "status": "NOT_RUN",
+      "hypothesis": "Native camera-pose variation plus modest missing-view exposure reduces reliance on one brittle side-camera mapping.",
+      "baseline": "Accepted native-randomized mixture with all six streams present.",
+      "variable_change": "First vary side-camera poses coherently in the renderer; only if needed test a small configured current-camera dropout probability as a separate challenger. Keep goal semantics explicit and do not infer known extrinsics from pixels.",
+      "data_split": "Unseen pose combinations and occlusion cases form a dedicated validation panel; hold out some perturbation magnitudes as stress tests.",
+      "metric": "Completion under camera changes and occlusion, nominal score and whether the policy ignores useful wrist detail.",
+      "promotion_rule": "Improve held-out camera robustness with no loss of nominal completion; promote renderer variation and dropout independently.",
+      "stop_rule": "Stop dropout if it decreases precision or creates unrealistic missing-goal shortcuts. Avoid claiming stress-panel success predicts hidden scores.",
+      "dependencies": [
+        "E07"
+      ],
+      "budgetclass": "C2",
+      "execution_pool": "core",
+      "qa_review": "Optional Devin review of small saved artifacts only; no training, generation or GPU operations."
+    },
+    {
+      "id": "E13",
+      "priority": 13,
+      "name": "Paired BFL appearance augmentation",
+      "status": "NOT_RUN",
+      "hypothesis": "A small amount of temporally valid, geometry-preserving video-edit variation adds appearance robustness beyond the native renderer.",
+      "baseline": "Best native-simulator data mixture with original demonstrations retained.",
+      "variable_change": "Pilot nuisance-only FLUX Video Edit clips, retaining actions and timestamps only after geometry and correspondence checks. Match goal/current appearance where possible; never assume independently edited cameras are consistent. Begin with at most 10 percent accepted edited windows.",
+      "data_split": "All edits inherit their source episode split; use distinct unedited scenes and appearance settings for validation.",
+      "metric": "Edit acceptance rate, geometry/contact preservation, timestamp alignment, multi-view/goal consistency and actual policy robustness gain.",
+      "promotion_rule": "Only accepted clips enter training. Retain the branch only if it improves held-out rollout outcomes beyond native randomization without reducing precision.",
+      "stop_rule": "Stop when parts move, labels or task-relevant colors change, grasp/contact geometry changes, multi-view consistency fails, or benefits disappear on fresh seeds. API output is 24 fps: map timestamps to the original 20 Hz timeline, never zip frame indices.",
+      "dependencies": [
+        "E07",
+        "E09"
+      ],
+      "budgetclass": "C2",
+      "execution_pool": "core",
+      "qa_review": "Optional Devin review of small saved artifacts only; no training, generation or GPU operations."
+    },
+    {
+      "id": "E14",
+      "priority": 14,
+      "name": "Raw versus EMA checkpoint selection",
+      "status": "NOT_RUN",
+      "hypothesis": "A saved EMA profile yields more reliable closed-loop behavior than the raw training checkpoint at the same update.",
+      "baseline": "Raw weights from the current best training step.",
+      "variable_change": "Evaluate already-saved EMA exports at exactly the same training step and inference settings; no new training branch.",
+      "data_split": "Matched quick validation, followed by the same untouched confirmation protocol for the selected candidate.",
+      "metric": "Full completion, score, action stability, operational metrics and per-task regression.",
+      "promotion_rule": "Choose by rollout outcomes, not lowest offline validation loss; preserve immutable raw and winning EMA exports.",
+      "stop_rule": "Do not sweep many steps and EMA settings against the final confirmation set or leave a backlog of obsolete evaluations.",
+      "dependencies": [
+        "E03"
+      ],
+      "budgetclass": "C1",
+      "execution_pool": "core",
+      "qa_review": "Optional Devin review of small saved artifacts only; no training, generation or GPU operations."
+    },
+    {
+      "id": "E15",
+      "priority": 15,
+      "name": "Stage-aware execution length",
+      "status": "NOT_RUN",
+      "hypothesis": "Sixteen-step free-space execution and shorter contact execution retain most inference efficiency while improving final alignment.",
+      "baseline": "The better fixed execution length from E06.",
+      "variable_change": "Use an observation-derived, locally available criterion to shorten returned prefixes near contact. Start with eight, not one, and do not add simulator-privileged stage labels at deployment.",
+      "data_split": "Matched held-out public seeds plus contact and seating recovery cases.",
+      "metric": "Completion, precision, time spent in short-chunk mode, cumulative HTTP time and false stage transitions.",
+      "promotion_rule": "Promote only if it beats the fixed-horizon incumbent on complete tasks and remains within the cumulative budget on worst observed episodes.",
+      "stop_rule": "Drop the mechanism if stage detection requires a substantial new model, oscillates, or costs more than the available engineer-time cap.",
+      "dependencies": [
+        "E06",
+        "E10"
+      ],
+      "budgetclass": "C1",
+      "execution_pool": "core",
+      "qa_review": "Optional Devin review of small saved artifacts only; no training, generation or GPU operations."
+    },
+    {
+      "id": "E16",
+      "priority": 16,
+      "name": "Optional world-model branch: Cosmos augmentation OR FLUX candidate critic",
+      "status": "NOT_RUN",
+      "hypothesis": "One tightly scoped world-model extension may address a measured remaining weakness after the direct FLUX policy is stable.",
+      "baseline": "Best direct FLUX policy and native/BFL augmentation pipeline.",
+      "variable_change": "Choose at most one branch. Cosmos: only if a specifically documented and accessible editing model solves a demonstrated BFL limitation. Critic: expose FLUX's jointly sampled action/video candidate pairs with custom code and train an outcome predictor on real executed-rollout labels. Neither branch is assumed available out of the box.",
+      "data_split": "Separate outcome-label train/validation trajectories; any edits stay grouped by source. Compare final selected actions on fresh complete rollouts.",
+      "metric": "Incremental completion and score, actual critic calibration against execution, latency overhead, or additional accepted augmentation yield.",
+      "promotion_rule": "Only attempt with a stable incumbent and spare time. Require end-to-end gains after counting candidate-generation cost. A critic must evaluate the jointly generated action/video pair and must not score the repeated goal tile as predicted progress.",
+      "stop_rule": "Stop after the engineering cap if output latents, valid outcome labels, accessible model or runtime headroom are missing. Do not assume FLUX can forward-simulate arbitrary supplied actions, that imagined video verifies contact, or that Cosmos has a drop-in UR policy interface.",
+      "dependencies": [
+        "E03",
+        "E07",
+        "E13"
+      ],
+      "budgetclass": "CX",
+      "execution_pool": "core",
+      "qa_review": "Optional Devin review of small saved artifacts only; no training, generation or GPU operations."
+    }
+  ]
+}

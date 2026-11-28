@@ -1,0 +1,46 @@
+{
+  "status": "METADATA_FROM_UPLOADED_PACK_NOT_DOWNLOADED_OR_AUDITED",
+  "real_demonstrations": {
+    "repo_id": "w3joe/reality-check-dataset",
+    "repo_type": "dataset",
+    "requested_revision": "v3.0",
+    "resolved_revision": null,
+    "format": "LeRobot v3",
+    "episodes_reported": 93,
+    "fps": 20,
+    "cameras": [
+      "wrist",
+      "left",
+      "right"
+    ],
+    "image_wh": [
+      640,
+      360
+    ],
+    "state": "six measured joint positions in radians, then gripper opening 0 closed / 1 open",
+    "action": "next absolute joint-position targets, then absolute gripper command",
+    "quality": "human demonstrations plus some policy rollouts; inspect success and quality labels",
+    "goal_images": "schema and availability not yet inspected",
+    "license_reported": "MIT",
+    "source": "docs/competition/contestants/RULES.md"
+  },
+  "simulator": {
+    "path": ".local/contestant-pack",
+    "provenance": "f864e36a1fd1d948222db176a43043a7e3b8db03",
+    "archive_sha256": "c0273d7860575cea92398587577cbc1ff540fd40af9e31ec07301dc9effcdffe",
+    "action_labels": "record actual commanded event increments; retain clipping/scaling metadata"
+  },
+  "audit_gates": [
+    "Resolve dataset revision",
+    "Inspect schema and actual sample episodes",
+    "Verify timestamps/units/gripper convention",
+    "Identify successful, failed and policy-generated episodes",
+    "Verify absolute-target conversion through replay",
+    "Inspect goal-image availability or derive only valid successful final goals",
+    "Split source episodes before windows or augmentation"
+  ],
+  "owners": [
+    "H3",
+    "H2"
+  ]
+}

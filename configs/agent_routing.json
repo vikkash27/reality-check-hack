@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "source": "Latest explicit user direction, 28 November 2026",
+  "repository": "https://github.com/vikkash27/reality-check-hack",
+  "core": {
+    "providers": [
+      "Codex",
+      "Cursor",
+      "Antigravity"
+    ],
+    "lead": "T3 with GPT-6.2 Astra High as initial routing choice",
+    "builders": "Suitable implementation models already provisioned by the team",
+    "owns": [
+      "architecture",
+      "substantial implementation",
+      "FLUX integration",
+      "training",
+      "simulation data generation",
+      "GPU evaluation",
+      "cloud provisioning",
+      "deployment",
+      "merges"
+    ],
+    "human_owners": [
+      "H1",
+      "H2",
+      "H3",
+      "H4"
+    ]
+  },
+  "devin": {
+    "role": "lightweight_qa",
+    "available_concurrency": [
+      2,
+      50
+    ],
+    "default_job_minutes": 20,
+    "default_compute": "CPU only; no paid GPU allocation",
+    "writes": "Own QA reports and small reproduction artifacts only; source fixes return to core owner",
+    "allowed": [
+      "existing contract and unit checks",
+      "small metadata/manifest audits",
+      "snapshot file-inventory review",
+      "saved log and result consistency",
+      "documentation/command consistency",
+      "cheap deterministic reproduction"
+    ],
+    "disallowed": [
+      "model training",
+      "GPU provisioning or operation",
+      "simulation data generation",
+      "architecture ownership",
+      "substantial implementation",
+      "deployments",
+      "merging",
+      "official submissions"
+    ],
+    "handoff": [
+      "severity",
+      "exact input revision",
+      "reproduction command",
+      "observed and expected behaviour",
+      "affected files",
+      "minimal evidence"
+    ],
+    "launch_rule": "Assign distinct ready artifacts/cases; scale only when core owners can act on findings."
+  },
+  "verification_gates": {
+    "scaffold": "make check; may use explicit hold backend",
+    "model": "core-owned make model-check WEIGHTS=...; hold rejected",
+    "deployment": "core-owned offline pinned-image practice and measured closed-loop outcomes"
+  }
+}

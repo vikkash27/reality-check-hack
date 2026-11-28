@@ -1,0 +1,72 @@
+# Current task board
+
+This is the actionable ownership map for this repository. The machine-readable catalogue in `planning/agent_tasks.json` uses these same current roles and paths. Mark results only after the relevant command or artifact exists.
+
+Status values: `READY`, `WAITING`, `ACTIVE`, `VERIFY`, `DONE`, `BLOCKED`. A scaffold file's existence does not complete its corresponding model/training task.
+
+## Core work
+
+The four humans and Codex/Cursor/Antigravity workers own these capabilities. Start the ready work, with one writer per owned scope; the thirteen rows do not require thirteen live threads. Core owners operate heavy jobs on Modal.
+
+| Task | Owner | Initial status | Deliverable | Acceptance / dependency |
+|---|---|---|---|---|
+| LEAD | Vikkash | READY | Named owners, shared interfaces, ready queue and run naming | `make check`; every active task has a writable scope |
+| RT-01 | Vikkash | READY | Verified wrapper and real backend contract | Smoke plus real-model self-test; duplicate request/reset checks |
+| RT-02 | Vikkash | READY | Offline snapshot inventory and exact-image launch | Clean load in v13 after ML-01 produces a working model |
+| RT-03 | Vikkash | READY | Modal training/evaluation/data launch paths | Independent workers, unique outputs, resume and resource report |
+| ML-01 | Teammate 2 | READY | Real FLUX backend and seven-channel UR output | Loads local model, handles six views, legal actions; measured latency |
+| ML-02 | Teammate 2 | WAITING | Trainer, resume and export pipeline | DATA-01 audited batch; backward pass; exported model reloads via ML-01 |
+| ML-03 | Teammate 2 | WAITING | Goal/recovery challenger | Baseline plus failure evidence; controlled paired gain or rejection |
+| DATA-01 | Teammate 3 | READY | Dataset audit and verified absolute-target conversion | Check success/failure mix, timestamps, camera order, command replay and grouped splits |
+| DATA-02 | Teammate 3 | READY | Simulator teacher and successful trajectories | Official public task success; save original commanded actions and outcomes |
+| DATA-03 | Teammate 3 | WAITING | Coverage report and bounded augmentation | Accepted source trajectories; inherit parent split; validate labels and geometry |
+| EVAL-01 | Teammate 4 | READY | Public evaluation loop and fixed seed banks | One complete recorded run, then 8-case quick screen and paired comparison |
+| EVAL-02 | Teammate 4 | WAITING | Rerun timeline and failure atlas | First rollout; synchronized images/state/commands and first failure timestamp |
+| EVAL-03 | Teammate 4 | WAITING | Independent candidate review | Candidate artifact plus repeatable result; deployment/gain assessment |
+
+### Encord review handoff
+
+Teammate 4 owns the failure labels and review queue. When labelled rollout clips are ready, use Encord's Mervin CLI to operate the review workflow. Teammate 3 carries reviewed labels back to the source episode and split. Keep the project identifier, clip IDs and label export revision with the review evidence.
+
+## Additional core experiments after the first pipeline works
+
+| Job family | Split work by | Required result |
+|---|---|---|
+| Evaluation | Candidate × disjoint case shard | Per-episode results with identical comparison cases |
+| Dataset audit | Episode subset × failure/quality label | Traceable accepted/rejected segments and reasons |
+| Recovery generation | Missed grasp, slip, orientation, placement offset | Successful corrective trajectories and attempted/accepted counts |
+| Visual coverage | Room, lighting, size, fixture/camera range | Coverage counts and difficult-case outcomes |
+| Latency | Decode, preprocessing, inference, serialization, chunk size | Whole-request profile and a measured candidate improvement |
+| Model variants | One resolution, data mixture or goal treatment | Fixed-budget comparison with explicit hypothesis |
+| Packaging | Asset inventory, offline load, architecture, model revision | Reproduction command and actionable mismatch report |
+| World-model experiment | BFL edit, Cosmos transfer or progress critic | Validity audit and a bounded usefulness comparison |
+
+Assign these to core owners and their Codex/Cursor/Antigravity workers. The lead records the Modal allocation and concurrency. Do not launch duplicate evaluations of the same revision/cases unless the purpose is reproduction. Devin does not run these heavy experiments or own their implementation.
+
+## Optional Devin QA queue
+
+Start with two independent checks; expand to 2–50 sessions when there are distinct cheap tasks. Every job is CPU-only, normally at most twenty minutes, and returns a report rather than changing implementation.
+
+| QA family | Existing inputs | Report required |
+|---|---|---|
+| Contract/regression | Frozen code revision and existing test command | Command, exit code, actual output and regressions |
+| Manifest/configuration | Existing JSON, API snapshot and runtime metadata | Exact field/path mismatch and affected scope |
+| Source payload | Tracked-file inventory and documented limits | Unexpected artifacts, missing required files, size/count issues |
+| Data metadata | Existing small manifests and audit summaries | Split/provenance/convention inconsistencies; no data generation |
+| Result/log consistency | Saved summaries and small logs | Incorrect aggregation, missing revisions or unsupported success claims |
+| Documentation | Current setup, roles, links and available commands | Broken links, stale commands, conflicting ownership |
+| Runtime compatibility | Imports, installed-package locks and export inventory | Dependency/path mismatch; no model download or GPU load |
+
+Use [QA_PLAYBOOK.md](QA_PLAYBOOK.md) for scope and reporting. Core owners decide and implement fixes, then rerun affected checks.
+
+## Candidate ledger
+
+Record actual candidates below as they appear. Keep data/model/code revisions separate.
+
+| Candidate | Code revision | Data revision | Weights revision | Cases | Completion / score | Request budget | Decision |
+|---|---|---|---|---|---|---|---|
+| No trained candidate recorded yet | — | — | — | — | Unmeasured | Unmeasured | Scaffold stage |
+
+## Updating this board
+
+The lead edits task status and ownership. Individual agents return their handoff instead of concurrently rewriting this file. Owners can add a task when a new failure or organiser update creates useful work; state which prior result it depends on.

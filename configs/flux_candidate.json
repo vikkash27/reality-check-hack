@@ -1,0 +1,40 @@
+{
+  "status": "DESIGN_HYPOTHESIS_NOT_AN_EXECUTABLE_BFL_TRAINER_CONFIG",
+  "owner": "H2",
+  "base_model": "black-forest-labs/flux-3-action-base",
+  "new_embodiment": "ur12e",
+  "channels": 7,
+  "backend_output": "denormalized event target increments for six joints plus absolute gripper opening",
+  "raw_real_dataset_action": "absolute targets; requires verified conversion before this representation is used",
+  "proposed_parameterization_after_conversion": "absolute (preserve converted command labels); do not double-difference",
+  "current_views": [
+    "wrist",
+    "left",
+    "right"
+  ],
+  "goal_views": [
+    "wrist",
+    "left",
+    "right"
+  ],
+  "goal_training_dependency": "Audit actual real-data schema; confirmed successful final frames or exact simulator paired goals only",
+  "control_hz": 20,
+  "chunk_size": 16,
+  "normalization": "train-split statistics, separate state/action",
+  "runtime": "rc-policy-v13",
+  "load_paths": "all inference assets under one /weights snapshot",
+  "initial_gates": [
+    "real FLUX load and act",
+    "dataset conversion replay",
+    "full-backward memory/throughput pilot",
+    "export and offline reload"
+  ],
+  "advanced_candidates": [
+    "recovery demonstrations",
+    "goal-use ablation",
+    "resolution/chunking",
+    "validated BFL editing",
+    "bounded Cosmos comparison",
+    "progress critic"
+  ]
+}

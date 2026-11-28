@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "status": "PROPOSED_SEED_BANKS_NOT_EVALUATED",
+  "public_tasks": [
+    "bolt_to_tray",
+    "bolt_and_nut_to_fixture"
+  ],
+  "quick": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "episodes": 8
+  },
+  "promotion": {
+    "seeds": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131
+    ],
+    "episodes": 64
+  },
+  "final_untouched": {
+    "seeds": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009,
+      1010,
+      1011,
+      1012,
+      1013,
+      1014,
+      1015,
+      1016,
+      1017,
+      1018,
+      1019,
+      1020,
+      1021,
+      1022,
+      1023,
+      1024,
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030,
+      1031
+    ],
+    "episodes": 64
+  },
+  "generation": {
+    "suggested_seed_start": 10000,
+    "exclude_evaluation_seed_banks": true
+  },
+  "composition_suite": {
+    "status": "TO_IMPLEMENT",
+    "target_episodes": 64,
+    "report_separately_from_official_tasks": true
+  },
+  "documented_act_budget_seconds": 90,
+  "local_act_budget_seconds": 60,
+  "simulation_seconds": 60,
+  "required_metrics": [
+    "completion",
+    "official local score",
+    "precision",
+    "completion steps",
+    "act HTTP seconds total",
+    "act p50/p95",
+    "held or malformed steps",
+    "clamps",
+    "failure phase",
+    "peak memory",
+    "load time"
+  ],
+  "comparison": "Paired cases and immutable checkpoints. Inspect per-task and hard-case regressions, uncertainty and budget compliance before promotion."
+}
