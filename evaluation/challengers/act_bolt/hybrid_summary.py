@@ -26,6 +26,12 @@ def latency(rows, samples):
         "gpu_inference_s": distribution([r["gpu_inference_s"] for r in remote]),
         "server_queue_s": distribution([r["server_queue_s"] for r in remote]),
         "http_round_trip_s": distribution([r["round_trip_s"] for r in remote]),
+        "client_transport_s": distribution(
+            [
+                r["round_trip_s"] - r["gpu_inference_s"] - r["server_queue_s"]
+                for r in remote
+            ]
+        ),
         "per_episode_full_bridge_s": distribution([r["policy_seconds"] for r in rows]),
         "per_episode_gpu_plus_local_policy_excluding_bridge_s": distribution(
             [r["estimated_policy_seconds_without_bridge"] for r in rows]

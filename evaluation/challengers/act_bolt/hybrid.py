@@ -75,7 +75,7 @@ class RemotePickup:
                 self.connection = http.client.HTTPSConnection(
                     self.host,
                     self.port,
-                    timeout=45,
+                    timeout=120,
                     context=ssl.create_default_context(),
                 )
             try:
