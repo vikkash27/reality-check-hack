@@ -59,7 +59,11 @@ uv run --python 3.12 python -m training.modal_pilot --check-only
 make model-check WEIGHTS=/abs/path/to/snapshot
 ```
 
-## Currently unverified (blocked by gated weights & missing video downloads)
+## Real visual batch
+
+The training plug reads `labels.npz`, `episode_manifest.json` and `audit_report.json` from DATA-01's output folder (`index_dir`). Set `source_root` to the matching pinned dataset with video shards. It selects contiguous train-only, usable labels and decodes 17 RGB frames at their source video timestamps for a horizon of 16. The baseline uses three current cameras. The archived example goal frames need visual review before use in a separate goal-conditioned experiment.
+
+## Awaiting actual weights and rollout evidence
 
 - Real FLUX.3 Action weight load, `flex-fna` VAE encoding, and forward/backward
   peak CPU+GPU memory and latency on RTX-PRO-6000 in `rc-policy-v13`.

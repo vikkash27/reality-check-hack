@@ -1,0 +1,2517 @@
+{
+ "contract": "rc-proxy-increment-v1",
+ "engine_root": "/private/tmp/rc-vikkash/reality-check-practice/engine",
+ "seed": 0,
+ "episodes": 73,
+ "episodes_without_flagged_rows": 42,
+ "wall_s": 43.8,
+ "boundary_impl_vs_engine_max_abs_rad": 0.0,
+ "engine_limit_steps": {
+  "joint_clamp": 272,
+  "tcp_speed": 0,
+  "elbow_speed": 0
+ },
+ "clean_episodes_target_equals_dataset_action_max_abs_rad": 2.836584300780487e-10,
+ "flagged_episodes_final_target_drift_max_rad": 0.2370812774082416,
+ "sim_vs_real_measured_mean_abs_rad_by_lag": [
+  0.00838,
+  0.00483,
+  0.00622,
+  0.00996,
+  0.01396,
+  0.01808,
+  0.02223,
+  0.0264,
+  0.03055
+ ],
+ "best_lag_histogram": {
+  "0": 0,
+  "1": 73,
+  "2": 0,
+  "3": 0,
+  "4": 0,
+  "5": 0,
+  "6": 0,
+  "7": 0,
+  "8": 0
+ },
+ "episodes_with_sim_q_off_target_gt_0_1rad": [],
+ "sim_successes": [],
+ "verification_scope": {
+  "source": "label rows are derived from the recorded absolute rows (exact by construction)",
+  "simulation": "engine boundary equivalence, target accumulation, clamp/speed counts and kinematic tracking in the public sim with sim-seeded parts; not real-cell contact, not task success"
+ },
+ "per_episode": [
+  {
+   "episode_index": 0,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "human_hand_guided_demo",
+   "steps": 224,
+   "usable_rows": 214,
+   "engine_limit_steps": {
+    "joint_clamp": 10,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {
+    "joint_step_clamp": 10
+   },
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 0.0547209978104406,
+   "engine_final_target_vs_dataset_final_rad": 0.0547209978104406,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 4.305754276590079e-05,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.01289,
+    0.00993,
+    0.01177,
+    0.016,
+    0.02098,
+    0.02612,
+    0.03139,
+    0.03671,
+    0.04208
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 1,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "human_hand_guided_demo",
+   "steps": 242,
+   "usable_rows": 242,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 1.4474643705852941e-11,
+   "engine_final_target_vs_dataset_final_rad": 1.4474643705852941e-11,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.00025298510166482657,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00497,
+    0.00202,
+    0.00316,
+    0.00634,
+    0.00974,
+    0.01323,
+    0.01677,
+    0.02036,
+    0.02398
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 2,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "human_hand_guided_demo",
+   "steps": 254,
+   "usable_rows": 254,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 1.1609824213110187e-11,
+   "engine_final_target_vs_dataset_final_rad": 1.1609824213110187e-11,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.00017979432748627122,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00499,
+    0.00193,
+    0.00321,
+    0.00646,
+    0.00994,
+    0.01354,
+    0.0172,
+    0.0209,
+    0.02462
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 3,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "human_hand_guided_demo",
+   "steps": 205,
+   "usable_rows": 205,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 1.1609824213110187e-11,
+   "engine_final_target_vs_dataset_final_rad": 1.1609824213110187e-11,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 7.578422235321458e-05,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00576,
+    0.00229,
+    0.00373,
+    0.00748,
+    0.01147,
+    0.01558,
+    0.01978,
+    0.02402,
+    0.02829
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 4,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "human_hand_guided_demo",
+   "steps": 192,
+   "usable_rows": 192,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 1.0725198507088862e-11,
+   "engine_final_target_vs_dataset_final_rad": 1.0725198507088862e-11,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 3.2153622377628643e-05,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00522,
+    0.00194,
+    0.00338,
+    0.00679,
+    0.0105,
+    0.01432,
+    0.01822,
+    0.02216,
+    0.02614
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 5,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "human_hand_guided_demo",
+   "steps": 231,
+   "usable_rows": 227,
+   "engine_limit_steps": {
+    "joint_clamp": 4,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {
+    "joint_step_clamp": 4
+   },
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 0.053166258320638815,
+   "engine_final_target_vs_dataset_final_rad": 0.053166258320638704,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 6.262103782050943e-05,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.01314,
+    0.01034,
+    0.01141,
+    0.01449,
+    0.01854,
+    0.02295,
+    0.02745,
+    0.03206,
+    0.0368
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 6,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "human_hand_guided_demo",
+   "steps": 232,
+   "usable_rows": 232,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 2.836584300780487e-10,
+   "engine_final_target_vs_dataset_final_rad": 2.836584300780487e-10,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.00886974419978781,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00504,
+    0.00187,
+    0.00314,
+    0.00649,
+    0.01008,
+    0.01376,
+    0.01752,
+    0.02133,
+    0.02518
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7967,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 7,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "human_hand_guided_demo",
+   "steps": 198,
+   "usable_rows": 198,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 1.4629297773183225e-11,
+   "engine_final_target_vs_dataset_final_rad": 1.4629186750880763e-11,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.000402536885011906,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00726,
+    0.00283,
+    0.00455,
+    0.00937,
+    0.01443,
+    0.01965,
+    0.02496,
+    0.03034,
+    0.03577
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 8,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "human_hand_guided_demo",
+   "steps": 232,
+   "usable_rows": 232,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 1.4474643705852941e-11,
+   "engine_final_target_vs_dataset_final_rad": 1.4474643705852941e-11,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.0001233487288839763,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00541,
+    0.00192,
+    0.00333,
+    0.00698,
+    0.01091,
+    0.01496,
+    0.01909,
+    0.02326,
+    0.02748
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 9,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "human_hand_guided_demo",
+   "steps": 208,
+   "usable_rows": 208,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 4.7482462406378545e-11,
+   "engine_final_target_vs_dataset_final_rad": 4.7482462406378545e-11,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.00011113881868629605,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00486,
+    0.00204,
+    0.00337,
+    0.00643,
+    0.00979,
+    0.01327,
+    0.0168,
+    0.02034,
+    0.02387
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 10,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "human_hand_guided_demo",
+   "steps": 189,
+   "usable_rows": 189,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 4.7482462406378545e-11,
+   "engine_final_target_vs_dataset_final_rad": 4.7482462406378545e-11,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.00034311105417084153,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00612,
+    0.00266,
+    0.00431,
+    0.00796,
+    0.01195,
+    0.01611,
+    0.02036,
+    0.02468,
+    0.02906
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 11,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "human_hand_guided_demo",
+   "steps": 243,
+   "usable_rows": 242,
+   "engine_limit_steps": {
+    "joint_clamp": 1,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {
+    "joint_step_clamp": 1
+   },
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 0.003135365262200984,
+   "engine_final_target_vs_dataset_final_rad": 0.003135363399555835,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.0001831321875936931,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00665,
+    0.0025,
+    0.00418,
+    0.00855,
+    0.0132,
+    0.01798,
+    0.02282,
+    0.02768,
+    0.03255
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 12,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "human_hand_guided_demo",
+   "steps": 315,
+   "usable_rows": 315,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 1.1609824213110187e-11,
+   "engine_final_target_vs_dataset_final_rad": 1.1609824213110187e-11,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 4.7650830019230206e-05,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00577,
+    0.00217,
+    0.00361,
+    0.00733,
+    0.0113,
+    0.01536,
+    0.01947,
+    0.02363,
+    0.02782
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 13,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "human_hand_guided_demo",
+   "steps": 236,
+   "usable_rows": 236,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 4.7482462406378545e-11,
+   "engine_final_target_vs_dataset_final_rad": 4.7482462406378545e-11,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.0001426100711277023,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00539,
+    0.002,
+    0.00338,
+    0.00695,
+    0.0108,
+    0.01476,
+    0.01878,
+    0.02283,
+    0.02689
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7966,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 14,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "human_hand_guided_demo",
+   "steps": 203,
+   "usable_rows": 203,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 1.7494006243623517e-11,
+   "engine_final_target_vs_dataset_final_rad": 1.7494006243623517e-11,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 4.407455133270677e-05,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00656,
+    0.00229,
+    0.00394,
+    0.00852,
+    0.0133,
+    0.01817,
+    0.02311,
+    0.02811,
+    0.03314
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 15,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "human_hand_guided_demo",
+   "steps": 205,
+   "usable_rows": 205,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 2.041833369048618e-11,
+   "engine_final_target_vs_dataset_final_rad": 2.041833369048618e-11,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.0002224712531454509,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00545,
+    0.00184,
+    0.00318,
+    0.00699,
+    0.01098,
+    0.01508,
+    0.01925,
+    0.02346,
+    0.02772
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 16,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "human_hand_guided_demo",
+   "steps": 270,
+   "usable_rows": 270,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 1.1609824213110187e-11,
+   "engine_final_target_vs_dataset_final_rad": 1.1609824213110187e-11,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 4.7710434664005597e-05,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00569,
+    0.00216,
+    0.00347,
+    0.00716,
+    0.01102,
+    0.01495,
+    0.01893,
+    0.02295,
+    0.027
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 17,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "human_hand_guided_demo",
+   "steps": 228,
+   "usable_rows": 228,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 1.4629297773183225e-11,
+   "engine_final_target_vs_dataset_final_rad": 1.4629297773183225e-11,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.00011136819528412278,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00443,
+    0.00229,
+    0.00322,
+    0.00558,
+    0.00808,
+    0.01065,
+    0.01325,
+    0.01588,
+    0.01854
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 18,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "human_hand_guided_demo",
+   "steps": 307,
+   "usable_rows": 304,
+   "engine_limit_steps": {
+    "joint_clamp": 3,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {
+    "joint_step_clamp": 3
+   },
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 0.005781793594437534,
+   "engine_final_target_vs_dataset_final_rad": 0.00540049076088045,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 8.985686240214896e-05,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.0052,
+    0.00235,
+    0.00359,
+    0.00659,
+    0.00981,
+    0.01313,
+    0.01651,
+    0.0199,
+    0.02328
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 19,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "human_hand_guided_demo",
+   "steps": 208,
+   "usable_rows": 203,
+   "engine_limit_steps": {
+    "joint_clamp": 5,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {
+    "joint_step_clamp": 5
+   },
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 0.06316459180372003,
+   "engine_final_target_vs_dataset_final_rad": 0.06316459180372003,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.0002155571143515056,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.01037,
+    0.00647,
+    0.00789,
+    0.01188,
+    0.01626,
+    0.02084,
+    0.02555,
+    0.03035,
+    0.0352
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 20,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "human_hand_guided_demo",
+   "steps": 222,
+   "usable_rows": 222,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 2.041833369048618e-11,
+   "engine_final_target_vs_dataset_final_rad": 2.041833369048618e-11,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.00021090795205902513,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00511,
+    0.0018,
+    0.00312,
+    0.00659,
+    0.0103,
+    0.01411,
+    0.01799,
+    0.02193,
+    0.0259
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 21,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "human_hand_guided_demo",
+   "steps": 285,
+   "usable_rows": 282,
+   "engine_limit_steps": {
+    "joint_clamp": 3,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {
+    "joint_step_clamp": 3
+   },
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 0.014630949497300316,
+   "engine_final_target_vs_dataset_final_rad": 0.01463094949730026,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.0002829198049103532,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00654,
+    0.00288,
+    0.0044,
+    0.00829,
+    0.01249,
+    0.01683,
+    0.02125,
+    0.02571,
+    0.03022
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 22,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "human_hand_guided_demo",
+   "steps": 280,
+   "usable_rows": 280,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 1.4629297773183225e-11,
+   "engine_final_target_vs_dataset_final_rad": 1.4629297773183225e-11,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 8.031417535614427e-05,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00512,
+    0.00332,
+    0.00398,
+    0.0059,
+    0.00791,
+    0.00997,
+    0.01205,
+    0.01414,
+    0.01623
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 23,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "human_hand_guided_demo",
+   "steps": 253,
+   "usable_rows": 253,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 1.4629297773183225e-11,
+   "engine_final_target_vs_dataset_final_rad": 1.4629297773183225e-11,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.0001748471419699138,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00489,
+    0.00248,
+    0.00348,
+    0.006,
+    0.00868,
+    0.01145,
+    0.01427,
+    0.01711,
+    0.01998
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 24,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "human_hand_guided_demo",
+   "steps": 240,
+   "usable_rows": 240,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 1.7494006243623517e-11,
+   "engine_final_target_vs_dataset_final_rad": 1.7494006243623517e-11,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.00023426924320535392,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00474,
+    0.00229,
+    0.00325,
+    0.00576,
+    0.0084,
+    0.0111,
+    0.01384,
+    0.01662,
+    0.01942
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7967,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 25,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "human_hand_guided_demo",
+   "steps": 278,
+   "usable_rows": 278,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 1.7494006243623517e-11,
+   "engine_final_target_vs_dataset_final_rad": 1.7494006243623517e-11,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 9.140063928436692e-05,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00427,
+    0.0023,
+    0.00301,
+    0.00501,
+    0.00712,
+    0.00928,
+    0.01149,
+    0.01374,
+    0.016
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 26,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "human_hand_guided_demo",
+   "steps": 286,
+   "usable_rows": 286,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 1.7494006243623517e-11,
+   "engine_final_target_vs_dataset_final_rad": 1.7494006243623517e-11,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.00015846530661933755,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00524,
+    0.00279,
+    0.00367,
+    0.00619,
+    0.00885,
+    0.01157,
+    0.01433,
+    0.0171,
+    0.01986
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7967,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 27,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "human_hand_guided_demo",
+   "steps": 238,
+   "usable_rows": 238,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 1.4474643705852941e-11,
+   "engine_final_target_vs_dataset_final_rad": 1.4474643705852941e-11,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.00035115768121551927,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00534,
+    0.00248,
+    0.00374,
+    0.00678,
+    0.01006,
+    0.01344,
+    0.0169,
+    0.02039,
+    0.02391
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 28,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "human_hand_guided_demo",
+   "steps": 238,
+   "usable_rows": 238,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 3.778932722298123e-11,
+   "engine_final_target_vs_dataset_final_rad": 3.778932722298123e-11,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.00048140327201240396,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00521,
+    0.00255,
+    0.00368,
+    0.00649,
+    0.00945,
+    0.01249,
+    0.01559,
+    0.01873,
+    0.0219
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 30,
+   "task_id": "nut_to_fixture",
+   "sim_task": "bolt_and_nut_to_fixture",
+   "actor": "human_hand_guided_demo",
+   "steps": 271,
+   "usable_rows": 271,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 2.041833369048618e-11,
+   "engine_final_target_vs_dataset_final_rad": 2.041833369048618e-11,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.00022987167106025552,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00448,
+    0.00161,
+    0.00278,
+    0.0058,
+    0.00903,
+    0.01236,
+    0.01573,
+    0.01914,
+    0.02254
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7967,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 31,
+   "task_id": "nut_to_fixture",
+   "sim_task": "bolt_and_nut_to_fixture",
+   "actor": "human_hand_guided_demo",
+   "steps": 225,
+   "usable_rows": 222,
+   "engine_limit_steps": {
+    "joint_clamp": 3,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {
+    "joint_step_clamp": 3
+   },
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 0.007790660858076892,
+   "engine_final_target_vs_dataset_final_rad": 0.007790660858076892,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.00011346030173320365,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00745,
+    0.00294,
+    0.00475,
+    0.00954,
+    0.01463,
+    0.01989,
+    0.02522,
+    0.03059,
+    0.03597
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 32,
+   "task_id": "nut_to_fixture",
+   "sim_task": "bolt_and_nut_to_fixture",
+   "actor": "human_hand_guided_demo",
+   "steps": 179,
+   "usable_rows": 179,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 2.041833369048618e-11,
+   "engine_final_target_vs_dataset_final_rad": 2.041833369048618e-11,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.00010732412142067105,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00708,
+    0.00248,
+    0.00442,
+    0.00931,
+    0.01447,
+    0.01975,
+    0.02512,
+    0.03053,
+    0.03592
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 33,
+   "task_id": "nut_to_fixture",
+   "sim_task": "bolt_and_nut_to_fixture",
+   "actor": "human_hand_guided_demo",
+   "steps": 127,
+   "usable_rows": 127,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 1.4474532683550478e-11,
+   "engine_final_target_vs_dataset_final_rad": 1.4474532683550478e-11,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 8.39500586874431e-05,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00399,
+    0.0015,
+    0.00255,
+    0.00532,
+    0.00827,
+    0.01131,
+    0.01442,
+    0.01756,
+    0.02072
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 34,
+   "task_id": "nut_to_fixture",
+   "sim_task": "bolt_and_nut_to_fixture",
+   "actor": "human_hand_guided_demo",
+   "steps": 214,
+   "usable_rows": 214,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 1.4474643705852941e-11,
+   "engine_final_target_vs_dataset_final_rad": 1.4474643705852941e-11,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 7.108449739723355e-05,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00478,
+    0.00181,
+    0.00302,
+    0.00624,
+    0.00967,
+    0.01321,
+    0.01682,
+    0.02048,
+    0.02418
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7967,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 35,
+   "task_id": "nut_to_fixture",
+   "sim_task": "bolt_and_nut_to_fixture",
+   "actor": "human_hand_guided_demo",
+   "steps": 212,
+   "usable_rows": 209,
+   "engine_limit_steps": {
+    "joint_clamp": 3,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {
+    "joint_step_clamp": 3
+   },
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 0.017137950658720924,
+   "engine_final_target_vs_dataset_final_rad": 0.017137950658720924,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 7.108449739723355e-05,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00664,
+    0.0029,
+    0.00412,
+    0.00795,
+    0.01204,
+    0.01625,
+    0.02055,
+    0.0249,
+    0.0293
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 36,
+   "task_id": "nut_to_fixture",
+   "sim_task": "bolt_and_nut_to_fixture",
+   "actor": "human_hand_guided_demo",
+   "steps": 202,
+   "usable_rows": 202,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 1.1609824213110187e-11,
+   "engine_final_target_vs_dataset_final_rad": 1.1609824213110187e-11,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.00017515460715644693,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00636,
+    0.00255,
+    0.00418,
+    0.00836,
+    0.01286,
+    0.01749,
+    0.02221,
+    0.02697,
+    0.03173
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 37,
+   "task_id": "nut_to_fixture",
+   "sim_task": "bolt_and_nut_to_fixture",
+   "actor": "human_hand_guided_demo",
+   "steps": 281,
+   "usable_rows": 277,
+   "engine_limit_steps": {
+    "joint_clamp": 4,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {
+    "joint_step_clamp": 4
+   },
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 0.04129918217651252,
+   "engine_final_target_vs_dataset_final_rad": 0.04129918217651252,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.00017515460715644693,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.0062,
+    0.00354,
+    0.00448,
+    0.00695,
+    0.00973,
+    0.0127,
+    0.01576,
+    0.01884,
+    0.02193
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 38,
+   "task_id": "nut_to_fixture",
+   "sim_task": "bolt_and_nut_to_fixture",
+   "actor": "human_hand_guided_demo",
+   "steps": 204,
+   "usable_rows": 204,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 2.041833369048618e-11,
+   "engine_final_target_vs_dataset_final_rad": 2.041833369048618e-11,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.00017050544486396646,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00669,
+    0.0026,
+    0.00449,
+    0.00889,
+    0.01368,
+    0.01865,
+    0.02372,
+    0.02887,
+    0.03406
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7967,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 39,
+   "task_id": "nut_to_fixture",
+   "sim_task": "bolt_and_nut_to_fixture",
+   "actor": "human_hand_guided_demo",
+   "steps": 191,
+   "usable_rows": 187,
+   "engine_limit_steps": {
+    "joint_clamp": 4,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {
+    "joint_step_clamp": 4
+   },
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 0.011122155189436711,
+   "engine_final_target_vs_dataset_final_rad": 0.011122155189436711,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.00011471509737281949,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00682,
+    0.00257,
+    0.00426,
+    0.00881,
+    0.01367,
+    0.01868,
+    0.02379,
+    0.02893,
+    0.03406
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 40,
+   "task_id": "nut_to_fixture",
+   "sim_task": "bolt_and_nut_to_fixture",
+   "actor": "human_hand_guided_demo",
+   "steps": 207,
+   "usable_rows": 204,
+   "engine_limit_steps": {
+    "joint_clamp": 3,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {
+    "joint_step_clamp": 3
+   },
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 0.010017549991684804,
+   "engine_final_target_vs_dataset_final_rad": 0.010017549991684804,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.00011078159079902505,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00738,
+    0.00291,
+    0.00503,
+    0.00992,
+    0.01511,
+    0.02044,
+    0.02585,
+    0.03133,
+    0.03683
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 41,
+   "task_id": "nut_to_fixture",
+   "sim_task": "bolt_and_nut_to_fixture",
+   "actor": "human_hand_guided_demo",
+   "steps": 205,
+   "usable_rows": 199,
+   "engine_limit_steps": {
+    "joint_clamp": 6,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {
+    "joint_step_clamp": 6
+   },
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 0.06574035906225162,
+   "engine_final_target_vs_dataset_final_rad": 0.06574035882942098,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.00010207891268043667,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00929,
+    0.00629,
+    0.00775,
+    0.01157,
+    0.01581,
+    0.02021,
+    0.02468,
+    0.02918,
+    0.03367
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 42,
+   "task_id": "nut_to_fixture",
+   "sim_task": "bolt_and_nut_to_fixture",
+   "actor": "human_hand_guided_demo",
+   "steps": 140,
+   "usable_rows": 137,
+   "engine_limit_steps": {
+    "joint_clamp": 3,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {
+    "joint_step_clamp": 3
+   },
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 0.020763909816819304,
+   "engine_final_target_vs_dataset_final_rad": 0.020763909816819304,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 5.86867312839523e-05,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00775,
+    0.0046,
+    0.00604,
+    0.00974,
+    0.01375,
+    0.01789,
+    0.02208,
+    0.02628,
+    0.03045
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 43,
+   "task_id": "nut_to_fixture",
+   "sim_task": "bolt_and_nut_to_fixture",
+   "actor": "human_hand_guided_demo",
+   "steps": 228,
+   "usable_rows": 226,
+   "engine_limit_steps": {
+    "joint_clamp": 2,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {
+    "joint_step_clamp": 2
+   },
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 0.0032177209998870415,
+   "engine_final_target_vs_dataset_final_rad": 0.0032177209998870415,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.0003617171453034196,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00587,
+    0.00261,
+    0.00416,
+    0.00778,
+    0.01171,
+    0.01577,
+    0.01991,
+    0.02408,
+    0.02827
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 45,
+   "task_id": "bolt_to_fixture",
+   "sim_task": "bolt_and_nut_to_fixture",
+   "actor": "human_hand_guided_demo",
+   "steps": 263,
+   "usable_rows": 260,
+   "engine_limit_steps": {
+    "joint_clamp": 3,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {
+    "joint_step_clamp": 3
+   },
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 0.0030911922455605367,
+   "engine_final_target_vs_dataset_final_rad": 0.0030911922455603147,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.00010374784273414761,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00947,
+    0.0034,
+    0.00582,
+    0.01225,
+    0.01905,
+    0.02604,
+    0.03312,
+    0.04025,
+    0.0474
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 46,
+   "task_id": "bolt_to_fixture",
+   "sim_task": "bolt_and_nut_to_fixture",
+   "actor": "human_hand_guided_demo",
+   "steps": 316,
+   "usable_rows": 316,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 3.778932722298123e-11,
+   "engine_final_target_vs_dataset_final_rad": 3.778932722298123e-11,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.00011471509737281949,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.0067,
+    0.00232,
+    0.004,
+    0.0086,
+    0.01347,
+    0.01846,
+    0.02351,
+    0.02859,
+    0.03371
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7967,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 47,
+   "task_id": "bolt_to_fixture",
+   "sim_task": "bolt_and_nut_to_fixture",
+   "actor": "human_hand_guided_demo",
+   "steps": 286,
+   "usable_rows": 277,
+   "engine_limit_steps": {
+    "joint_clamp": 9,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {
+    "joint_step_clamp": 9
+   },
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 0.026893997177907858,
+   "engine_final_target_vs_dataset_final_rad": 0.019770741448232432,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.00012424279855560716,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.0109,
+    0.00563,
+    0.0077,
+    0.01373,
+    0.02013,
+    0.02667,
+    0.03329,
+    0.03998,
+    0.04669
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 48,
+   "task_id": "bolt_to_fixture",
+   "sim_task": "bolt_and_nut_to_fixture",
+   "actor": "human_hand_guided_demo",
+   "steps": 354,
+   "usable_rows": 354,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 2.041833369048618e-11,
+   "engine_final_target_vs_dataset_final_rad": 2.041833369048618e-11,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.00010732412142067105,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00419,
+    0.00144,
+    0.00249,
+    0.00537,
+    0.00841,
+    0.01152,
+    0.01466,
+    0.01782,
+    0.02098
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 49,
+   "task_id": "bolt_to_fixture",
+   "sim_task": "bolt_and_nut_to_fixture",
+   "actor": "human_hand_guided_demo",
+   "steps": 250,
+   "usable_rows": 241,
+   "engine_limit_steps": {
+    "joint_clamp": 9,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {
+    "joint_step_clamp": 9
+   },
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 0.02828688620073505,
+   "engine_final_target_vs_dataset_final_rad": 0.024103260025808426,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 8.270430502910209e-05,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.01156,
+    0.00611,
+    0.00847,
+    0.01485,
+    0.0218,
+    0.02893,
+    0.0362,
+    0.04357,
+    0.05101
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 50,
+   "task_id": "bolt_to_fixture",
+   "sim_task": "bolt_and_nut_to_fixture",
+   "actor": "human_hand_guided_demo",
+   "steps": 286,
+   "usable_rows": 280,
+   "engine_limit_steps": {
+    "joint_clamp": 6,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {
+    "joint_step_clamp": 6
+   },
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 0.030528426170244982,
+   "engine_final_target_vs_dataset_final_rad": 0.030528426170244982,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 9.49263553073898e-05,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00837,
+    0.00318,
+    0.00484,
+    0.01025,
+    0.01595,
+    0.0218,
+    0.02774,
+    0.03374,
+    0.03979
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 52,
+   "task_id": "bolt_to_fixture",
+   "sim_task": "bolt_and_nut_to_fixture",
+   "actor": "human_hand_guided_demo",
+   "steps": 294,
+   "usable_rows": 270,
+   "engine_limit_steps": {
+    "joint_clamp": 24,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {
+    "joint_step_clamp": 24
+   },
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 0.11825454648637734,
+   "engine_final_target_vs_dataset_final_rad": 0.11825454648637734,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.0003615979360138688,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.02657,
+    0.02272,
+    0.02392,
+    0.02778,
+    0.03218,
+    0.03694,
+    0.04186,
+    0.04684,
+    0.05184
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7963,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 53,
+   "task_id": "bolt_to_fixture",
+   "sim_task": "bolt_and_nut_to_fixture",
+   "actor": "human_hand_guided_demo",
+   "steps": 316,
+   "usable_rows": 297,
+   "engine_limit_steps": {
+    "joint_clamp": 19,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {
+    "joint_step_clamp": 19
+   },
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 0.2370812774082416,
+   "engine_final_target_vs_dataset_final_rad": 0.2370812774082416,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.0007539153079441085,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.02888,
+    0.02455,
+    0.02571,
+    0.0295,
+    0.03371,
+    0.03817,
+    0.04285,
+    0.04765,
+    0.0525
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 54,
+   "task_id": "bolt_to_fixture",
+   "sim_task": "bolt_and_nut_to_fixture",
+   "actor": "human_hand_guided_demo",
+   "steps": 279,
+   "usable_rows": 272,
+   "engine_limit_steps": {
+    "joint_clamp": 7,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {
+    "joint_step_clamp": 7
+   },
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 0.018827939019033568,
+   "engine_final_target_vs_dataset_final_rad": 0.018827939019033568,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.000238335530618361,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00914,
+    0.00479,
+    0.00669,
+    0.01191,
+    0.01745,
+    0.02312,
+    0.02886,
+    0.03463,
+    0.04043
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7967,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 55,
+   "task_id": "bolt_to_fixture",
+   "sim_task": "bolt_and_nut_to_fixture",
+   "actor": "human_hand_guided_demo",
+   "steps": 306,
+   "usable_rows": 286,
+   "engine_limit_steps": {
+    "joint_clamp": 20,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {
+    "joint_step_clamp": 20
+   },
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 0.20077404974443613,
+   "engine_final_target_vs_dataset_final_rad": 0.19924941061479728,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.0001233487288839763,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.03586,
+    0.03198,
+    0.0341,
+    0.03926,
+    0.04485,
+    0.05075,
+    0.05687,
+    0.06306,
+    0.06927
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 56,
+   "task_id": "bolt_to_fixture",
+   "sim_task": "bolt_and_nut_to_fixture",
+   "actor": "human_hand_guided_demo",
+   "steps": 216,
+   "usable_rows": 205,
+   "engine_limit_steps": {
+    "joint_clamp": 11,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {
+    "joint_step_clamp": 11
+   },
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 0.07473782299501619,
+   "engine_final_target_vs_dataset_final_rad": 0.07011055944902633,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.00033380899998025626,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.01845,
+    0.01402,
+    0.01592,
+    0.0213,
+    0.0277,
+    0.03452,
+    0.04148,
+    0.04853,
+    0.05565
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 57,
+   "task_id": "bolt_to_fixture",
+   "sim_task": "bolt_and_nut_to_fixture",
+   "actor": "human_hand_guided_demo",
+   "steps": 278,
+   "usable_rows": 252,
+   "engine_limit_steps": {
+    "joint_clamp": 26,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {
+    "joint_step_clamp": 26
+   },
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 0.2358828187075679,
+   "engine_final_target_vs_dataset_final_rad": 0.2358828187075679,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.0001073245214020524,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.03009,
+    0.0253,
+    0.02674,
+    0.0321,
+    0.03817,
+    0.04466,
+    0.05139,
+    0.05825,
+    0.06517
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7966,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 58,
+   "task_id": "bolt_to_fixture",
+   "sim_task": "bolt_and_nut_to_fixture",
+   "actor": "human_hand_guided_demo",
+   "steps": 354,
+   "usable_rows": 327,
+   "engine_limit_steps": {
+    "joint_clamp": 27,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {
+    "joint_step_clamp": 27
+   },
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 0.18154143806600587,
+   "engine_final_target_vs_dataset_final_rad": 0.18154143806600587,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.0001864790896823898,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.02234,
+    0.01793,
+    0.01908,
+    0.0235,
+    0.0289,
+    0.03457,
+    0.0404,
+    0.04629,
+    0.05223
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7967,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 62,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "robot_rollout",
+   "steps": 211,
+   "usable_rows": 211,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 1.7494006243623517e-11,
+   "engine_final_target_vs_dataset_final_rad": 1.7494006243623517e-11,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.000717612981176563,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00567,
+    0.0023,
+    0.00369,
+    0.00734,
+    0.01122,
+    0.01521,
+    0.01928,
+    0.02341,
+    0.02757
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 64,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "robot_rollout",
+   "steps": 212,
+   "usable_rows": 212,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 2.942091015256665e-12,
+   "engine_final_target_vs_dataset_final_rad": 2.942091015256665e-12,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 2.1970670083693022e-05,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00684,
+    0.00269,
+    0.0043,
+    0.00882,
+    0.01358,
+    0.01848,
+    0.02346,
+    0.0285,
+    0.0336
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 65,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "robot_rollout",
+   "steps": 283,
+   "usable_rows": 283,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 1.4629297773183225e-11,
+   "engine_final_target_vs_dataset_final_rad": 1.4629186750880763e-11,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.0018070607344992107,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00444,
+    0.00157,
+    0.00273,
+    0.00572,
+    0.00892,
+    0.01223,
+    0.01558,
+    0.01898,
+    0.0224
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 66,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "robot_rollout",
+   "steps": 225,
+   "usable_rows": 225,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 1.4629297773183225e-11,
+   "engine_final_target_vs_dataset_final_rad": 1.4629186750880763e-11,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 3.5908938073925256e-05,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00517,
+    0.00226,
+    0.00365,
+    0.00671,
+    0.01006,
+    0.01353,
+    0.01708,
+    0.02068,
+    0.02432
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 67,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "robot_rollout",
+   "steps": 250,
+   "usable_rows": 250,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 1.1609824213110187e-11,
+   "engine_final_target_vs_dataset_final_rad": 1.1609824213110187e-11,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 2.2208688681413236e-05,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.0051,
+    0.0019,
+    0.0032,
+    0.00658,
+    0.01021,
+    0.01395,
+    0.01774,
+    0.02157,
+    0.02543
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7966,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 68,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "robot_rollout",
+   "steps": 247,
+   "usable_rows": 247,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 3.4492408929054363e-12,
+   "engine_final_target_vs_dataset_final_rad": 3.4492408929054363e-12,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 1.2838842446516452e-05,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00546,
+    0.00195,
+    0.0033,
+    0.00706,
+    0.01098,
+    0.01499,
+    0.01906,
+    0.02316,
+    0.02731
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 70,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "robot_rollout",
+   "steps": 228,
+   "usable_rows": 223,
+   "engine_limit_steps": {
+    "joint_clamp": 5,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {
+    "joint_step_clamp": 5
+   },
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 0.0015708804129779264,
+   "engine_final_target_vs_dataset_final_rad": 0.0015708804129779264,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 4.213271127539997e-05,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.0062,
+    0.00262,
+    0.00419,
+    0.0081,
+    0.01224,
+    0.01652,
+    0.02089,
+    0.02533,
+    0.02982
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 72,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "robot_rollout",
+   "steps": 327,
+   "usable_rows": 327,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 2.182013458806864e-10,
+   "engine_final_target_vs_dataset_final_rad": 2.182013458806864e-10,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 0.0041248469512350505,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00442,
+    0.00289,
+    0.00344,
+    0.00508,
+    0.00681,
+    0.00857,
+    0.01035,
+    0.01214,
+    0.01394
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 73,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "robot_rollout",
+   "steps": 283,
+   "usable_rows": 283,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 3.4492408929054363e-12,
+   "engine_final_target_vs_dataset_final_rad": 3.4492408929054363e-12,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 2.3774480684579657e-05,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00438,
+    0.00223,
+    0.00312,
+    0.00537,
+    0.00776,
+    0.01023,
+    0.01273,
+    0.01526,
+    0.01781
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 75,
+   "task_id": "bolt_to_tray",
+   "sim_task": "bolt_to_tray",
+   "actor": "robot_rollout",
+   "steps": 265,
+   "usable_rows": 265,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 4.0945025148175773e-13,
+   "engine_final_target_vs_dataset_final_rad": 4.0945025148175773e-13,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 1.3851266825959385e-05,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00482,
+    0.00225,
+    0.00338,
+    0.00611,
+    0.00905,
+    0.01208,
+    0.01517,
+    0.01829,
+    0.02143
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 77,
+   "task_id": "nut_to_fixture",
+   "sim_task": "bolt_and_nut_to_fixture",
+   "actor": "robot_rollout",
+   "steps": 303,
+   "usable_rows": 303,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 5.866418462119327e-12,
+   "engine_final_target_vs_dataset_final_rad": 5.866418462119327e-12,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 2.3297643526376532e-05,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00401,
+    0.00144,
+    0.00249,
+    0.0052,
+    0.00808,
+    0.01104,
+    0.01405,
+    0.01709,
+    0.02016
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 82,
+   "task_id": "nut_to_fixture",
+   "sim_task": "bolt_and_nut_to_fixture",
+   "actor": "robot_rollout",
+   "steps": 240,
+   "usable_rows": 240,
+   "engine_limit_steps": {
+    "joint_clamp": 0,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {},
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 3.8267167212779896e-12,
+   "engine_final_target_vs_dataset_final_rad": 3.8267167212779896e-12,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 2.088856759052682e-05,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.0057,
+    0.00222,
+    0.00382,
+    0.00756,
+    0.01162,
+    0.01582,
+    0.02011,
+    0.02446,
+    0.02885
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 83,
+   "task_id": "nut_to_fixture",
+   "sim_task": "bolt_and_nut_to_fixture",
+   "actor": "robot_rollout",
+   "steps": 225,
+   "usable_rows": 222,
+   "engine_limit_steps": {
+    "joint_clamp": 3,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {
+    "joint_step_clamp": 3
+   },
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 0.0014467358588396984,
+   "engine_final_target_vs_dataset_final_rad": 0.0014467358588396984,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 1.5294549887467923e-05,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00577,
+    0.00216,
+    0.00366,
+    0.00755,
+    0.01168,
+    0.01593,
+    0.02025,
+    0.02462,
+    0.029
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 84,
+   "task_id": "nut_to_fixture",
+   "sim_task": "bolt_and_nut_to_fixture",
+   "actor": "robot_rollout",
+   "steps": 228,
+   "usable_rows": 226,
+   "engine_limit_steps": {
+    "joint_clamp": 2,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {
+    "joint_step_clamp": 2
+   },
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 0.002153062820511753,
+   "engine_final_target_vs_dataset_final_rad": 0.002153062820511753,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 3.1921147680469275e-05,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00661,
+    0.00247,
+    0.00433,
+    0.00876,
+    0.01348,
+    0.01833,
+    0.02326,
+    0.02826,
+    0.0333
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 85,
+   "task_id": "nut_to_fixture",
+   "sim_task": "bolt_and_nut_to_fixture",
+   "actor": "robot_rollout",
+   "steps": 234,
+   "usable_rows": 229,
+   "engine_limit_steps": {
+    "joint_clamp": 5,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {
+    "joint_step_clamp": 5
+   },
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 0.004237605258745114,
+   "engine_final_target_vs_dataset_final_rad": 0.004237605258745114,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 3.502058920878959e-05,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.0055,
+    0.0023,
+    0.00372,
+    0.00732,
+    0.01119,
+    0.01517,
+    0.01923,
+    0.02334,
+    0.02747
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7968,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 88,
+   "task_id": "bolt_to_fixture",
+   "sim_task": "bolt_and_nut_to_fixture",
+   "actor": "robot_rollout",
+   "steps": 297,
+   "usable_rows": 278,
+   "engine_limit_steps": {
+    "joint_clamp": 19,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {
+    "joint_step_clamp": 19
+   },
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 0.0034266233458304374,
+   "engine_final_target_vs_dataset_final_rad": 0.0034266233458304374,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 2.6858250955275054e-05,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00922,
+    0.00332,
+    0.00556,
+    0.01188,
+    0.01851,
+    0.02527,
+    0.0321,
+    0.03897,
+    0.04586
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7966,
+   "sim_success_step": null
+  },
+  {
+   "episode_index": 89,
+   "task_id": "bolt_to_fixture",
+   "sim_task": "bolt_and_nut_to_fixture",
+   "actor": "robot_rollout",
+   "steps": 393,
+   "usable_rows": 370,
+   "engine_limit_steps": {
+    "joint_clamp": 23,
+    "tcp_speed": 0,
+    "elbow_speed": 0
+   },
+   "label_flags": {
+    "joint_step_clamp": 23
+   },
+   "boundary_impl_vs_engine_max_abs_rad": 0.0,
+   "engine_target_vs_dataset_action_max_abs_rad": 0.004027722784621712,
+   "engine_final_target_vs_dataset_final_rad": 0.004027722784621712,
+   "sim_home_obs_vs_dataset_state0_max_abs_rad": 2.5060892724804162e-05,
+   "sim_vs_real_measured_mean_abs_rad_by_lag": [
+    0.00779,
+    0.00318,
+    0.0052,
+    0.01022,
+    0.01558,
+    0.02108,
+    0.02668,
+    0.03231,
+    0.03796
+   ],
+   "best_lag_steps": 1,
+   "steps_sim_q_off_target_gt_0_1rad": 0,
+   "sim_gripper_when_command_open_0_8": 0.7967,
+   "sim_success_step": null
+  }
+ ]
+}

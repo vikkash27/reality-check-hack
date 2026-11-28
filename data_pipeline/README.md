@@ -27,3 +27,16 @@ Raw datasets and media stay outside Git. Check in manifests, schemas, converters
 and small audit summaries. Hand learning the revision, splits, action convention,
 camera map and verified examples. Ingestion and generation are implementation
 tasks; add tested commands here as they land.
+
+## Reproduce the data handoff
+
+Set `DATASET` to the pinned Hugging Face dataset directory, `AUDIT` to a new output folder and `ENGINE` to the imported contestant pack's engine directory. In an environment with NumPy, PyArrow, PyAV, Pillow and the engine dependencies, run:
+
+```sh
+python -m data_pipeline.build_real_labels --dataset-root "$DATASET" --out "$AUDIT" --engine-root "$ENGINE" --images
+python -m data_pipeline.sim_replay --labels "$AUDIT" --engine-root "$ENGINE"
+python -m data_pipeline.sim.record --engine-dir "$ENGINE" --seed 10002 --run-id bolt-demo --out .local/sim_demos
+python -m data_pipeline.sim.replay .local/sim_demos/bolt-demo --engine-dir "$ENGINE" --render
+```
+
+[Label contract](../configs/data/command_labels_v1.json) · [Audited rows and split counts](reports/data01/audit_report.json) · [Teacher outcome](sim/evidence/bolt_to_tray_s10002_r2.json)

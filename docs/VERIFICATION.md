@@ -7,6 +7,11 @@
 - At `b22b03d1` the arm64 v13 policy image completed three warmup calls and one 16-step repetition per public task at seed 0. The hold scored zero on both, with zero clamped or malformed steps. Full-request p50 was 2.7 ms and p95 was 3.0 ms across two calls; the launcher could not read peak memory. See [local practice](PRACTICE_LOCAL.md#docker-desktop-on-apple-silicon) for reproduction.
 - Two native starter smokes reproduced the same applied commands and physical-state hashes over 16 steps on both public tasks at seed 0. Separate native and official-image evidence is retained for the evaluation owner.
 
+- The official arm64 Docker runner at `933bb635` completed the full seed-0 bolt-to-tray episode on an M4 Pro. Hold used 75 requests for 1,200 steps, scored 0 and accumulated 0.173 s in delivered calls. No clamps or holds were reported. Peak memory was unavailable.
+- The privileged simulator teacher placed the bolt at generation seed 10002 in 299 steps, scoring 95.048. Independent rendered replay matched every state hash and all saved current/goal JPEGs. This is demonstration-generation evidence. [Teacher record](../data_pipeline/sim/evidence/bolt_to_tray_s10002_r2.json)
+- DATA-01 replayed 73 real episode sequences through the public engine. Across 42 unflagged episodes the commanded target tracked the reconstructed absolute trajectory to within 3e-10 rad. The original real-cell commands remain unknown. [Replay report](../data_pipeline/reports/data01/sim_replay.json)
+- The offline visual loader read the lineage-grouped DATA-01 labels and real videos. The inspected batch held one instruction, a seven-value state, 16 seven-channel actions and 17 RGB frames per camera. All three camera tensors had shape `(1,17,3,360,640)`. [Window evidence](../data_pipeline/reports/data01/visual_window.json)
+
 ## Historical archive verification
 
 The user supplied the existing repository URL and restricted Devin to lightweight QA. The current handoff preserves that repository; core Codex/Cursor/Antigravity workers own implementation and GPU jobs. Devin reviews small artifacts and runs cheap checks only.

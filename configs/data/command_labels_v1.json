@@ -1,0 +1,63 @@
+{
+  "contract_id": "rc-proxy-increment-v1",
+  "status": "AUDITED_PROXY_LABELS_ENGINE_REPLAYED",
+  "owners": {"producer": "Teammate 3 (DATA-01)", "consumer": "Teammate 2 (ML-01/ML-02)", "boundary": "Vikkash (runtime)"},
+  "source": {
+    "repo_id": "w3joe/reality-check-dataset",
+    "requested_revision": "v3.0",
+    "resolved_revision": "39a058fa0a71ab0ae60dbdc14a83bab9e4964551",
+    "warning": "The v3.0 tag moved from 93 to 90 episodes on 28 Nov and a hand-guiding review may move it again; pin the SHA."
+  },
+  "label_row": {
+    "channels": 7,
+    "joint_order": ["shoulder_pan", "shoulder_lift", "elbow", "wrist_1", "wrist_2", "wrist_3"],
+    "channels_0_5": "commanded-target increment in radians: action[t][:6] - action[t-1][:6], with action[-1] = HOME_Q",
+    "channel_6": "absolute gripper target in [0, 1], 0 closed, 1 open: the recorded gripper command action[t][6], unscaled",
+    "home_q": [-2.932028, -1.278959, -2.076159, -1.365526, 1.570474, 0.615173307],
+    "control_dt_s": 0.05,
+    "chunk_horizon_default": 16
+  },
+  "semantics": {
+    "absolute_rows": "action[t][:6] == observation.state[t+1][:6] exactly: the next measured (achieved) pose. No controller target exists in the source; raw JSON steps carry only measured proprio, images and the gripper command.",
+    "increments_are": "achieved-motion proxies, not recovered historical commands",
+    "observation_alignment": "row t pairs observation.state[t] and images at frame t with the increment that moves the target to the pose measured at t+1",
+    "sim_tracking": "in the public engine the measured joints follow these targets one control step behind the real arm (best lag 1 step in 73/73 replayed episodes)"
+  },
+  "usable_row_rule": {
+    "exclude_row_if": [
+      "nonfinite",
+      "undefined_initial_target: first row of an episode whose first state is more than 0.01 rad from HOME_Q",
+      "joint_step_clamp: any |increment| > 0.05 rad",
+      "target_limit: target outside joint limits (elbow +-2.792526803190927, others +-6.28319)",
+      "speed_scaled: engine SpeedScaler TCP or elbow speed > 1.5 m/s at the commanded target",
+      "gripper_out_of_range",
+      "timestamp_gap: consecutive timestamps not 0.05 s apart"
+    ],
+    "exclude_episode_if": [
+      "observed_outcome is not task_success",
+      "pick task never commands the gripper closed",
+      "demo and its robot replay carry different task labels"
+    ],
+    "never": "clip, catch up or relabel an unusable row and keep it as the same demonstration",
+    "training_window": "a chunk starting at t is valid only if every in-episode row t..t+H-1 is usable; rows past the episode end are padding with mask false and the last gripper value"
+  },
+  "gripper": {
+    "recorded_open_command": 0.8,
+    "real_measured_opening_at_0_8": 0.8018,
+    "sim_measured_opening_at_0_8": "0.7963-0.7968 (engine replay, 73 episodes)",
+    "decision": "Keep the recorded value. The real and simulated normalised readings agree at command 0.8, so a 1/0.8 rescale is not supported by the data. Physical finger width has not been calibrated."
+  },
+  "splits": {
+    "unit": "lineage group: a human demo plus every robot rollout that retraces it",
+    "method": "stratified by the group's task, ordered by sha256(source sha|rc-split-v1); val fraction 0.15",
+    "statistics": "fit normalisation on usable train rows only"
+  },
+  "artifacts_outside_git": {
+    "root": "/private/tmp/rc-vikkash/data/data01-command-replay",
+    "labels": "labels.npz: per row episode_index, frame_index, timestamp, state[7], velocity[6], action_abs[7], label[7], usable, flag_bits, idle, split (0 train, 1 val)",
+    "batch": "training_batch.npz: episode_index, frame_index, state[B,7], label_chunk[B,16,7], label_mask[B,16], task_index",
+    "images": "batch_images/*.jpg + batch_images.json: wrist/left/right current views and final-frame goal views for 8 samples",
+    "replay": "sim_replay.json"
+  },
+  "builder": "python -m data_pipeline.build_real_labels; python -m data_pipeline.sim_replay"
+}

@@ -2,7 +2,7 @@
 
 ## What exists at scaffold stage
 
-The repository begins with the organiser's starter, SDK, sample observations and self-test. The team wrapper exposes a backend boundary. Its explicit `hold` backend checks loading and action formatting without model dependencies. `flux` is reserved for the actual implementation and must report that it is unimplemented until completed.
+The repository begins with the organiser's starter, SDK, sample observations and self-test. The team wrapper exposes a backend boundary. Its explicit `hold` backend checks loading and action formatting without model dependencies. `flux` loads an explicit UR export via LeRobot or the BFL runtime. Export validation and boundary tests pass locally. Pretrained-weight and rollout validation remain open.
 
 The scaffold does not contain trained FLUX weights, a finished training pipeline, cloud jobs or benchmark scores. Read `README.md` for the checks actually run.
 

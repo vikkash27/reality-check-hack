@@ -1,10 +1,10 @@
 {
-  "status": "METADATA_FROM_UPLOADED_PACK_NOT_DOWNLOADED_OR_AUDITED",
+  "status": "PINNED_PARQUET_AUDITED_AND_PROXY_COMMANDS_REPLAYED",
   "real_demonstrations": {
     "repo_id": "w3joe/reality-check-dataset",
     "repo_type": "dataset",
     "requested_revision": "v3.0",
-    "resolved_revision": null,
+    "resolved_revision": "39a058fa0a71ab0ae60dbdc14a83bab9e4964551",
     "format": "LeRobot v3",
     "episodes_reported": 93,
     "fps": 20,
@@ -18,11 +18,14 @@
       360
     ],
     "state": "six measured joint positions in radians, then gripper opening 0 closed / 1 open",
-    "action": "next absolute joint-position targets, then absolute gripper command",
-    "quality": "human demonstrations plus some policy rollouts; inspect success and quality labels",
-    "goal_images": "schema and availability not yet inspected",
+    "action": "Six next measured joint positions and the current absolute gripper command",
+    "quality": "59 human, 31 rollout, all provisionally accepted by sampled visual review",
+    "goal_images": "No goal features. Final frames in review artifacts require per-episode verification.",
     "license_reported": "MIT",
-    "source": "docs/competition/contestants/RULES.md"
+    "source": "docs/competition/contestants/RULES.md",
+    "episodes_observed": 90,
+    "rows_observed": 22410,
+    "label_contract": "configs/data/command_labels_v1.json"
   },
   "simulator": {
     "path": ".local/contestant-pack",

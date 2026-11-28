@@ -11,7 +11,7 @@ Shared workspace for **Vikkash Sureshkumar and three teammates**: [github.com/vi
 3. Run `make check` with Python 3.12. With uv, use `make check PYTHON="uv run --python 3.12 python"`.
 4. Give the lead agent [START_LEAD_PROMPT.md](START_LEAD_PROMPT.md), then take ready tasks from [the task board](docs/team/TASK_BOARD.md).
 
-**Current status:** a deliberate **hold backend** exercises the competition interface without a trained model. It makes no manipulation attempt. `policy/backends/flux.py` fails explicitly until the actual FLUX integration is implemented. Passing the checks establishes source/interface behaviour, not task success or GPU compatibility.
+**Current status.** Public practice has run a complete 1,200-step hold episode in the v13 image. The simulator teacher placed a bolt into the tray and reproduced the run on replay. The FLUX backend and export code have contract tests. A real three-camera training window loaded offline; pretrained FLUX inference, a backward pass and a scored FLUX rollout are still pending. See [verification](docs/VERIFICATION.md).
 
 ## Four owners
 
