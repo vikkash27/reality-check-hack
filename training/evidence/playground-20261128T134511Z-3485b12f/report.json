@@ -1,0 +1,395 @@
+{
+  "seed": 42,
+  "base": "d540a6a8034004c43eb81758d2ca6ab645882126",
+  "upstream": "aea7863fbbbda1e282fa7bde2054e290bf09b3f8",
+  "inventory_sha256": "a21a55995a699671e96cdd18e42b31b182b767e06f1c114ce39ea3a2df78fdbc",
+  "horizon": 16,
+  "bounds": {
+    "state_normalization": {
+      "q01": [
+        -3.4282781672477722,
+        -2.2648915576934816,
+        -2.3050429391860963,
+        -1.7764299631118774,
+        0.9288273739814759,
+        -0.10357987910509109,
+        0.07302424073219299
+      ],
+      "q99": [
+        -2.4911474990844726,
+        -1.2789593935012817,
+        -1.5852394127845766,
+        -0.29541145443916345,
+        2.0506864643096923,
+        2.062661242485046,
+        0.9967914879322052
+      ]
+    },
+    "action_normalization": {
+      "q01": [
+        -0.020477864891290665,
+        -0.026102621108293533,
+        -0.01887993812561035,
+        -0.028999999165534973,
+        -0.01605085253715515,
+        -0.019035927057266235,
+        0.0
+      ],
+      "q99": [
+        0.028999999165534973,
+        0.028533412143588066,
+        0.006575205363333225,
+        0.036848007440567,
+        0.013414565324783238,
+        0.02733565580099821,
+        1.0
+      ]
+    }
+  },
+  "projection_sha256": "0dd9c21fc2fd2b9928a9d17d10d5285a7d1d5014fdc061bcbe0a5ce97c1972fa",
+  "image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "steps": 360,
+  "optimizer": "AdamW",
+  "learning_rate": 0.00025,
+  "grad_clip_l2": 1.0,
+  "epochs": 4,
+  "trainable_name": "dit.final_layer.action_prediction_ur12e.linear.weight",
+  "trainable_parameters": 21504,
+  "update_l2": 1.2243766784667969,
+  "epoch_flow_losses": [
+    1.788947300116221,
+    1.796572862068812,
+    1.7645180655850305,
+    1.7213303115632799
+  ],
+  "validation_aggregation": "mean over windows within parent, then parents",
+  "baseline": {
+    "all": {
+      "parents": 8,
+      "windows": 42,
+      "joint_mae_rad": 0.011312788682213673,
+      "gripper_mae": 0.36672543961968684,
+      "joint_over_limit_fraction": 0.0,
+      "grip_out_of_range_fraction": 0.0625
+    },
+    "real_proxy": {
+      "parents": 6,
+      "windows": 18,
+      "joint_mae_rad": 0.01147981867608097,
+      "gripper_mae": 0.3170444791515668,
+      "joint_over_limit_fraction": 0.0,
+      "grip_out_of_range_fraction": 0.0625
+    },
+    "real_proxy/bolt_to_fixture": {
+      "parents": 2,
+      "windows": 6,
+      "joint_mae_rad": 0.0112065514549613,
+      "gripper_mae": 0.36313644548257196,
+      "joint_over_limit_fraction": 0.0,
+      "grip_out_of_range_fraction": 0.0625
+    },
+    "real_proxy/human_demo": {
+      "parents": 6,
+      "windows": 18,
+      "joint_mae_rad": 0.01147981867608097,
+      "gripper_mae": 0.3170444791515668,
+      "joint_over_limit_fraction": 0.0,
+      "grip_out_of_range_fraction": 0.0625
+    },
+    "real_proxy/bolt_to_tray": {
+      "parents": 2,
+      "windows": 6,
+      "joint_mae_rad": 0.01169514733677109,
+      "gripper_mae": 0.28277628620465595,
+      "joint_over_limit_fraction": 0.0,
+      "grip_out_of_range_fraction": 0.0625
+    },
+    "real_proxy/nut_to_fixture": {
+      "parents": 2,
+      "windows": 6,
+      "joint_mae_rad": 0.011537757236510515,
+      "gripper_mae": 0.30522070576747257,
+      "joint_over_limit_fraction": 0.0,
+      "grip_out_of_range_fraction": 0.0625
+    },
+    "sim_applied": {
+      "parents": 2,
+      "windows": 24,
+      "joint_mae_rad": 0.010811698700611789,
+      "gripper_mae": 0.515768321024047,
+      "joint_over_limit_fraction": 0.0,
+      "grip_out_of_range_fraction": 0.0625
+    },
+    "sim_applied/bolt_to_tray": {
+      "parents": 1,
+      "windows": 18,
+      "joint_mae_rad": 0.011482166281590859,
+      "gripper_mae": 0.5230829897854063,
+      "joint_over_limit_fraction": 0.0,
+      "grip_out_of_range_fraction": 0.0625
+    },
+    "sim_applied/clean": {
+      "parents": 2,
+      "windows": 12,
+      "joint_mae_rad": 0.011003384599462152,
+      "gripper_mae": 0.5167680780092876,
+      "joint_over_limit_fraction": 0.0,
+      "grip_out_of_range_fraction": 0.0625
+    },
+    "sim_applied/delayed_close": {
+      "parents": 1,
+      "windows": 6,
+      "joint_mae_rad": 0.011299459884564081,
+      "gripper_mae": 0.5190839618444443,
+      "joint_over_limit_fraction": 0.0,
+      "grip_out_of_range_fraction": 0.0625
+    },
+    "sim_applied/missed_grasp_retry": {
+      "parents": 1,
+      "windows": 6,
+      "joint_mae_rad": 0.011281500880916914,
+      "gripper_mae": 0.5250825037558874,
+      "joint_over_limit_fraction": 0.0,
+      "grip_out_of_range_fraction": 0.0625
+    },
+    "sim_applied/lab_nut_alignment": {
+      "parents": 1,
+      "windows": 6,
+      "joint_mae_rad": 0.010141231119632721,
+      "gripper_mae": 0.5084536522626877,
+      "joint_over_limit_fraction": 0.0,
+      "grip_out_of_range_fraction": 0.0625
+    }
+  },
+  "reloaded": {
+    "all": {
+      "parents": 8,
+      "windows": 42,
+      "joint_mae_rad": 0.010391564858663414,
+      "gripper_mae": 0.36693121472166645,
+      "joint_over_limit_fraction": 0.0,
+      "grip_out_of_range_fraction": 0.0625
+    },
+    "real_proxy": {
+      "parents": 6,
+      "windows": 18,
+      "joint_mae_rad": 0.010463515244838262,
+      "gripper_mae": 0.3194384401043256,
+      "joint_over_limit_fraction": 0.0,
+      "grip_out_of_range_fraction": 0.0625
+    },
+    "real_proxy/bolt_to_fixture": {
+      "parents": 2,
+      "windows": 6,
+      "joint_mae_rad": 0.010298680669317644,
+      "gripper_mae": 0.36292027930418647,
+      "joint_over_limit_fraction": 0.0,
+      "grip_out_of_range_fraction": 0.0625
+    },
+    "real_proxy/human_demo": {
+      "parents": 6,
+      "windows": 18,
+      "joint_mae_rad": 0.010463515244838262,
+      "gripper_mae": 0.3194384401043256,
+      "joint_over_limit_fraction": 0.0,
+      "grip_out_of_range_fraction": 0.0625
+    },
+    "real_proxy/bolt_to_tray": {
+      "parents": 2,
+      "windows": 6,
+      "joint_mae_rad": 0.010600328600654999,
+      "gripper_mae": 0.2892746975024541,
+      "joint_over_limit_fraction": 0.0,
+      "grip_out_of_range_fraction": 0.0625
+    },
+    "real_proxy/nut_to_fixture": {
+      "parents": 2,
+      "windows": 6,
+      "joint_mae_rad": 0.01049153646454215,
+      "gripper_mae": 0.3061203435063362,
+      "joint_over_limit_fraction": 0.0,
+      "grip_out_of_range_fraction": 0.0625
+    },
+    "sim_applied": {
+      "parents": 2,
+      "windows": 24,
+      "joint_mae_rad": 0.01017571370013886,
+      "gripper_mae": 0.509409538573689,
+      "joint_over_limit_fraction": 0.0,
+      "grip_out_of_range_fraction": 0.0625
+    },
+    "sim_applied/bolt_to_tray": {
+      "parents": 1,
+      "windows": 18,
+      "joint_mae_rad": 0.010991385930942165,
+      "gripper_mae": 0.5112497988674376,
+      "joint_over_limit_fraction": 0.0,
+      "grip_out_of_range_fraction": 0.0625
+    },
+    "sim_applied/clean": {
+      "parents": 2,
+      "windows": 12,
+      "joint_mae_rad": 0.010228547345226009,
+      "gripper_mae": 0.5135417977968851,
+      "joint_over_limit_fraction": 0.0,
+      "grip_out_of_range_fraction": 0.0625
+    },
+    "sim_applied/delayed_close": {
+      "parents": 1,
+      "windows": 6,
+      "joint_mae_rad": 0.010964229392508665,
+      "gripper_mae": 0.4945351133743922,
+      "joint_over_limit_fraction": 0.0,
+      "grip_out_of_range_fraction": 0.0625
+    },
+    "sim_applied/missed_grasp_retry": {
+      "parents": 1,
+      "windows": 6,
+      "joint_mae_rad": 0.010912875179201365,
+      "gripper_mae": 0.5196999659140905,
+      "joint_over_limit_fraction": 0.0,
+      "grip_out_of_range_fraction": 0.0625
+    },
+    "sim_applied/lab_nut_alignment": {
+      "parents": 1,
+      "windows": 6,
+      "joint_mae_rad": 0.009360041469335556,
+      "gripper_mae": 0.5075692782799403,
+      "joint_over_limit_fraction": 0.0,
+      "grip_out_of_range_fraction": 0.0625
+    }
+  },
+  "reload_prediction_max_abs": 0.0,
+  "counts": {
+    "train/real_proxy/bolt_to_tray": 12,
+    "validation/real_proxy/bolt_to_fixture": 6,
+    "validation/real_proxy/bolt_to_tray": 6,
+    "train/real_proxy/bolt_to_fixture": 12,
+    "train/real_proxy/nut_to_fixture": 12,
+    "validation/real_proxy/nut_to_fixture": 6,
+    "train/sim_applied/bolt_to_tray": 36,
+    "validation/sim_applied/bolt_to_tray": 18,
+    "train/sim_applied/lab_nut_alignment": 18,
+    "validation/sim_applied/lab_nut_alignment": 6
+  },
+  "source_manifest_sha256": "511bf297f8532f92f52b82fa3b2f26b55f4f6f7cb15360aa82137161890169ca",
+  "config": {
+    "action_dim": 7,
+    "action_modality": "action_prediction_ur12e",
+    "camera_layout": "grid",
+    "camera_keys": [
+      "images.wrist",
+      "images.left",
+      "images.right"
+    ],
+    "canvas_hw": [
+      160,
+      192
+    ],
+    "chunk_size": 16,
+    "n_action_steps": 16,
+    "fps": 20,
+    "action_scale": 2.0,
+    "gripper_flip_dims": [],
+    "action_parameterization": "absolute",
+    "absolute_action_dims": [],
+    "rtc_max_prefix": 0,
+    "rtc_overlap": 0,
+    "action_normalization": {
+      "q01": [
+        -0.020477864891290665,
+        -0.026102621108293533,
+        -0.01887993812561035,
+        -0.028999999165534973,
+        -0.01605085253715515,
+        -0.019035927057266235,
+        0.0
+      ],
+      "q99": [
+        0.028999999165534973,
+        0.028533412143588066,
+        0.006575205363333225,
+        0.036848007440567,
+        0.013414565324783238,
+        0.02733565580099821,
+        1.0
+      ]
+    },
+    "state_normalization": {
+      "q01": [
+        -3.4282781672477722,
+        -2.2648915576934816,
+        -2.3050429391860963,
+        -1.7764299631118774,
+        0.9288273739814759,
+        -0.10357987910509109,
+        0.07302424073219299
+      ],
+      "q99": [
+        -2.4911474990844726,
+        -1.2789593935012817,
+        -1.5852394127845766,
+        -0.29541145443916345,
+        2.0506864643096923,
+        2.062661242485046,
+        0.9967914879322052
+      ]
+    },
+    "normalization_clip": 6.0,
+    "camera_dropout": {},
+    "trunk_weights": "/__modal/volumes/vo-F35RUVbDVp45fPuHOj1Y08/models/d540a6a8034004c43eb81758d2ca6ab645882126/flux-3-action-base.safetensors",
+    "video_vae_id": "/__modal/volumes/vo-F35RUVbDVp45fPuHOj1Y08/models/d540a6a8034004c43eb81758d2ca6ab645882126/video_vae.safetensors",
+    "text_encoder_id": "/__modal/volumes/vo-F35RUVbDVp45fPuHOj1Y08/models/d540a6a8034004c43eb81758d2ca6ab645882126/text_encoder",
+    "dit_config": {},
+    "content_streams": [
+      "video",
+      "video_cond"
+    ],
+    "head_init_seed": 42,
+    "torch_dtype": "bfloat16",
+    "quantization": null,
+    "attn_mode": "torch",
+    "compile_model": false,
+    "single_frame_encode": true,
+    "inference_profile": "history",
+    "n_obs_steps": 1,
+    "history_snapshots": 1,
+    "condition_on_past_actions": false,
+    "video_position_fps": 20,
+    "text_fixed_length": 80,
+    "sampler": "euler",
+    "num_inference_steps": 1,
+    "guidance_scale": 1.0,
+    "guidance_scale_action": null,
+    "sampler_shift": 1.0,
+    "inference_seed": 42,
+    "train_timestep_width": 0.75,
+    "train_timestep_shift": 42.0,
+    "separate_timesteps": false,
+    "video_logit_mean": 1.08,
+    "video_logit_std": 1.0,
+    "conditioning_noise_max": 0.0,
+    "loss_reduction": "modalities",
+    "action_channel_weights": null,
+    "action_loss_weight": 1.0,
+    "video_loss_weight": 0.0,
+    "caption_dropout": 0.0,
+    "augment": false,
+    "vae_batch_windows": 1,
+    "optimizer_lr": 0.000192,
+    "optimizer_lr_heads_multiplier": 5.0
+  },
+  "seconds": {
+    "cold_load": 52.175352511,
+    "baseline_validation": 24.571016026000002,
+    "encode_training_windows": 76.614629402,
+    "optimizer_updates": 8.95724293500001,
+    "cold_reconstruction": 29.59048022799999,
+    "reloaded_validation": 6.212046734000012
+  },
+  "elapsed_s": 201.612451263,
+  "peak_cuda_allocated_bytes": 74677752832
+}
