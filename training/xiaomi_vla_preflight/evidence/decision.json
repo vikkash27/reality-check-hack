@@ -1,0 +1,23 @@
+{
+  "task": "ML-03 Xiaomi fallback",
+  "decision_time_london": "2026-11-28 22:59",
+  "status": "Native exact-runtime preflight blocked before model load",
+  "native_gpu_app": "ap-iXO90tufeKfB9g4woNPBNc",
+  "native_gpu_run": "xiaomi-native-91b33e8e7545",
+  "gpu_inference_completed": false,
+  "gpu_jobs": 1,
+  "public_uploads": 0,
+  "official_submissions": 0,
+  "native_error": "KeyError('default') in Qwen3VLTextRotaryEmbedding with Transformers5.22.2",
+  "native_processor_and_decode_pass": true,
+  "cpu_compatibility_schema_pass": true,
+  "compatibility_changes": [
+    "analytic default RoPE restoration",
+    "native v5 tied-weight declaration"
+  ],
+  "remaining_forward_gap": "Native DiT indexes past_key_values; exact-runtime DynamicCache is not subscriptable",
+  "ur12e_mapping_status": "No validated Cartesian tool/reference/gripper mapping, no actuation",
+  "staged_model": "XiaomiRobotics/Xiaomi-Robotics-1-VLABench",
+  "stage_seconds": 85.906078138,
+  "gpu_create_to_exit_seconds": 291.10064370799955
+}
