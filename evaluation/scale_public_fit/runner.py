@@ -67,7 +67,7 @@ def trial(args):
         setup_s = time.monotonic() - start
         calls = changes = clipped = 0
         inference_s = max_delta = max_applied = sum_change = 0.0
-        first_change = None
+        first_change = first_applied = goal_ablation = None
         applied_hash = hashlib.sha256()
         while True:
             packet = eng.schema.encode_obs(env.spec, env.step_count, raw, 90)
@@ -75,6 +75,13 @@ def trial(args):
             packet["episode_id"] = "episode"
             tick = time.monotonic()
             pred = student.predict(packet)
+            if not calls and arm == "flux":
+                # Counterfactual only. The action passed to physics retains the actual goal.
+                original_goal = student.goal
+                student.goal = None
+                no_displacement = student.predict(dict(packet, goal=packet["images"]))
+                student.goal = original_goal
+                goal_ablation = np.abs(pred - no_displacement).max(axis=0).tolist()
             if arm == "standalone":
                 base = np.zeros_like(pred)
             else:
@@ -98,6 +105,8 @@ def trial(args):
                 env.render = j == len(rows) - 1
                 result = env.step(cmd)
                 applied = np.r_[env.target - before, cmd.gripper]
+                if first_applied is None:
+                    first_applied = applied.tolist()
                 applied_hash.update(np.asarray(applied, dtype="<f8").tobytes())
                 diff = float(abs(sent[j] - base[j]).max())
                 if diff > 1e-7:
@@ -128,6 +137,8 @@ def trial(args):
             arm=arm,
             initial_hash=initial,
             applied_sha256=applied_hash.hexdigest(),
+            first_applied=first_applied,
+            goal_to_current_max_delta=goal_ablation,
             terminal_hash=env.state_hash(),
             success=bool(result.success),
             score=float(result.score),
