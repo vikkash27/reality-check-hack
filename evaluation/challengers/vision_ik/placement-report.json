@@ -1,0 +1,82 @@
+{
+  "scorer": "engine-v2",
+  "total": 98.751661,
+  "breakdown": {
+    "bolt_to_tray": 98.751661
+  },
+  "episodes": [
+    {
+      "task": "bolt_to_tray",
+      "seed": 0,
+      "success": true,
+      "score": 99.34402824145775,
+      "steps": 222,
+      "quality": 1.0,
+      "quality_limit": null,
+      "end_reason": null,
+      "failure_code": null,
+      "clamps": {},
+      "held": {},
+      "act": {
+        "calls": 37,
+        "total_s": 0.133,
+        "p50_ms": 1.9,
+        "p95_ms": 9.5
+      },
+      "safety_peaks": {
+        "tcp_force_n": 98.679126459498,
+        "momentum_kg_m_s": 3.1490420123938536,
+        "power_w": 17.602994685121324
+      }
+    },
+    {
+      "task": "bolt_to_tray",
+      "seed": 2,
+      "success": true,
+      "score": 98.15929354265919,
+      "steps": 241,
+      "quality": 1.0,
+      "quality_limit": null,
+      "end_reason": null,
+      "failure_code": null,
+      "clamps": {},
+      "held": {},
+      "act": {
+        "calls": 41,
+        "total_s": 0.221,
+        "p50_ms": 2.2,
+        "p95_ms": 10.3
+      },
+      "safety_peaks": {
+        "tcp_force_n": 46.607040787610686,
+        "momentum_kg_m_s": 4.004089286311034,
+        "power_w": 17.831992517691557
+      }
+    }
+  ],
+  "startup": {
+    "readyz_s": 0.0,
+    "warmup_s": 0.26,
+    "warmup_acts": 3
+  },
+  "act_budget_s": 90.0,
+  "provenance": {
+    "task": "eval/bolt-to-tray",
+    "input_commit": "c19452efecee822d84b6e32a4c5d4dbef91060e7",
+    "pack_revision": "f864e36a1fd1d948222db176a43043a7e3b8db03",
+    "environment": "native Apple M4 Pro arm64, Python 3.12.12, MuJoCo 4.0.1 CGL",
+    "source_sha256": {
+      "test_tray.py": "c7e915ec16783820d647addf37a1304f9cadbd26a9a474efaa070a8a3e9c63b4",
+      "test_challenger.py": "ee38eb8fe05037ecce0bee9a7537b4f5862f1272d3bd4a52ac757430f406b87c",
+      "kinematics.py": "50556d2e72ec56760f7d5f016e6f9d17c334085c04c4a39fd534b6284d94ded5",
+      "tray.py": "ca64793db0151d0aa7e2f2b0f515a27b3e4124cec456f5d819e7a429dad26f55",
+      "vision.py": "954b554113f5b4f4a5f153f0842f3e0ea68ccd171953a075c46ed45c2d9427f3",
+      "challenger.py": "b4e59e1fc8b69645eab812b8cbc4d968bfe829b92926b6ccf4f9e997ff115bf5"
+    },
+    "scenario_seconds": 60,
+    "max_steps": 1200,
+    "seed_role": "development/regression, not held-out",
+    "cloud_cost_usd": 0,
+    "judged_image_tested": false
+  }
+}

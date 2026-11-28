@@ -4,7 +4,7 @@ from unittest.mock import patch
 import numpy as np
 
 from challenger import VisionIK
-from kinematics import HOME, arm, on_plane, right_camera
+from kinematics import HOME, TABLE_Z, arm, on_plane, right_camera
 from vision import side_target
 
 
@@ -33,9 +33,10 @@ class PolicyTests(unittest.TestCase):
         self.policy = VisionIK()
         self.policy.load()
         self.obs = dict(episode_id="a", step=0, instruction="Put the bolt in the tray.",
-                        images={"right": "", "wrist": ""}, goal={"right": ""},
-                        proprio={"ee_pos": arm(HOME)[0]})
+                        images={"right": "", "wrist": ""}, goal={"right": "", "wrist": ""},
+                        proprio={"ee_pos": arm(HOME)[0], "gripper": .25})
 
+    @patch('challenger.detect_tray', return_value=(np.array([.60, .08]), 0.))
     @patch('challenger.wrist_target', return_value=(np.array([.54, -.20]), 2.8))
     @patch('challenger.side_target', return_value=np.array([.53, -.19]))
     @patch('challenger.decode', return_value=None)
@@ -54,6 +55,84 @@ class PolicyTests(unittest.TestCase):
         for action in response["actions"]:
             self.assertEqual(action['values'], [0.] * 6)
             self.assertEqual(action['gripper'], 1.)
+
+    @patch('challenger.detect_tray', return_value=None)
+    @patch('challenger.side_target', return_value=np.array([.53, -.19]))
+    @patch('challenger.decode', return_value=None)
+    def test_missing_destination_does_not_attempt_pickup(self, *_):
+        response = self.policy.act(self.obs)
+        self.assertEqual(self.policy.stage, 'missing')
+        self.assertTrue(all(a['values'] == [0.] * 6 and a['gripper'] == 1.
+                            for a in response['actions']))
+
+    @patch('challenger.servo', return_value=np.zeros(6))
+    @patch('challenger.wrist_target', return_value=(np.array([.54, -.20]), 2.8))
+    @patch('challenger.detect_tray', return_value=(np.array([.60, .08]), 0.))
+    @patch('challenger.side_target', return_value=np.array([.53, -.19]))
+    @patch('challenger.decode', return_value=None)
+    def test_placement_releases_then_retracts_with_open_gripper(self, *_):
+        self.policy.act(self.obs)
+        sequence = [
+            (6, [.54, -.20, TABLE_Z+.22], 'descend', 1.),
+            (12, [.54, -.20, TABLE_Z+.129], 'close', 1.),
+            (18, [.54, -.20, TABLE_Z+.129], 'close', 0.),
+            (36, [.54, -.20, TABLE_Z+.129], 'lift', 0.),
+            (42, [.54, -.20, TABLE_Z+.29], 'transfer', 0.),
+            (48, [.60, .08, TABLE_Z+.29], 'lower', 0.),
+            (54, [.60, .08, TABLE_Z+.143], 'release', 0.),
+            (60, [.60, .08, TABLE_Z+.143], 'release', 1.),
+            (72, [.60, .08, TABLE_Z+.143], 'retreat', 1.),
+            (78, [.60, .08, TABLE_Z+.29], 'finished', 1.),
+            (84, [.60, .08, TABLE_Z+.29], 'finished', 1.),
+        ]
+        for step, position, stage, grip in sequence:
+            action = self.policy.act(self.obs | {'step': step, 'proprio': {'ee_pos': position, 'gripper': .25}})
+            self.assertEqual(self.policy.stage, stage)
+            self.assertTrue(all(a['gripper'] == grip for a in action['actions']))
+
+    @patch('challenger.detect_tray', return_value=(np.array([.60, .08]), 0.))
+    @patch('challenger.wrist_target', return_value=(np.array([.54, -.20]), 2.8))
+    @patch('challenger.side_target', return_value=np.array([.53, -.19]))
+    @patch('challenger.decode', return_value=None)
+    def test_unreachable_descent_times_out_to_retraction(self, *_):
+        self.policy.act(self.obs)
+        self.policy.stage = 'descend'
+        self.policy.stage_step = 0
+        self.policy.act(self.obs | {'step': 156})
+        self.assertEqual(self.policy.stage, 'retry')
+        action = self.policy.act(self.obs | {'step': 162})
+        self.assertTrue(all(a['gripper'] == 1. for a in action['actions']))
+        self.policy.act(self.obs | {'step': 312})
+        self.assertEqual(self.policy.stage, 'missing')
+        action = self.policy.act(self.obs | {'step': 318})
+        self.assertTrue(all(a['values'] == [0.] * 6 and a['gripper'] == 1.
+                            for a in action['actions']))
+
+    @patch('challenger.detect_tray', return_value=(np.array([.60, .08]), 0.))
+    @patch('challenger.wrist_target', return_value=(np.array([.54, -.20]), 2.8))
+    @patch('challenger.side_target', return_value=np.array([.53, -.19]))
+    @patch('challenger.decode', return_value=None)
+    def test_contact_displacement_during_close_still_allows_lift(self, *_):
+        self.policy.act(self.obs)
+        self.policy.stage = 'close'
+        self.policy.stage_step = 12
+        state = {'ee_pos': [.54, -.20, TABLE_Z+.14], 'gripper': .25}
+        self.policy.act(self.obs | {'step': 36, 'proprio': state})
+        self.assertEqual(self.policy.stage, 'lift')
+
+    @patch('challenger.detect_tray', return_value=(np.array([.60, .08]), 0.))
+    @patch('challenger.wrist_target', return_value=(np.array([.54, -.20]), 2.8))
+    @patch('challenger.side_target', return_value=np.array([.53, -.19]))
+    @patch('challenger.decode', return_value=None)
+    def test_retry_preserves_object_prior_instead_of_redifferencing_arm(self, *_):
+        self.policy.act(self.obs)
+        prior = self.policy.target.copy()
+        self.policy.stage = 'retry'
+        state = {'ee_pos': [*prior, TABLE_Z+.25], 'gripper': 1.}
+        self.policy.act(self.obs | {'step': 36, 'proprio': state})
+        self.assertEqual(self.policy.stage, 'approach')
+        self.assertFalse(self.policy.refined)
+        np.testing.assert_array_equal(self.policy.target, prior)
 
 
 if __name__ == '__main__':

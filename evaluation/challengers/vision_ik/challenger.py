@@ -1,9 +1,10 @@
-"""Practice-only one-task bolt approach, grasp and lift."""
+"""Camera-only bolt pickup and tray placement; native-practice challenger."""
 import numpy as np
 from rc_sdk.policy import Policy
 
 from kinematics import HOME, TABLE_Z, arm, servo
 from vision import decode, side_target, wrist_target
+from tray import detect_tray
 
 
 JOINT_LIMITS = np.array([2*np.pi, 2*np.pi, np.deg2rad(160), 2*np.pi, 2*np.pi, 2*np.pi])
@@ -29,6 +30,8 @@ class VisionIK(Policy):
             self.stage = "detect"
             self.command = HOME.copy()
             self.target = None
+            self.stage_step = step
+            self.retries = 0
         response = self.advance(obs)
         self.responses[step] = response
         return response
@@ -40,16 +43,19 @@ class VisionIK(Policy):
         state = obs["proprio"]
         measured = np.asarray(state["ee_pos"])
         if self.stage == "detect":
-            self.target = side_target(decode(obs["images"]["right"]), decode(obs["goal"]["right"]))
-            if self.target is None:
+            current, goal = decode(obs["images"]["right"]), decode(obs["goal"]["right"])
+            self.target = side_target(current, goal)
+            destination = detect_tray(current, goal, goal_wrist=decode(obs["goal"]["wrist"]))
+            if self.target is None or destination is None:
                 self.stage = "missing"
             else:
+                self.tray, self.tray_heading = destination
                 self.stage = "approach"
                 palm_x = arm(self.command)[1][:, 0]
                 self.heading = np.arctan2(palm_x[1], palm_x[0])
                 self.refined = False
         if self.stage in ("missing", "finished"):
-            return chunk(np.zeros(6), float(self.stage == "missing"), 16)
+            return chunk(np.zeros(6), 1., 16)
         if self.stage == "approach":
             detection = wrist_target(decode(obs["images"]["wrist"]), state, self.target)
             if detection is not None:
@@ -57,24 +63,60 @@ class VisionIK(Policy):
                 # Parallel-jaw symmetry allows the nearer orientation.
                 self.heading += (angle - self.heading + np.pi / 2) % np.pi - np.pi / 2
                 self.refined = True
-        heights = {"approach": .22, "descend": .11, "close": .11, "lift": .29}
-        goal = np.r_[self.target, TABLE_Z + heights[self.stage]]
-        near = np.linalg.norm(goal - measured) < .012
-        grip = float(self.stage in ("approach", "descend"))
-        delta = servo(self.command, goal, self.heading)
+        # The open fingertips extend 115 mm below the palm. Keep them above
+        # the table at grasp, and above the 22 mm tray rim at release.
+        heights = {"approach": .22, "descend": .129, "close": .129,
+                   "lift": .29, "transfer": .29, "lower": .143,
+                   "release": .143, "retreat": .29, "retry": .25}
+        placing = self.stage in ("transfer", "lower", "release", "retreat")
+        xy = self.tray if placing else self.target
+        goal = np.r_[xy, TABLE_Z + heights[self.stage]]
+        heading = self.heading
+        if placing:
+            heading += (self.tray_heading - heading + np.pi / 2) % np.pi - np.pi / 2
+        near = np.linalg.norm(goal - measured) < .008
+        grip = float(self.stage in ("approach", "descend", "release", "retreat", "retry"))
+        delta = servo(self.command, goal, heading)
         n = 6
         increment = delta / max(n, np.max(np.abs(delta)) / .029)
         next_command = np.clip(self.command + n * increment, -JOINT_LIMITS, JOINT_LIMITS)
         increment = (next_command - self.command) / n
         self.command = next_command
-        if near:
+        elapsed = obs["step"] - self.stage_step
+        previous = self.stage
+        # Closing/opening changes contact and measured palm height. Once the
+        # preceding move reached its waypoint, these are timed holds; requiring
+        # the palm to stay within the move tolerance can deadlock a good grasp.
+        if self.stage == "close" and elapsed >= 24:
+            self.stage = "lift"
+        elif self.stage == "release" and elapsed >= 18:
+            self.stage = "retreat"
+        elif near:
             if self.stage == "approach":
                 self.stage = "descend" if self.refined else "missing"
             elif self.stage == "descend":
                 self.stage = "close"
-                self.close_step = obs["step"]
-            elif self.stage == "close" and obs["step"] - self.close_step >= 24:
-                self.stage = "lift"
             elif self.stage == "lift":
+                # A fully closed empty gripper is evidence to reacquire.
+                self.stage = "transfer" if state.get("gripper", 0.) > .04 else "retry"
+            elif self.stage == "transfer":
+                self.stage = "lower"
+            elif self.stage == "lower":
+                self.stage = "release"
+            elif self.stage == "retreat":
                 self.stage = "finished"
+            elif self.stage == "retry":
+                self.retries += 1
+                # The arm has moved since the goal photo. Re-differencing the
+                # whole side view here can mistake the arm for a new object.
+                # Reacquire locally in the live wrist image around the prior.
+                self.refined = False
+                self.stage = "approach" if self.retries <= 1 else "missing"
+        # Do not keep pushing when contact prevents a waypoint being reached.
+        if elapsed > 150 and self.stage == previous and previous not in ("release", "retreat", "retry"):
+            self.stage = "retry"
+        elif elapsed > 150 and self.stage == previous and previous in ("release", "retreat", "retry"):
+            self.stage = "missing"
+        if self.stage != previous:
+            self.stage_step = obs["step"]
         return chunk(increment, grip, n)
