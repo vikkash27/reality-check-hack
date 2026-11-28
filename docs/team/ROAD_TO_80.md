@@ -34,3 +34,7 @@ Keep one known deployable champion and immutable alternatives. The independent e
 ### Decision after 128 native promotion episodes
 
 The guarded candidate completed 23/32 fixtures and 13/32 tray tasks. Its mean public score of 49.16 would require an average 90.28 across hidden tasks to reach 80 if the public scores carried across. Unseen fixture gains were modest, with two gains and one lost completion. Keep the submission slot available. Improve the tray controller and test selection, placement and recovery across new grey shapes and compositions. The final seed bank stays sealed. [Native evidence](../../evaluation/challengers/fixture/evidence/promotion-native.json)
+
+### Combined fastener policy
+
+The combined native public means are 64.63 on tray and 57.66 on fixture. Under the portal weighting, reaching 80 with those two scores would require an average of 86.28 on the four hidden tasks. Fresh tray completions increased from 7/16 to 9/16, and both bin and stack instructions produced a stationary arm in an independent two-case probe. Keep this release available for container qualification. Route more supported instructions, then test the integrated result on unseen layouts. [Release evidence](../../evaluation/challengers/combined/README.md) · [Learned transfer comparison](../../training/learned_control/README.md)

@@ -1,0 +1,1533 @@
+{
+  "source_commit": "c30e517",
+  "engine": {
+    "engine_dir": "/Users/vikkash/Downloads/reality-check-practice/engine",
+    "bundle_published_from": "f864e36a1fd1d948222db176a43043a7e3b8db03",
+    "engine_image_id": "sha256:1d180a3cf031c755bc3b64f88d189ae85237a1baee856ac895958ffbbb96ae45",
+    "engine_uv_lock_sha256": "127c8fa9b70ff84d1aff4c0008c981c83edce80c09a38ee6774e608cbea01e2a",
+    "mujoco": "4.0.1",
+    "numpy": "2.4.6",
+    "python": "3.11.15",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "mujoco_gl": "cgl"
+  },
+  "source_sha256": {
+    "bolt_transport/__init__.py": "ff2cae12a3cab084fc784f9d8b4dc5720310c348bbdfc85d8b16cda6f350b5e8",
+    "bolt_transport/controller.py": "10d6bd43f6a73672f7d21746fba4a6f2596b07fd0f5e1bc2bbb95154b749d248",
+    "bolt_transport/entrypoint.py": "31670fee9983065dad262ae1d733f48e3d42d97646cc1ba547bc5e246d3c8594",
+    "bolt_transport/pose.py": "8efa99e096315d9304909d78b77a90e9c467b3213025de5899443dbcca643eb9",
+    "challenger.py": "06003d31a1ea0ae7b65b5827895a231f38bb34a9636d80df232fb20748b456e4",
+    "combined/__init__.py": "1c5b58604c5e6e2c6899893a4a0f5179a48a894c8a054a69575475be7868e8bc",
+    "combined/policy.py": "8cc3e35bd8aa191add156b069ef17206c491ce4ab1e94ca2bb90771fa49c8be1",
+    "fastener_goals/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fastener_goals/grounding.py": "d7e10f5abc5b72a5545cdbe5ca545c95601bf8b752a321dc8c8552871b272cd8",
+    "fastener_goals/policy.py": "158f1f59d9988e4a743be419a201e2f9432d3c102432e9ae9ca10843e4465550",
+    "fixture/__init__.py": "41cf7a68dd805a5d0db3494c2e295423545867ed5e346138b36383ac466bb6f1",
+    "fixture/bolt.py": "e908e8e6bcf4dc91ee1a78a1d11173a977d1cd99ea9f41236bb5f5d0f32f7d16",
+    "fixture/bolt_identity.py": "34b2b52483f5302865021c5dbe97a547c4766d6a7820811fe453d0856a4e6fcc",
+    "fixture/clearance.py": "787534493da8f79c83cbe3d72a5d769e4c2043019f284820a2a512957a29a059",
+    "fixture/guarded.py": "a7eda9b25628414a320aef5cd9b44a850f46ab65ca5d188fe8ce405c5f8a707a",
+    "fixture/intent.py": "96220308222d43becd1b9bfb162affda103f428f8942142e9d1e80c3b6126599",
+    "fixture/nut.py": "d3d6053c9be143896aec933c7c9ba2c46be3ac7448964a1e3ff0bd070183b1b8",
+    "fixture/perception.py": "e060bb51e4e281da579aa97e0e9b3299e20beb2f8a77377195ba86cd775352ed",
+    "fixture/policy.py": "88754a0811dd8aacc7f8ce430f3240f6dbbab1662149f5071ace9ed165c903ea",
+    "hybrid/__init__.py": "89b2d99dc40d9a007ba2ddd06ba212ede9a7e49bc1dd688d11018a64c93353c6",
+    "hybrid/planner.py": "b16826da0072edaed1b394e218b6eaf3bbe6598bbcf1cfc1c7500f12105a3b07",
+    "hybrid/policy.py": "9d9beb176a15edd165b515104dd024acc4a728f73303cc8c2258305f937c4cdb",
+    "kinematics.py": "50556d2e72ec56760f7d5f016e6f9d17c334085c04c4a39fd534b6284d94ded5",
+    "parameters.py": "46bcd900fb9959da8637933469694ee8992967ef90dcc205c4219c8f27c9636d",
+    "scripts/make_example_weights.py": "4e45a043fb78e6bb1302d71a9a1c7b26cdc467b8d9a45a5abc85a00182d7623d",
+    "scripts/selftest.py": "e079a54c1a25707cb2e4fa2048993d96959e63f47fdc3393adc4ff280785a906",
+    "tray.py": "7478608f9b1b145a18e2a28e56072e0505fc06610db9dbfa3b9b2c7ebc28f00c",
+    "vision.py": "954b554113f5b4f4a5f153f0842f3e0ea68ccd171953a075c46ed45c2d9427f3",
+    "washer.py": "67f6b8ead1302f59ee2f8e904fd97baf61220230cfc6ed9fd2dde4b85e2c7279",
+    "washer_rim.py": "c4512483e8275f2a707b89c44f1b48840fbbf1a8848c4d7c34394d1101612a25"
+  },
+  "panels": {
+    "promotion_tray": {
+      "matched": 32,
+      "guarded_success": 13,
+      "combined_success": 21,
+      "guarded_mean": 40.65758289957967,
+      "combined_mean": 64.63035191916667,
+      "pairs": [
+        {
+          "seed": 100,
+          "instruction": "Set the bolt down in the tray.",
+          "initial_state": "179dd6ba403c9147f20af75def905a8f99d5909c756003ec186482250f63f462",
+          "guarded": {
+            "success": false,
+            "score": 0.0,
+            "steps": 1200,
+            "action_sha256": "7560837b42d3b7f13294c12b6ce09443e3c05abc36525e395ed527b5ba783985"
+          },
+          "combined": {
+            "success": false,
+            "score": 0.0,
+            "steps": 1200,
+            "action_sha256": "b0f378525fb8e366318fd4efc0ab32d0fd0dc76def7eaa1eab5b5a8a7c1539e7"
+          }
+        },
+        {
+          "seed": 101,
+          "instruction": "Set the washer down in the tray.",
+          "initial_state": "2592286a4d5d395b6c96b85d303612ad022d5d754c7e73feef1533eff63e254e",
+          "guarded": {
+            "success": false,
+            "score": 4.035644608248794,
+            "steps": 1200,
+            "action_sha256": "0720bd6b187e2edaa0a7573b4eb36a90ae55ac366b9f5a1925b02f0032472cb7"
+          },
+          "combined": {
+            "success": false,
+            "score": 4.035644608248794,
+            "steps": 1200,
+            "action_sha256": "0720bd6b187e2edaa0a7573b4eb36a90ae55ac366b9f5a1925b02f0032472cb7"
+          }
+        },
+        {
+          "seed": 102,
+          "instruction": "Drop the bolt into the tray.",
+          "initial_state": "c72b9bfd5295b65fb8114a7a87597d24d805ae81c684d49899a4abe6312775d2",
+          "guarded": {
+            "success": false,
+            "score": 0.0,
+            "steps": 1200,
+            "action_sha256": "d45c95baba924732b069c3b85edf37ee297e8129ccc0da25ac1333c67e58b486"
+          },
+          "combined": {
+            "success": true,
+            "score": 95.34061836073633,
+            "steps": 293,
+            "action_sha256": "27dec3b46ee5e15636cbbee55f3b07bd97c0d12b55ecf09243e55842a9081521"
+          }
+        },
+        {
+          "seed": 103,
+          "instruction": "Place the washer in the tray.",
+          "initial_state": "5aed6768b579b34c915bbc81605244e894a79ac8bf80456402c52c4e190d6d52",
+          "guarded": {
+            "success": false,
+            "score": 3.9458591621089667,
+            "steps": 1200,
+            "action_sha256": "3e17165dfe3a3ce57dd2c9e9b976b81845f5da39b1629fc6633a1fb8078a94cb"
+          },
+          "combined": {
+            "success": false,
+            "score": 3.9458591621089667,
+            "steps": 1200,
+            "action_sha256": "3e17165dfe3a3ce57dd2c9e9b976b81845f5da39b1629fc6633a1fb8078a94cb"
+          }
+        },
+        {
+          "seed": 104,
+          "instruction": "Pick up the bolt and put it in the tray.",
+          "initial_state": "321392c05a4993f9387cb22c3a0a9e34163ee1486476ff3cf82b68feb03069ff",
+          "guarded": {
+            "success": true,
+            "score": 100.35331732996556,
+            "steps": 207,
+            "action_sha256": "6010ecba101c39876f268a0befde083cf798d86d4a9e88a8a6fd2c3e8df95279"
+          },
+          "combined": {
+            "success": true,
+            "score": 95.79071570991198,
+            "steps": 284,
+            "action_sha256": "c75ba5e6210bded62734e8d6fc83ee1c86f01b58162095e4880d25b05ed611b9"
+          }
+        },
+        {
+          "seed": 105,
+          "instruction": "Place the washer in the tray.",
+          "initial_state": "f0f4cca4b7c5efdf0c40e86d47b9d75173034cff5c25e6fade67306b85890dd4",
+          "guarded": {
+            "success": false,
+            "score": 3.7262494975698885,
+            "steps": 1200,
+            "action_sha256": "597b6fd5be1910f064c1e3f31a20aa9e348d5913023affd01289dee0c61e5605"
+          },
+          "combined": {
+            "success": false,
+            "score": 3.7262494975698885,
+            "steps": 1200,
+            "action_sha256": "597b6fd5be1910f064c1e3f31a20aa9e348d5913023affd01289dee0c61e5605"
+          }
+        },
+        {
+          "seed": 106,
+          "instruction": "Drop the bolt into the tray.",
+          "initial_state": "627419e0a4e7815454ae9d34944a5ec10ef3cce89420be650a709c137be539d7",
+          "guarded": {
+            "success": false,
+            "score": 1.0766544596890812,
+            "steps": 1200,
+            "action_sha256": "4ba80fd904148cba5fecb95f58b43ba6bc05a9e5e6155cca4cdfb25b689ea3ac"
+          },
+          "combined": {
+            "success": true,
+            "score": 99.94109070270042,
+            "steps": 213,
+            "action_sha256": "43b99c8ec3d3fe3d7a4bf933e3c3807647b182575332a76ba258adba24264e03"
+          }
+        },
+        {
+          "seed": 107,
+          "instruction": "Carry the washer over to the tray.",
+          "initial_state": "8539c0358bcc5630a9c58c9bdceec484b98713294cb9f1928f0c904c1d218b2d",
+          "guarded": {
+            "success": false,
+            "score": 3.9861586008235825,
+            "steps": 1200,
+            "action_sha256": "7fda7ae25447bce70e42a731bf833d6f68ec0df3713dada641a3efdc4819dda4"
+          },
+          "combined": {
+            "success": false,
+            "score": 3.9861586008235825,
+            "steps": 1200,
+            "action_sha256": "7fda7ae25447bce70e42a731bf833d6f68ec0df3713dada641a3efdc4819dda4"
+          }
+        },
+        {
+          "seed": 108,
+          "instruction": "Move the bolt to the tray.",
+          "initial_state": "ef25ca67789cdbaa7fde077593a7030ba04b9aaa091cbd243d366a49385a1a15",
+          "guarded": {
+            "success": false,
+            "score": 0.25619200193870184,
+            "steps": 1200,
+            "action_sha256": "18318cb53b716c7204acc345c7bc9d345e953af0fff0676f2c2a73abbdeba95e"
+          },
+          "combined": {
+            "success": false,
+            "score": 0.25619200193870184,
+            "steps": 1200,
+            "action_sha256": "a414f55749a79a0b6490329c7ef23406b1c5b4e6a7a5b12b22426636fd8f4d59"
+          }
+        },
+        {
+          "seed": 109,
+          "instruction": "Place the washer in the tray.",
+          "initial_state": "8895f559d37278165d1f3dd513f7bcc6c07f0fda882b58aeee78dee4fb5e3489",
+          "guarded": {
+            "success": true,
+            "score": 95.14499569695116,
+            "steps": 297,
+            "action_sha256": "8619257c8b8be8dc4e239ec49f0149c786b5bf6b551cd47d56e508665fca56ac"
+          },
+          "combined": {
+            "success": true,
+            "score": 95.14499569695116,
+            "steps": 297,
+            "action_sha256": "8619257c8b8be8dc4e239ec49f0149c786b5bf6b551cd47d56e508665fca56ac"
+          }
+        },
+        {
+          "seed": 110,
+          "instruction": "Place the bolt in the tray.",
+          "initial_state": "ac080e9c60ba82245f4c35f8ff23007270691bac153ec81ca89a24d937ebc9b6",
+          "guarded": {
+            "success": true,
+            "score": 97.74622380109005,
+            "steps": 248,
+            "action_sha256": "21a5b4919c84d2984731412f790a7203721078700f95349c3b3e0508c5a1a210"
+          },
+          "combined": {
+            "success": true,
+            "score": 98.40075441597622,
+            "steps": 237,
+            "action_sha256": "8fd07f6378c272952fe9dbdd8f251d9b194cce04ccc833dbc9da3b6116512d47"
+          }
+        },
+        {
+          "seed": 111,
+          "instruction": "Pick up the washer and put it in the tray.",
+          "initial_state": "ed74ca6d37e680c776373a2f3d0609847639b240baed54191973a970077792bf",
+          "guarded": {
+            "success": true,
+            "score": 94.57355662591507,
+            "steps": 309,
+            "action_sha256": "8afd3c6c742ca46d3c4262393c0380591840d8b2726f922fb82ef32ef3a708e1"
+          },
+          "combined": {
+            "success": true,
+            "score": 94.57355662591507,
+            "steps": 309,
+            "action_sha256": "8afd3c6c742ca46d3c4262393c0380591840d8b2726f922fb82ef32ef3a708e1"
+          }
+        },
+        {
+          "seed": 112,
+          "instruction": "Move the bolt to the tray.",
+          "initial_state": "a43d609b56bff0c6ec1f14033bc7532a340d81e53ff393c76933bc15d89cec85",
+          "guarded": {
+            "success": true,
+            "score": 93.06753924323068,
+            "steps": 343,
+            "action_sha256": "706fb8bc7c1e154e91af112c87000a8930cb7bc83a57fc74e657e3aad3fcd77c"
+          },
+          "combined": {
+            "success": true,
+            "score": 94.57355662591507,
+            "steps": 309,
+            "action_sha256": "41b92f4c0fa7120cc8becfeb175188242f78c5740c3442b84ed80eaea4fde5f5"
+          }
+        },
+        {
+          "seed": 113,
+          "instruction": "Pick up the washer and put it in the tray.",
+          "initial_state": "7e192f6abded91be16c068a20f747e093be0dda87470cf1226bb464428f7b9f6",
+          "guarded": {
+            "success": true,
+            "score": 95.0965017003372,
+            "steps": 298,
+            "action_sha256": "12142ba37e17c8436eb7add18f1371152384d444cde1f6ccd7e7a5ec58df8bfc"
+          },
+          "combined": {
+            "success": true,
+            "score": 95.0965017003372,
+            "steps": 298,
+            "action_sha256": "12142ba37e17c8436eb7add18f1371152384d444cde1f6ccd7e7a5ec58df8bfc"
+          }
+        },
+        {
+          "seed": 114,
+          "instruction": "Carry the bolt over to the tray.",
+          "initial_state": "790142c1b1d2ca77adcd7b112174b1a5c8af45fe54ae1cea5efedcc2ae3ac73e",
+          "guarded": {
+            "success": false,
+            "score": 0.0,
+            "steps": 1200,
+            "action_sha256": "632338ffac1348e68adb2e1483dc71204c7c90942349608b35e0c8f0fe962759"
+          },
+          "combined": {
+            "success": true,
+            "score": 96.20294233717712,
+            "steps": 276,
+            "action_sha256": "c6ff93204ed567e72819bfaa3de50d2051a1507887696953aeb6cebf7e5954f9"
+          }
+        },
+        {
+          "seed": 115,
+          "instruction": "Pick up the washer and place it in the tray.",
+          "initial_state": "890637e91bcf49d7c0029d540ea599fdfcf21dc61dd2e2acd6d1d0a828353ccc",
+          "guarded": {
+            "success": false,
+            "score": 3.7543213808650533,
+            "steps": 1200,
+            "action_sha256": "5ac79c896ddbfa71a471ac9854eaf6ab5643cd2c6f9e0344cca65b60051f231a"
+          },
+          "combined": {
+            "success": false,
+            "score": 3.7543213808650533,
+            "steps": 1200,
+            "action_sha256": "5ac79c896ddbfa71a471ac9854eaf6ab5643cd2c6f9e0344cca65b60051f231a"
+          }
+        },
+        {
+          "seed": 116,
+          "instruction": "Set the bolt down in the tray.",
+          "initial_state": "1f606331f7022459569de6ed4d397a6c8cdfba6a459a4f2103e684e5ad4d23f3",
+          "guarded": {
+            "success": false,
+            "score": 0.0,
+            "steps": 1200,
+            "action_sha256": "a107b61a0d5ac9396418f4e09d6c06847e798d7fba5bf5c823092419441827ee"
+          },
+          "combined": {
+            "success": true,
+            "score": 95.63911763820192,
+            "steps": 287,
+            "action_sha256": "653495699080cf4967ce4c70e8271802ebb85f23de84f3fae6279af5e13250d3"
+          }
+        },
+        {
+          "seed": 117,
+          "instruction": "Carry the washer over to the tray.",
+          "initial_state": "06a0abc91fc05dabe8c1b5845a72f18430cfb5290a75aa49b04ecea6b8ec4f88",
+          "guarded": {
+            "success": true,
+            "score": 95.04817016297775,
+            "steps": 299,
+            "action_sha256": "f7d81ab5cf6447968345178778baaf77163bf7289c2752e93cd1bd1f8a077da7"
+          },
+          "combined": {
+            "success": true,
+            "score": 95.04817016297775,
+            "steps": 299,
+            "action_sha256": "f7d81ab5cf6447968345178778baaf77163bf7289c2752e93cd1bd1f8a077da7"
+          }
+        },
+        {
+          "seed": 118,
+          "instruction": "Pick up the bolt and put it in the tray.",
+          "initial_state": "9249cecfe3c33f9b7559e86561164a0d2353ee19672385f12b0ac7c8676c20d4",
+          "guarded": {
+            "success": true,
+            "score": 100.14573172829759,
+            "steps": 210,
+            "action_sha256": "4337c46cc74f0352216ec81c27f7caef3fbb443ddf1dd31eb3332f612bba7890"
+          },
+          "combined": {
+            "success": true,
+            "score": 101.58963082164934,
+            "steps": 190,
+            "action_sha256": "ed394ea85a1bf7a7aff578535860f263315d0767683461e4f43ec3567e06c2c4"
+          }
+        },
+        {
+          "seed": 119,
+          "instruction": "Carry the washer over to the tray.",
+          "initial_state": "a299bb4372ad120eb2c56b033b518391b88512f78d75871fd9a953be554222ef",
+          "guarded": {
+            "success": false,
+            "score": 3.851569229859831,
+            "steps": 1200,
+            "action_sha256": "5cd4c794c16552d83b848457324b5ccd160e3593c981c139363db7c20f342b1d"
+          },
+          "combined": {
+            "success": false,
+            "score": 3.851569229859831,
+            "steps": 1200,
+            "action_sha256": "5cd4c794c16552d83b848457324b5ccd160e3593c981c139363db7c20f342b1d"
+          }
+        },
+        {
+          "seed": 120,
+          "instruction": "Carry the bolt over to the tray.",
+          "initial_state": "8eacdc8ad98817fb345d75b20fc5c01639511ad0d8e23ebe977be8c0293e4dfc",
+          "guarded": {
+            "success": false,
+            "score": 3.254269720992019,
+            "steps": 1200,
+            "action_sha256": "8f537e35ac06634f68a379052246e0472a57996dcc330addc618265c47cd998d"
+          },
+          "combined": {
+            "success": true,
+            "score": 98.77069649079823,
+            "steps": 231,
+            "action_sha256": "c9d79423562269a40ce7eb877601a715b7ef2e6e6373c6a590b812468e674bb3"
+          }
+        },
+        {
+          "seed": 121,
+          "instruction": "Pick up the washer and put it in the tray.",
+          "initial_state": "17e2ab3a4dec46facf38bd6cee6ef8ef312df4d2530f6d1088b70706568d9ce8",
+          "guarded": {
+            "success": true,
+            "score": 100.56393348524385,
+            "steps": 204,
+            "action_sha256": "8152146f440976f8685c2562e713f0aa025642cb289cdbb9b3c9ee1455e2e037"
+          },
+          "combined": {
+            "success": true,
+            "score": 100.56393348524385,
+            "steps": 204,
+            "action_sha256": "8152146f440976f8685c2562e713f0aa025642cb289cdbb9b3c9ee1455e2e037"
+          }
+        },
+        {
+          "seed": 122,
+          "instruction": "Pick up the bolt and put it in the tray.",
+          "initial_state": "6012c0abf778d14e47419d273233836a9ca669e3fa372f67fcbe8b8db41cb165",
+          "guarded": {
+            "success": false,
+            "score": 0.38437252157454654,
+            "steps": 1200,
+            "action_sha256": "ed6346582b9f74f5db7fe5598aac3940076f5152bf94e32305a8b6cc800ce3fe"
+          },
+          "combined": {
+            "success": true,
+            "score": 102.13118852211838,
+            "steps": 183,
+            "action_sha256": "300793ea0c7939e14deed9b3ef07898892c1ebf2b9f16b77d479fcad1c56720d"
+          }
+        },
+        {
+          "seed": 123,
+          "instruction": "Put the washer in the tray.",
+          "initial_state": "aa3d3a3d0bb5ff2be4bbf91d24ab545ae2a7f707fd93ecb27f1c80b6ac49d42b",
+          "guarded": {
+            "success": false,
+            "score": 4.031684456407655,
+            "steps": 1200,
+            "action_sha256": "d67f7a4004614c5395edc043cca48174ab89b6aec0903737a305e1e59dd85ff9"
+          },
+          "combined": {
+            "success": false,
+            "score": 4.031684456407655,
+            "steps": 1200,
+            "action_sha256": "d67f7a4004614c5395edc043cca48174ab89b6aec0903737a305e1e59dd85ff9"
+          }
+        },
+        {
+          "seed": 124,
+          "instruction": "Pick up the bolt and place it in the tray.",
+          "initial_state": "e3fdcfed9d614b7dfc8306cf4a64e5ec8943b945ab6096a407774108efeb304c",
+          "guarded": {
+            "success": false,
+            "score": 0.0,
+            "steps": 1200,
+            "action_sha256": "9c3e54bb67cf43ad9343ac95edeacb04dd283f74f5c383b4ca8b87a6c6c40ef3"
+          },
+          "combined": {
+            "success": false,
+            "score": 0.0,
+            "steps": 1200,
+            "action_sha256": "6d8e088dfb71a79e6009651cfd50eeb3fa65791ef2c3505794a1a0453ebcbe4d"
+          }
+        },
+        {
+          "seed": 125,
+          "instruction": "Pick up the washer and put it in the tray.",
+          "initial_state": "c7dd5f54aa4d46b8fd6dad2a22f8e496a8b67fee6e926ca54ca4a2642015fd70",
+          "guarded": {
+            "success": true,
+            "score": 95.0965017003372,
+            "steps": 298,
+            "action_sha256": "3ce54848926a567ad107e81459c3564df422762d75a553f11e04949fdf91cf8b"
+          },
+          "combined": {
+            "success": true,
+            "score": 95.0965017003372,
+            "steps": 298,
+            "action_sha256": "3ce54848926a567ad107e81459c3564df422762d75a553f11e04949fdf91cf8b"
+          }
+        },
+        {
+          "seed": 126,
+          "instruction": "Move the bolt to the tray.",
+          "initial_state": "2a19216457d2107014cce90f65dea452751d5afcd37331c27eadcee2799da4cd",
+          "guarded": {
+            "success": false,
+            "score": 4.147239846831529,
+            "steps": 1200,
+            "action_sha256": "69de022526178e9789643e6c703f679aef23e1297bb48d36b10e51b7fa4867d8"
+          },
+          "combined": {
+            "success": true,
+            "score": 95.84160447663999,
+            "steps": 283,
+            "action_sha256": "c9bafdadb7eec1e5581d6b9c4d7eb29721548216697471213a5847c9007500d1"
+          }
+        },
+        {
+          "seed": 127,
+          "instruction": "Pick up the washer and put it in the tray.",
+          "initial_state": "6b3fe810d8c0871c5d0cb300b0e84dd9cf7d58991fed40d6b0e0539c2f4b9e1d",
+          "guarded": {
+            "success": false,
+            "score": 4.103123004829303,
+            "steps": 1200,
+            "action_sha256": "aa0124ff1d379fa5bc0325d5cd068eeacc11e48ec9e2d19a7f742952acd9a3a2"
+          },
+          "combined": {
+            "success": false,
+            "score": 4.103123004829303,
+            "steps": 1200,
+            "action_sha256": "aa0124ff1d379fa5bc0325d5cd068eeacc11e48ec9e2d19a7f742952acd9a3a2"
+          }
+        },
+        {
+          "seed": 128,
+          "instruction": "Place the bolt in the tray.",
+          "initial_state": "091900c07d1835062c929ff3a237a9699a28de0edd3d0c1e23212e75894bc22b",
+          "guarded": {
+            "success": false,
+            "score": 3.4451691311504606,
+            "steps": 1200,
+            "action_sha256": "c76e6a47ba881fb8bc7235fac03066cb3aab61ba9c83190789b77d9f15be77a4"
+          },
+          "combined": {
+            "success": true,
+            "score": 95.63911763820192,
+            "steps": 287,
+            "action_sha256": "533ab8c60b589335a9716eea8a01974da87628d3065e53fe594f163afab9ccbf"
+          }
+        },
+        {
+          "seed": 129,
+          "instruction": "Drop the washer into the tray.",
+          "initial_state": "177e99cdeb9ced1e8713dd94f30cc3cfeae9eba37f14559b0c98feace6af04e9",
+          "guarded": {
+            "success": true,
+            "score": 94.57355662591507,
+            "steps": 309,
+            "action_sha256": "e8c1423fdefa4996c6670c8eceec2cd8e936f7351ea92d3662dc8491b99a49e5"
+          },
+          "combined": {
+            "success": true,
+            "score": 94.57355662591507,
+            "steps": 309,
+            "action_sha256": "e8c1423fdefa4996c6670c8eceec2cd8e936f7351ea92d3662dc8491b99a49e5"
+          }
+        },
+        {
+          "seed": 130,
+          "instruction": "Pick up the bolt and put it in the tray.",
+          "initial_state": "d1cb2e87417ee716abd9770b619a1c6491203cea040efc302c38c79874aeb93a",
+          "guarded": {
+            "success": true,
+            "score": 100.77766999316952,
+            "steps": 201,
+            "action_sha256": "1c46622188ef9925b1652d4d47b95fc8e7fc70713a48db6322887056ec3fa648"
+          },
+          "combined": {
+            "success": true,
+            "score": 101.66576266274808,
+            "steps": 189,
+            "action_sha256": "62bca81f3e9a27846e8517f597c6dc3733b11afea9a2ceece163fa9fd64ec489"
+          }
+        },
+        {
+          "seed": 131,
+          "instruction": "Carry the washer over to the tray.",
+          "initial_state": "0c1c2e5ae8fc914630f8c2c25a22162313926058dc8c9d23e984f63bf0227049",
+          "guarded": {
+            "success": true,
+            "score": 94.8564470702293,
+            "steps": 303,
+            "action_sha256": "89a957390eb174a412768ae072afe64edf5fa45b21e719e789ae6fb3fd57fadb"
+          },
+          "combined": {
+            "success": true,
+            "score": 94.8564470702293,
+            "steps": 303,
+            "action_sha256": "89a957390eb174a412768ae072afe64edf5fa45b21e719e789ae6fb3fd57fadb"
+          }
+        }
+      ]
+    },
+    "promotion_fixture": {
+      "matched": 32,
+      "guarded_success": 23,
+      "combined_success": 23,
+      "guarded_mean": 57.661953013430924,
+      "combined_mean": 57.661953013430924,
+      "pairs": [
+        {
+          "seed": 100,
+          "instruction": "Put the smaller bolt in the hole that matches its size and the nut in the hex pocket that matches its size.",
+          "initial_state": "31407fc07d30cfd4ff66551eadc9cd7d967fdec85ac8a29c6c769b067bfd8d10",
+          "guarded": {
+            "success": false,
+            "score": 7.5,
+            "steps": 1200,
+            "action_sha256": "921187028e2a3af6154c05f08a2e2d660b0f0f0ce71f7cd300068a828f4d4760"
+          },
+          "combined": {
+            "success": false,
+            "score": 7.5,
+            "steps": 1200,
+            "action_sha256": "921187028e2a3af6154c05f08a2e2d660b0f0f0ce71f7cd300068a828f4d4760"
+          }
+        },
+        {
+          "seed": 101,
+          "instruction": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+          "initial_state": "8d1e78692d9a81fa4b5899b466cb7f25a29455d1e7930ae91f42dc185c9db769",
+          "guarded": {
+            "success": true,
+            "score": 75.69952448565707,
+            "steps": 674,
+            "action_sha256": "cee089905c9184b1431e99c3dc2a95966f055a3fff4f8e30ab69c2171e9089a1"
+          },
+          "combined": {
+            "success": true,
+            "score": 75.69952448565707,
+            "steps": 674,
+            "action_sha256": "cee089905c9184b1431e99c3dc2a95966f055a3fff4f8e30ab69c2171e9089a1"
+          }
+        },
+        {
+          "seed": 102,
+          "instruction": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+          "initial_state": "dd755c84500e616d79ace929d39eb6b90b2ce3693ff127f358e5d71fd98cb3b5",
+          "guarded": {
+            "success": true,
+            "score": 76.84479411994297,
+            "steps": 1012,
+            "action_sha256": "0b18e1c1d99116b8b6036910944b7de394785ea42d59f1ff3204d03d17f12e0f"
+          },
+          "combined": {
+            "success": true,
+            "score": 76.84479411994297,
+            "steps": 1012,
+            "action_sha256": "0b18e1c1d99116b8b6036910944b7de394785ea42d59f1ff3204d03d17f12e0f"
+          }
+        },
+        {
+          "seed": 103,
+          "instruction": "Insert the smaller bolt into its hole and seat the nut in its hex pocket.",
+          "initial_state": "1d39438b4035df36410ec71d9c0a64bde259c016db4b197a5b88eeee4aaafc13",
+          "guarded": {
+            "success": true,
+            "score": 77.19098566040091,
+            "steps": 860,
+            "action_sha256": "13257cc78bde6ce8ebdc8a1c42640448ba894a64da4debb93c3e4db3692b2a7b"
+          },
+          "combined": {
+            "success": true,
+            "score": 77.19098566040091,
+            "steps": 860,
+            "action_sha256": "13257cc78bde6ce8ebdc8a1c42640448ba894a64da4debb93c3e4db3692b2a7b"
+          }
+        },
+        {
+          "seed": 104,
+          "instruction": "Put the smaller of the two bolts in its matching hole, then the nut in its matching hex pocket.",
+          "initial_state": "fc6e0016f62aeb1daf045dfd7275032f4e893850d5039b053ff4568a4ceb3161",
+          "guarded": {
+            "success": true,
+            "score": 75.48225518831367,
+            "steps": 708,
+            "action_sha256": "98b0285946f11a54abb473bea252eff2a836adb912766ed1a6b7e38faea2c093"
+          },
+          "combined": {
+            "success": true,
+            "score": 75.48225518831367,
+            "steps": 708,
+            "action_sha256": "98b0285946f11a54abb473bea252eff2a836adb912766ed1a6b7e38faea2c093"
+          }
+        },
+        {
+          "seed": 105,
+          "instruction": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+          "initial_state": "376b3e6ed88dc0a807942e61d584c1c08a4bcf7efdec6ded2e7b21a44001b790",
+          "guarded": {
+            "success": false,
+            "score": 7.5,
+            "steps": 1200,
+            "action_sha256": "71022ddbf7eb385a9aeb47e468d27ed6aadec0c618da42c8bd56f840c284fe3c"
+          },
+          "combined": {
+            "success": false,
+            "score": 7.5,
+            "steps": 1200,
+            "action_sha256": "71022ddbf7eb385a9aeb47e468d27ed6aadec0c618da42c8bd56f840c284fe3c"
+          }
+        },
+        {
+          "seed": 106,
+          "instruction": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+          "initial_state": "934a9dbff69ed8813c729df6bccd49be531f75ca8e7b7ff24df287cf2affcd09",
+          "guarded": {
+            "success": true,
+            "score": 75.7939664652092,
+            "steps": 700,
+            "action_sha256": "1feab0febd1797d184f570c358f9a48e4993957810a6369bd08713163011e456"
+          },
+          "combined": {
+            "success": true,
+            "score": 75.7939664652092,
+            "steps": 700,
+            "action_sha256": "1feab0febd1797d184f570c358f9a48e4993957810a6369bd08713163011e456"
+          }
+        },
+        {
+          "seed": 107,
+          "instruction": "Put the smaller of the two bolts in its matching hole, then the nut in its matching hex pocket.",
+          "initial_state": "cef3457a91e0b6bf5ae22d5be3c06e6b90ce864875368ddc67091e6bfee92872",
+          "guarded": {
+            "success": true,
+            "score": 72.64389217883603,
+            "steps": 1158,
+            "action_sha256": "3063fda76d1398d90a8e67ca8edc9dbc8d54e02099960030ef7857b2d28b9019"
+          },
+          "combined": {
+            "success": true,
+            "score": 72.64389217883603,
+            "steps": 1158,
+            "action_sha256": "3063fda76d1398d90a8e67ca8edc9dbc8d54e02099960030ef7857b2d28b9019"
+          }
+        },
+        {
+          "seed": 108,
+          "instruction": "Insert the smaller bolt into its hole and seat the nut in its hex pocket.",
+          "initial_state": "254ae5b01e6af8f06711056f58d974437891df6842e4282c9adfc841d53245eb",
+          "guarded": {
+            "success": true,
+            "score": 75.58816747035029,
+            "steps": 846,
+            "action_sha256": "2cc473da530efe500889c34f97e3d5a545859dea8e1c83fd8c27aa53b629e01c"
+          },
+          "combined": {
+            "success": true,
+            "score": 75.58816747035029,
+            "steps": 846,
+            "action_sha256": "2cc473da530efe500889c34f97e3d5a545859dea8e1c83fd8c27aa53b629e01c"
+          }
+        },
+        {
+          "seed": 109,
+          "instruction": "Put the smaller of the two bolts in its matching hole, then the nut in its matching hex pocket.",
+          "initial_state": "8c5711b08186937aabe4e9aaa745473987502422495b3ecf909c07f23d622930",
+          "guarded": {
+            "success": false,
+            "score": 9.396864669756704,
+            "steps": 1200,
+            "action_sha256": "2a97e8e5d49d788bc848ef1b00ef0193696902b9f6dbeae664bc1292e8136759"
+          },
+          "combined": {
+            "success": false,
+            "score": 9.396864669756704,
+            "steps": 1200,
+            "action_sha256": "2a97e8e5d49d788bc848ef1b00ef0193696902b9f6dbeae664bc1292e8136759"
+          }
+        },
+        {
+          "seed": 110,
+          "instruction": "Place the nut in the hex pocket that matches its size and the smaller bolt in the hole that matches its size.",
+          "initial_state": "dbe248cf176edebb05f44fee217233ec603ec93be9885899923f24407cde2902",
+          "guarded": {
+            "success": true,
+            "score": 76.3094534491165,
+            "steps": 667,
+            "action_sha256": "68f1a975601537876967d20c264ad08ef5ed3d7c539ccfbf09ad1a8a3a7576f3"
+          },
+          "combined": {
+            "success": true,
+            "score": 76.3094534491165,
+            "steps": 667,
+            "action_sha256": "68f1a975601537876967d20c264ad08ef5ed3d7c539ccfbf09ad1a8a3a7576f3"
+          }
+        },
+        {
+          "seed": 111,
+          "instruction": "Seat the nut in its hex pocket and the smaller bolt in its hole.",
+          "initial_state": "5cc573ab72dc168f6928d878134e60fe1c246297eedfdfcc7ba82de997de6f86",
+          "guarded": {
+            "success": false,
+            "score": 9.441355482460853,
+            "steps": 1200,
+            "action_sha256": "ec9b4d41099c8294ee689454cc2322687aad2bb5110b403fa3aa8b5a223cc89d"
+          },
+          "combined": {
+            "success": false,
+            "score": 9.441355482460853,
+            "steps": 1200,
+            "action_sha256": "ec9b4d41099c8294ee689454cc2322687aad2bb5110b403fa3aa8b5a223cc89d"
+          }
+        },
+        {
+          "seed": 112,
+          "instruction": "Insert the smaller bolt into its hole and seat the nut in its hex pocket.",
+          "initial_state": "887c965542cbe8407f0e00067403ee1213000e761b4209dc37fdab1dc654ff0d",
+          "guarded": {
+            "success": true,
+            "score": 74.41843152840113,
+            "steps": 1120,
+            "action_sha256": "15819998b85218e29f29a64c3abd0897a627066ead3db01b57b0e9b6e921954a"
+          },
+          "combined": {
+            "success": true,
+            "score": 74.41843152840113,
+            "steps": 1120,
+            "action_sha256": "15819998b85218e29f29a64c3abd0897a627066ead3db01b57b0e9b6e921954a"
+          }
+        },
+        {
+          "seed": 113,
+          "instruction": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+          "initial_state": "4931844901b3a918381d2f2d6811ae9126d944a7fae58e267dcd3de854c68c22",
+          "guarded": {
+            "success": true,
+            "score": 78.76122057226138,
+            "steps": 708,
+            "action_sha256": "2248d98c818802b25a7224cce9daf98b1cafee662be56790a67d079466d743d5"
+          },
+          "combined": {
+            "success": true,
+            "score": 78.76122057226138,
+            "steps": 708,
+            "action_sha256": "2248d98c818802b25a7224cce9daf98b1cafee662be56790a67d079466d743d5"
+          }
+        },
+        {
+          "seed": 114,
+          "instruction": "Seat the nut in its hex pocket and the smaller bolt in its hole.",
+          "initial_state": "8b5cd07c4999803ac1f97f13de32e60095f8ca5e33b27b13dec21a7825fd2dec",
+          "guarded": {
+            "success": true,
+            "score": 77.74311051152594,
+            "steps": 930,
+            "action_sha256": "ab019d9b779589b105bc184697fcb0ee5571a1a1990261f984b460f2916fd3f0"
+          },
+          "combined": {
+            "success": true,
+            "score": 77.74311051152594,
+            "steps": 930,
+            "action_sha256": "ab019d9b779589b105bc184697fcb0ee5571a1a1990261f984b460f2916fd3f0"
+          }
+        },
+        {
+          "seed": 115,
+          "instruction": "Insert the smaller bolt into its hole and seat the nut in its hex pocket.",
+          "initial_state": "25f3b60be7ed607273c4d370bf8c0affe3c28dfe6a180e9294a2fa8c749d630a",
+          "guarded": {
+            "success": true,
+            "score": 77.22670165887965,
+            "steps": 666,
+            "action_sha256": "759d3edf47588bda07edf28d976d412c5f425b0dc7d485838a37cb177737a476"
+          },
+          "combined": {
+            "success": true,
+            "score": 77.22670165887965,
+            "steps": 666,
+            "action_sha256": "759d3edf47588bda07edf28d976d412c5f425b0dc7d485838a37cb177737a476"
+          }
+        },
+        {
+          "seed": 116,
+          "instruction": "Place the nut in the hex pocket that matches its size and the smaller bolt in the hole that matches its size.",
+          "initial_state": "7be8a0f750f7c0fb1e996b1d1705cdca5deaaae2e63cb711ba32ee25571f82b4",
+          "guarded": {
+            "success": true,
+            "score": 77.32777437563517,
+            "steps": 801,
+            "action_sha256": "c77426b6bd81be461fcbf697b32f0456504e7a31a52b19c09cae075b4dcd5a9f"
+          },
+          "combined": {
+            "success": true,
+            "score": 77.32777437563517,
+            "steps": 801,
+            "action_sha256": "c77426b6bd81be461fcbf697b32f0456504e7a31a52b19c09cae075b4dcd5a9f"
+          }
+        },
+        {
+          "seed": 117,
+          "instruction": "Insert the bolt nearer the tray into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+          "initial_state": "250387239ddb6b25869c796c9888e5ea2902e53c8607316f164bff002c30227e",
+          "guarded": {
+            "success": false,
+            "score": 8.897950734120103,
+            "steps": 1200,
+            "action_sha256": "dff4441903713fa8e68cb7e6f94884dd4fc254231bc8878af3d58f4aca1450b0"
+          },
+          "combined": {
+            "success": false,
+            "score": 8.897950734120103,
+            "steps": 1200,
+            "action_sha256": "dff4441903713fa8e68cb7e6f94884dd4fc254231bc8878af3d58f4aca1450b0"
+          }
+        },
+        {
+          "seed": 118,
+          "instruction": "Put the smaller of the two bolts in its matching hole, then the nut in its matching hex pocket.",
+          "initial_state": "822780f34ed3452bc78d975c74f4fffe8d37581bd17f657163307eacb04013f6",
+          "guarded": {
+            "success": true,
+            "score": 82.61213140412883,
+            "steps": 708,
+            "action_sha256": "31af22bd3498ff374787d4d8a88915ff8218884248003944ab38f56ced78221e"
+          },
+          "combined": {
+            "success": true,
+            "score": 82.61213140412883,
+            "steps": 708,
+            "action_sha256": "31af22bd3498ff374787d4d8a88915ff8218884248003944ab38f56ced78221e"
+          }
+        },
+        {
+          "seed": 119,
+          "instruction": "Insert the smaller bolt into its hole and seat the nut in its hex pocket.",
+          "initial_state": "f3262ff8bda900f54970b2666f7d07c2a8fa397fd847d1dea0699f571276e46d",
+          "guarded": {
+            "success": true,
+            "score": 77.13886468730945,
+            "steps": 1020,
+            "action_sha256": "79353a73f7ab0822c8294d520e6661a082e0e595ca99bb40e0477339448dbad9"
+          },
+          "combined": {
+            "success": true,
+            "score": 77.13886468730945,
+            "steps": 1020,
+            "action_sha256": "79353a73f7ab0822c8294d520e6661a082e0e595ca99bb40e0477339448dbad9"
+          }
+        },
+        {
+          "seed": 120,
+          "instruction": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+          "initial_state": "ca1a34c64535000bec1c89ad26830c91928401e629c2af47f34d35c83065b868",
+          "guarded": {
+            "success": true,
+            "score": 79.56059574423051,
+            "steps": 852,
+            "action_sha256": "3131499add0fad2e748f5dc43798e75b169ba8a8ec657b1a4b0e4f5c18b3187b"
+          },
+          "combined": {
+            "success": true,
+            "score": 79.56059574423051,
+            "steps": 852,
+            "action_sha256": "3131499add0fad2e748f5dc43798e75b169ba8a8ec657b1a4b0e4f5c18b3187b"
+          }
+        },
+        {
+          "seed": 121,
+          "instruction": "Put the smaller bolt in the hole that matches its size and the nut in the hex pocket that matches its size.",
+          "initial_state": "d1b2063c776c30c2d424626628f7d0932280f7e723f2e41a7ec307abc5792c89",
+          "guarded": {
+            "success": true,
+            "score": 79.67733117116943,
+            "steps": 648,
+            "action_sha256": "4afda77984ed22370fce548ed1dc7d8d5086cd7163616ecccbf427ee24b577b3"
+          },
+          "combined": {
+            "success": true,
+            "score": 79.67733117116943,
+            "steps": 648,
+            "action_sha256": "4afda77984ed22370fce548ed1dc7d8d5086cd7163616ecccbf427ee24b577b3"
+          }
+        },
+        {
+          "seed": 122,
+          "instruction": "Insert the bolt nearer the tray into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+          "initial_state": "57cda6034ea413a835db07a2eed5dca48f4564c44b237ee2666e71c7a00e1b20",
+          "guarded": {
+            "success": true,
+            "score": 75.80753334317151,
+            "steps": 716,
+            "action_sha256": "37bd83e1495139cf7d50e5ca4a37ad55cd4cfa734d29f8b36a50ad0deeedd536"
+          },
+          "combined": {
+            "success": true,
+            "score": 75.80753334317151,
+            "steps": 716,
+            "action_sha256": "37bd83e1495139cf7d50e5ca4a37ad55cd4cfa734d29f8b36a50ad0deeedd536"
+          }
+        },
+        {
+          "seed": 123,
+          "instruction": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+          "initial_state": "a1ad41bc3f2df2919c81c43215038d2a7a1d155d8bb6816b1dfef406426d4412",
+          "guarded": {
+            "success": true,
+            "score": 82.3296366360871,
+            "steps": 722,
+            "action_sha256": "3ecd7ebbc539f70c08bb9d3576e09351b6e66e0dad69a5c4b78e9ff64920dbb0"
+          },
+          "combined": {
+            "success": true,
+            "score": 82.3296366360871,
+            "steps": 722,
+            "action_sha256": "3ecd7ebbc539f70c08bb9d3576e09351b6e66e0dad69a5c4b78e9ff64920dbb0"
+          }
+        },
+        {
+          "seed": 124,
+          "instruction": "Put the smaller bolt in the hole that matches its size and the nut in the hex pocket that matches its size.",
+          "initial_state": "2f4271ceace808676d14cf5169e5b730e6e44fedcd1338c0318025fac652e548",
+          "guarded": {
+            "success": true,
+            "score": 73.2770754335067,
+            "steps": 1136,
+            "action_sha256": "738c195ace64ae7822655834dee23f5b5e25c11e3db3ed232ffddffc673b0006"
+          },
+          "combined": {
+            "success": true,
+            "score": 73.2770754335067,
+            "steps": 1136,
+            "action_sha256": "738c195ace64ae7822655834dee23f5b5e25c11e3db3ed232ffddffc673b0006"
+          }
+        },
+        {
+          "seed": 125,
+          "instruction": "Seat the nut in its hex pocket and the smaller bolt in its hole.",
+          "initial_state": "98ff4217a5173bb9d2fee31069f41d8368dfdfb04d1d1d47cb1181b28023f394",
+          "guarded": {
+            "success": true,
+            "score": 74.24536111028063,
+            "steps": 689,
+            "action_sha256": "a0070b8bf75160eada7192b485475990350a4f1fc00b8e972ae2eca4741dfe11"
+          },
+          "combined": {
+            "success": true,
+            "score": 74.24536111028063,
+            "steps": 689,
+            "action_sha256": "a0070b8bf75160eada7192b485475990350a4f1fc00b8e972ae2eca4741dfe11"
+          }
+        },
+        {
+          "seed": 126,
+          "instruction": "Insert the shorter bolt into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+          "initial_state": "df0fd8708fb0fbd225279bdbb2aad8d62acb8c53f7fb10d53d7c4ec0913a98ba",
+          "guarded": {
+            "success": true,
+            "score": 80.59938198133541,
+            "steps": 714,
+            "action_sha256": "9f9a3d1a7749b4a05e494119877ccea2abde9e8dcc8cb70443c5a15f778576f3"
+          },
+          "combined": {
+            "success": true,
+            "score": 80.59938198133541,
+            "steps": 714,
+            "action_sha256": "9f9a3d1a7749b4a05e494119877ccea2abde9e8dcc8cb70443c5a15f778576f3"
+          }
+        },
+        {
+          "seed": 127,
+          "instruction": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+          "initial_state": "90fdb6ed06dc622af6b3636aab72282a01b6e06c29e911236c7769ced32d97a4",
+          "guarded": {
+            "success": false,
+            "score": 7.5,
+            "steps": 1200,
+            "action_sha256": "fabb117bb563d3edddd7e613552a1c6e5d9a42b86ca385436bad85a8db11ba20"
+          },
+          "combined": {
+            "success": false,
+            "score": 7.5,
+            "steps": 1200,
+            "action_sha256": "fabb117bb563d3edddd7e613552a1c6e5d9a42b86ca385436bad85a8db11ba20"
+          }
+        },
+        {
+          "seed": 128,
+          "instruction": "Place the nut in the hex pocket that matches its size and the smaller bolt in the hole that matches its size.",
+          "initial_state": "d58f64e7f4322c7c32942c3b7b52f06662ab5fd23939d66ae222802176fc6260",
+          "guarded": {
+            "success": false,
+            "score": 9.310469301978602,
+            "steps": 1200,
+            "action_sha256": "461ef9f0a7280348cc31dd8dc83c6640b0cd5619a3e2640a5322213fd5c17262"
+          },
+          "combined": {
+            "success": false,
+            "score": 9.310469301978602,
+            "steps": 1200,
+            "action_sha256": "461ef9f0a7280348cc31dd8dc83c6640b0cd5619a3e2640a5322213fd5c17262"
+          }
+        },
+        {
+          "seed": 129,
+          "instruction": "Insert the smaller bolt into its hole and seat the nut in its hex pocket.",
+          "initial_state": "46b6af80af2c9249ec56174b8cc340689f5cb4679dcd511ce68eb452c0afd179",
+          "guarded": {
+            "success": true,
+            "score": 74.35766706572383,
+            "steps": 1158,
+            "action_sha256": "5ac7850a8bfca6a7f99e49beef3e77b3e96de496dccaae91f4a2b42aafc4ad94"
+          },
+          "combined": {
+            "success": true,
+            "score": 74.35766706572383,
+            "steps": 1158,
+            "action_sha256": "5ac7850a8bfca6a7f99e49beef3e77b3e96de496dccaae91f4a2b42aafc4ad94"
+          }
+        },
+        {
+          "seed": 130,
+          "instruction": "Insert the shorter bolt into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+          "initial_state": "45ffe233d39988296925ada0e3dc8aa4e03e95720cb555bf877e31691f979a32",
+          "guarded": {
+            "success": false,
+            "score": 7.5,
+            "steps": 1200,
+            "action_sha256": "6d84cbe5f95e8e13912493867413c641b73bd4d7b9bfc9bc2ff7e36dd80515fd"
+          },
+          "combined": {
+            "success": false,
+            "score": 7.5,
+            "steps": 1200,
+            "action_sha256": "6d84cbe5f95e8e13912493867413c641b73bd4d7b9bfc9bc2ff7e36dd80515fd"
+          }
+        },
+        {
+          "seed": 131,
+          "instruction": "Place the nut in the hex pocket that matches its size and the smaller bolt in the hole that matches its size.",
+          "initial_state": "28e71a569a4db5adbbf5e492eada9e360e67985e1fb6f531a39c88694997a9f5",
+          "guarded": {
+            "success": false,
+            "score": 7.5,
+            "steps": 1200,
+            "action_sha256": "753a06c5c731ac68abc7c2f3b84043ac4060b9e7edabc45773d3f758d42551d7"
+          },
+          "combined": {
+            "success": false,
+            "score": 7.5,
+            "steps": 1200,
+            "action_sha256": "753a06c5c731ac68abc7c2f3b84043ac4060b9e7edabc45773d3f758d42551d7"
+          }
+        }
+      ]
+    },
+    "prospective_tray": {
+      "matched": 16,
+      "guarded_success": 7,
+      "combined_success": 9,
+      "guarded_mean": 43.38345013737231,
+      "combined_mean": 54.923968262452405,
+      "pairs": [
+        {
+          "seed": 400,
+          "instruction": "Carry the bolt over to the tray.",
+          "initial_state": "66afd57e6d050e287adf37eb33a9a3f472f6aea04e777ea4c6ae4a8476d3aa3e",
+          "guarded": {
+            "success": false,
+            "score": 0.0,
+            "steps": 1200,
+            "action_sha256": "8c177cd7d6ef3f32be017e9c7256a5555dad1e620390660760fd43f688556287"
+          },
+          "combined": {
+            "success": false,
+            "score": 0.0,
+            "steps": 1200,
+            "action_sha256": "c5cf5b8af5346e368d90df6e524d4ae92fa0308d515c7be38696ead6ac062fae"
+          }
+        },
+        {
+          "seed": 401,
+          "instruction": "Place the washer in the tray.",
+          "initial_state": "c2a799a202869bfa021fbd5690dd8c29447e447f7681f0402b6e7a628ca66f61",
+          "guarded": {
+            "success": false,
+            "score": 4.051161375393313,
+            "steps": 1200,
+            "action_sha256": "6e4e9ddce88d0499a2cec850ca1cb8f4d067b9c869063d0e032341a0d3269f9b"
+          },
+          "combined": {
+            "success": false,
+            "score": 4.051161375393313,
+            "steps": 1200,
+            "action_sha256": "6e4e9ddce88d0499a2cec850ca1cb8f4d067b9c869063d0e032341a0d3269f9b"
+          }
+        },
+        {
+          "seed": 402,
+          "instruction": "Drop the bolt into the tray.",
+          "initial_state": "1d2fbedeb94f6380785aca045adae5447dedc1d946c8cec8ec80d688d4cc3e91",
+          "guarded": {
+            "success": false,
+            "score": 2.8441449235158545,
+            "steps": 1200,
+            "action_sha256": "c20083faed5399ef366e74d777a3ec0b56597ad9ab4fb40d3bd0651394dae808"
+          },
+          "combined": {
+            "success": true,
+            "score": 94.8564470702293,
+            "steps": 303,
+            "action_sha256": "13c49bd264184106598aa1009257cadd55bd8d419b50af43d8bb6fab6e761caa"
+          }
+        },
+        {
+          "seed": 403,
+          "instruction": "Place the washer in the tray.",
+          "initial_state": "28018876c65dbec7d1e5ba2f510f6c3414179e73e4c566c9a09e74b42360865d",
+          "guarded": {
+            "success": true,
+            "score": 94.8564470702293,
+            "steps": 303,
+            "action_sha256": "e2a0d56c896e48914618acc2824a5d1a423ad7c7391bfb19b089fa0f21ac27a4"
+          },
+          "combined": {
+            "success": true,
+            "score": 94.8564470702293,
+            "steps": 303,
+            "action_sha256": "e2a0d56c896e48914618acc2824a5d1a423ad7c7391bfb19b089fa0f21ac27a4"
+          }
+        },
+        {
+          "seed": 404,
+          "instruction": "Pick up the bolt and put it in the tray.",
+          "initial_state": "da8d0931a5b6d19aaab1a4558cad17487f06828f4b923812991d7f9ecec83e21",
+          "guarded": {
+            "success": false,
+            "score": 0.0,
+            "steps": 1200,
+            "action_sha256": "e1d7454b4f67e36b916a226cb18ac91f735a2712b2f420a8d8bb98402c0508e0"
+          },
+          "combined": {
+            "success": false,
+            "score": 0.0,
+            "steps": 1200,
+            "action_sha256": "4af168dc6cef185af2cfe73a74f3dbb61390d985dc0e9c0a08282b4a6c426e62"
+          }
+        },
+        {
+          "seed": 405,
+          "instruction": "Carry the washer over to the tray.",
+          "initial_state": "b70c41e8936d0b345df5a6fa3e4da71291bfae56b643127c60e2908831a38c81",
+          "guarded": {
+            "success": false,
+            "score": 3.9006765336278497,
+            "steps": 1200,
+            "action_sha256": "3e13442e6df9a188543ebf36e9831381f0164605b1747356da49b460d10ff48a"
+          },
+          "combined": {
+            "success": false,
+            "score": 3.9006765336278497,
+            "steps": 1200,
+            "action_sha256": "3e13442e6df9a188543ebf36e9831381f0164605b1747356da49b460d10ff48a"
+          }
+        },
+        {
+          "seed": 406,
+          "instruction": "Place the bolt in the tray.",
+          "initial_state": "6d9674a1b0a270063f5615da7c7d2adeaa5d7e74b4aaf77eecd6310ddaa0db17",
+          "guarded": {
+            "success": true,
+            "score": 100.49338590990435,
+            "steps": 205,
+            "action_sha256": "65de8dd38374813d7dd9e677a1b75a47d619664a72accb1bbada03dca1215f05"
+          },
+          "combined": {
+            "success": true,
+            "score": 95.58893689053568,
+            "steps": 288,
+            "action_sha256": "70af989cc4e8cfb6d367aa9d8c93bc2fbdcd44e2fa2d68f78e9ba8ff9d153de8"
+          }
+        },
+        {
+          "seed": 407,
+          "instruction": "Set the washer down in the tray.",
+          "initial_state": "a2c1ef4728520a8c55af4fe6745e1e524f536f07525087f7f63d9a03bcb91e05",
+          "guarded": {
+            "success": true,
+            "score": 94.80891177052295,
+            "steps": 304,
+            "action_sha256": "0bbe532b1fbb41daf8396da116ae962258417afeaab6bcb344dae001d8caecfd"
+          },
+          "combined": {
+            "success": true,
+            "score": 94.80891177052295,
+            "steps": 304,
+            "action_sha256": "0bbe532b1fbb41daf8396da116ae962258417afeaab6bcb344dae001d8caecfd"
+          }
+        },
+        {
+          "seed": 408,
+          "instruction": "Pick up the bolt and place it in the tray.",
+          "initial_state": "9588e5c1a2e3faed4499557ad60134095957cfbdb1fbbfacdb341fe6cd819cf3",
+          "guarded": {
+            "success": false,
+            "score": 0.0,
+            "steps": 1200,
+            "action_sha256": "86d8bbb8e77e8c738c1b4b34d597e52630192f222886cf450101420a0b6bfae0"
+          },
+          "combined": {
+            "success": false,
+            "score": 0.0,
+            "steps": 1200,
+            "action_sha256": "86d8bbb8e77e8c738c1b4b34d597e52630192f222886cf450101420a0b6bfae0"
+          }
+        },
+        {
+          "seed": 409,
+          "instruction": "Pick up the washer and put it in the tray.",
+          "initial_state": "0b20fa5a515b25e1e54d26f155322c7f2675ac130511a99f07946ebdce0f6dc7",
+          "guarded": {
+            "success": true,
+            "score": 94.48047920365278,
+            "steps": 311,
+            "action_sha256": "80b2e25a828f2f953b03498299d0edac342550118a87083428040864409463e6"
+          },
+          "combined": {
+            "success": true,
+            "score": 94.48047920365278,
+            "steps": 311,
+            "action_sha256": "80b2e25a828f2f953b03498299d0edac342550118a87083428040864409463e6"
+          }
+        },
+        {
+          "seed": 410,
+          "instruction": "Set the bolt down in the tray.",
+          "initial_state": "809edac5460912fd1dd44c567aeb0a77971d5a8feb08fea55e034c5ddf55f254",
+          "guarded": {
+            "success": true,
+            "score": 101.363616532278,
+            "steps": 193,
+            "action_sha256": "6708eaeffb4afeb2898d7636d63270accdf6cedfc15c98526016475be5deea3a"
+          },
+          "combined": {
+            "success": true,
+            "score": 102.13118852211838,
+            "steps": 183,
+            "action_sha256": "917f5595fd73039508eb999af7e6f9e4abaec2589bdd81e5e0b9e208ba9003c6"
+          }
+        },
+        {
+          "seed": 411,
+          "instruction": "Pick up the washer and put it in the tray.",
+          "initial_state": "518485c333d757494a82406728607ba96a80690d311372178c2eb3a020ff05a5",
+          "guarded": {
+            "success": false,
+            "score": 3.797840711505174,
+            "steps": 1200,
+            "action_sha256": "e27632e46207000663a127894aa401a5cdba5f5bc8899b2c0a102be8c00786e5"
+          },
+          "combined": {
+            "success": false,
+            "score": 3.797840711505174,
+            "steps": 1200,
+            "action_sha256": "e27632e46207000663a127894aa401a5cdba5f5bc8899b2c0a102be8c00786e5"
+          }
+        },
+        {
+          "seed": 412,
+          "instruction": "Pick up the bolt and place it in the tray.",
+          "initial_state": "d158618eb792f29b6c313bd63a41fa4617ccf220e3709b21f2885fe5b43ad028",
+          "guarded": {
+            "success": false,
+            "score": 1.9978316067017956,
+            "steps": 1200,
+            "action_sha256": "970af72423fcee79f5221838de8308390c915a19a25571b19e45afe519d42862"
+          },
+          "combined": {
+            "success": true,
+            "score": 98.77069649079823,
+            "steps": 231,
+            "action_sha256": "6f27f39291da049b624cd61cbe923147da9664d54ab1412e643455a7ecce2865"
+          }
+        },
+        {
+          "seed": 413,
+          "instruction": "Set the washer down in the tray.",
+          "initial_state": "dfde3374e73b393c412c35056b05c422624c911039af6d670fd6714962740fe0",
+          "guarded": {
+            "success": true,
+            "score": 95.38994131615864,
+            "steps": 292,
+            "action_sha256": "e89b29359b7f792a4cf9fdcd346aa1ad8aef5dbd5501e8b7bf96f801e1fa077a"
+          },
+          "combined": {
+            "success": true,
+            "score": 95.38994131615864,
+            "steps": 292,
+            "action_sha256": "e89b29359b7f792a4cf9fdcd346aa1ad8aef5dbd5501e8b7bf96f801e1fa077a"
+          }
+        },
+        {
+          "seed": 414,
+          "instruction": "Carry the bolt over to the tray.",
+          "initial_state": "bea2534e2e9d1ca8eaa1746d791a2c080dff865f364512fc5bf694915cdf4e7b",
+          "guarded": {
+            "success": false,
+            "score": 0.0,
+            "steps": 1200,
+            "action_sha256": "6bef53256a4daa0be223078941335cc0cf53747db662fbabba3bad2a2a4eee1a"
+          },
+          "combined": {
+            "success": false,
+            "score": 0.0,
+            "steps": 1200,
+            "action_sha256": "abad82b1fdc5ccc1f8f1d06a98d838444c430d66722024198b2e0e631e3831e4"
+          }
+        },
+        {
+          "seed": 415,
+          "instruction": "Drop the washer into the tray.",
+          "initial_state": "fd1b5354e87e637edccf2787d7bfe61dfd53773cd6f984da0af1517e8fe21e69",
+          "guarded": {
+            "success": true,
+            "score": 96.15076524446692,
+            "steps": 277,
+            "action_sha256": "3e02a52aae94ab020163296719e36224e48639ccfc927ad4208c050c8e7ea074"
+          },
+          "combined": {
+            "success": true,
+            "score": 96.15076524446692,
+            "steps": 277,
+            "action_sha256": "3e02a52aae94ab020163296719e36224e48639ccfc927ad4208c050c8e7ea074"
+          }
+        }
+      ]
+    }
+  },
+  "authored_confirmation": [
+    {
+      "task": "lab_nut_sort",
+      "seed": 46400,
+      "room": "office",
+      "combined_success": true,
+      "guarded_success": false,
+      "combined_score": 97.688167584278,
+      "guarded_score": 0.0,
+      "combined_action_hash": "fb450b8a7a7db5cc10f6ec9bb33d418f40cdbded7e56c09f69663a92c06a7083",
+      "initial_images": "713f710cf7f65b1c3f07e92ffeafadda6ca42619c2b8f172e1f65d6727d969b7",
+      "initial_state": "75702ad1454c0973ba1474d00d9509b4b2f253c3314972dff7242a0f632f99c1"
+    },
+    {
+      "task": "lab_nut_sort",
+      "seed": 46401,
+      "room": "workshop",
+      "combined_success": true,
+      "guarded_success": false,
+      "combined_score": 97.23194141302002,
+      "guarded_score": 0.0,
+      "combined_action_hash": "d64f90c5b02b8114a93c5e638236cb6d03b72780552dbd739a17da9804249eac",
+      "initial_images": "717adb50303ac1cc1a363d1792a8658a06471e1c651a1aed31a5eb2fb68ee57c",
+      "initial_state": "6d50da05d82d0d0d98e5c65d606e84cc72f9124a1be5d77d9ceebe5ec363185b"
+    },
+    {
+      "task": "lab_nut_sort",
+      "seed": 46402,
+      "room": "industrial_bay",
+      "combined_success": true,
+      "guarded_success": false,
+      "combined_score": 89.97499659470817,
+      "guarded_score": 0.0,
+      "combined_action_hash": "742dd4f60f657c70cb31b9f743768737d4ada4cbf9fed1d4cc402aec97caf923",
+      "initial_images": "493abce2c4956c340bf2cafc3c89ba755ae3cef74fa1ef4cde38474c67c8f77a",
+      "initial_state": "717a082b7235a603df15c58fe22c54981886710cb530fd1c9d3894ecfa57403e"
+    },
+    {
+      "task": "lab_nut_sort",
+      "seed": 46403,
+      "room": "real_cell",
+      "combined_success": true,
+      "guarded_success": false,
+      "combined_score": 97.688167584278,
+      "guarded_score": 0.0,
+      "combined_action_hash": "7356b98aa4135db143956b6f76ba9e928e6a4dbb821e8006606a63e7e34f3a73",
+      "initial_images": "f056006e4ef75f8ea6c3883422cdaa72cb6c4f3aaf3bdad923fe787675ddee8a",
+      "initial_state": "986e2d69f63bfc7ca994c695190ec195d5165d72d9dc0f4a6741a958f9f2b8a5"
+    },
+    {
+      "task": "lab_ordered_fixture",
+      "seed": 46500,
+      "room": "office",
+      "combined_success": true,
+      "guarded_success": false,
+      "combined_score": 77.22889703685831,
+      "guarded_score": 0.0,
+      "combined_action_hash": "88197c230205996275903422df736b9bda855657058554e1bf9765905fb5ad0d",
+      "initial_images": "b4711f3de54f7405e0559cd597b765d4160b51a0fa354ac982c1b22f136c8553",
+      "initial_state": "cbaaf40ea4a78ed3c53b81b222774b07e733e3d2d32c51809bad7a2722747a76"
+    },
+    {
+      "task": "lab_ordered_fixture",
+      "seed": 46501,
+      "room": "workshop",
+      "combined_success": false,
+      "guarded_success": false,
+      "combined_score": 8.95888584527112,
+      "guarded_score": 0.0,
+      "combined_action_hash": "b95bacfa52d3b1f4704e3049eb418dd5ab8ff6321cd63adf7b0faad9b377ce5f",
+      "initial_images": "44fdfc4630a7e2c8ee6ce254452f98ebace749314f6ffb1ccf669288399b8702",
+      "initial_state": "6f3be4b551c82ea4f01d62848a55a488538c1d152324c46894362a310447742c"
+    },
+    {
+      "task": "lab_ordered_fixture",
+      "seed": 46502,
+      "room": "industrial_bay",
+      "combined_success": true,
+      "guarded_success": false,
+      "combined_score": 76.95820782499926,
+      "guarded_score": 0.0,
+      "combined_action_hash": "881bdf717ff0620bbc8b62ffb86311e86d7f11d8e3ba8b3646c3c0f6e0d941f5",
+      "initial_images": "b3627f325770a27b90c629d795d95cac093ec470dedf0a1097a1a85f245005df",
+      "initial_state": "127b202a621fcc4b2391bac368f645d9d97f27da64c630f324104e18a65139d0"
+    },
+    {
+      "task": "lab_ordered_fixture",
+      "seed": 46503,
+      "room": "real_cell",
+      "combined_success": true,
+      "guarded_success": false,
+      "combined_score": 75.64321454997274,
+      "guarded_score": 0.0,
+      "combined_action_hash": "57379f8136b5c4be3fa37dc2b9bf31a503c79ab40ca7824f351d085ed443d094",
+      "initial_images": "278d4bb79f3015f21189a2bc47e7010ceb944deea5c715ed4366fe5a13e02df8",
+      "initial_state": "c997e2d6a99eb14aaac282aca95ea8cfb9355534ffaa41d14a13d2e225433f04"
+    }
+  ]
+}

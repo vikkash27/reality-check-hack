@@ -7,10 +7,9 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-import numpy as np
-
 try:
     import cv2
+    import numpy as np
 except ImportError:
     cv2=None
 
