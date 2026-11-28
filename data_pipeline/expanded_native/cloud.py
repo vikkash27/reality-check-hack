@@ -19,6 +19,7 @@ VOLUME = "reality-check-flux3-pilot"
 OWNER = "vikkash27"
 REPO = Path(__file__).resolve().parents[2]
 SOURCE_DIRS = ("configs", "data_pipeline", "training", "evaluation", "policy", "rc_sdk")
+FAMILIES = ("mixed", "nut", "assembly", "thin_washer", "leaning_bolt", "ordered")
 SMOKE = """
 import io, json
 import mujoco, numpy as np
@@ -203,11 +204,13 @@ def validate_plan(path):
     jobs = []
     for index, row in enumerate(rows):
         family, seeds = row["family"], row["seeds"]
-        if family not in ("mixed", "nut", "assembly") or not 1 <= len(seeds) <= 8:
-            raise ValueError("Expected mixed, nut or assembly with 1–8 seeds per shard")
+        if family not in FAMILIES or not 1 <= len(seeds) <= 8:
+            raise ValueError("Expected a registered native family with 1–8 seeds per shard")
         if any(type(seed) is not int or seed < 0 for seed in seeds):
             raise ValueError("Seeds must be non-negative integers")
-        keys = {(family, seed) for seed in seeds}
+        # Each seed identifies one physical-scene lease, including all retries
+        # and instruction forks. Cross-family reuse would fail release grouping.
+        keys = set(seeds)
         if len(keys) != len(seeds) or seen.intersection(keys):
             raise ValueError("Duplicate family/seed lease")
         seen.update(keys)

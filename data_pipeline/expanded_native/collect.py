@@ -33,6 +33,7 @@ WINDOW = 16
 MAX_STEPS = 1200
 MAX_DECOY_DRIFT = 0.004
 TEST_LIFT = 0.025
+FAMILIES = ("mixed", "nut", "assembly", "thin_washer", "leaning_bolt", "ordered")
 
 
 def wire_step(eng, env, requested):
@@ -104,6 +105,8 @@ def rollout(eng, env, seed, room, target, factory):
     result, retry_start = None, None
     test_height = float(start[target][2])
     pinch_steps, max_test_lift, max_edge_lift, last_phase = 0, 0.0, 0.0, ""
+    retention_checks, retention_bilateral, missing_contact = 0, 0, 0
+    release_witnessed = False
     rejection = None
     try:
         teacher = factory(env, eng.mujoco)
@@ -136,6 +139,12 @@ def rollout(eng, env, seed, room, target, factory):
                 rejection = str(exc)
                 break
             dq, gripper, phase = teacher.act(frame)
+        requires_release = getattr(teacher, "require_release_witness", False)
+        if requires_release and phase == "release" and phase != last_phase:
+            release_witnessed = len(witness.observe(env).get(target, ())) == 2
+            if not release_witnessed:
+                rejection = "missing_bilateral_contact_before_release"
+                break
         last_phase = phase
         states.append(measured(raw))
         row = np.r_[dq, gripper]
@@ -148,6 +157,15 @@ def rollout(eng, env, seed, room, target, factory):
         phase_names.append(phase)
         clamps.update(result.limits["speed_scaled"])
         bilateral = witness.observe(env)
+        if requires_release and phase in getattr(
+            teacher, "retained_grasp_phases", ("transfer", "align_release")
+        ):
+            retention_checks += 1
+            held = len(bilateral.get(target, ())) == 2
+            retention_bilateral += int(held)
+            missing_contact = 0 if held else missing_contact + 1
+            if missing_contact > 2:
+                rejection = "bilateral_grasp_lost_before_release"
         if len(bilateral.get(target, ())) == 2:
             pinch_steps += 1
             if phase == "edge_test_lift":
@@ -162,7 +180,7 @@ def rollout(eng, env, seed, room, target, factory):
             drift[name] = max(
                 prior, float(np.linalg.norm(env.part_pose(name)[0] - start[name]))
             )
-        if result.done:
+        if result.done or rejection:
             break
         if witness.exceeded():
             rejection = "substep_force_momentum_or_power_limit"
@@ -185,6 +203,8 @@ def rollout(eng, env, seed, room, target, factory):
             g["released"] and g["at_rest"] for g in goals
         ):
             rejection = "missing_bilateral_lift_or_released_rest"
+        elif getattr(teacher, "require_release_witness", False) and not release_witnessed:
+            rejection = "missing_explicit_release_witness"
     elif rejection is None:
         rejection = "native_episode_incomplete"
     meta = {
@@ -212,6 +232,9 @@ def rollout(eng, env, seed, room, target, factory):
         "verified_edge_test_lift_m": max_edge_lift,
         "max_distractor_displacement_m": drift,
         "retry_start": retry_start,
+        "retained_grasp_checks": retention_checks,
+        "retained_grasp_bilateral_steps": retention_bilateral,
+        "bilateral_contact_before_release": release_witnessed,
     }
     journal = {
         "requested": np.array(requested, dtype=np.float64).reshape(-1, 7),
@@ -331,29 +354,34 @@ def condition_pairs(episodes, journals):
     return pairs
 
 
-def collect_mixed(eng, output, seeds):
+def collect_mixed(eng, output, seeds, *, curriculum=mixed, prefix="mixed"):
     episodes, windows, contrasts = [], [], []
     (output / "episodes").mkdir()
     for seed in seeds:
-        parts, forks, room = mixed.plan(seed)
+        parts, forks, room = curriculum.plan(seed)
         branch_rows, journals = [], {}
         for fork in forks:
             target, seat, instruction, family = fork
-            group = f"expanded-native-mixed-{seed}"
+            group = f"expanded-native-{prefix}-{seed}"
             parent = f"{group}-{family}"
             folder = output / "episodes" / parent
             folder.mkdir()
             recovery_exercise = (
-                seed in mixed.RECOVERY_EXERCISES and family == "washer_tray"
+                seed in getattr(curriculum, "RECOVERY_EXERCISES", ())
+                and family == "washer_tray"
             )
-            factory = mixed.TEACHER[target]
+            factory = curriculum.TEACHER[target]
             if family == "bolt_tray_standing":
-                factory = mixed.StandingTrayTeacher
+                factory = curriculum.StandingTrayTeacher
+            if hasattr(curriculum, "factory_for"):
+                factory = curriculum.factory_for(fork, seed)
             if recovery_exercise:
                 factory = partial(factory, exercise_recovery=True)
-            with closing(mixed.environment(eng, seed, fork)) as env:
+            with closing(curriculum.environment(eng, seed, fork)) as env:
                 meta, journal = rollout(eng, env, seed, room, target, factory)
-            with closing(mixed.environment(eng, seed, fork)) as env:
+            if hasattr(curriculum, "audit"):
+                curriculum.audit(meta, journal)
+            with closing(curriculum.environment(eng, seed, fork)) as env:
                 calls, fingerprint = replay(eng, env, seed, room, meta, journal, folder)
             spec = next(p for p in parts if p["id"] == target)
             shape = meta["initial_parts"][target]["rot"]
@@ -486,6 +514,9 @@ def collect(args):
         Path(stock.__file__),
         Path(adapter.__file__),
     ]
+    # Adapters declare their helper modules so the recorded identity includes
+    # every teacher used by a staged trajectory, including imported primitives.
+    files.extend(Path(module.__file__) for module in getattr(adapter, "SOURCE_MODULES", ()))
     files.extend(
         ROOT / "data_pipeline" / "sim" / name
         for name in (
@@ -576,7 +607,7 @@ def collect(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--family", choices=("mixed", "nut", "assembly"), required=True)
+    parser.add_argument("--family", choices=FAMILIES, required=True)
     parser.add_argument("--seeds", type=int, nargs="+", required=True)
     for name in ("extern", "weights", "validation"):
         parser.add_argument("--" + name, type=Path)

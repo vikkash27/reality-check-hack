@@ -99,7 +99,16 @@ class GuidedBoreTeacher(BoreTeacher):
         self.release_height = -0.012
 
 
-def sequence_rollout(eng, env, seed, room):
+def sequence_rollout(
+    eng,
+    env,
+    seed,
+    room,
+    *,
+    ring_teacher=SequenceRingTeacher,
+    bolt_teacher=GuidedBoreTeacher,
+    record_geometry=False,
+):
     """Execute two checked pick-and-place primitives with native ordered scoring."""
     from data_pipeline.expanded_native.collect import Witness, measured, wire_step
 
@@ -116,15 +125,35 @@ def sequence_rollout(eng, env, seed, room):
     test_lift = {"washer": 0.0, "bolt": 0.0}
     pinch = Counter()
     stage = "washer"
-    teacher = SequenceRingTeacher(env, eng.mujoco)
+    teacher = ring_teacher(env, eng.mujoco)
     test_phase_seen = False
     first_placement = None
     first_hold = 0
     preservation = {"nut": 0.0, "bolt_before_handoff": 0.0, "washer_after_handoff": 0.0}
     rejection = None
     result = None
+    releases = {}
+    geometry = []
+    geometry_fields = ("washer_xyz", "bolt_tip_xyz", "bilateral", "native_goal_met")
+    handoff_step = None
     for step in range(1200):
         delta, grip, phase = teacher.act(step)
+        if record_geometry and phase == "release" and stage not in releases:
+            seat = env.seats[env.task.goals[0].seat]
+            point = (
+                env.part_pose("washer")[0]
+                if stage == "washer"
+                else env.bolt_points("bolt")["tip"]
+            )
+            releases[stage] = {
+                "step": step,
+                "bilateral_before_open": len(witness.observe(env).get(stage, ())) == 2,
+                "reference": "washer_centre" if stage == "washer" else "bolt_tip",
+                "height_above_fixture_m": float(point[2] - seat.top_z),
+                "lateral_distance_to_bore_m": float(
+                    np.linalg.norm(point[:2] - seat.xy)
+                ),
+            }
         states.append(measured(raw))
         row = np.r_[delta, grip]
         result, applied = wire_step(eng, env, row)
@@ -136,6 +165,15 @@ def sequence_rollout(eng, env, seed, room):
         phases.append(stage + "." + phase)
         clamps.update(result.limits["speed_scaled"])
         touching = witness.observe(env)
+        if record_geometry:
+            geometry.append(
+                (
+                    env.part_pose("washer")[0],
+                    env.bolt_points("bolt")["tip"],
+                    [len(touching.get(name, ())) == 2 for name in ("washer", "bolt")],
+                    [goal.met for goal in env.last_eval.goals],
+                )
+            )
         test_phase_seen = test_phase_seen or phase == "test_lift"
         if len(touching.get(stage, ())) == 2:
             pinch[stage] += 1
@@ -173,10 +211,11 @@ def sequence_rollout(eng, env, seed, room):
             if first_hold < 6:
                 rejection = "washer_failed_native_hold_before_bolt_handoff"
                 break
+            handoff_step = env.step_count
             first_placement = env.part_pose("washer")[0].copy()
             stage = "bolt"
             test_phase_seen = False
-            teacher = GuidedBoreTeacher(TeacherEnvironment(env, "bolt"), eng.mujoco)
+            teacher = bolt_teacher(TeacherEnvironment(env, "bolt"), eng.mujoco)
         elif stage == "bolt" and phase == "hold" and teacher.state.phase_step >= 60:
             rejection = "bolt_failed_native_hold"
             break
@@ -216,6 +255,11 @@ def sequence_rollout(eng, env, seed, room):
         "retry_start": None,
         "washer_hold_before_handoff": first_hold,
     }
+    if record_geometry:
+        meta["release_geometry"] = releases
+        meta["washer_to_bolt_handoff_step"] = handoff_step
+        meta["native_order_ok"] = env.last_eval.order_ok
+        meta["phase_steps"] = dict(Counter(phases))
     journal = {
         "requested": np.array(requested, dtype=np.float64).reshape(-1, 7),
         "action": np.array(actions, dtype=np.float64).reshape(-1, 7),
@@ -223,6 +267,17 @@ def sequence_rollout(eng, env, seed, room):
         "state_hash": np.array(hashes, dtype="U64"),
         "phase": np.array(phases, dtype="U32"),
     }
+    if record_geometry:
+        meta["geometry_log_alignment"] = "post_action"
+        meta["geometry_part_order"] = ["washer", "bolt"]
+        seat = env.seats[env.task.goals[0].seat]
+        meta["fixture_bore_xyz_m"] = [*seat.xy, seat.top_z]
+        journal.update(
+            {
+                field: np.array(values)
+                for field, values in zip(geometry_fields, zip(*geometry), strict=True)
+            }
+        )
     return meta, journal
 
 
@@ -378,6 +433,23 @@ def staged_trial(eng, task, seed, size, family):
 
 def collect_shard(args, output):
     """Export assembly attempts through the shared native safety and replay gates."""
+    cases = []
+    for seed in args.seeds:
+        if not SEED_START <= seed < SEED_STOP:
+            raise ValueError("Outside the assembly training reservation")
+        sequence = getattr(args, "assembly_sequence", False)
+        if sequence and seed not in range(21860516, 21860522):
+            raise ValueError(
+                "Ordered assembly pilot uses declared seeds 21860516 through 21860521"
+            )
+        family = "washer_then_bolt" if sequence else "washer_on_bolt"
+        for size in getattr(args, "assembly_sizes", (24,)):
+            cases.append((seed, size, family))
+    return collect_cases(output, cases)
+
+
+def collect_cases(output, cases, *, run_sequence=sequence_rollout):
+    """Execute declared training cases and replay their labels on a fresh native engine."""
     from contextlib import closing
 
     from data_pipeline.expanded_native.collect import replay, rollout
@@ -389,116 +461,103 @@ def collect_shard(args, output):
 
     episodes, windows = [], []
     (output / "episodes").mkdir()
-    for seed in args.seeds:
-        if not SEED_START <= seed < SEED_STOP:
-            raise ValueError("Outside the assembly training reservation")
-        sequence = getattr(args, "assembly_sequence", False)
-        if sequence and seed not in range(21860516, 21860522):
-            raise ValueError(
-                "Ordered assembly pilot uses declared seeds 21860516 through 21860521"
-            )
-        family = "washer_then_bolt" if sequence else "washer_on_bolt"
-        for size in getattr(args, "assembly_sizes", (24,)):
-            task = task_for(tt, size, family)
-            parent = f"expanded-native-{family}-{seed}-{size}"
-            group = f"expanded-native-assembly-{seed}"
-            folder = output / "episodes" / parent
-            folder.mkdir()
+    for seed, size, family in cases:
+        sequence = family == "washer_then_bolt"
+        task = task_for(tt, size, family)
+        parent = f"expanded-native-{family}-{seed}-{size}"
+        group = f"expanded-native-assembly-{seed}"
+        folder = output / "episodes" / parent
+        folder.mkdir()
 
-            def make_env(task=task):
-                env = eng.TabletopEnv(task)
-                env.render = False
-                env.configure_episode("three_view", 1200, None)
-                if not env.enforce_safety_stop:
-                    env.close()
-                    raise ValueError(
-                        "Assembly collector requires enforced native safety"
-                    )
-                return env
+        def make_env(task=task):
+            env = eng.TabletopEnv(task)
+            env.render = False
+            env.configure_episode("three_view", 1200, None)
+            if not env.enforce_safety_stop:
+                env.close()
+                raise ValueError("Assembly collector requires enforced native safety")
+            return env
 
-            with closing(make_env()) as env:
-                if sequence:
-                    meta, journal = sequence_rollout(eng, env, seed, "workshop")
-                else:
-                    meta, journal = rollout(
-                        eng, env, seed, "workshop", "washer", AssemblyRingTeacher
-                    )
-            trajectory = folder / "trajectory.npz"
-            np.savez_compressed(trajectory, **journal)
-            stock.write(folder / "attempt.json", meta)
-            with closing(make_env()) as env:
-                calls, fingerprint = replay(
-                    eng, env, seed, "workshop", meta, journal, folder
+        with closing(make_env()) as env:
+            if sequence:
+                meta, journal = run_sequence(eng, env, seed, "workshop")
+            else:
+                meta, journal = rollout(
+                    eng, env, seed, "workshop", "washer", AssemblyRingTeacher
                 )
-            provenance = {
-                "parent": parent,
-                "scene_group": group,
-                "seed": seed,
-                "room": "workshop",
-                "split": "train",
-                "catalog_split": "development",
-                "panel": "expanded_native_train",
-                "family": family,
-                "task": family,
-                "object_id": PAIRS[size][1],
-                "target": "washer",
-                "seat": PAIRS[size][2] if sequence else "standing_bolt",
-                "instruction": task.instruction,
-                "posture": "flat",
-                "planned_posture": "lying",
-                "variant": "reacquired" if meta["retry_start"] else "native",
+        trajectory = folder / "trajectory.npz"
+        np.savez_compressed(trajectory, **journal)
+        stock.write(folder / "attempt.json", meta)
+        with closing(make_env()) as env:
+            calls, fingerprint = replay(
+                eng, env, seed, "workshop", meta, journal, folder
+            )
+        provenance = {
+            "parent": parent,
+            "scene_group": group,
+            "seed": seed,
+            "room": "workshop",
+            "split": "train",
+            "catalog_split": "development",
+            "panel": "expanded_native_train",
+            "family": family,
+            "task": family,
+            "object_id": PAIRS[size][1],
+            "target": "washer",
+            "seat": PAIRS[size][2] if sequence else "standing_bolt",
+            "instruction": task.instruction,
+            "posture": "flat",
+            "planned_posture": "lying",
+            "variant": "reacquired" if meta["retry_start"] else "native",
+        }
+        entry = dict(
+            meta,
+            **{key: value for key, value in provenance.items() if key not in meta},
+            reset_views=fingerprint,
+            replayed=True,
+            trajectory=str(trajectory.relative_to(output)),
+            trajectory_sha256=sha256(trajectory),
+            physical={
+                "accepted": meta["accepted"],
+                "released": bool(
+                    meta["goals"] and all(goal["released"] for goal in meta["goals"])
+                ),
+            },
+            scene_parts=[
+                {"name": part.name, "id": part.part.part_id} for part in task.parts
+            ],
+            windows=len(calls),
+        )
+        if calls:
+            derived = {"family", "instruction", "panel", "source", "file", "sha256"}
+            case = {
+                key: value for key, value in provenance.items() if key not in derived
             }
-            entry = dict(
-                meta,
-                **{key: value for key, value in provenance.items() if key not in meta},
-                reset_views=fingerprint,
-                replayed=True,
-                trajectory=str(trajectory.relative_to(output)),
-                trajectory_sha256=sha256(trajectory),
-                physical={
-                    "accepted": meta["accepted"],
-                    "released": bool(
-                        meta["goals"]
-                        and all(goal["released"] for goal in meta["goals"])
-                    ),
-                },
-                scene_parts=[
-                    {"name": part.name, "id": part.part.part_id} for part in task.parts
-                ],
-                windows=len(calls),
+            rows = stock.windows(
+                case,
+                folder,
+                dict(meta, instruction=task.instruction, calls=calls),
+                journal,
             )
-            if calls:
-                derived = {"family", "instruction", "panel", "source", "file", "sha256"}
-                case = {
-                    key: value
-                    for key, value in provenance.items()
-                    if key not in derived
-                }
-                rows = stock.windows(
-                    case,
-                    folder,
-                    dict(meta, instruction=task.instruction, calls=calls),
-                    journal,
-                )
-                for row in rows:
-                    row["panel"] = provenance["panel"]
-                    original = folder / row["file"]
-                    row["file"] = f"{parent}-{row['frame']:04}.npz"
-                    original.rename(output / row["file"])
-                windows.extend(rows)
-            stock.write(folder / "episode.json", entry)
-            episodes.append(entry)
-            print(
-                seed,
-                family,
-                size,
-                meta["accepted"],
-                meta["rejection"],
-                meta["steps"],
-                len(calls),
-                meta["substep_peaks"],
-                flush=True,
-            )
+            for row in rows:
+                row["panel"] = provenance["panel"]
+                original = folder / row["file"]
+                row["file"] = f"{parent}-{row['frame']:04}.npz"
+                original.rename(output / row["file"])
+            windows.extend(rows)
+        stock.write(folder / "episode.json", entry)
+        episodes.append(entry)
+        print(
+            seed,
+            family,
+            size,
+            meta["accepted"],
+            meta["rejection"],
+            meta["steps"],
+            len(calls),
+            meta["substep_peaks"],
+            flush=True,
+        )
     return episodes, windows, []
 
 
