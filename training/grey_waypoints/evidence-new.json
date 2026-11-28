@@ -1,0 +1,3332 @@
+{
+  "task": "lab_nut_sort",
+  "bank": "new",
+  "weights_sha256": "aac03af4f5395ec4dc18a835a260c29a5aecbcaf65f9c363e6110c0cac19b744",
+  "engine": {
+    "engine_dir": "/Users/vikkash/.t3/projects/reality-check-hack/.local/contestant-pack/engine",
+    "bundle_published_from": "f864e36a1fd1d948222db176a43043a7e3b8db03",
+    "engine_image_id": "sha256:1d180a3cf031c755bc3b64f88d189ae85237a1baee856ac895958ffbbb96ae45",
+    "engine_uv_lock_sha256": "127c8fa9b70ff84d1aff4c0008c981c83edce80c09a38ee6774e608cbea01e2a",
+    "mujoco": "4.0.1",
+    "numpy": "2.4.6",
+    "python": "3.11.15",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "mujoco_gl": "cgl"
+  },
+  "opencv": "4.13.0",
+  "source_sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "benchmark.py": "2b5b413d5552039a4086cd35c1bfea54ecde1d5be1de14c86e6e57e5325ea3c4",
+    "policy.py": "269f79c31eb3203d3a189cbb36cf476d70e7ea83d4df3e95b7cf50a8b878e744"
+  },
+  "pairs": [
+    {
+      "seed": 47200,
+      "room": "office",
+      "goal_donor": [
+        47201,
+        "workshop"
+      ],
+      "waypoint": {
+        "seed": 47200,
+        "room": "office",
+        "instruction": "Put only the nut in the tray. Leave the washer on the table.",
+        "initial_state": "4bcdd344d45d88fe912fd031ea34b872a4b5823e4b5dd02cfa93f4cafae32110",
+        "initial_images": "d6d1c7f568e45404b3d83e4fd5aeda100ab3d36656403a14e9b3e00ccd272384",
+        "action_hash": "17a1cca9d3832d9b3b84f04d899869f6371beb1d74bebf6a39ee19e02653e9a2",
+        "calls": 83,
+        "in_process_act_s": 0.0608,
+        "steps": 329,
+        "success": true,
+        "score": 93.66874916760639,
+        "selected": [
+          {
+            "kind": "nut",
+            "seat": "tray",
+            "source_xy": [
+              0.78268,
+              -0.24209
+            ],
+            "target_xy": [
+              0.60204,
+              0.11198
+            ],
+            "pose": "lying",
+            "size": 30,
+            "nearest": "nut",
+            "source_error_mm": 4.36,
+            "seat_error_mm": 1.42
+          }
+        ],
+        "inventory": [
+          {
+            "kind": "nut",
+            "size": 30,
+            "xy": [
+              0.78308,
+              -0.24289
+            ],
+            "length_mm": 64.6,
+            "changed": 0.997,
+            "left_support": 0.646,
+            "error_px": 1.26
+          },
+          {
+            "kind": "bolt",
+            "size": 16,
+            "xy": [
+              0.47011,
+              -0.08755
+            ],
+            "length_mm": 54.6,
+            "changed": 0.0,
+            "left_support": 0.0,
+            "error_px": 3.13
+          },
+          {
+            "kind": "washer",
+            "size": 33,
+            "xy": [
+              0.65299,
+              -0.47505
+            ],
+            "length_mm": 66.5,
+            "changed": 0.0,
+            "left_support": 0.0,
+            "error_px": 1.25
+          }
+        ],
+        "reason": null,
+        "finished": [],
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            52,
+            "descend"
+          ],
+          [
+            72,
+            "close"
+          ],
+          [
+            92,
+            "lift"
+          ],
+          [
+            116,
+            "transfer"
+          ],
+          [
+            156,
+            "lower"
+          ],
+          [
+            316,
+            "unresolved"
+          ]
+        ],
+        "first_contact": {
+          "nut": 84
+        },
+        "max_contact_lift_mm": {
+          "nut": 132.0,
+          "washer": 0.0
+        },
+        "scorer_events": [
+          {
+            "step": 1,
+            "met": [],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              false
+            ]
+          },
+          {
+            "step": 175,
+            "met": [],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              true
+            ]
+          },
+          {
+            "step": 324,
+            "met": [
+              "nut"
+            ],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              true
+            ]
+          }
+        ],
+        "final": {
+          "goals": {
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        "failure": null
+      },
+      "classical": {
+        "seed": 47200,
+        "room": "office",
+        "instruction": "Put only the nut in the tray. Leave the washer on the table.",
+        "initial_state": "4bcdd344d45d88fe912fd031ea34b872a4b5823e4b5dd02cfa93f4cafae32110",
+        "initial_images": "d6d1c7f568e45404b3d83e4fd5aeda100ab3d36656403a14e9b3e00ccd272384",
+        "action_hash": "36f2e01280c16148699c46d6ebf67a0553ef90e67f23983e81ae9094c95880f7",
+        "calls": 32,
+        "in_process_act_s": 0.0826,
+        "steps": 249,
+        "success": true,
+        "score": 97.688167584278,
+        "selected": [
+          {
+            "kind": "nut",
+            "seat": "tray",
+            "source_xy": [
+              0.78268,
+              -0.24209
+            ],
+            "target_xy": [
+              0.60204,
+              0.11198
+            ],
+            "pose": "lying",
+            "size": 30,
+            "nearest": "nut",
+            "source_error_mm": 4.36,
+            "seat_error_mm": 1.42
+          }
+        ],
+        "inventory": [
+          {
+            "kind": "nut",
+            "size": 30,
+            "xy": [
+              0.78308,
+              -0.24289
+            ],
+            "length_mm": 64.6,
+            "changed": 0.997,
+            "left_support": 0.646,
+            "error_px": 1.26
+          },
+          {
+            "kind": "bolt",
+            "size": 16,
+            "xy": [
+              0.47011,
+              -0.08755
+            ],
+            "length_mm": 54.6,
+            "changed": 0.0,
+            "left_support": 0.0,
+            "error_px": 3.13
+          },
+          {
+            "kind": "washer",
+            "size": 33,
+            "xy": [
+              0.65299,
+              -0.47505
+            ],
+            "length_mm": 66.5,
+            "changed": 0.0,
+            "left_support": 0.0,
+            "error_px": 1.25
+          }
+        ],
+        "reason": null,
+        "finished": [],
+        "stages": [
+          [
+            0,
+            "nut_to_tray/observe"
+          ],
+          [
+            40,
+            "nut_to_tray/orient"
+          ],
+          [
+            72,
+            "nut_to_tray/descend"
+          ],
+          [
+            96,
+            "nut_to_tray/close"
+          ],
+          [
+            128,
+            "nut_to_tray/lift"
+          ],
+          [
+            160,
+            "nut_to_tray/transfer"
+          ],
+          [
+            208,
+            "nut_to_tray/lower"
+          ],
+          [
+            232,
+            "nut_to_tray/release"
+          ]
+        ],
+        "first_contact": {
+          "nut": 110
+        },
+        "max_contact_lift_mm": {
+          "nut": 158.3,
+          "washer": 0.0
+        },
+        "scorer_events": [
+          {
+            "step": 1,
+            "met": [],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              false
+            ]
+          },
+          {
+            "step": 242,
+            "met": [],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              true
+            ]
+          },
+          {
+            "step": 244,
+            "met": [
+              "nut"
+            ],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              true
+            ]
+          }
+        ],
+        "final": {
+          "goals": {
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        "failure": null
+      },
+      "swapped_goal": {
+        "seed": 47200,
+        "room": "office",
+        "instruction": "Put only the nut in the tray. Leave the washer on the table.",
+        "initial_state": "4bcdd344d45d88fe912fd031ea34b872a4b5823e4b5dd02cfa93f4cafae32110",
+        "initial_images": "d6d1c7f568e45404b3d83e4fd5aeda100ab3d36656403a14e9b3e00ccd272384",
+        "action_hash": "92279d8c2fd3b8cf077498e0e56106d6aae093948ea960da1aa1ae1ce57580de",
+        "calls": 300,
+        "in_process_act_s": 0.0462,
+        "steps": 1200,
+        "success": false,
+        "score": 0.0,
+        "selected": [
+          {
+            "kind": "nut",
+            "seat": "tray",
+            "source_xy": [
+              0.75567,
+              -0.28289
+            ],
+            "target_xy": [
+              0.5524,
+              0.1037
+            ],
+            "pose": "lying",
+            "size": 30,
+            "nearest": "nut",
+            "source_error_mm": 50.35,
+            "seat_error_mm": 49.49
+          }
+        ],
+        "inventory": [
+          {
+            "kind": "bolt",
+            "size": 16,
+            "xy": [
+              0.44108,
+              -0.13123
+            ],
+            "length_mm": 56.1,
+            "changed": 0.967,
+            "left_support": 0.0,
+            "error_px": 3.17
+          },
+          {
+            "kind": "washer",
+            "size": 33,
+            "xy": [
+              0.6165,
+              -0.52848
+            ],
+            "length_mm": 71.1,
+            "changed": 0.998,
+            "left_support": 0.136,
+            "error_px": 0.96
+          },
+          {
+            "kind": "nut",
+            "size": 30,
+            "xy": [
+              0.75598,
+              -0.28376
+            ],
+            "length_mm": 66.0,
+            "changed": 0.997,
+            "left_support": 0.283,
+            "error_px": 1.36
+          }
+        ],
+        "reason": null,
+        "finished": [],
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            52,
+            "descend"
+          ],
+          [
+            72,
+            "close"
+          ],
+          [
+            92,
+            "lift"
+          ],
+          [
+            116,
+            "transfer"
+          ],
+          [
+            164,
+            "lower"
+          ],
+          [
+            324,
+            "unresolved"
+          ]
+        ],
+        "first_contact": {
+          "nut": 78
+        },
+        "max_contact_lift_mm": {
+          "nut": 116.9,
+          "washer": 0.0
+        },
+        "scorer_events": [
+          {
+            "step": 1,
+            "met": [],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              false
+            ]
+          }
+        ],
+        "final": {
+          "goals": {
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.3566,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "failure": "released off target"
+      }
+    },
+    {
+      "seed": 47201,
+      "room": "workshop",
+      "goal_donor": [
+        47200,
+        "office"
+      ],
+      "waypoint": {
+        "seed": 47201,
+        "room": "workshop",
+        "instruction": "Pick up the nut and put it in the tray without moving the washer into it.",
+        "initial_state": "8139fea4cd18fe6187b433cb2573ff4dfad6b8d1ae355acdff746db50c3157bc",
+        "initial_images": "bbc56fc5f42e49197865b65cba5029d6550535a908f0f8ad966ca6e059a6e5de",
+        "action_hash": "f8d786728fe3dcb64ee92e23d93ae6ded4e5f1fa5787e230352984a36e529e43",
+        "calls": 300,
+        "in_process_act_s": 0.0258,
+        "steps": 1200,
+        "success": false,
+        "score": 0.0,
+        "selected": [],
+        "inventory": [
+          {
+            "kind": "bolt",
+            "size": 16,
+            "xy": [
+              0.78423,
+              -0.24551
+            ],
+            "length_mm": 53.7,
+            "changed": 1.0,
+            "left_support": 0.664,
+            "error_px": 1.9
+          },
+          {
+            "kind": "washer",
+            "size": 33,
+            "xy": [
+              0.62431,
+              -0.45633
+            ],
+            "length_mm": 66.7,
+            "changed": 0.0,
+            "left_support": 0.0,
+            "error_px": 1.2
+          }
+        ],
+        "reason": "unresolved nut",
+        "finished": [],
+        "stages": [
+          [
+            0,
+            "unresolved"
+          ]
+        ],
+        "first_contact": {},
+        "max_contact_lift_mm": {
+          "nut": 0.0,
+          "washer": 0.0
+        },
+        "scorer_events": [
+          {
+            "step": 1,
+            "met": [],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              false
+            ]
+          }
+        ],
+        "final": {
+          "goals": {
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.31918,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "failure": "unresolved nut"
+      },
+      "classical": {
+        "seed": 47201,
+        "room": "workshop",
+        "instruction": "Pick up the nut and put it in the tray without moving the washer into it.",
+        "initial_state": "8139fea4cd18fe6187b433cb2573ff4dfad6b8d1ae355acdff746db50c3157bc",
+        "initial_images": "bbc56fc5f42e49197865b65cba5029d6550535a908f0f8ad966ca6e059a6e5de",
+        "action_hash": "c6fa256ea7439229b8fbc1206cf5032f5395430070316686c308667a1c2ab6aa",
+        "calls": 75,
+        "in_process_act_s": 0.0151,
+        "steps": 1200,
+        "success": false,
+        "score": 0.0,
+        "selected": [],
+        "inventory": [
+          {
+            "kind": "bolt",
+            "size": 16,
+            "xy": [
+              0.78423,
+              -0.24551
+            ],
+            "length_mm": 53.7,
+            "changed": 1.0,
+            "left_support": 0.664,
+            "error_px": 1.9
+          },
+          {
+            "kind": "washer",
+            "size": 33,
+            "xy": [
+              0.62431,
+              -0.45633
+            ],
+            "length_mm": 66.7,
+            "changed": 0.0,
+            "left_support": 0.0,
+            "error_px": 1.2
+          }
+        ],
+        "reason": "unresolved nut",
+        "finished": [],
+        "stages": [
+          [
+            0,
+            "hold"
+          ]
+        ],
+        "first_contact": {},
+        "max_contact_lift_mm": {
+          "nut": 0.0,
+          "washer": 0.0
+        },
+        "scorer_events": [
+          {
+            "step": 1,
+            "met": [],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              false
+            ]
+          }
+        ],
+        "final": {
+          "goals": {
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.31918,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "failure": "unresolved nut"
+      },
+      "swapped_goal": {
+        "seed": 47201,
+        "room": "workshop",
+        "instruction": "Pick up the nut and put it in the tray without moving the washer into it.",
+        "initial_state": "8139fea4cd18fe6187b433cb2573ff4dfad6b8d1ae355acdff746db50c3157bc",
+        "initial_images": "bbc56fc5f42e49197865b65cba5029d6550535a908f0f8ad966ca6e059a6e5de",
+        "action_hash": "99f2ca0b61f177d2ebde87de88f378afafa3430696252b8bfb3a4a34fd4183d7",
+        "calls": 300,
+        "in_process_act_s": 0.0359,
+        "steps": 1200,
+        "success": false,
+        "score": 0.0,
+        "selected": [
+          {
+            "kind": "nut",
+            "seat": "tray",
+            "source_xy": [
+              0.67685,
+              -0.39842
+            ],
+            "target_xy": [
+              0.60204,
+              0.11198
+            ],
+            "pose": "on_edge",
+            "size": 30,
+            "nearest": "washer",
+            "source_error_mm": 77.91,
+            "seat_error_mm": 50.47
+          }
+        ],
+        "inventory": [
+          {
+            "kind": "nut",
+            "size": 30,
+            "xy": [
+              0.67628,
+              -0.39915
+            ],
+            "length_mm": 63.0,
+            "changed": 0.994,
+            "left_support": 0.205,
+            "error_px": 1.59
+          },
+          {
+            "kind": "bolt",
+            "size": 16,
+            "xy": [
+              0.81016,
+              -0.20653
+            ],
+            "length_mm": 53.5,
+            "changed": 1.0,
+            "left_support": 0.822,
+            "error_px": 2.64
+          }
+        ],
+        "reason": null,
+        "finished": [],
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            52,
+            "descend"
+          ],
+          [
+            72,
+            "close"
+          ],
+          [
+            92,
+            "lift"
+          ],
+          [
+            116,
+            "transfer"
+          ],
+          [
+            168,
+            "lower"
+          ],
+          [
+            188,
+            "release"
+          ],
+          [
+            200,
+            "finished"
+          ]
+        ],
+        "first_contact": {},
+        "max_contact_lift_mm": {
+          "nut": 0.0,
+          "washer": 0.0
+        },
+        "scorer_events": [
+          {
+            "step": 1,
+            "met": [],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              false
+            ]
+          }
+        ],
+        "final": {
+          "goals": {
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.31918,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "failure": "no nut contact"
+      }
+    },
+    {
+      "seed": 47202,
+      "room": "industrial_bay",
+      "goal_donor": [
+        47203,
+        "real_cell"
+      ],
+      "waypoint": {
+        "seed": 47202,
+        "room": "industrial_bay",
+        "instruction": "Put only the nut in the tray. Leave the washer on the table.",
+        "initial_state": "8adace00bb7013a43fc38d91e824381432dd300a9c745df4b081c2540554d8cb",
+        "initial_images": "42720c74d66918e28ff6bcc2f15e4342bfb35751da78e8f7bcbe36cdd7dbae99",
+        "action_hash": "52714983782a9da4670aebda2d120d659ceae91e00854dfc95a1a85a490ae3d5",
+        "calls": 82,
+        "in_process_act_s": 0.0394,
+        "steps": 325,
+        "success": true,
+        "score": 93.84522782580063,
+        "selected": [
+          {
+            "kind": "nut",
+            "seat": "tray",
+            "source_xy": [
+              0.81285,
+              -0.19538
+            ],
+            "target_xy": [
+              0.63005,
+              0.0926
+            ],
+            "pose": "lying",
+            "size": 30,
+            "nearest": "nut",
+            "source_error_mm": 4.16,
+            "seat_error_mm": 1.43
+          }
+        ],
+        "inventory": [
+          {
+            "kind": "nut",
+            "size": 30,
+            "xy": [
+              0.81323,
+              -0.19606
+            ],
+            "length_mm": 65.3,
+            "changed": 0.994,
+            "left_support": 0.649,
+            "error_px": 1.44
+          },
+          {
+            "kind": "washer",
+            "size": 33,
+            "xy": [
+              0.65153,
+              -0.46154
+            ],
+            "length_mm": 66.4,
+            "changed": 0.0,
+            "left_support": 0.0,
+            "error_px": 1.07
+          }
+        ],
+        "reason": null,
+        "finished": [],
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            52,
+            "descend"
+          ],
+          [
+            72,
+            "close"
+          ],
+          [
+            92,
+            "lift"
+          ],
+          [
+            116,
+            "transfer"
+          ],
+          [
+            152,
+            "lower"
+          ],
+          [
+            312,
+            "unresolved"
+          ]
+        ],
+        "first_contact": {
+          "nut": 85
+        },
+        "max_contact_lift_mm": {
+          "nut": 131.5,
+          "washer": 0.0
+        },
+        "scorer_events": [
+          {
+            "step": 1,
+            "met": [],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              false
+            ]
+          },
+          {
+            "step": 168,
+            "met": [],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              true
+            ]
+          },
+          {
+            "step": 320,
+            "met": [
+              "nut"
+            ],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              true
+            ]
+          }
+        ],
+        "final": {
+          "goals": {
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        "failure": null
+      },
+      "classical": {
+        "seed": 47202,
+        "room": "industrial_bay",
+        "instruction": "Put only the nut in the tray. Leave the washer on the table.",
+        "initial_state": "8adace00bb7013a43fc38d91e824381432dd300a9c745df4b081c2540554d8cb",
+        "initial_images": "42720c74d66918e28ff6bcc2f15e4342bfb35751da78e8f7bcbe36cdd7dbae99",
+        "action_hash": "2dcf83f8d2cad6ea88d4f12e17227fa74aebf1097b58a2c03ffe5acf766a8a1b",
+        "calls": 30,
+        "in_process_act_s": 0.0879,
+        "steps": 240,
+        "success": true,
+        "score": 98.21928094887363,
+        "selected": [
+          {
+            "kind": "nut",
+            "seat": "tray",
+            "source_xy": [
+              0.81285,
+              -0.19538
+            ],
+            "target_xy": [
+              0.63005,
+              0.0926
+            ],
+            "pose": "lying",
+            "size": 30,
+            "nearest": "nut",
+            "source_error_mm": 4.16,
+            "seat_error_mm": 1.43
+          }
+        ],
+        "inventory": [
+          {
+            "kind": "nut",
+            "size": 30,
+            "xy": [
+              0.81323,
+              -0.19606
+            ],
+            "length_mm": 65.3,
+            "changed": 0.994,
+            "left_support": 0.649,
+            "error_px": 1.44
+          },
+          {
+            "kind": "washer",
+            "size": 33,
+            "xy": [
+              0.65153,
+              -0.46154
+            ],
+            "length_mm": 66.4,
+            "changed": 0.0,
+            "left_support": 0.0,
+            "error_px": 1.07
+          }
+        ],
+        "reason": null,
+        "finished": [],
+        "stages": [
+          [
+            0,
+            "nut_to_tray/observe"
+          ],
+          [
+            48,
+            "nut_to_tray/orient"
+          ],
+          [
+            72,
+            "nut_to_tray/descend"
+          ],
+          [
+            96,
+            "nut_to_tray/close"
+          ],
+          [
+            128,
+            "nut_to_tray/lift"
+          ],
+          [
+            160,
+            "nut_to_tray/transfer"
+          ],
+          [
+            200,
+            "nut_to_tray/lower"
+          ],
+          [
+            224,
+            "nut_to_tray/release"
+          ]
+        ],
+        "first_contact": {
+          "nut": 110
+        },
+        "max_contact_lift_mm": {
+          "nut": 158.5,
+          "washer": 0.0
+        },
+        "scorer_events": [
+          {
+            "step": 1,
+            "met": [],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              false
+            ]
+          },
+          {
+            "step": 234,
+            "met": [],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              true
+            ]
+          },
+          {
+            "step": 235,
+            "met": [
+              "nut"
+            ],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              true
+            ]
+          }
+        ],
+        "final": {
+          "goals": {
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        "failure": null
+      },
+      "swapped_goal": {
+        "seed": 47202,
+        "room": "industrial_bay",
+        "instruction": "Put only the nut in the tray. Leave the washer on the table.",
+        "initial_state": "8adace00bb7013a43fc38d91e824381432dd300a9c745df4b081c2540554d8cb",
+        "initial_images": "42720c74d66918e28ff6bcc2f15e4342bfb35751da78e8f7bcbe36cdd7dbae99",
+        "action_hash": "00bbc8e251bb11676c7e71c123743f4eb2d1bec0a77d3ee28c1a3245d70ceaf8",
+        "calls": 44,
+        "in_process_act_s": 0.0329,
+        "steps": 175,
+        "success": true,
+        "score": 102.77607578663552,
+        "selected": [
+          {
+            "kind": "nut",
+            "seat": "tray",
+            "source_xy": [
+              0.81852,
+              -0.15387
+            ],
+            "target_xy": [
+              0.60867,
+              0.05543
+            ],
+            "pose": "lying",
+            "size": 30,
+            "nearest": "nut",
+            "source_error_mm": 39.11,
+            "seat_error_mm": 41.58
+          }
+        ],
+        "inventory": [
+          {
+            "kind": "bolt",
+            "size": 24,
+            "xy": [
+              0.73373,
+              0.01687
+            ],
+            "length_mm": 107.0,
+            "changed": 0.886,
+            "left_support": 0.555,
+            "error_px": 3.6
+          },
+          {
+            "kind": "washer",
+            "size": 33,
+            "xy": [
+              0.65895,
+              -0.41528
+            ],
+            "length_mm": 65.0,
+            "changed": 0.998,
+            "left_support": 0.248,
+            "error_px": 1.34
+          },
+          {
+            "kind": "nut",
+            "size": 30,
+            "xy": [
+              0.8189,
+              -0.15466
+            ],
+            "length_mm": 65.6,
+            "changed": 0.997,
+            "left_support": 0.848,
+            "error_px": 1.4
+          }
+        ],
+        "reason": null,
+        "finished": [],
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            52,
+            "descend"
+          ],
+          [
+            72,
+            "close"
+          ],
+          [
+            92,
+            "lift"
+          ],
+          [
+            116,
+            "transfer"
+          ],
+          [
+            152,
+            "lower"
+          ]
+        ],
+        "first_contact": {
+          "nut": 80
+        },
+        "max_contact_lift_mm": {
+          "nut": 131.2,
+          "washer": 0.0
+        },
+        "scorer_events": [
+          {
+            "step": 1,
+            "met": [],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              false
+            ]
+          },
+          {
+            "step": 169,
+            "met": [],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              true
+            ]
+          },
+          {
+            "step": 170,
+            "met": [
+              "nut"
+            ],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              true
+            ]
+          }
+        ],
+        "final": {
+          "goals": {
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        "failure": null
+      }
+    },
+    {
+      "seed": 47203,
+      "room": "real_cell",
+      "goal_donor": [
+        47202,
+        "industrial_bay"
+      ],
+      "waypoint": {
+        "seed": 47203,
+        "room": "real_cell",
+        "instruction": "Put only the nut in the tray. Leave the washer on the table.",
+        "initial_state": "7551f141b6595f618598ce3fd2bc5603f9175cbb69256d75e9efb1d1e4abb05c",
+        "initial_images": "d2324a75929c2a8248e601975bda6e7bce38a0624595b8c0398520d121d73961",
+        "action_hash": "69e2dcfd4ec133a05e6745e2cf9caf565023e0b41820813acbb80b51d0cfc131",
+        "calls": 47,
+        "in_process_act_s": 0.0301,
+        "steps": 188,
+        "success": true,
+        "score": 101.74229838818243,
+        "selected": [
+          {
+            "kind": "nut",
+            "seat": "tray",
+            "source_xy": [
+              0.80909,
+              -0.23071
+            ],
+            "target_xy": [
+              0.60867,
+              0.05543
+            ],
+            "pose": "lying",
+            "size": 30,
+            "nearest": "nut",
+            "source_error_mm": 2.13,
+            "seat_error_mm": 2.25
+          }
+        ],
+        "inventory": [
+          {
+            "kind": "nut",
+            "size": 30,
+            "xy": [
+              0.80942,
+              -0.23162
+            ],
+            "length_mm": 62.5,
+            "changed": 0.999,
+            "left_support": 0.357,
+            "error_px": 0.7
+          },
+          {
+            "kind": "washer",
+            "size": 33,
+            "xy": [
+              0.64573,
+              -0.5079
+            ],
+            "length_mm": 66.9,
+            "changed": 0.0,
+            "left_support": 0.0,
+            "error_px": 0.95
+          }
+        ],
+        "reason": null,
+        "finished": [],
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            52,
+            "descend"
+          ],
+          [
+            72,
+            "close"
+          ],
+          [
+            92,
+            "lift"
+          ],
+          [
+            116,
+            "transfer"
+          ],
+          [
+            156,
+            "lower"
+          ],
+          [
+            176,
+            "release"
+          ]
+        ],
+        "first_contact": {
+          "nut": 85
+        },
+        "max_contact_lift_mm": {
+          "nut": 135.0,
+          "washer": 0.0
+        },
+        "scorer_events": [
+          {
+            "step": 1,
+            "met": [],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              false
+            ]
+          },
+          {
+            "step": 172,
+            "met": [],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              true
+            ]
+          },
+          {
+            "step": 183,
+            "met": [
+              "nut"
+            ],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              true
+            ]
+          }
+        ],
+        "final": {
+          "goals": {
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        "failure": null
+      },
+      "classical": {
+        "seed": 47203,
+        "room": "real_cell",
+        "instruction": "Put only the nut in the tray. Leave the washer on the table.",
+        "initial_state": "7551f141b6595f618598ce3fd2bc5603f9175cbb69256d75e9efb1d1e4abb05c",
+        "initial_images": "d2324a75929c2a8248e601975bda6e7bce38a0624595b8c0398520d121d73961",
+        "action_hash": "d069a0809fd1ffb0bbe55f82c209224b27e84eecae8cc49cf549e24e30374077",
+        "calls": 33,
+        "in_process_act_s": 0.0843,
+        "steps": 257,
+        "success": true,
+        "score": 97.23194141302002,
+        "selected": [
+          {
+            "kind": "nut",
+            "seat": "tray",
+            "source_xy": [
+              0.80909,
+              -0.23071
+            ],
+            "target_xy": [
+              0.60867,
+              0.05543
+            ],
+            "pose": "lying",
+            "size": 30,
+            "nearest": "nut",
+            "source_error_mm": 2.13,
+            "seat_error_mm": 2.25
+          }
+        ],
+        "inventory": [
+          {
+            "kind": "nut",
+            "size": 30,
+            "xy": [
+              0.80942,
+              -0.23162
+            ],
+            "length_mm": 62.5,
+            "changed": 0.999,
+            "left_support": 0.357,
+            "error_px": 0.7
+          },
+          {
+            "kind": "washer",
+            "size": 33,
+            "xy": [
+              0.64573,
+              -0.5079
+            ],
+            "length_mm": 66.9,
+            "changed": 0.0,
+            "left_support": 0.0,
+            "error_px": 0.95
+          }
+        ],
+        "reason": null,
+        "finished": [],
+        "stages": [
+          [
+            0,
+            "nut_to_tray/observe"
+          ],
+          [
+            48,
+            "nut_to_tray/orient"
+          ],
+          [
+            80,
+            "nut_to_tray/descend"
+          ],
+          [
+            104,
+            "nut_to_tray/close"
+          ],
+          [
+            136,
+            "nut_to_tray/lift"
+          ],
+          [
+            168,
+            "nut_to_tray/transfer"
+          ],
+          [
+            216,
+            "nut_to_tray/lower"
+          ],
+          [
+            240,
+            "nut_to_tray/release"
+          ]
+        ],
+        "first_contact": {
+          "nut": 118
+        },
+        "max_contact_lift_mm": {
+          "nut": 158.8,
+          "washer": 0.0
+        },
+        "scorer_events": [
+          {
+            "step": 1,
+            "met": [],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              false
+            ]
+          },
+          {
+            "step": 250,
+            "met": [],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              true
+            ]
+          },
+          {
+            "step": 252,
+            "met": [
+              "nut"
+            ],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              true
+            ]
+          }
+        ],
+        "final": {
+          "goals": {
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        "failure": null
+      },
+      "swapped_goal": {
+        "seed": 47203,
+        "room": "real_cell",
+        "instruction": "Put only the nut in the tray. Leave the washer on the table.",
+        "initial_state": "7551f141b6595f618598ce3fd2bc5603f9175cbb69256d75e9efb1d1e4abb05c",
+        "initial_images": "d2324a75929c2a8248e601975bda6e7bce38a0624595b8c0398520d121d73961",
+        "action_hash": "6b98758bb39b9cff3698e1759926205b41dfe0516a17cee56e0ced545859f00f",
+        "calls": 48,
+        "in_process_act_s": 0.0317,
+        "steps": 192,
+        "success": true,
+        "score": 101.43856189774725,
+        "selected": [
+          {
+            "kind": "nut",
+            "seat": "tray",
+            "source_xy": [
+              0.80337,
+              -0.27193
+            ],
+            "target_xy": [
+              0.63005,
+              0.0926
+            ],
+            "pose": "lying",
+            "size": 30,
+            "nearest": "nut",
+            "source_error_mm": 43.74,
+            "seat_error_mm": 45.1
+          }
+        ],
+        "inventory": [
+          {
+            "kind": "washer",
+            "size": 33,
+            "xy": [
+              0.63719,
+              -0.55693
+            ],
+            "length_mm": 68.9,
+            "changed": 1.0,
+            "left_support": 0.133,
+            "error_px": 0.77
+          },
+          {
+            "kind": "nut",
+            "size": 30,
+            "xy": [
+              0.8037,
+              -0.27282
+            ],
+            "length_mm": 61.8,
+            "changed": 0.997,
+            "left_support": 0.57,
+            "error_px": 0.71
+          }
+        ],
+        "reason": null,
+        "finished": [],
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            52,
+            "descend"
+          ],
+          [
+            80,
+            "close"
+          ],
+          [
+            100,
+            "lift"
+          ],
+          [
+            124,
+            "transfer"
+          ],
+          [
+            164,
+            "lower"
+          ],
+          [
+            180,
+            "release"
+          ]
+        ],
+        "first_contact": {
+          "nut": 67
+        },
+        "max_contact_lift_mm": {
+          "nut": 130.8,
+          "washer": 0.0
+        },
+        "scorer_events": [
+          {
+            "step": 1,
+            "met": [],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              false
+            ]
+          },
+          {
+            "step": 179,
+            "met": [],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              true
+            ]
+          },
+          {
+            "step": 187,
+            "met": [
+              "nut"
+            ],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              true
+            ]
+          }
+        ],
+        "final": {
+          "goals": {
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.01511,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        "failure": null
+      }
+    },
+    {
+      "seed": 47210,
+      "room": "office",
+      "goal_donor": [
+        47211,
+        "workshop"
+      ],
+      "waypoint": {
+        "seed": 47210,
+        "room": "office",
+        "instruction": "Put only the nut in the tray. Leave the washer on the table.",
+        "initial_state": "695a392e6088905324239d2d983e21b9321bb2fa120f2ff641bfaf7afd5cb70c",
+        "initial_images": "9f337f583d58cc5f993e2aa7d9892410314cfb5df7bc256ec7cfd876cc7413ab",
+        "action_hash": "78af81d606ab0e3d7a3be76d060783e5adf07b53e0ffa319e35c0cf3398dfb65",
+        "calls": 84,
+        "in_process_act_s": 0.0383,
+        "steps": 333,
+        "success": true,
+        "score": 93.49440323424619,
+        "selected": [
+          {
+            "kind": "nut",
+            "seat": "tray",
+            "source_xy": [
+              0.8298,
+              -0.23818
+            ],
+            "target_xy": [
+              0.59912,
+              0.1099
+            ],
+            "pose": "lying",
+            "size": 30,
+            "nearest": "nut",
+            "source_error_mm": 7.16,
+            "seat_error_mm": 2.16
+          }
+        ],
+        "inventory": [
+          {
+            "kind": "nut",
+            "size": 30,
+            "xy": [
+              0.83018,
+              -0.23898
+            ],
+            "length_mm": 69.7,
+            "changed": 0.993,
+            "left_support": 0.455,
+            "error_px": 2.47
+          },
+          {
+            "kind": "bolt",
+            "size": 16,
+            "xy": [
+              0.47654,
+              -0.08768
+            ],
+            "length_mm": 54.2,
+            "changed": 0.015,
+            "left_support": 0.0,
+            "error_px": 2.99
+          },
+          {
+            "kind": "washer",
+            "size": 33,
+            "xy": [
+              0.60573,
+              -0.50858
+            ],
+            "length_mm": 66.0,
+            "changed": 0.0,
+            "left_support": 0.0,
+            "error_px": 1.08
+          }
+        ],
+        "reason": null,
+        "finished": [],
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            52,
+            "descend"
+          ],
+          [
+            72,
+            "close"
+          ],
+          [
+            92,
+            "lift"
+          ],
+          [
+            116,
+            "transfer"
+          ],
+          [
+            160,
+            "lower"
+          ],
+          [
+            320,
+            "unresolved"
+          ]
+        ],
+        "first_contact": {
+          "nut": 83
+        },
+        "max_contact_lift_mm": {
+          "nut": 132.1,
+          "washer": 0.0
+        },
+        "scorer_events": [
+          {
+            "step": 1,
+            "met": [],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              false
+            ]
+          },
+          {
+            "step": 179,
+            "met": [],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              true
+            ]
+          },
+          {
+            "step": 328,
+            "met": [
+              "nut"
+            ],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              true
+            ]
+          }
+        ],
+        "final": {
+          "goals": {
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        "failure": null
+      },
+      "classical": {
+        "seed": 47210,
+        "room": "office",
+        "instruction": "Put only the nut in the tray. Leave the washer on the table.",
+        "initial_state": "695a392e6088905324239d2d983e21b9321bb2fa120f2ff641bfaf7afd5cb70c",
+        "initial_images": "9f337f583d58cc5f993e2aa7d9892410314cfb5df7bc256ec7cfd876cc7413ab",
+        "action_hash": "dc8203b39b5b92dbbaafc1e47ed3ffa993e09b3ba0cfe4df563ec94c7d8f350d",
+        "calls": 33,
+        "in_process_act_s": 0.0886,
+        "steps": 257,
+        "success": true,
+        "score": 97.23194141302002,
+        "selected": [
+          {
+            "kind": "nut",
+            "seat": "tray",
+            "source_xy": [
+              0.8298,
+              -0.23818
+            ],
+            "target_xy": [
+              0.59912,
+              0.1099
+            ],
+            "pose": "lying",
+            "size": 30,
+            "nearest": "nut",
+            "source_error_mm": 7.16,
+            "seat_error_mm": 2.16
+          }
+        ],
+        "inventory": [
+          {
+            "kind": "nut",
+            "size": 30,
+            "xy": [
+              0.83018,
+              -0.23898
+            ],
+            "length_mm": 69.7,
+            "changed": 0.993,
+            "left_support": 0.455,
+            "error_px": 2.47
+          },
+          {
+            "kind": "bolt",
+            "size": 16,
+            "xy": [
+              0.47654,
+              -0.08768
+            ],
+            "length_mm": 54.2,
+            "changed": 0.015,
+            "left_support": 0.0,
+            "error_px": 2.99
+          },
+          {
+            "kind": "washer",
+            "size": 33,
+            "xy": [
+              0.60573,
+              -0.50858
+            ],
+            "length_mm": 66.0,
+            "changed": 0.0,
+            "left_support": 0.0,
+            "error_px": 1.08
+          }
+        ],
+        "reason": null,
+        "finished": [],
+        "stages": [
+          [
+            0,
+            "nut_to_tray/observe"
+          ],
+          [
+            48,
+            "nut_to_tray/orient"
+          ],
+          [
+            80,
+            "nut_to_tray/descend"
+          ],
+          [
+            104,
+            "nut_to_tray/close"
+          ],
+          [
+            136,
+            "nut_to_tray/lift"
+          ],
+          [
+            168,
+            "nut_to_tray/transfer"
+          ],
+          [
+            216,
+            "nut_to_tray/lower"
+          ],
+          [
+            240,
+            "nut_to_tray/release"
+          ]
+        ],
+        "first_contact": {
+          "nut": 118
+        },
+        "max_contact_lift_mm": {
+          "nut": 160.0,
+          "washer": 0.0
+        },
+        "scorer_events": [
+          {
+            "step": 1,
+            "met": [],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              false
+            ]
+          },
+          {
+            "step": 250,
+            "met": [],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              true
+            ]
+          },
+          {
+            "step": 252,
+            "met": [
+              "nut"
+            ],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              true
+            ]
+          }
+        ],
+        "final": {
+          "goals": {
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        "failure": null
+      },
+      "swapped_goal": {
+        "seed": 47210,
+        "room": "office",
+        "instruction": "Put only the nut in the tray. Leave the washer on the table.",
+        "initial_state": "695a392e6088905324239d2d983e21b9321bb2fa120f2ff641bfaf7afd5cb70c",
+        "initial_images": "9f337f583d58cc5f993e2aa7d9892410314cfb5df7bc256ec7cfd876cc7413ab",
+        "action_hash": "0983228f1246e9cf3154355fefac031c2a1dd5b90bea3c150c5103a0d0c271e0",
+        "calls": 45,
+        "in_process_act_s": 0.0702,
+        "steps": 180,
+        "success": true,
+        "score": 102.36965594166206,
+        "selected": [
+          {
+            "kind": "nut",
+            "seat": "tray",
+            "source_xy": [
+              0.82717,
+              -0.20671
+            ],
+            "target_xy": [
+              0.60231,
+              0.10183
+            ],
+            "pose": "lying",
+            "size": 30,
+            "nearest": "nut",
+            "source_error_mm": 26.72,
+            "seat_error_mm": 7.17
+          }
+        ],
+        "inventory": [
+          {
+            "kind": "washer",
+            "size": 33,
+            "xy": [
+              0.60404,
+              -0.46892
+            ],
+            "length_mm": 61.1,
+            "changed": 0.994,
+            "left_support": 0.137,
+            "error_px": 1.48
+          },
+          {
+            "kind": "nut",
+            "size": 30,
+            "xy": [
+              0.82755,
+              -0.20752
+            ],
+            "length_mm": 69.2,
+            "changed": 0.988,
+            "left_support": 0.393,
+            "error_px": 2.38
+          },
+          {
+            "kind": "bolt",
+            "size": 16,
+            "xy": [
+              0.47731,
+              -0.0505
+            ],
+            "length_mm": 53.7,
+            "changed": 0.091,
+            "left_support": 0.0,
+            "error_px": 3.03
+          }
+        ],
+        "reason": null,
+        "finished": [],
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            52,
+            "descend"
+          ],
+          [
+            72,
+            "close"
+          ],
+          [
+            92,
+            "lift"
+          ],
+          [
+            116,
+            "transfer"
+          ],
+          [
+            156,
+            "lower"
+          ]
+        ],
+        "first_contact": {
+          "nut": 83
+        },
+        "max_contact_lift_mm": {
+          "nut": 132.8,
+          "washer": 0.0
+        },
+        "scorer_events": [
+          {
+            "step": 1,
+            "met": [],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              false
+            ]
+          },
+          {
+            "step": 173,
+            "met": [],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              true
+            ]
+          },
+          {
+            "step": 175,
+            "met": [
+              "nut"
+            ],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              true
+            ]
+          }
+        ],
+        "final": {
+          "goals": {
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        "failure": null
+      }
+    },
+    {
+      "seed": 47211,
+      "room": "workshop",
+      "goal_donor": [
+        47210,
+        "office"
+      ],
+      "waypoint": {
+        "seed": 47211,
+        "room": "workshop",
+        "instruction": "Pick up the nut and put it in the tray without moving the washer into it.",
+        "initial_state": "aa0c76bb426031f41d9d7161fbef166ef50b896359007d0d456d54356621f935",
+        "initial_images": "fbf1dcf25b65c6b2e7d1c9c4a385579d25f67396def9e04a41740e59a2c71518",
+        "action_hash": "3636b5a27abbadb1f2bc19a50d5456da3fb65466191f755d6bf515f4fe25af26",
+        "calls": 300,
+        "in_process_act_s": 0.0348,
+        "steps": 1200,
+        "success": false,
+        "score": 0.0,
+        "selected": [
+          {
+            "kind": "nut",
+            "seat": "tray",
+            "source_xy": [
+              0.83427,
+              -0.18642
+            ],
+            "target_xy": [
+              0.60231,
+              0.10183
+            ],
+            "pose": "on_edge",
+            "size": 30,
+            "nearest": "nut",
+            "source_error_mm": 1.93,
+            "seat_error_mm": 1.94
+          }
+        ],
+        "inventory": [
+          {
+            "kind": "nut",
+            "size": 30,
+            "xy": [
+              0.83403,
+              -0.18661
+            ],
+            "length_mm": 57.3,
+            "changed": 0.99,
+            "left_support": 0.779,
+            "error_px": 0.88
+          },
+          {
+            "kind": "washer",
+            "size": 33,
+            "xy": [
+              0.66745,
+              -0.46492
+            ],
+            "length_mm": 65.8,
+            "changed": 0.0,
+            "left_support": 0.0,
+            "error_px": 1.11
+          }
+        ],
+        "reason": null,
+        "finished": [],
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            52,
+            "descend"
+          ],
+          [
+            72,
+            "close"
+          ],
+          [
+            92,
+            "lift"
+          ],
+          [
+            116,
+            "transfer"
+          ],
+          [
+            156,
+            "lower"
+          ],
+          [
+            176,
+            "release"
+          ],
+          [
+            188,
+            "finished"
+          ]
+        ],
+        "first_contact": {
+          "nut": 83
+        },
+        "max_contact_lift_mm": {
+          "nut": 129.8,
+          "washer": 0.0
+        },
+        "scorer_events": [
+          {
+            "step": 1,
+            "met": [],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              false
+            ]
+          }
+        ],
+        "final": {
+          "goals": {
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.34628,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "failure": "released off target"
+      },
+      "classical": {
+        "seed": 47211,
+        "room": "workshop",
+        "instruction": "Pick up the nut and put it in the tray without moving the washer into it.",
+        "initial_state": "aa0c76bb426031f41d9d7161fbef166ef50b896359007d0d456d54356621f935",
+        "initial_images": "fbf1dcf25b65c6b2e7d1c9c4a385579d25f67396def9e04a41740e59a2c71518",
+        "action_hash": "74456cbbecd2a11986052c26edfbc565e23c62a5e87dcef5983ac1d7c35d3e26",
+        "calls": 53,
+        "in_process_act_s": 0.1358,
+        "steps": 417,
+        "success": true,
+        "score": 90.24915117051216,
+        "selected": [
+          {
+            "kind": "nut",
+            "seat": "tray",
+            "source_xy": [
+              0.83427,
+              -0.18642
+            ],
+            "target_xy": [
+              0.60231,
+              0.10183
+            ],
+            "pose": "on_edge",
+            "size": 30,
+            "nearest": "nut",
+            "source_error_mm": 1.93,
+            "seat_error_mm": 1.94
+          }
+        ],
+        "inventory": [
+          {
+            "kind": "nut",
+            "size": 30,
+            "xy": [
+              0.83403,
+              -0.18661
+            ],
+            "length_mm": 57.3,
+            "changed": 0.99,
+            "left_support": 0.779,
+            "error_px": 0.88
+          },
+          {
+            "kind": "washer",
+            "size": 33,
+            "xy": [
+              0.66745,
+              -0.46492
+            ],
+            "length_mm": 65.8,
+            "changed": 0.0,
+            "left_support": 0.0,
+            "error_px": 1.11
+          }
+        ],
+        "reason": null,
+        "finished": [],
+        "stages": [
+          [
+            0,
+            "nut_to_tray/observe"
+          ],
+          [
+            48,
+            "nut_to_tray/push_approach"
+          ],
+          [
+            104,
+            "nut_to_tray/push_down"
+          ],
+          [
+            128,
+            "nut_to_tray/push_across"
+          ],
+          [
+            152,
+            "nut_to_tray/push_up"
+          ],
+          [
+            184,
+            "nut_to_tray/reobserve"
+          ],
+          [
+            208,
+            "nut_to_tray/orient"
+          ],
+          [
+            232,
+            "nut_to_tray/descend"
+          ],
+          [
+            256,
+            "nut_to_tray/close"
+          ],
+          [
+            288,
+            "nut_to_tray/lift"
+          ],
+          [
+            320,
+            "nut_to_tray/transfer"
+          ],
+          [
+            376,
+            "nut_to_tray/lower"
+          ],
+          [
+            400,
+            "nut_to_tray/release"
+          ]
+        ],
+        "first_contact": {
+          "nut": 142
+        },
+        "max_contact_lift_mm": {
+          "nut": 148.3,
+          "washer": 0.0
+        },
+        "scorer_events": [
+          {
+            "step": 1,
+            "met": [],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              false
+            ]
+          },
+          {
+            "step": 410,
+            "met": [],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              true
+            ]
+          },
+          {
+            "step": 412,
+            "met": [
+              "nut"
+            ],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              true
+            ]
+          }
+        ],
+        "final": {
+          "goals": {
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        "failure": null
+      },
+      "swapped_goal": {
+        "seed": 47211,
+        "room": "workshop",
+        "instruction": "Pick up the nut and put it in the tray without moving the washer into it.",
+        "initial_state": "aa0c76bb426031f41d9d7161fbef166ef50b896359007d0d456d54356621f935",
+        "initial_images": "fbf1dcf25b65c6b2e7d1c9c4a385579d25f67396def9e04a41740e59a2c71518",
+        "action_hash": "80ab2eda8a6e78e68ee4481c2558f525c08348013d49b79d8143fefe1ed31225",
+        "calls": 300,
+        "in_process_act_s": 0.0361,
+        "steps": 1200,
+        "success": false,
+        "score": 0.0,
+        "selected": [
+          {
+            "kind": "nut",
+            "seat": "tray",
+            "source_xy": [
+              0.83673,
+              -0.21753
+            ],
+            "target_xy": [
+              0.59912,
+              0.1099
+            ],
+            "pose": "on_edge",
+            "size": 30,
+            "nearest": "nut",
+            "source_error_mm": 31.47,
+            "seat_error_mm": 9.84
+          }
+        ],
+        "inventory": [
+          {
+            "kind": "bolt",
+            "size": 24,
+            "xy": [
+              0.69898,
+              -0.05033
+            ],
+            "length_mm": 108.3,
+            "changed": 0.846,
+            "left_support": 0.918,
+            "error_px": 3.42
+          },
+          {
+            "kind": "washer",
+            "size": 33,
+            "xy": [
+              0.67023,
+              -0.50315
+            ],
+            "length_mm": 67.3,
+            "changed": 0.99,
+            "left_support": 0.16,
+            "error_px": 1.0
+          },
+          {
+            "kind": "nut",
+            "size": 30,
+            "xy": [
+              0.83652,
+              -0.21769
+            ],
+            "length_mm": 57.9,
+            "changed": 0.991,
+            "left_support": 0.53,
+            "error_px": 1.02
+          }
+        ],
+        "reason": null,
+        "finished": [],
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            52,
+            "descend"
+          ],
+          [
+            72,
+            "close"
+          ],
+          [
+            92,
+            "lift"
+          ],
+          [
+            112,
+            "transfer"
+          ],
+          [
+            156,
+            "lower"
+          ],
+          [
+            176,
+            "release"
+          ],
+          [
+            188,
+            "finished"
+          ]
+        ],
+        "first_contact": {
+          "nut": 78
+        },
+        "max_contact_lift_mm": {
+          "nut": 1.8,
+          "washer": 0.0
+        },
+        "scorer_events": [
+          {
+            "step": 1,
+            "met": [],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              false
+            ]
+          }
+        ],
+        "final": {
+          "goals": {
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.29683,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "failure": "contact without lift"
+      }
+    },
+    {
+      "seed": 47212,
+      "room": "industrial_bay",
+      "goal_donor": [
+        47213,
+        "real_cell"
+      ],
+      "waypoint": {
+        "seed": 47212,
+        "room": "industrial_bay",
+        "instruction": "Pick up the nut and put it in the tray without moving the washer into it.",
+        "initial_state": "ef0ce355a269585ee86a37d7001cdb95e9c2dd9627dae744d699db69bad5aeb3",
+        "initial_images": "9df8174e6c7f1ea67d0a0eb59ce72aa51d22fc71de213e76c1f83f87b9095646",
+        "action_hash": "db74ee6388ebbd62bbb939388a0f1afd4ba46feb7235884fcd168c4e4079a9fe",
+        "calls": 84,
+        "in_process_act_s": 0.0487,
+        "steps": 333,
+        "success": true,
+        "score": 93.49440323424619,
+        "selected": [
+          {
+            "kind": "nut",
+            "seat": "tray",
+            "source_xy": [
+              0.81786,
+              -0.17571
+            ],
+            "target_xy": [
+              0.56115,
+              0.10088
+            ],
+            "pose": "lying",
+            "size": 30,
+            "nearest": "nut",
+            "source_error_mm": 4.04,
+            "seat_error_mm": 1.66
+          }
+        ],
+        "inventory": [
+          {
+            "kind": "nut",
+            "size": 30,
+            "xy": [
+              0.81848,
+              -0.17594
+            ],
+            "length_mm": 65.1,
+            "changed": 0.996,
+            "left_support": 0.769,
+            "error_px": 0.62
+          },
+          {
+            "kind": "washer",
+            "size": 33,
+            "xy": [
+              0.66646,
+              -0.48793
+            ],
+            "length_mm": 66.4,
+            "changed": 0.0,
+            "left_support": 0.0,
+            "error_px": 1.22
+          }
+        ],
+        "reason": null,
+        "finished": [],
+        "stages": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            52,
+            "descend"
+          ],
+          [
+            72,
+            "close"
+          ],
+          [
+            92,
+            "lift"
+          ],
+          [
+            116,
+            "transfer"
+          ],
+          [
+            160,
+            "lower"
+          ],
+          [
+            320,
+            "unresolved"
+          ]
+        ],
+        "first_contact": {
+          "nut": 85
+        },
+        "max_contact_lift_mm": {
+          "nut": 134.1,
+          "washer": 0.0
+        },
+        "scorer_events": [
+          {
+            "step": 1,
+            "met": [],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              false
+            ]
+          },
+          {
+            "step": 179,
+            "met": [],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              true
+            ]
+          },
+          {
+            "step": 328,
+            "met": [
+              "nut"
+            ],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              true
+            ]
+          }
+        ],
+        "final": {
+          "goals": {
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        "failure": null
+      },
+      "classical": {
+        "seed": 47212,
+        "room": "industrial_bay",
+        "instruction": "Pick up the nut and put it in the tray without moving the washer into it.",
+        "initial_state": "ef0ce355a269585ee86a37d7001cdb95e9c2dd9627dae744d699db69bad5aeb3",
+        "initial_images": "9df8174e6c7f1ea67d0a0eb59ce72aa51d22fc71de213e76c1f83f87b9095646",
+        "action_hash": "5a70f0398b768d9e78cec9d09ca46daa4ab5d0a8b86688e0550294ad845ab4c9",
+        "calls": 33,
+        "in_process_act_s": 0.1086,
+        "steps": 257,
+        "success": true,
+        "score": 97.23194141302002,
+        "selected": [
+          {
+            "kind": "nut",
+            "seat": "tray",
+            "source_xy": [
+              0.81786,
+              -0.17571
+            ],
+            "target_xy": [
+              0.56115,
+              0.10088
+            ],
+            "pose": "lying",
+            "size": 30,
+            "nearest": "nut",
+            "source_error_mm": 4.04,
+            "seat_error_mm": 1.66
+          }
+        ],
+        "inventory": [
+          {
+            "kind": "nut",
+            "size": 30,
+            "xy": [
+              0.81848,
+              -0.17594
+            ],
+            "length_mm": 65.1,
+            "changed": 0.996,
+            "left_support": 0.769,
+            "error_px": 0.62
+          },
+          {
+            "kind": "washer",
+            "size": 33,
+            "xy": [
+              0.66646,
+              -0.48793
+            ],
+            "length_mm": 66.4,
+            "changed": 0.0,
+            "left_support": 0.0,
+            "error_px": 1.22
+          }
+        ],
+        "reason": null,
+        "finished": [],
+        "stages": [
+          [
+            0,
+            "nut_to_tray/observe"
+          ],
+          [
+            48,
+            "nut_to_tray/orient"
+          ],
+          [
+            72,
+            "nut_to_tray/descend"
+          ],
+          [
+            96,
+            "nut_to_tray/close"
+          ],
+          [
+            128,
+            "nut_to_tray/lift"
+          ],
+          [
+            160,
+            "nut_to_tray/transfer"
+          ],
+          [
+            216,
+            "nut_to_tray/lower"
+          ],
+          [
+            240,
+            "nut_to_tray/release"
+          ]
+        ],
+        "first_contact": {
+          "nut": 111
+        },
+        "max_contact_lift_mm": {
+          "nut": 158.9,
+          "washer": 0.0
+        },
+        "scorer_events": [
+          {
+            "step": 1,
+            "met": [],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              false
+            ]
+          },
+          {
+            "step": 250,
+            "met": [],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              true
+            ]
+          },
+          {
+            "step": 252,
+            "met": [
+              "nut"
+            ],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              true
+            ]
+          }
+        ],
+        "final": {
+          "goals": {
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        "failure": null
+      },
+      "swapped_goal": {
+        "seed": 47212,
+        "room": "industrial_bay",
+        "instruction": "Pick up the nut and put it in the tray without moving the washer into it.",
+        "initial_state": "ef0ce355a269585ee86a37d7001cdb95e9c2dd9627dae744d699db69bad5aeb3",
+        "initial_images": "9df8174e6c7f1ea67d0a0eb59ce72aa51d22fc71de213e76c1f83f87b9095646",
+        "action_hash": "f8d786728fe3dcb64ee92e23d93ae6ded4e5f1fa5787e230352984a36e529e43",
+        "calls": 300,
+        "in_process_act_s": 0.0341,
+        "steps": 1200,
+        "success": false,
+        "score": 0.0,
+        "selected": [],
+        "inventory": [
+          {
+            "kind": "nut",
+            "size": 30,
+            "xy": [
+              0.79744,
+              -0.18092
+            ],
+            "length_mm": 66.6,
+            "changed": 0.995,
+            "left_support": 0.618,
+            "error_px": 1.02
+          },
+          {
+            "kind": "nut",
+            "size": 30,
+            "xy": [
+              0.65702,
+              -0.48952
+            ],
+            "length_mm": 59.5,
+            "changed": 0.998,
+            "left_support": 0.176,
+            "error_px": 2.4
+          }
+        ],
+        "reason": "unresolved nut",
+        "finished": [],
+        "stages": [
+          [
+            0,
+            "unresolved"
+          ]
+        ],
+        "first_contact": {},
+        "max_contact_lift_mm": {
+          "nut": 0.0,
+          "washer": 0.0
+        },
+        "scorer_events": [
+          {
+            "step": 1,
+            "met": [],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              false
+            ]
+          }
+        ],
+        "final": {
+          "goals": {
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.26589,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "failure": "unresolved nut"
+      }
+    },
+    {
+      "seed": 47213,
+      "room": "real_cell",
+      "goal_donor": [
+        47212,
+        "industrial_bay"
+      ],
+      "waypoint": {
+        "seed": 47213,
+        "room": "real_cell",
+        "instruction": "Pick up the nut and put it in the tray without moving the washer into it.",
+        "initial_state": "a10dfbb9a1c00dcc3920adc6a046f92f33c9ef239e31d93c8fa4f36cec5abff7",
+        "initial_images": "f34ad7a8b3025ed544a02ce94e734ae1e2471d323a5966caa71fe3b89b316cac",
+        "action_hash": "f8d786728fe3dcb64ee92e23d93ae6ded4e5f1fa5787e230352984a36e529e43",
+        "calls": 300,
+        "in_process_act_s": 0.0317,
+        "steps": 1200,
+        "success": false,
+        "score": 0.0,
+        "selected": [],
+        "inventory": [
+          {
+            "kind": "bolt",
+            "size": 16,
+            "xy": [
+              0.46437,
+              -0.08658
+            ],
+            "length_mm": 62.6,
+            "changed": 0.0,
+            "left_support": 0.0,
+            "error_px": 2.33
+          },
+          {
+            "kind": "washer",
+            "size": 33,
+            "xy": [
+              0.67324,
+              -0.51527
+            ],
+            "length_mm": 66.6,
+            "changed": 0.0,
+            "left_support": 0.01,
+            "error_px": 1.03
+          }
+        ],
+        "reason": "unresolved nut",
+        "finished": [],
+        "stages": [
+          [
+            0,
+            "unresolved"
+          ]
+        ],
+        "first_contact": {},
+        "max_contact_lift_mm": {
+          "nut": 0.0,
+          "washer": 0.0
+        },
+        "scorer_events": [
+          {
+            "step": 1,
+            "met": [],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              false
+            ]
+          }
+        ],
+        "final": {
+          "goals": {
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.25696,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "failure": "unresolved nut"
+      },
+      "classical": {
+        "seed": 47213,
+        "room": "real_cell",
+        "instruction": "Pick up the nut and put it in the tray without moving the washer into it.",
+        "initial_state": "a10dfbb9a1c00dcc3920adc6a046f92f33c9ef239e31d93c8fa4f36cec5abff7",
+        "initial_images": "f34ad7a8b3025ed544a02ce94e734ae1e2471d323a5966caa71fe3b89b316cac",
+        "action_hash": "c6fa256ea7439229b8fbc1206cf5032f5395430070316686c308667a1c2ab6aa",
+        "calls": 75,
+        "in_process_act_s": 0.0207,
+        "steps": 1200,
+        "success": false,
+        "score": 0.0,
+        "selected": [],
+        "inventory": [
+          {
+            "kind": "bolt",
+            "size": 16,
+            "xy": [
+              0.46437,
+              -0.08658
+            ],
+            "length_mm": 62.6,
+            "changed": 0.0,
+            "left_support": 0.0,
+            "error_px": 2.33
+          },
+          {
+            "kind": "washer",
+            "size": 33,
+            "xy": [
+              0.67324,
+              -0.51527
+            ],
+            "length_mm": 66.6,
+            "changed": 0.0,
+            "left_support": 0.01,
+            "error_px": 1.03
+          }
+        ],
+        "reason": "unresolved nut",
+        "finished": [],
+        "stages": [
+          [
+            0,
+            "hold"
+          ]
+        ],
+        "first_contact": {},
+        "max_contact_lift_mm": {
+          "nut": 0.0,
+          "washer": 0.0
+        },
+        "scorer_events": [
+          {
+            "step": 1,
+            "met": [],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              false
+            ]
+          }
+        ],
+        "final": {
+          "goals": {
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.25696,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "failure": "unresolved nut"
+      },
+      "swapped_goal": {
+        "seed": 47213,
+        "room": "real_cell",
+        "instruction": "Pick up the nut and put it in the tray without moving the washer into it.",
+        "initial_state": "a10dfbb9a1c00dcc3920adc6a046f92f33c9ef239e31d93c8fa4f36cec5abff7",
+        "initial_images": "f34ad7a8b3025ed544a02ce94e734ae1e2471d323a5966caa71fe3b89b316cac",
+        "action_hash": "f8d786728fe3dcb64ee92e23d93ae6ded4e5f1fa5787e230352984a36e529e43",
+        "calls": 300,
+        "in_process_act_s": 0.0341,
+        "steps": 1200,
+        "success": false,
+        "score": 0.0,
+        "selected": [],
+        "inventory": [
+          {
+            "kind": "nut",
+            "size": 30,
+            "xy": [
+              0.81311,
+              -0.19861
+            ],
+            "length_mm": 77.0,
+            "changed": 0.989,
+            "left_support": 0.326,
+            "error_px": 3.78
+          },
+          {
+            "kind": "nut",
+            "size": 30,
+            "xy": [
+              0.71415,
+              -0.49136
+            ],
+            "length_mm": 58.5,
+            "changed": 0.996,
+            "left_support": 0.165,
+            "error_px": 2.47
+          },
+          {
+            "kind": "bolt",
+            "size": 16,
+            "xy": [
+              0.49682,
+              -0.0787
+            ],
+            "length_mm": 60.5,
+            "changed": 0.013,
+            "left_support": 0.0,
+            "error_px": 2.54
+          },
+          {
+            "kind": "washer",
+            "size": 33,
+            "xy": [
+              0.68996,
+              -0.50364
+            ],
+            "length_mm": 65.3,
+            "changed": 0.822,
+            "left_support": 0.204,
+            "error_px": 1.25
+          }
+        ],
+        "reason": "unresolved nut",
+        "finished": [],
+        "stages": [
+          [
+            0,
+            "unresolved"
+          ]
+        ],
+        "first_contact": {},
+        "max_contact_lift_mm": {
+          "nut": 0.0,
+          "washer": 0.0
+        },
+        "scorer_events": [
+          {
+            "step": 1,
+            "met": [],
+            "violations": [],
+            "wrong_seats": [
+              null
+            ],
+            "poses_ok": [
+              false
+            ]
+          }
+        ],
+        "final": {
+          "goals": {
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.25696,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "failure": "unresolved nut"
+      }
+    }
+  ],
+  "wall_s": 125.14,
+  "counts": {
+    "waypoint": 5,
+    "classical": 6,
+    "swapped_goal": 3
+  }
+}
