@@ -25,7 +25,7 @@ The two learned arms completed the additional *seen* bolt parent 861400 in 190 s
 
 ## Artifact and verification
 
-One network-isolated RTX PRO 6000 sandbox ran on the current-pack v13 amd64 base. The official self-test loaded the actual snapshot in 35.4 s and produced a valid six-row action in 17.183 s on its cold first call. It finished with **10 passed, 0 skipped, ALL PASS**. With the trunk warmed, the longest cumulative in-process policy time on the three FLUX-31 cases was 1.23 s, excluding HTTP transport and simulator stepping. Peak allocated CUDA memory was 25.93 GB. The native base load took 42.53 s in the fit process, and feature extraction took 47.08 s including validation goal swaps. See [self-test log](evidence/stdout.txt) and [launch pins](evidence/launch.json).
+One network-isolated RTX PRO 6000 sandbox ran on the current-pack v13 amd64 base. The official self-test loaded the actual snapshot in 35.4 s and produced a valid six-row action in 17.183 s on its cold first call. It finished with **10 passed, 0 skipped, ALL PASS**. With the trunk warmed, the longest cumulative in-process policy time on the three FLUX-31 cases was 1.23 s, excluding HTTP transport and simulator stepping. Peak allocated CUDA memory was 25.93 GB. The native base load took 42.53 s in the fit process, and feature extraction took 47.08 s including validation goal swaps. See [self-test log](evidence/stdout.log) and [launch pins](evidence/launch.json).
 
 The sandbox waited 1,426.01 s for allocation, then occupied one GPU for 197.89 s including fitting, physics and verification. Modal metered 196.00 GPU seconds, 784.00 CPU-core seconds and 12,543.99 GiB-seconds of memory. Applying the existing workspace rate snapshot yields approximately $0.28. Billing was not independently verified. See [resource meter](evidence/usage.json).
 
@@ -40,6 +40,8 @@ The model consumes the current and goal wrist, left and right views, instruction
 The target is the average of the next six *applied* commanded-target increments. The output replaces at most six rows at an eligible decision before step 24. The script retains its gripper command for every row, tracks the changed commanded target and takes over the arm after the early approach. Grasp timing, release and placement come from the script. The physical worker sends only schema-v3 participant observations to FLUX and logs simulator state separately for evaluation.
 
 ## Reproduce
+
+Recompute the screening decision from the committed evidence on CPU with `python3 -m training.grey_kit_adapter.summarize training/grey_kit_adapter/evidence`.
 
 Use a new panel and output directory for a new experiment. The launch command allocates one paid sandbox. It is included for reproduction. The completed experiment's immutable private artifacts and evidence are recorded below.
 
