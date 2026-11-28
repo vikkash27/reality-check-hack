@@ -5,7 +5,6 @@ import hashlib
 import json
 from pathlib import Path
 
-from PIL import Image, ImageDraw
 
 ROLES = ("wrist", "left", "right")
 # Inclusive candidate intervals anchored to archived policy diagnostics. Humans may move them.
@@ -35,6 +34,7 @@ def intervals(packets, episode_steps):
 
 def pack(seed, raw, destination):
     import av
+    from PIL import Image, ImageDraw
 
     root = raw / str(seed)
     record = json.loads((root / "capture.json").read_text())
