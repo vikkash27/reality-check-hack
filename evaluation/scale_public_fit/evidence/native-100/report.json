@@ -1,0 +1,450 @@
+{
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "cold_load_seconds": 45.512312668,
+  "metrics": {
+    "stationary": {
+      "all": {
+        "dynamic": {
+          "joint_mae_rad": 0.005963791767867241,
+          "gripper_mae": 0.2389533712218205,
+          "joint_over_limit_fraction": 0.0,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 6,
+          "action_rows": 90
+        },
+        "all_steps": {
+          "joint_mae_rad": 0.005588683166574658,
+          "gripper_mae": 0.2389533712218205,
+          "joint_over_limit_fraction": 0.0,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 6,
+          "action_rows": 96
+        },
+        "stationary": {
+          "joint_mae_rad": 2.220446049250313e-16,
+          "gripper_mae": 0.0032154321670532227,
+          "joint_over_limit_fraction": 0.0,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 1,
+          "action_rows": 6
+        },
+        "balanced": {
+          "joint_mae_rad": 0.0029818958839337314,
+          "gripper_mae": 0.12108440169443686,
+          "joint_over_limit_fraction": 0.0,
+          "grip_out_of_range_fraction": 0.0
+        }
+      },
+      "legacy/scale-public/bolt": {
+        "dynamic": {
+          "joint_mae_rad": 0.008307973631801246,
+          "gripper_mae": 0.12933990359306335,
+          "joint_over_limit_fraction": 0.0,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 2,
+          "action_rows": 32
+        },
+        "all_steps": {
+          "joint_mae_rad": 0.008307973631801246,
+          "gripper_mae": 0.12933990359306335,
+          "joint_over_limit_fraction": 0.0,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 2,
+          "action_rows": 32
+        }
+      },
+      "legacy/scale-public/washer": {
+        "dynamic": {
+          "joint_mae_rad": 0.00030907950476155577,
+          "gripper_mae": 0.48068501614034176,
+          "joint_over_limit_fraction": 0.0,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 2,
+          "action_rows": 32
+        },
+        "all_steps": {
+          "joint_mae_rad": 0.00030907950476155577,
+          "gripper_mae": 0.48068501614034176,
+          "joint_over_limit_fraction": 0.0,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 2,
+          "action_rows": 32
+        }
+      },
+      "legacy/scale-public/fixture": {
+        "dynamic": {
+          "joint_mae_rad": 0.009274322167038917,
+          "gripper_mae": 0.10683519393205643,
+          "joint_over_limit_fraction": 0.0,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 2,
+          "action_rows": 26
+        },
+        "stationary": {
+          "joint_mae_rad": 2.220446049250313e-16,
+          "gripper_mae": 0.0032154321670532227,
+          "joint_over_limit_fraction": 0.0,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 1,
+          "action_rows": 6
+        },
+        "all_steps": {
+          "joint_mae_rad": 0.008148996363161173,
+          "gripper_mae": 0.10683519393205643,
+          "joint_over_limit_fraction": 0.0,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 2,
+          "action_rows": 32
+        },
+        "balanced": {
+          "joint_mae_rad": 0.00463716108351957,
+          "gripper_mae": 0.055025313049554825,
+          "joint_over_limit_fraction": 0.0,
+          "grip_out_of_range_fraction": 0.0
+        }
+      }
+    },
+    "prefit": {
+      "all": {
+        "dynamic": {
+          "joint_mae_rad": 0.023766423994675278,
+          "gripper_mae": 0.5058178344741463,
+          "joint_over_limit_fraction": 0.048958333333333326,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 6,
+          "action_rows": 90
+        },
+        "all_steps": {
+          "joint_mae_rad": 0.023816595358463626,
+          "gripper_mae": 0.5055533756191531,
+          "joint_over_limit_fraction": 0.05208333333333332,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 6,
+          "action_rows": 96
+        },
+        "stationary": {
+          "joint_mae_rad": 0.024030492330590885,
+          "gripper_mae": 0.45557300249735516,
+          "joint_over_limit_fraction": 0.08333333333333333,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 1,
+          "action_rows": 6
+        },
+        "balanced": {
+          "joint_mae_rad": 0.02389845816263308,
+          "gripper_mae": 0.4806954184857507,
+          "joint_over_limit_fraction": 0.06614583333333332,
+          "grip_out_of_range_fraction": 0.0
+        }
+      },
+      "legacy/scale-public/bolt": {
+        "dynamic": {
+          "joint_mae_rad": 0.024976214481284842,
+          "gripper_mae": 0.5000000009313226,
+          "joint_over_limit_fraction": 0.05208333333333333,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 2,
+          "action_rows": 32
+        },
+        "all_steps": {
+          "joint_mae_rad": 0.024976214481284842,
+          "gripper_mae": 0.5000000009313226,
+          "joint_over_limit_fraction": 0.05208333333333333,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 2,
+          "action_rows": 32
+        }
+      },
+      "legacy/scale-public/washer": {
+        "dynamic": {
+          "joint_mae_rad": 0.02229110075859353,
+          "gripper_mae": 0.5166601249948144,
+          "joint_over_limit_fraction": 0.05208333333333333,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 2,
+          "action_rows": 32
+        },
+        "all_steps": {
+          "joint_mae_rad": 0.02229110075859353,
+          "gripper_mae": 0.5166601249948144,
+          "joint_over_limit_fraction": 0.05208333333333333,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 2,
+          "action_rows": 32
+        }
+      },
+      "legacy/scale-public/fixture": {
+        "dynamic": {
+          "joint_mae_rad": 0.024031956744147466,
+          "gripper_mae": 0.5007933774963022,
+          "joint_over_limit_fraction": 0.042708333333333334,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 2,
+          "action_rows": 26
+        },
+        "stationary": {
+          "joint_mae_rad": 0.024030492330590885,
+          "gripper_mae": 0.45557300249735516,
+          "joint_over_limit_fraction": 0.08333333333333333,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 1,
+          "action_rows": 6
+        },
+        "all_steps": {
+          "joint_mae_rad": 0.024182470835512504,
+          "gripper_mae": 0.5000000009313226,
+          "joint_over_limit_fraction": 0.05208333333333333,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 2,
+          "action_rows": 32
+        },
+        "balanced": {
+          "joint_mae_rad": 0.024031224537369174,
+          "gripper_mae": 0.47818318999682863,
+          "joint_over_limit_fraction": 0.06302083333333333,
+          "grip_out_of_range_fraction": 0.0
+        }
+      }
+    },
+    "legacy": {
+      "all": {
+        "dynamic": {
+          "joint_mae_rad": 0.02160887966747396,
+          "gripper_mae": 0.4414529234791795,
+          "joint_over_limit_fraction": 0.020138888888888887,
+          "grip_out_of_range_fraction": 0.03125,
+          "parents": 6,
+          "action_rows": 90
+        },
+        "all_steps": {
+          "joint_mae_rad": 0.021616756518293794,
+          "gripper_mae": 0.45476217412700254,
+          "joint_over_limit_fraction": 0.020833333333333332,
+          "grip_out_of_range_fraction": 0.03125,
+          "parents": 6,
+          "action_rows": 96
+        },
+        "stationary": {
+          "joint_mae_rad": 0.021065664167205494,
+          "gripper_mae": 0.7155013779799143,
+          "joint_over_limit_fraction": 0.027777777777777776,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 1,
+          "action_rows": 6
+        },
+        "balanced": {
+          "joint_mae_rad": 0.021337271917339726,
+          "gripper_mae": 0.578477150729547,
+          "joint_over_limit_fraction": 0.02395833333333333,
+          "grip_out_of_range_fraction": 0.015625
+        }
+      },
+      "legacy/scale-public/bolt": {
+        "dynamic": {
+          "joint_mae_rad": 0.022532464063260704,
+          "gripper_mae": 0.4873390207067132,
+          "joint_over_limit_fraction": 0.020833333333333332,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 2,
+          "action_rows": 32
+        },
+        "all_steps": {
+          "joint_mae_rad": 0.022532464063260704,
+          "gripper_mae": 0.4873390207067132,
+          "joint_over_limit_fraction": 0.020833333333333332,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 2,
+          "action_rows": 32
+        }
+      },
+      "legacy/scale-public/washer": {
+        "dynamic": {
+          "joint_mae_rad": 0.020066578610567376,
+          "gripper_mae": 0.398572800680995,
+          "joint_over_limit_fraction": 0.020833333333333332,
+          "grip_out_of_range_fraction": 0.0625,
+          "parents": 2,
+          "action_rows": 32
+        },
+        "all_steps": {
+          "joint_mae_rad": 0.020066578610567376,
+          "gripper_mae": 0.398572800680995,
+          "joint_over_limit_fraction": 0.020833333333333332,
+          "grip_out_of_range_fraction": 0.0625,
+          "parents": 2,
+          "action_rows": 32
+        }
+      },
+      "legacy/scale-public/fixture": {
+        "dynamic": {
+          "joint_mae_rad": 0.02222759632859379,
+          "gripper_mae": 0.43844694904983045,
+          "joint_over_limit_fraction": 0.01875,
+          "grip_out_of_range_fraction": 0.03125,
+          "parents": 2,
+          "action_rows": 26
+        },
+        "stationary": {
+          "joint_mae_rad": 0.021065664167205494,
+          "gripper_mae": 0.7155013779799143,
+          "joint_over_limit_fraction": 0.027777777777777776,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 1,
+          "action_rows": 6
+        },
+        "all_steps": {
+          "joint_mae_rad": 0.0222512268810533,
+          "gripper_mae": 0.4783747009932995,
+          "joint_over_limit_fraction": 0.020833333333333332,
+          "grip_out_of_range_fraction": 0.03125,
+          "parents": 2,
+          "action_rows": 32
+        },
+        "balanced": {
+          "joint_mae_rad": 0.021646630247899642,
+          "gripper_mae": 0.5769741635148724,
+          "joint_over_limit_fraction": 0.02326388888888889,
+          "grip_out_of_range_fraction": 0.015625
+        }
+      }
+    }
+  },
+  "fits": {
+    "legacy": {
+      "updates": 160,
+      "seconds": 17.446292870000008,
+      "windows_per_second": 9.171002756415376,
+      "first_20_mean_loss": 1.6801724195480348,
+      "last_20_mean_loss": 1.644885206222534,
+      "drawn_windows": 100,
+      "draws_by_parent": {
+        "bolt_to_tray:23731039": 1,
+        "bolt_to_tray:23681016": 1,
+        "bolt_to_tray:23681026": 2,
+        "bolt_and_nut_to_fixture:23781035": 1,
+        "bolt_to_tray:23731071": 2,
+        "bolt_to_tray:23731021": 3,
+        "bolt_and_nut_to_fixture:23781072": 1,
+        "bolt_to_tray:23731125": 3,
+        "bolt_and_nut_to_fixture:23781031": 3,
+        "bolt_to_tray:23731041": 2,
+        "bolt_and_nut_to_fixture:23781056": 1,
+        "bolt_to_tray:23681070": 3,
+        "bolt_to_tray:23681076": 2,
+        "bolt_and_nut_to_fixture:23781023": 1,
+        "bolt_to_tray:23681036": 2,
+        "bolt_to_tray:23731055": 2,
+        "bolt_to_tray:23681056": 1,
+        "bolt_and_nut_to_fixture:23781004": 1,
+        "bolt_to_tray:23681066": 1,
+        "bolt_to_tray:23681048": 2,
+        "bolt_to_tray:23681050": 1,
+        "bolt_and_nut_to_fixture:23781047": 2,
+        "bolt_to_tray:23731127": 2,
+        "bolt_and_nut_to_fixture:23781015": 1,
+        "bolt_and_nut_to_fixture:23781060": 3,
+        "bolt_to_tray:23681020": 1,
+        "bolt_and_nut_to_fixture:23781036": 2,
+        "bolt_and_nut_to_fixture:23781040": 1,
+        "bolt_to_tray:23731025": 1,
+        "bolt_to_tray:23681074": 1,
+        "bolt_to_tray:23731121": 2,
+        "bolt_to_tray:23731109": 2,
+        "bolt_and_nut_to_fixture:23781011": 1,
+        "bolt_to_tray:23731089": 1,
+        "bolt_to_tray:23681034": 1,
+        "bolt_and_nut_to_fixture:23781059": 1,
+        "bolt_and_nut_to_fixture:23781016": 1,
+        "bolt_to_tray:23681072": 3,
+        "bolt_and_nut_to_fixture:23781019": 2,
+        "bolt_and_nut_to_fixture:23781027": 3,
+        "bolt_to_tray:23681046": 2,
+        "bolt_to_tray:23681030": 1,
+        "bolt_to_tray:23731009": 1,
+        "bolt_to_tray:23681078": 1,
+        "bolt_to_tray:23731031": 1,
+        "bolt_to_tray:23731057": 2,
+        "bolt_to_tray:23681024": 1,
+        "bolt_and_nut_to_fixture:23781044": 2,
+        "bolt_to_tray:23681008": 1,
+        "bolt_to_tray:23681082": 1,
+        "bolt_to_tray:23731043": 2,
+        "bolt_to_tray:23731075": 5,
+        "bolt_to_tray:23681014": 1,
+        "bolt_to_tray:23731015": 1,
+        "bolt_to_tray:23731105": 1,
+        "bolt_to_tray:23681010": 1,
+        "bolt_to_tray:23681044": 2,
+        "bolt_and_nut_to_fixture:23781008": 2,
+        "bolt_to_tray:23731061": 1,
+        "bolt_to_tray:23731073": 2,
+        "bolt_to_tray:31100037": 3,
+        "bolt_to_tray:23681062": 1,
+        "bolt_and_nut_to_fixture:31200010": 1,
+        "bolt_and_nut_to_fixture:23781039": 2,
+        "bolt_to_tray:23681004": 1,
+        "bolt_to_tray:23731117": 1,
+        "bolt_to_tray:23731029": 1,
+        "bolt_and_nut_to_fixture:23781028": 2,
+        "bolt_and_nut_to_fixture:23781063": 2,
+        "bolt_and_nut_to_fixture:23781048": 1,
+        "bolt_to_tray:23731045": 1,
+        "bolt_to_tray:23681052": 2,
+        "bolt_to_tray:23681068": 1,
+        "bolt_and_nut_to_fixture:23781068": 1,
+        "bolt_to_tray:23731019": 2,
+        "bolt_to_tray:23681040": 2,
+        "bolt_and_nut_to_fixture:23781024": 1,
+        "bolt_to_tray:23681060": 1,
+        "bolt_to_tray:23731123": 2,
+        "bolt_to_tray:23681090": 1,
+        "bolt_to_tray:23681000": 2,
+        "bolt_to_tray:23731095": 1,
+        "bolt_to_tray:23681054": 1,
+        "bolt_to_tray:23731077": 3,
+        "bolt_to_tray:23731017": 1,
+        "bolt_and_nut_to_fixture:23781052": 2,
+        "bolt_to_tray:23731033": 2,
+        "bolt_and_nut_to_fixture:23781032": 2,
+        "bolt_to_tray:23731001": 1,
+        "bolt_and_nut_to_fixture:23781003": 3,
+        "bolt_and_nut_to_fixture:23781055": 2,
+        "bolt_to_tray:23681038": 2,
+        "bolt_and_nut_to_fixture:23781043": 1,
+        "bolt_to_tray:23681002": 1,
+        "bolt_and_nut_to_fixture:23781007": 1,
+        "bolt_to_tray:23681084": 1,
+        "bolt_and_nut_to_fixture:23781000": 3,
+        "bolt_to_tray:23731099": 1,
+        "bolt_and_nut_to_fixture:23781020": 1,
+        "bolt_to_tray:23731051": 2
+      },
+      "rows": 100,
+      "parents": 100,
+      "export": "26f36596984a5fd23817a352e6797a1dd02a89089772d90b3297bc8f9cff77de"
+    }
+  },
+  "sources_sha256": "0aaaca64b879670bf00def24db05e2caa9da167ac5030a3ef74217d706c9bec7",
+  "image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+  "training_serving_probe_max_abs": 0.0,
+  "cold_reload_seconds": 27.922077385999998,
+  "cold_reload_max_abs": 0.0,
+  "goal_swap_probe": {
+    "source": "23881002.npz",
+    "donor": "23881000.npz",
+    "max_abs_per_channel": [
+      0.0003662109375,
+      0.00019531697034835815,
+      0.00014648586511611938,
+      0.0004455558955669403,
+      0.0005859397351741791,
+      9.765848517417908e-05,
+      0.01171875
+    ]
+  },
+  "peak_cuda_allocated_bytes": 25975306752,
+  "elapsed_before_rollouts_s": 112.079393543,
+  "elapsed_seconds": 112.08399747
+}

@@ -1,0 +1,35 @@
+Loaded native FLUX
+Fitting legacy
+{"step": 1, "loss": 1.8522229194641113, "elapsed": 0.8399026560000067}
+{"step": 51, "loss": 1.704622974395752, "elapsed": 8.49220170800001}
+{"step": 101, "loss": 1.7340895819664002, "elapsed": 15.721324405000004}
+{"step": 151, "loss": 1.6079571747779846, "elapsed": 17.185438832000003}
+{"step": 160, "loss": 1.641190161705017, "elapsed": 17.44622621900001}
+DONE /flux/runs/scale-public-native-f8740b464080
+
+[1/4] manifest.json
+PASS manifest.json is valid (model link is supplied in the dashboard; weights not downloaded)
+
+[2/4] your entry point (training.transfer_fit_policy:TransferPolicy)
+PASS entry point resolved by rc_runtime.loader (path appended last, shadow checks, Policy resolved)
+PASS load() in 36.9 s, act() in 17524 ms on a step-0 observation: valid action_chunk (16 actions)
+
+[3/4] example servers in examples/
+PASS examples/server_fastapi: /healthz 200 {} (rc_runtime runs it as __main__)
+PASS examples/server_fastapi: /readyz ready after weights load, contract v0, schema_version 3
+PASS examples/server_fastapi: /act echoes episode_id/step (body + headers) and returns a valid joint_delta (1 action)
+PASS examples/server_stdlib: /healthz 200 {} (rc_runtime runs it as __main__)
+PASS examples/server_stdlib: /readyz ready after weights load, contract v0, schema_version 3
+PASS examples/server_stdlib: /act echoes episode_id/step (body + headers) and returns a valid joint_delta (1 action)
+
+[4/4] SDK server HTTP contract
+PASS /healthz 200 {} immediately (after 2 ms, pre-weights)
+PASS /readyz not-ready before load, contract v0, schema_version 3, capabilities
+PASS /readyz flips ready after load() completes
+PASS /act echoes episode_id/step verbatim (body + X-RC-* headers) + action
+PASS malformed /act (missing step) -> 400 with readable message
+PASS /act rejects schema v2 and incomplete goal views
+PASS a failed load() stays not-ready and exposes only a bounded error
+
+16 passed · 0 skipped · 0 notes
+ALL PASS
