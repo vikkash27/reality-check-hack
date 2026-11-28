@@ -1,0 +1,12 @@
+services:
+  engine:
+    entrypoint: ["python", "/team/playground_engine.py"]
+    command: ["--task-packs", "/team-tasks", "--host", "0.0.0.0", "--port", "8090"]
+    environment:
+      MUJOCO_GL: osmesa
+      PYTHONPATH: /app
+    healthcheck:
+      start_period: 90s
+    volumes:
+      - ../../configs/playground_tasks:/team-tasks:ro
+      - ./playground_engine.py:/team/playground_engine.py:ro

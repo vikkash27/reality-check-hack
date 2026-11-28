@@ -21,22 +21,13 @@ import time
 from collections import Counter
 from pathlib import Path
 
-import numpy as np
-
 from evaluation.kazy_release import CODE, MODEL, verify
 from . import engine
-from .record import REPO, _write_images, check_seed as check_generation_seed
-from .replay import CAMERAS, replay_fast
+from .seeds import REPO, check_seed
 
 SOURCE_SHA256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 TASK = "bolt_to_tray"
 VARIANTS = ("clean", "delayed_close", "missed_grasp", "blocked_grasp", "missed_grasp_retry")
-
-
-def check_seed(seed):
-    check_generation_seed(seed)
-    if 30000 <= seed < 40000:
-        raise ValueError(f"Seed {seed} belongs to held-out skill evaluations")
 
 
 def parent(seed):
@@ -95,6 +86,9 @@ def write_json(path, value):
 
 
 def record(eng, release, seed, variant, out_root, max_steps):
+    import numpy as np
+    from .record import _write_images
+    from .replay import CAMERAS, replay_fast
     import cv2
     check_seed(seed)
     policy = load_policy(release)

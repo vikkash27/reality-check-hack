@@ -93,7 +93,16 @@
     "exclude_evaluation_seed_banks": true
   },
   "composition_suite": {
-    "status": "TO_IMPLEMENT",
+    "status": "team-authored local diagnostics",
+    "tasks": ["lab_bolt_insertion", "lab_nut_alignment", "lab_nut_sort", "lab_ordered_fixture"],
+    "transfer_tasks": ["lab_nut_sort", "lab_ordered_fixture"],
+    "reserved_seed_range": [30000, 39999],
+    "room_seeds": {
+      "workshop": [30000, 30001, 30002, 30003],
+      "office": [30100, 30101, 30102, 30103],
+      "industrial_bay": [30200, 30201, 30202, 30203],
+      "real_cell": [30300, 30301, 30302, 30303]
+    },
     "target_episodes": 64,
     "report_separately_from_official_tasks": true
   },

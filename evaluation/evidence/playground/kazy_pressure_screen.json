@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "suite": "pressure_screen",
+  "suite_sha256": "sha256:1a5a0ac51109e10aff1aaaf8ede726916667722a8a711491c96f4349de26fe27",
+  "report_kind": "public_diagnostic_summary",
+  "status": "finished",
+  "expected_cases": 4,
+  "completed_cases": 4,
+  "full_suite": true,
+  "protocol_modified": false,
+  "successes": 0,
+  "strict_successes": 0,
+  "strict_suite_pass": false,
+  "total": 0.13699350120525963,
+  "breakdown": {
+    "bolt_to_tray": 0.27398700241051926,
+    "bolt_and_nut_to_fixture": 0.0
+  },
+  "episodes": [
+    {
+      "task": "bolt_to_tray",
+      "seed": 2060,
+      "success": false,
+      "score": 0.5479740048210385,
+      "steps": 1200,
+      "quality": 0.0,
+      "quality_limit": null,
+      "end_reason": null,
+      "failure_code": null,
+      "clamps": {},
+      "held": {},
+      "act": {
+        "calls": 104,
+        "total_s": 1.26,
+        "p50_ms": 8.7,
+        "p95_ms": 27.1
+      },
+      "safety_peaks": {
+        "tcp_force_n": 38.933578699538856,
+        "momentum_kg_m_s": 4.23204486087535,
+        "power_w": 24.053129430446788
+      },
+      "diagnostic_case": {
+        "task_id": "bolt_to_tray",
+        "seed": 2060,
+        "room": "workshop",
+        "instruction": "Set the bolt down in the tray.",
+        "poses": {
+          "bolt": "standing"
+        },
+        "clutter_count": 1,
+        "fixture_xy_m": [
+          0.5816172941758534,
+          0.02779696663247632
+        ],
+        "fixture_yaw_rad": -1.7138313439322337
+      },
+      "diagnostic_points": 0.5479740048210385,
+      "strict_pass": false
+    },
+    {
+      "task": "bolt_and_nut_to_fixture",
+      "seed": 2060,
+      "success": false,
+      "score": 0.0,
+      "steps": 1200,
+      "quality": 0.0,
+      "quality_limit": null,
+      "end_reason": null,
+      "failure_code": null,
+      "clamps": {},
+      "held": {},
+      "act": {
+        "calls": 75,
+        "total_s": 0.52,
+        "p50_ms": 6.7,
+        "p95_ms": 12.7
+      },
+      "safety_peaks": {
+        "tcp_force_n": 0.0,
+        "momentum_kg_m_s": 7.052786898973157e-05,
+        "power_w": 1.0442338610896838e-08
+      },
+      "diagnostic_case": {
+        "task_id": "bolt_and_nut_to_fixture",
+        "seed": 2060,
+        "room": "workshop",
+        "instruction": "Seat the nut in its hex pocket and the smaller bolt in its hole.",
+        "poses": {
+          "small_bolt": "leaning",
+          "large_bolt": "lying",
+          "nut": "on_edge"
+        },
+        "clutter_count": 1,
+        "fixture_xy_m": [
+          0.5816172941758534,
+          0.02779696663247632
+        ],
+        "fixture_yaw_rad": -1.7138313439322337
+      },
+      "diagnostic_points": 0.0,
+      "strict_pass": false
+    },
+    {
+      "task": "bolt_to_tray",
+      "seed": 2005,
+      "success": false,
+      "score": 0.0,
+      "steps": 1200,
+      "quality": 0.0,
+      "quality_limit": null,
+      "end_reason": null,
+      "failure_code": null,
+      "clamps": {},
+      "held": {},
+      "act": {
+        "calls": 75,
+        "total_s": 0.537,
+        "p50_ms": 5.1,
+        "p95_ms": 21.0
+      },
+      "safety_peaks": {
+        "tcp_force_n": 0.0,
+        "momentum_kg_m_s": 7.052786898973157e-05,
+        "power_w": 1.0442338610896838e-08
+      },
+      "diagnostic_case": {
+        "task_id": "bolt_to_tray",
+        "seed": 2005,
+        "room": "office",
+        "instruction": "Carry the washer over to the tray.",
+        "poses": {
+          "washer": "lying"
+        },
+        "clutter_count": 2,
+        "fixture_xy_m": [
+          0.6042406958825538,
+          -0.02067458624546549
+        ],
+        "fixture_yaw_rad": -1.633381136707095
+      },
+      "diagnostic_points": 0.0,
+      "strict_pass": false
+    },
+    {
+      "task": "bolt_and_nut_to_fixture",
+      "seed": 2005,
+      "success": false,
+      "score": 0.0,
+      "steps": 1200,
+      "quality": 0.0,
+      "quality_limit": null,
+      "end_reason": null,
+      "failure_code": null,
+      "clamps": {},
+      "held": {},
+      "act": {
+        "calls": 75,
+        "total_s": 0.684,
+        "p50_ms": 5.4,
+        "p95_ms": 26.7
+      },
+      "safety_peaks": {
+        "tcp_force_n": 0.0,
+        "momentum_kg_m_s": 7.052786898973157e-05,
+        "power_w": 1.0442338610896838e-08
+      },
+      "diagnostic_case": {
+        "task_id": "bolt_and_nut_to_fixture",
+        "seed": 2005,
+        "room": "office",
+        "instruction": "Insert the shorter bolt into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+        "poses": {
+          "small_bolt": "leaning",
+          "large_bolt": "lying",
+          "nut": "on_edge"
+        },
+        "clutter_count": 2,
+        "fixture_xy_m": [
+          0.6042406958825538,
+          -0.02067458624546549
+        ],
+        "fixture_yaw_rad": -1.633381136707095
+      },
+      "diagnostic_points": 0.0,
+      "strict_pass": false
+    }
+  ],
+  "strict_gates": {
+    "require_success": true,
+    "max_clamps": 0,
+    "max_held_steps": 0,
+    "max_act_seconds": 60.0,
+    "require_no_failure": true
+  },
+  "policy_revision": "4437ceb9dcab7be8e8e52ee15bed89dd37d857a3",
+  "weights_revision": "ab823f483316f619f091c7a2201249b8ef1f5127",
+  "pack_revision": "f864e36a1fd1d948222db176a43043a7e3b8db03",
+  "engine": "native macOS arm64 CGL, MuJoCo 4.0.1, no multisampling, measure mode",
+  "runner": "unmodified rc_runner.practice, 60 seconds cumulative act budget, 3 warmups, full episode",
+  "policy_image": "sha256:44c732f59be0be553e9ed6a1b2094f01d6065a0394280f4b6038f02816a40375"
+}

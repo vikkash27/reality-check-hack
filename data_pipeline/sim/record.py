@@ -34,21 +34,9 @@ from . import engine as engine_mod
 from .replay import CAMERAS, replay_fast, wire_action
 from .teacher import BoltToTrayTeacher, UnsupportedScene
 
-REPO = Path(__file__).resolve().parents[2]
-EVAL_CONFIG = REPO / "configs" / "evaluation.json"
+from .seeds import REPO, check_seed
+
 MAX_STEPS = 1200
-
-
-def check_seed(seed: int, config_path: Path = EVAL_CONFIG) -> None:
-    """Refuse evaluation-bank seeds and seeds below the generation start."""
-    config = json.loads(config_path.read_text())
-    banks = {name: set(v["seeds"]) for name, v in config.items() if isinstance(v, dict) and "seeds" in v}
-    hits = sorted(name for name, seeds in banks.items() if seed in seeds)
-    if hits:
-        raise ValueError(f"seed {seed} is in evaluation bank(s) {hits}")
-    start = config.get("generation", {}).get("suggested_seed_start")
-    if start is not None and seed < start:
-        raise ValueError(f"generation seeds start at {start}; got {seed}")
 
 
 def peak_rss_mb() -> float:
