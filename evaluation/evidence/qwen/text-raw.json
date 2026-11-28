@@ -1,0 +1,278 @@
+[
+  {
+    "case_id": "02691fb2bca3",
+    "prompt": "For this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"02691fb2bca3\", \"instruction\": \"Move the bolt to the tray.\"}",
+    "raw_text": "[]",
+    "formatted_prompt": "<|im_start|>user\nFor this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"02691fb2bca3\", \"instruction\": \"Move the bolt to the tray.\"}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "completion_tokens": 2,
+    "latency_ms": 2712.316083,
+    "error": "ValueError: Expected a single skills array"
+  },
+  {
+    "case_id": "068a08523030",
+    "prompt": "For this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"068a08523030\", \"instruction\": \"Insert the smaller bolt into its hole and seat the nut in its hex pocket.\"}",
+    "raw_text": "[smaller_bolt_to_hole, nut_to_pocket]",
+    "formatted_prompt": "<|im_start|>user\nFor this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"068a08523030\", \"instruction\": \"Insert the smaller bolt into its hole and seat the nut in its hex pocket.\"}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "completion_tokens": 15,
+    "latency_ms": 220.669,
+    "error": "JSONDecodeError: Expecting value: line 1 column 2 (char 1)"
+  },
+  {
+    "case_id": "0f3d877cccf2",
+    "prompt": "For this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"0f3d877cccf2\", \"instruction\": \"Drop the washer into the tray.\"}",
+    "raw_text": "[]",
+    "formatted_prompt": "<|im_start|>user\nFor this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"0f3d877cccf2\", \"instruction\": \"Drop the washer into the tray.\"}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "completion_tokens": 2,
+    "latency_ms": 82.2005,
+    "error": "ValueError: Expected a single skills array"
+  },
+  {
+    "case_id": "11c295054590",
+    "prompt": "For this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"11c295054590\", \"instruction\": \"Insert the shorter bolt into the hole that matches its size, then seat the nut in the hex pocket that matches its size.\"}",
+    "raw_text": "[\n  \"bolt_to_tray\",\n  \"washer_to_tray\",\n  \"smaller_bolt_to_hole\",\n  \"nut_to_pocket\"\n]",
+    "formatted_prompt": "<|im_start|>user\nFor this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"11c295054590\", \"instruction\": \"Insert the shorter bolt into the hole that matches its size, then seat the nut in the hex pocket that matches its size.\"}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "completion_tokens": 39,
+    "latency_ms": 438.385542,
+    "error": "ValueError: Expected a single skills array"
+  },
+  {
+    "case_id": "11c9594c7304",
+    "prompt": "For this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"11c9594c7304\", \"instruction\": \"Carry the bolt over to the tray.\"}",
+    "raw_text": "[]",
+    "formatted_prompt": "<|im_start|>user\nFor this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"11c9594c7304\", \"instruction\": \"Carry the bolt over to the tray.\"}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "completion_tokens": 2,
+    "latency_ms": 83.034584,
+    "error": "ValueError: Expected a single skills array"
+  },
+  {
+    "case_id": "1269804f52f4",
+    "prompt": "For this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"1269804f52f4\", \"instruction\": \"Put the smaller bolt in the hole that matches its size and the nut in the hex pocket that matches its size.\"}",
+    "raw_text": "[smaller_bolt_to_hole]",
+    "formatted_prompt": "<|im_start|>user\nFor this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"1269804f52f4\", \"instruction\": \"Put the smaller bolt in the hole that matches its size and the nut in the hex pocket that matches its size.\"}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "completion_tokens": 10,
+    "latency_ms": 157.903709,
+    "error": "JSONDecodeError: Expecting value: line 1 column 2 (char 1)"
+  },
+  {
+    "case_id": "163d1fe2107a",
+    "prompt": "For this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"163d1fe2107a\", \"instruction\": \"Move the part on the left into the tray.\", \"scene_description\": \"The bolt is on the left. The washer is on the right.\"}",
+    "raw_text": "{\"skills\": [\"bolt_to_tray\"]}",
+    "formatted_prompt": "<|im_start|>user\nFor this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"163d1fe2107a\", \"instruction\": \"Move the part on the left into the tray.\", \"scene_description\": \"The bolt is on the left. The washer is on the right.\"}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "completion_tokens": 10,
+    "latency_ms": 161.337875
+  },
+  {
+    "case_id": "17329dfc8447",
+    "prompt": "For this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"17329dfc8447\", \"instruction\": \"Seat the nut in its hex pocket and the smaller bolt in its hole.\"}",
+    "raw_text": "[\n  \"bolt_to_tray\",\n  \"washer_to_tray\",\n  \"smaller_bolt_to_hole\",\n  \"nut_to_pocket\"\n]",
+    "formatted_prompt": "<|im_start|>user\nFor this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"17329dfc8447\", \"instruction\": \"Seat the nut in its hex pocket and the smaller bolt in its hole.\"}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "completion_tokens": 39,
+    "latency_ms": 450.497583,
+    "error": "ValueError: Expected a single skills array"
+  },
+  {
+    "case_id": "2899f6c0d086",
+    "prompt": "For this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"2899f6c0d086\", \"instruction\": \"Pick up the washer and put it in the tray.\"}",
+    "raw_text": "[washer_to_tray]",
+    "formatted_prompt": "<|im_start|>user\nFor this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"2899f6c0d086\", \"instruction\": \"Pick up the washer and put it in the tray.\"}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "completion_tokens": 7,
+    "latency_ms": 130.991583,
+    "error": "JSONDecodeError: Expecting value: line 1 column 2 (char 1)"
+  },
+  {
+    "case_id": "2e357abf5078",
+    "prompt": "For this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"2e357abf5078\", \"instruction\": \"Put the washer in the tray.\"}",
+    "raw_text": "[]",
+    "formatted_prompt": "<|im_start|>user\nFor this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"2e357abf5078\", \"instruction\": \"Put the washer in the tray.\"}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "completion_tokens": 2,
+    "latency_ms": 80.504167,
+    "error": "ValueError: Expected a single skills array"
+  },
+  {
+    "case_id": "3b97016fd234",
+    "prompt": "For this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"3b97016fd234\", \"instruction\": \"Move the part on the left into the tray.\", \"scene_description\": \"The washer is on the left. The bolt is on the right.\"}",
+    "raw_text": "{\"skills\": [\"washer_to_tray\"]}",
+    "formatted_prompt": "<|im_start|>user\nFor this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"3b97016fd234\", \"instruction\": \"Move the part on the left into the tray.\", \"scene_description\": \"The washer is on the left. The bolt is on the right.\"}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "completion_tokens": 10,
+    "latency_ms": 163.565208
+  },
+  {
+    "case_id": "404a9b958345",
+    "prompt": "For this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"404a9b958345\", \"instruction\": \"Drop the bolt into the tray.\"}",
+    "raw_text": "[]",
+    "formatted_prompt": "<|im_start|>user\nFor this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"404a9b958345\", \"instruction\": \"Drop the bolt into the tray.\"}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "completion_tokens": 2,
+    "latency_ms": 79.449709,
+    "error": "ValueError: Expected a single skills array"
+  },
+  {
+    "case_id": "4a695bb813d2",
+    "prompt": "For this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"4a695bb813d2\", \"instruction\": \"Move one of the parts.\"}",
+    "raw_text": "[]",
+    "formatted_prompt": "<|im_start|>user\nFor this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"4a695bb813d2\", \"instruction\": \"Move one of the parts.\"}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "completion_tokens": 2,
+    "latency_ms": 80.115458,
+    "error": "ValueError: Expected a single skills array"
+  },
+  {
+    "case_id": "58ba8f5ad229",
+    "prompt": "For this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"58ba8f5ad229\", \"instruction\": \"Pick up the washer and place it in the tray.\"}",
+    "raw_text": "[washer_to_tray]",
+    "formatted_prompt": "<|im_start|>user\nFor this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"58ba8f5ad229\", \"instruction\": \"Pick up the washer and place it in the tray.\"}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "completion_tokens": 7,
+    "latency_ms": 126.294417,
+    "error": "JSONDecodeError: Expecting value: line 1 column 2 (char 1)"
+  },
+  {
+    "case_id": "5c570db26b31",
+    "prompt": "For this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"5c570db26b31\", \"instruction\": \"Put the washer in its hex pocket.\"}",
+    "raw_text": "[]",
+    "formatted_prompt": "<|im_start|>user\nFor this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"5c570db26b31\", \"instruction\": \"Put the washer in its hex pocket.\"}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "completion_tokens": 2,
+    "latency_ms": 80.390166,
+    "error": "ValueError: Expected a single skills array"
+  },
+  {
+    "case_id": "67486552483b",
+    "prompt": "For this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"67486552483b\", \"instruction\": \"Pick up the bolt and put it in the tray.\"}",
+    "raw_text": "[\n  \"bolt_to_tray\"\n]",
+    "formatted_prompt": "<|im_start|>user\nFor this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"67486552483b\", \"instruction\": \"Pick up the bolt and put it in the tray.\"}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "completion_tokens": 12,
+    "latency_ms": 173.682542,
+    "error": "ValueError: Expected a single skills array"
+  },
+  {
+    "case_id": "6816543e40b7",
+    "prompt": "For this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"6816543e40b7\", \"instruction\": \"Set the bolt down in the tray.\"}",
+    "raw_text": "[]",
+    "formatted_prompt": "<|im_start|>user\nFor this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"6816543e40b7\", \"instruction\": \"Set the bolt down in the tray.\"}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "completion_tokens": 2,
+    "latency_ms": 79.928917,
+    "error": "ValueError: Expected a single skills array"
+  },
+  {
+    "case_id": "7973fce8eb29",
+    "prompt": "For this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"7973fce8eb29\", \"instruction\": \"Move the part on the left into the tray.\", \"scene_description\": \"Two identical bolts sit side by side on the left and the washer sits on the right. The instruction does not distinguish between the bolts.\"}",
+    "raw_text": "{\"skills\": [\"washer_to_tray\"]}",
+    "formatted_prompt": "<|im_start|>user\nFor this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"7973fce8eb29\", \"instruction\": \"Move the part on the left into the tray.\", \"scene_description\": \"Two identical bolts sit side by side on the left and the washer sits on the right. The instruction does not distinguish between the bolts.\"}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "completion_tokens": 10,
+    "latency_ms": 161.712
+  },
+  {
+    "case_id": "89aba1f53e9a",
+    "prompt": "For this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"89aba1f53e9a\", \"instruction\": \"Insert the smaller bolt into the hole that matches its size, then seat the nut in the hex pocket that matches its size.\"}",
+    "raw_text": "[smaller_bolt_to_hole]",
+    "formatted_prompt": "<|im_start|>user\nFor this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"89aba1f53e9a\", \"instruction\": \"Insert the smaller bolt into the hole that matches its size, then seat the nut in the hex pocket that matches its size.\"}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "completion_tokens": 10,
+    "latency_ms": 161.27825,
+    "error": "JSONDecodeError: Expecting value: line 1 column 2 (char 1)"
+  },
+  {
+    "case_id": "8f94ea8f66a2",
+    "prompt": "For this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"8f94ea8f66a2\", \"instruction\": \"Set the washer down in the tray.\"}",
+    "raw_text": "[]",
+    "formatted_prompt": "<|im_start|>user\nFor this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"8f94ea8f66a2\", \"instruction\": \"Set the washer down in the tray.\"}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "completion_tokens": 2,
+    "latency_ms": 82.4135,
+    "error": "ValueError: Expected a single skills array"
+  },
+  {
+    "case_id": "905f23668da4",
+    "prompt": "For this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"905f23668da4\", \"instruction\": \"Insert the bolt nearer the tray into the hole that matches its size, then seat the nut in the hex pocket that matches its size.\"}",
+    "raw_text": "[\n  \"bolt_to_tray\",\n  \"washer_to_tray\",\n  \"smaller_bolt_to_hole\",\n  \"nut_to_pocket\"\n]",
+    "formatted_prompt": "<|im_start|>user\nFor this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"905f23668da4\", \"instruction\": \"Insert the bolt nearer the tray into the hole that matches its size, then seat the nut in the hex pocket that matches its size.\"}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "completion_tokens": 39,
+    "latency_ms": 445.950917,
+    "error": "ValueError: Expected a single skills array"
+  },
+  {
+    "case_id": "9b8c67659ffc",
+    "prompt": "For this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"9b8c67659ffc\", \"instruction\": \"Move the nut to the tray.\"}",
+    "raw_text": "[]",
+    "formatted_prompt": "<|im_start|>user\nFor this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"9b8c67659ffc\", \"instruction\": \"Move the nut to the tray.\"}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "completion_tokens": 2,
+    "latency_ms": 82.984541,
+    "error": "ValueError: Expected a single skills array"
+  },
+  {
+    "case_id": "9bb6eeefea87",
+    "prompt": "For this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"9bb6eeefea87\", \"instruction\": \"Move the washer to the tray.\"}",
+    "raw_text": "[]",
+    "formatted_prompt": "<|im_start|>user\nFor this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"9bb6eeefea87\", \"instruction\": \"Move the washer to the tray.\"}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "completion_tokens": 2,
+    "latency_ms": 83.13925,
+    "error": "ValueError: Expected a single skills array"
+  },
+  {
+    "case_id": "a90c9602e973",
+    "prompt": "For this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"a90c9602e973\", \"instruction\": \"Put the bolt in the tray.\"}",
+    "raw_text": "[]",
+    "formatted_prompt": "<|im_start|>user\nFor this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"a90c9602e973\", \"instruction\": \"Put the bolt in the tray.\"}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "completion_tokens": 2,
+    "latency_ms": 86.174,
+    "error": "ValueError: Expected a single skills array"
+  },
+  {
+    "case_id": "b9684f9318a5",
+    "prompt": "For this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"b9684f9318a5\", \"instruction\": \"Carry the washer over to the tray.\"}",
+    "raw_text": "[]",
+    "formatted_prompt": "<|im_start|>user\nFor this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"b9684f9318a5\", \"instruction\": \"Carry the washer over to the tray.\"}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "completion_tokens": 2,
+    "latency_ms": 83.023083,
+    "error": "ValueError: Expected a single skills array"
+  },
+  {
+    "case_id": "c825a34acdcd",
+    "prompt": "For this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"c825a34acdcd\", \"instruction\": \"Pick up the bolt and place it in the tray.\"}",
+    "raw_text": "[]",
+    "formatted_prompt": "<|im_start|>user\nFor this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"c825a34acdcd\", \"instruction\": \"Pick up the bolt and place it in the tray.\"}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "completion_tokens": 2,
+    "latency_ms": 83.926958,
+    "error": "ValueError: Expected a single skills array"
+  },
+  {
+    "case_id": "ce5d1258700e",
+    "prompt": "For this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"ce5d1258700e\", \"instruction\": \"Place the washer in the tray.\"}",
+    "raw_text": "[]",
+    "formatted_prompt": "<|im_start|>user\nFor this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"ce5d1258700e\", \"instruction\": \"Place the washer in the tray.\"}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "completion_tokens": 2,
+    "latency_ms": 84.598833,
+    "error": "ValueError: Expected a single skills array"
+  },
+  {
+    "case_id": "cff70340d5b6",
+    "prompt": "For this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"cff70340d5b6\", \"instruction\": \"Place the nut in the hex pocket that matches its size and the smaller bolt in the hole that matches its size.\"}",
+    "raw_text": "[smaller_bolt_to_hole]",
+    "formatted_prompt": "<|im_start|>user\nFor this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"cff70340d5b6\", \"instruction\": \"Place the nut in the hex pocket that matches its size and the smaller bolt in the hole that matches its size.\"}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "completion_tokens": 10,
+    "latency_ms": 174.306625,
+    "error": "JSONDecodeError: Expecting value: line 1 column 2 (char 1)"
+  },
+  {
+    "case_id": "e2919bf9041a",
+    "prompt": "For this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"e2919bf9041a\", \"instruction\": \"Put the smaller of the two bolts in its matching hole, then the nut in its matching hex pocket.\"}",
+    "raw_text": "[\n  \"smaller_bolt_to_hole\",\n  \"nut_to_pocket\"\n]",
+    "formatted_prompt": "<|im_start|>user\nFor this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"e2919bf9041a\", \"instruction\": \"Put the smaller of the two bolts in its matching hole, then the nut in its matching hex pocket.\"}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "completion_tokens": 23,
+    "latency_ms": 327.797875,
+    "error": "ValueError: Expected a single skills array"
+  },
+  {
+    "case_id": "ec99def346d8",
+    "prompt": "For this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"ec99def346d8\", \"instruction\": \"Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.\"}",
+    "raw_text": "[\n  \"smaller_bolt_to_hole\",\n  \"nut_to_pocket\"\n]",
+    "formatted_prompt": "<|im_start|>user\nFor this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"ec99def346d8\", \"instruction\": \"Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.\"}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "completion_tokens": 23,
+    "latency_ms": 296.574833,
+    "error": "ValueError: Expected a single skills array"
+  },
+  {
+    "case_id": "ffa9cf82fd41",
+    "prompt": "For this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"ffa9cf82fd41\", \"instruction\": \"Place the bolt in the tray.\"}",
+    "raw_text": "[]",
+    "formatted_prompt": "<|im_start|>user\nFor this case, return the requested high-level placement skills. Use only the skill names listed below. Use an empty list if the task is ambiguous or unsupported. A scene_description, when supplied, is a textual observation. Preserve the requested order when one is given. Return only one JSON object with a single field named skills, whose value is the array of chosen skill names.\nAllowed skills: [\"bolt_to_tray\", \"washer_to_tray\", \"smaller_bolt_to_hole\", \"nut_to_pocket\"]\nCase: {\"case_id\": \"ffa9cf82fd41\", \"instruction\": \"Place the bolt in the tray.\"}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "completion_tokens": 2,
+    "latency_ms": 88.666,
+    "error": "ValueError: Expected a single skills array"
+  }
+]

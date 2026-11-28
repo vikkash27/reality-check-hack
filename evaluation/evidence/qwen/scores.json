@@ -1,0 +1,93 @@
+{
+  "suite_sha256": "20d7fc1b498276f7d6579e933ae278c17c76bb336f14becd195d685db3ada8f9",
+  "labels_sha256": "8b97347453370c3609b3aaeb384a9ad7bb74815164e03eabf3d8873e0f7598ed",
+  "scoring": "One call per case; model-generated decisions preserved. Separate original formatting from semantic accuracy.",
+  "strict_valid": 3,
+  "strict_valid_and_correct": 2,
+  "normalized": {
+    "total": 31,
+    "correct": 11,
+    "accuracy": 0.3548387096774194,
+    "answered": 15,
+    "abstained": 16,
+    "correct_abstentions": 3,
+    "latency_samples": 31,
+    "latency_p50_ms": 126.294417,
+    "latency_p95_ms": 450.497583
+  },
+  "groups": {
+    "public_bolt_tray": {
+      "total": 8,
+      "correct": 1,
+      "accuracy": 0.125,
+      "answered": 1,
+      "abstained": 7,
+      "correct_abstentions": 0,
+      "latency_samples": 8,
+      "latency_p50_ms": 85.050479,
+      "latency_p95_ms": 2712.316083
+    },
+    "public_fixture": {
+      "total": 9,
+      "correct": 3,
+      "accuracy": 0.3333333333333333,
+      "answered": 9,
+      "abstained": 0,
+      "correct_abstentions": 0,
+      "latency_samples": 9,
+      "latency_p50_ms": 296.574833,
+      "latency_p95_ms": 450.497583
+    },
+    "public_washer_tray": {
+      "total": 8,
+      "correct": 2,
+      "accuracy": 0.25,
+      "answered": 2,
+      "abstained": 6,
+      "correct_abstentions": 0,
+      "latency_samples": 8,
+      "latency_p50_ms": 83.0811665,
+      "latency_p95_ms": 130.991583
+    },
+    "team_abstain": {
+      "total": 4,
+      "correct": 3,
+      "accuracy": 0.75,
+      "answered": 1,
+      "abstained": 3,
+      "correct_abstentions": 3,
+      "latency_samples": 4,
+      "latency_p50_ms": 81.6873535,
+      "latency_p95_ms": 161.712
+    },
+    "team_scene_text": {
+      "total": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "answered": 2,
+      "abstained": 0,
+      "correct_abstentions": 0,
+      "latency_samples": 2,
+      "latency_p50_ms": 162.45154150000002,
+      "latency_p95_ms": 163.565208
+    }
+  },
+  "submission_sha256": "7977cc638e21391051182b79987bc79225853615b116b7abae8257407d5bf831",
+  "image_labels_file_sha256": "29b7305a0ac3670442db7922de6d99338d1bd530058842286f3a19a7f7c810ea",
+  "image_results": [
+    {
+      "image": "c7f3a8941b6d.jpg",
+      "answer": "left",
+      "gold": "right",
+      "correct": false,
+      "latency_ms": 1797.993125
+    },
+    {
+      "image": "4a1de8b73f20.jpg",
+      "answer": "left",
+      "gold": "left",
+      "correct": true,
+      "latency_ms": 217.860666
+    }
+  ]
+}
