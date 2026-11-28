@@ -76,3 +76,10 @@ def stock():
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
+
+
+def require_active(root):
+    if (root / "COLLECTION_STOPPED.json").exists():
+        raise SystemExit(
+            "Collection was stopped by its owner at the frozen 300. See stopped/fit-300.json."
+        )

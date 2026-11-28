@@ -224,6 +224,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root", type=Path)
     a = p.parse_args()
+    from .protocol import require_active
+
+    require_active(a.root)
     (a.root / "matched").mkdir(exist_ok=True)
     with ProcessPoolExecutor(1) as pool:
         list(pool.map(partial(run_pair, root=a.root), panel()))

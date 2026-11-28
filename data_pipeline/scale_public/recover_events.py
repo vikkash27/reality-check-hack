@@ -82,6 +82,9 @@ def main():
     p.add_argument("--successes", action="store_true")
     a = p.parse_args()
     root = a.root
+    from .protocol import require_active
+
+    require_active(root)
     emitted = known(root)
     if a.successes:
         for shard in index(str(root / "index.json"))["shards"]:

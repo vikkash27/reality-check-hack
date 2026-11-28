@@ -12,6 +12,9 @@ from .publish import PREFIX, VOLUME, digest, dump, upload
 
 
 def run(root):
+    from .protocol import require_active
+
+    require_active(root)
     volume = modal.Volume.from_name(VOLUME, environment_name="main")
     folder = root / "milestones"
     folder.mkdir(exist_ok=True)

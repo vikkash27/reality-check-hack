@@ -15,6 +15,9 @@ REPO = Path(__file__).resolve().parents[2]
 
 
 def launch(root, wave):
+    from .protocol import require_active
+
+    require_active(root)
     shared = root.parents[1]
     dest = root / "cloud" / wave
     dest.mkdir(exist_ok=False)

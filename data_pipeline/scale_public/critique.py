@@ -12,8 +12,10 @@ from pathlib import Path
 def publish(root):
     import modal
 
+    from .protocol import require_active
     from .publish import PREFIX, VOLUME, digest, dump, upload
 
+    require_active(root)
     volume = modal.Volume.from_name(VOLUME, environment_name="main")
     index = root / "critique-index.json"
     shards = json.loads(index.read_text())["shards"] if index.exists() else []
@@ -97,6 +99,11 @@ def pairs(source, split="train"):
     for shard in doc["shards"]:
         with get(shard["path"], shard["sha256"]) as tmp, tarfile.open(tmp) as outer:
             for member in outer:
+                if (
+                    "fit_allowed_seeds" in doc
+                    and Path(member.name).stem not in doc["fit_allowed_seeds"]
+                ):
+                    continue
                 with tarfile.open(fileobj=outer.extractfile(member)) as inner:
                     meta = json.load(inner.extractfile("events.json"))
                     if meta["split"] != split:

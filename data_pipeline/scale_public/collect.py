@@ -102,6 +102,9 @@ def main():
     p.add_argument("root", type=Path)
     p.add_argument("--workers", type=int, choices=range(1, 9), default=6)
     a = p.parse_args()
+    from .protocol import require_active
+
+    require_active(a.root)
     with (a.root / "collector.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         collect(a.root, a.workers)

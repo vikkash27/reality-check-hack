@@ -1,5 +1,7 @@
 # DEX-11 scaled stock demonstrations
 
+**Collection stopped at the owner’s request.** The fit release contains 300 training parents (101 bolts, 99 washers and 100 fixtures) and 12 development parents. Use `71cd7d2ebd87ca251868572531126a94360fcae76ddce4dae35bb20819a76077`. All six DEX-11 Modal apps stopped, and the shared collection directory rejects new dispatches. The commands below document the original run. Surplus artifacts are retained separately.
+
 The immutable private Modal volume is `reality-check-flux3-pilot`, environment `main`. The shared collection directory on the team Mac is `~/.t3/projects/reality-check-hack/.local/scale-public/v1`. Files under `milestones/` identify exact 100-, 300- and 1,000-reset training releases as they become available. Each release is cumulative. The 12 development successes are additional independent layouts. The stock curriculum owns the 32 sealed promotion seeds.
 
 ## Training reader

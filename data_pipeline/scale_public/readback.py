@@ -32,7 +32,11 @@ def main():
             tmp.write_text(json.dumps(dict(counts), sort_keys=True))
             tmp.replace(receipt)
             print(shard["sha256"], len(counts), sum(counts.values()), flush=True)
-        if not a.follow or doc["train_counts"] == QUOTAS:
+        if (
+            not a.follow
+            or (a.root / "COLLECTION_STOPPED.json").exists()
+            or doc["train_counts"] == QUOTAS
+        ):
             return
         time.sleep(5)
 

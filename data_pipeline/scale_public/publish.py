@@ -104,6 +104,9 @@ def import_cloud(root, volume, doc, known, hashes):
 
 
 def run(root):
+    from .protocol import require_active
+
+    require_active(root)
     volume = modal.Volume.from_name(VOLUME, environment_name="main")
     index = root / "index.json"
     if index.exists():
