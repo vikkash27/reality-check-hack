@@ -1,0 +1,780 @@
+[
+  {
+    "key": "source-mid",
+    "seed": 1524070801,
+    "room": "office",
+    "seated": null,
+    "spec": {
+      "kind": "tabletop",
+      "visibility": "public",
+      "task_id": "routing_dev",
+      "parts": [
+        {
+          "id": "mid",
+          "part": "nut_m30",
+          "spawn": {
+            "xy": [
+              0.77,
+              -0.31
+            ],
+            "jitter": [
+              0,
+              0
+            ],
+            "yaw_jitter_deg": 17,
+            "pose": "lying"
+          }
+        },
+        {
+          "id": "big",
+          "part": "nut_m36",
+          "spawn": {
+            "xy": [
+              0.83,
+              -0.15
+            ],
+            "jitter": [
+              0,
+              0
+            ],
+            "yaw_jitter_deg": 17,
+            "pose": "lying"
+          }
+        },
+        {
+          "id": "ring",
+          "part": "washer_m16",
+          "spawn": {
+            "xy": [
+              0.6,
+              -0.33
+            ],
+            "jitter": [
+              0,
+              0
+            ],
+            "yaw_jitter_deg": 17,
+            "pose": "lying"
+          }
+        }
+      ],
+      "instructions": [
+        "Deposit the M30 nut inside the tray."
+      ],
+      "ordered": false,
+      "spawn_swap": false,
+      "goals": [
+        {
+          "part": "mid",
+          "seat": "tray"
+        }
+      ],
+      "decoys": [
+        {
+          "part": "big",
+          "not_in": [
+            "tray",
+            "hex_m24",
+            "hex_m30",
+            "hex_m36",
+            "bore_m16",
+            "bore_m24",
+            "bore_m30"
+          ]
+        },
+        {
+          "part": "ring",
+          "not_in": [
+            "tray",
+            "hex_m24",
+            "hex_m30",
+            "hex_m36",
+            "bore_m16",
+            "bore_m24",
+            "bore_m30"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "key": "source-big",
+    "seed": 1524070801,
+    "room": "office",
+    "seated": null,
+    "spec": {
+      "kind": "tabletop",
+      "visibility": "public",
+      "task_id": "routing_dev",
+      "parts": [
+        {
+          "id": "mid",
+          "part": "nut_m30",
+          "spawn": {
+            "xy": [
+              0.77,
+              -0.31
+            ],
+            "jitter": [
+              0,
+              0
+            ],
+            "yaw_jitter_deg": 17,
+            "pose": "lying"
+          }
+        },
+        {
+          "id": "big",
+          "part": "nut_m36",
+          "spawn": {
+            "xy": [
+              0.83,
+              -0.15
+            ],
+            "jitter": [
+              0,
+              0
+            ],
+            "yaw_jitter_deg": 17,
+            "pose": "lying"
+          }
+        },
+        {
+          "id": "ring",
+          "part": "washer_m16",
+          "spawn": {
+            "xy": [
+              0.6,
+              -0.33
+            ],
+            "jitter": [
+              0,
+              0
+            ],
+            "yaw_jitter_deg": 17,
+            "pose": "lying"
+          }
+        }
+      ],
+      "instructions": [
+        "Deposit the M36 nut inside the tray."
+      ],
+      "ordered": false,
+      "spawn_swap": false,
+      "goals": [
+        {
+          "part": "big",
+          "seat": "tray"
+        }
+      ],
+      "decoys": [
+        {
+          "part": "mid",
+          "not_in": [
+            "tray",
+            "hex_m24",
+            "hex_m30",
+            "hex_m36",
+            "bore_m16",
+            "bore_m24",
+            "bore_m30"
+          ]
+        },
+        {
+          "part": "ring",
+          "not_in": [
+            "tray",
+            "hex_m24",
+            "hex_m30",
+            "hex_m36",
+            "bore_m16",
+            "bore_m24",
+            "bore_m30"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "key": "source-paraphrase",
+    "seed": 1524070801,
+    "room": "office",
+    "seated": null,
+    "spec": {
+      "kind": "tabletop",
+      "visibility": "public",
+      "task_id": "routing_dev",
+      "parts": [
+        {
+          "id": "mid",
+          "part": "nut_m30",
+          "spawn": {
+            "xy": [
+              0.77,
+              -0.31
+            ],
+            "jitter": [
+              0,
+              0
+            ],
+            "yaw_jitter_deg": 17,
+            "pose": "lying"
+          }
+        },
+        {
+          "id": "big",
+          "part": "nut_m36",
+          "spawn": {
+            "xy": [
+              0.83,
+              -0.15
+            ],
+            "jitter": [
+              0,
+              0
+            ],
+            "yaw_jitter_deg": 17,
+            "pose": "lying"
+          }
+        },
+        {
+          "id": "ring",
+          "part": "washer_m16",
+          "spawn": {
+            "xy": [
+              0.6,
+              -0.33
+            ],
+            "jitter": [
+              0,
+              0
+            ],
+            "yaw_jitter_deg": 17,
+            "pose": "lying"
+          }
+        }
+      ],
+      "instructions": [
+        "Into the tray, put the nut of size M30."
+      ],
+      "ordered": false,
+      "spawn_swap": false,
+      "goals": [
+        {
+          "part": "mid",
+          "seat": "tray"
+        }
+      ],
+      "decoys": [
+        {
+          "part": "big",
+          "not_in": [
+            "tray",
+            "hex_m24",
+            "hex_m30",
+            "hex_m36",
+            "bore_m16",
+            "bore_m24",
+            "bore_m30"
+          ]
+        },
+        {
+          "part": "ring",
+          "not_in": [
+            "tray",
+            "hex_m24",
+            "hex_m30",
+            "hex_m36",
+            "bore_m16",
+            "bore_m24",
+            "bore_m30"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "key": "dest-tray",
+    "seed": 1524070802,
+    "room": "workshop",
+    "seated": null,
+    "spec": {
+      "kind": "tabletop",
+      "visibility": "public",
+      "task_id": "routing_dev",
+      "parts": [
+        {
+          "id": "nut",
+          "part": "nut_m24",
+          "spawn": {
+            "xy": [
+              0.75,
+              -0.26
+            ],
+            "jitter": [
+              0,
+              0
+            ],
+            "yaw_jitter_deg": 17,
+            "pose": "lying"
+          }
+        },
+        {
+          "id": "large",
+          "part": "nut_m36",
+          "spawn": {
+            "xy": [
+              0.83,
+              -0.12
+            ],
+            "jitter": [
+              0,
+              0
+            ],
+            "yaw_jitter_deg": 17,
+            "pose": "lying"
+          }
+        },
+        {
+          "id": "ring",
+          "part": "washer_m16",
+          "spawn": {
+            "xy": [
+              0.6,
+              -0.34
+            ],
+            "jitter": [
+              0,
+              0
+            ],
+            "yaw_jitter_deg": 17,
+            "pose": "lying"
+          }
+        }
+      ],
+      "instructions": [
+        "Transfer the M24 nut to the tray."
+      ],
+      "ordered": false,
+      "spawn_swap": false,
+      "goals": [
+        {
+          "part": "nut",
+          "seat": "tray"
+        }
+      ],
+      "decoys": [
+        {
+          "part": "large",
+          "not_in": [
+            "tray",
+            "hex_m24",
+            "hex_m30",
+            "hex_m36",
+            "bore_m16",
+            "bore_m24",
+            "bore_m30"
+          ]
+        },
+        {
+          "part": "ring",
+          "not_in": [
+            "tray",
+            "hex_m24",
+            "hex_m30",
+            "hex_m36",
+            "bore_m16",
+            "bore_m24",
+            "bore_m30"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "key": "dest-pocket",
+    "seed": 1524070802,
+    "room": "workshop",
+    "seated": null,
+    "spec": {
+      "kind": "tabletop",
+      "visibility": "public",
+      "task_id": "routing_dev",
+      "parts": [
+        {
+          "id": "nut",
+          "part": "nut_m24",
+          "spawn": {
+            "xy": [
+              0.75,
+              -0.26
+            ],
+            "jitter": [
+              0,
+              0
+            ],
+            "yaw_jitter_deg": 17,
+            "pose": "lying"
+          }
+        },
+        {
+          "id": "large",
+          "part": "nut_m36",
+          "spawn": {
+            "xy": [
+              0.83,
+              -0.12
+            ],
+            "jitter": [
+              0,
+              0
+            ],
+            "yaw_jitter_deg": 17,
+            "pose": "lying"
+          }
+        },
+        {
+          "id": "ring",
+          "part": "washer_m16",
+          "spawn": {
+            "xy": [
+              0.6,
+              -0.34
+            ],
+            "jitter": [
+              0,
+              0
+            ],
+            "yaw_jitter_deg": 17,
+            "pose": "lying"
+          }
+        }
+      ],
+      "instructions": [
+        "Transfer the M24 nut to its matching recess."
+      ],
+      "ordered": false,
+      "spawn_swap": false,
+      "goals": [
+        {
+          "part": "nut",
+          "seat": "hex_m24"
+        }
+      ],
+      "decoys": [
+        {
+          "part": "large",
+          "not_in": [
+            "tray",
+            "hex_m24",
+            "hex_m30",
+            "hex_m36",
+            "bore_m16",
+            "bore_m24",
+            "bore_m30"
+          ]
+        },
+        {
+          "part": "ring",
+          "not_in": [
+            "tray",
+            "hex_m24",
+            "hex_m30",
+            "hex_m36",
+            "bore_m16",
+            "bore_m24",
+            "bore_m30"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "key": "order-bolt",
+    "seed": 1524070803,
+    "room": "industrial_bay",
+    "seated": null,
+    "spec": {
+      "kind": "tabletop",
+      "visibility": "public",
+      "task_id": "routing_dev",
+      "parts": [
+        {
+          "id": "bolt",
+          "part": "bolt_m16x50",
+          "spawn": {
+            "xy": [
+              0.79,
+              -0.29
+            ],
+            "jitter": [
+              0,
+              0
+            ],
+            "yaw_jitter_deg": 17,
+            "pose": "lying"
+          }
+        },
+        {
+          "id": "nut",
+          "part": "nut_m30",
+          "spawn": {
+            "xy": [
+              0.84,
+              -0.13
+            ],
+            "jitter": [
+              0,
+              0
+            ],
+            "yaw_jitter_deg": 17,
+            "pose": "lying"
+          }
+        },
+        {
+          "id": "larger",
+          "part": "bolt_m24x70",
+          "spawn": {
+            "xy": [
+              0.61,
+              -0.34
+            ],
+            "jitter": [
+              0,
+              0
+            ],
+            "yaw_jitter_deg": 17,
+            "pose": "lying"
+          }
+        }
+      ],
+      "instructions": [
+        "Fit the M16 bolt in its bore before placing the M30 nut in its matching pocket."
+      ],
+      "ordered": true,
+      "spawn_swap": false,
+      "goals": [
+        {
+          "part": "bolt",
+          "seat": "bore_m16"
+        },
+        {
+          "part": "nut",
+          "seat": "hex_m30"
+        }
+      ],
+      "decoys": [
+        {
+          "part": "larger",
+          "not_in": [
+            "tray",
+            "hex_m24",
+            "hex_m30",
+            "hex_m36",
+            "bore_m16",
+            "bore_m24",
+            "bore_m30"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "key": "order-nut",
+    "seed": 1524070803,
+    "room": "industrial_bay",
+    "seated": null,
+    "spec": {
+      "kind": "tabletop",
+      "visibility": "public",
+      "task_id": "routing_dev",
+      "parts": [
+        {
+          "id": "bolt",
+          "part": "bolt_m16x50",
+          "spawn": {
+            "xy": [
+              0.79,
+              -0.29
+            ],
+            "jitter": [
+              0,
+              0
+            ],
+            "yaw_jitter_deg": 17,
+            "pose": "lying"
+          }
+        },
+        {
+          "id": "nut",
+          "part": "nut_m30",
+          "spawn": {
+            "xy": [
+              0.84,
+              -0.13
+            ],
+            "jitter": [
+              0,
+              0
+            ],
+            "yaw_jitter_deg": 17,
+            "pose": "lying"
+          }
+        },
+        {
+          "id": "larger",
+          "part": "bolt_m24x70",
+          "spawn": {
+            "xy": [
+              0.61,
+              -0.34
+            ],
+            "jitter": [
+              0,
+              0
+            ],
+            "yaw_jitter_deg": 17,
+            "pose": "lying"
+          }
+        }
+      ],
+      "instructions": [
+        "Fit the M16 bolt in its bore after placing the M30 nut in its matching pocket."
+      ],
+      "ordered": true,
+      "spawn_swap": false,
+      "goals": [
+        {
+          "part": "nut",
+          "seat": "hex_m30"
+        },
+        {
+          "part": "bolt",
+          "seat": "bore_m16"
+        }
+      ],
+      "decoys": [
+        {
+          "part": "larger",
+          "not_in": [
+            "tray",
+            "hex_m24",
+            "hex_m30",
+            "hex_m36",
+            "bore_m16",
+            "bore_m24",
+            "bore_m30"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "key": "partial",
+    "seed": 1524070804,
+    "room": "real_cell",
+    "seated": "nut",
+    "spec": {
+      "kind": "tabletop",
+      "visibility": "public",
+      "task_id": "routing_dev",
+      "parts": [
+        {
+          "id": "bolt",
+          "part": "bolt_m16x50",
+          "spawn": {
+            "xy": [
+              0.75,
+              -0.3
+            ],
+            "jitter": [
+              0,
+              0
+            ],
+            "yaw_jitter_deg": 17,
+            "pose": "lying"
+          }
+        },
+        {
+          "id": "nut",
+          "part": "nut_m30",
+          "spawn": {
+            "xy": [
+              0.84,
+              -0.16
+            ],
+            "jitter": [
+              0,
+              0
+            ],
+            "yaw_jitter_deg": 17,
+            "pose": "lying"
+          }
+        },
+        {
+          "id": "larger",
+          "part": "bolt_m24x70",
+          "spawn": {
+            "xy": [
+              0.61,
+              -0.37
+            ],
+            "jitter": [
+              0,
+              0
+            ],
+            "yaw_jitter_deg": 17,
+            "pose": "lying"
+          }
+        }
+      ],
+      "instructions": [
+        "Leave the seated M30 nut in its pocket and fit the M16 bolt into its bore."
+      ],
+      "ordered": true,
+      "spawn_swap": false,
+      "goals": [
+        {
+          "part": "nut",
+          "seat": "hex_m30"
+        },
+        {
+          "part": "bolt",
+          "seat": "bore_m16"
+        }
+      ],
+      "decoys": [
+        {
+          "part": "larger",
+          "not_in": [
+            "tray",
+            "hex_m24",
+            "hex_m30",
+            "hex_m36",
+            "bore_m16",
+            "bore_m24",
+            "bore_m30"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "key": "stock-bolt",
+    "seed": 1524070806,
+    "room": "real_cell",
+    "task": "bolt_to_tray"
+  },
+  {
+    "key": "stock-washer",
+    "seed": 1524070807,
+    "room": "real_cell",
+    "task": "bolt_to_tray"
+  },
+  {
+    "key": "stock-fixture",
+    "seed": 1524070808,
+    "room": "real_cell",
+    "task": "bolt_and_nut_to_fixture"
+  }
+]
