@@ -1,0 +1,2368 @@
+{
+  "pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+  "runtime": {
+    "engine_dir": "/private/tmp/rc-pack-run88-4gbg4w7g/reality-check-practice/engine",
+    "bundle_published_from": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+    "engine_image_id": "sha256:099424b5ca365e5f197f37301ebe0935b0f8a232a02c7ec01eb13351a9b43d17",
+    "engine_uv_lock_sha256": "127c8fa9b70ff84d1aff4c0008c981c83edce80c09a38ee6774e608cbea01e2a",
+    "mujoco": "4.0.1",
+    "numpy": "2.4.6",
+    "python": "3.11.15",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "mujoco_gl": "cgl"
+  },
+  "opencv": "4.13.0",
+  "weights": "85e21066286a3c1c6a48f8fffec07c144d89fa162c1d1a4134a7e614fefb2a77",
+  "safety": "measure",
+  "shipping_source": "89af0a077bef7774df19ccc9b65c1721236b2fda49b2a0c2b17ca6ed2edd18f6",
+  "challenger_source": "6244f71870d5347b11ec637df2f56eb212423f84d58a1cc956a31233a28350cf",
+  "summary": {
+    "m24": {
+      "n": 8,
+      "shipping": {
+        "completions": 0,
+        "mean_score": 0.0
+      },
+      "challenger": {
+        "completions": 3,
+        "mean_score": 35.094
+      }
+    },
+    "m36": {
+      "n": 8,
+      "shipping": {
+        "completions": 5,
+        "mean_score": 54.349
+      },
+      "challenger": {
+        "completions": 4,
+        "mean_score": 43.008
+      }
+    },
+    "bolt_and_nut_to_fixture": {
+      "n": 2,
+      "shipping": {
+        "completions": 2,
+        "mean_score": 78.962
+      },
+      "challenger": {
+        "completions": 2,
+        "mean_score": 78.962
+      }
+    }
+  },
+  "pairs": [
+    {
+      "seed": 905610,
+      "variant": "m24",
+      "instruction": "Seat the M24 nut in its matching hex pocket.",
+      "room": "office",
+      "initial_state": "9aab6ec62fdb8a96c9a5dfbe9622dea8c0b94246e9370c5d2ad1ec9527f488d0",
+      "initial": {
+        "images": "cb92369ad839d7d3ad4048df3c24896708fec79c247eb516326bf32ddc72d20c",
+        "goal": "bb0cc2b111629aa42d93430be302fe06cc72f76130679a313f32fd74af69592a",
+        "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661"
+      },
+      "shipping": {
+        "steps": 1200,
+        "success": false,
+        "score": 0.0,
+        "action_hash": "7a33f2947a201557c9468290d7af47d3afa703a533a066eb0589d9c0bcc144a5",
+        "first_contact": {},
+        "pinch_steps": {},
+        "pinch_lift_mm": {},
+        "final": {
+          "goals": {
+            "m24": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.33122,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "decoys_clear": true,
+        "hold_steps": 0,
+        "joint_max_rad": 0.025000000000000022,
+        "grip_range": [
+          0.0,
+          1.0
+        ],
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 0.0,
+          "momentum_kg_m_s": 3.8682253849378556,
+          "power_w": 18.238001163833715
+        },
+        "in_process_act_s": 0.1886,
+        "calls": 95,
+        "reason": [
+          "edge nut remained upright after two pushes"
+        ],
+        "selection": [
+          {
+            "kind": "nut",
+            "seat": "hex_m24",
+            "source_xy": [
+              0.7715,
+              -0.23681
+            ],
+            "target_xy": [
+              0.50416,
+              -0.06584
+            ],
+            "pose": "on_edge",
+            "size": 24,
+            "nearest": "m24",
+            "source_error_mm": 2.07,
+            "seat_error_mm": 1.86
+          }
+        ]
+      },
+      "challenger": {
+        "steps": 240,
+        "success": true,
+        "score": 83.82410273669453,
+        "action_hash": "5824f512d75314d3a9380e412c3db179fdbca8a6f3aafe141a176681ce7833f8",
+        "first_contact": {
+          "m24": 112
+        },
+        "pinch_steps": {
+          "m24": 122
+        },
+        "pinch_lift_mm": {
+          "m24": 186.71
+        },
+        "final": {
+          "goals": {
+            "m24": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.00216,
+              "quality": 0.5094
+            }
+          },
+          "violations": []
+        },
+        "decoys_clear": true,
+        "hold_steps": 6,
+        "joint_max_rad": 0.025000000000000022,
+        "grip_range": [
+          0.0,
+          1.0
+        ],
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 50.21135505266648,
+          "momentum_kg_m_s": 3.8637212090743454,
+          "power_w": 13.575603079574819
+        },
+        "in_process_act_s": 0.1145,
+        "calls": 30,
+        "reason": [],
+        "selection": [
+          {
+            "kind": "nut",
+            "seat": "hex_m24",
+            "source_xy": [
+              0.77128,
+              -0.2363
+            ],
+            "target_xy": [
+              0.50416,
+              -0.06584
+            ],
+            "pose": "lying",
+            "size": 24,
+            "nearest": "m24",
+            "source_error_mm": 1.62,
+            "seat_error_mm": 1.86
+          }
+        ]
+      }
+    },
+    {
+      "seed": 905610,
+      "variant": "m36",
+      "instruction": "Seat the M36 nut in its matching hex pocket.",
+      "room": "office",
+      "initial_state": "9aab6ec62fdb8a96c9a5dfbe9622dea8c0b94246e9370c5d2ad1ec9527f488d0",
+      "initial": {
+        "images": "cb92369ad839d7d3ad4048df3c24896708fec79c247eb516326bf32ddc72d20c",
+        "goal": "42613865e0ae12340e1084a2def4229100d6ae60b84cf76822a6a55614d7cb7b",
+        "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661"
+      },
+      "shipping": {
+        "steps": 1200,
+        "success": false,
+        "score": 0.0,
+        "action_hash": "c6fa256ea7439229b8fbc1206cf5032f5395430070316686c308667a1c2ab6aa",
+        "first_contact": {},
+        "pinch_steps": {},
+        "pinch_lift_mm": {},
+        "final": {
+          "goals": {
+            "m36": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.36695,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "decoys_clear": true,
+        "hold_steps": 0,
+        "joint_max_rad": 0.0,
+        "grip_range": [
+          0.9967845165201435,
+          0.9967845165201435
+        ],
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 0.0,
+          "momentum_kg_m_s": 0.00034897191110780704,
+          "power_w": 7.114433170688747e-06
+        },
+        "in_process_act_s": 0.0226,
+        "calls": 75,
+        "reason": "nut size or position unresolved",
+        "selection": []
+      },
+      "challenger": {
+        "steps": 1200,
+        "success": false,
+        "score": 0.0,
+        "action_hash": "c6fa256ea7439229b8fbc1206cf5032f5395430070316686c308667a1c2ab6aa",
+        "first_contact": {},
+        "pinch_steps": {},
+        "pinch_lift_mm": {},
+        "final": {
+          "goals": {
+            "m36": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.36695,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "decoys_clear": true,
+        "hold_steps": 0,
+        "joint_max_rad": 0.0,
+        "grip_range": [
+          0.9967845165201435,
+          0.9967845165201435
+        ],
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 0.0,
+          "momentum_kg_m_s": 0.00034897191110780704,
+          "power_w": 7.114433170688747e-06
+        },
+        "in_process_act_s": 0.0206,
+        "calls": 75,
+        "reason": "nut size or position unresolved",
+        "selection": []
+      }
+    },
+    {
+      "seed": 905611,
+      "variant": "m24",
+      "instruction": "Seat the M24 nut in its matching hex pocket.",
+      "room": "workshop",
+      "initial_state": "ae403dd4d3fa96ba2af8bc253458dd85f60a8bfcae18e2224252bb5f1aa36505",
+      "initial": {
+        "images": "48b7ac4c7b1e78ac439549d96f45552fe367893ec682f50c13615866b8b17361",
+        "goal": "014913bba898ecfff8be81038e9906adea81c8d54f9c396c763333297469a2af",
+        "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661"
+      },
+      "shipping": {
+        "steps": 1200,
+        "success": false,
+        "score": 0.0,
+        "action_hash": "c6fa256ea7439229b8fbc1206cf5032f5395430070316686c308667a1c2ab6aa",
+        "first_contact": {},
+        "pinch_steps": {},
+        "pinch_lift_mm": {},
+        "final": {
+          "goals": {
+            "m24": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.37605,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "decoys_clear": true,
+        "hold_steps": 0,
+        "joint_max_rad": 0.0,
+        "grip_range": [
+          0.9967845165201435,
+          0.9967845165201435
+        ],
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 0.0,
+          "momentum_kg_m_s": 0.00034897191110780704,
+          "power_w": 7.114433170688747e-06
+        },
+        "in_process_act_s": 0.0215,
+        "calls": 75,
+        "reason": "nut size or position unresolved",
+        "selection": []
+      },
+      "challenger": {
+        "steps": 1200,
+        "success": false,
+        "score": 0.0,
+        "action_hash": "c6fa256ea7439229b8fbc1206cf5032f5395430070316686c308667a1c2ab6aa",
+        "first_contact": {},
+        "pinch_steps": {},
+        "pinch_lift_mm": {},
+        "final": {
+          "goals": {
+            "m24": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.37605,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "decoys_clear": true,
+        "hold_steps": 0,
+        "joint_max_rad": 0.0,
+        "grip_range": [
+          0.9967845165201435,
+          0.9967845165201435
+        ],
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 0.0,
+          "momentum_kg_m_s": 0.00034897191110780704,
+          "power_w": 7.114433170688747e-06
+        },
+        "in_process_act_s": 0.0212,
+        "calls": 75,
+        "reason": "nut size or position unresolved",
+        "selection": []
+      }
+    },
+    {
+      "seed": 905611,
+      "variant": "m36",
+      "instruction": "Seat the M36 nut in its matching hex pocket.",
+      "room": "workshop",
+      "initial_state": "ae403dd4d3fa96ba2af8bc253458dd85f60a8bfcae18e2224252bb5f1aa36505",
+      "initial": {
+        "images": "48b7ac4c7b1e78ac439549d96f45552fe367893ec682f50c13615866b8b17361",
+        "goal": "e5ed29c2a9186316250f0615034393949438fd447ac21323f61c75f8ac1862e5",
+        "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661"
+      },
+      "shipping": {
+        "steps": 232,
+        "success": true,
+        "score": 89.57955931924762,
+        "action_hash": "6a1983eede8383e0ecf571fe47682545b76aa369cf4185ada2be4c39468fe818",
+        "first_contact": {
+          "m36": 110
+        },
+        "pinch_steps": {
+          "m36": 116
+        },
+        "pinch_lift_mm": {
+          "m36": 189.67
+        },
+        "final": {
+          "goals": {
+            "m36": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.00161,
+              "quality": 0.7183
+            }
+          },
+          "violations": []
+        },
+        "decoys_clear": true,
+        "hold_steps": 6,
+        "joint_max_rad": 0.025000000000000133,
+        "grip_range": [
+          0.0,
+          1.0
+        ],
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 37.0630465626141,
+          "momentum_kg_m_s": 3.8506730572815995,
+          "power_w": 13.85552090847585
+        },
+        "in_process_act_s": 0.0965,
+        "calls": 29,
+        "reason": [],
+        "selection": [
+          {
+            "kind": "nut",
+            "seat": "hex_m36",
+            "source_xy": [
+              0.76745,
+              -0.22865
+            ],
+            "target_xy": [
+              0.61191,
+              -0.07761
+            ],
+            "pose": "lying",
+            "size": 36,
+            "nearest": "m36",
+            "source_error_mm": 7.42,
+            "seat_error_mm": 2.0
+          }
+        ]
+      },
+      "challenger": {
+        "steps": 224,
+        "success": true,
+        "score": 83.92239306574758,
+        "action_hash": "a74585b2c614d7404f6f5e9be6050a4e100e9ee1002f0f4fd0ce997cf363860c",
+        "first_contact": {
+          "m36": 101
+        },
+        "pinch_steps": {
+          "m36": 117
+        },
+        "pinch_lift_mm": {
+          "m36": 188.0
+        },
+        "final": {
+          "goals": {
+            "m36": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.00225,
+              "quality": 0.4781
+            }
+          },
+          "violations": []
+        },
+        "decoys_clear": true,
+        "hold_steps": 6,
+        "joint_max_rad": 0.025000000000000133,
+        "grip_range": [
+          0.0,
+          1.0
+        ],
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 30.600975202433972,
+          "momentum_kg_m_s": 3.841970292691741,
+          "power_w": 13.928807771633268
+        },
+        "in_process_act_s": 0.1139,
+        "calls": 28,
+        "reason": [],
+        "selection": [
+          {
+            "kind": "nut",
+            "seat": "hex_m36",
+            "source_xy": [
+              0.76694,
+              -0.22754
+            ],
+            "target_xy": [
+              0.61191,
+              -0.07761
+            ],
+            "pose": "lying",
+            "size": 36,
+            "nearest": "m36",
+            "source_error_mm": 6.36,
+            "seat_error_mm": 2.0
+          }
+        ]
+      }
+    },
+    {
+      "seed": 905612,
+      "variant": "m24",
+      "instruction": "Seat the M24 nut in its matching hex pocket.",
+      "room": "industrial_bay",
+      "initial_state": "17d7e6faf9a6430f553614a864fdd61fded8b3d8757f06324d7b13dfe69f0b32",
+      "initial": {
+        "images": "77e9391be35e2e9abd7c516898809eb6f1e8cd76c167ae07369f5c2545be7362",
+        "goal": "c2182b81078da6c7c2fef3b1d404f53ea8ff5e3e0c9c9b5f328136a357e5edf0",
+        "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661"
+      },
+      "shipping": {
+        "steps": 1200,
+        "success": false,
+        "score": 0.0,
+        "action_hash": "e5c98b291dd384ea69cb45c732ad26f489ce6af589e24a6d8396c008961aab41",
+        "first_contact": {},
+        "pinch_steps": {},
+        "pinch_lift_mm": {},
+        "final": {
+          "goals": {
+            "m24": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.30665,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "decoys_clear": true,
+        "hold_steps": 0,
+        "joint_max_rad": 0.025000000000000022,
+        "grip_range": [
+          0.0,
+          1.0
+        ],
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 0.0,
+          "momentum_kg_m_s": 3.8336028805398272,
+          "power_w": 16.477239151323484
+        },
+        "in_process_act_s": 0.1693,
+        "calls": 95,
+        "reason": [
+          "edge nut remained upright after two pushes"
+        ],
+        "selection": [
+          {
+            "kind": "nut",
+            "seat": "hex_m24",
+            "source_xy": [
+              0.75661,
+              -0.24423
+            ],
+            "target_xy": [
+              0.51961,
+              -0.0771
+            ],
+            "pose": "on_edge",
+            "size": 24,
+            "nearest": "m24",
+            "source_error_mm": 1.98,
+            "seat_error_mm": 1.05
+          }
+        ]
+      },
+      "challenger": {
+        "steps": 232,
+        "success": true,
+        "score": 98.70837695368309,
+        "action_hash": "30bcc1117a88aa4748fc9c7db477e8d5e432a3a47279ef72d2bcaf0bb8041ed4",
+        "first_contact": {
+          "m24": 104
+        },
+        "pinch_steps": {
+          "m24": 121
+        },
+        "pinch_lift_mm": {
+          "m24": 186.38
+        },
+        "final": {
+          "goals": {
+            "m24": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.00055,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        "decoys_clear": true,
+        "hold_steps": 6,
+        "joint_max_rad": 0.025000000000000133,
+        "grip_range": [
+          0.0,
+          1.0
+        ],
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 60.006884942488476,
+          "momentum_kg_m_s": 3.828071950262656,
+          "power_w": 13.215711463545546
+        },
+        "in_process_act_s": 0.106,
+        "calls": 29,
+        "reason": [],
+        "selection": [
+          {
+            "kind": "nut",
+            "seat": "hex_m24",
+            "source_xy": [
+              0.75631,
+              -0.24405
+            ],
+            "target_xy": [
+              0.51961,
+              -0.0771
+            ],
+            "pose": "lying",
+            "size": 24,
+            "nearest": "m24",
+            "source_error_mm": 1.74,
+            "seat_error_mm": 1.05
+          }
+        ]
+      }
+    },
+    {
+      "seed": 905612,
+      "variant": "m36",
+      "instruction": "Seat the M36 nut in its matching hex pocket.",
+      "room": "industrial_bay",
+      "initial_state": "17d7e6faf9a6430f553614a864fdd61fded8b3d8757f06324d7b13dfe69f0b32",
+      "initial": {
+        "images": "77e9391be35e2e9abd7c516898809eb6f1e8cd76c167ae07369f5c2545be7362",
+        "goal": "b70f56683254d042b99ee80dea580be5b693d596df6ca040e798205ffd3bde6f",
+        "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661"
+      },
+      "shipping": {
+        "steps": 1200,
+        "success": false,
+        "score": 0.0,
+        "action_hash": "c6fa256ea7439229b8fbc1206cf5032f5395430070316686c308667a1c2ab6aa",
+        "first_contact": {},
+        "pinch_steps": {},
+        "pinch_lift_mm": {},
+        "final": {
+          "goals": {
+            "m36": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.3277,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "decoys_clear": true,
+        "hold_steps": 0,
+        "joint_max_rad": 0.0,
+        "grip_range": [
+          0.9967845165201435,
+          0.9967845165201435
+        ],
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 0.0,
+          "momentum_kg_m_s": 0.00034897191110780704,
+          "power_w": 7.114433170688747e-06
+        },
+        "in_process_act_s": 0.0216,
+        "calls": 75,
+        "reason": "nut size or position unresolved",
+        "selection": []
+      },
+      "challenger": {
+        "steps": 1200,
+        "success": false,
+        "score": 0.0,
+        "action_hash": "c6fa256ea7439229b8fbc1206cf5032f5395430070316686c308667a1c2ab6aa",
+        "first_contact": {},
+        "pinch_steps": {},
+        "pinch_lift_mm": {},
+        "final": {
+          "goals": {
+            "m36": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.3277,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "decoys_clear": true,
+        "hold_steps": 0,
+        "joint_max_rad": 0.0,
+        "grip_range": [
+          0.9967845165201435,
+          0.9967845165201435
+        ],
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 0.0,
+          "momentum_kg_m_s": 0.00034897191110780704,
+          "power_w": 7.114433170688747e-06
+        },
+        "in_process_act_s": 0.0226,
+        "calls": 75,
+        "reason": "nut size or position unresolved",
+        "selection": []
+      }
+    },
+    {
+      "seed": 905613,
+      "variant": "m24",
+      "instruction": "Seat the M24 nut in its matching hex pocket.",
+      "room": "real_cell",
+      "initial_state": "e190572d9307545566a6d1bb358b1dc006e6247062042c0f5742eab8d82058de",
+      "initial": {
+        "images": "dcb2edcd06e0d9c4b3810eadf9f90fd52c0af397d51fbe9f8d0a06dc978a0aa8",
+        "goal": "3f9c89244b85d5516900d88212a4d9a21eb33ffe5de19afc5f5cc134a5391cc4",
+        "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661"
+      },
+      "shipping": {
+        "steps": 1200,
+        "success": false,
+        "score": 0.0,
+        "action_hash": "c6fa256ea7439229b8fbc1206cf5032f5395430070316686c308667a1c2ab6aa",
+        "first_contact": {},
+        "pinch_steps": {},
+        "pinch_lift_mm": {},
+        "final": {
+          "goals": {
+            "m24": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.43703,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "decoys_clear": true,
+        "hold_steps": 0,
+        "joint_max_rad": 0.0,
+        "grip_range": [
+          0.9967845165201435,
+          0.9967845165201435
+        ],
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 0.0,
+          "momentum_kg_m_s": 0.00034897191110780704,
+          "power_w": 7.114433170688747e-06
+        },
+        "in_process_act_s": 0.0205,
+        "calls": 75,
+        "reason": "nut size or position unresolved",
+        "selection": []
+      },
+      "challenger": {
+        "steps": 1200,
+        "success": false,
+        "score": 0.0,
+        "action_hash": "c6fa256ea7439229b8fbc1206cf5032f5395430070316686c308667a1c2ab6aa",
+        "first_contact": {},
+        "pinch_steps": {},
+        "pinch_lift_mm": {},
+        "final": {
+          "goals": {
+            "m24": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.43703,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "decoys_clear": true,
+        "hold_steps": 0,
+        "joint_max_rad": 0.0,
+        "grip_range": [
+          0.9967845165201435,
+          0.9967845165201435
+        ],
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 0.0,
+          "momentum_kg_m_s": 0.00034897191110780704,
+          "power_w": 7.114433170688747e-06
+        },
+        "in_process_act_s": 0.0226,
+        "calls": 75,
+        "reason": "nut size or position unresolved",
+        "selection": []
+      }
+    },
+    {
+      "seed": 905613,
+      "variant": "m36",
+      "instruction": "Seat the M36 nut in its matching hex pocket.",
+      "room": "real_cell",
+      "initial_state": "e190572d9307545566a6d1bb358b1dc006e6247062042c0f5742eab8d82058de",
+      "initial": {
+        "images": "dcb2edcd06e0d9c4b3810eadf9f90fd52c0af397d51fbe9f8d0a06dc978a0aa8",
+        "goal": "ffea80898e4c6d5f1ec974fa600b6bd14571ce2c29312b92d6bc9a3a9e5d323a",
+        "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661"
+      },
+      "shipping": {
+        "steps": 248,
+        "success": true,
+        "score": 81.56528038950565,
+        "action_hash": "1465f2e1dd0083f554297379ed449495b70650bab65c1a75f129a045920a3bdf",
+        "first_contact": {
+          "m36": 101
+        },
+        "pinch_steps": {
+          "m36": 140
+        },
+        "pinch_lift_mm": {
+          "m36": 189.46
+        },
+        "final": {
+          "goals": {
+            "m36": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0024,
+              "quality": 0.418
+            }
+          },
+          "violations": []
+        },
+        "decoys_clear": true,
+        "hold_steps": 6,
+        "joint_max_rad": 0.025000000000000022,
+        "grip_range": [
+          0.0,
+          1.0
+        ],
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 41.88243990635095,
+          "momentum_kg_m_s": 3.8349831552757694,
+          "power_w": 13.743117256572384
+        },
+        "in_process_act_s": 0.0907,
+        "calls": 31,
+        "reason": [],
+        "selection": [
+          {
+            "kind": "nut",
+            "seat": "hex_m36",
+            "source_xy": [
+              0.75865,
+              -0.25754
+            ],
+            "target_xy": [
+              0.54909,
+              -0.02863
+            ],
+            "pose": "lying",
+            "size": 36,
+            "nearest": "m36",
+            "source_error_mm": 4.36,
+            "seat_error_mm": 1.68
+          }
+        ]
+      },
+      "challenger": {
+        "steps": 248,
+        "success": true,
+        "score": 78.79886770568795,
+        "action_hash": "19a577ff58854b2c9339b53d3092c3e1da8dac1e972c01fd8760ff60afa87df8",
+        "first_contact": {
+          "m36": 109
+        },
+        "pinch_steps": {
+          "m36": 133
+        },
+        "pinch_lift_mm": {
+          "m36": 187.89
+        },
+        "final": {
+          "goals": {
+            "m36": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.00267,
+              "quality": 0.3171
+            }
+          },
+          "violations": []
+        },
+        "decoys_clear": true,
+        "hold_steps": 6,
+        "joint_max_rad": 0.025000000000000022,
+        "grip_range": [
+          0.0,
+          1.0
+        ],
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 31.5703369726162,
+          "momentum_kg_m_s": 3.8320291615748756,
+          "power_w": 13.685759265668157
+        },
+        "in_process_act_s": 0.1059,
+        "calls": 31,
+        "reason": [],
+        "selection": [
+          {
+            "kind": "nut",
+            "seat": "hex_m36",
+            "source_xy": [
+              0.75822,
+              -0.25631
+            ],
+            "target_xy": [
+              0.54909,
+              -0.02863
+            ],
+            "pose": "lying",
+            "size": 36,
+            "nearest": "m36",
+            "source_error_mm": 3.12,
+            "seat_error_mm": 1.68
+          }
+        ]
+      }
+    },
+    {
+      "seed": 905614,
+      "variant": "m24",
+      "instruction": "Seat the M24 nut in its matching hex pocket.",
+      "room": "office",
+      "initial_state": "d770fef6a72ebd89289391777205c547b05308df366d29109047f1acb48f3f77",
+      "initial": {
+        "images": "c127e89337f7485d5b587dcca7bb332f75095ed54789be52654abedcf907899c",
+        "goal": "ea02a628bec008b50cfb250c9b37dcc0e16d9f03e115796ca15558bbb88f0037",
+        "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661"
+      },
+      "shipping": {
+        "steps": 1200,
+        "success": false,
+        "score": 0.0,
+        "action_hash": "c00b2775f523e026ea6b532555f5b1f65058e087b7401857531e0ad0da5c7e1a",
+        "first_contact": {},
+        "pinch_steps": {},
+        "pinch_lift_mm": {},
+        "final": {
+          "goals": {
+            "m24": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.27115,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "decoys_clear": true,
+        "hold_steps": 0,
+        "joint_max_rad": 0.025000000000000022,
+        "grip_range": [
+          0.0,
+          1.0
+        ],
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 0.0,
+          "momentum_kg_m_s": 3.825521697260619,
+          "power_w": 19.817036671071932
+        },
+        "in_process_act_s": 0.1658,
+        "calls": 95,
+        "reason": [
+          "edge nut remained upright after two pushes"
+        ],
+        "selection": [
+          {
+            "kind": "nut",
+            "seat": "hex_m24",
+            "source_xy": [
+              0.75494,
+              -0.2562
+            ],
+            "target_xy": [
+              0.54622,
+              -0.10931
+            ],
+            "pose": "on_edge",
+            "size": 24,
+            "nearest": "m24",
+            "source_error_mm": 5.35,
+            "seat_error_mm": 1.39
+          }
+        ]
+      },
+      "challenger": {
+        "steps": 240,
+        "success": true,
+        "score": 98.21928094887363,
+        "action_hash": "38395ba262769c42812edd6ac38aa6766803aa4305e4967d12cedbda2ab99479",
+        "first_contact": {
+          "m24": 112
+        },
+        "pinch_steps": {
+          "m24": 122
+        },
+        "pinch_lift_mm": {
+          "m24": 185.54
+        },
+        "final": {
+          "goals": {
+            "m24": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.00082,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        "decoys_clear": true,
+        "hold_steps": 6,
+        "joint_max_rad": 0.025000000000000022,
+        "grip_range": [
+          0.0,
+          1.0
+        ],
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 50.350029557609794,
+          "momentum_kg_m_s": 3.817611871727631,
+          "power_w": 13.529165619710895
+        },
+        "in_process_act_s": 0.1008,
+        "calls": 30,
+        "reason": [],
+        "selection": [
+          {
+            "kind": "nut",
+            "seat": "hex_m24",
+            "source_xy": [
+              0.75472,
+              -0.25572
+            ],
+            "target_xy": [
+              0.54622,
+              -0.10931
+            ],
+            "pose": "lying",
+            "size": 24,
+            "nearest": "m24",
+            "source_error_mm": 4.87,
+            "seat_error_mm": 1.39
+          }
+        ]
+      }
+    },
+    {
+      "seed": 905614,
+      "variant": "m36",
+      "instruction": "Seat the M36 nut in its matching hex pocket.",
+      "room": "office",
+      "initial_state": "d770fef6a72ebd89289391777205c547b05308df366d29109047f1acb48f3f77",
+      "initial": {
+        "images": "c127e89337f7485d5b587dcca7bb332f75095ed54789be52654abedcf907899c",
+        "goal": "8245ecad365efd23635952823e5569c4dd5c4c9877f6fc34127f1308ee7099b5",
+        "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661"
+      },
+      "shipping": {
+        "steps": 400,
+        "success": true,
+        "score": 90.0036671058985,
+        "action_hash": "fa1ad77270b0a881808fb3c37335871cd0a845e8fe4ea7c3966bcafe31bcceac",
+        "first_contact": {
+          "m36": 132
+        },
+        "pinch_steps": {
+          "m36": 131
+        },
+        "pinch_lift_mm": {
+          "m36": 176.58
+        },
+        "final": {
+          "goals": {
+            "m36": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.00079,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        "decoys_clear": true,
+        "hold_steps": 6,
+        "joint_max_rad": 0.025000000000000022,
+        "grip_range": [
+          0.0,
+          1.0
+        ],
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 33.40548939188237,
+          "momentum_kg_m_s": 3.712587580260048,
+          "power_w": 18.866641528140065
+        },
+        "in_process_act_s": 0.1504,
+        "calls": 50,
+        "reason": [],
+        "selection": [
+          {
+            "kind": "nut",
+            "seat": "hex_m36",
+            "source_xy": [
+              0.66204,
+              -0.40626
+            ],
+            "target_xy": [
+              0.62165,
+              -0.09152
+            ],
+            "pose": "on_edge",
+            "size": 36,
+            "nearest": "m36",
+            "source_error_mm": 4.71,
+            "seat_error_mm": 1.37
+          }
+        ]
+      },
+      "challenger": {
+        "steps": 1200,
+        "success": false,
+        "score": 0.0,
+        "action_hash": "340c8f22cad748c0f9fa0ce49ae8c8caca6e259037e0a108dbba565126ee1fdd",
+        "first_contact": {},
+        "pinch_steps": {},
+        "pinch_lift_mm": {},
+        "final": {
+          "goals": {
+            "m36": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.32412,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "decoys_clear": true,
+        "hold_steps": 0,
+        "joint_max_rad": 0.02499999999999991,
+        "grip_range": [
+          1.0,
+          1.0
+        ],
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 0.0,
+          "momentum_kg_m_s": 3.724935269639238,
+          "power_w": 16.4487556098233
+        },
+        "in_process_act_s": 0.0915,
+        "calls": 78,
+        "reason": [
+          "no local wrist refinement"
+        ],
+        "selection": [
+          {
+            "kind": "nut",
+            "seat": "hex_m36",
+            "source_xy": [
+              0.66271,
+              -0.40548
+            ],
+            "target_xy": [
+              0.62165,
+              -0.09152
+            ],
+            "pose": "on_edge",
+            "size": 36,
+            "nearest": "m36",
+            "source_error_mm": 3.84,
+            "seat_error_mm": 1.37
+          }
+        ]
+      }
+    },
+    {
+      "seed": 905615,
+      "variant": "m24",
+      "instruction": "Seat the M24 nut in its matching hex pocket.",
+      "room": "workshop",
+      "initial_state": "599d3bb328b937d4bfc872f283eda04d024ce9b55764c774c8d035f550bbccc8",
+      "initial": {
+        "images": "9d6822526dafb544dad958330ae9f8c33572bac3bdbc0de582c33631f883ad23",
+        "goal": "696a0ece053d40d01a580115d5fd6744e2b94269d7a593ea8b1b15f513004030",
+        "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661"
+      },
+      "shipping": {
+        "steps": 1200,
+        "success": false,
+        "score": 0.0,
+        "action_hash": "c6fa256ea7439229b8fbc1206cf5032f5395430070316686c308667a1c2ab6aa",
+        "first_contact": {},
+        "pinch_steps": {},
+        "pinch_lift_mm": {},
+        "final": {
+          "goals": {
+            "m24": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.39993,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "decoys_clear": true,
+        "hold_steps": 0,
+        "joint_max_rad": 0.0,
+        "grip_range": [
+          0.9967845165201435,
+          0.9967845165201435
+        ],
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 0.0,
+          "momentum_kg_m_s": 0.00034897191110780704,
+          "power_w": 7.114433170688747e-06
+        },
+        "in_process_act_s": 0.0209,
+        "calls": 75,
+        "reason": "nut size or position unresolved",
+        "selection": []
+      },
+      "challenger": {
+        "steps": 1200,
+        "success": false,
+        "score": 0.0,
+        "action_hash": "c6fa256ea7439229b8fbc1206cf5032f5395430070316686c308667a1c2ab6aa",
+        "first_contact": {},
+        "pinch_steps": {},
+        "pinch_lift_mm": {},
+        "final": {
+          "goals": {
+            "m24": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.39993,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "decoys_clear": true,
+        "hold_steps": 0,
+        "joint_max_rad": 0.0,
+        "grip_range": [
+          0.9967845165201435,
+          0.9967845165201435
+        ],
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 0.0,
+          "momentum_kg_m_s": 0.00034897191110780704,
+          "power_w": 7.114433170688747e-06
+        },
+        "in_process_act_s": 0.0212,
+        "calls": 75,
+        "reason": "nut size or position unresolved",
+        "selection": []
+      }
+    },
+    {
+      "seed": 905615,
+      "variant": "m36",
+      "instruction": "Seat the M36 nut in its matching hex pocket.",
+      "room": "workshop",
+      "initial_state": "599d3bb328b937d4bfc872f283eda04d024ce9b55764c774c8d035f550bbccc8",
+      "initial": {
+        "images": "9d6822526dafb544dad958330ae9f8c33572bac3bdbc0de582c33631f883ad23",
+        "goal": "b92dd050a1f6cf91f9d6066043f87698ef8539fa97e20e4a3a820771b75e6a57",
+        "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661"
+      },
+      "shipping": {
+        "steps": 240,
+        "success": true,
+        "score": 84.4708436182626,
+        "action_hash": "f8c10792b70d8b586985ea6b3162ba081d555bf55d272ae7c9dab36eeb671843",
+        "first_contact": {
+          "m36": 110
+        },
+        "pinch_steps": {
+          "m36": 124
+        },
+        "pinch_lift_mm": {
+          "m36": 187.77
+        },
+        "final": {
+          "goals": {
+            "m36": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.00215,
+              "quality": 0.5129
+            }
+          },
+          "violations": []
+        },
+        "decoys_clear": true,
+        "hold_steps": 6,
+        "joint_max_rad": 0.025000000000000133,
+        "grip_range": [
+          0.0,
+          1.0
+        ],
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 38.36433356563393,
+          "momentum_kg_m_s": 3.8535911694823666,
+          "power_w": 14.069431506213695
+        },
+        "in_process_act_s": 0.0929,
+        "calls": 30,
+        "reason": [],
+        "selection": [
+          {
+            "kind": "nut",
+            "seat": "hex_m36",
+            "source_xy": [
+              0.76133,
+              -0.25413
+            ],
+            "target_xy": [
+              0.58928,
+              -0.04064
+            ],
+            "pose": "lying",
+            "size": 36,
+            "nearest": "m36",
+            "source_error_mm": 8.47,
+            "seat_error_mm": 3.49
+          }
+        ]
+      },
+      "challenger": {
+        "steps": 240,
+        "success": true,
+        "score": 93.25633248952187,
+        "action_hash": "5f53e4a83a5609d767c329de230714587d2fce8b10430c64912e7963a6baa3fd",
+        "first_contact": {
+          "m36": 109
+        },
+        "pinch_steps": {
+          "m36": 125
+        },
+        "pinch_lift_mm": {
+          "m36": 189.09
+        },
+        "final": {
+          "goals": {
+            "m36": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.00134,
+              "quality": 0.8241
+            }
+          },
+          "violations": []
+        },
+        "decoys_clear": true,
+        "hold_steps": 6,
+        "joint_max_rad": 0.025000000000000133,
+        "grip_range": [
+          0.0,
+          1.0
+        ],
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 32.277844914752976,
+          "momentum_kg_m_s": 3.8662119681013563,
+          "power_w": 13.929968035780686
+        },
+        "in_process_act_s": 0.1015,
+        "calls": 30,
+        "reason": [],
+        "selection": [
+          {
+            "kind": "nut",
+            "seat": "hex_m36",
+            "source_xy": [
+              0.76084,
+              -0.25285
+            ],
+            "target_xy": [
+              0.58928,
+              -0.04064
+            ],
+            "pose": "lying",
+            "size": 36,
+            "nearest": "m36",
+            "source_error_mm": 7.64,
+            "seat_error_mm": 3.49
+          }
+        ]
+      }
+    },
+    {
+      "seed": 905616,
+      "variant": "m24",
+      "instruction": "Seat the M24 nut in its matching hex pocket.",
+      "room": "industrial_bay",
+      "initial_state": "4a37b0642c7751fa1834d1e75dc977d61ad9772f7c4f24cc81d5c0ae1e8bfba5",
+      "initial": {
+        "images": "15ec01511d9f781451545703f66d8d5391bd4c562c3cefa89744a8ccde653da7",
+        "goal": "259f94a53e0a381b0c6fbded6ef50fe2215474894dfac1be19b1f08f2ebfd7b7",
+        "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661"
+      },
+      "shipping": {
+        "steps": 1200,
+        "success": false,
+        "score": 0.0,
+        "action_hash": "c6fa256ea7439229b8fbc1206cf5032f5395430070316686c308667a1c2ab6aa",
+        "first_contact": {},
+        "pinch_steps": {},
+        "pinch_lift_mm": {},
+        "final": {
+          "goals": {
+            "m24": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.27017,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "decoys_clear": true,
+        "hold_steps": 0,
+        "joint_max_rad": 0.0,
+        "grip_range": [
+          0.9967845165201435,
+          0.9967845165201435
+        ],
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 0.0,
+          "momentum_kg_m_s": 0.00034897191110780704,
+          "power_w": 7.114433170688747e-06
+        },
+        "in_process_act_s": 0.021,
+        "calls": 75,
+        "reason": "nut size or position unresolved",
+        "selection": []
+      },
+      "challenger": {
+        "steps": 1200,
+        "success": false,
+        "score": 0.0,
+        "action_hash": "c6fa256ea7439229b8fbc1206cf5032f5395430070316686c308667a1c2ab6aa",
+        "first_contact": {},
+        "pinch_steps": {},
+        "pinch_lift_mm": {},
+        "final": {
+          "goals": {
+            "m24": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.27017,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "decoys_clear": true,
+        "hold_steps": 0,
+        "joint_max_rad": 0.0,
+        "grip_range": [
+          0.9967845165201435,
+          0.9967845165201435
+        ],
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 0.0,
+          "momentum_kg_m_s": 0.00034897191110780704,
+          "power_w": 7.114433170688747e-06
+        },
+        "in_process_act_s": 0.0198,
+        "calls": 75,
+        "reason": "nut size or position unresolved",
+        "selection": []
+      }
+    },
+    {
+      "seed": 905616,
+      "variant": "m36",
+      "instruction": "Seat the M36 nut in its matching hex pocket.",
+      "room": "industrial_bay",
+      "initial_state": "4a37b0642c7751fa1834d1e75dc977d61ad9772f7c4f24cc81d5c0ae1e8bfba5",
+      "initial": {
+        "images": "15ec01511d9f781451545703f66d8d5391bd4c562c3cefa89744a8ccde653da7",
+        "goal": "ee7ef7abde4a6d2899a8c8b24074548123aae7870a82de78d2a8b0374c24c008",
+        "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661"
+      },
+      "shipping": {
+        "steps": 240,
+        "success": true,
+        "score": 89.17333707260573,
+        "action_hash": "a001068be070f70bd8398def670f5692bb04a353e1a5ad9160d21d4340d4d96c",
+        "first_contact": {
+          "m36": 108
+        },
+        "pinch_steps": {
+          "m36": 124
+        },
+        "pinch_lift_mm": {
+          "m36": 188.23
+        },
+        "final": {
+          "goals": {
+            "m36": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.00172,
+              "quality": 0.6794
+            }
+          },
+          "violations": []
+        },
+        "decoys_clear": true,
+        "hold_steps": 6,
+        "joint_max_rad": 0.025000000000000133,
+        "grip_range": [
+          0.0,
+          1.0
+        ],
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 37.575660137106645,
+          "momentum_kg_m_s": 3.740916940456588,
+          "power_w": 19.802783283114454
+        },
+        "in_process_act_s": 0.0944,
+        "calls": 30,
+        "reason": [],
+        "selection": [
+          {
+            "kind": "nut",
+            "seat": "hex_m36",
+            "source_xy": [
+              0.66958,
+              -0.41007
+            ],
+            "target_xy": [
+              0.60584,
+              -0.10456
+            ],
+            "pose": "lying",
+            "size": 36,
+            "nearest": "m36",
+            "source_error_mm": 5.99,
+            "seat_error_mm": 1.63
+          }
+        ]
+      },
+      "challenger": {
+        "steps": 240,
+        "success": true,
+        "score": 88.08726164158794,
+        "action_hash": "c7c718ed741b881952e98eee1005197b4ec49b7a7929108345b1ce2c42cd6ffb",
+        "first_contact": {
+          "m36": 109
+        },
+        "pinch_steps": {
+          "m36": 125
+        },
+        "pinch_lift_mm": {
+          "m36": 187.7
+        },
+        "final": {
+          "goals": {
+            "m36": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.00182,
+              "quality": 0.6413
+            }
+          },
+          "violations": []
+        },
+        "decoys_clear": true,
+        "hold_steps": 6,
+        "joint_max_rad": 0.025000000000000022,
+        "grip_range": [
+          0.0,
+          1.0
+        ],
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 36.03391361015477,
+          "momentum_kg_m_s": 3.7284628941335605,
+          "power_w": 20.304934925404673
+        },
+        "in_process_act_s": 0.1044,
+        "calls": 30,
+        "reason": [],
+        "selection": [
+          {
+            "kind": "nut",
+            "seat": "hex_m36",
+            "source_xy": [
+              0.66935,
+              -0.40866
+            ],
+            "target_xy": [
+              0.60584,
+              -0.10456
+            ],
+            "pose": "lying",
+            "size": 36,
+            "nearest": "m36",
+            "source_error_mm": 4.6,
+            "seat_error_mm": 1.63
+          }
+        ]
+      }
+    },
+    {
+      "seed": 905617,
+      "variant": "m24",
+      "instruction": "Seat the M24 nut in its matching hex pocket.",
+      "room": "real_cell",
+      "initial_state": "039083b005f36015c8e4690a83d5de8012a165d8bf633dda4c7dcaccb693210e",
+      "initial": {
+        "images": "e96181648337be80e0a4dcb5c9ef78d22b24eb1d06cd0fed010ddcfcc701a06b",
+        "goal": "a46ed3b3a977a9e4a5cfd6517b5e74f9c585db082a7ff1726fd1c1202453d0ff",
+        "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661"
+      },
+      "shipping": {
+        "steps": 1200,
+        "success": false,
+        "score": 0.0,
+        "action_hash": "c6fa256ea7439229b8fbc1206cf5032f5395430070316686c308667a1c2ab6aa",
+        "first_contact": {},
+        "pinch_steps": {},
+        "pinch_lift_mm": {},
+        "final": {
+          "goals": {
+            "m24": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.37923,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "decoys_clear": true,
+        "hold_steps": 0,
+        "joint_max_rad": 0.0,
+        "grip_range": [
+          0.9967845165201435,
+          0.9967845165201435
+        ],
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 0.0,
+          "momentum_kg_m_s": 0.00034897191110780704,
+          "power_w": 7.114433170688747e-06
+        },
+        "in_process_act_s": 0.0206,
+        "calls": 75,
+        "reason": "nut size or position unresolved",
+        "selection": []
+      },
+      "challenger": {
+        "steps": 1200,
+        "success": false,
+        "score": 0.0,
+        "action_hash": "c6fa256ea7439229b8fbc1206cf5032f5395430070316686c308667a1c2ab6aa",
+        "first_contact": {},
+        "pinch_steps": {},
+        "pinch_lift_mm": {},
+        "final": {
+          "goals": {
+            "m24": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.37923,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "decoys_clear": true,
+        "hold_steps": 0,
+        "joint_max_rad": 0.0,
+        "grip_range": [
+          0.9967845165201435,
+          0.9967845165201435
+        ],
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 0.0,
+          "momentum_kg_m_s": 0.00034897191110780704,
+          "power_w": 7.114433170688747e-06
+        },
+        "in_process_act_s": 0.0208,
+        "calls": 75,
+        "reason": "nut size or position unresolved",
+        "selection": []
+      }
+    },
+    {
+      "seed": 905617,
+      "variant": "m36",
+      "instruction": "Seat the M36 nut in its matching hex pocket.",
+      "room": "real_cell",
+      "initial_state": "039083b005f36015c8e4690a83d5de8012a165d8bf633dda4c7dcaccb693210e",
+      "initial": {
+        "images": "e96181648337be80e0a4dcb5c9ef78d22b24eb1d06cd0fed010ddcfcc701a06b",
+        "goal": "218d4ea74f7395a99cd40e8ae19642644f61369bd6fe519a76964657a1d9fd4b",
+        "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661"
+      },
+      "shipping": {
+        "steps": 1200,
+        "success": false,
+        "score": 0.0,
+        "action_hash": "c6fa256ea7439229b8fbc1206cf5032f5395430070316686c308667a1c2ab6aa",
+        "first_contact": {},
+        "pinch_steps": {},
+        "pinch_lift_mm": {},
+        "final": {
+          "goals": {
+            "m36": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.25206,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "decoys_clear": true,
+        "hold_steps": 0,
+        "joint_max_rad": 0.0,
+        "grip_range": [
+          0.9967845165201435,
+          0.9967845165201435
+        ],
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 0.0,
+          "momentum_kg_m_s": 0.00034897191110780704,
+          "power_w": 7.114433170688747e-06
+        },
+        "in_process_act_s": 0.0206,
+        "calls": 75,
+        "reason": "nut size or position unresolved",
+        "selection": []
+      },
+      "challenger": {
+        "steps": 1200,
+        "success": false,
+        "score": 0.0,
+        "action_hash": "c6fa256ea7439229b8fbc1206cf5032f5395430070316686c308667a1c2ab6aa",
+        "first_contact": {},
+        "pinch_steps": {},
+        "pinch_lift_mm": {},
+        "final": {
+          "goals": {
+            "m36": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.25206,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "decoys_clear": true,
+        "hold_steps": 0,
+        "joint_max_rad": 0.0,
+        "grip_range": [
+          0.9967845165201435,
+          0.9967845165201435
+        ],
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 0.0,
+          "momentum_kg_m_s": 0.00034897191110780704,
+          "power_w": 7.114433170688747e-06
+        },
+        "in_process_act_s": 0.0243,
+        "calls": 75,
+        "reason": "nut size or position unresolved",
+        "selection": []
+      }
+    },
+    {
+      "seed": 905618,
+      "variant": "bolt_and_nut_to_fixture",
+      "instruction": "Insert the smaller bolt into its hole and seat the nut in its hex pocket.",
+      "room": "office",
+      "initial_state": "af8202f9d44c9427aaf09c1cc61a95d27b90f10fd8e0e7ad9b71ff95028e4442",
+      "initial": {
+        "images": "e2a49756e41d6b2d2fd345c7a2494616a86b83425f0b4e37b6f3579d02c686ba",
+        "goal": "c9bee63542567fe8ee23ed69c82128eda9481fc96f7ef13453c16e88e767da46",
+        "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661"
+      },
+      "shipping": {
+        "steps": 1146,
+        "success": true,
+        "score": 75.54297699011832,
+        "action_hash": "983b2766d25819190b5dc5f82bc8cfb12c2ccf11f78108b11125e67a968c2fc2",
+        "first_contact": {
+          "small_bolt": 102,
+          "nut": 888
+        },
+        "pinch_steps": {
+          "small_bolt": 478,
+          "nut": 123
+        },
+        "pinch_lift_mm": {
+          "small_bolt": 264.88,
+          "nut": 175.86
+        },
+        "final": {
+          "goals": {
+            "small_bolt": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.00028,
+              "quality": 1.0
+            },
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.00092,
+              "quality": 0.9814
+            }
+          },
+          "violations": []
+        },
+        "decoys_clear": true,
+        "hold_steps": 6,
+        "joint_max_rad": 0.028000000000000025,
+        "grip_range": [
+          0.0,
+          1.0
+        ],
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 36.28769423443458,
+          "momentum_kg_m_s": 3.981901420875785,
+          "power_w": 41.86682611119397
+        },
+        "in_process_act_s": 0.3575,
+        "calls": 174,
+        "reason": [],
+        "selection": []
+      },
+      "challenger": {
+        "steps": 1146,
+        "success": true,
+        "score": 75.54297699011832,
+        "action_hash": "983b2766d25819190b5dc5f82bc8cfb12c2ccf11f78108b11125e67a968c2fc2",
+        "first_contact": {
+          "small_bolt": 102,
+          "nut": 888
+        },
+        "pinch_steps": {
+          "small_bolt": 478,
+          "nut": 123
+        },
+        "pinch_lift_mm": {
+          "small_bolt": 264.88,
+          "nut": 175.86
+        },
+        "final": {
+          "goals": {
+            "small_bolt": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.00028,
+              "quality": 1.0
+            },
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.00092,
+              "quality": 0.9814
+            }
+          },
+          "violations": []
+        },
+        "decoys_clear": true,
+        "hold_steps": 6,
+        "joint_max_rad": 0.028000000000000025,
+        "grip_range": [
+          0.0,
+          1.0
+        ],
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 36.28769423443458,
+          "momentum_kg_m_s": 3.981901420875785,
+          "power_w": 41.86682611119397
+        },
+        "in_process_act_s": 0.365,
+        "calls": 174,
+        "reason": [],
+        "selection": []
+      }
+    },
+    {
+      "seed": 905619,
+      "variant": "bolt_and_nut_to_fixture",
+      "instruction": "Put the smaller bolt in the hole that matches its size and the nut in the hex pocket that matches its size.",
+      "room": "workshop",
+      "initial_state": "d4de9518d8fece2b61aad1d55d4832961f38e01381b6ad98a7912b23349fa583",
+      "initial": {
+        "images": "7584a896d85f23da8c94119d374fc296c07e403df75bb9652425e99190c18be2",
+        "goal": "47609d17cb87991d9ec49c027079c3c01dfcb30fd0b8ca68ad16ae629d4e8a98",
+        "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661"
+      },
+      "shipping": {
+        "steps": 678,
+        "success": true,
+        "score": 82.38057062966196,
+        "action_hash": "2eb7d86e65080f44aa4d2eafdb95cc243820ed105b0db205718d01c4041df759",
+        "first_contact": {
+          "small_bolt": 137,
+          "nut": 556
+        },
+        "pinch_steps": {
+          "small_bolt": 230,
+          "nut": 116
+        },
+        "pinch_lift_mm": {
+          "small_bolt": 284.43,
+          "nut": 186.64
+        },
+        "final": {
+          "goals": {
+            "small_bolt": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.00042,
+              "quality": 0.9907
+            },
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.00105,
+              "quality": 0.9353
+            }
+          },
+          "violations": []
+        },
+        "decoys_clear": true,
+        "hold_steps": 6,
+        "joint_max_rad": 0.028000000000000025,
+        "grip_range": [
+          0.0,
+          1.0
+        ],
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 35.171173300772864,
+          "momentum_kg_m_s": 4.04331763302483,
+          "power_w": 26.46008363791423
+        },
+        "in_process_act_s": 0.3313,
+        "calls": 102,
+        "reason": [],
+        "selection": []
+      },
+      "challenger": {
+        "steps": 678,
+        "success": true,
+        "score": 82.38057062966196,
+        "action_hash": "2eb7d86e65080f44aa4d2eafdb95cc243820ed105b0db205718d01c4041df759",
+        "first_contact": {
+          "small_bolt": 137,
+          "nut": 556
+        },
+        "pinch_steps": {
+          "small_bolt": 230,
+          "nut": 116
+        },
+        "pinch_lift_mm": {
+          "small_bolt": 284.43,
+          "nut": 186.64
+        },
+        "final": {
+          "goals": {
+            "small_bolt": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.00042,
+              "quality": 0.9907
+            },
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.00105,
+              "quality": 0.9353
+            }
+          },
+          "violations": []
+        },
+        "decoys_clear": true,
+        "hold_steps": 6,
+        "joint_max_rad": 0.028000000000000025,
+        "grip_range": [
+          0.0,
+          1.0
+        ],
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 35.171173300772864,
+          "momentum_kg_m_s": 4.04331763302483,
+          "power_w": 26.46008363791423
+        },
+        "in_process_act_s": 0.3357,
+        "calls": 102,
+        "reason": [],
+        "selection": []
+      }
+    }
+  ]
+}
