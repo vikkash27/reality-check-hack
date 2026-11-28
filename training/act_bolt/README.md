@@ -1,0 +1,7 @@
+# DEX-12 single-task ACT
+
+Predeclared standalone run on the exact parents in parents.json. The validation set contains four disjoint parents. Optimiser, normalisation and gradient updates see training parents only. Every sample begins on a real decision JPEG, uses three current RGB cameras at 192×108, seven measured proprioceptive values, and eight contiguous 20 Hz rows. Targets are differences in successive commanded joint positions and the recorded absolute gripper command. Inference consumes the first four predicted rows per call.
+
+Genuine LeRobot 0.7 ACTPolicy, ImageNet ResNet18 fine-tuned end to end, 256-wide transformer with four encoder layers, one decoder layer, eight heads, feedforward width 1024, CVAE with two encoder layers, latent size 32, KL weight 1. AdamW, batch 24, head LR 0.0001, backbone LR 0.00001, weight decay 0.0001, gradient clip 1, fixed seed 18371. Sample all training windows by random permutations. Target 10,000 updates. Single RTX PRO 6000 sandbox with a hard 6,600-second lifetime and no retries. Stop the fit by 6,300 seconds so the final checkpoint can be verified.
+
+Export at steps 100, 500, 1000, 2000, 4000, 6000, 8000, 10000 and at the time cap. Select minimum mean per-parent, train-standardised absolute error on the full eight-row validation chunks. Break ties in favour of the earlier checkpoint. Physical evaluation seeds are excluded from selection. First step-100 export goes to evaluation as a pilot. The FLUX hybrid needs a separate allocation and physical evidence to proceed.
