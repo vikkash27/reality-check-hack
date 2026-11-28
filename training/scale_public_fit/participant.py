@@ -41,6 +41,10 @@ class ScalePolicy(Policy):
         response = self.executor.act(packet)
         actions = response.get("actions", [response])
         base = np.array([[*a["values"], a["gripper"]] for a in actions])
+        if not np.isfinite(base).all():
+            raise ValueError("nonfinite executor action")
+        base[:, :6] = np.clip(base[:, :6], -0.05, 0.05)
+        base[:, 6] = np.clip(base[:, 6], 0, 1)
         rows = commands(base, pred, "flux", packet["proprio"]["gripper"])
         return {
             "type": "action_chunk",
