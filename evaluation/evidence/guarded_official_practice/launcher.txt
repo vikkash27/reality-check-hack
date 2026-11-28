@@ -1,0 +1,38 @@
+Reality Check practice: optional, never a submission prerequisite.
+no --model: practicing the local weights in --weights-dir; provenance records no model id. A submission needs a public Hugging Face model link.
+release manifest: /pack/runtime/release.json (rc-policy-v13, image manifest sha256:2f1c2229eb45fd94bba7bdaf0bee623246d96f2664f24396ff41adc872842f99)
+Checks: repository: no findings
+Checks: model snapshot: no findings
+Checks: numeric formats: 1 finding(s)
+  warn dtype_unchecked_format calibration.npz: 1 file(s) with extension .npz (calibration.npz...) cannot be dtype-checked cheaply; numeric format is your responsibility. This check reads file headers only; it cannot see dtype casts or quantization applied when your code loads the model (for example load_in_4bit). See /numeric-formats. FP32, BF16 and FP16 are the baseline; consider merging adapters onto a BF16 base.
+Provenance (what this practice run used)
+  Git commit:             32a3e5ce1e0fdbc3ffb63619f32ac93204b988cc
+  HF snapshot:            none (local weights, no model id)
+  Weights:                /Users/vikkash/.t3/projects/reality-check-hack/.local/releases/kazy/4437ceb9dcab7be8e8e52ee15bed89dd37d857a3-ab823f483316f619f091c7a2201249b8ef1f5127/weights (--weights-dir)
+  Image platform digest:  sha256:44c732f59be0be553e9ed6a1b2094f01d6065a0394280f4b6038f02816a40375
+  Image manifest digest:  sha256:2f1c2229eb45fd94bba7bdaf0bee623246d96f2664f24396ff41adc872842f99
+  Submission tree hash:   sha256:e4888315279ee5e593ce67064bb4c395e49f765918e7c3f9e219f706e829069a
+PRACTICE RESULT: functional check on aarch64 host, GPU: none requested (a GPU-dependent policy may fail on this host; pass --gpus all), image linux/arm64. It is not proof of judged RTX PRO 6000 behavior, timing or memory, and not a hidden-task score. Practice is optional and never a submission prerequisite.
+waiting for policy /healthz and /readyz ...
+warmup act 1/3
+warmup act 2/3
+warmup act 3/3
+  task                     seed  result            steps   points  notes
+  bolt_to_tray                0  success             222    99.34  precision 100%
+  bolt_to_tray                1  success             298    95.10  precision 100%
+  bolt_to_tray                2  success             217    99.67  precision 100%
+  bolt_to_tray                3  success             305    94.76  precision 100%
+  bolt_and_nut_to_fixture     0  success             716    80.97  precision 88% (limited by nut_m30 height)
+  bolt_and_nut_to_fixture     1  success            1182    74.52  precision 87% (limited by nut_m30 position)
+  bolt_and_nut_to_fixture     2  success             788    74.69  precision 42% (limited by nut_m30 position)
+  bolt_and_nut_to_fixture     3  success            1026    72.38  precision 33% (limited by nut_m30 position)
+Public task means:
+  bolt_to_tray               97.22 pts
+  bolt_and_nut_to_fixture    75.64 pts
+Resource summary (this machine, not the judging hardware):
+  load          ready after 1.3 s (policy start to the first warmup /act; judged startup plus warmup allows 1800 s per policy start, paid again for each task)
+  peak memory   not measured (container cgroup not readable on this host) (judged limit 100g combined CPU + GPU)
+  /act calls    734 calls, p50 2.3 ms, p95 19.4 ms, max 56.0 ms
+  /act per rep  median 0.4 s, max 1.1 s of the 90 s judged budget (8 repetitions)
+PRACTICE RESULT: functional check on aarch64 host, GPU: none requested (a GPU-dependent policy may fail on this host; pass --gpus all), image linux/arm64. It is not proof of judged RTX PRO 6000 behavior, timing or memory, and not a hidden-task score. Practice is optional and never a submission prerequisite.
+VERDICT: public mean 86.43 pts · 8 repetitions · 0 with clamps · 0 safety notices
