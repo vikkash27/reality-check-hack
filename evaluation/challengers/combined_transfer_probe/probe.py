@@ -54,7 +54,10 @@ def run(policy, scene, ref):
                     score_at_matched_horizon_360=score360,terminal=w.score(),calls=calls,arm_rows_with_motion=moving,
                     max_abs_command_delta_rad=max_delta,max_abs_target_change_rad=max_target,
                     max_abs_measured_joint_drift_rad=max_joint,distinct_commanded_gripper=sorted(grippers),
-                    action_sha256=digest.hexdigest(),diagnostics=policy.diagnostics(),
+                    action_sha256=digest.hexdigest(),
+                    applied_rows=len(w.applied_rows),
+                    applied_rows_sha256=sha256(np.asarray(w.applied_rows, dtype="<f8").tobytes()).hexdigest(),
+                    diagnostics=policy.diagnostics(),
                     constraint_control=dict(score=ref["score"],fingerprint=ref["observation_sha256"])),provenance(w.eng)
 
 

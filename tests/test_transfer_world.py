@@ -108,6 +108,22 @@ class NativeTests(unittest.TestCase):
                 self.assertEqual(w.applied_rows, [])
                 self.assertFalse(w.step([0] * 6 + [1])["done"])
 
+    def test_capture_retains_protective_stop_as_failed_demonstration(self):
+        from unittest.mock import patch
+
+        import numpy as np
+        from data_pipeline.transfer_teacher.capture import trial
+
+        world = self.world("bin_drop")
+        command = np.array([0.05, 0.05, -0.05, 0.05, 0, 0, 1.0])
+        with patch("data_pipeline.transfer_teacher.capture.Sequence") as teacher:
+            teacher.return_value.action.return_value = (command, "item0.approach")
+            outcome, trace = trial(world, world.mj, 60)
+        self.assertFalse(outcome["accepted"])
+        self.assertEqual(outcome["world_score"]["end_reason"], "protective_stop")
+        self.assertEqual(len(trace["action"]), outcome["world_score"]["protective_stop"]["step"])
+        np.testing.assert_array_equal(trace["action"], world.applied_rows)
+
     def test_team_checks_transient_and_refreshed_violations(self):
         w = self.world("bin_drop")
         for sample in (3, 11):  # ten physics substeps, then the refreshed end state
