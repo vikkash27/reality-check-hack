@@ -1,0 +1,97 @@
+diff --git a/fastener_goals/policy.py b/fastener_goals/policy.py
+index 9391892..d5eb773 100644
+--- a/fastener_goals/policy.py
++++ b/fastener_goals/policy.py
+@@ -28,6 +28,8 @@ class GroundedNut(NutSkill):
+             self.half_height = NUT_MM[self.nut_size][1] / 2000
+             self.pinch_height = self.half_height + .0022
+         pose = placement.part
++        self.obstacles = pose.get("obstacles", [])
++        self.recent_edge = None
+         self.xy = pose['xy'].copy()
+         self.nut_yaw, self.pose = pose['yaw'], pose['pose']
+         self.side_xy = self.xy.copy()
+diff --git a/fixture/nut.py b/fixture/nut.py
+index aaac961..b5733f8 100644
+--- a/fixture/nut.py
++++ b/fixture/nut.py
+@@ -142,6 +142,19 @@ class NutSkill:
+             else:
+                 from kit_choice import wrist_pose
+                 part = wrist_pose(obs, self.xy, self.nut_size)
++                if self.nut_size == 24 and self.stage == "observe":
++                    from edge_grasp import wrist_edge
++                    # Corroborate the wrist drawing with the initial right-view source.
++                    edge = wrist_edge(obs, self.side_xy)
++                    if edge is not None:
++                        self.recent_edge = step, edge
++                        part = edge
++                    elif (self.recent_edge is not None and self.recent_edge[0] == step - 8
++                          and part is not None and np.linalg.norm(self.recent_edge[1]["xy"] - part["xy"]) < .005
++                          and part["margin_px"] < 1.5):
++                        # Last glimpse gave a decisive edge fit, now at the same
++                        # centre with a weak silhouette and a rim-like highlight.
++                        part = self.recent_edge[1]
+                 # Require current wrist evidence even when a side view suggested an edge.
+                 self.edge_yaw = None
+             if part is not None and part["source"] == "wrist":
+@@ -154,12 +167,17 @@ class NutSkill:
+         release_z = self.top_z + self.held[2] + self.half_height + .005
+         push_start = self.xy - .064 * self.push
+         push_end = self.xy + .025 * self.push
++        # Top of the upright M24 is 10 mm lower than the stock M30.
++        sweep_height = .156 if self.nut_size == 24 else .166
++        if self.nut_size == 24 and self.stage == "push_across" and state["gripper"] > .12:
++            self._fail("gripper did not close before edge sweep")
++            return packet([(np.zeros(6), 1.)] * 8)
+         where = {
+             "observe": (self.xy, TABLE_Z + .285, self.heading, 1.),
+             "reobserve": (self.xy, TABLE_Z + .285, self.heading, 1.),
+             "push_approach": (push_start, TABLE_Z + .21, self.heading, 0.),
+-            "push_down": (push_start, TABLE_Z + .166, self.heading, 0.),
+-            "push_across": (push_end, TABLE_Z + .166, self.heading, 0.),
++            "push_down": (push_start, TABLE_Z + sweep_height, self.heading, 0.),
++            "push_across": (push_end, TABLE_Z + sweep_height, self.heading, 0.),
+             "push_up": (push_end, TABLE_Z + .29, self.heading, 0.),
+             "orient": (self.xy, TABLE_Z + .231, self.heading, 1.),
+             "descend": (self.xy, grasp_z, self.heading, 1.),
+@@ -180,6 +198,9 @@ class NutSkill:
+         else:
+             response = self._move(ee, goal, angle, grip)
+         if self.stage == "close" and elapsed >= 24:
++            if self.nut_size == 24 and self.attempt and not .18 <= state["gripper"] <= .36:
++                self._fail("measured pinch outside M24 opening band")
++                return packet([(np.zeros(6), 1.)] * 8)
+             w, x, y, z = state["ee_quat"]
+             skew = np.array([[0, -z, y], [z, 0, -x], [-y, x, 0]])
+             palm = np.eye(3) + 2 * (w * skew + skew @ skew)
+@@ -202,6 +223,13 @@ class NutSkill:
+                         self.push = np.array([math.cos(axis), math.sin(axis)])
+                         if self.push[0] < 0:
+                             self.push *= -1
++                        if self.nut_size == 24:
++                            from edge_grasp import sweep_direction
++                            safe = sweep_direction(self.xy, self.push, self.obstacles)
++                            if safe is None:
++                                self._fail("M24 sweep obstructed")
++                                return packet([(np.zeros(6), 1.)] * 8)
++                            self.push = safe
+                         self.heading = equivalent(axis + math.pi / 2, self.heading, math.pi)
+                         self.attempt += 1
+                         self._enter("push_approach", step + 8)
+diff --git a/rgb_readout.py b/rgb_readout.py
+index 1f3e0ba..2414aee 100644
+--- a/rgb_readout.py
++++ b/rgb_readout.py
+@@ -106,6 +106,11 @@ def select(obs, selector, mode, head=None, encode=None):
+         pose["pose"] = "lying" if flat else "on_edge"
+     placement = grounding.Placement("nut", f"hex_m{size}", pose, source, target,
+                                     yaw + np.pi / 6, perception.TOP)
++    if size == 24:
++        from edge_grasp import unique_source
++        if not unique_source(placement, inventory):
++            return [], inventory, "M24 source or sweep clearance ambiguous"
++        pose["obstacles"] = [part.xy.copy() for part in inventory if part is not inventory[index]]
+     return [placement], inventory, None
+ 
+ 

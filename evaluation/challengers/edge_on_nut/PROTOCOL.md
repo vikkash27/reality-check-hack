@@ -1,0 +1,7 @@
+# DEX-16 edge grasp freeze
+
+Core evaluation lane under Vikkash. Input 75ad4f5. The intervention is a guarded M24 tip, wrist reacquisition and pinch on the frozen RGB participant. Exports, evaluation and tests belong to this directory. Reverting to the RGB arm removes the intervention.
+
+The development bank is 98173000–98173007. The fresh panel uses 98173040–98173055 twice each, once per requested size, and untouched stock public fixture episodes on 98173056–98173063. Room and spawn posture follow the unchanged nut perception evaluator. All 40 fresh cases run in each of three isolated arms, with jitter, clutter, 1,200 steps and safety enforcement. Only the evaluator sees contacts and ground truth. No training or sealed examples. The participant sees step, anonymous episode ID, current and goal JPEGs, instruction and participant proprioception.
+
+Compare participant source hashes, reset hashes, settled nut posture, bilateral pad contact and lift, seat/release/rest, score, wrong-part contact and final clearance, protective stops, clamps, safety peaks and action hashes. Count physical lift at 20 mm above reset while both pads touch. Report joint results separately from the stock public nut goal. Promote only with a fresh edge M24 gain over both controls, preserved successful flat M24, M36 and stock cases against both controls, and no new wrong-part contact or safety regression. A promotion also requires the exact export to pass the organiser self-test and judged-image execution. No official submission.
