@@ -4,13 +4,76 @@
   "baseline": "7dc723c6ce81fac35d72a179f6be42bc5663d0c3",
   "pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
   "scope": "First release observation only. Predict terminal tray centre minus washer centre in tray heading coordinates, clipped to 30 mm (zero on successful placements). Apply once to the release, open and retreat XY IK waypoint. All approaches, grasps and baseline release heights/timing unchanged.",
-  "pilot_train": [861401,861405,861411,861413,861417,861419],
-  "fresh_train": [923001,923003,923005,923007,923009,923011,923013,923015,923017,923019,923021,923023,923025,923027,923029,923031,923033,923035,923037,923039,923041,923043,923045,923047],
-  "washer_test": [923101,923103,923105,923107,923109,923111,923113,923115,923117,923119,923121,923123],
-  "bolt_test": [923200,923202],
-  "fixture_test": [923300,923301],
-  "rooms": ["office","workshop","industrial_bay","real_cell"],
+  "pilot_train": [
+    861401,
+    861405,
+    861411,
+    861413,
+    861417,
+    861419
+  ],
+  "fresh_train": [
+    923001,
+    923003,
+    923005,
+    923007,
+    923009,
+    923011,
+    923013,
+    923015,
+    923017,
+    923019,
+    923021,
+    923023,
+    923025,
+    923027,
+    923029,
+    923031,
+    923033,
+    923035,
+    923037,
+    923039,
+    923041,
+    923043,
+    923045,
+    923047
+  ],
+  "washer_test": [
+    923101,
+    923103,
+    923105,
+    923107,
+    923109,
+    923111,
+    923113,
+    923115,
+    923117,
+    923119,
+    923121,
+    923123
+  ],
+  "bolt_test": [
+    923200,
+    923202
+  ],
+  "fixture_test": [
+    923300,
+    923301
+  ],
+  "rooms": [
+    "office",
+    "workshop",
+    "industrial_bay",
+    "real_cell"
+  ],
   "room_rule": "Pilot retains archived room. Each other group cycles rooms in list order.",
   "fit": "Train parents only. Ridge in native wrist feature space plus measured gripper and heading. Fixed regularization. Zero/native-random interventions on trained head. Same features from pooled RGB in RGB-only ridge control. Sample evaluation features before intervention at identical states. No test optimization.",
-  "promotion": "Higher washer placements than classical and RGB controls, evidence for native embedding contribution versus random and zero, no added protective stops or wrong seats, equal bolt and fixture action hashes. Otherwise stop. One Modal sandbox maximum."
+  "promotion": "Higher washer placements than classical and RGB controls, evidence for native embedding contribution versus random and zero, no added protective stops or wrong seats, equal bolt and fixture action hashes. Otherwise stop. One Modal sandbox maximum.",
+  "curriculum_train": [
+    7942101,
+    7942103,
+    7942105,
+    7942107
+  ],
+  "curriculum_rule": "Prospective supplement from the first two public-curriculum training shards. Clean variant only. Admit only after archival action and full state-hash replay matches. Rooms follow parent manifest."
 }
