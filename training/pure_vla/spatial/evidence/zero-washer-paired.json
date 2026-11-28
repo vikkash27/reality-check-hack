@@ -1,0 +1,1747 @@
+{
+  "decision": "No-go. Neither expanded arm secured a lift or placed a target on the four original development starts on either platform. Official release gate remains unqualified.",
+  "generated_at": "2026-11-28 Europe/London",
+  "private_volume": "reality-check-flux3-pilot",
+  "runtime_image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+  "organiser_pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+  "scoring_limit_s": 60,
+  "training_inputs": {
+    "original_index_sha256": "71cd7d2ebd87ca251868572531126a94360fcae76ddce4dae35bb20819a76077",
+    "original_high_resolution_manifest_sha256": "528c0871ee0c46c8b07b7c19a4c8cace60db78b531027498bc8de134ff4bc14c",
+    "original_membership_sha256": "0f53bdbd4b3de72093b4e080e3130662f1177f1e307900215f1cd69e23e9d9fe",
+    "original_asset_certificate_sha256": "0820fb4efbeded98213ab6b8d5d315feb757daf9776b7f740a33375eccdb7523",
+    "expanded_manifest_sha256": "a4ff90c7abc6c7c26104c7a57f786ff740d89e28bf6ca1920ced56c3f0e0c07d",
+    "expanded_source_archive_sha256": "65b7045ab9df100a7ac832e1c6211b3a0b68180ea3e797cd751a8f961f18c2ae",
+    "original_retained_train": {
+      "bolt": 101,
+      "fixture": 100
+    },
+    "original_retained_validation": {
+      "bolt": 4,
+      "fixture": 4
+    },
+    "excluded_washer_target": {
+      "train": 99,
+      "validation": 4
+    },
+    "incidental_washers_in_retained_original": {
+      "train_parents": 67,
+      "train_instances": 101,
+      "validation_parents": 2,
+      "validation_instances": 3
+    },
+    "expanded_train": {
+      "windows": 1044,
+      "rows": 6264,
+      "trajectories": 37,
+      "physical_groups": 33
+    },
+    "original_aperture_audit": {
+      "train/bolt": {
+        "final_no_later_close": 101,
+        "first_open_after_close": 101,
+        "onsets_at_observation": 101,
+        "onsets_covered_by_six_step_label": 101,
+        "parents": 101,
+        "parents_with_post_carry_open": 101,
+        "post_carry_open_onsets": 101,
+        "post_carry_open_rows_in_six_step_labels": 1204
+      },
+      "train/fixture": {
+        "final_no_later_close": 100,
+        "first_open_after_close": 271,
+        "intermediate_later_regrasp_command": 131,
+        "onsets_at_observation": 231,
+        "onsets_covered_by_six_step_label": 231,
+        "parents": 100,
+        "parents_with_post_carry_open": 100,
+        "post_carry_open_onsets": 231,
+        "post_carry_open_rows_in_six_step_labels": 17802
+      },
+      "validation/bolt": {
+        "final_no_later_close": 4,
+        "first_open_after_close": 4,
+        "onsets_at_observation": 4,
+        "onsets_covered_by_six_step_label": 4,
+        "parents": 4,
+        "parents_with_post_carry_open": 4,
+        "post_carry_open_onsets": 4,
+        "post_carry_open_rows_in_six_step_labels": 39
+      },
+      "validation/fixture": {
+        "final_no_later_close": 4,
+        "first_open_after_close": 10,
+        "intermediate_later_regrasp_command": 6,
+        "onsets_at_observation": 10,
+        "onsets_covered_by_six_step_label": 10,
+        "parents": 4,
+        "parents_with_post_carry_open": 4,
+        "post_carry_open_onsets": 10,
+        "post_carry_open_rows_in_six_step_labels": 816
+      }
+    }
+  },
+  "deployment": {
+    "action_rows": 6,
+    "joint_command": "Six increments from the prior commanded target, bounded at plus or minus 0.05 rad",
+    "gripper": "Absolute opening in [0,1]",
+    "inputs": "Six RGB views resized from native JPEGs to 96x54 in current wrist/left/right then goal wrist/left/right order, literal UTF-8 instruction, six measured joint positions and gripper opening.",
+    "trainable": "All 788234 deployed parameters start randomly initialized. The future arm additionally optimizes 25351 training-only parameters discarded at export.",
+    "selector": "Equal average of parent-balanced and category-balanced masked imitation validation losses every 250 updates on eight original bolt/fixture parents.",
+    "supervision": "Successful simulation teacher actions only. Partial terminal chunks carry boolean masks for all seven channels."
+  },
+  "fits": {
+    "original201": {
+      "training_report_sha256": "30919712cea9c4d36abfdfc4c6371082fac42d064b64142bd0b1232f4cdbe8e7",
+      "private_model": "runs/spatial-no-washer-ecf6fce43d/trained/step-01250.pt",
+      "modal_fit": {
+        "app": "ap-UTqJ1mpPG5jJ81dCtEVI1F",
+        "sandbox": "sb-S951pRvPnGRTg1uQeE9VhS",
+        "volume": "reality-check-flux3-pilot",
+        "image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+        "commit": "d05fc68dd087d586caa4dd094a24f2d15d9f3bab",
+        "sources": {
+          "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "model.py": "639560b9d642771848c41385d3e6aecc2ce49b6721d8bcb753bdfe98ba9e52aa",
+          "spatial/__init__.py": "8e16cc65308223ae5ebf464316ca1a4276a2db5d3b3ca80b9a541cb7814b7726",
+          "spatial/model.py": "2ecdc3ae497ac0730b2e4dc183b2102885a61eb8213695ea6033304733056899",
+          "spatial/fit.py": "ff16efa051c6116a6bef3e3f916554b192c10d1b698c517b95b02ce093dec393"
+        }
+      },
+      "training": {
+        "gpu": "NVIDIA B200",
+        "torch": "2.14.1+cu130",
+        "format": "pure-spatial-v1",
+        "batch": 96,
+        "seed": 78226,
+        "train": {
+          "parents": 201,
+          "windows": 16671,
+          "valid_rows": 99640,
+          "partial_windows": 122,
+          "last16_windows": 515,
+          "strata": {
+            "approach": 3312,
+            "closing": 372,
+            "carry": 5736,
+            "opening": 372,
+            "after_open": 3217,
+            "late_closed": 1621,
+            "other": 2041
+          }
+        },
+        "validation": {
+          "parents": 8,
+          "windows": 698,
+          "valid_rows": 4179,
+          "partial_windows": 3,
+          "last16_windows": 19,
+          "strata": {
+            "approach": 150,
+            "closing": 14,
+            "carry": 251,
+            "opening": 14,
+            "after_open": 130,
+            "late_closed": 65,
+            "other": 74
+          }
+        },
+        "first_update": {
+          "loss": 0.4780188202857971,
+          "gradient_norm": 0.6370643377304077,
+          "examples": 96,
+          "valid_action_rows": 576
+        },
+        "fit_seconds": 32.353344433000004,
+        "worker_seconds": 64.591258423,
+        "peak_gpu_bytes": 1360604672,
+        "updates": 4000,
+        "precision": "fp32 TF32-enabled matrix operations",
+        "optimizer": "AdamW",
+        "selected_file": "step-01250.pt",
+        "selected_sha256": "31eff268855dec4722942cead9d76d6c57372b11b9ba2cfc2dbdb22781cf4b49",
+        "selected_step": 1250,
+        "params": 788234,
+        "initial_sha256": "2988ea85c33cb91b89e49a23818d23784cde828adce8fc1eaffc8dd9c79c0e09",
+        "seen_windows": 16671,
+        "seen_parents": 201
+      },
+      "selected_validation": {
+        "score": 0.0916866838399853,
+        "parents_mean": 0.08258602023124695,
+        "joint": 0.031138690188527107,
+        "aperture": 0.049901269376277924,
+        "strata": {
+          "approach": 0.07625272870063782,
+          "closing": 0.10870034247636795,
+          "carry": 0.05618050694465637,
+          "opening": 0.20449675619602203,
+          "after_open": 0.056298915296792984,
+          "late_closed": 0.11581378430128098,
+          "other": 0.08776839822530746
+        },
+        "step": 1250,
+        "last_train_loss": 0.07819598913192749,
+        "seen_windows": 16671,
+        "fit_seconds": 20.916743236000002,
+        "checkpoint": "step-01250.pt",
+        "sha256": "31eff268855dec4722942cead9d76d6c57372b11b9ba2cfc2dbdb22781cf4b49"
+      },
+      "sdk_selftest": {
+        "result": "ALL PASS",
+        "passed": 13,
+        "skipped_optional": 1,
+        "log_sha256": "93b9a96f36b712f8b2a89d606739335a1ef5f865838012e319290644dc1fcdac"
+      },
+      "rtx": {
+        "sha256": "b80b6ad87e8a2111cd0da318e12cb6a385d1449f4d596a04e84f4743c0d75891",
+        "runtime": {
+          "checkpoint": "31eff268855dec4722942cead9d76d6c57372b11b9ba2cfc2dbdb22781cf4b49",
+          "pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "load_s": 0.19576447299999966,
+          "cold_s": 14.996740178000001,
+          "warm_p50_s": 0.009095592000001318,
+          "warm_p95_s": 0.00937596950000028,
+          "cumulative_200_calls_s": 16.81235702800003,
+          "peak_gpu_bytes": 39522304,
+          "http_transport": false,
+          "runtime_torch": "2.14.1+cu130",
+          "six_native_jpegs": true,
+          "repeated_identical_input": true
+        },
+        "original_counts": {
+          "n": 4,
+          "initiated": 4,
+          "contact": 0,
+          "positive_bilateral_lift_ticks": 0,
+          "transfer": 0,
+          "settled_placement": 0,
+          "force_above_150N": 1,
+          "stopped": 2
+        },
+        "cases": [
+          {
+            "seed": 7688102,
+            "goals": {
+              "small_bolt": "bore_m16",
+              "nut": "hex_m30"
+            },
+            "reset": {
+              "physics": "001aa1c029141641b7d8619c84042b83b91d3959c188c671e3322ba00c27c7f0",
+              "images": "03e1d2178f4e5589c473d4f2698303cda4fac1f8fbb984c5d511806fcd34b506"
+            },
+            "initiated": true,
+            "target_contact": {
+              "small_bolt": null,
+              "nut": null
+            },
+            "target_contact_steps": {
+              "small_bolt": 0,
+              "nut": 0
+            },
+            "bilateral_lift_ticks": {
+              "small_bolt": 0,
+              "nut": 0
+            },
+            "peak_lift_mm": {
+              "small_bolt": 0.05967692609990492,
+              "nut": 0.00018614723918189413
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "steps": 835,
+            "calls": 140,
+            "peak_tcp_force_n": 0.0,
+            "stops": {
+              "limit": "plane:back",
+              "value": -0.5,
+              "step": 835
+            },
+            "native_act_s": 1.0339174620000016,
+            "applied_sha256": "f685e7e68416300655b6282a644249aec6b535c43d01b6b66a776b1ea7b089bb"
+          },
+          {
+            "seed": 7688103,
+            "goals": {
+              "near": "tray"
+            },
+            "reset": {
+              "physics": "34ec8128395f95db9027d293f605cd4fed19a9edb5bdf97471f883bfae20d4e3",
+              "images": "fec85e3f48b8c9cf2b78d33a2fcb2c49cb2f175ab287030c6ac5a32f2776800c"
+            },
+            "initiated": true,
+            "target_contact": {
+              "near": null
+            },
+            "target_contact_steps": {
+              "near": 0
+            },
+            "bilateral_lift_ticks": {
+              "near": 0
+            },
+            "peak_lift_mm": {
+              "near": 0.00018614723919056775
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "steps": 1200,
+            "calls": 200,
+            "peak_tcp_force_n": 0.0,
+            "stops": null,
+            "native_act_s": 1.408687509000007,
+            "applied_sha256": "b7607fdfc6eb644974406ddf98c8b4d988eb16261aa12714fe3f583bd57cf897"
+          },
+          {
+            "seed": 7688104,
+            "goals": {
+              "ring": "tray"
+            },
+            "reset": {
+              "physics": "3ce31fdbdccb025365397771f50944f238ff8bc7a0906d3e1956bed177766f6d",
+              "images": "802dfa2cdb52dd0818211234f5875be2fc1356f7634c4cd9fbfa3d8b0ea0817c"
+            },
+            "initiated": true,
+            "target_contact": {
+              "ring": null
+            },
+            "target_contact_steps": {
+              "ring": 0
+            },
+            "bilateral_lift_ticks": {
+              "ring": 0
+            },
+            "peak_lift_mm": {
+              "ring": 0.00025262306877198853
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "steps": 1200,
+            "calls": 200,
+            "peak_tcp_force_n": 0.0,
+            "stops": null,
+            "native_act_s": 1.046527552999926,
+            "applied_sha256": "ec222766ad16ecff879e8a27992c622189f80d4501c7af2981787cac743764e5"
+          },
+          {
+            "seed": 7688105,
+            "goals": {
+              "bolt": "tray"
+            },
+            "reset": {
+              "physics": "3b6a21d2a9b6cd424b966609a851e7447b49020ef0be535cbc47e7eff78ab26e",
+              "images": "9b64edfe86ef640adb7be2afd502885e21a802d64c1999f8f6e07ea6fcefc731"
+            },
+            "initiated": true,
+            "target_contact": {
+              "bolt": null
+            },
+            "target_contact_steps": {
+              "bolt": 0
+            },
+            "bilateral_lift_ticks": {
+              "bolt": 0
+            },
+            "peak_lift_mm": {
+              "bolt": 0.059676926099913596
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "steps": 751,
+            "calls": 126,
+            "peak_tcp_force_n": 154.04465757499216,
+            "stops": {
+              "evaluator_force_stop_n": 154.04465757499216,
+              "step": 751
+            },
+            "native_act_s": 0.8261154300000655,
+            "applied_sha256": "4021fce7c9b0c902e65c10496940c91ae977119c32582368f6ba7432a2999f60"
+          }
+        ]
+      },
+      "native": {
+        "sha256": "384d459fdfd8c47e957e6c9d981bf979906327298387a6332fcf390a273fc682",
+        "runtime": {
+          "benchmark_sha256": "fe4dde75b7b588631ec61c28f8b6c8ace0c54e69291b97dbf994ec9e26655221",
+          "protocol_sha256": "e727965c9562d9b03d70860189738cca57784246852e1712abf40b821d3e5527",
+          "scorer_sha256": "3a129ba9504ed6c327ce88bf33395b188534f8a2fd3d3acb83e5a50c3b8cd169",
+          "load_s": 0.008268667001175345,
+          "pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+          "device": "cpu",
+          "torch": "2.14.1",
+          "mujoco": "4.0.1"
+        },
+        "original_counts": {
+          "n": 4,
+          "initiated": 4,
+          "contact": 0,
+          "positive_bilateral_lift_ticks": 0,
+          "transfer": 0,
+          "settled_placement": 0,
+          "force_above_150N": 0,
+          "stopped": 2
+        },
+        "cases": [
+          {
+            "seed": 7688102,
+            "variant": "original",
+            "goals": {
+              "small_bolt": "bore_m16",
+              "nut": "hex_m30"
+            },
+            "reset": {
+              "physics": "a0b0a5be8c3c531b0b730fa49932034fcbc83f603e816b72a09794b152e58c0d",
+              "images": "0cfd15a05664ab1b981d2566f2ed9ad40e58273a592d0463d7ca1a17efa6941a"
+            },
+            "initiated": true,
+            "target_contact": {
+              "small_bolt": null,
+              "nut": null
+            },
+            "target_contact_steps": {
+              "small_bolt": 0,
+              "nut": 0
+            },
+            "bilateral_lift_ticks": {
+              "small_bolt": 0,
+              "nut": 0
+            },
+            "peak_lift_mm": {
+              "small_bolt": 0.05967692609991186,
+              "nut": 0.0001861472391870983
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "steps": 798,
+            "calls": 133,
+            "peak_tcp_force_n": 0.0,
+            "stops": {
+              "limit": "plane:back",
+              "value": -0.5,
+              "step": 798
+            },
+            "native_act_s": 0.7809788709928398,
+            "applied_sha256": "c79fb55791946f2bb67f17bb96f6db5a6dd131e707ead8d63f9b293b4a419e17"
+          },
+          {
+            "seed": 7688103,
+            "variant": "original",
+            "goals": {
+              "near": "tray"
+            },
+            "reset": {
+              "physics": "48940531a3942387ca52b17e531863e05a672d1a3ef8a79ed80419c4f65acc0d",
+              "images": "9c17afe705effd4417d9aec8cbaaec116209b3466f82950f0e97dcf1687e4b0f"
+            },
+            "initiated": true,
+            "target_contact": {
+              "near": null
+            },
+            "target_contact_steps": {
+              "near": 0
+            },
+            "bilateral_lift_ticks": {
+              "near": 0
+            },
+            "peak_lift_mm": {
+              "near": 0.00018614723926689558
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "steps": 1196,
+            "calls": 200,
+            "peak_tcp_force_n": 0.0,
+            "stops": {
+              "limit": "joint:J3",
+              "value": -30.0,
+              "step": 1196
+            },
+            "native_act_s": 2.6424578389996896,
+            "applied_sha256": "ea387da87b14ecb35915e434312d1417a59f102ae2214bb0d7c41333535a3c6d"
+          },
+          {
+            "seed": 7688103,
+            "variant": "far-counterfactual",
+            "goals": {
+              "far": "tray"
+            },
+            "reset": {
+              "physics": "48940531a3942387ca52b17e531863e05a672d1a3ef8a79ed80419c4f65acc0d",
+              "images": "9c17afe705effd4417d9aec8cbaaec116209b3466f82950f0e97dcf1687e4b0f"
+            },
+            "initiated": true,
+            "target_contact": {
+              "far": null
+            },
+            "target_contact_steps": {
+              "far": 0
+            },
+            "bilateral_lift_ticks": {
+              "far": 0
+            },
+            "peak_lift_mm": {
+              "far": 0.00018614723926342613
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "steps": 1200,
+            "calls": 200,
+            "peak_tcp_force_n": 0.0,
+            "stops": null,
+            "native_act_s": 2.391876300005606,
+            "applied_sha256": "d2f1457fb1d4205220496e3f2d8545a225e07164ab8de884801d31afe6dd6637"
+          },
+          {
+            "seed": 7688104,
+            "variant": "original",
+            "goals": {
+              "ring": "tray"
+            },
+            "reset": {
+              "physics": "688ec9ad1dc1e1030070a65058e0b3ea22ac86135c1af70318e23a580c744dcb",
+              "images": "058f7918ce12b5068ba6ef31974c25701a3ddd802f5053f30d7e61c449490a60"
+            },
+            "initiated": true,
+            "target_contact": {
+              "ring": null
+            },
+            "target_contact_steps": {
+              "ring": 0
+            },
+            "bilateral_lift_ticks": {
+              "ring": 0
+            },
+            "peak_lift_mm": {
+              "ring": 0.0002526230579915495
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "steps": 1200,
+            "calls": 200,
+            "peak_tcp_force_n": 0.0,
+            "stops": null,
+            "native_act_s": 1.6091269199932867,
+            "applied_sha256": "bcf687708dca06d56c67a41cfb0d68947fd1738730cccdb12197b68f0d62e9c0"
+          },
+          {
+            "seed": 7688105,
+            "variant": "original",
+            "goals": {
+              "bolt": "tray"
+            },
+            "reset": {
+              "physics": "d16aa6e1b8f4497e45dc49645bd7010ce566bd04a763b8a641555419e34341bd",
+              "images": "1725dd2acdcde947a95b9dfb8b6cbfaf5f6c636cf203d39702156cc69d2b83c1"
+            },
+            "initiated": true,
+            "target_contact": {
+              "bolt": null
+            },
+            "target_contact_steps": {
+              "bolt": 0
+            },
+            "bilateral_lift_ticks": {
+              "bolt": 0
+            },
+            "peak_lift_mm": {
+              "bolt": 0.05967692609991186
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "steps": 1200,
+            "calls": 200,
+            "peak_tcp_force_n": 0.0,
+            "stops": null,
+            "native_act_s": 1.0602844169861783,
+            "applied_sha256": "73aca77a8065848cb8b393b3d9f0d4192a3a644d56de2738718e75337ba4f7e8"
+          }
+        ]
+      }
+    },
+    "action-only": {
+      "training_report_sha256": "09a5baf652c576c697bf582d461774d901398a9831441ccb03b5ff6d52f8d187",
+      "private_model": "runs/spatial-broader-pair-7be2ebc0ff/action-only/step-01750.pt",
+      "modal_fit": {
+        "app": "ap-Kzu8zy5heekxefkdnbzyjQ",
+        "sandbox": "sb-Uh4RelOSQfmrQ2eF4rbRoq",
+        "volume": "reality-check-flux3-pilot",
+        "image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+        "commit": "e537c7a0676e5177d15036af687ee864a5c9ee85",
+        "sources": {
+          "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "model.py": "639560b9d642771848c41385d3e6aecc2ce49b6721d8bcb753bdfe98ba9e52aa",
+          "spatial/__init__.py": "8e16cc65308223ae5ebf464316ca1a4276a2db5d3b3ca80b9a541cb7814b7726",
+          "spatial/model.py": "2ecdc3ae497ac0730b2e4dc183b2102885a61eb8213695ea6033304733056899",
+          "spatial/fit.py": "ff16efa051c6116a6bef3e3f916554b192c10d1b698c517b95b02ce093dec393",
+          "spatial/broader/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "spatial/broader/future.py": "0aab01f19dff4a15f146b7922d26b4d346169a9e1715a820818125927cd116d7",
+          "spatial/broader/fit.py": "9defd5da8b032e35398719a225abf641be24daff6f614ca8cafb6d718f674a1c"
+        }
+      },
+      "training": {
+        "gpu": "NVIDIA B200",
+        "torch": "2.14.1+cu130",
+        "format": "pure-spatial-v1",
+        "batch": 96,
+        "seed": 78226,
+        "train": {
+          "parents": 234,
+          "windows": 17715,
+          "valid_rows": 105904,
+          "partial_windows": 122,
+          "last16_windows": 541,
+          "strata": {
+            "approach": 3637,
+            "closing": 411,
+            "carry": 6126,
+            "opening": 394,
+            "after_open": 3260,
+            "late_closed": 1766,
+            "other": 2121
+          },
+          "trajectories": 238,
+          "future_valid": 16904,
+          "future_omitted": 811,
+          "future_delta_ticks": [
+            24,
+            24,
+            38
+          ]
+        },
+        "validation": {
+          "parents": 8,
+          "windows": 698,
+          "valid_rows": 4179,
+          "partial_windows": 3,
+          "last16_windows": 19,
+          "strata": {
+            "approach": 150,
+            "closing": 14,
+            "carry": 251,
+            "opening": 14,
+            "after_open": 130,
+            "late_closed": 65,
+            "other": 74
+          },
+          "trajectories": 8,
+          "future_valid": 670,
+          "future_omitted": 28,
+          "future_delta_ticks": [
+            24,
+            24,
+            30
+          ]
+        },
+        "aux_weight": 0.0,
+        "first_update": {
+          "step": 1,
+          "motor": 0.4909832179546356,
+          "future": 0.6850596070289612,
+          "overall": 0.4909832179546356,
+          "grad_norm": 0.6426558494567871,
+          "policy_after_update_sha256": "ca7ffa71142a7a23760347dbdea3bb91cf19300d16cde66e9b6312171213b134"
+        },
+        "fit_seconds": 30.017523274,
+        "worker_seconds": 70.332852137,
+        "peak_gpu_bytes": 1413068800,
+        "steps": 4000,
+        "selected_file": "step-01750.pt",
+        "selected_sha256": "b138f921fa13a8f3a56294bbe132f68cb724dd05925e0e10bd2646ad9cd6e835",
+        "selected_step": 1750,
+        "policy_params": 788234,
+        "train_only_auxiliary_params": 25351,
+        "sampler_sha256": "5b375c442a93dfb0e2f7be91a6769384cb3c887cb97ef6633d4f21ab198850f8",
+        "policy_initial_sha256": "2988ea85c33cb91b89e49a23818d23784cde828adce8fc1eaffc8dd9c79c0e09",
+        "auxiliary_initial_sha256": "8e221991d41766c75fa6d9c00a5c8fbfbb7c647d389ea7e85783d8bce203654e",
+        "physical_groups": 234,
+        "unique_windows": 17715,
+        "valid_future_window_samples": 351667,
+        "sampling": {
+          "by_source": {
+            "original": {
+              "draws": 360565,
+              "unique_groups": 201,
+              "min": 622,
+              "median": 1416.0,
+              "max": 4007
+            },
+            "expansion": {
+              "draws": 23435,
+              "unique_groups": 33,
+              "min": 524,
+              "median": 601.0,
+              "max": 1263
+            }
+          },
+          "by_source_family": {
+            "expansion": {
+              "nut_pocket": 12858,
+              "bolt_bore": 5441,
+              "bolt_tray_standing": 2104,
+              "nut_size_selection": 3032
+            },
+            "original": {
+              "bolt": 87805,
+              "fixture": 272760
+            }
+          },
+          "by_source_phase": {
+            "expansion": {
+              "approach": 6086,
+              "closing": 3032,
+              "carry": 6019,
+              "opening": 1799,
+              "after_open": 810,
+              "late_closed": 3821,
+              "other": 1868
+            },
+            "original": {
+              "approach": 60780,
+              "closing": 28973,
+              "carry": 87690,
+              "opening": 30006,
+              "after_open": 62037,
+              "late_closed": 42583,
+              "other": 48496
+            }
+          },
+          "definition": "Half uniform over all windows, half uniform over the seven observed action/phase bins. No source or family quota."
+        }
+      },
+      "selected_validation": {
+        "score": 0.09331444118704114,
+        "parents_mean": 0.0752866342663765,
+        "joint": 0.02997841127216816,
+        "aperture": 0.04036562889814377,
+        "strata": {
+          "approach": 0.06847518682479858,
+          "closing": 0.09647858142852783,
+          "carry": 0.05576750636100769,
+          "opening": 0.3818798065185547,
+          "after_open": 0.05192502215504646,
+          "late_closed": 0.06502550095319748,
+          "other": 0.059844132512807846
+        },
+        "step": 1750,
+        "future": {
+          "valid": 670,
+          "q_mae_rad": 0.12792146739675037,
+          "measured_aperture_mae": 0.3552565923377649
+        },
+        "fit_seconds": 19.963632232000002,
+        "file": "step-01750.pt",
+        "sha256": "b138f921fa13a8f3a56294bbe132f68cb724dd05925e0e10bd2646ad9cd6e835"
+      },
+      "sdk_selftest": {
+        "result": "ALL PASS",
+        "passed": 13,
+        "skipped_optional": 1,
+        "log_sha256": "69bbdabee65c150c0d0b7261f371030e9198dff7891cfbbfa4e56153566386bc"
+      },
+      "rtx": {
+        "sha256": "244433413eada8135682f50e7598d8613d71b51a7c697dbcef05505a34f1f931",
+        "runtime": {
+          "checkpoint": "b138f921fa13a8f3a56294bbe132f68cb724dd05925e0e10bd2646ad9cd6e835",
+          "pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "load_s": 0.2531977489999999,
+          "cold_s": 14.673088366999998,
+          "warm_p50_s": 0.009006515999999465,
+          "warm_p95_s": 0.009192936399999851,
+          "cumulative_200_calls_s": 16.47223014699999,
+          "peak_gpu_bytes": 39522304,
+          "http_transport": false,
+          "runtime_torch": "2.14.1+cu130",
+          "six_native_jpegs": true,
+          "repeated_identical_input": true
+        },
+        "original_counts": {
+          "n": 4,
+          "initiated": 4,
+          "contact": 0,
+          "positive_bilateral_lift_ticks": 0,
+          "transfer": 0,
+          "settled_placement": 0,
+          "force_above_150N": 2,
+          "stopped": 2
+        },
+        "cases": [
+          {
+            "seed": 7688102,
+            "goals": {
+              "small_bolt": "bore_m16",
+              "nut": "hex_m30"
+            },
+            "reset": {
+              "physics": "001aa1c029141641b7d8619c84042b83b91d3959c188c671e3322ba00c27c7f0",
+              "images": "03e1d2178f4e5589c473d4f2698303cda4fac1f8fbb984c5d511806fcd34b506"
+            },
+            "initiated": true,
+            "target_contact": {
+              "small_bolt": null,
+              "nut": null
+            },
+            "target_contact_steps": {
+              "small_bolt": 0,
+              "nut": 0
+            },
+            "bilateral_lift_ticks": {
+              "small_bolt": 0,
+              "nut": 0
+            },
+            "peak_lift_mm": {
+              "small_bolt": 0.05967692609990492,
+              "nut": 0.00018614723918189413
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "steps": 163,
+            "calls": 28,
+            "peak_tcp_force_n": 153.75389118355068,
+            "stops": {
+              "evaluator_force_stop_n": 153.75389118355068,
+              "step": 163
+            },
+            "native_act_s": 0.2163931800000043,
+            "applied_sha256": "aaf10698ffb53192fbf60be9b44d2d6da0c08002fba07044318168b50541d682"
+          },
+          {
+            "seed": 7688103,
+            "goals": {
+              "near": "tray"
+            },
+            "reset": {
+              "physics": "34ec8128395f95db9027d293f605cd4fed19a9edb5bdf97471f883bfae20d4e3",
+              "images": "fec85e3f48b8c9cf2b78d33a2fcb2c49cb2f175ab287030c6ac5a32f2776800c"
+            },
+            "initiated": true,
+            "target_contact": {
+              "near": null
+            },
+            "target_contact_steps": {
+              "near": 0
+            },
+            "bilateral_lift_ticks": {
+              "near": 0
+            },
+            "peak_lift_mm": {
+              "near": 0.00018614723918362885
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "steps": 464,
+            "calls": 78,
+            "peak_tcp_force_n": 153.35725563925854,
+            "stops": {
+              "evaluator_force_stop_n": 153.35725563925854,
+              "step": 464
+            },
+            "native_act_s": 0.4913494150000268,
+            "applied_sha256": "6b70da0c6c76d14c4de969ac0e464909d5775d869251c8db330cf21477b196fd"
+          },
+          {
+            "seed": 7688104,
+            "goals": {
+              "ring": "tray"
+            },
+            "reset": {
+              "physics": "3ce31fdbdccb025365397771f50944f238ff8bc7a0906d3e1956bed177766f6d",
+              "images": "802dfa2cdb52dd0818211234f5875be2fc1356f7634c4cd9fbfa3d8b0ea0817c"
+            },
+            "initiated": true,
+            "target_contact": {
+              "ring": null
+            },
+            "target_contact_steps": {
+              "ring": 0
+            },
+            "bilateral_lift_ticks": {
+              "ring": 0
+            },
+            "peak_lift_mm": {
+              "ring": 0.00025262306877198853
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "steps": 1200,
+            "calls": 200,
+            "peak_tcp_force_n": 6.780756221379089,
+            "stops": null,
+            "native_act_s": 1.1898831430000136,
+            "applied_sha256": "7291716f85ae696750307307b9053df450a56d8ab12092973c096025d3bab408"
+          },
+          {
+            "seed": 7688105,
+            "goals": {
+              "bolt": "tray"
+            },
+            "reset": {
+              "physics": "3b6a21d2a9b6cd424b966609a851e7447b49020ef0be535cbc47e7eff78ab26e",
+              "images": "9b64edfe86ef640adb7be2afd502885e21a802d64c1999f8f6e07ea6fcefc731"
+            },
+            "initiated": true,
+            "target_contact": {
+              "bolt": null
+            },
+            "target_contact_steps": {
+              "bolt": 0
+            },
+            "bilateral_lift_ticks": {
+              "bolt": 0
+            },
+            "peak_lift_mm": {
+              "bolt": 0.059676926099913596
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "steps": 1200,
+            "calls": 200,
+            "peak_tcp_force_n": 96.24440004423376,
+            "stops": null,
+            "native_act_s": 1.3116424820000816,
+            "applied_sha256": "928d4435446e655776f1447dac7d89b473f5b3573d434dd4d10afc8e61ece43d"
+          }
+        ]
+      },
+      "native": {
+        "sha256": "baf9eae33603bc0c3a985c964770f0e423d75d0aeb1ed8577f9d54e2e4016959",
+        "runtime": {
+          "benchmark_sha256": "fe4dde75b7b588631ec61c28f8b6c8ace0c54e69291b97dbf994ec9e26655221",
+          "protocol_sha256": "e727965c9562d9b03d70860189738cca57784246852e1712abf40b821d3e5527",
+          "scorer_sha256": "b075e01d0c7e403432aa58ee9c0df7b6af5de3a7eb472bca74dca82435138b61",
+          "load_s": 0.011938666000787634,
+          "pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+          "device": "cpu",
+          "torch": "2.14.1",
+          "mujoco": "4.0.1"
+        },
+        "original_counts": {
+          "n": 4,
+          "initiated": 4,
+          "contact": 0,
+          "positive_bilateral_lift_ticks": 0,
+          "transfer": 0,
+          "settled_placement": 0,
+          "force_above_150N": 3,
+          "stopped": 4
+        },
+        "cases": [
+          {
+            "seed": 7688102,
+            "variant": "original",
+            "goals": {
+              "small_bolt": "bore_m16",
+              "nut": "hex_m30"
+            },
+            "reset": {
+              "physics": "a0b0a5be8c3c531b0b730fa49932034fcbc83f603e816b72a09794b152e58c0d",
+              "images": "0cfd15a05664ab1b981d2566f2ed9ad40e58273a592d0463d7ca1a17efa6941a"
+            },
+            "initiated": true,
+            "target_contact": {
+              "small_bolt": null,
+              "nut": null
+            },
+            "target_contact_steps": {
+              "small_bolt": 0,
+              "nut": 0
+            },
+            "bilateral_lift_ticks": {
+              "small_bolt": 0,
+              "nut": 0
+            },
+            "peak_lift_mm": {
+              "small_bolt": 0.05967692609991186,
+              "nut": 0.0001861472391732205
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "steps": 175,
+            "calls": 30,
+            "peak_tcp_force_n": 160.32719150614048,
+            "stops": {
+              "evaluator_force_stop_n": 160.32719150614048,
+              "step": 175
+            },
+            "native_act_s": 0.47958137699970393,
+            "applied_sha256": "89124d857d1719c2b8b700e1e73304c128620a3acedcf7b470321c97eceb962f"
+          },
+          {
+            "seed": 7688103,
+            "variant": "original",
+            "goals": {
+              "near": "tray"
+            },
+            "reset": {
+              "physics": "48940531a3942387ca52b17e531863e05a672d1a3ef8a79ed80419c4f65acc0d",
+              "images": "9c17afe705effd4417d9aec8cbaaec116209b3466f82950f0e97dcf1687e4b0f"
+            },
+            "initiated": true,
+            "target_contact": {
+              "near": null
+            },
+            "target_contact_steps": {
+              "near": 0
+            },
+            "bilateral_lift_ticks": {
+              "near": 0
+            },
+            "peak_lift_mm": {
+              "near": 0.00018614723918536358
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "steps": 253,
+            "calls": 43,
+            "peak_tcp_force_n": 154.29958707611826,
+            "stops": {
+              "evaluator_force_stop_n": 154.29958707611826,
+              "step": 253
+            },
+            "native_act_s": 0.3652457969983516,
+            "applied_sha256": "f4c0638fb72e5dd3926bd5700ddebdbed2bc075b66c898ca5c86e68f77cdb4ad"
+          },
+          {
+            "seed": 7688103,
+            "variant": "far-counterfactual",
+            "goals": {
+              "far": "tray"
+            },
+            "reset": {
+              "physics": "48940531a3942387ca52b17e531863e05a672d1a3ef8a79ed80419c4f65acc0d",
+              "images": "9c17afe705effd4417d9aec8cbaaec116209b3466f82950f0e97dcf1687e4b0f"
+            },
+            "initiated": true,
+            "target_contact": {
+              "far": null
+            },
+            "target_contact_steps": {
+              "far": 0
+            },
+            "bilateral_lift_ticks": {
+              "far": 0
+            },
+            "peak_lift_mm": {
+              "far": 0.00018614723926342613
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "steps": 237,
+            "calls": 40,
+            "peak_tcp_force_n": 154.51301729822185,
+            "stops": {
+              "evaluator_force_stop_n": 154.51301729822185,
+              "step": 237
+            },
+            "native_act_s": 0.2436199130024761,
+            "applied_sha256": "8c4e19f8db2c5e70e0acc930547c11809e1ecf6d3d3c64888eef6508cee8a660"
+          },
+          {
+            "seed": 7688104,
+            "variant": "original",
+            "goals": {
+              "ring": "tray"
+            },
+            "reset": {
+              "physics": "688ec9ad1dc1e1030070a65058e0b3ea22ac86135c1af70318e23a580c744dcb",
+              "images": "058f7918ce12b5068ba6ef31974c25701a3ddd802f5053f30d7e61c449490a60"
+            },
+            "initiated": true,
+            "target_contact": {
+              "ring": null
+            },
+            "target_contact_steps": {
+              "ring": 0
+            },
+            "bilateral_lift_ticks": {
+              "ring": 0
+            },
+            "peak_lift_mm": {
+              "ring": 0.0002526230579915495
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "steps": 635,
+            "calls": 106,
+            "peak_tcp_force_n": 1.587972487792113,
+            "stops": {
+              "limit": "plane:right",
+              "value": -0.6,
+              "step": 635
+            },
+            "native_act_s": 0.6163615400073468,
+            "applied_sha256": "f9c73e4ec8352a4cafe86481c5e2188f319b8a8a055237e7b196f2b557531a6c"
+          },
+          {
+            "seed": 7688105,
+            "variant": "original",
+            "goals": {
+              "bolt": "tray"
+            },
+            "reset": {
+              "physics": "d16aa6e1b8f4497e45dc49645bd7010ce566bd04a763b8a641555419e34341bd",
+              "images": "1725dd2acdcde947a95b9dfb8b6cbfaf5f6c636cf203d39702156cc69d2b83c1"
+            },
+            "initiated": true,
+            "target_contact": {
+              "bolt": null
+            },
+            "target_contact_steps": {
+              "bolt": 0
+            },
+            "bilateral_lift_ticks": {
+              "bolt": 0
+            },
+            "peak_lift_mm": {
+              "bolt": 0.05967692609991186
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "steps": 306,
+            "calls": 51,
+            "peak_tcp_force_n": 151.12267179977798,
+            "stops": {
+              "evaluator_force_stop_n": 151.12267179977798,
+              "step": 306
+            },
+            "native_act_s": 0.2772738310031855,
+            "applied_sha256": "afea2f3126ba161807db717a13a7bc4a26126e462a8648652f506a9f641279b2"
+          }
+        ]
+      }
+    },
+    "future-015": {
+      "training_report_sha256": "a5df0b75c6631494b815be94fd891dad1f51b4c0049d439ae6536c1ac80c3010",
+      "private_model": "runs/spatial-broader-pair-7be2ebc0ff/future-015/step-01000.pt",
+      "modal_fit": {
+        "app": "ap-Kzu8zy5heekxefkdnbzyjQ",
+        "sandbox": "sb-Uh4RelOSQfmrQ2eF4rbRoq",
+        "volume": "reality-check-flux3-pilot",
+        "image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+        "commit": "e537c7a0676e5177d15036af687ee864a5c9ee85",
+        "sources": {
+          "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "model.py": "639560b9d642771848c41385d3e6aecc2ce49b6721d8bcb753bdfe98ba9e52aa",
+          "spatial/__init__.py": "8e16cc65308223ae5ebf464316ca1a4276a2db5d3b3ca80b9a541cb7814b7726",
+          "spatial/model.py": "2ecdc3ae497ac0730b2e4dc183b2102885a61eb8213695ea6033304733056899",
+          "spatial/fit.py": "ff16efa051c6116a6bef3e3f916554b192c10d1b698c517b95b02ce093dec393",
+          "spatial/broader/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "spatial/broader/future.py": "0aab01f19dff4a15f146b7922d26b4d346169a9e1715a820818125927cd116d7",
+          "spatial/broader/fit.py": "9defd5da8b032e35398719a225abf641be24daff6f614ca8cafb6d718f674a1c"
+        }
+      },
+      "training": {
+        "gpu": "NVIDIA B200",
+        "torch": "2.14.1+cu130",
+        "format": "pure-spatial-v1",
+        "batch": 96,
+        "seed": 78226,
+        "train": {
+          "parents": 234,
+          "windows": 17715,
+          "valid_rows": 105904,
+          "partial_windows": 122,
+          "last16_windows": 541,
+          "strata": {
+            "approach": 3637,
+            "closing": 411,
+            "carry": 6126,
+            "opening": 394,
+            "after_open": 3260,
+            "late_closed": 1766,
+            "other": 2121
+          },
+          "trajectories": 238,
+          "future_valid": 16904,
+          "future_omitted": 811,
+          "future_delta_ticks": [
+            24,
+            24,
+            38
+          ]
+        },
+        "validation": {
+          "parents": 8,
+          "windows": 698,
+          "valid_rows": 4179,
+          "partial_windows": 3,
+          "last16_windows": 19,
+          "strata": {
+            "approach": 150,
+            "closing": 14,
+            "carry": 251,
+            "opening": 14,
+            "after_open": 130,
+            "late_closed": 65,
+            "other": 74
+          },
+          "trajectories": 8,
+          "future_valid": 670,
+          "future_omitted": 28,
+          "future_delta_ticks": [
+            24,
+            24,
+            30
+          ]
+        },
+        "aux_weight": 0.15,
+        "first_update": {
+          "step": 1,
+          "motor": 0.4909832179546356,
+          "future": 0.6850596070289612,
+          "overall": 0.5937421321868896,
+          "grad_norm": 0.644080638885498,
+          "policy_after_update_sha256": "bed4ea536a7ee07b7a0283be8600b715b6b780afb41f5fb34dbc4ccb9c81b06e"
+        },
+        "fit_seconds": 35.769713788999994,
+        "worker_seconds": 40.472722954999995,
+        "peak_gpu_bytes": 1413068800,
+        "steps": 4000,
+        "selected_file": "step-01000.pt",
+        "selected_sha256": "ba9b92fb76690dfce33c2478a46ff6b97901f64d3daeb5fe0e2c86c819e703f1",
+        "selected_step": 1000,
+        "policy_params": 788234,
+        "train_only_auxiliary_params": 25351,
+        "sampler_sha256": "5b375c442a93dfb0e2f7be91a6769384cb3c887cb97ef6633d4f21ab198850f8",
+        "policy_initial_sha256": "2988ea85c33cb91b89e49a23818d23784cde828adce8fc1eaffc8dd9c79c0e09",
+        "auxiliary_initial_sha256": "8e221991d41766c75fa6d9c00a5c8fbfbb7c647d389ea7e85783d8bce203654e",
+        "physical_groups": 234,
+        "unique_windows": 17715,
+        "valid_future_window_samples": 351667,
+        "sampling": {
+          "by_source": {
+            "original": {
+              "draws": 360565,
+              "unique_groups": 201,
+              "min": 622,
+              "median": 1416.0,
+              "max": 4007
+            },
+            "expansion": {
+              "draws": 23435,
+              "unique_groups": 33,
+              "min": 524,
+              "median": 601.0,
+              "max": 1263
+            }
+          },
+          "by_source_family": {
+            "expansion": {
+              "nut_pocket": 12858,
+              "bolt_bore": 5441,
+              "bolt_tray_standing": 2104,
+              "nut_size_selection": 3032
+            },
+            "original": {
+              "bolt": 87805,
+              "fixture": 272760
+            }
+          },
+          "by_source_phase": {
+            "expansion": {
+              "approach": 6086,
+              "closing": 3032,
+              "carry": 6019,
+              "opening": 1799,
+              "after_open": 810,
+              "late_closed": 3821,
+              "other": 1868
+            },
+            "original": {
+              "approach": 60780,
+              "closing": 28973,
+              "carry": 87690,
+              "opening": 30006,
+              "after_open": 62037,
+              "late_closed": 42583,
+              "other": 48496
+            }
+          },
+          "definition": "Half uniform over all windows, half uniform over the seven observed action/phase bins. No source or family quota."
+        }
+      },
+      "selected_validation": {
+        "score": 0.09525889823479311,
+        "parents_mean": 0.08613752573728561,
+        "joint": 0.03219924867153168,
+        "aperture": 0.05937226489186287,
+        "strata": {
+          "approach": 0.09101851284503937,
+          "closing": 0.10664699971675873,
+          "carry": 0.06108655408024788,
+          "opening": 0.19748301804065704,
+          "after_open": 0.05805645138025284,
+          "late_closed": 0.10368794202804565,
+          "other": 0.11268241703510284
+        },
+        "step": 1000,
+        "future": {
+          "valid": 670,
+          "q_mae_rad": 0.04520156063250641,
+          "measured_aperture_mae": 0.039436404384783845
+        },
+        "fit_seconds": 21.380490135000002,
+        "file": "step-01000.pt",
+        "sha256": "ba9b92fb76690dfce33c2478a46ff6b97901f64d3daeb5fe0e2c86c819e703f1"
+      },
+      "sdk_selftest": {
+        "result": "ALL PASS",
+        "passed": 13,
+        "skipped_optional": 1,
+        "log_sha256": "7847b39798ca7e0846b87caefa6106f3e2ea6157ad0efba56c990db359a09c05"
+      },
+      "rtx": {
+        "sha256": "05ee598b4639ad506f507c87dab762bbe1915bc4c3f30964e5891ad1048e6073",
+        "runtime": {
+          "checkpoint": "ba9b92fb76690dfce33c2478a46ff6b97901f64d3daeb5fe0e2c86c819e703f1",
+          "pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+          "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "load_s": 0.20177325699999926,
+          "cold_s": 14.273101159999996,
+          "warm_p50_s": 0.009418877000001658,
+          "warm_p95_s": 0.010930942799996046,
+          "cumulative_200_calls_s": 16.183536479999958,
+          "peak_gpu_bytes": 39522304,
+          "http_transport": false,
+          "runtime_torch": "2.14.1+cu130",
+          "six_native_jpegs": true,
+          "repeated_identical_input": true
+        },
+        "original_counts": {
+          "n": 4,
+          "initiated": 4,
+          "contact": 0,
+          "positive_bilateral_lift_ticks": 0,
+          "transfer": 0,
+          "settled_placement": 0,
+          "force_above_150N": 3,
+          "stopped": 4
+        },
+        "cases": [
+          {
+            "seed": 7688102,
+            "goals": {
+              "small_bolt": "bore_m16",
+              "nut": "hex_m30"
+            },
+            "reset": {
+              "physics": "001aa1c029141641b7d8619c84042b83b91d3959c188c671e3322ba00c27c7f0",
+              "images": "03e1d2178f4e5589c473d4f2698303cda4fac1f8fbb984c5d511806fcd34b506"
+            },
+            "initiated": true,
+            "target_contact": {
+              "small_bolt": null,
+              "nut": null
+            },
+            "target_contact_steps": {
+              "small_bolt": 0,
+              "nut": 0
+            },
+            "bilateral_lift_ticks": {
+              "small_bolt": 0,
+              "nut": 0
+            },
+            "peak_lift_mm": {
+              "small_bolt": 0.05967692609990492,
+              "nut": 0.00018614723918189413
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "steps": 175,
+            "calls": 30,
+            "peak_tcp_force_n": 152.80151902924038,
+            "stops": {
+              "evaluator_force_stop_n": 152.80151902924038,
+              "step": 175
+            },
+            "native_act_s": 0.17911764899998417,
+            "applied_sha256": "ecdfee99c6f026264a6616fc891abf89cfcb2558208614f953bf5a95703a00f3"
+          },
+          {
+            "seed": 7688103,
+            "goals": {
+              "near": "tray"
+            },
+            "reset": {
+              "physics": "34ec8128395f95db9027d293f605cd4fed19a9edb5bdf97471f883bfae20d4e3",
+              "images": "fec85e3f48b8c9cf2b78d33a2fcb2c49cb2f175ab287030c6ac5a32f2776800c"
+            },
+            "initiated": true,
+            "target_contact": {
+              "near": null
+            },
+            "target_contact_steps": {
+              "near": 0
+            },
+            "bilateral_lift_ticks": {
+              "near": 0
+            },
+            "peak_lift_mm": {
+              "near": 0.00018614723918362885
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "steps": 476,
+            "calls": 80,
+            "peak_tcp_force_n": 93.59796808167994,
+            "stops": {
+              "limit": "plane:front",
+              "value": 0.95,
+              "step": 476
+            },
+            "native_act_s": 0.46310271299999073,
+            "applied_sha256": "930d6737ce4d0bc653556f58fdd12d0ef958508aa4ea7918204916664fafc846"
+          },
+          {
+            "seed": 7688104,
+            "goals": {
+              "ring": "tray"
+            },
+            "reset": {
+              "physics": "3ce31fdbdccb025365397771f50944f238ff8bc7a0906d3e1956bed177766f6d",
+              "images": "802dfa2cdb52dd0818211234f5875be2fc1356f7634c4cd9fbfa3d8b0ea0817c"
+            },
+            "initiated": true,
+            "target_contact": {
+              "ring": null
+            },
+            "target_contact_steps": {
+              "ring": 0
+            },
+            "bilateral_lift_ticks": {
+              "ring": 0
+            },
+            "peak_lift_mm": {
+              "ring": 0.00025262306877198853
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "steps": 243,
+            "calls": 41,
+            "peak_tcp_force_n": 151.4008909574799,
+            "stops": {
+              "evaluator_force_stop_n": 151.4008909574799,
+              "step": 243
+            },
+            "native_act_s": 0.22648438500001333,
+            "applied_sha256": "a2d6a8a9b744ba34b18ae0ae426a50971315b14a987fe980b3eafc22966971de"
+          },
+          {
+            "seed": 7688105,
+            "goals": {
+              "bolt": "tray"
+            },
+            "reset": {
+              "physics": "3b6a21d2a9b6cd424b966609a851e7447b49020ef0be535cbc47e7eff78ab26e",
+              "images": "9b64edfe86ef640adb7be2afd502885e21a802d64c1999f8f6e07ea6fcefc731"
+            },
+            "initiated": true,
+            "target_contact": {
+              "bolt": null
+            },
+            "target_contact_steps": {
+              "bolt": 0
+            },
+            "bilateral_lift_ticks": {
+              "bolt": 0
+            },
+            "peak_lift_mm": {
+              "bolt": 0.059676926099913596
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "steps": 210,
+            "calls": 35,
+            "peak_tcp_force_n": 151.838394747565,
+            "stops": {
+              "evaluator_force_stop_n": 151.838394747565,
+              "step": 210
+            },
+            "native_act_s": 0.21335918900000195,
+            "applied_sha256": "9637153de5eae0733a22dc312e165aebff0bbf3ba1806b7fa684bc5fec3f9033"
+          }
+        ]
+      },
+      "native": {
+        "sha256": "ade14a38a2cd3773ae5b8b7d0809555a78571655c2081b430e9a2254ef8dda5d",
+        "runtime": {
+          "benchmark_sha256": "fe4dde75b7b588631ec61c28f8b6c8ace0c54e69291b97dbf994ec9e26655221",
+          "protocol_sha256": "e727965c9562d9b03d70860189738cca57784246852e1712abf40b821d3e5527",
+          "scorer_sha256": "b075e01d0c7e403432aa58ee9c0df7b6af5de3a7eb472bca74dca82435138b61",
+          "load_s": 0.0069176660017546965,
+          "pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+          "device": "cpu",
+          "torch": "2.14.1",
+          "mujoco": "4.0.1"
+        },
+        "original_counts": {
+          "n": 4,
+          "initiated": 4,
+          "contact": 1,
+          "positive_bilateral_lift_ticks": 0,
+          "transfer": 0,
+          "settled_placement": 0,
+          "force_above_150N": 4,
+          "stopped": 4
+        },
+        "cases": [
+          {
+            "seed": 7688102,
+            "variant": "original",
+            "goals": {
+              "small_bolt": "bore_m16",
+              "nut": "hex_m30"
+            },
+            "reset": {
+              "physics": "a0b0a5be8c3c531b0b730fa49932034fcbc83f603e816b72a09794b152e58c0d",
+              "images": "0cfd15a05664ab1b981d2566f2ed9ad40e58273a592d0463d7ca1a17efa6941a"
+            },
+            "initiated": true,
+            "target_contact": {
+              "small_bolt": null,
+              "nut": null
+            },
+            "target_contact_steps": {
+              "small_bolt": 0,
+              "nut": 0
+            },
+            "bilateral_lift_ticks": {
+              "small_bolt": 0,
+              "nut": 0
+            },
+            "peak_lift_mm": {
+              "small_bolt": 0.05967692609991186,
+              "nut": 0.0001861472391732205
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "steps": 208,
+            "calls": 35,
+            "peak_tcp_force_n": 150.76476993031036,
+            "stops": {
+              "evaluator_force_stop_n": 150.76476993031036,
+              "step": 208
+            },
+            "native_act_s": 0.18276866599626373,
+            "applied_sha256": "3cdb4804cb93154efba1c3f5b8f4126e349bf10e3dbfdb5e87b9d72ed6cd3b2e"
+          },
+          {
+            "seed": 7688103,
+            "variant": "original",
+            "goals": {
+              "near": "tray"
+            },
+            "reset": {
+              "physics": "48940531a3942387ca52b17e531863e05a672d1a3ef8a79ed80419c4f65acc0d",
+              "images": "9c17afe705effd4417d9aec8cbaaec116209b3466f82950f0e97dcf1687e4b0f"
+            },
+            "initiated": true,
+            "target_contact": {
+              "near": 789
+            },
+            "target_contact_steps": {
+              "near": 29
+            },
+            "bilateral_lift_ticks": {
+              "near": 0
+            },
+            "peak_lift_mm": {
+              "near": 0.00018614723919056775
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "steps": 818,
+            "calls": 137,
+            "peak_tcp_force_n": 151.90417776016437,
+            "stops": {
+              "evaluator_force_stop_n": 151.90417776016437,
+              "step": 818
+            },
+            "native_act_s": 0.6555580379990715,
+            "applied_sha256": "3cbef3d6cb91e1c1f2655be1fde8a17cc26864e052ebee3af3e6751eb8dd74bb"
+          },
+          {
+            "seed": 7688103,
+            "variant": "far-counterfactual",
+            "goals": {
+              "far": "tray"
+            },
+            "reset": {
+              "physics": "48940531a3942387ca52b17e531863e05a672d1a3ef8a79ed80419c4f65acc0d",
+              "images": "9c17afe705effd4417d9aec8cbaaec116209b3466f82950f0e97dcf1687e4b0f"
+            },
+            "initiated": true,
+            "target_contact": {
+              "far": null
+            },
+            "target_contact_steps": {
+              "far": 0
+            },
+            "bilateral_lift_ticks": {
+              "far": 0
+            },
+            "peak_lift_mm": {
+              "far": 0.00018614723926342613
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "steps": 286,
+            "calls": 48,
+            "peak_tcp_force_n": 165.84441195623475,
+            "stops": {
+              "evaluator_force_stop_n": 165.84441195623475,
+              "step": 286
+            },
+            "native_act_s": 0.23534108401327103,
+            "applied_sha256": "4ee74f1952a62502c192991a3133447cc859eb9194f6cde420807d9a28ec037b"
+          },
+          {
+            "seed": 7688104,
+            "variant": "original",
+            "goals": {
+              "ring": "tray"
+            },
+            "reset": {
+              "physics": "688ec9ad1dc1e1030070a65058e0b3ea22ac86135c1af70318e23a580c744dcb",
+              "images": "058f7918ce12b5068ba6ef31974c25701a3ddd802f5053f30d7e61c449490a60"
+            },
+            "initiated": true,
+            "target_contact": {
+              "ring": null
+            },
+            "target_contact_steps": {
+              "ring": 0
+            },
+            "bilateral_lift_ticks": {
+              "ring": 0
+            },
+            "peak_lift_mm": {
+              "ring": 0.00025262305792216055
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "steps": 213,
+            "calls": 36,
+            "peak_tcp_force_n": 150.66098276875678,
+            "stops": {
+              "evaluator_force_stop_n": 150.66098276875678,
+              "step": 213
+            },
+            "native_act_s": 0.17795553900032246,
+            "applied_sha256": "88279b587f0c50ed8569641bb9aece4d342715d46cbb8d2f042fd302823544ea"
+          },
+          {
+            "seed": 7688105,
+            "variant": "original",
+            "goals": {
+              "bolt": "tray"
+            },
+            "reset": {
+              "physics": "d16aa6e1b8f4497e45dc49645bd7010ce566bd04a763b8a641555419e34341bd",
+              "images": "1725dd2acdcde947a95b9dfb8b6cbfaf5f6c636cf203d39702156cc69d2b83c1"
+            },
+            "initiated": true,
+            "target_contact": {
+              "bolt": null
+            },
+            "target_contact_steps": {
+              "bolt": 0
+            },
+            "bilateral_lift_ticks": {
+              "bolt": 0
+            },
+            "peak_lift_mm": {
+              "bolt": 0.05967692609991186
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "steps": 217,
+            "calls": 37,
+            "peak_tcp_force_n": 153.78244007950732,
+            "stops": {
+              "evaluator_force_stop_n": 153.78244007950732,
+              "step": 217
+            },
+            "native_act_s": 0.18677133100027277,
+            "applied_sha256": "e4881fb0d4e7164832b2f61c1f3aa8c571aa5ec2ed6bd17415d4e813324ae264"
+          }
+        ]
+      }
+    }
+  },
+  "broader_pair_receipt": {
+    "app": "ap-Kzu8zy5heekxefkdnbzyjQ",
+    "sandbox": "sb-Uh4RelOSQfmrQ2eF4rbRoq",
+    "gpu_requested": "B200",
+    "run": "spatial-broader-pair-7be2ebc0ff",
+    "volume": "reality-check-flux3-pilot",
+    "image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+    "extra": "runs/pure-expanded-data-a11a6b3cd0b7/data",
+    "extra_sha256": "a4ff90c7abc6c7c26104c7a57f786ff740d89e28bf6ca1920ced56c3f0e0c07d",
+    "original": "runs/pure-spatial-24395d6b7fef/data",
+    "membership": "runs/pure-washer-holdout-ffdfbfd83f5d/membership/membership.json",
+    "sources": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "model.py": "639560b9d642771848c41385d3e6aecc2ce49b6721d8bcb753bdfe98ba9e52aa",
+      "spatial/__init__.py": "8e16cc65308223ae5ebf464316ca1a4276a2db5d3b3ca80b9a541cb7814b7726",
+      "spatial/model.py": "2ecdc3ae497ac0730b2e4dc183b2102885a61eb8213695ea6033304733056899",
+      "spatial/fit.py": "ff16efa051c6116a6bef3e3f916554b192c10d1b698c517b95b02ce093dec393",
+      "spatial/broader/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "spatial/broader/future.py": "0aab01f19dff4a15f146b7922d26b4d346169a9e1715a820818125927cd116d7",
+      "spatial/broader/fit.py": "9defd5da8b032e35398719a225abf641be24daff6f614ca8cafb6d718f674a1c"
+    },
+    "commit": "e537c7a0676e5177d15036af687ee864a5c9ee85",
+    "elapsed_s": 153.38457887500044,
+    "matched": true
+  },
+  "broader_rtx_receipt": {
+    "app": "ap-tB574KAeHW7IfpeWR7PZJc",
+    "sandbox": "sb-TlV74lgbMeU9LuOUdQHgZ0",
+    "image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+    "benchmark_sha256": "fe4dde75b7b588631ec61c28f8b6c8ace0c54e69291b97dbf994ec9e26655221",
+    "sources": {
+      "model.py": "639560b9d642771848c41385d3e6aecc2ce49b6721d8bcb753bdfe98ba9e52aa",
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rtx_check.py": "5a7027327f6bb56bab2fc69ce31355c293cb1c673827a432206b28224e695c02",
+      "participant.py": "d9f31f79786f68ad53f789506c3197d206664eb1c11494ff4fb39d04dc5ed5c3",
+      "spatial/model.py": "2ecdc3ae497ac0730b2e4dc183b2102885a61eb8213695ea6033304733056899",
+      "spatial/__init__.py": "8e16cc65308223ae5ebf464316ca1a4276a2db5d3b3ca80b9a541cb7814b7726",
+      "spatial/participant.py": "3c6df2f522e3a32ae5c6a3fdee25ea13efd08864389110845580edbfff9f9eee",
+      "spatial/rtx.py": "8fd81d90a77ba6f160c45a85f3163ee61d2eeac2092abd3a04bcf9df3f767a0f"
+    },
+    "elapsed_s": 75.44447408299857
+  },
+  "platform_notes": [
+    "Within RTX all three arms share the same initial state and image hashes on each original case. Mac native and Linux RTX rendering differ.",
+    "Native far-goal sibling shares the near goal parent and is reported separately from four independent layouts.",
+    "RTX runtime includes decoding six repeated real JPEGs, model computation, CPU transfer and JSON serialization. HTTP transport excluded. Physical timing uses changing images with a decoder cache.",
+    "Provider dollar billing was unavailable in the run receipts. Fit and allocation wall times are recorded separately."
+  ]
+}
