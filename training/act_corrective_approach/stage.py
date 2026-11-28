@@ -64,7 +64,13 @@ def stage(dest):
             if p.endswith(".py") and p.count("/") == 1
         ],
     )
-    extract(dest, GUARD, "evaluation/challengers/act_bolt/participant.py")
+    for name in ("participant", "run", "bridge"):
+        extract(dest, GUARD, f"evaluation/challengers/act_bolt/{name}.py")
+    from .physical import panel
+
+    (dest / "evaluation/challengers/act_bolt/panel.json").write_text(
+        json.dumps(panel())
+    )
     index_bytes = Path(os.environ["CORRECTION_INDEX"]).read_bytes()
     if hashlib.sha256(index_bytes).hexdigest() != INDEX:
         raise ValueError("Wrong source index")

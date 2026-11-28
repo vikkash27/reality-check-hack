@@ -8,9 +8,10 @@ import time
 from pathlib import Path
 
 import numpy as np
-from data_pipeline.public_curriculum import collect as stock
 from training.act_bolt.data import rgb
 from training.act_bolt.spec import CAMERAS, HORIZON
+
+from data_pipeline.public_curriculum import collect as stock
 
 
 def packet_at(engine, env, raw):
@@ -67,20 +68,20 @@ def branch(seed, dest):
         pads = pad_ids(env)
         sign = (-1, 1)[case["ordinal"] % 2]
         perturb_call = case["ordinal"] % 3
-        report = dict(
-            parent=case["parent"],
-            seed=seed,
-            room=case["room"],
-            dx_m=case["dx_m"],
-            source_trajectory=case["trajectory_sha256"],
-            source_reset_hash=case["initial_hash"],
-            reset_hash=env.state_hash(),
-            signed_offset_rad=sign * 0.06,
-            correction_step=None,
-            two_pad=None,
-            two_pad_lift_10mm=None,
-            two_pad_lift_55mm=None,
-        )
+        report = {
+            "parent": case["parent"],
+            "seed": seed,
+            "room": case["room"],
+            "dx_m": case["dx_m"],
+            "source_trajectory": case["trajectory_sha256"],
+            "source_reset_hash": case["initial_hash"],
+            "reset_hash": env.state_hash(),
+            "signed_offset_rad": sign * 0.06,
+            "correction_step": None,
+            "two_pad": None,
+            "two_pad_lift_10mm": None,
+            "two_pad_lift_55mm": None,
+        }
         frames, applied, levels = [], [], []
         call = 0
         while True:

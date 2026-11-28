@@ -3,9 +3,7 @@
 import argparse
 import concurrent.futures
 import json
-import os
 import subprocess
-import sys
 import tempfile
 from pathlib import Path
 
@@ -19,8 +17,9 @@ RUNTIME = "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173
 
 
 def usage(sid):
-    from modal.client import _Client
     import asyncio
+
+    from modal.client import _Client
 
     async def fetch():
         client = await _Client.from_env()
@@ -29,12 +28,12 @@ def usage(sid):
         )
 
     r = asyncio.run(fetch())
-    return dict(
-        cpu_core_s=r.cpu_core_nanosecs / 1e9,
-        gpu_s=r.gpu_nanosecs / 1e9,
-        memory_gib_s=r.mem_gib_nanosecs / 1e9,
-        gpu=r.gpu_type,
-    )
+    return {
+        "cpu_core_s": r.cpu_core_nanosecs / 1e9,
+        "gpu_s": r.gpu_nanosecs / 1e9,
+        "memory_gib_s": r.mem_gib_nanosecs / 1e9,
+        "gpu": r.gpu_type,
+    }
 
 
 def main(kind, run):
@@ -46,15 +45,15 @@ def main(kind, run):
     with tempfile.TemporaryDirectory() as tmp:
         src = stage(Path(tmp) / "src")
         remote = f"/volume/runs/act-corrective-approach/{run}"
-        base_env = dict(
-            PYTHONPATH="/team:/sdk",
-            CORRECTION_SOURCE="/team",
-            PYTHONDONTWRITEBYTECODE="1",
-            OMP_NUM_THREADS="1",
-            OPENBLAS_NUM_THREADS="1",
-            HF_HUB_OFFLINE="1",
-            TRANSFORMERS_OFFLINE="1",
-        )
+        base_env = {
+            "PYTHONPATH": "/team:/sdk",
+            "CORRECTION_SOURCE": "/team",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "HF_HUB_OFFLINE": "1",
+            "TRANSFORMERS_OFFLINE": "1",
+        }
         if kind == "collect":
             image = (
                 modal.Image.debian_slim(python_version="3.11")
@@ -140,15 +139,15 @@ def main(kind, run):
                     env=base_env,
                     volumes={"/volume": volume},
                 )
-                record = dict(
-                    sandbox=sb.object_id,
-                    app=app.app_id,
-                    image=image.object_id,
-                    argv=args,
-                    code=subprocess.check_output(
+                record = {
+                    "sandbox": sb.object_id,
+                    "app": app.app_id,
+                    "image": image.object_id,
+                    "argv": args,
+                    "code": subprocess.check_output(
                         ["git", "rev-parse", "HEAD"], text=True
                     ).strip(),
-                )
+                }
                 file = evidence / (label + ".json")
                 file.write_text(json.dumps(record, indent=2))
                 output = sb.stdout.read()
