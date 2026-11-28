@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model comparison · Reality Check</title>
+  <link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="planners.css">
+  <script src="planners.js" defer></script><script src="trial.js" defer></script>
+</head>
+<body>
+<main class="comparison">
+  <nav class="section-bar" aria-label="Benchmark"><a href="index.html">Practice console</a><a href="#rollouts">Robot trials</a></nav>
+  <header class="page-head"><div><h1>Model comparison</h1><p>Test how planners interpret an instruction and check what a policy achieves on the arm.</p></div></header>
+  <section class="experiment"><div class="section-bar"><h2>Instruction benchmark</h2><span class="caption" id="case-count"></span></div>
+  <p>Each planner receives the same public instructions and team-authored cases. Three cases include written scene descriptions. This test scores the selected skills and their order.</p>
+  <div class="operations"><a class="button secondary" href="data/planner-packet.json" download>Download blind cases</a>
+  <label class="button secondary import-button" for="import-scored">Open scored report<input type="file" id="import-scored" accept=".json,application/json"></label>
+  <label class="button secondary import-button" for="predictions" id="score-label" hidden>Score model responses<input type="file" id="predictions" multiple accept=".json,application/json"></label></div>
+  <p id="status" role="status" aria-live="polite"></p>
+  <div class="table-scroll"><table><thead><tr><th>Planner</th><th>Correct plans</th><th>Abstentions</th><th>Median plan time</th></tr></thead><tbody id="summary"></tbody></table></div>
+  <div class="operations"><label>Inspect planner <select id="planner"></select></label>
+  <label><input type="checkbox" id="misses" checked> Show misses only</label>
+  <button type="button" id="save" class="button secondary">Save comparison</button></div>
+  <div id="cases"></div></section>
+  <section class="experiment" id="rollouts"><div class="section-bar"><h2>Robot trials</h2><span class="caption">Supplied MuJoCo engine</span></div>
+  <p>Completion requires a physical rollout. Compare models on the same task, seed, room and step budget. Use a Rerun recording to see where the trajectories diverge.</p>
+  <form id="trial-form" hidden>
+    <div class="operations"><label>Saved plan <select id="trial-planner"><option value="astra">Astra</option><option value="neon">Neon</option></select></label>
+    <label>Task <select id="trial-task"><option value="bolt_to_tray">Bolt or washer to tray</option><option value="bolt_and_nut_to_fixture">Bolt and nut to fixture</option></select></label>
+    <label>Seed <input id="trial-seed" type="number" min="0" max="4294967295" value="10005" step="1" required></label>
+    <button class="button primary" type="submit">Run local trial</button></div>
+    <p>Seeds 4 and 10005 test a bolt and a washer. Seed 10009 reproduces a missed washer placement. Fixture execution currently holds.</p>
+  </form>
+  <p id="trial-output" role="status" aria-live="polite"></p>
+  <section aria-label="Paired washer observations" class="paired">
+    <div class="section-bar"><h3>Same washer plan, two outcomes</h3>
+      <label>Wrist camera <select id="pair-step"><option value="66">Closing · step 66</option><option value="126">Transfer · step 126</option><option value="288">After lowering · step 288</option></select></label></div>
+    <div class="frames"><figure><img id="pair-win" src="assets/washer-pair/10005-66.jpg" alt="Wrist camera in the completed washer episode" width="640" height="360"><figcaption>Seed 10005 · Completed · 94.76 points</figcaption></figure>
+      <figure><img id="pair-miss" src="assets/washer-pair/10009-66.jpg" alt="Wrist camera in the incomplete washer episode" width="640" height="360"><figcaption>Seed 10009 · Incomplete · 4.01 points</figcaption></figure></div>
+  </section>
+  <a id="washer-review" hidden href="/api/planners/washer-review.rrd" download>Download paired washer trials for Rerun</a>
+  <div id="trial-results"></div>
+  <a href="index.html#main">Open rollout console</a></section>
+</main></body></html>

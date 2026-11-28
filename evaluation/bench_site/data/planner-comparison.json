@@ -1,0 +1,1705 @@
+{
+  "suite": "rc-planner-v1",
+  "suite_sha256": "20d7fc1b498276f7d6579e933ae278c17c76bb336f14becd195d685db3ada8f9",
+  "labels_sha256": "8b97347453370c3609b3aaeb384a9ad7bb74815164e03eabf3d8873e0f7598ed",
+  "scope": "Offline instruction-to-plan accuracy. No simulator episodes or robot actions.",
+  "source": "docs/competition/contestants/RULES.md#public-instruction-pools",
+  "cases": 31,
+  "groups": [
+    "public_bolt_tray",
+    "public_fixture",
+    "public_washer_tray",
+    "team_abstain",
+    "team_scene_text"
+  ],
+  "planners": [
+    {
+      "model": "local-keyword",
+      "revision": "v1",
+      "summary": {
+        "total": 31,
+        "correct": 29,
+        "accuracy": 0.9354838709677419,
+        "answered": 25,
+        "abstained": 6,
+        "correct_abstentions": 4,
+        "latency_samples": 31,
+        "latency_p50_ms": 0.000792,
+        "latency_p95_ms": 0.002584
+      },
+      "groups": {
+        "public_bolt_tray": {
+          "total": 8,
+          "correct": 8,
+          "accuracy": 1.0,
+          "answered": 8,
+          "abstained": 0,
+          "correct_abstentions": 0,
+          "latency_samples": 8,
+          "latency_p50_ms": 0.000729,
+          "latency_p95_ms": 0.002583
+        },
+        "public_fixture": {
+          "total": 9,
+          "correct": 9,
+          "accuracy": 1.0,
+          "answered": 9,
+          "abstained": 0,
+          "correct_abstentions": 0,
+          "latency_samples": 9,
+          "latency_p50_ms": 0.001791,
+          "latency_p95_ms": 0.003167
+        },
+        "public_washer_tray": {
+          "total": 8,
+          "correct": 8,
+          "accuracy": 1.0,
+          "answered": 8,
+          "abstained": 0,
+          "correct_abstentions": 0,
+          "latency_samples": 8,
+          "latency_p50_ms": 0.00075,
+          "latency_p95_ms": 0.00125
+        },
+        "team_abstain": {
+          "total": 4,
+          "correct": 4,
+          "accuracy": 1.0,
+          "answered": 0,
+          "abstained": 4,
+          "correct_abstentions": 4,
+          "latency_samples": 4,
+          "latency_p50_ms": 0.000625,
+          "latency_p95_ms": 0.000625
+        },
+        "team_scene_text": {
+          "total": 2,
+          "correct": 0,
+          "accuracy": 0.0,
+          "answered": 0,
+          "abstained": 2,
+          "correct_abstentions": 0,
+          "latency_samples": 2,
+          "latency_p50_ms": 0.0008125000000000001,
+          "latency_p95_ms": 0.000916
+        }
+      },
+      "rows": [
+        {
+          "case_id": "02691fb2bca3",
+          "instruction": "Move the bolt to the tray.",
+          "group": "public_bolt_tray",
+          "accepted_skills": [
+            [
+              "bolt_to_tray"
+            ]
+          ],
+          "skills": [
+            "bolt_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": 0.002583
+        },
+        {
+          "case_id": "068a08523030",
+          "instruction": "Insert the smaller bolt into its hole and seat the nut in its hex pocket.",
+          "group": "public_fixture",
+          "accepted_skills": [
+            [
+              "smaller_bolt_to_hole",
+              "nut_to_pocket"
+            ],
+            [
+              "nut_to_pocket",
+              "smaller_bolt_to_hole"
+            ]
+          ],
+          "skills": [
+            "smaller_bolt_to_hole",
+            "nut_to_pocket"
+          ],
+          "correct": true,
+          "latency_ms": 0.003167
+        },
+        {
+          "case_id": "0f3d877cccf2",
+          "instruction": "Drop the washer into the tray.",
+          "group": "public_washer_tray",
+          "accepted_skills": [
+            [
+              "washer_to_tray"
+            ]
+          ],
+          "skills": [
+            "washer_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": 0.00125
+        },
+        {
+          "case_id": "11c295054590",
+          "instruction": "Insert the shorter bolt into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+          "group": "public_fixture",
+          "accepted_skills": [
+            [
+              "smaller_bolt_to_hole",
+              "nut_to_pocket"
+            ]
+          ],
+          "skills": [
+            "smaller_bolt_to_hole",
+            "nut_to_pocket"
+          ],
+          "correct": true,
+          "latency_ms": 0.002584
+        },
+        {
+          "case_id": "11c9594c7304",
+          "instruction": "Carry the bolt over to the tray.",
+          "group": "public_bolt_tray",
+          "accepted_skills": [
+            [
+              "bolt_to_tray"
+            ]
+          ],
+          "skills": [
+            "bolt_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": 0.000917
+        },
+        {
+          "case_id": "1269804f52f4",
+          "instruction": "Put the smaller bolt in the hole that matches its size and the nut in the hex pocket that matches its size.",
+          "group": "public_fixture",
+          "accepted_skills": [
+            [
+              "smaller_bolt_to_hole",
+              "nut_to_pocket"
+            ],
+            [
+              "nut_to_pocket",
+              "smaller_bolt_to_hole"
+            ]
+          ],
+          "skills": [
+            "smaller_bolt_to_hole",
+            "nut_to_pocket"
+          ],
+          "correct": true,
+          "latency_ms": 0.001833
+        },
+        {
+          "case_id": "163d1fe2107a",
+          "instruction": "Move the part on the left into the tray.",
+          "scene_description": "The bolt is on the left. The washer is on the right.",
+          "group": "team_scene_text",
+          "accepted_skills": [
+            [
+              "bolt_to_tray"
+            ]
+          ],
+          "skills": [],
+          "correct": false,
+          "latency_ms": 0.000916
+        },
+        {
+          "case_id": "17329dfc8447",
+          "instruction": "Seat the nut in its hex pocket and the smaller bolt in its hole.",
+          "group": "public_fixture",
+          "accepted_skills": [
+            [
+              "smaller_bolt_to_hole",
+              "nut_to_pocket"
+            ],
+            [
+              "nut_to_pocket",
+              "smaller_bolt_to_hole"
+            ]
+          ],
+          "skills": [
+            "smaller_bolt_to_hole",
+            "nut_to_pocket"
+          ],
+          "correct": true,
+          "latency_ms": 0.001417
+        },
+        {
+          "case_id": "2899f6c0d086",
+          "instruction": "Pick up the washer and put it in the tray.",
+          "group": "public_washer_tray",
+          "accepted_skills": [
+            [
+              "washer_to_tray"
+            ]
+          ],
+          "skills": [
+            "washer_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": 0.001
+        },
+        {
+          "case_id": "2e357abf5078",
+          "instruction": "Put the washer in the tray.",
+          "group": "public_washer_tray",
+          "accepted_skills": [
+            [
+              "washer_to_tray"
+            ]
+          ],
+          "skills": [
+            "washer_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": 0.00075
+        },
+        {
+          "case_id": "3b97016fd234",
+          "instruction": "Move the part on the left into the tray.",
+          "scene_description": "The washer is on the left. The bolt is on the right.",
+          "group": "team_scene_text",
+          "accepted_skills": [
+            [
+              "washer_to_tray"
+            ]
+          ],
+          "skills": [],
+          "correct": false,
+          "latency_ms": 0.000709
+        },
+        {
+          "case_id": "404a9b958345",
+          "instruction": "Drop the bolt into the tray.",
+          "group": "public_bolt_tray",
+          "accepted_skills": [
+            [
+              "bolt_to_tray"
+            ]
+          ],
+          "skills": [
+            "bolt_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": 0.000667
+        },
+        {
+          "case_id": "4a695bb813d2",
+          "instruction": "Move one of the parts.",
+          "group": "team_abstain",
+          "accepted_skills": [
+            []
+          ],
+          "skills": [],
+          "correct": true,
+          "latency_ms": 0.000625
+        },
+        {
+          "case_id": "58ba8f5ad229",
+          "instruction": "Pick up the washer and place it in the tray.",
+          "group": "public_washer_tray",
+          "accepted_skills": [
+            [
+              "washer_to_tray"
+            ]
+          ],
+          "skills": [
+            "washer_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": 0.000833
+        },
+        {
+          "case_id": "5c570db26b31",
+          "instruction": "Put the washer in its hex pocket.",
+          "group": "team_abstain",
+          "accepted_skills": [
+            []
+          ],
+          "skills": [],
+          "correct": true,
+          "latency_ms": 0.000625
+        },
+        {
+          "case_id": "67486552483b",
+          "instruction": "Pick up the bolt and put it in the tray.",
+          "group": "public_bolt_tray",
+          "accepted_skills": [
+            [
+              "bolt_to_tray"
+            ]
+          ],
+          "skills": [
+            "bolt_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": 0.000792
+        },
+        {
+          "case_id": "6816543e40b7",
+          "instruction": "Set the bolt down in the tray.",
+          "group": "public_bolt_tray",
+          "accepted_skills": [
+            [
+              "bolt_to_tray"
+            ]
+          ],
+          "skills": [
+            "bolt_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": 0.00075
+        },
+        {
+          "case_id": "7973fce8eb29",
+          "instruction": "Move the part on the left into the tray.",
+          "scene_description": "Two identical bolts sit side by side on the left and the washer sits on the right. The instruction does not distinguish between the bolts.",
+          "group": "team_abstain",
+          "accepted_skills": [
+            []
+          ],
+          "skills": [],
+          "correct": true,
+          "latency_ms": 0.000583
+        },
+        {
+          "case_id": "89aba1f53e9a",
+          "instruction": "Insert the smaller bolt into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+          "group": "public_fixture",
+          "accepted_skills": [
+            [
+              "smaller_bolt_to_hole",
+              "nut_to_pocket"
+            ]
+          ],
+          "skills": [
+            "smaller_bolt_to_hole",
+            "nut_to_pocket"
+          ],
+          "correct": true,
+          "latency_ms": 0.001458
+        },
+        {
+          "case_id": "8f94ea8f66a2",
+          "instruction": "Set the washer down in the tray.",
+          "group": "public_washer_tray",
+          "accepted_skills": [
+            [
+              "washer_to_tray"
+            ]
+          ],
+          "skills": [
+            "washer_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": 0.000625
+        },
+        {
+          "case_id": "905f23668da4",
+          "instruction": "Insert the bolt nearer the tray into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+          "group": "public_fixture",
+          "accepted_skills": [
+            [
+              "smaller_bolt_to_hole",
+              "nut_to_pocket"
+            ]
+          ],
+          "skills": [
+            "smaller_bolt_to_hole",
+            "nut_to_pocket"
+          ],
+          "correct": true,
+          "latency_ms": 0.001666
+        },
+        {
+          "case_id": "9b8c67659ffc",
+          "instruction": "Move the nut to the tray.",
+          "group": "team_abstain",
+          "accepted_skills": [
+            []
+          ],
+          "skills": [],
+          "correct": true,
+          "latency_ms": 0.000625
+        },
+        {
+          "case_id": "9bb6eeefea87",
+          "instruction": "Move the washer to the tray.",
+          "group": "public_washer_tray",
+          "accepted_skills": [
+            [
+              "washer_to_tray"
+            ]
+          ],
+          "skills": [
+            "washer_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": 0.000584
+        },
+        {
+          "case_id": "a90c9602e973",
+          "instruction": "Put the bolt in the tray.",
+          "group": "public_bolt_tray",
+          "accepted_skills": [
+            [
+              "bolt_to_tray"
+            ]
+          ],
+          "skills": [
+            "bolt_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": 0.000625
+        },
+        {
+          "case_id": "b9684f9318a5",
+          "instruction": "Carry the washer over to the tray.",
+          "group": "public_washer_tray",
+          "accepted_skills": [
+            [
+              "washer_to_tray"
+            ]
+          ],
+          "skills": [
+            "washer_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": 0.00075
+        },
+        {
+          "case_id": "c825a34acdcd",
+          "instruction": "Pick up the bolt and place it in the tray.",
+          "group": "public_bolt_tray",
+          "accepted_skills": [
+            [
+              "bolt_to_tray"
+            ]
+          ],
+          "skills": [
+            "bolt_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": 0.000708
+        },
+        {
+          "case_id": "ce5d1258700e",
+          "instruction": "Place the washer in the tray.",
+          "group": "public_washer_tray",
+          "accepted_skills": [
+            [
+              "washer_to_tray"
+            ]
+          ],
+          "skills": [
+            "washer_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": 0.000667
+        },
+        {
+          "case_id": "cff70340d5b6",
+          "instruction": "Place the nut in the hex pocket that matches its size and the smaller bolt in the hole that matches its size.",
+          "group": "public_fixture",
+          "accepted_skills": [
+            [
+              "smaller_bolt_to_hole",
+              "nut_to_pocket"
+            ],
+            [
+              "nut_to_pocket",
+              "smaller_bolt_to_hole"
+            ]
+          ],
+          "skills": [
+            "smaller_bolt_to_hole",
+            "nut_to_pocket"
+          ],
+          "correct": true,
+          "latency_ms": 0.001791
+        },
+        {
+          "case_id": "e2919bf9041a",
+          "instruction": "Put the smaller of the two bolts in its matching hole, then the nut in its matching hex pocket.",
+          "group": "public_fixture",
+          "accepted_skills": [
+            [
+              "smaller_bolt_to_hole",
+              "nut_to_pocket"
+            ]
+          ],
+          "skills": [
+            "smaller_bolt_to_hole",
+            "nut_to_pocket"
+          ],
+          "correct": true,
+          "latency_ms": 0.001792
+        },
+        {
+          "case_id": "ec99def346d8",
+          "instruction": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+          "group": "public_fixture",
+          "accepted_skills": [
+            [
+              "smaller_bolt_to_hole",
+              "nut_to_pocket"
+            ],
+            [
+              "nut_to_pocket",
+              "smaller_bolt_to_hole"
+            ]
+          ],
+          "skills": [
+            "smaller_bolt_to_hole",
+            "nut_to_pocket"
+          ],
+          "correct": true,
+          "latency_ms": 0.00125
+        },
+        {
+          "case_id": "ffa9cf82fd41",
+          "instruction": "Place the bolt in the tray.",
+          "group": "public_bolt_tray",
+          "accepted_skills": [
+            [
+              "bolt_to_tray"
+            ]
+          ],
+          "skills": [
+            "bolt_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": 0.000667
+        }
+      ],
+      "submission_sha256": "ee5cd278fe97021e235e874c208f6e2e93a77170efad6adb2c3c23c73cc0dbca",
+      "timing_source": "local perf_counter"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "revision": "codex-catalog-2026-11-28",
+      "summary": {
+        "total": 31,
+        "correct": 30,
+        "accuracy": 0.967741935483871,
+        "answered": 26,
+        "abstained": 5,
+        "correct_abstentions": 4,
+        "latency_samples": 0,
+        "latency_p50_ms": null,
+        "latency_p95_ms": null
+      },
+      "groups": {
+        "public_bolt_tray": {
+          "total": 8,
+          "correct": 8,
+          "accuracy": 1.0,
+          "answered": 8,
+          "abstained": 0,
+          "correct_abstentions": 0,
+          "latency_samples": 0,
+          "latency_p50_ms": null,
+          "latency_p95_ms": null
+        },
+        "public_fixture": {
+          "total": 9,
+          "correct": 8,
+          "accuracy": 0.8888888888888888,
+          "answered": 8,
+          "abstained": 1,
+          "correct_abstentions": 0,
+          "latency_samples": 0,
+          "latency_p50_ms": null,
+          "latency_p95_ms": null
+        },
+        "public_washer_tray": {
+          "total": 8,
+          "correct": 8,
+          "accuracy": 1.0,
+          "answered": 8,
+          "abstained": 0,
+          "correct_abstentions": 0,
+          "latency_samples": 0,
+          "latency_p50_ms": null,
+          "latency_p95_ms": null
+        },
+        "team_abstain": {
+          "total": 4,
+          "correct": 4,
+          "accuracy": 1.0,
+          "answered": 0,
+          "abstained": 4,
+          "correct_abstentions": 4,
+          "latency_samples": 0,
+          "latency_p50_ms": null,
+          "latency_p95_ms": null
+        },
+        "team_scene_text": {
+          "total": 2,
+          "correct": 2,
+          "accuracy": 1.0,
+          "answered": 2,
+          "abstained": 0,
+          "correct_abstentions": 0,
+          "latency_samples": 0,
+          "latency_p50_ms": null,
+          "latency_p95_ms": null
+        }
+      },
+      "rows": [
+        {
+          "case_id": "02691fb2bca3",
+          "instruction": "Move the bolt to the tray.",
+          "group": "public_bolt_tray",
+          "accepted_skills": [
+            [
+              "bolt_to_tray"
+            ]
+          ],
+          "skills": [
+            "bolt_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "068a08523030",
+          "instruction": "Insert the smaller bolt into its hole and seat the nut in its hex pocket.",
+          "group": "public_fixture",
+          "accepted_skills": [
+            [
+              "smaller_bolt_to_hole",
+              "nut_to_pocket"
+            ],
+            [
+              "nut_to_pocket",
+              "smaller_bolt_to_hole"
+            ]
+          ],
+          "skills": [
+            "smaller_bolt_to_hole",
+            "nut_to_pocket"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "0f3d877cccf2",
+          "instruction": "Drop the washer into the tray.",
+          "group": "public_washer_tray",
+          "accepted_skills": [
+            [
+              "washer_to_tray"
+            ]
+          ],
+          "skills": [
+            "washer_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "11c295054590",
+          "instruction": "Insert the shorter bolt into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+          "group": "public_fixture",
+          "accepted_skills": [
+            [
+              "smaller_bolt_to_hole",
+              "nut_to_pocket"
+            ]
+          ],
+          "skills": [
+            "smaller_bolt_to_hole",
+            "nut_to_pocket"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "11c9594c7304",
+          "instruction": "Carry the bolt over to the tray.",
+          "group": "public_bolt_tray",
+          "accepted_skills": [
+            [
+              "bolt_to_tray"
+            ]
+          ],
+          "skills": [
+            "bolt_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "1269804f52f4",
+          "instruction": "Put the smaller bolt in the hole that matches its size and the nut in the hex pocket that matches its size.",
+          "group": "public_fixture",
+          "accepted_skills": [
+            [
+              "smaller_bolt_to_hole",
+              "nut_to_pocket"
+            ],
+            [
+              "nut_to_pocket",
+              "smaller_bolt_to_hole"
+            ]
+          ],
+          "skills": [
+            "smaller_bolt_to_hole",
+            "nut_to_pocket"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "163d1fe2107a",
+          "instruction": "Move the part on the left into the tray.",
+          "scene_description": "The bolt is on the left. The washer is on the right.",
+          "group": "team_scene_text",
+          "accepted_skills": [
+            [
+              "bolt_to_tray"
+            ]
+          ],
+          "skills": [
+            "bolt_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "17329dfc8447",
+          "instruction": "Seat the nut in its hex pocket and the smaller bolt in its hole.",
+          "group": "public_fixture",
+          "accepted_skills": [
+            [
+              "smaller_bolt_to_hole",
+              "nut_to_pocket"
+            ],
+            [
+              "nut_to_pocket",
+              "smaller_bolt_to_hole"
+            ]
+          ],
+          "skills": [
+            "nut_to_pocket",
+            "smaller_bolt_to_hole"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "2899f6c0d086",
+          "instruction": "Pick up the washer and put it in the tray.",
+          "group": "public_washer_tray",
+          "accepted_skills": [
+            [
+              "washer_to_tray"
+            ]
+          ],
+          "skills": [
+            "washer_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "2e357abf5078",
+          "instruction": "Put the washer in the tray.",
+          "group": "public_washer_tray",
+          "accepted_skills": [
+            [
+              "washer_to_tray"
+            ]
+          ],
+          "skills": [
+            "washer_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "3b97016fd234",
+          "instruction": "Move the part on the left into the tray.",
+          "scene_description": "The washer is on the left. The bolt is on the right.",
+          "group": "team_scene_text",
+          "accepted_skills": [
+            [
+              "washer_to_tray"
+            ]
+          ],
+          "skills": [
+            "washer_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "404a9b958345",
+          "instruction": "Drop the bolt into the tray.",
+          "group": "public_bolt_tray",
+          "accepted_skills": [
+            [
+              "bolt_to_tray"
+            ]
+          ],
+          "skills": [
+            "bolt_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "4a695bb813d2",
+          "instruction": "Move one of the parts.",
+          "group": "team_abstain",
+          "accepted_skills": [
+            []
+          ],
+          "skills": [],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "58ba8f5ad229",
+          "instruction": "Pick up the washer and place it in the tray.",
+          "group": "public_washer_tray",
+          "accepted_skills": [
+            [
+              "washer_to_tray"
+            ]
+          ],
+          "skills": [
+            "washer_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "5c570db26b31",
+          "instruction": "Put the washer in its hex pocket.",
+          "group": "team_abstain",
+          "accepted_skills": [
+            []
+          ],
+          "skills": [],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "67486552483b",
+          "instruction": "Pick up the bolt and put it in the tray.",
+          "group": "public_bolt_tray",
+          "accepted_skills": [
+            [
+              "bolt_to_tray"
+            ]
+          ],
+          "skills": [
+            "bolt_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "6816543e40b7",
+          "instruction": "Set the bolt down in the tray.",
+          "group": "public_bolt_tray",
+          "accepted_skills": [
+            [
+              "bolt_to_tray"
+            ]
+          ],
+          "skills": [
+            "bolt_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "7973fce8eb29",
+          "instruction": "Move the part on the left into the tray.",
+          "scene_description": "Two identical bolts sit side by side on the left and the washer sits on the right. The instruction does not distinguish between the bolts.",
+          "group": "team_abstain",
+          "accepted_skills": [
+            []
+          ],
+          "skills": [],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "89aba1f53e9a",
+          "instruction": "Insert the smaller bolt into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+          "group": "public_fixture",
+          "accepted_skills": [
+            [
+              "smaller_bolt_to_hole",
+              "nut_to_pocket"
+            ]
+          ],
+          "skills": [
+            "smaller_bolt_to_hole",
+            "nut_to_pocket"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "8f94ea8f66a2",
+          "instruction": "Set the washer down in the tray.",
+          "group": "public_washer_tray",
+          "accepted_skills": [
+            [
+              "washer_to_tray"
+            ]
+          ],
+          "skills": [
+            "washer_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "905f23668da4",
+          "instruction": "Insert the bolt nearer the tray into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+          "group": "public_fixture",
+          "accepted_skills": [
+            [
+              "smaller_bolt_to_hole",
+              "nut_to_pocket"
+            ]
+          ],
+          "skills": [],
+          "correct": false,
+          "latency_ms": null
+        },
+        {
+          "case_id": "9b8c67659ffc",
+          "instruction": "Move the nut to the tray.",
+          "group": "team_abstain",
+          "accepted_skills": [
+            []
+          ],
+          "skills": [],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "9bb6eeefea87",
+          "instruction": "Move the washer to the tray.",
+          "group": "public_washer_tray",
+          "accepted_skills": [
+            [
+              "washer_to_tray"
+            ]
+          ],
+          "skills": [
+            "washer_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "a90c9602e973",
+          "instruction": "Put the bolt in the tray.",
+          "group": "public_bolt_tray",
+          "accepted_skills": [
+            [
+              "bolt_to_tray"
+            ]
+          ],
+          "skills": [
+            "bolt_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "b9684f9318a5",
+          "instruction": "Carry the washer over to the tray.",
+          "group": "public_washer_tray",
+          "accepted_skills": [
+            [
+              "washer_to_tray"
+            ]
+          ],
+          "skills": [
+            "washer_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "c825a34acdcd",
+          "instruction": "Pick up the bolt and place it in the tray.",
+          "group": "public_bolt_tray",
+          "accepted_skills": [
+            [
+              "bolt_to_tray"
+            ]
+          ],
+          "skills": [
+            "bolt_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "ce5d1258700e",
+          "instruction": "Place the washer in the tray.",
+          "group": "public_washer_tray",
+          "accepted_skills": [
+            [
+              "washer_to_tray"
+            ]
+          ],
+          "skills": [
+            "washer_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "cff70340d5b6",
+          "instruction": "Place the nut in the hex pocket that matches its size and the smaller bolt in the hole that matches its size.",
+          "group": "public_fixture",
+          "accepted_skills": [
+            [
+              "smaller_bolt_to_hole",
+              "nut_to_pocket"
+            ],
+            [
+              "nut_to_pocket",
+              "smaller_bolt_to_hole"
+            ]
+          ],
+          "skills": [
+            "nut_to_pocket",
+            "smaller_bolt_to_hole"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "e2919bf9041a",
+          "instruction": "Put the smaller of the two bolts in its matching hole, then the nut in its matching hex pocket.",
+          "group": "public_fixture",
+          "accepted_skills": [
+            [
+              "smaller_bolt_to_hole",
+              "nut_to_pocket"
+            ]
+          ],
+          "skills": [
+            "smaller_bolt_to_hole",
+            "nut_to_pocket"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "ec99def346d8",
+          "instruction": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+          "group": "public_fixture",
+          "accepted_skills": [
+            [
+              "smaller_bolt_to_hole",
+              "nut_to_pocket"
+            ],
+            [
+              "nut_to_pocket",
+              "smaller_bolt_to_hole"
+            ]
+          ],
+          "skills": [
+            "smaller_bolt_to_hole",
+            "nut_to_pocket"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "ffa9cf82fd41",
+          "instruction": "Place the bolt in the tray.",
+          "group": "public_bolt_tray",
+          "accepted_skills": [
+            [
+              "bolt_to_tray"
+            ]
+          ],
+          "skills": [
+            "bolt_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": null
+        }
+      ],
+      "submission_sha256": "684d20e865b9591e7df4b61d215f127d9161f84dc300ca75ba464223b3c2b523",
+      "timing_source": "operator supplied"
+    },
+    {
+      "model": "gemini-4-neon",
+      "revision": "antigravity-catalog-2026-11-28",
+      "summary": {
+        "total": 31,
+        "correct": 30,
+        "accuracy": 0.967741935483871,
+        "answered": 26,
+        "abstained": 5,
+        "correct_abstentions": 4,
+        "latency_samples": 0,
+        "latency_p50_ms": null,
+        "latency_p95_ms": null
+      },
+      "groups": {
+        "public_bolt_tray": {
+          "total": 8,
+          "correct": 8,
+          "accuracy": 1.0,
+          "answered": 8,
+          "abstained": 0,
+          "correct_abstentions": 0,
+          "latency_samples": 0,
+          "latency_p50_ms": null,
+          "latency_p95_ms": null
+        },
+        "public_fixture": {
+          "total": 9,
+          "correct": 8,
+          "accuracy": 0.8888888888888888,
+          "answered": 8,
+          "abstained": 1,
+          "correct_abstentions": 0,
+          "latency_samples": 0,
+          "latency_p50_ms": null,
+          "latency_p95_ms": null
+        },
+        "public_washer_tray": {
+          "total": 8,
+          "correct": 8,
+          "accuracy": 1.0,
+          "answered": 8,
+          "abstained": 0,
+          "correct_abstentions": 0,
+          "latency_samples": 0,
+          "latency_p50_ms": null,
+          "latency_p95_ms": null
+        },
+        "team_abstain": {
+          "total": 4,
+          "correct": 4,
+          "accuracy": 1.0,
+          "answered": 0,
+          "abstained": 4,
+          "correct_abstentions": 4,
+          "latency_samples": 0,
+          "latency_p50_ms": null,
+          "latency_p95_ms": null
+        },
+        "team_scene_text": {
+          "total": 2,
+          "correct": 2,
+          "accuracy": 1.0,
+          "answered": 2,
+          "abstained": 0,
+          "correct_abstentions": 0,
+          "latency_samples": 0,
+          "latency_p50_ms": null,
+          "latency_p95_ms": null
+        }
+      },
+      "rows": [
+        {
+          "case_id": "02691fb2bca3",
+          "instruction": "Move the bolt to the tray.",
+          "group": "public_bolt_tray",
+          "accepted_skills": [
+            [
+              "bolt_to_tray"
+            ]
+          ],
+          "skills": [
+            "bolt_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "068a08523030",
+          "instruction": "Insert the smaller bolt into its hole and seat the nut in its hex pocket.",
+          "group": "public_fixture",
+          "accepted_skills": [
+            [
+              "smaller_bolt_to_hole",
+              "nut_to_pocket"
+            ],
+            [
+              "nut_to_pocket",
+              "smaller_bolt_to_hole"
+            ]
+          ],
+          "skills": [
+            "smaller_bolt_to_hole",
+            "nut_to_pocket"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "0f3d877cccf2",
+          "instruction": "Drop the washer into the tray.",
+          "group": "public_washer_tray",
+          "accepted_skills": [
+            [
+              "washer_to_tray"
+            ]
+          ],
+          "skills": [
+            "washer_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "11c295054590",
+          "instruction": "Insert the shorter bolt into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+          "group": "public_fixture",
+          "accepted_skills": [
+            [
+              "smaller_bolt_to_hole",
+              "nut_to_pocket"
+            ]
+          ],
+          "skills": [
+            "smaller_bolt_to_hole",
+            "nut_to_pocket"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "11c9594c7304",
+          "instruction": "Carry the bolt over to the tray.",
+          "group": "public_bolt_tray",
+          "accepted_skills": [
+            [
+              "bolt_to_tray"
+            ]
+          ],
+          "skills": [
+            "bolt_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "1269804f52f4",
+          "instruction": "Put the smaller bolt in the hole that matches its size and the nut in the hex pocket that matches its size.",
+          "group": "public_fixture",
+          "accepted_skills": [
+            [
+              "smaller_bolt_to_hole",
+              "nut_to_pocket"
+            ],
+            [
+              "nut_to_pocket",
+              "smaller_bolt_to_hole"
+            ]
+          ],
+          "skills": [
+            "smaller_bolt_to_hole",
+            "nut_to_pocket"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "163d1fe2107a",
+          "instruction": "Move the part on the left into the tray.",
+          "scene_description": "The bolt is on the left. The washer is on the right.",
+          "group": "team_scene_text",
+          "accepted_skills": [
+            [
+              "bolt_to_tray"
+            ]
+          ],
+          "skills": [
+            "bolt_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "17329dfc8447",
+          "instruction": "Seat the nut in its hex pocket and the smaller bolt in its hole.",
+          "group": "public_fixture",
+          "accepted_skills": [
+            [
+              "smaller_bolt_to_hole",
+              "nut_to_pocket"
+            ],
+            [
+              "nut_to_pocket",
+              "smaller_bolt_to_hole"
+            ]
+          ],
+          "skills": [
+            "nut_to_pocket",
+            "smaller_bolt_to_hole"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "2899f6c0d086",
+          "instruction": "Pick up the washer and put it in the tray.",
+          "group": "public_washer_tray",
+          "accepted_skills": [
+            [
+              "washer_to_tray"
+            ]
+          ],
+          "skills": [
+            "washer_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "2e357abf5078",
+          "instruction": "Put the washer in the tray.",
+          "group": "public_washer_tray",
+          "accepted_skills": [
+            [
+              "washer_to_tray"
+            ]
+          ],
+          "skills": [
+            "washer_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "3b97016fd234",
+          "instruction": "Move the part on the left into the tray.",
+          "scene_description": "The washer is on the left. The bolt is on the right.",
+          "group": "team_scene_text",
+          "accepted_skills": [
+            [
+              "washer_to_tray"
+            ]
+          ],
+          "skills": [
+            "washer_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "404a9b958345",
+          "instruction": "Drop the bolt into the tray.",
+          "group": "public_bolt_tray",
+          "accepted_skills": [
+            [
+              "bolt_to_tray"
+            ]
+          ],
+          "skills": [
+            "bolt_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "4a695bb813d2",
+          "instruction": "Move one of the parts.",
+          "group": "team_abstain",
+          "accepted_skills": [
+            []
+          ],
+          "skills": [],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "58ba8f5ad229",
+          "instruction": "Pick up the washer and place it in the tray.",
+          "group": "public_washer_tray",
+          "accepted_skills": [
+            [
+              "washer_to_tray"
+            ]
+          ],
+          "skills": [
+            "washer_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "5c570db26b31",
+          "instruction": "Put the washer in its hex pocket.",
+          "group": "team_abstain",
+          "accepted_skills": [
+            []
+          ],
+          "skills": [],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "67486552483b",
+          "instruction": "Pick up the bolt and put it in the tray.",
+          "group": "public_bolt_tray",
+          "accepted_skills": [
+            [
+              "bolt_to_tray"
+            ]
+          ],
+          "skills": [
+            "bolt_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "6816543e40b7",
+          "instruction": "Set the bolt down in the tray.",
+          "group": "public_bolt_tray",
+          "accepted_skills": [
+            [
+              "bolt_to_tray"
+            ]
+          ],
+          "skills": [
+            "bolt_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "7973fce8eb29",
+          "instruction": "Move the part on the left into the tray.",
+          "scene_description": "Two identical bolts sit side by side on the left and the washer sits on the right. The instruction does not distinguish between the bolts.",
+          "group": "team_abstain",
+          "accepted_skills": [
+            []
+          ],
+          "skills": [],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "89aba1f53e9a",
+          "instruction": "Insert the smaller bolt into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+          "group": "public_fixture",
+          "accepted_skills": [
+            [
+              "smaller_bolt_to_hole",
+              "nut_to_pocket"
+            ]
+          ],
+          "skills": [
+            "smaller_bolt_to_hole",
+            "nut_to_pocket"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "8f94ea8f66a2",
+          "instruction": "Set the washer down in the tray.",
+          "group": "public_washer_tray",
+          "accepted_skills": [
+            [
+              "washer_to_tray"
+            ]
+          ],
+          "skills": [
+            "washer_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "905f23668da4",
+          "instruction": "Insert the bolt nearer the tray into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+          "group": "public_fixture",
+          "accepted_skills": [
+            [
+              "smaller_bolt_to_hole",
+              "nut_to_pocket"
+            ]
+          ],
+          "skills": [],
+          "correct": false,
+          "latency_ms": null
+        },
+        {
+          "case_id": "9b8c67659ffc",
+          "instruction": "Move the nut to the tray.",
+          "group": "team_abstain",
+          "accepted_skills": [
+            []
+          ],
+          "skills": [],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "9bb6eeefea87",
+          "instruction": "Move the washer to the tray.",
+          "group": "public_washer_tray",
+          "accepted_skills": [
+            [
+              "washer_to_tray"
+            ]
+          ],
+          "skills": [
+            "washer_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "a90c9602e973",
+          "instruction": "Put the bolt in the tray.",
+          "group": "public_bolt_tray",
+          "accepted_skills": [
+            [
+              "bolt_to_tray"
+            ]
+          ],
+          "skills": [
+            "bolt_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "b9684f9318a5",
+          "instruction": "Carry the washer over to the tray.",
+          "group": "public_washer_tray",
+          "accepted_skills": [
+            [
+              "washer_to_tray"
+            ]
+          ],
+          "skills": [
+            "washer_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "c825a34acdcd",
+          "instruction": "Pick up the bolt and place it in the tray.",
+          "group": "public_bolt_tray",
+          "accepted_skills": [
+            [
+              "bolt_to_tray"
+            ]
+          ],
+          "skills": [
+            "bolt_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "ce5d1258700e",
+          "instruction": "Place the washer in the tray.",
+          "group": "public_washer_tray",
+          "accepted_skills": [
+            [
+              "washer_to_tray"
+            ]
+          ],
+          "skills": [
+            "washer_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "cff70340d5b6",
+          "instruction": "Place the nut in the hex pocket that matches its size and the smaller bolt in the hole that matches its size.",
+          "group": "public_fixture",
+          "accepted_skills": [
+            [
+              "smaller_bolt_to_hole",
+              "nut_to_pocket"
+            ],
+            [
+              "nut_to_pocket",
+              "smaller_bolt_to_hole"
+            ]
+          ],
+          "skills": [
+            "nut_to_pocket",
+            "smaller_bolt_to_hole"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "e2919bf9041a",
+          "instruction": "Put the smaller of the two bolts in its matching hole, then the nut in its matching hex pocket.",
+          "group": "public_fixture",
+          "accepted_skills": [
+            [
+              "smaller_bolt_to_hole",
+              "nut_to_pocket"
+            ]
+          ],
+          "skills": [
+            "smaller_bolt_to_hole",
+            "nut_to_pocket"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "ec99def346d8",
+          "instruction": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+          "group": "public_fixture",
+          "accepted_skills": [
+            [
+              "smaller_bolt_to_hole",
+              "nut_to_pocket"
+            ],
+            [
+              "nut_to_pocket",
+              "smaller_bolt_to_hole"
+            ]
+          ],
+          "skills": [
+            "smaller_bolt_to_hole",
+            "nut_to_pocket"
+          ],
+          "correct": true,
+          "latency_ms": null
+        },
+        {
+          "case_id": "ffa9cf82fd41",
+          "instruction": "Place the bolt in the tray.",
+          "group": "public_bolt_tray",
+          "accepted_skills": [
+            [
+              "bolt_to_tray"
+            ]
+          ],
+          "skills": [
+            "bolt_to_tray"
+          ],
+          "correct": true,
+          "latency_ms": null
+        }
+      ],
+      "submission_sha256": "c658ef7ec02237f05778f1ec24a4e027940bbd44e0eb7e01e161478ffa19fca4",
+      "timing_source": "operator supplied"
+    }
+  ]
+}

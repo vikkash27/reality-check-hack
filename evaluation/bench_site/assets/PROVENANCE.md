@@ -5,3 +5,5 @@ The six camera images are decoded without retouching from the public engine's GE
 IBM Plex Sans regular and semibold were downloaded from fonts.gstatic.com through the Google Fonts stylesheet on 28 November 2026. The family is supplied under the SIL Open Font License in OFL.txt. All assets are served locally.
 
 The public simulation fasteners and three room packages derive from SimReady Hardware by Project Sim (Kaedim), CC BY 4.0, revision 827f45cdffe63ae699351fdba58c50de73e4d40a. The Reality Check competition converted them for MuJoCo. Its fixture is original. Source https://huggingface.co/datasets/projectsim/simready-hardware and licence https://creativecommons.org/licenses/by/4.0/ . An accessible credit page is linked from the console footer.
+
+The six wrist JPEGs under `washer-pair/` come directly from native simulator policy observations on seeds 10005 and 10009 at steps 66, 126 and 288. Both episodes executed the recorded Neon washer plan and used the same camera-guided controller. [Rollout provenance](../../challengers/hybrid/evidence/neon.json)

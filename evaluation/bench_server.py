@@ -6,6 +6,7 @@ import fcntl
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import threading
@@ -320,6 +321,21 @@ class BenchHandler(SimpleHTTPRequestHandler):
     def do_GET(self):
         if not self.trusted_request():
             self.json_response(403, {"error": "Use this console from its loopback origin."})
+        elif self.path == "/api/planners/washer-review.rrd":
+            recording = self.store.root / ".local/planner-reviews/neon-paired-placement.rrd"
+            if not recording.is_file():
+                self.json_response(404, {"error": "The paired Rerun recording has not been generated here."})
+                return
+            with recording.open("rb") as stream:
+                self.send_response(200)
+                self.send_header("Content-Type", "application/octet-stream")
+                self.send_header("Content-Disposition", 'attachment; filename="neon-paired-placement.rrd"')
+                self.send_header("Content-Length", str(os.fstat(stream.fileno()).st_size))
+                self.end_headers()
+                shutil.copyfileobj(stream, self.wfile)
+        elif self.path == "/api/planners/available":
+            self.json_response(200, {"available": True, "washer_review":
+                                     (self.store.root / ".local/planner-reviews/neon-paired-placement.rrd").is_file()})
         elif self.path == "/api/state":
             self.json_response(200, self.store.state())
         elif self.path.startswith("/api/runs/") and self.path.endswith("/report"):
@@ -335,6 +351,12 @@ class BenchHandler(SimpleHTTPRequestHandler):
     def do_POST(self):
         if not self.trusted_request(require_origin=True):
             self.json_response(403, {"error": "Run requests require this console's loopback origin."})
+            return
+        if self.path == "/api/planners/trial":
+            self.run_planner_trial()
+            return
+        if self.path == "/api/planners/score":
+            self.score_planners()
             return
         if self.path != "/api/runs":
             self.json_response(404, {"error": "Unknown endpoint."})
@@ -353,6 +375,40 @@ class BenchHandler(SimpleHTTPRequestHandler):
             self.json_response(503, {"error": f"The local environment could not start the run: {exc}"})
         else:
             self.json_response(202, {"run": run})
+
+    def run_planner_trial(self):
+        from evaluation.planner_bench import loads
+        from evaluation.planner_trial import run_trial
+
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+            if self.headers.get_content_type() != "application/json" or not 0 < length <= 1024:
+                raise ValueError("Choose a planner, a public task and a seed.")
+            result = run_trial(self.store.root, loads(self.rfile.read(length).decode("utf-8")))
+        except ValueError as exc:
+            self.json_response(400, {"error": str(exc)})
+        except BlockingIOError as exc:
+            self.json_response(409, {"error": str(exc)})
+        except (RuntimeError, OSError) as exc:
+            self.json_response(503, {"error": str(exc)})
+        else:
+            self.json_response(200, result)
+
+    def score_planners(self):
+        from evaluation import planner_bench
+
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+            if self.headers.get_content_type() != "application/json" or not 0 < length <= 1024 * 1024:
+                raise ValueError("Send up to 1 MiB of JSON response files.")
+            files = planner_bench.loads(self.rfile.read(length).decode("utf-8"))
+            if not isinstance(files, list) or not 1 <= len(files) <= 12 or not all(isinstance(f, str) for f in files):
+                raise ValueError("Choose between one and twelve model response files.")
+            result = planner_bench.compare([planner_bench.loads(f) for f in files])
+        except (ValueError, RecursionError) as exc:
+            self.json_response(400, {"error": str(exc)})
+        else:
+            self.json_response(200, result)
 
 
 def unique_fields(pairs):

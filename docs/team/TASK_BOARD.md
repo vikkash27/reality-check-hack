@@ -106,3 +106,7 @@ Record actual candidates below as they appear. Keep data/model/code revisions se
 ## Updating this board
 
 The lead edits task status and ownership. Individual agents return their handoff instead of concurrently rewriting this file. Owners can add a task when a new failure or organiser update creates useful work; state which prior result it depends on.
+
+## Shared experiment tracking
+
+Hazy is setting up the team's Linear board. Teammate 4 owns the Rerun evidence for a candidate. Link the policy commit, model snapshot digest, paired task/seed/room, official or local score, and first failed control step on the corresponding issue. Kazy and Vikkash use the paired result when selecting the next submission. [Rerun viewer and journal commands](../../evaluation/README.md) · [Planner comparison](../../evaluation/PLANNER_BENCH.md)

@@ -53,3 +53,13 @@ python3 tools/export_bench_site.py --output .local/bench-publish-01 \
 ```
 
 Replace `PRACTICE_RUN` with the directory printed by the launcher. Repeat `--report` to include more runs. The output contains the viewer, camera images, an index, the measured baseline and shareable report copies. The exporter removes local weights paths from the provenance block. Original reports and journals stay with the runner. Serve the output with a static web host, or preview it with `python3 -m http.server 8766 --bind 127.0.0.1 --directory .local/bench-publish-01`.
+
+## Compare planners and direct-action models
+
+Open **Model comparison** from the practice console. Download the blind case packet for a planner, then select one or more saved responses with **Score model responses** on the Mac. **Save comparison** exports a portable result that the hosted viewer can open. The saved Astra and Neon comparison is included in both views. To run just this console without starting Docker, run the following from the repo and open [Model comparison on the Mac](http://127.0.0.1:8772/planners.html).
+
+```sh
+python3 -m evaluation.bench_server --port 8772
+```
+
+The instruction test measures whether the model picked the requested skills. The robot trials measure execution in MuJoCo. FLUX predicts joint actions directly, so its outcome belongs in the robot trials. Compare alternate controllers on identical scenes. Give Rerun the episode journal and record the first failed step, selected part, grasp outcome, final placement and cumulative action time. [Planner protocol](../evaluation/PLANNER_BENCH.md) · [Rerun journal review](../evaluation/README.md)

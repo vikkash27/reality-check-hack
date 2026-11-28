@@ -1,0 +1,20 @@
+[
+  {
+    "policy": "Astra and Neon · recorded plans + camera-guided IK",
+    "result": "Each completed 2 of 3 trials. Bolt seed 4 scored 98.83, washer seed 10005 scored 94.76 and washer seed 10009 scored 4.01.",
+    "protocol": "Matched native MuJoCo runs. The two planners selected identical skills and produced identical actions through the shared controller. Hosted inference latency was unmeasured.",
+    "evidence": "https://github.com/vikkash27/reality-check-hack/tree/main/evaluation/challengers/hybrid"
+  },
+  {
+    "policy": "FLUX.3 Action · fitted UR12e head",
+    "result": "0 of 1 completed · 0.00 points. The fresh-head control also scored 0.00.",
+    "protocol": "Full bolt-to-tray episode, seed 0, 1,200 steps. Fitted model inference totalled 10.83 s across 75 calls.",
+    "evidence": "https://github.com/vikkash27/reality-check-hack/tree/main/evaluation/evidence/flux_playground"
+  },
+  {
+    "policy": "Kazy’s scripted VisionIK · official run 33",
+    "result": "2 of 4 tray repetitions completed. The public fixture task finished 0 of 4. Official overall score 6.40.",
+    "protocol": "The portal uses a separate evaluation set. Compare candidate policies on matched local seeds before promotion.",
+    "evidence": "https://github.com/vikkash27/reality-check-hack/blob/main/docs/team/RUN_33_ANALYSIS.md"
+  }
+]

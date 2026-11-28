@@ -1,0 +1,103 @@
+{
+  "participant_pack_revision": "f864e36a1fd1d948222db176a43043a7e3b8db03",
+  "mujoco_version": "4.0.1",
+  "task_id": "bolt_and_nut_to_fixture",
+  "profile": "public",
+  "camera": "right",
+  "frame_size_px": [
+    640,
+    360
+  ],
+  "jpeg_quality": 90,
+  "step": 0,
+  "seeds_examined": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "method": "The image is the untouched current JPEG from EpisodeManager.reset. A second render from the same reset state and camera in MuJoCo segmentation mode maps visible foreground pixels to simulator geometries. Each bolt uses all its geometry IDs; x order of the visible pixel centroids gives the label. Both masks need at least 80 pixels, a 3 px image-boundary clearance, disjoint x extents, and 30 px of horizontal centroid separation.",
+  "limitations": "Two deliberately clear, counterbalanced public cases. This measures relative bolt identity in a single still image, with no closed-loop control or hidden-task claim. The camera is tripod-mounted and retains the normal public episode jitter.",
+  "labels": [
+    {
+      "image": "c7f3a8941b6d.jpg",
+      "answer": "right",
+      "seed": 0,
+      "room": "office",
+      "meshes": {
+        "small_bolt": {
+          "part_id": "bolt_m16x50",
+          "length_under_head_mm": 50.0,
+          "visible_pixels": 316,
+          "centroid_px": [
+            187.98,
+            270.69
+          ],
+          "bbox_xyxy_px": [
+            177,
+            254,
+            198,
+            284
+          ]
+        },
+        "large_bolt": {
+          "part_id": "bolt_m24x70",
+          "length_under_head_mm": 70.0,
+          "visible_pixels": 718,
+          "centroid_px": [
+            100.34,
+            279.76
+          ],
+          "bbox_xyxy_px": [
+            84,
+            261,
+            117,
+            297
+          ]
+        }
+      },
+      "jpeg_sha256": "af0445e79bcc118ad918b0f5ea121116350ad5bd5cbaa8a953dba1ccc1a66b0d"
+    },
+    {
+      "image": "4a1de8b73f20.jpg",
+      "answer": "left",
+      "seed": 5,
+      "room": "industrial_bay",
+      "meshes": {
+        "small_bolt": {
+          "part_id": "bolt_m16x50",
+          "length_under_head_mm": 50.0,
+          "visible_pixels": 442,
+          "centroid_px": [
+            66.53,
+            300.45
+          ],
+          "bbox_xyxy_px": [
+            57,
+            282,
+            75,
+            316
+          ]
+        },
+        "large_bolt": {
+          "part_id": "bolt_m24x70",
+          "length_under_head_mm": 70.0,
+          "visible_pixels": 663,
+          "centroid_px": [
+            151.35,
+            247.64
+          ],
+          "bbox_xyxy_px": [
+            140,
+            225,
+            162,
+            266
+          ]
+        }
+      },
+      "jpeg_sha256": "4df04010317a207175a7da126cf4122dd5a5ebd43aca3ec6640213bbf0db3d02"
+    }
+  ]
+}
