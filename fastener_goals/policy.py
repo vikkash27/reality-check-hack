@@ -66,7 +66,14 @@ class FastenerPolicy(GuardedFixturePolicy):
             return
         from kit_choice import request, nut_placement
         selector = request(self.instruction)
-        if selector:
+        from spatial_tray import request as spatial_request, placement
+        nearer = spatial_request(self.instruction)
+        if nearer is not None:
+            grounded = placement(obs, nearer)
+            if not grounded[0]:
+                self.fixture = True
+                self.pending.clear()
+        elif selector:
             grounded = nut_placement(obs, selector)
         else:
             plan = route_instruction(self.instruction)
