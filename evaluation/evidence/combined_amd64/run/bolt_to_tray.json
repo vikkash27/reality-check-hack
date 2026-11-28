@@ -1,0 +1,272 @@
+{
+  "create_to_cleanup_s": 149.9751307919796,
+  "egl": {
+    "renderer": "NVIDIA RTX PRO 6000 Blackwell Server Edition/PCIe/SSE2",
+    "vendor": "NVIDIA Corporation"
+  },
+  "engine": {
+    "ready": {
+      "build": {
+        "jpeg_quality": 90,
+        "mujoco": "4.0.1",
+        "mujoco_gl": "egl",
+        "pillow": "13.0.0",
+        "render_offsamples": "0",
+        "safety_stop": "measure"
+      },
+      "ready": true,
+      "schema_version": 3,
+      "scorer": "engine-v2",
+      "tasks": [
+        "bolt_to_tray"
+      ]
+    },
+    "start_to_ready_s": 2.097
+  },
+  "engine_log_tail": "[rc_engine] serving 1 tasks on 127.0.0.1:8090\n",
+  "exit": 0,
+  "identity": {
+    "arch": "x86_64",
+    "gpu_driver_mib": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 620.70.06, 97887",
+    "manifest": {
+      "contract": "v0",
+      "entry_point": "combined.policy:CombinedPolicy",
+      "schema_version": 3
+    },
+    "os": "Linux",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "submission": "1d7df8d163858ac6c390dfb5f028cf65b72c095690f7d2e37eaa868f9f337884",
+    "weights": "85e21066286a3c1c6a48f8fffec07c144d89fa162c1d1a4134a7e614fefb2a77"
+  },
+  "journal": {
+    "action_log_sha256": "9b5b74df1d061055690632e598e8e9c5c4ba40fcb83e2ca366a9be6689a4a9f5",
+    "episode_end": {
+      "action_seconds": 15.3,
+      "finished_at": "2026-11-28T15:34:50.184Z",
+      "outcome": "success",
+      "policy_seconds": 0.17210354400000405,
+      "safety_peaks": {
+        "momentum_kg_m_s": 2.741035048410101,
+        "power_w": 12.124107719071278,
+        "tcp_force_n": 34.27441028536511
+      },
+      "state_chain_digest": "6c18709b3c21ef4e7f666ee36b8e770fdade9990c67913b00135793638f80b6d",
+      "steps": 306,
+      "type": "episode_end",
+      "wall_seconds": 3.4641907169999993
+    },
+    "episode_start": {
+      "camera_configuration": "three_view",
+      "camera_poses": null,
+      "engine": null,
+      "engine_schema_version": 3,
+      "episode_id": "84572cb48f754d95a0d2534ccd7be973",
+      "goal_metadata": {
+        "seed": 0,
+        "variant": 0,
+        "views": {
+          "left": {
+            "encoding": "jpeg",
+            "height": 360,
+            "sha256": "399628df9da4c6c8ecc2324721d874c1f801e24fed47c5d6eaa16dfb13097d82",
+            "width": 640
+          },
+          "right": {
+            "encoding": "jpeg",
+            "height": 360,
+            "sha256": "82582666abb1b53d50d2156e2c6baadff5973feb7fef8680ab91a0f5e2abe83a",
+            "width": 640
+          },
+          "wrist": {
+            "encoding": "jpeg",
+            "height": 360,
+            "sha256": "53465a00223763a9574217673d813b1a9b11b89938c170fa77cffcea40d5a147",
+            "width": 640
+          }
+        },
+        "wrist_joint_pos": [
+          -0.5729,
+          -1.8367,
+          1.9775,
+          -1.935,
+          -1.1251,
+          -0.8625935718910689
+        ]
+      },
+      "journal_format": 3,
+      "journal_images": "none",
+      "seed": 0,
+      "started_at": "2026-11-28T15:34:46.720Z",
+      "submission_id": null,
+      "task_id": "bolt_to_tray",
+      "type": "episode_start"
+    },
+    "journal_bytes": 1542096,
+    "journal_sha256": "c0e51893ff14e0f1d4f2a7e7653bbf61d605b4ce55d083858fb12e272d1cc88a",
+    "last_engine_state_hash": "35a79907aaa605d5594bab3a5b563febdf7b051808bce6436362e8b21408f833",
+    "reset": {
+      "episode_id": "84572cb48f754d95a0d2534ccd7be973",
+      "observation": {
+        "goal_digests": {
+          "left": {
+            "bytes": 51636,
+            "sha256": "399628df9da4c6c8ecc2324721d874c1f801e24fed47c5d6eaa16dfb13097d82"
+          },
+          "right": {
+            "bytes": 51576,
+            "sha256": "82582666abb1b53d50d2156e2c6baadff5973feb7fef8680ab91a0f5e2abe83a"
+          },
+          "wrist": {
+            "bytes": 70006,
+            "sha256": "53465a00223763a9574217673d813b1a9b11b89938c170fa77cffcea40d5a147"
+          }
+        },
+        "image_digests": {
+          "left": {
+            "bytes": 50210,
+            "sha256": "302c7fae3e60b4a206a611206a6c521b38e4450ee396648d3c944e6fc76f388c"
+          },
+          "right": {
+            "bytes": 52740,
+            "sha256": "18ae3e09efeaeb42d7705fe36faac94dd359f1433644dae01a0b4257a2bbcc55"
+          },
+          "wrist": {
+            "bytes": 61277,
+            "sha256": "430b7fe2068521f63d6f8f5905b4155884bbc4be35eb23dcbd2225eb7f04ddce"
+          }
+        },
+        "instruction": "Set the bolt down in the tray.",
+        "proprio": {
+          "ee_pos": [
+            0.5253923983081917,
+            -0.06638272943044014,
+            0.3974465777057528
+          ],
+          "ee_quat": [
+            -0.003997409131984937,
+            0.006454014603195168,
+            0.999970639687008,
+            -0.0010421994479498133
+          ],
+          "gripper": 0.9967845165201435,
+          "joint_pos": [
+            -2.9320279878138145,
+            -1.2789594204432009,
+            -2.0761594414730618,
+            -1.3655259247614349,
+            1.5704740055981032,
+            0.615173306957949
+          ],
+          "joint_vel": [
+            4.566334606187668e-07,
+            4.054676577528186e-06,
+            1.5701697281937943e-05,
+            6.805549742991797e-06,
+            1.1893476551029135e-07,
+            -3.0459120183592783e-09
+          ]
+        },
+        "step": 0,
+        "task_id": "bolt_to_tray"
+      },
+      "physics_sha256": "8c47c345153b5b3d9fe21469b8e142973df47fd4eef9796b51433cb876258673",
+      "step": 0
+    },
+    "substeps": 306
+  },
+  "peaks": {
+    "device_used_mib": 419,
+    "summed_rss_kib": 1938272
+  },
+  "policy_log_tail": "[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n",
+  "runner": {
+    "argv": [
+      "/opt/venv/bin/python",
+      "-m",
+      "rc_runner.practice",
+      "--tasks",
+      "bolt_to_tray",
+      "--seeds",
+      "0",
+      "--judged",
+      "--scenario-seconds",
+      "60",
+      "--max-steps",
+      "1200",
+      "--journal-dir",
+      "/scratch/journals"
+    ],
+    "exit": 0,
+    "report": {
+      "act_budget_s": 90.0,
+      "breakdown": {
+        "bolt_to_tray": 94.714308
+      },
+      "episodes": [
+        {
+          "act": {
+            "calls": 51,
+            "p50_ms": 2.9,
+            "p95_ms": 3.9,
+            "total_s": 0.172
+          },
+          "clamps": {},
+          "end_reason": null,
+          "failure_code": null,
+          "held": {},
+          "quality": 1.0,
+          "quality_limit": null,
+          "safety_peaks": {
+            "momentum_kg_m_s": 2.741035048410101,
+            "power_w": 12.124107719071278,
+            "tcp_force_n": 34.27441028536511
+          },
+          "score": 94.7143084780323,
+          "seed": 0,
+          "steps": 306,
+          "success": true,
+          "task": "bolt_to_tray"
+        }
+      ],
+      "scorer": "engine-v2",
+      "startup": {
+        "readyz_s": 0.01,
+        "warmup_acts": 3,
+        "warmup_s": 0.09
+      },
+      "total": 94.714308
+    },
+    "stderr": "note: this harness drives an already-running policy. Only `python -m practice run` (contestants/PRACTICE.md) runs it in the published image with the judged mounts and checks.\nwaiting for policy /healthz and /readyz ...\nwarmup act 1/3\nwarmup act 2/3\nwarmup act 3/3\n  task          seed  result            steps   points  notes\n  bolt_to_tray     0  success             306    94.71  precision 100%\nPublic task means:\n  bolt_to_tray    94.71 pts\n/act timing:\n  /act calls    51 calls, p50 2.9 ms, p95 3.9 ms, max 30.3 ms\n  /act per rep  median 0.2 s, max 0.2 s of the 90 s judged budget (1 repetitions)\nVERDICT: public mean 94.71 pts \u00b7 1 repetition \u00b7 0 with clamps \u00b7 0 safety notices\n",
+    "wall_s": 4.192990321
+  },
+  "runtime": {
+    "ready": {
+      "capabilities": {
+        "caching": false,
+        "chunking": true
+      },
+      "contract": "v0",
+      "ready": true,
+      "schema_version": 3
+    },
+    "start_to_ready_s": 0.435,
+    "uid": 10001
+  },
+  "sandbox_id": "sb-nVJ93aP67dvXY6HVSoS82Q",
+  "seed": 0,
+  "selftest": {
+    "argv": [
+      "/opt/venv/bin/python",
+      "-I",
+      "scripts/selftest.py",
+      "--weights",
+      "/weights"
+    ],
+    "exit": 0,
+    "stderr": "",
+    "stdout": "\n[1/4] manifest.json\nPASS manifest.json is valid (model link is supplied in the dashboard; weights not downloaded)\n\n[2/4] your entry point (combined.policy:CombinedPolicy)\nPASS entry point resolved by rc_runtime.loader (path appended last, shadow checks, Policy resolved)\nPASS load() in 0.0 s, act() in 67 ms on a step-0 observation: valid action_chunk (6 actions)\n\n[3/4] example servers in examples/\n\n[4/4] SDK server HTTP contract\nPASS /healthz 200 {} immediately (after 28 ms, pre-weights)\nPASS /readyz not-ready before load, contract v0, schema_version 3, capabilities\nPASS /readyz flips ready after load() completes\nPASS /act echoes episode_id/step verbatim (body + X-RC-* headers) + action\nPASS malformed /act (missing step) -> 400 with readable message\nPASS /act rejects schema v2 and incomplete goal views\nPASS a failed load() stays not-ready and exposes only a bounded error\n\n10 passed \u00b7 0 skipped \u00b7 0 notes\nALL PASS\n"
+  },
+  "stderr": "",
+  "task": "bolt_to_tray",
+  "terminate_returned": true
+}

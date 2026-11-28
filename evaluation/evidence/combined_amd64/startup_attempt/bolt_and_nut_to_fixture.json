@@ -1,0 +1,43 @@
+{
+  "create_to_cleanup_s": 13.339835458988091,
+  "egl": {
+    "renderer": "NVIDIA RTX PRO 6000 Blackwell Server Edition/PCIe/SSE2",
+    "vendor": "NVIDIA Corporation"
+  },
+  "exit": 1,
+  "identity": {
+    "arch": "x86_64",
+    "gpu_driver_mib": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 620.70.06, 97887",
+    "manifest": {
+      "contract": "v0",
+      "entry_point": "combined.policy:CombinedPolicy",
+      "schema_version": 3
+    },
+    "os": "Linux",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "submission": "1d7df8d163858ac6c390dfb5f028cf65b72c095690f7d2e37eaa868f9f337884",
+    "weights": "85e21066286a3c1c6a48f8fffec07c144d89fa162c1d1a4134a7e614fefb2a77"
+  },
+  "peaks": {
+    "device_used_mib": 3,
+    "summed_rss_kib": 34088
+  },
+  "policy_log_tail": "[rc_runtime] startup error scratch_unwritable: /scratch: /scratch/cuda\n",
+  "sandbox_id": "sb-7nptts78DncLXMHJwFslgo",
+  "seed": 0,
+  "selftest": {
+    "argv": [
+      "/opt/venv/bin/python",
+      "-I",
+      "scripts/selftest.py",
+      "--weights",
+      "/weights"
+    ],
+    "exit": 0,
+    "stderr": "",
+    "stdout": "\n[1/4] manifest.json\nPASS manifest.json is valid (model link is supplied in the dashboard; weights not downloaded)\n\n[2/4] your entry point (combined.policy:CombinedPolicy)\nPASS entry point resolved by rc_runtime.loader (path appended last, shadow checks, Policy resolved)\nPASS load() in 0.0 s, act() in 69 ms on a step-0 observation: valid action_chunk (6 actions)\n\n[3/4] example servers in examples/\n\n[4/4] SDK server HTTP contract\nPASS /healthz 200 {} immediately (after 16 ms, pre-weights)\nPASS /readyz not-ready before load, contract v0, schema_version 3, capabilities\nPASS /readyz flips ready after load() completes\nPASS /act echoes episode_id/step verbatim (body + X-RC-* headers) + action\nPASS malformed /act (missing step) -> 400 with readable message\nPASS /act rejects schema v2 and incomplete goal views\nPASS a failed load() stays not-ready and exposes only a bounded error\n\n10 passed \u00b7 0 skipped \u00b7 0 notes\nALL PASS\n"
+  },
+  "stderr": "Traceback (most recent call last):\n  File \"/gate/probe.py\", line 132, in <module>\n    run(sys.argv[1])\n  File \"/gate/probe.py\", line 105, in run\n    ready, ready_s = wait_ready(8080, proc)\n                     ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/pilot/worker.py\", line 37, in wait_ready\n    raise RuntimeError(f\"service {port} exited {process.returncode}\")\nRuntimeError: service 8080 exited 74\n",
+  "task": "bolt_and_nut_to_fixture",
+  "terminate_returned": true
+}

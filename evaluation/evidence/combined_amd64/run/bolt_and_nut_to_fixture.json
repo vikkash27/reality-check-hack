@@ -1,0 +1,272 @@
+{
+  "create_to_cleanup_s": 18.681982375012012,
+  "egl": {
+    "renderer": "NVIDIA RTX PRO 6000 Blackwell Server Edition/PCIe/SSE2",
+    "vendor": "NVIDIA Corporation"
+  },
+  "engine": {
+    "ready": {
+      "build": {
+        "jpeg_quality": 90,
+        "mujoco": "4.0.1",
+        "mujoco_gl": "egl",
+        "pillow": "13.0.0",
+        "render_offsamples": "0",
+        "safety_stop": "measure"
+      },
+      "ready": true,
+      "schema_version": 3,
+      "scorer": "engine-v2",
+      "tasks": [
+        "bolt_and_nut_to_fixture"
+      ]
+    },
+    "start_to_ready_s": 1.763
+  },
+  "engine_log_tail": "[rc_engine] serving 1 tasks on 127.0.0.1:8090\n",
+  "exit": 0,
+  "identity": {
+    "arch": "x86_64",
+    "gpu_driver_mib": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 620.70.06, 97887",
+    "manifest": {
+      "contract": "v0",
+      "entry_point": "combined.policy:CombinedPolicy",
+      "schema_version": 3
+    },
+    "os": "Linux",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "submission": "1d7df8d163858ac6c390dfb5f028cf65b72c095690f7d2e37eaa868f9f337884",
+    "weights": "85e21066286a3c1c6a48f8fffec07c144d89fa162c1d1a4134a7e614fefb2a77"
+  },
+  "journal": {
+    "action_log_sha256": "0e465056b4bbd6d757191624696e6db15cb1e33f71adeecc6d89ff3ddc13a0c1",
+    "episode_end": {
+      "action_seconds": 35.800000000000004,
+      "finished_at": "2026-11-28T15:32:38.870Z",
+      "outcome": "success",
+      "policy_seconds": 0.7687334579999883,
+      "safety_peaks": {
+        "momentum_kg_m_s": 3.879515030299089,
+        "power_w": 18.036388829781213,
+        "tcp_force_n": 40.012162509247915
+      },
+      "state_chain_digest": "3ec08f67782dbd9cfb7b173cceeedc4c78d2c2be509983d59db7e28d3c834572",
+      "steps": 716,
+      "type": "episode_end",
+      "wall_seconds": 8.99452278
+    },
+    "episode_start": {
+      "camera_configuration": "three_view",
+      "camera_poses": null,
+      "engine": null,
+      "engine_schema_version": 3,
+      "episode_id": "e9474ef79f834616bdd09a787c2d7a9d",
+      "goal_metadata": {
+        "seed": 0,
+        "variant": 0,
+        "views": {
+          "left": {
+            "encoding": "jpeg",
+            "height": 360,
+            "sha256": "f8782fbcccd7d62da937e53f447cb364fc04f22c268dced18e088a25b73bea6f",
+            "width": 640
+          },
+          "right": {
+            "encoding": "jpeg",
+            "height": 360,
+            "sha256": "ab9cc1d418ba57326947738f17b8beefa2812f98d017531bee867c232bd89bb3",
+            "width": 640
+          },
+          "wrist": {
+            "encoding": "jpeg",
+            "height": 360,
+            "sha256": "93eef8bc38d6d37e680043e8b8b50cc02ceb34b31cb834a5068bfcf962c78ae1",
+            "width": 640
+          }
+        },
+        "wrist_joint_pos": [
+          -0.5729,
+          -1.8367,
+          1.9775,
+          -1.935,
+          -1.1251,
+          -0.8625935718910689
+        ]
+      },
+      "journal_format": 3,
+      "journal_images": "none",
+      "seed": 0,
+      "started_at": "2026-11-28T15:32:29.876Z",
+      "submission_id": null,
+      "task_id": "bolt_and_nut_to_fixture",
+      "type": "episode_start"
+    },
+    "journal_bytes": 3820847,
+    "journal_sha256": "5fe16ce7dbdc1f1df697e24ecc3be883ca9aac4eb7d2b7bc9d86cff6a14bcf10",
+    "last_engine_state_hash": "2bf1714e1d9a92f7f40a2dc77b23736abab9816cc9af4476bccca887e9561693",
+    "reset": {
+      "episode_id": "e9474ef79f834616bdd09a787c2d7a9d",
+      "observation": {
+        "goal_digests": {
+          "left": {
+            "bytes": 51541,
+            "sha256": "f8782fbcccd7d62da937e53f447cb364fc04f22c268dced18e088a25b73bea6f"
+          },
+          "right": {
+            "bytes": 52385,
+            "sha256": "ab9cc1d418ba57326947738f17b8beefa2812f98d017531bee867c232bd89bb3"
+          },
+          "wrist": {
+            "bytes": 70345,
+            "sha256": "93eef8bc38d6d37e680043e8b8b50cc02ceb34b31cb834a5068bfcf962c78ae1"
+          }
+        },
+        "image_digests": {
+          "left": {
+            "bytes": 51513,
+            "sha256": "b85099c9d8012820fac1e47a8ddfc96d270bc1cc02bd4e96c1e539fb89e4f9ea"
+          },
+          "right": {
+            "bytes": 53388,
+            "sha256": "3ad86b9e11ac9c18daebf769311d53ecb0d20c7c1bc414f2360746018ef77268"
+          },
+          "wrist": {
+            "bytes": 61711,
+            "sha256": "bb289b2cec067a10f86e150929db0686a17e2f3502b1192e88ed8012e5aea6b0"
+          }
+        },
+        "instruction": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+        "proprio": {
+          "ee_pos": [
+            0.5253923983081917,
+            -0.06638272943044014,
+            0.3974465777057528
+          ],
+          "ee_quat": [
+            -0.003997409131984937,
+            0.006454014603195168,
+            0.999970639687008,
+            -0.0010421994479498133
+          ],
+          "gripper": 0.9967845165201435,
+          "joint_pos": [
+            -2.9320279878138145,
+            -1.2789594204432009,
+            -2.0761594414730618,
+            -1.3655259247614349,
+            1.5704740055981032,
+            0.615173306957949
+          ],
+          "joint_vel": [
+            4.566334606187668e-07,
+            4.054676577528186e-06,
+            1.5701697281937943e-05,
+            6.805549742991797e-06,
+            1.1893476551029135e-07,
+            -3.0459120183592783e-09
+          ]
+        },
+        "step": 0,
+        "task_id": "bolt_and_nut_to_fixture"
+      },
+      "physics_sha256": "0aca65539941709d2a944daebaff6bd8f619226bc0b4193e38f32aad40c0c206",
+      "step": 0
+    },
+    "substeps": 716
+  },
+  "peaks": {
+    "device_used_mib": 421,
+    "summed_rss_kib": 1705596
+  },
+  "policy_log_tail": "[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n[rc_runtime] 127.0.0.1 \"POST /act HTTP/1.1\" 200 -\n",
+  "runner": {
+    "argv": [
+      "/opt/venv/bin/python",
+      "-m",
+      "rc_runner.practice",
+      "--tasks",
+      "bolt_and_nut_to_fixture",
+      "--seeds",
+      "0",
+      "--judged",
+      "--scenario-seconds",
+      "60",
+      "--max-steps",
+      "1200",
+      "--journal-dir",
+      "/scratch/journals"
+    ],
+    "exit": 0,
+    "report": {
+      "act_budget_s": 90.0,
+      "breakdown": {
+        "bolt_and_nut_to_fixture": 75.404521
+      },
+      "episodes": [
+        {
+          "act": {
+            "calls": 108,
+            "p50_ms": 2.8,
+            "p95_ms": 22.5,
+            "total_s": 0.768
+          },
+          "clamps": {},
+          "end_reason": null,
+          "failure_code": null,
+          "held": {},
+          "quality": 0.4340970351795282,
+          "quality_limit": "nut_m30 position",
+          "safety_peaks": {
+            "momentum_kg_m_s": 3.879515030299089,
+            "power_w": 18.036388829781213,
+            "tcp_force_n": 40.012162509247915
+          },
+          "score": 75.40452073423724,
+          "seed": 0,
+          "steps": 716,
+          "success": true,
+          "task": "bolt_and_nut_to_fixture"
+        }
+      ],
+      "scorer": "engine-v2",
+      "startup": {
+        "readyz_s": 0.01,
+        "warmup_acts": 3,
+        "warmup_s": 0.14
+      },
+      "total": 75.404521
+    },
+    "stderr": "note: this harness drives an already-running policy. Only `python -m practice run` (contestants/PRACTICE.md) runs it in the published image with the judged mounts and checks.\nwaiting for policy /healthz and /readyz ...\nwarmup act 1/3\nwarmup act 2/3\nwarmup act 3/3\n  task                     seed  result            steps   points  notes\n  bolt_and_nut_to_fixture     0  success             716    75.40  precision 43% (limited by nut_m30 position)\nPublic task means:\n  bolt_and_nut_to_fixture    75.40 pts\n/act timing:\n  /act calls    108 calls, p50 2.8 ms, p95 22.5 ms, max 42.6 ms\n  /act per rep  median 0.8 s, max 0.8 s of the 90 s judged budget (1 repetitions)\nVERDICT: public mean 75.40 pts \u00b7 1 repetition \u00b7 0 with clamps \u00b7 0 safety notices\n",
+    "wall_s": 9.75876079
+  },
+  "runtime": {
+    "ready": {
+      "capabilities": {
+        "caching": false,
+        "chunking": true
+      },
+      "contract": "v0",
+      "ready": true,
+      "schema_version": 3
+    },
+    "start_to_ready_s": 0.434,
+    "uid": 10001
+  },
+  "sandbox_id": "sb-PwTSSrWINgO6DFrzCMS85b",
+  "seed": 0,
+  "selftest": {
+    "argv": [
+      "/opt/venv/bin/python",
+      "-I",
+      "scripts/selftest.py",
+      "--weights",
+      "/weights"
+    ],
+    "exit": 0,
+    "stderr": "",
+    "stdout": "\n[1/4] manifest.json\nPASS manifest.json is valid (model link is supplied in the dashboard; weights not downloaded)\n\n[2/4] your entry point (combined.policy:CombinedPolicy)\nPASS entry point resolved by rc_runtime.loader (path appended last, shadow checks, Policy resolved)\nPASS load() in 0.0 s, act() in 68 ms on a step-0 observation: valid action_chunk (6 actions)\n\n[3/4] example servers in examples/\n\n[4/4] SDK server HTTP contract\nPASS /healthz 200 {} immediately (after 16 ms, pre-weights)\nPASS /readyz not-ready before load, contract v0, schema_version 3, capabilities\nPASS /readyz flips ready after load() completes\nPASS /act echoes episode_id/step verbatim (body + X-RC-* headers) + action\nPASS malformed /act (missing step) -> 400 with readable message\nPASS /act rejects schema v2 and incomplete goal views\nPASS a failed load() stays not-ready and exposes only a bounded error\n\n10 passed \u00b7 0 skipped \u00b7 0 notes\nALL PASS\n"
+  },
+  "stderr": "",
+  "task": "bolt_and_nut_to_fixture",
+  "terminate_returned": true
+}
