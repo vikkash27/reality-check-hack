@@ -1,0 +1,121 @@
+{
+  "checkpoint_sha256": "31eff268855dec4722942cead9d76d6c57372b11b9ba2cfc2dbdb22781cf4b49",
+  "source_commit": "d05fc68dd087d586caa4dd094a24f2d15d9f3bab",
+  "source_entry": "training.pure_vla.spatial.participant:SpatialParticipant",
+  "training_updates": 4000,
+  "training_device": "NVIDIA B200",
+  "selected_step": 1250,
+  "normalization_source": "201 retained training parents",
+  "offline": {
+    "app": "ap-guUURtX1gure68rww1Wump",
+    "sandbox": "sb-qRjQvgsPxrCCsHW4hKCYua",
+    "image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+    "network_blocked": true,
+    "cpu": 2,
+    "ram_mib": 4096,
+    "gpu": 0,
+    "exit_code": 0,
+    "elapsed_s": 10.17904287499914,
+    "selftest": "16 passed, 0 skipped, ALL PASS",
+    "selftest_log_sha256": "739d5b46f48782b83ca09e10b7111b078677ed3fe5dfc48564fe0a379f0dbda8"
+  },
+  "cases": {
+    "fixture": {
+      "steps": 987,
+      "score": 0.0,
+      "settled": false,
+      "contacts": {},
+      "max_lift_mm": {
+        "small_bolt": 0.05967692609990145,
+        "nut": 0.00018614723918362885
+      },
+      "stop": {
+        "limit": "power_w",
+        "value": 428.5,
+        "step": 987
+      },
+      "peaks": {
+        "tcp_force_n": 0.0,
+        "momentum_kg_m_s": 6.903120680881045,
+        "power_w": 428.45168987378065
+      },
+      "act_s": 2.4905564170021535,
+      "initial": "6d0824e762db51e6c2de1938726ec366afb4a0c5d31b1fc0299d3f91d0769797",
+      "terminal": "ca475aa1456dee571b40feee823364e7e50c5aa1becaddcb57ccf927ee4a06bc",
+      "journal_sha256": "f529958b34bf84bd00d28186d284072a7c51fd2617d80cba0cf63a8e29e1055e",
+      "limits": {}
+    },
+    "mixed": {
+      "steps": 381,
+      "score": 0.0,
+      "settled": false,
+      "contacts": {},
+      "max_lift_mm": {
+        "nut": 0.0001861472391732205
+      },
+      "stop": {
+        "limit": "plane:front",
+        "value": 0.95,
+        "step": 381
+      },
+      "peaks": {
+        "tcp_force_n": 0.0,
+        "momentum_kg_m_s": 2.679387651887694,
+        "power_w": 4.063185693083118
+      },
+      "act_s": 0.6503767120120756,
+      "initial": "614b44bae3f8b198c174a55c954904fd038026f84295f54166753d74d0296f8f",
+      "terminal": "ff400c0b30061172de19a10d92208701661595fac2c729089549bc2e5308611f",
+      "journal_sha256": "c132665dccbc64f71d5e7c9c487e360fe8a3a8a900766aff84b32df041a43713",
+      "limits": {}
+    },
+    "tray": {
+      "steps": 390,
+      "score": 0.0,
+      "settled": false,
+      "contacts": {},
+      "max_lift_mm": {
+        "bolt": 0.002103969541075723
+      },
+      "stop": {
+        "limit": "plane:front",
+        "value": 0.95,
+        "step": 390
+      },
+      "peaks": {
+        "tcp_force_n": 0.0,
+        "momentum_kg_m_s": 2.7550127160778577,
+        "power_w": 6.589843410963788
+      },
+      "act_s": 1.3926892039980885,
+      "initial": "932c5777d6368c11e244bb163abdcd81e58a22dbe014753fe31b32594c302828",
+      "terminal": "fd554505db0783f00c23ecaac8cf0728b32efef560064f4bc88885ab97690664",
+      "journal_sha256": "6b2d3bb1cefbbc37b9aec9664d4b5f70601d5707935e6ae9ce5daddd781c634c",
+      "limits": {}
+    },
+    "washer": {
+      "steps": 597,
+      "score": 0.0,
+      "settled": false,
+      "contacts": {},
+      "max_lift_mm": {
+        "part": 0.00025262306879410626
+      },
+      "stop": {
+        "limit": "plane:front",
+        "value": 0.95,
+        "step": 597
+      },
+      "peaks": {
+        "tcp_force_n": 79.90418158027089,
+        "momentum_kg_m_s": 3.310738862259403,
+        "power_w": 6.715292714596904
+      },
+      "act_s": 1.6132529559909017,
+      "initial": "cc50d594f69a8692218b60e12c5896e707a5c66c93973b88fa51dbfd7ae5dc83",
+      "terminal": "b92b6d0b8992bb3a2f765629d479e00a194a6d34264728e5a9068b1b867cabe5",
+      "journal_sha256": "a5c6fef553afd92115d8d26dcd41adc56d717522559199f83f6e3f13a14f095e",
+      "limits": {}
+    }
+  }
+}
