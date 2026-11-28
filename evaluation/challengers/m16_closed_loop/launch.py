@@ -132,7 +132,7 @@ def main(args):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
-    cli.add_argument("panel", choices=("development", "fresh", "leaning"))
+    cli.add_argument("panel", choices=("development", "fresh", "leaning", "depth"))
     for name in ("pack", "weights", "out"):
         cli.add_argument(name, type=Path)
     main(cli.parse_args())

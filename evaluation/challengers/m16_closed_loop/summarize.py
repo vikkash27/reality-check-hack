@@ -143,13 +143,16 @@ def publish(panel, source, output):
     (output / f"{panel}-pairs.jsonl.gz").write_bytes(
         gzip.compress(("\n".join(lines) + "\n").encode(), mtime=0)
     )
-    if panel == "fresh":
+    if panel in ("fresh", "depth"):
         fresh = [p for p in pairs if 98172000 <= p["base"]["seed"] <= 98172099]
         controls = [p for p in pairs if p not in fresh]
         groups = {
             "fresh": fresh,
             "fresh_authored": [
-                p for p in fresh if p["base"]["route"] in ("bolt_first", "nut_first")
+                p
+                for p in fresh
+                if p["base"]["route"]
+                in ("bolt_first", "nut_first", "crowded_bolt", "crowded_nut")
             ],
             "fresh_public_fixture": [
                 p for p in fresh if p["base"]["route"] == "public"
@@ -166,7 +169,7 @@ def publish(panel, source, output):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
-    cli.add_argument("panel", choices=("development", "fresh", "leaning"))
+    cli.add_argument("panel", choices=("development", "fresh", "leaning", "depth"))
     cli.add_argument("source", type=Path)
     cli.add_argument("output", type=Path)
     args = cli.parse_args()

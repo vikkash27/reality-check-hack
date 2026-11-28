@@ -9,6 +9,26 @@ def cases(panel):
             ("public", k, "office", 0)
             for k in (0, 1, 2, 3, 22, 27, 35, 41, 64, 71, 10105, 10107)
         ]
+    if panel == "depth":
+        rows = [
+            (order, 98172064 + i, ROOMS[i % 4], 0)
+            for i in range(16)
+            for order in ("crowded_bolt", "crowded_nut")
+        ]
+        rows.extend(
+            (
+                "nut_first" if i % 2 else "bolt_first",
+                98172080 + i,
+                ROOMS[i % 4],
+                (-65, 85, 95, -45)[(i + i // 4) % 4],
+            )
+            for i in range(12)
+        )
+        rows.extend(("public", 98172092 + i, r, 0) for i, r in enumerate(ROOMS))
+        rows.extend(("tray", 98172096 + i, r, 0) for i, r in enumerate(ROOMS))
+        rows.extend(case for case in cases("fresh") if case[1] < 98172000)
+        rows.append(("public", 3, "office", 0))
+        return rows
     if panel == "leaning":
         return [
             (

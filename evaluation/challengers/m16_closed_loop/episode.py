@@ -66,6 +66,10 @@ def environment(engine, route, yaw):
     )
     spec["task_id"] = "authored_m16_order"
     spec["ordered"] = True
+    if route in ("crowded_bolt", "crowded_nut"):
+        # Author a harder laydown with the same public parts and native settle.
+        spec["parts"][1]["spawn"]["xy"][1] = -0.255
+        route = "leaning_bolt" if route == "crowded_bolt" else "leaning_nut"
     if route in ("leaning_bolt", "leaning_nut"):
         spec["parts"][0]["spawn"]["pose"] = "leaning"
         route = "bolt_first" if route == "leaning_bolt" else "nut_first"
@@ -285,6 +289,8 @@ if __name__ == "__main__":
             "m36",
             "leaning_bolt",
             "leaning_nut",
+            "crowded_bolt",
+            "crowded_nut",
         ],
     )
     cli.add_argument("seed", type=int)

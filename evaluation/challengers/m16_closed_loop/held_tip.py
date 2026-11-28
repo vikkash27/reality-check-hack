@@ -74,7 +74,11 @@ def tip_estimate(image):
     slope = rays[:, 1] / rays[:, 2]
     y = 0.00065
     z = eye[2] + (y - eye[1] - 0.0081 * np.sqrt(1 + slope**2)) / slope
-    if np.ptp(z) > 0.013:
+    # Pixel quantisation has larger metric error in a deep grasp. Require
+    # the central 80 percent of flank samples to agree there.
+    deep = np.median(z) > 0.146
+    spread = np.diff(np.quantile(z, [0.1, 0.9]))[0] if deep else np.ptp(z)
+    if spread > 0.013:
         return None
     depth = float(np.median(z))
     cap_ray = axes @ [0.0, (179.5 - cap) / focal, 1.0]
@@ -92,7 +96,7 @@ def update(skill, obs):
     sample = tip_estimate(decode(obs["images"]["wrist"]))
     if (
         sample is None
-        or not 0.099 < sample[2] < 0.120
+        or not (0.099 < sample[2] < 0.120 or 0.146 < sample[2] < 0.168)
         or not -0.078 < sample[0] < -0.038
     ):
         return
@@ -100,5 +104,7 @@ def update(skill, obs):
     skill.tip_sample = sample
     if previous is not None and np.max(np.abs(previous - sample)) <= 0.004:
         skill.measured_tip = np.clip(
-            (previous + sample) / 2, [-0.072, 0.0, 0.105], [-0.038, 0.002, 0.12]
+            (previous + sample) / 2,
+            [-0.072, 0.0, 0.105],
+            [-0.038, 0.002, 0.153 if sample[2] > 0.14 else 0.120],
         )
