@@ -12,6 +12,7 @@
   <header class="page-head"><div><h1>Model comparison</h1><p>Test how planners interpret an instruction and check what a policy achieves on the arm.</p></div></header>
   <section class="experiment"><div class="section-bar"><h2>Instruction benchmark</h2><span class="caption" id="case-count"></span></div>
   <p>Each planner receives the same public instructions and team-authored cases. Three cases include written scene descriptions. This test scores the selected skills and their order.</p>
+  <p>Qwen ran locally on the Mac. It used the requested JSON structure in 3 of 31 responses. Its displayed score includes skill lists recovered by formatting the original answers. Astra and Neon answered in batches, so their per-case latency is unmeasured.</p>
   <div class="operations"><a class="button secondary" href="data/planner-packet.json" download>Download blind cases</a>
   <label class="button secondary import-button" for="import-scored">Open scored report<input type="file" id="import-scored" accept=".json,application/json"></label>
   <label class="button secondary import-button" for="predictions" id="score-label" hidden>Score model responses<input type="file" id="predictions" multiple accept=".json,application/json"></label></div>
@@ -24,7 +25,7 @@
   <section class="experiment" id="rollouts"><div class="section-bar"><h2>Robot trials</h2><span class="caption">Supplied MuJoCo engine</span></div>
   <p>Completion requires a physical rollout. Compare models on the same task, seed, room and step budget. Use a Rerun recording to see where the trajectories diverge.</p>
   <form id="trial-form" hidden>
-    <div class="operations"><label>Saved plan <select id="trial-planner"><option value="astra">Astra</option><option value="neon">Neon</option></select></label>
+    <div class="operations"><label>Saved plan <select id="trial-planner"><option value="astra">Astra</option><option value="neon">Neon</option><option value="qwen">Qwen3.5 0.8B</option></select></label>
     <label>Task <select id="trial-task"><option value="bolt_to_tray">Bolt or washer to tray</option><option value="bolt_and_nut_to_fixture">Bolt and nut to fixture</option></select></label>
     <label>Seed <input id="trial-seed" type="number" min="0" max="4294967295" value="10005" step="1" required></label>
     <button class="button primary" type="submit">Run local trial</button></div>

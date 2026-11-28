@@ -8,7 +8,11 @@ from tempfile import mkdtemp
 
 from data_pipeline.sim.engine import engine_dir
 
-PLANNERS = ("astra", "neon")
+PREDICTIONS = {
+    "astra": "planners/astra.json",
+    "neon": "planners/neon.json",
+    "qwen": "qwen/submission.json",
+}
 TASKS = ("bolt_to_tray", "bolt_and_nut_to_fixture")
 TIMEOUT_SECONDS = 120
 
@@ -17,8 +21,8 @@ def run_trial(root: Path, request: dict) -> dict:
     if not isinstance(request, dict) or set(request) != {"planner", "task", "seed"}:
         raise ValueError("Choose a saved planner, public task and integer seed.")
     planner, task, seed = (request[k] for k in ("planner", "task", "seed"))
-    if planner not in PLANNERS or task not in TASKS:
-        raise ValueError("Choose Astra or Neon and a public simulator task.")
+    if not isinstance(planner, str) or planner not in PREDICTIONS or task not in TASKS:
+        raise ValueError("Choose an available planner and a public simulator task.")
     if type(seed) is not int or not 0 <= seed <= 4294967295:
         raise ValueError("Seed must be an integer from 0 to 4294967295.")
     root = root.resolve()
@@ -42,7 +46,7 @@ def run_trial(root: Path, request: dict) -> dict:
         journal_dir = folder / "journals"
         log = folder / "rollout.log"
         packet = root / "evaluation/bench_site/data/planner-packet.json"
-        predictions = root / f"evaluation/evidence/planners/{planner}.json"
+        predictions = root / "evaluation/evidence" / PREDICTIONS[planner]
         command = [str(python), "-m", "evaluation.challengers.hybrid.rollout", "--task", task,
                    "--seeds", str(seed), "--out", str(report), "--journal-dir", str(journal_dir),
                    "--prompt", str(packet), "--predictions", str(predictions)]

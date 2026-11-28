@@ -1,0 +1,219 @@
+{
+  "reset": {
+    "task_id": "bolt_to_tray",
+    "seed": 0,
+    "camera_configuration": "three_view",
+    "max_steps": 1200,
+    "options": {
+      "profile": "public"
+    }
+  },
+  "pack_archive_sha256": "c0273d7860575cea92398587577cbc1ff540fd40af9e31ec07301dc9effcdffe",
+  "verified_pack_engine_files": 219,
+  "engine": {
+    "engine_dir": "/Users/vikkash/Downloads/reality-check-practice/engine",
+    "bundle_published_from": "f864e36a1fd1d948222db176a43043a7e3b8db03",
+    "engine_image_id": "sha256:1d180a3cf031c755bc3b64f88d189ae85237a1baee856ac895958ffbbb96ae45",
+    "engine_uv_lock_sha256": "127c8fa9b70ff84d1aff4c0008c981c83edce80c09a38ee6774e608cbea01e2a",
+    "mujoco": "4.0.1",
+    "numpy": "2.4.6",
+    "python": "3.11.15",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "mujoco_gl": "cgl"
+  },
+  "scorer": "engine-v2",
+  "jpeg_quality": 90,
+  "render_offsamples": 0,
+  "tool_sha256": "29196768a1fc0a5e461001c0664b25787aaea5a189ae6af90340876cd7691f25",
+  "flux_result_sha256": "7f4a005db4bb47b85cc9377195be39bb13452c83ef473c1005b947437927e69d",
+  "flux_launch_sha256": "0361e8f3f49211b5afdec8379be24f82b68db6524398777c6173c53ee33a59d4",
+  "native_trials": [
+    {
+      "variant": "classical_closed_loop",
+      "room": "office",
+      "instruction": "Set the bolt down in the tray.",
+      "initial_observation_sha256": "73f17862e18f73991078aea7a97db5e06e4f756963137bb5c020635d23bb3559",
+      "initial_state_hash": "96085f0b77e4d7847e0276b2f933334e6866b951a61e6666f0b37e13ce9f8cf4",
+      "final_state_hash": "b8ceb3604934f24540b0739dbe031212df0538e5cd892c7bbbccd140e3732562",
+      "success": true,
+      "score": 99.34402824145775,
+      "quality": 1.0,
+      "steps": 222,
+      "doneness": 1.0,
+      "max_chunk_end_doneness": 1.0,
+      "engine_limits": {
+        "tcp_speed": 0,
+        "elbow_speed": 0,
+        "joint_clamp": 0
+      },
+      "max_chunk_end_palm_displacement_m": 0.4721495891010754,
+      "calls": 37,
+      "native_policy_s": 0.07156691397540271,
+      "diagnostics": {
+        "plan_source": "rules",
+        "plan": {
+          "skills": [
+            "bolt_to_tray"
+          ]
+        },
+        "stage": "retreat",
+        "reason": null,
+        "grasp_observed": true,
+        "release_observed": false
+      }
+    },
+    {
+      "variant": "hold_open",
+      "room": "office",
+      "instruction": "Set the bolt down in the tray.",
+      "initial_observation_sha256": "73f17862e18f73991078aea7a97db5e06e4f756963137bb5c020635d23bb3559",
+      "initial_state_hash": "96085f0b77e4d7847e0276b2f933334e6866b951a61e6666f0b37e13ce9f8cf4",
+      "final_state_hash": "18c360b4fa1a10a21910f119a5d6f4fee381501023269b3dabbd4ef26f5ff2e1",
+      "success": false,
+      "score": 0.0,
+      "quality": 0.0,
+      "steps": 1200,
+      "doneness": 0.0,
+      "max_chunk_end_doneness": 0.0,
+      "engine_limits": {
+        "tcp_speed": 0,
+        "elbow_speed": 0,
+        "joint_clamp": 0
+      },
+      "max_chunk_end_palm_displacement_m": 5.026844290086562e-07,
+      "calls": 75,
+      "native_policy_s": 0.00017987401224672794
+    },
+    {
+      "variant": "replay_initial",
+      "room": "office",
+      "instruction": "Set the bolt down in the tray.",
+      "initial_observation_sha256": "73f17862e18f73991078aea7a97db5e06e4f756963137bb5c020635d23bb3559",
+      "initial_state_hash": "96085f0b77e4d7847e0276b2f933334e6866b951a61e6666f0b37e13ce9f8cf4",
+      "final_state_hash": "c84b1e6287c2920db8151271574a06618b0700dc5a71ef5b16a93b366082357f",
+      "success": false,
+      "score": 0.0,
+      "quality": 0.0,
+      "steps": 1200,
+      "doneness": 0.0,
+      "max_chunk_end_doneness": 0.0,
+      "engine_limits": {
+        "tcp_speed": 0,
+        "elbow_speed": 0,
+        "joint_clamp": 0
+      },
+      "max_chunk_end_palm_displacement_m": 0.867942433255998,
+      "calls": 75,
+      "archived_substep_hashes": {
+        "matched": 0,
+        "compared": 1200,
+        "first_difference_step": 1
+      },
+      "journal_sha256": "3a7fae090ec7c24bf86982b18d06c2f52a6a7fa515be1162cb0fb5fa558ef542"
+    },
+    {
+      "variant": "replay_fitted",
+      "room": "office",
+      "instruction": "Set the bolt down in the tray.",
+      "initial_observation_sha256": "73f17862e18f73991078aea7a97db5e06e4f756963137bb5c020635d23bb3559",
+      "initial_state_hash": "96085f0b77e4d7847e0276b2f933334e6866b951a61e6666f0b37e13ce9f8cf4",
+      "final_state_hash": "f6286e8e490e3bbfdd938cd93331902372038582e68b16eb7735f4894793a5d1",
+      "success": false,
+      "score": 0.0,
+      "quality": 0.0,
+      "steps": 1200,
+      "doneness": 0.0,
+      "max_chunk_end_doneness": 0.0,
+      "engine_limits": {
+        "tcp_speed": 0,
+        "elbow_speed": 0,
+        "joint_clamp": 0
+      },
+      "max_chunk_end_palm_displacement_m": 0.6475940556611064,
+      "calls": 75,
+      "archived_substep_hashes": {
+        "matched": 0,
+        "compared": 1200,
+        "first_difference_step": 1
+      },
+      "journal_sha256": "75839259db22a26a0ef9949e25ad7e8f05aba3a8a4ef04e8578cc3ab230c6ff3"
+    }
+  ],
+  "classical_source_sha256": {
+    "challenger.py": "06003d31a1ea0ae7b65b5827895a231f38bb34a9636d80df232fb20748b456e4",
+    "hybrid/__init__.py": "89b2d99dc40d9a007ba2ddd06ba212ede9a7e49bc1dd688d11018a64c93353c6",
+    "hybrid/planner.py": "b16826da0072edaed1b394e218b6eaf3bbe6598bbcf1cfc1c7500f12105a3b07",
+    "hybrid/policy.py": "9d9beb176a15edd165b515104dd024acc4a728f73303cc8c2258305f937c4cdb",
+    "kinematics.py": "50556d2e72ec56760f7d5f016e6f9d17c334085c04c4a39fd534b6284d94ded5",
+    "parameters.py": "46bcd900fb9959da8637933469694ee8992967ef90dcc205c4219c8f27c9636d",
+    "tray.py": "7478608f9b1b145a18e2a28e56072e0505fc06610db9dbfa3b9b2c7ebc28f00c",
+    "vision.py": "954b554113f5b4f4a5f153f0842f3e0ea68ccd171953a075c46ed45c2d9427f3",
+    "washer.py": "c1ab1c7b4383152690a62ca1d1fe1ea7e54a4565f230d8def3ccb0c53fa572da"
+  },
+  "modal_trials": [
+    {
+      "command_wrapper_clips_by_channel": {
+        "6": 75
+      },
+      "doneness": 0.0,
+      "end_reason": "step_limit",
+      "engine_limits": {
+        "elbow_speed": 0,
+        "joint_clamp": 0,
+        "tcp_speed": 0
+      },
+      "initial_observation_sha256": "f617d6883beae88bb2bc598e775a70d967ea10eb62a5ff968ff36dbbc6901303",
+      "journal_sha256": "3a7fae090ec7c24bf86982b18d06c2f52a6a7fa515be1162cb0fb5fa558ef542",
+      "load_s": 51.267593941,
+      "max_chunk_end_doneness": 0.0,
+      "max_chunk_end_palm_displacement_m": 0.867942433255998,
+      "prediction_calls": 75,
+      "prediction_seconds_p50": 0.1474639240000073,
+      "prediction_seconds_p95": 0.15966720899999132,
+      "prediction_seconds_total": 11.43462033199998,
+      "quality": 0.0,
+      "score": 0.0,
+      "seed": 0,
+      "state_hash": "9dd332e78cdb633db64f61a3b099b775a92f363be02b42202e8341ad428a9572",
+      "step_cap": 1200,
+      "steps": 1200,
+      "success": false,
+      "task": "bolt_to_tray",
+      "variant": "initial",
+      "warm_inference_seconds": 17.824880761000003
+    },
+    {
+      "command_wrapper_clips_by_channel": {
+        "6": 75
+      },
+      "doneness": 0.0,
+      "end_reason": "step_limit",
+      "engine_limits": {
+        "elbow_speed": 0,
+        "joint_clamp": 0,
+        "tcp_speed": 0
+      },
+      "initial_observation_sha256": "f617d6883beae88bb2bc598e775a70d967ea10eb62a5ff968ff36dbbc6901303",
+      "journal_sha256": "75839259db22a26a0ef9949e25ad7e8f05aba3a8a4ef04e8578cc3ab230c6ff3",
+      "load_s": 27.803360912000002,
+      "max_chunk_end_doneness": 0.0,
+      "max_chunk_end_palm_displacement_m": 0.6475940556611064,
+      "prediction_calls": 75,
+      "prediction_seconds_p50": 0.14380010899999718,
+      "prediction_seconds_p95": 0.15468509899999106,
+      "prediction_seconds_total": 10.82738732999995,
+      "quality": 0.0,
+      "score": 0.0,
+      "seed": 0,
+      "state_hash": "d9912aa9c4ac342f23fb50697a3c40b99afd8d5bbf698bcdbe99a047f5818e17",
+      "step_cap": 1200,
+      "steps": 1200,
+      "success": false,
+      "task": "bolt_to_tray",
+      "variant": "fitted",
+      "warm_inference_seconds": 0.18341673700000172
+    }
+  ],
+  "same_local_reset": true,
+  "same_reset_as_modal": false
+}
