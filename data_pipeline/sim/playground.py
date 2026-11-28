@@ -5,8 +5,8 @@ Use the practice engine's Python with OpenCV installed. From the team checkout:
 
 A row at step t pairs the exact observed JPEGs images/<role>/<t:04d>.jpg and
 pre-action proprio with one applied command. The gripper channel is absolute.
-The policy is called at its native chunk cadence. Intervention never mutates its
-internal state. A new run refuses to overwrite an existing episode directory.
+The policy is called at its native chunk cadence. Gripper interventions leave controller state untouched. The explicitly
+assisted missed_grasp_retry variant also requests the release controller's existing retry stage when its empty gripper is about to transfer. A new run refuses to overwrite an existing episode directory.
 """
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ from .record import REPO, _write_images, check_seed
 from .replay import CAMERAS, replay_fast
 
 TASK = "bolt_to_tray"
-VARIANTS = ("clean", "delayed_close", "missed_grasp", "blocked_grasp")
+VARIANTS = ("clean", "delayed_close", "missed_grasp", "blocked_grasp", "missed_grasp_retry")
 
 
 def parent(seed):
@@ -59,7 +59,7 @@ def force_open(variant, stage, offset, has_retried):
         return False
     if variant == "delayed_close":
         return stage == "close" and offset < 12
-    if variant == "missed_grasp":
+    if variant in {"missed_grasp", "missed_grasp_retry"}:
         return stage == "close" or (stage == "lift" and offset < 12)
     return False
 
@@ -105,6 +105,7 @@ def record(eng, release, seed, variant, out_root, max_steps):
     rows = []
     calls = []
     stage_start = {}
+    assisted_retry_at = None
     try:
         payload = manager.reset(request)
         instruction = payload["observation"]["instruction"]
@@ -112,6 +113,15 @@ def record(eng, release, seed, variant, out_root, max_steps):
             (out / "goal" / f"{cam}.jpg").write_bytes(base64.b64decode(payload["observation"]["goal"][cam]))
         while not payload["done"]:
             obs = dict(payload["observation"], episode_id=payload["episode_id"])
+            # Intervention-aware demonstration teacher. Only this paired variant may
+            # request the published retry routine. It uses the observed gripper,
+            # retains the camera-derived object prior, and never reads object state.
+            if (variant == "missed_grasp_retry" and assisted_retry_at is None
+                    and getattr(policy, "stage", None) == "transfer" and any(r["injected"] for r in rows)
+                    and obs["proprio"]["gripper"] < 0.10):
+                assisted_retry_at = obs["step"]
+                policy.stage = "retry"
+                policy.stage_step = obs["step"]
             stage = getattr(policy, "stage", "detect")
             has_retried = getattr(policy, "retries", 0) > 0
             call_start = time.monotonic()
@@ -154,7 +164,7 @@ def record(eng, release, seed, variant, out_root, max_steps):
               "final_proprio": payload["observation"]["proprio"], "replay": replay,
               "reproduced": consistent, "segment_counts": dict(Counter(r["segment"] for r in rows)),
               "imitation_rows": sum(r["imitation_ok"] for r in rows), "stage_first_step": stage_start,
-              "retries": getattr(policy, "retries", 0), "release_code": CODE, "release_model": MODEL,
+              "retries": getattr(policy, "retries", 0), "assisted_retry_at": assisted_retry_at, "release_code": CODE, "release_model": MODEL,
               "engine": engine.provenance(eng), "opencv": cv2.__version__,
               "generator_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
               "elapsed_seconds": time.monotonic() - started, "policy_s": sum(calls), "policy_calls": len(calls)}
