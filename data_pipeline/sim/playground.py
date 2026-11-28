@@ -25,11 +25,18 @@ import numpy as np
 
 from evaluation.kazy_release import CODE, MODEL, verify
 from . import engine
-from .record import REPO, _write_images, check_seed
+from .record import REPO, _write_images, check_seed as check_generation_seed
 from .replay import CAMERAS, replay_fast
 
+SOURCE_SHA256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 TASK = "bolt_to_tray"
 VARIANTS = ("clean", "delayed_close", "missed_grasp", "blocked_grasp", "missed_grasp_retry")
+
+
+def check_seed(seed):
+    check_generation_seed(seed)
+    if 30000 <= seed < 40000:
+        raise ValueError(f"Seed {seed} belongs to held-out skill evaluations")
 
 
 def parent(seed):
@@ -166,7 +173,7 @@ def record(eng, release, seed, variant, out_root, max_steps):
               "imitation_rows": sum(r["imitation_ok"] for r in rows), "stage_first_step": stage_start,
               "retries": getattr(policy, "retries", 0), "assisted_retry_at": assisted_retry_at, "release_code": CODE, "release_model": MODEL,
               "engine": engine.provenance(eng), "opencv": cv2.__version__,
-              "generator_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+              "generator_sha256": SOURCE_SHA256,
               "elapsed_seconds": time.monotonic() - started, "policy_s": sum(calls), "policy_calls": len(calls)}
     write_json(out / "episode.partial", result)
     (out / "episode.partial").rename(out / "episode.json")

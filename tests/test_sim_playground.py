@@ -1,14 +1,13 @@
 import unittest
 
-from data_pipeline.sim.playground import force_open, label, parent
-from data_pipeline.sim.record import check_seed
+from data_pipeline.sim.playground import check_seed, force_open, label, parent
 
 
 class CaptureTests(unittest.TestCase):
     def test_parent_split_depends_on_original_scene(self):
         self.assertEqual(parent(10000), ("bolt_to_tray:10000", "validation"))
         self.assertEqual(parent(10002), ("bolt_to_tray:10002", "train"))
-        for protected_seed in (0, 105, 1007):
+        for protected_seed in (0, 105, 1007, 30000, 39999):
             with self.assertRaises(ValueError):
                 check_seed(protected_seed)
 
