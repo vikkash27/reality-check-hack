@@ -14,7 +14,7 @@ import modal
 from .export import export
 
 
-def run(output, bank, shards):
+def run(output, bank, shards, only_shard=None):
     output.mkdir(parents=True, exist_ok=False)
     run_id = "dex16-edge-" + uuid.uuid4().hex[:10]
     pack = Path(os.environ["RC_ENGINE_DIR"]).resolve().parent
@@ -41,7 +41,7 @@ def run(output, bank, shards):
         image.build(app)
         (output / "launch.json").write_text(json.dumps(dict(
             app=app.app_id, id=run_id, image=image.object_id, cpu=2, memory_mib=3072,
-            bank=bank, shards=shards, gpu=0), indent=2))
+            bank=bank, shards=shards, only_shard=only_shard, gpu=0), indent=2))
         env = dict(PYTHONPATH="/study/repo:/study/repo/rc_sdk", MUJOCO_GL="osmesa",
                    PYOPENGL_PLATFORM="osmesa", RC_ENGINE_DIR="/pack/engine",
                    RC_WEIGHTS_DIR="/weights", OPENBLAS_NUM_THREADS="1", LP_NUM_THREADS="2",
@@ -66,7 +66,8 @@ def run(output, bank, shards):
                 return status["exit"]
             finally:
                 sb.terminate()
-        jobs = [(arm, i) for arm in arms for i in range(shards)]
+        indices = range(shards) if only_shard is None else (only_shard,)
+        jobs = [(arm, i) for arm in arms for i in indices]
         with ThreadPoolExecutor(max_workers=min(6, len(jobs))) as pool:
             statuses = list(pool.map(worker, jobs))
         if any(statuses):
@@ -78,4 +79,5 @@ if __name__ == "__main__":
     p.add_argument("output", type=Path)
     p.add_argument("bank", choices=("diagnose", "fresh"))
     p.add_argument("--shards", type=int, default=2)
+    p.add_argument("--only-shard", type=int)
     run(**vars(p.parse_args()))
