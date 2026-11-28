@@ -106,8 +106,11 @@ class LearnedController:
         increment = correction / max(self.period, np.max(np.abs(correction)) / 0.018)
         self.command += self.period * increment
         self.age += self.period
-        near = np.linalg.norm(state["ee_pos"] - target[:3]) < 0.006
-        if near and self.age >= self.dwell[self.index]:
+        # Contact with the supporting surface can stop descent slightly early.
+        tolerance = 0.012 if self.status == "lower" else 0.006
+        near = np.linalg.norm(state["ee_pos"] - target[:3]) < tolerance
+        stationary_fingers = self.status in {"close", "release"}
+        if (near or stationary_fingers) and self.age >= self.dwell[self.index]:
             self.index += 1
             self.age = 0
             self.status = PHASES[self.index] if self.index < len(PHASES) else "finished"

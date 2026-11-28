@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import platform
+import resource
 import time
 from pathlib import Path
 
@@ -18,7 +19,7 @@ from evaluation.challengers.constraints.benchmark import final_predicates
 from evaluation.challengers.constraints.controller import ConstraintController
 
 from .fit import sha
-from .panel import HORIZON, PANEL
+from .panel import CONFIRMATION, HORIZON
 from .policy import LearnedController, VIEWS
 
 MODES = ("learned", "goal_shuffle", "classical", "hold")
@@ -98,20 +99,20 @@ def run(engine, model_dir, out):
     if train["model_sha256"] != sha(weights):
         raise ValueError("Checkpoint differs from training record")
     train_groups = {p["scene_group"] for p in train["parents"]}
-    if train_groups.intersection(t.parent for t in PANEL):
+    if train_groups.intersection(t.parent for t in CONFIRMATION):
         raise ValueError("Training/evaluation scene overlap")
     if out.exists():
         raise FileExistsError(out)
     goals = []
-    for trial in PANEL:
+    for trial in CONFIRMATION:
         with scene(trial, engine) as w:
             goals.append(w.observe()["goal"])
     rows = []
-    for i, trial in enumerate(PANEL):
+    for i, trial in enumerate(CONFIRMATION):
         for mode in MODES:
             row, runtime = rollout(trial, mode, goals[i ^ 1], engine, weights)
             if mode == "goal_shuffle":
-                row["goal_donor"] = PANEL[i ^ 1].name
+                row["goal_donor"] = CONFIRMATION[i ^ 1].name
             rows.append(row)
             print(trial.name, mode, row["score"]["success"],
                   round(row["max_pad_contact_lift_m"], 3), flush=True)
@@ -122,6 +123,7 @@ def run(engine, model_dir, out):
     result = dict(model_sha256=sha(weights), fit_sha256=sha(model_dir / "fit.json"),
                   horizon=HORIZON, runtime=runtime, machine=platform.machine(),
                   numpy=np.__version__, opencv=cv2.__version__, elapsed_s=time.perf_counter()-start,
+                  process_peak_rss_native_units=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
                   source_sha256={p.name: sha(p) for p in sorted(here.glob("*.py"))}, rows=rows)
     out.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
 

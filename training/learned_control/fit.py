@@ -10,7 +10,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from .panel import PANEL
+from .panel import CONFIRMATION, PANEL
 from .policy import PHASES, SIDES, VIEWS, arm, features, landmarks, tokens
 
 
@@ -59,9 +59,21 @@ def make_example(root, row, episode, journal):
     return points, tokens(row["instruction"]), np.array(labels), durations
 
 
+def robust_head(x, y):
+    """Huber IRLS in metres downweights noisy projections of an occluded part."""
+    penalty = np.diag([0.] + [0.025] * (x.shape[1] - 1))
+    influence = np.ones(len(x))
+    for _ in range(12):
+        weighted = x.T * influence
+        coef = np.linalg.solve(weighted @ x + penalty, weighted @ y)
+        residual = np.linalg.norm((x @ coef - y)[:, :3], axis=1)
+        influence = np.minimum(1., 0.006 / np.maximum(residual, 1e-9))
+    return coef
+
+
 def fit(base, out):
     start = time.perf_counter()
-    reserved = {trial.parent for trial in PANEL}
+    reserved = {trial.parent for trial in (*PANEL, *CONFIRMATION)}
     manifests, examples, used, excluded = {}, [], [], {}
     for name in ("transfer-teacher/expanded-v1", "transfer-counterfactual/v1"):
         root = base / name
@@ -93,8 +105,7 @@ def fit(base, out):
     for k, side in enumerate(SIDES):
         x = np.array([features(points[side], words, vocabulary) for points, words, _, _ in examples])
         y = np.array([labels[k] for _, _, labels, _ in examples])
-        penalty = np.diag([0.] + [0.06] * (x.shape[1]-1))
-        coefficients.append(np.linalg.solve(x.T @ x + penalty, x.T @ y))
+        coefficients.append(robust_head(x, y))
     timings = np.median([durations for _, _, _, durations in examples], axis=0)
     # Translation duration adapts to measured arrival. Finger contact needs dwell.
     dwell = np.array([timings[k] if name in {"close", "release"} else 12
