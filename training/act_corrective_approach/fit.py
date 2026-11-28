@@ -104,6 +104,9 @@ def run(root, arm):
     val = evaluate(model, inputs, dev)
     dest, report = export(out, UPDATES, model, inputs, stats, dev, val)
     selftest(dest)
+    from .snapshot import check_guard
+
+    check_guard(dest)
     meta = {
         "arm": arm,
         "model_sha256": report["model_sha256"],

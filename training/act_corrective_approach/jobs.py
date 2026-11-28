@@ -105,6 +105,7 @@ def main(kind, run):
             image = modal.Image.from_registry(
                 RUNTIME, setup_dockerfile_commands=["USER root", "ENTRYPOINT []"]
             )
+            image = image.add_local_dir(SHARED / "flux-lead-data/pilot100/weights", "/calibration")
             tasks = {
                 arm: [
                     "/opt/venv/bin/python",
