@@ -1,0 +1,130 @@
+{
+  "baseline": false,
+  "engine": {
+    "engine_dir": "/Users/vikkash/Downloads/reality-check-practice/engine",
+    "bundle_published_from": "f864e36a1fd1d948222db176a43043a7e3b8db03",
+    "engine_image_id": "sha256:1d180a3cf031c755bc3b64f88d189ae85237a1baee856ac895958ffbbb96ae45",
+    "engine_uv_lock_sha256": "127c8fa9b70ff84d1aff4c0008c981c83edce80c09a38ee6774e608cbea01e2a",
+    "mujoco": "4.0.1",
+    "numpy": "2.4.6",
+    "python": "3.11.15",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "mujoco_gl": "cgl"
+  },
+  "release_sha256": {
+    "kinematics.py": "50556d2e72ec56760f7d5f016e6f9d17c334085c04c4a39fd534b6284d94ded5",
+    "tray.py": "7478608f9b1b145a18e2a28e56072e0505fc06610db9dbfa3b9b2c7ebc28f00c",
+    "vision.py": "954b554113f5b4f4a5f153f0842f3e0ea68ccd171953a075c46ed45c2d9427f3",
+    "washer.py": "c1ab1c7b4383152690a62ca1d1fe1ea7e54a4565f230d8def3ccb0c53fa572da",
+    "parameters.py": "46bcd900fb9959da8637933469694ee8992967ef90dcc205c4219c8f27c9636d",
+    "challenger.py": "06003d31a1ea0ae7b65b5827895a231f38bb34a9636d80df232fb20748b456e4",
+    "scripts/selftest.py": "e079a54c1a25707cb2e4fa2048993d96959e63f47fdc3393adc4ff280785a906",
+    "scripts/make_example_weights.py": "4e45a043fb78e6bb1302d71a9a1c7b26cdc467b8d9a45a5abc85a00182d7623d",
+    "hybrid/planner.py": "b16826da0072edaed1b394e218b6eaf3bbe6598bbcf1cfc1c7500f12105a3b07",
+    "hybrid/policy.py": "9d9beb176a15edd165b515104dd024acc4a728f73303cc8c2258305f937c4cdb",
+    "hybrid/__init__.py": "89b2d99dc40d9a007ba2ddd06ba212ede9a7e49bc1dd688d11018a64c93353c6"
+  },
+  "candidate_sha256": {
+    "controller.py": "2fd6020c6285105e2170b9a292d9c33a425f6700448cea10565de8c43d7ced10",
+    "benchmark.py": "1502ea4beefcffdf17eaca907ed6cd5a9ee31f4e665122414cd51a6707a3947e"
+  },
+  "episodes": [
+    {
+      "seed": 200,
+      "room": "industrial_bay",
+      "start_pose": "lying",
+      "score": 101.66576266274808,
+      "steps": 189,
+      "success": true,
+      "first_lift_55mm": 95,
+      "initial_state_hash": "a83152f94a9b98a0907db7df741854ab0a8bb78cd286a23739c9dcc653ff798a",
+      "action_sha256": "75d6500c6a9a986e3df2299f0328d21e5f24dc32af9ff27c86e70d0c431ee84c",
+      "goal_met": true
+    },
+    {
+      "seed": 202,
+      "room": "real_cell",
+      "start_pose": "lying",
+      "score": 103.10966175609983,
+      "steps": 171,
+      "success": true,
+      "first_lift_55mm": 89,
+      "initial_state_hash": "5e6f165cbc3e1cd813066613852d9a8ac0001443ca3ced8f281447b62f86dcf8",
+      "action_sha256": "9778aa8eb107a94a292915b37ceecedb0ab7d120f6c41a4935081dfc872b4d98",
+      "goal_met": true
+    },
+    {
+      "seed": 204,
+      "room": "real_cell",
+      "start_pose": "standing",
+      "score": 101.21488376746271,
+      "steps": 195,
+      "success": true,
+      "first_lift_55mm": 107,
+      "initial_state_hash": "ede0ca17154da27333b716695a7355a4e67c99535476cee9122749811ae53a0e",
+      "action_sha256": "0200a6f5b7f44e138f9a8e26cb22b8227b47318e908fd6a5a2d31fb7e6802058",
+      "goal_met": true
+    },
+    {
+      "seed": 206,
+      "room": "office",
+      "start_pose": "standing",
+      "score": 102.13118852211838,
+      "steps": 183,
+      "success": true,
+      "first_lift_55mm": 95,
+      "initial_state_hash": "e77253d125be7b432e11ead58b604fb1093e3a36ad47fc3bbc192d2d232902bb",
+      "action_sha256": "f699f5921628ff3fc4a2b8789fcadac9944176cc8061c1b1ca4ad228f00682b4",
+      "goal_met": true
+    },
+    {
+      "seed": 208,
+      "room": "real_cell",
+      "start_pose": "leaning",
+      "score": 0.0,
+      "steps": 1200,
+      "success": false,
+      "first_lift_55mm": null,
+      "initial_state_hash": "1dea1cb92b764de13b86170917f34385404819b8eb5217d2689a75c3fa673f00",
+      "action_sha256": "666855b026495f002454dbd87ea968ddd95073ca6028e405c0c7bce8da2fd4a4",
+      "goal_met": false
+    },
+    {
+      "seed": 210,
+      "room": "industrial_bay",
+      "start_pose": "lying",
+      "score": 103.10966175609983,
+      "steps": 171,
+      "success": true,
+      "first_lift_55mm": 89,
+      "initial_state_hash": "3c6e2bd806f0d444e5bbac6240437ace0bdb5cffdf8fb78befd8f7a49860ce06",
+      "action_sha256": "fc49d5428c49181745e0c6c877ffcf877b1d0ff8d2cb3d87c7feaecd93211f84",
+      "goal_met": true
+    },
+    {
+      "seed": 212,
+      "room": "office",
+      "start_pose": "lying",
+      "score": 102.13118852211838,
+      "steps": 183,
+      "success": true,
+      "first_lift_55mm": 88,
+      "initial_state_hash": "6c94edebf731a30b314d9e3938b3d2ccc1d0ea2436d022c361ff3a068d2950cd",
+      "action_sha256": "2036aab7713e343de9034009570c1429f55be1796a9a78023821cea55764f630",
+      "goal_met": true
+    },
+    {
+      "seed": 214,
+      "room": "real_cell",
+      "start_pose": "lying",
+      "score": 101.21488376746271,
+      "steps": 195,
+      "success": true,
+      "first_lift_55mm": 95,
+      "initial_state_hash": "c446318b9cd883b64d89ac6a3cb47a63d918a560cde664c42e2e91502393e29f",
+      "action_sha256": "4a9d1ab2a33a1b843ae4cd428ad96407c9ef5e7b744f1e7d3ee615bf439ed533",
+      "goal_met": true
+    }
+  ],
+  "scope": "Development ablation only. Original VisionIK with palm heights lower=0.190, release=0.190 and retreat=0.280 m above tabletop."
+}

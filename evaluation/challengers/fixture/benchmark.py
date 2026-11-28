@@ -67,8 +67,10 @@ def main():
     cli.add_argument("--seeds",type=int,nargs="+",required=True)
     cli.add_argument("--out",type=Path,required=True)
     cli.add_argument("--skill",choices=["smaller_bolt_to_hole","nut_to_pocket"])
-    cli.add_argument("--guarded",action="store_true",help="Test the geometry-aware regrasp challenger")
-    cli.add_argument("--baseline",action="store_true",help="Run the frozen hybrid in the same engine and renderer")
+    selection = cli.add_mutually_exclusive_group()
+    selection.add_argument("--combined",action="store_true",help="Test generalized goals and improved tray handling")
+    selection.add_argument("--guarded",action="store_true",help="Test the geometry-aware regrasp challenger")
+    selection.add_argument("--baseline",action="store_true",help="Run the frozen hybrid in the same engine and renderer")
     cli.add_argument("--order",choices=["instruction","nut-first","bolt-first"],default="instruction")
     cli.add_argument("--task",choices=["bolt_to_tray","bolt_and_nut_to_fixture"],default="bolt_and_nut_to_fixture")
     cli.add_argument("--cap",type=int,default=1200)
@@ -77,7 +79,11 @@ def main():
     if args.out.exists(): cli.error("Choose a new output path")
     eng = engine.load()
     with TemporaryDirectory(prefix="fixture-eval-") as tmp:
-        code = export(Path(tmp) / "source", guarded=args.guarded)
+        if args.combined:
+            from evaluation.challengers.combined.export import export as export_combined
+            code = export_combined(Path(tmp) / "source")
+        else:
+            code = export(Path(tmp) / "source", guarded=args.guarded)
         sys.path.insert(0,str(code))
         os.environ["RC_WEIGHTS_DIR"] = str(DEFAULT_RELEASE / "weights")
         from fixture.policy import FixturePolicy
@@ -86,6 +92,9 @@ def main():
                 cli.error("The baseline uses its original router")
             from hybrid.policy import HybridPolicy
             policy = HybridPolicy()
+        elif args.combined:
+            from combined.policy import CombinedPolicy
+            policy = CombinedPolicy(args.skill, args.order)
         elif args.guarded:
             from fixture.guarded import GuardedFixturePolicy
             policy = GuardedFixturePolicy(args.skill, args.order)
@@ -93,7 +102,7 @@ def main():
             policy = FixturePolicy(args.skill, args.order)
         policy.load()
         env = eng.TabletopEnv(args.task)
-        report = dict(task=args.task,guarded=args.guarded,baseline=args.baseline,skill=args.skill,order=args.order,max_steps=args.cap,engine=engine.provenance(eng),
+        report = dict(task=args.task,combined=args.combined,guarded=args.guarded,baseline=args.baseline,skill=args.skill,order=args.order,max_steps=args.cap,engine=engine.provenance(eng),
                       sources={str(p.relative_to(code)):hashlib.sha256(p.read_bytes()).hexdigest()
                                for p in sorted(code.rglob("*.py"))},episodes=[])
         if args.journal_dir:

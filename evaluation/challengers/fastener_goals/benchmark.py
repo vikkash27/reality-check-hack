@@ -96,11 +96,18 @@ def run(args):
     eng = engine.load()
     os.environ['RC_WEIGHTS_DIR'] = str(args.release.resolve() / 'weights')
     with TemporaryDirectory() as tmp:
-        stage = export(Path(tmp) / 'source', args.release)
+        build = export
+        if args.combined:
+            from evaluation.challengers.combined.export import export as build
+        stage = build(Path(tmp) / 'source', args.release)
         sys.path.insert(0, str(stage))
         from fastener_goals.policy import FastenerPolicy
         from fixture.guarded import GuardedFixturePolicy
-        report = dict(bank=args.bank, engine=engine.provenance(eng), opencv=cv2.__version__,
+        challenger = FastenerPolicy
+        if args.combined:
+            from combined.policy import CombinedPolicy
+            challenger = CombinedPolicy
+        report = dict(bank=args.bank, challenger=challenger.__name__, engine=engine.provenance(eng), opencv=cv2.__version__,
                       authored_pack_sha256=hashlib.sha256(Path('configs/playground_tasks/fastener_skills.json').read_bytes()).hexdigest(),
                       source_sha256={str(p.relative_to(stage)): hashlib.sha256(p.read_bytes()).hexdigest()
                                      for p in sorted(stage.rglob('*.py'))}, pairs=[])
@@ -111,7 +118,7 @@ def run(args):
                 for i, room in enumerate(ROOMS):
                     seed = start + i
                     pair = dict(task=task)
-                    for key, cls in [('frozen', GuardedFixturePolicy), ('challenger', FastenerPolicy)]:
+                    for key, cls in [('frozen', GuardedFixturePolicy), ('challenger', challenger)]:
                         policy = cls()
                         policy.load()
                         pair[key] = episode(eng, env, policy, room, seed, 'episode')
@@ -132,6 +139,7 @@ def run(args):
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--bank', choices=SEEDS, required=True)
+    cli.add_argument('--combined', action='store_true', help='Evaluate the composed release on both authored tasks')
     cli.add_argument('--release', type=Path, default=DEFAULT_RELEASE)
     cli.add_argument('--output', type=Path, required=True)
     args = cli.parse_args()
