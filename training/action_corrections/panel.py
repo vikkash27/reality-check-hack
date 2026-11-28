@@ -25,7 +25,7 @@ def cases(split):
         yaw = rng.uniform(-70,70) if split!="final" else rng.choice((-1,1))*rng.uniform(75,110)
         target = "tray" if destination=="tray" else f"hex_m{size}"
         text = (f"Put the {kind} in the tray." if kind!="nut" else
-                f"Place the M{size} nut into the {'tray' if destination=='tray' else 'its matching hex pocket'}.")
+                f"Place the M{size} nut into {'the tray' if destination=='tray' else 'its matching hex pocket'}.")
         if split=="final":
             # Candidate gets a composed phrasing absent from adaptive's strict nut grammar.
             candidate_text = f"Carefully carry the {kind} to the {'catch tray' if destination=='tray' else 'its matching hex pocket'} and leave it there."
@@ -36,3 +36,27 @@ def cases(split):
                   yaw_deg=yaw,yaw_jitter_deg=12,pose="lying"))],goals=[dict(part="part",seat=target)],ordered=False)
         yield dict(seed=start+i,split=split,room=rooms[(i//4+i)%2],job=job,size=size,
                    spec=spec,candidate_instruction=candidate_text)
+
+
+def novel_cases():
+    """A separately declared unseen assembly composition with two requested parts."""
+    for i in range(4):
+        seed=7794100+i
+        rng=Random(seed)
+        spec=dict(task_id="learned_novel_composition",kind="tabletop",visibility="public",
+            instructions=["Insert the M16 bolt in its matching hole, then put the washer in the tray."],
+            parts=[dict(id="part",part="bolt_m16x50",spawn=dict(xy=[.70+rng.uniform(-.025,.025),-.27],
+                   jitter=[.006,.006],yaw_deg=rng.uniform(-100,100),pose="lying")),
+                   dict(id="second",part="washer_m33",spawn=dict(xy=[.49,-.37],jitter=[.006,.006],pose="lying"))],
+            goals=[dict(part="part",seat="bore_m16"),dict(part="second",seat="tray")],ordered=True)
+        yield dict(seed=seed,split="novel",room=("office","workshop","real_cell","industrial_bay")[i],
+                   job="bolt-hole-then-washer-tray",size=16,spec=spec,candidate_instruction=spec["instructions"][0])
+
+
+def public_cases():
+    # Fresh controls preserve public variants and their complete original instructions.
+    for i in range(4):
+        task="bolt_and_nut_to_fixture" if i>=2 else "bolt_to_tray"
+        seed=7795100+i
+        yield dict(seed=seed,split="public",room=("office","workshop","real_cell","industrial_bay")[i],
+                   job=task,size=0,spec=task,candidate_instruction=None)

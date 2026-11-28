@@ -95,8 +95,10 @@ def main():
     p.add_argument("split",choices=("train","dev","final"))
     p.add_argument("--limit",type=int)
     p.add_argument("--workers",type=int,default=2)
+    p.add_argument("--job")
     args=p.parse_args()
     jobs=list(cases(args.split))
+    if args.job: jobs=[c for c in jobs if c["job"]==args.job]
     if args.limit: jobs=jobs[:args.limit]
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         rows=list(pool.map(run,[(c,args.source,args.out,args.weights) for c in jobs]))

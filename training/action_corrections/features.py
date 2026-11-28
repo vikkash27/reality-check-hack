@@ -12,7 +12,10 @@ JOBS = ("bolt-tray", "washer-tray", "nut-tray", "nut-pocket")
 
 def context(instruction):
     words=set(re.findall(r"[a-z]+",instruction.lower()))
-    kind=next((x for x in ("washer","nut","bolt") if x in words),None)
+    requested=words & {"washer","nut","bolt"}
+    if len(requested)!=1 or "then" in words:
+        raise ValueError("Untrained composed manipulation instruction")
+    kind=next(iter(requested))
     seat="pocket" if "pocket" in words else "tray" if "tray" in words else None
     if kind is None or seat is None or f"{kind}-{seat}" not in JOBS:
         raise ValueError("Unsupported learned motor context")
