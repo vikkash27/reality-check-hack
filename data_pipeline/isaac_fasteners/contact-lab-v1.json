@@ -1,0 +1,327 @@
+{
+  "image": "nvcr.io/nvidia/isaac-lab@sha256:88f1d5c1b588299897eeddc5c7f6376d11d1bfb8224896ae288ea13bf6e8f1e2",
+  "activation_preflight": {
+    "image": "nvcr.io/nvidia/isaac-lab@sha256:88f1d5c1b588299897eeddc5c7f6376d11d1bfb8224896ae288ea13bf6e8f1e2",
+    "mode": "preflight",
+    "app_id": "ap-dFtniyWRaNHpqJA85gOFgP",
+    "modal_image": "im-cqFI2zv0VEmBYkqiC8F1EL",
+    "sandbox_id": "sb-GBCdm6RN4b5YccfII6N6ve",
+    "exit_code": 0,
+    "stdout": "{\"python\": \"3.12.14 (tags/v3.12.14-dirty:2abcf90, Sep  4 2026, 14:51:53) [GCC 11.4.0]\", \"lab_spec\": \"ModuleSpec(name='isaaclab', loader=<_frozen_importlib_external.SourceFileLoader object at 0x2b32c0b98da0>, origin='/workspace/isaaclab/source/isaaclab/isaaclab/__init__.py', submodule_search_locations=['/workspace/isaaclab/source/isaaclab/isaaclab'])\", \"isaacsim_spec\": \"ModuleSpec(name='isaacsim', loader=<_frozen_importlib_external.SourceFileLoader object at 0x2b32c0b98da0>, origin='/workspace/isaaclab/_isaac_sim/python_packages/isaacsim/__init__.py', submodule_search_locations=['/workspace/isaaclab/_isaac_sim/python_packages/isaacsim'])\", \"packages\": {\"isaaclab\": \"28.0.0\", \"isaaclab-physx\": null, \"torch\": \"2.11.0+cu130\", \"warp-lang\": \"1.17.0\", \"numpy\": \"2.5.1\"}}\n[INFO] Using Python: \"/opt/isaaclab-venv/bin/python\"\n",
+    "stderr": "[WARNING] isaaclab.sh is deprecated and will be removed in Isaac Lab 3.1. Use 'uv run isaaclab' instead.\n",
+    "activation_ok": true
+  },
+  "completed_failed_attempts": [
+    {
+      "run": {
+        "image": "nvcr.io/nvidia/isaac-lab@sha256:88f1d5c1b588299897eeddc5c7f6376d11d1bfb8224896ae288ea13bf6e8f1e2",
+        "mode": "run",
+        "app_id": "ap-XXGkFpFBGix1ID5kdVG1j4",
+        "modal_image": "im-cqFI2zv0VEmBYkqiC8F1EL",
+        "input_manifest_sha256": "5fdf09582c0d5346e8938fb7ed8f7736525fd8a59351fa240bc8f5d6b3f5ac8c",
+        "workers_sha256": {
+          "contact_worker.py": "501f45b09d60b92e0f002e0b87b2f0659f1f349c85da4765a6797f0205c30a64",
+          "contact_lab_worker.py": "23d6bc60f715b30eaf574e5e1de843f50b6a30b9b1fd6343a4c4be57331997f3"
+        },
+        "sandbox_id": "sb-A20tw18BIKOXv40TsBKtOC",
+        "gpu": "L40S",
+        "timeout_s": 600,
+        "cpu": 6,
+        "memory_mib": 32768,
+        "events": [],
+        "exit_code": 2
+      },
+      "usage": {
+        "app_id": "ap-XXGkFpFBGix1ID5kdVG1j4",
+        "sandbox_id": "sb-A20tw18BIKOXv40TsBKtOC",
+        "gpu": "L40S",
+        "created_at": 1795905753.614675,
+        "started_at": 1795905810.255801,
+        "finished_at": 1795905823.203647,
+        "queue_s": 56.64112591743469,
+        "gpu_seconds": 10.004586935,
+        "cpu_core_seconds": 60.02752161,
+        "memory_gib_seconds": 320.146781921,
+        "estimated_compute_usd": 0.009919547946059166
+      }
+    },
+    {
+      "run": {
+        "image": "nvcr.io/nvidia/isaac-lab@sha256:88f1d5c1b588299897eeddc5c7f6376d11d1bfb8224896ae288ea13bf6e8f1e2",
+        "mode": "run",
+        "app_id": "ap-kgblMbIHtrz5b4QbpJHdQM",
+        "modal_image": "im-cqFI2zv0VEmBYkqiC8F1EL",
+        "input_manifest_sha256": "5fdf09582c0d5346e8938fb7ed8f7736525fd8a59351fa240bc8f5d6b3f5ac8c",
+        "workers_sha256": {
+          "contact_worker.py": "501f45b09d60b92e0f002e0b87b2f0659f1f349c85da4765a6797f0205c30a64",
+          "contact_lab_worker.py": "23d6bc60f715b30eaf574e5e1de843f50b6a30b9b1fd6343a4c4be57331997f3"
+        },
+        "sandbox_id": "sb-vol6OUOItk5MUoUJV6Z3Gj",
+        "gpu": "L40S",
+        "timeout_s": 600,
+        "cpu": 6,
+        "memory_mib": 32768,
+        "events": [
+          {
+            "event": "lab_launch",
+            "simulation_context": "isaaclab.sim.simulation_context",
+            "device": "NVIDIA L40S, 620.70.06"
+          }
+        ],
+        "exit_code": 1
+      },
+      "usage": {
+        "app_id": "ap-kgblMbIHtrz5b4QbpJHdQM",
+        "sandbox_id": "sb-vol6OUOItk5MUoUJV6Z3Gj",
+        "gpu": "L40S",
+        "created_at": 1795905870.424406,
+        "started_at": 1795906253.693697,
+        "finished_at": 1795906266.404438,
+        "queue_s": 383.26929092407227,
+        "completed": true,
+        "gpu_seconds": 10.000873565,
+        "cpu_core_seconds": 60.005241394,
+        "memory_gib_seconds": 320.027954101,
+        "estimated_compute_usd": 0.009915866139995165
+      }
+    },
+    {
+      "run": {
+        "image": "nvcr.io/nvidia/isaac-lab@sha256:88f1d5c1b588299897eeddc5c7f6376d11d1bfb8224896ae288ea13bf6e8f1e2",
+        "mode": "run",
+        "app_id": "ap-ZutmDfh9wPdDTzprDQlsH1",
+        "modal_image": "im-cqFI2zv0VEmBYkqiC8F1EL",
+        "input_manifest_sha256": "5fdf09582c0d5346e8938fb7ed8f7736525fd8a59351fa240bc8f5d6b3f5ac8c",
+        "workers_sha256": {
+          "contact_worker.py": "501f45b09d60b92e0f002e0b87b2f0659f1f349c85da4765a6797f0205c30a64",
+          "contact_lab_worker.py": "23d6bc60f715b30eaf574e5e1de843f50b6a30b9b1fd6343a4c4be57331997f3"
+        },
+        "sandbox_id": "sb-7Dy69uzDo7GCu7t5HpvUDL",
+        "gpu": "L40S",
+        "timeout_s": 600,
+        "cpu": 6,
+        "memory_mib": 32768,
+        "events": [
+          {
+            "event": "lab_launch",
+            "simulation_context": "isaaclab.sim.simulation_context",
+            "device": "NVIDIA L40S, 620.70.06"
+          },
+          {
+            "event": "lab_ready",
+            "simulation_context": "isaaclab.sim.simulation_context",
+            "stage_id": 9223001,
+            "articulation_roots": 0
+          },
+          {
+            "event": "error",
+            "error": "Exception('The Numpy frontend cannot be used with GPU pipelines')",
+            "traceback": "Traceback (most recent call last):\n  File \"/tmp/rc-contact/contact_lab_worker.py\", line 53, in main\n    view = tensors.create_simulation_view(\"numpy\", stage_id=stage_id)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/isaac-sim/extscache/omni.physics.tensors-110.4.4+110.4.0.lx64.r.cp312.u7f4/omni/physics/tensors/api.py\", line 54, in create_simulation_view\n    raise Exception(\"The Numpy frontend cannot be used with GPU pipelines\")\nException: The Numpy frontend cannot be used with GPU pipelines\n"
+          }
+        ],
+        "exit_code": 1
+      },
+      "usage": {
+        "app_id": "ap-ZutmDfh9wPdDTzprDQlsH1",
+        "sandbox_id": "sb-7Dy69uzDo7GCu7t5HpvUDL",
+        "gpu": "L40S",
+        "created_at": 1795906430.742834,
+        "started_at": 1795906486.82213,
+        "finished_at": 1795906501.671562,
+        "queue_s": 56.07929587364197,
+        "completed": true,
+        "gpu_seconds": 14.000221729,
+        "cpu_core_seconds": 84.001330375,
+        "memory_gib_seconds": 448.007095336,
+        "estimated_compute_usd": 0.013881219844396251
+      }
+    }
+  ],
+  "last_request": {
+    "image": "nvcr.io/nvidia/isaac-lab@sha256:88f1d5c1b588299897eeddc5c7f6376d11d1bfb8224896ae288ea13bf6e8f1e2",
+    "mode": "run",
+    "app_id": "ap-vQbeDpMjCifSJ0WbYAE4LU",
+    "modal_image": "im-cqFI2zv0VEmBYkqiC8F1EL",
+    "input_manifest_sha256": "5fdf09582c0d5346e8938fb7ed8f7736525fd8a59351fa240bc8f5d6b3f5ac8c",
+    "workers_sha256": {
+      "contact_worker.py": "501f45b09d60b92e0f002e0b87b2f0659f1f349c85da4765a6797f0205c30a64",
+      "contact_lab_worker.py": "23d6bc60f715b30eaf574e5e1de843f50b6a30b9b1fd6343a4c4be57331997f3"
+    },
+    "sandbox_id": "sb-RMqC9ezf8iwUmquGRGDHDz",
+    "gpu": "L40S",
+    "timeout_s": 600,
+    "cpu": 6,
+    "memory_mib": 32768,
+    "events": [
+      {
+        "event": "lab_launch",
+        "simulation_context": "isaaclab.sim.simulation_context",
+        "device": "NVIDIA L40S, 620.70.06"
+      },
+      {
+        "event": "lab_ready",
+        "simulation_context": "isaaclab.sim.simulation_context",
+        "stage_id": 9223001,
+        "articulation_roots": 0
+      },
+      {
+        "event": "step",
+        "index": 0,
+        "target_xyz": [
+          0.6928226947784424,
+          -0.306317538022995,
+          0.019684892147779465
+        ],
+        "pad_force_N": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "event": "step",
+        "index": 100,
+        "target_xyz": [
+          0.6965290307998657,
+          -0.30472230911254883,
+          0.019594360142946243
+        ],
+        "pad_force_N": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "event": "step",
+        "index": 200,
+        "target_xyz": [
+          0.6967377066612244,
+          -0.30466240644454956,
+          0.019683096557855606
+        ],
+        "pad_force_N": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "event": "step",
+        "index": 300,
+        "target_xyz": [
+          0.6926776170730591,
+          -0.30260393023490906,
+          0.040850453078746796
+        ],
+        "pad_force_N": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "event": "step",
+        "index": 400,
+        "target_xyz": [
+          0.692688524723053,
+          -0.3026334047317505,
+          0.09338745474815369
+        ],
+        "pad_force_N": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "event": "step",
+        "index": 500,
+        "target_xyz": [
+          0.6926389336585999,
+          -0.3026094138622284,
+          0.14207544922828674
+        ],
+        "pad_force_N": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "event": "step",
+        "index": 600,
+        "target_xyz": [
+          0.6923024654388428,
+          -0.30258408188819885,
+          0.15983599424362183
+        ],
+        "pad_force_N": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "event": "step",
+        "index": 700,
+        "target_xyz": [
+          0.6925086379051208,
+          -0.30257537961006165,
+          0.16092385351657867
+        ],
+        "pad_force_N": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "event": "step",
+        "index": 800,
+        "target_xyz": [
+          0.6925054788589478,
+          -0.30257925391197205,
+          0.16093070805072784
+        ],
+        "pad_force_N": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "event": "step",
+        "index": 900,
+        "target_xyz": [
+          0.6925106644630432,
+          -0.302572101354599,
+          0.1609274297952652
+        ],
+        "pad_force_N": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "event": "complete",
+        "seed": 8625200,
+        "isaac_lab_available": true,
+        "final_native_position_error_mm": 0.9376437419421015,
+        "training_eligible": false,
+        "simulation_context": "isaaclab.sim.simulation_context"
+      }
+    ],
+    "exit_code": 0
+  },
+  "status": "lab_context_and_retention_measured_force_telemetry_unvalidated",
+  "training_eligible": false,
+  "action_labels_accepted": 0,
+  "last_request_usage": {
+    "app_id": "ap-vQbeDpMjCifSJ0WbYAE4LU",
+    "sandbox_id": "sb-RMqC9ezf8iwUmquGRGDHDz",
+    "gpu": "L40S",
+    "created_at": 1795906574.020661,
+    "started_at": 1795906606.499494,
+    "finished_at": 1795906622.84496,
+    "queue_s": 32.478832960128784,
+    "completed": true,
+    "gpu_seconds": 13.999958276,
+    "cpu_core_seconds": 83.99974966,
+    "memory_gib_seconds": 447.998664855,
+    "estimated_compute_usd": 0.013880958630965001
+  },
+  "physics_device": "cpu",
+  "comparison": "contact-lab-comparison-v1.json"
+}

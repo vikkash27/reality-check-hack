@@ -1,0 +1,3901 @@
+{
+  "totals": {
+    "parents": 104,
+    "paired_observations": 208,
+    "rgb_files": 1248,
+    "mask_files": 1248,
+    "splits": {
+      "train": 86,
+      "val": 18
+    },
+    "coverage": {
+      "train/m24/edge": 22,
+      "train/m36/flat": 22,
+      "train/m36/edge": 21,
+      "train/m24/flat": 21,
+      "val/m36/edge": 5,
+      "val/m24/flat": 5,
+      "val/m24/edge": 4,
+      "val/m36/flat": 4
+    },
+    "visibility": {
+      "left/25+": 103,
+      "right/25+": 104,
+      "wrist/1-24": 3,
+      "wrist/25+": 89,
+      "wrist/zero": 12,
+      "left/zero": 1
+    },
+    "render_metered_usd": "0.79595732",
+    "contact_metered_usd": "0.13745749",
+    "total_metered_usd": "0.93341481"
+  },
+  "shards": {
+    "pilot": {
+      "validation": {
+        "shard": "pilot",
+        "parents": 8,
+        "split_counts": {
+          "train": 6,
+          "val": 2
+        },
+        "unique_reset_states": 8,
+        "coverage": {
+          "train/m24/edge": 2,
+          "train/m36/flat": 2,
+          "train/m36/edge": 1,
+          "train/m24/flat": 1,
+          "val/m36/edge": 1,
+          "val/m24/flat": 1
+        },
+        "target_visibility": {
+          "left/25+": 8,
+          "right/25+": 8,
+          "wrist/1-24": 1,
+          "wrist/25+": 7
+        },
+        "appearances": 2,
+        "paired_observations": 16,
+        "rgb_files": 96,
+        "mask_files": 96,
+        "source_manifest_sha256": "3318dc46909903247e3b3d6071ff338acc04b2e3c4e02888fb2c11dedf7b2273",
+        "sample_archive_sha256": "eb7ca5e12c36370555cb5a0ba76357051588c0be198f6a64865281caeaf693cb",
+        "median_roi_iou": 1.0,
+        "minimum_roi_iou": 0.9941520467836257,
+        "iou": {
+          "goal/left/m24": 0.9994747899159664,
+          "goal/left/m36": 1.0,
+          "goal/right/decoy": 0.999236641221374,
+          "goal/right/m24": 1.0,
+          "goal/right/m36": 0.9997084548104956,
+          "goal/wrist/decoy": 0.9992805755395684,
+          "goal/wrist/m24": 1.0,
+          "goal/wrist/m36": 1.0,
+          "images/left/m24": 1.0,
+          "images/left/m36": 1.0,
+          "images/right/decoy": 0.999236641221374,
+          "images/right/m24": 0.9997201231458158,
+          "images/right/m36": 1.0,
+          "images/wrist/decoy": 0.9992805755395684,
+          "images/wrist/m24": 0.9996431120628123,
+          "images/wrist/m36": 1.0
+        },
+        "min_material_mask_agreement": 1.0,
+        "mean_rgb_change": 20.629060149016205,
+        "min_rgb_change": 16.281255787037036,
+        "action_training_eligible": false
+      },
+      "modal": {
+        "name": "rc-isaac-cell-dafbba6961",
+        "image": "nvcr.io/nvidia/isaac-sim@sha256:bcb96e0b87c28ad446a2a6a2f0fdb7d82b9867f18b96a94c796912c61f07337f",
+        "gpu": "L40S",
+        "cpu": 6,
+        "memory_mib": 32768,
+        "timeout_s": 420,
+        "worker_sha256": "938014a4c966303d130e57d8b9e0cf192d44d7558dba2b12bc0d5a63016ee5a1",
+        "manifest_sha256": "3318dc46909903247e3b3d6071ff338acc04b2e3c4e02888fb2c11dedf7b2273",
+        "events": [
+          {
+            "event": "board",
+            "identity": "NVIDIA L40S, 620.70.06, 46068, 6"
+          },
+          {
+            "event": "kit_ready",
+            "elapsed_s": 39.800374938
+          },
+          {
+            "event": "batch",
+            "offset": 0,
+            "phase": "images",
+            "appearance": "matte",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.6232413120000047,
+            "sampled_vram_mib": 4689
+          },
+          {
+            "event": "batch",
+            "offset": 0,
+            "phase": "images",
+            "appearance": "metal",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.613258400999996,
+            "sampled_vram_mib": 4689
+          },
+          {
+            "event": "batch",
+            "offset": 0,
+            "phase": "goal",
+            "appearance": "matte",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.6066210179999985,
+            "sampled_vram_mib": 5854
+          },
+          {
+            "event": "batch",
+            "offset": 0,
+            "phase": "goal",
+            "appearance": "metal",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.6103487359999917,
+            "sampled_vram_mib": 5854
+          },
+          {
+            "event": "complete",
+            "parents": 8,
+            "appearance_pairs": 16,
+            "camera_pairs": 96,
+            "work_s": 143.559064742
+          }
+        ],
+        "cpu_image_build_s": 0.2105796249998093,
+        "app_id": "ap-gz5WsCFuSGPyuKRIGkPR8X",
+        "modal_image": "im-b2ArWwdPhMXkI7N6Sigicy",
+        "sandbox_id": "sb-JpbDMUMpaSjiZxpKbOBWil",
+        "exit_code": 0,
+        "samples_zip_sha256": "eb7ca5e12c36370555cb5a0ba76357051588c0be198f6a64865281caeaf693cb",
+        "create_to_terminate_s": 176.4677306249996
+      },
+      "usage": {
+        "app_id": "ap-gz5WsCFuSGPyuKRIGkPR8X",
+        "sandbox_id": "sb-JpbDMUMpaSjiZxpKbOBWil",
+        "gpu": "L40S",
+        "created_at": 1795904842.918304,
+        "started_at": 1795904858.683906,
+        "finished_at": 1795905019.875521,
+        "queue_s": 15.765602111816406,
+        "gpu_seconds": 18.000125169,
+        "cpu_core_seconds": 174.540533,
+        "memory_gib_seconds": 576.004005432,
+        "estimated_compute_usd": 0.020469900511838335
+      },
+      "archive": {
+        "volume": "reality-check-flux3-pilot",
+        "path": "/isaac-fasteners/20261128T2227/perception/pilot.tar.gz",
+        "bytes": 4632097,
+        "sha256": "f891e69feb69ada2b8636728c2f19f35577e2985e7fa6fc9ef6899a7b126a005"
+      }
+    },
+    "coverage-a": {
+      "validation": {
+        "shard": "coverage-a",
+        "parents": 24,
+        "split_counts": {
+          "train": 20,
+          "val": 4
+        },
+        "unique_reset_states": 24,
+        "coverage": {
+          "train/m24/edge": 5,
+          "train/m36/flat": 5,
+          "train/m36/edge": 5,
+          "train/m24/flat": 5,
+          "val/m24/edge": 1,
+          "val/m36/flat": 1,
+          "val/m36/edge": 1,
+          "val/m24/flat": 1
+        },
+        "target_visibility": {
+          "left/25+": 24,
+          "right/25+": 24,
+          "wrist/zero": 3,
+          "wrist/25+": 20,
+          "wrist/1-24": 1
+        },
+        "appearances": 2,
+        "paired_observations": 48,
+        "rgb_files": 288,
+        "mask_files": 288,
+        "source_manifest_sha256": "eedc2d34282104e2b72833c1a802877fd9b35b13d915f34f713c9d24c509b053",
+        "sample_archive_sha256": "efd973aec6bfefb0eb1d8ef1d591d21b6fd4ef803f66f48a326f01ef361df0f4",
+        "median_roi_iou": 1.0,
+        "minimum_roi_iou": 0.9852941176470589,
+        "iou": {
+          "goal/left/m24": 0.9998172514619883,
+          "goal/left/m36": 0.9999262101534829,
+          "goal/right/decoy": 0.9997847610848042,
+          "goal/right/m24": 0.9996562786434464,
+          "goal/right/m36": 0.9998568565702834,
+          "goal/wrist/decoy": 0.9995883079456567,
+          "goal/wrist/m24": 0.999883273024396,
+          "goal/wrist/m36": 0.9999023199023199,
+          "images/left/m24": 0.9997065297138664,
+          "images/left/m36": 0.9998808459934465,
+          "images/right/decoy": 0.9997847610848042,
+          "images/right/m24": 0.9999092229484386,
+          "images/right/m36": 0.9999226634700901,
+          "images/wrist/decoy": 0.9995883079456567,
+          "images/wrist/m24": 1.0,
+          "images/wrist/m36": 0.9998933845087691
+        },
+        "min_material_mask_agreement": 1.0,
+        "mean_rgb_change": 20.649346758053625,
+        "min_rgb_change": 16.28925491898148,
+        "action_training_eligible": false
+      },
+      "modal": {
+        "name": "rc-isaac-fastener-f8d547e89f",
+        "image": "nvcr.io/nvidia/isaac-sim@sha256:bcb96e0b87c28ad446a2a6a2f0fdb7d82b9867f18b96a94c796912c61f07337f",
+        "gpu": "L40S",
+        "region": null,
+        "cpu": 6,
+        "memory_mib": 32768,
+        "timeout_s": 420,
+        "worker_sha256": "93f6c24e7cec0757b7180c0d1978bae2d3ab6c123a837d55294c57031aef2ad4",
+        "manifest_sha256": "eedc2d34282104e2b72833c1a802877fd9b35b13d915f34f713c9d24c509b053",
+        "events": [
+          {
+            "event": "board",
+            "identity": "NVIDIA L40S, 620.70.06, 46068, 9"
+          },
+          {
+            "event": "kit_ready",
+            "elapsed_s": 38.53501819
+          },
+          {
+            "event": "setup",
+            "offset": 0,
+            "phase": "images",
+            "products": 24
+          },
+          {
+            "event": "batch",
+            "offset": 0,
+            "phase": "images",
+            "appearance": "matte",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.6042107359999989,
+            "sampled_vram_mib": 4692
+          },
+          {
+            "event": "batch",
+            "offset": 0,
+            "phase": "images",
+            "appearance": "metal",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.5950746480000078,
+            "sampled_vram_mib": 4692
+          },
+          {
+            "event": "setup",
+            "offset": 0,
+            "phase": "goal",
+            "products": 24
+          },
+          {
+            "event": "batch",
+            "offset": 0,
+            "phase": "goal",
+            "appearance": "matte",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.6104906690000007,
+            "sampled_vram_mib": 5858
+          },
+          {
+            "event": "batch",
+            "offset": 0,
+            "phase": "goal",
+            "appearance": "metal",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.6080109309999955,
+            "sampled_vram_mib": 5858
+          },
+          {
+            "event": "setup",
+            "offset": 8,
+            "phase": "images",
+            "products": 24
+          },
+          {
+            "event": "batch",
+            "offset": 8,
+            "phase": "images",
+            "appearance": "matte",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.5935704380000004,
+            "sampled_vram_mib": 7019
+          },
+          {
+            "event": "batch",
+            "offset": 8,
+            "phase": "images",
+            "appearance": "metal",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.5952349179999885,
+            "sampled_vram_mib": 7019
+          },
+          {
+            "event": "setup",
+            "offset": 8,
+            "phase": "goal",
+            "products": 24
+          },
+          {
+            "event": "batch",
+            "offset": 8,
+            "phase": "goal",
+            "appearance": "matte",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.6160808289999977,
+            "sampled_vram_mib": 8244
+          },
+          {
+            "event": "batch",
+            "offset": 8,
+            "phase": "goal",
+            "appearance": "metal",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.6281007910000085,
+            "sampled_vram_mib": 8244
+          },
+          {
+            "event": "setup",
+            "offset": 16,
+            "phase": "images",
+            "products": 24
+          },
+          {
+            "event": "batch",
+            "offset": 16,
+            "phase": "images",
+            "appearance": "matte",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.6577737140000011,
+            "sampled_vram_mib": 9405
+          },
+          {
+            "event": "batch",
+            "offset": 16,
+            "phase": "images",
+            "appearance": "metal",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.6045046179999929,
+            "sampled_vram_mib": 9405
+          },
+          {
+            "event": "setup",
+            "offset": 16,
+            "phase": "goal",
+            "products": 24
+          },
+          {
+            "event": "batch",
+            "offset": 16,
+            "phase": "goal",
+            "appearance": "matte",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.6316830349999805,
+            "sampled_vram_mib": 10566
+          },
+          {
+            "event": "batch",
+            "offset": 16,
+            "phase": "goal",
+            "appearance": "metal",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.5920299209999769,
+            "sampled_vram_mib": 10566
+          },
+          {
+            "event": "complete",
+            "parents": 24,
+            "appearance_pairs": 48,
+            "camera_pairs": 288,
+            "work_s": 210.45393813799998
+          }
+        ],
+        "app_id": "ap-9nQQUQWnNzRK0dMoJfmVQj",
+        "modal_image": "im-b2ArWwdPhMXkI7N6Sigicy",
+        "sandbox_id": "sb-71JzTXYYjlD5faWDP5fayZ",
+        "exit_code": 0,
+        "samples_zip_sha256": "efd973aec6bfefb0eb1d8ef1d591d21b6fd4ef803f66f48a326f01ef361df0f4",
+        "create_to_terminate_s": 221.6851154169999
+      },
+      "usage": {
+        "app_id": "ap-9nQQUQWnNzRK0dMoJfmVQj",
+        "sandbox_id": "sb-71JzTXYYjlD5faWDP5fayZ",
+        "gpu": "L40S",
+        "created_at": 1795906232.621416,
+        "started_at": 1795906234.04018,
+        "finished_at": 1795906454.683844,
+        "queue_s": 1.4187638759613037,
+        "completed": true,
+        "gpu_seconds": 214.00025773,
+        "cpu_core_seconds": 1460.71614,
+        "memory_gib_seconds": 6848.008247375,
+        "estimated_compute_usd": 0.21914675577124998
+      },
+      "archive": {
+        "volume": "reality-check-flux3-pilot",
+        "path": "/isaac-fasteners/20261128T2227/perception/coverage-a.tar.gz",
+        "bytes": 13973341,
+        "sha256": "916d1870627e52fd6070859526714f4c3a62469828924bc74ba60241d6ca9e85"
+      }
+    },
+    "coverage-b": {
+      "validation": {
+        "shard": "coverage-b",
+        "parents": 24,
+        "split_counts": {
+          "train": 20,
+          "val": 4
+        },
+        "unique_reset_states": 24,
+        "coverage": {
+          "train/m24/edge": 5,
+          "train/m36/flat": 5,
+          "train/m36/edge": 5,
+          "train/m24/flat": 5,
+          "val/m24/edge": 1,
+          "val/m36/flat": 1,
+          "val/m36/edge": 1,
+          "val/m24/flat": 1
+        },
+        "target_visibility": {
+          "left/25+": 24,
+          "right/25+": 24,
+          "wrist/25+": 20,
+          "wrist/zero": 4
+        },
+        "appearances": 2,
+        "paired_observations": 48,
+        "rgb_files": 288,
+        "mask_files": 288,
+        "source_manifest_sha256": "19014cbac1eebeedae00aa3b3c3f221e92488582cbe7b0a21eb25ee93c7197f7",
+        "sample_archive_sha256": "224f3bba07590f0a0bf006927bd0d35a4f9c29664de189375cdccfe97337d351",
+        "median_roi_iou": 1.0,
+        "minimum_roi_iou": 0.9961685823754789,
+        "iou": {
+          "goal/left/m24": 1.0,
+          "goal/left/m36": 1.0,
+          "goal/right/decoy": 1.0,
+          "goal/right/m24": 0.9996685082872928,
+          "goal/right/m36": 0.9998600746268657,
+          "goal/wrist/decoy": 0.9995872884853487,
+          "goal/wrist/m24": 0.9998789492797482,
+          "goal/wrist/m36": 0.9999453253143794,
+          "images/left/m24": 1.0,
+          "images/left/m36": 0.9998792489283342,
+          "images/right/decoy": 1.0,
+          "images/right/m24": 0.9997343722330441,
+          "images/right/m36": 0.9998866641480921,
+          "images/wrist/decoy": 0.9997936442426744,
+          "images/wrist/m24": 1.0,
+          "images/wrist/m36": 0.9998161539404339
+        },
+        "min_material_mask_agreement": 1.0,
+        "mean_rgb_change": 20.65610466097608,
+        "min_rgb_change": 16.00670428240741,
+        "action_training_eligible": false
+      },
+      "modal": {
+        "name": "rc-isaac-cell-12dc68f505",
+        "image": "nvcr.io/nvidia/isaac-sim@sha256:bcb96e0b87c28ad446a2a6a2f0fdb7d82b9867f18b96a94c796912c61f07337f",
+        "gpu": "L40S",
+        "cpu": 6,
+        "memory_mib": 32768,
+        "timeout_s": 420,
+        "worker_sha256": "938014a4c966303d130e57d8b9e0cf192d44d7558dba2b12bc0d5a63016ee5a1",
+        "manifest_sha256": "19014cbac1eebeedae00aa3b3c3f221e92488582cbe7b0a21eb25ee93c7197f7",
+        "events": [
+          {
+            "event": "board",
+            "identity": "NVIDIA L40S, 620.70.06, 46068, 9"
+          },
+          {
+            "event": "kit_ready",
+            "elapsed_s": 39.882218879
+          },
+          {
+            "event": "batch",
+            "offset": 0,
+            "phase": "images",
+            "appearance": "matte",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.6285115419999983,
+            "sampled_vram_mib": 4692
+          },
+          {
+            "event": "batch",
+            "offset": 0,
+            "phase": "images",
+            "appearance": "metal",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.5924175509999969,
+            "sampled_vram_mib": 4692
+          },
+          {
+            "event": "batch",
+            "offset": 0,
+            "phase": "goal",
+            "appearance": "matte",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.6086538200000007,
+            "sampled_vram_mib": 5857
+          },
+          {
+            "event": "batch",
+            "offset": 0,
+            "phase": "goal",
+            "appearance": "metal",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.6647418000000016,
+            "sampled_vram_mib": 5857
+          },
+          {
+            "event": "batch",
+            "offset": 8,
+            "phase": "images",
+            "appearance": "matte",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.6103356689999941,
+            "sampled_vram_mib": 7019
+          },
+          {
+            "event": "batch",
+            "offset": 8,
+            "phase": "images",
+            "appearance": "metal",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.6064355139999975,
+            "sampled_vram_mib": 7019
+          },
+          {
+            "event": "batch",
+            "offset": 8,
+            "phase": "goal",
+            "appearance": "matte",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.6180874049999829,
+            "sampled_vram_mib": 8244
+          },
+          {
+            "event": "batch",
+            "offset": 8,
+            "phase": "goal",
+            "appearance": "metal",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.6031818820000012,
+            "sampled_vram_mib": 8244
+          },
+          {
+            "event": "batch",
+            "offset": 16,
+            "phase": "images",
+            "appearance": "matte",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.6272013669999978,
+            "sampled_vram_mib": 9405
+          },
+          {
+            "event": "batch",
+            "offset": 16,
+            "phase": "images",
+            "appearance": "metal",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.6452912860000026,
+            "sampled_vram_mib": 9405
+          },
+          {
+            "event": "batch",
+            "offset": 16,
+            "phase": "goal",
+            "appearance": "matte",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.5997624780000024,
+            "sampled_vram_mib": 10566
+          },
+          {
+            "event": "batch",
+            "offset": 16,
+            "phase": "goal",
+            "appearance": "metal",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.6110907960000134,
+            "sampled_vram_mib": 10566
+          },
+          {
+            "event": "complete",
+            "parents": 24,
+            "appearance_pairs": 48,
+            "camera_pairs": 288,
+            "work_s": 207.735566311
+          }
+        ],
+        "cpu_image_build_s": 0.21330250000028173,
+        "app_id": "ap-GhpZZ1Qc6PDtGazIVmuNUi",
+        "modal_image": "im-b2ArWwdPhMXkI7N6Sigicy",
+        "sandbox_id": "sb-hmZAWPR7tr7CAUW5lGSqvK",
+        "exit_code": 0,
+        "samples_zip_sha256": "224f3bba07590f0a0bf006927bd0d35a4f9c29664de189375cdccfe97337d351",
+        "create_to_terminate_s": 572.8338547500007
+      },
+      "usage": {
+        "app_id": "ap-GhpZZ1Qc6PDtGazIVmuNUi",
+        "sandbox_id": "sb-hmZAWPR7tr7CAUW5lGSqvK",
+        "gpu": "L40S",
+        "created_at": 1795905349.808171,
+        "started_at": 1795905705.094019,
+        "finished_at": 1795905923.024925,
+        "queue_s": 355.285847902298,
+        "completed": true,
+        "gpu_seconds": 215.999669075,
+        "cpu_core_seconds": 1428.762708,
+        "memory_gib_seconds": 6911.9894104,
+        "estimated_compute_usd": 0.219396813558625
+      },
+      "archive": {
+        "volume": "reality-check-flux3-pilot",
+        "path": "/isaac-fasteners/20261128T2227/perception/coverage-b.tar.gz",
+        "bytes": 13975472,
+        "sha256": "9e30fc0e38b09f4234f73806d51abfeee4a84f61425d2c411825b32aaa52cd05"
+      }
+    },
+    "coverage-c": {
+      "validation": {
+        "shard": "coverage-c",
+        "parents": 24,
+        "split_counts": {
+          "train": 20,
+          "val": 4
+        },
+        "unique_reset_states": 24,
+        "coverage": {
+          "train/m24/edge": 5,
+          "train/m36/flat": 5,
+          "train/m36/edge": 5,
+          "train/m24/flat": 5,
+          "val/m24/edge": 1,
+          "val/m36/flat": 1,
+          "val/m36/edge": 1,
+          "val/m24/flat": 1
+        },
+        "target_visibility": {
+          "left/25+": 24,
+          "right/25+": 24,
+          "wrist/25+": 22,
+          "wrist/zero": 2
+        },
+        "appearances": 2,
+        "paired_observations": 48,
+        "rgb_files": 288,
+        "mask_files": 288,
+        "source_manifest_sha256": "d3bcd6ddffd3b77c2aafc5256ac31ca24d3a1bebbf4ef1c8aeb2d3373393933f",
+        "sample_archive_sha256": "a93320ef8e3279e4e1e3a25fa5664709f3165b4acbb8e4dc9d5d997d6d1b1b86",
+        "median_roi_iou": 1.0,
+        "minimum_roi_iou": 0.984375,
+        "iou": {
+          "goal/left/m24": 0.9998187420699656,
+          "goal/left/m36": 0.9999275204754656,
+          "goal/right/decoy": 1.0,
+          "goal/right/m24": 0.9997672253258846,
+          "goal/right/m36": 0.9999533059394845,
+          "goal/wrist/decoy": 0.998979800040808,
+          "goal/wrist/m24": 0.9996282988477264,
+          "goal/wrist/m36": 0.9998820754716982,
+          "images/left/m24": 0.9998539719626168,
+          "images/left/m36": 0.9998208634382277,
+          "images/right/decoy": 1.0,
+          "images/right/m24": 0.9998201923941382,
+          "images/right/m36": 0.9999622997172479,
+          "images/wrist/decoy": 0.9991836734693877,
+          "images/wrist/m24": 0.9998850706815309,
+          "images/wrist/m36": 0.9999370039057578
+        },
+        "min_material_mask_agreement": 1.0,
+        "mean_rgb_change": 20.637248756188914,
+        "min_rgb_change": 16.113702256944446,
+        "action_training_eligible": false
+      },
+      "modal": {
+        "name": "rc-isaac-fastener-6b5d3bc618",
+        "image": "nvcr.io/nvidia/isaac-sim@sha256:bcb96e0b87c28ad446a2a6a2f0fdb7d82b9867f18b96a94c796912c61f07337f",
+        "gpu": "L40S",
+        "region": null,
+        "cpu": 6,
+        "memory_mib": 32768,
+        "timeout_s": 420,
+        "worker_sha256": "93f6c24e7cec0757b7180c0d1978bae2d3ab6c123a837d55294c57031aef2ad4",
+        "manifest_sha256": "d3bcd6ddffd3b77c2aafc5256ac31ca24d3a1bebbf4ef1c8aeb2d3373393933f",
+        "events": [
+          {
+            "event": "board",
+            "identity": "NVIDIA L40S, 620.70.06, 46068, 3"
+          },
+          {
+            "event": "kit_ready",
+            "elapsed_s": 42.229200191000004
+          },
+          {
+            "event": "setup",
+            "offset": 0,
+            "phase": "images",
+            "products": 24
+          },
+          {
+            "event": "batch",
+            "offset": 0,
+            "phase": "images",
+            "appearance": "matte",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.6495464709999794,
+            "sampled_vram_mib": 4689
+          },
+          {
+            "event": "batch",
+            "offset": 0,
+            "phase": "images",
+            "appearance": "metal",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.5988948179999909,
+            "sampled_vram_mib": 4689
+          },
+          {
+            "event": "setup",
+            "offset": 0,
+            "phase": "goal",
+            "products": 24
+          },
+          {
+            "event": "batch",
+            "offset": 0,
+            "phase": "goal",
+            "appearance": "matte",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.5975650710000195,
+            "sampled_vram_mib": 6111
+          },
+          {
+            "event": "batch",
+            "offset": 0,
+            "phase": "goal",
+            "appearance": "metal",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.6082385459999955,
+            "sampled_vram_mib": 6111
+          },
+          {
+            "event": "setup",
+            "offset": 8,
+            "phase": "images",
+            "products": 24
+          },
+          {
+            "event": "batch",
+            "offset": 8,
+            "phase": "images",
+            "appearance": "matte",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.6229458359999853,
+            "sampled_vram_mib": 7272
+          },
+          {
+            "event": "batch",
+            "offset": 8,
+            "phase": "images",
+            "appearance": "metal",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.6015472599999896,
+            "sampled_vram_mib": 7272
+          },
+          {
+            "event": "setup",
+            "offset": 8,
+            "phase": "goal",
+            "products": 24
+          },
+          {
+            "event": "batch",
+            "offset": 8,
+            "phase": "goal",
+            "appearance": "matte",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.6827674089999789,
+            "sampled_vram_mib": 8498
+          },
+          {
+            "event": "batch",
+            "offset": 8,
+            "phase": "goal",
+            "appearance": "metal",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.7243630830000143,
+            "sampled_vram_mib": 8498
+          },
+          {
+            "event": "setup",
+            "offset": 16,
+            "phase": "images",
+            "products": 24
+          },
+          {
+            "event": "batch",
+            "offset": 16,
+            "phase": "images",
+            "appearance": "matte",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.6062769769999932,
+            "sampled_vram_mib": 9659
+          },
+          {
+            "event": "batch",
+            "offset": 16,
+            "phase": "images",
+            "appearance": "metal",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.6023598550000031,
+            "sampled_vram_mib": 9659
+          },
+          {
+            "event": "setup",
+            "offset": 16,
+            "phase": "goal",
+            "products": 24
+          },
+          {
+            "event": "batch",
+            "offset": 16,
+            "phase": "goal",
+            "appearance": "matte",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.6084627489999832,
+            "sampled_vram_mib": 10821
+          },
+          {
+            "event": "batch",
+            "offset": 16,
+            "phase": "goal",
+            "appearance": "metal",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.6279287030000091,
+            "sampled_vram_mib": 10821
+          },
+          {
+            "event": "complete",
+            "parents": 24,
+            "appearance_pairs": 48,
+            "camera_pairs": 288,
+            "work_s": 212.346129497
+          }
+        ],
+        "app_id": "ap-pSDjf5lnFHO6AXpTYEVd5y",
+        "modal_image": "im-b2ArWwdPhMXkI7N6Sigicy",
+        "sandbox_id": "sb-93g3RFvSnOEpKwwevEm5se",
+        "exit_code": 0,
+        "samples_zip_sha256": "a93320ef8e3279e4e1e3a25fa5664709f3165b4acbb8e4dc9d5d997d6d1b1b86",
+        "create_to_terminate_s": 250.7448242499995
+      },
+      "usage": {
+        "app_id": "ap-pSDjf5lnFHO6AXpTYEVd5y",
+        "sandbox_id": "sb-93g3RFvSnOEpKwwevEm5se",
+        "gpu": "L40S",
+        "created_at": 1795905952.496749,
+        "started_at": 1795905970.013053,
+        "finished_at": 1795906203.877755,
+        "queue_s": 17.51630401611328,
+        "completed": true,
+        "gpu_seconds": 0.0,
+        "cpu_core_seconds": 0.0,
+        "memory_gib_seconds": 0.0,
+        "estimated_compute_usd": 0.0
+      },
+      "archive": {
+        "volume": "reality-check-flux3-pilot",
+        "path": "/isaac-fasteners/20261128T2227/perception/coverage-c.tar.gz",
+        "bytes": 13930071,
+        "sha256": "bac0b845b270b09024afce0b68c5c6cb34d2e4aba2afc2cfff4fecbeeab3cf80"
+      }
+    },
+    "coverage-d": {
+      "validation": {
+        "shard": "coverage-d",
+        "parents": 24,
+        "split_counts": {
+          "train": 20,
+          "val": 4
+        },
+        "unique_reset_states": 24,
+        "coverage": {
+          "train/m24/edge": 5,
+          "train/m36/flat": 5,
+          "train/m36/edge": 5,
+          "train/m24/flat": 5,
+          "val/m24/edge": 1,
+          "val/m36/flat": 1,
+          "val/m36/edge": 1,
+          "val/m24/flat": 1
+        },
+        "target_visibility": {
+          "left/25+": 23,
+          "right/25+": 24,
+          "wrist/25+": 20,
+          "wrist/zero": 3,
+          "wrist/1-24": 1,
+          "left/zero": 1
+        },
+        "appearances": 2,
+        "paired_observations": 48,
+        "rgb_files": 288,
+        "mask_files": 288,
+        "source_manifest_sha256": "577d5506f17435d6a6d60c201a3906989b3e82d3a6cd53c19fc047b447afd1c4",
+        "sample_archive_sha256": "5aa59dfc5cfb9ff6e4a3f03e03f1f21a559aa351d26b2b03a233aee5c2ffac6e",
+        "median_roi_iou": 1.0,
+        "minimum_roi_iou": 0.9846153846153847,
+        "iou": {
+          "goal/left/m24": 1.0,
+          "goal/left/m36": 0.9997070455544163,
+          "goal/right/decoy": 0.9993662864385298,
+          "goal/right/m24": 0.9998928877463582,
+          "goal/right/m36": 0.9999082232011748,
+          "goal/wrist/decoy": 0.9995899118310436,
+          "goal/wrist/m24": 1.0,
+          "goal/wrist/m36": 0.9998419638624032,
+          "images/left/m24": 1.0,
+          "images/left/m36": 0.999871729091842,
+          "images/right/decoy": 0.9995775242923531,
+          "images/right/m24": 0.9999159663865547,
+          "images/right/m36": 0.9998478277410028,
+          "images/wrist/decoy": 0.9997949559155218,
+          "images/wrist/m24": 0.9994716449454033,
+          "images/wrist/m36": 0.9998897767980159
+        },
+        "min_material_mask_agreement": 1.0,
+        "mean_rgb_change": 20.632035349151234,
+        "min_rgb_change": 16.11259548611111,
+        "action_training_eligible": false
+      },
+      "modal": {
+        "name": "rc-isaac-fastener-940f47e8df",
+        "image": "nvcr.io/nvidia/isaac-sim@sha256:bcb96e0b87c28ad446a2a6a2f0fdb7d82b9867f18b96a94c796912c61f07337f",
+        "gpu": "L40S",
+        "region": null,
+        "cpu": 6,
+        "memory_mib": 32768,
+        "timeout_s": 420,
+        "worker_sha256": "93f6c24e7cec0757b7180c0d1978bae2d3ab6c123a837d55294c57031aef2ad4",
+        "manifest_sha256": "577d5506f17435d6a6d60c201a3906989b3e82d3a6cd53c19fc047b447afd1c4",
+        "events": [
+          {
+            "event": "board",
+            "identity": "NVIDIA L40S, 620.70.06, 46068, 10"
+          },
+          {
+            "event": "kit_ready",
+            "elapsed_s": 40.135095284
+          },
+          {
+            "event": "setup",
+            "offset": 0,
+            "phase": "images",
+            "products": 24
+          },
+          {
+            "event": "batch",
+            "offset": 0,
+            "phase": "images",
+            "appearance": "matte",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.6573754549999933,
+            "sampled_vram_mib": 4692
+          },
+          {
+            "event": "batch",
+            "offset": 0,
+            "phase": "images",
+            "appearance": "metal",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.6171017779999772,
+            "sampled_vram_mib": 4692
+          },
+          {
+            "event": "setup",
+            "offset": 0,
+            "phase": "goal",
+            "products": 24
+          },
+          {
+            "event": "batch",
+            "offset": 0,
+            "phase": "goal",
+            "appearance": "matte",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.6238849210000126,
+            "sampled_vram_mib": 5857
+          },
+          {
+            "event": "batch",
+            "offset": 0,
+            "phase": "goal",
+            "appearance": "metal",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.6110891090000052,
+            "sampled_vram_mib": 5857
+          },
+          {
+            "event": "setup",
+            "offset": 8,
+            "phase": "images",
+            "products": 24
+          },
+          {
+            "event": "batch",
+            "offset": 8,
+            "phase": "images",
+            "appearance": "matte",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.7022222429999943,
+            "sampled_vram_mib": 7019
+          },
+          {
+            "event": "batch",
+            "offset": 8,
+            "phase": "images",
+            "appearance": "metal",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.6196007700000052,
+            "sampled_vram_mib": 7019
+          },
+          {
+            "event": "setup",
+            "offset": 8,
+            "phase": "goal",
+            "products": 24
+          },
+          {
+            "event": "batch",
+            "offset": 8,
+            "phase": "goal",
+            "appearance": "matte",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.6341150450000157,
+            "sampled_vram_mib": 8244
+          },
+          {
+            "event": "batch",
+            "offset": 8,
+            "phase": "goal",
+            "appearance": "metal",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.609024283999986,
+            "sampled_vram_mib": 8244
+          },
+          {
+            "event": "setup",
+            "offset": 16,
+            "phase": "images",
+            "products": 24
+          },
+          {
+            "event": "batch",
+            "offset": 16,
+            "phase": "images",
+            "appearance": "matte",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.7269111509999959,
+            "sampled_vram_mib": 9405
+          },
+          {
+            "event": "batch",
+            "offset": 16,
+            "phase": "images",
+            "appearance": "metal",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.7289362660000052,
+            "sampled_vram_mib": 9405
+          },
+          {
+            "event": "setup",
+            "offset": 16,
+            "phase": "goal",
+            "products": 24
+          },
+          {
+            "event": "batch",
+            "offset": 16,
+            "phase": "goal",
+            "appearance": "matte",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.6229996280000023,
+            "sampled_vram_mib": 10566
+          },
+          {
+            "event": "batch",
+            "offset": 16,
+            "phase": "goal",
+            "appearance": "metal",
+            "parents": 8,
+            "camera_pairs": 24,
+            "seconds": 0.6115949250000199,
+            "sampled_vram_mib": 10566
+          },
+          {
+            "event": "complete",
+            "parents": 24,
+            "appearance_pairs": 48,
+            "camera_pairs": 288,
+            "work_s": 209.81027157699998
+          }
+        ],
+        "app_id": "ap-Qo22SgPUBE3jT3MF7joHKW",
+        "modal_image": "im-b2ArWwdPhMXkI7N6Sigicy",
+        "sandbox_id": "sb-o6eqD4ShQt7zn26VxESlsq",
+        "exit_code": 0,
+        "samples_zip_sha256": "5aa59dfc5cfb9ff6e4a3f03e03f1f21a559aa351d26b2b03a233aee5c2ffac6e",
+        "create_to_terminate_s": 225.01275370799885
+      },
+      "usage": {
+        "app_id": "ap-Qo22SgPUBE3jT3MF7joHKW",
+        "sandbox_id": "sb-o6eqD4ShQt7zn26VxESlsq",
+        "gpu": "L40S",
+        "created_at": 1795906192.944189,
+        "started_at": 1795906194.808559,
+        "finished_at": 1795906418.266416,
+        "queue_s": 1.8643698692321777,
+        "completed": true,
+        "gpu_seconds": 218.000845909,
+        "cpu_core_seconds": 1454.330575,
+        "memory_gib_seconds": 6976.027069091,
+        "estimated_compute_usd": 0.22191550215923167
+      },
+      "archive": {
+        "volume": "reality-check-flux3-pilot",
+        "path": "/isaac-fasteners/20261128T2227/perception/coverage-d.tar.gz",
+        "bytes": 13967770,
+        "sha256": "62524e80145a29bc6ed80ba7a5c3dafee3cb989b4608baeeda8d477a83085df1"
+      }
+    }
+  },
+  "other_render_attempts": {
+    "render-coverage-a-l40s-cancelled-v1": {
+      "name": "rc-isaac-cell-af258c0b16",
+      "image": "nvcr.io/nvidia/isaac-sim@sha256:bcb96e0b87c28ad446a2a6a2f0fdb7d82b9867f18b96a94c796912c61f07337f",
+      "gpu": "L40S",
+      "cpu": 6,
+      "memory_mib": 32768,
+      "timeout_s": 420,
+      "worker_sha256": "938014a4c966303d130e57d8b9e0cf192d44d7558dba2b12bc0d5a63016ee5a1",
+      "manifest_sha256": "eedc2d34282104e2b72833c1a802877fd9b35b13d915f34f713c9d24c509b053",
+      "events": [],
+      "cpu_image_build_s": 0.22527549999995244,
+      "app_id": "ap-9efaZby2iqiybbhhftQEcI",
+      "modal_image": "im-b2ArWwdPhMXkI7N6Sigicy",
+      "sandbox_id": "sb-hEyyJZyYZocWlS0w8qhL5B",
+      "create_to_terminate_s": 591.1725956249993
+    },
+    "render-coverage-c-blackwell-failed-v1": {
+      "name": "rc-isaac-fastener-3bf18f6552",
+      "image": "nvcr.io/nvidia/isaac-sim@sha256:bcb96e0b87c28ad446a2a6a2f0fdb7d82b9867f18b96a94c796912c61f07337f",
+      "gpu": "RTX-PRO-6000",
+      "region": null,
+      "cpu": 6,
+      "memory_mib": 32768,
+      "timeout_s": 420,
+      "worker_sha256": "938014a4c966303d130e57d8b9e0cf192d44d7558dba2b12bc0d5a63016ee5a1",
+      "manifest_sha256": "d3bcd6ddffd3b77c2aafc5256ac31ca24d3a1bebbf4ef1c8aeb2d3373393933f",
+      "events": [
+        {
+          "event": "board",
+          "identity": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 620.70.06, 97887, 5"
+        },
+        {
+          "event": "kit_ready",
+          "elapsed_s": 35.572723376
+        }
+      ],
+      "app_id": "ap-dyluC0MM0ZZ8EHgSWMJFqv",
+      "modal_image": "im-b2ArWwdPhMXkI7N6Sigicy",
+      "sandbox_id": "sb-kPRQsQwmVb6nTAkDatC9yp",
+      "exit_code": 0,
+      "create_to_terminate_s": 56.12686166700041
+    },
+    "render-coverage-c-rtx-v1": {
+      "name": "rc-isaac-fastener-96fba428e5",
+      "image": "nvcr.io/nvidia/isaac-sim@sha256:bcb96e0b87c28ad446a2a6a2f0fdb7d82b9867f18b96a94c796912c61f07337f",
+      "gpu": "RTX6000",
+      "region": null,
+      "cpu": 6,
+      "memory_mib": 32768,
+      "timeout_s": 420,
+      "worker_sha256": "938014a4c966303d130e57d8b9e0cf192d44d7558dba2b12bc0d5a63016ee5a1",
+      "manifest_sha256": "d3bcd6ddffd3b77c2aafc5256ac31ca24d3a1bebbf4ef1c8aeb2d3373393933f",
+      "events": [],
+      "app_id": "ap-L1zfTHoDU38HZWaGT1yU8n"
+    },
+    "render-coverage-d-blackwell-queued-v1": {
+      "name": "rc-isaac-fastener-3f01af63e3",
+      "image": "nvcr.io/nvidia/isaac-sim@sha256:bcb96e0b87c28ad446a2a6a2f0fdb7d82b9867f18b96a94c796912c61f07337f",
+      "gpu": "RTX-PRO-6000",
+      "region": null,
+      "cpu": 6,
+      "memory_mib": 32768,
+      "timeout_s": 420,
+      "worker_sha256": "93f6c24e7cec0757b7180c0d1978bae2d3ab6c123a837d55294c57031aef2ad4",
+      "manifest_sha256": "577d5506f17435d6a6d60c201a3906989b3e82d3a6cd53c19fc047b447afd1c4",
+      "events": [],
+      "app_id": "ap-GnlhM8iNCY4ZAdbLhFkboj",
+      "modal_image": "im-b2ArWwdPhMXkI7N6Sigicy",
+      "sandbox_id": "sb-SLhKz7OrtjywMgWyflt6uj",
+      "create_to_terminate_s": 300.7200177499999
+    }
+  },
+  "native_reference": {
+    "validation": {
+      "parents": 104,
+      "split_counts": {
+        "train": 86,
+        "val": 18
+      },
+      "image_pairs": 624,
+      "target_absent_by_camera": {
+        "left": 1,
+        "right": 0,
+        "wrist": 12
+      },
+      "action_training_eligible": false
+    },
+    "archive": {
+      "volume": "reality-check-flux3-pilot",
+      "path": "/isaac-fasteners/20261128T2227/perception/native-references.tar.gz",
+      "bytes": 38636494,
+      "sha256": "0a0114679ccec366ca7f1f34922f2d6fde5b62a2d9b58538d5d8de05061c765f"
+    }
+  },
+  "native": [
+    {
+      "seed": 8832006,
+      "room": "office",
+      "size": 36,
+      "initial_state": "8753a27abccf426d7736e9bb0f8230218af003ceb0fafdfef27fbe6bef02c423",
+      "initial_images": "0aca4061c907c81b9e2d73d03902de621768e91efabbe0a0a12494582a97d8ce",
+      "instruction": "Put the M36 nut in its matching hex pocket.",
+      "candidate": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "stop": null,
+        "reason": "nut size or position unresolved",
+        "first_contact": {},
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "decoys_clear": true
+      },
+      "baseline": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "stop": null,
+        "reason": "nut size or position unresolved",
+        "first_contact": {},
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "decoys_clear": true
+      },
+      "equal_applied_actions": true
+    },
+    {
+      "seed": 8832007,
+      "room": "real_cell",
+      "size": 24,
+      "initial_state": "f7cc600efc830df44ca2ae5cf8fccf2d9d10418abdd14c3c999531f3742d02c1",
+      "initial_images": "fa7f09d956204d736fa33d5a5bd9a85bc635f82269433d1a97e761d444b26017",
+      "instruction": "Insert the M24 nut in its matching hex pocket.",
+      "candidate": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "stop": null,
+        "reason": "nut size or position unresolved",
+        "first_contact": {},
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "decoys_clear": true
+      },
+      "baseline": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "stop": null,
+        "reason": "nut size or position unresolved",
+        "first_contact": {},
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "decoys_clear": true
+      },
+      "equal_applied_actions": true
+    },
+    {
+      "seed": 8832120,
+      "room": "industrial_bay",
+      "size": 24,
+      "initial_state": "fe99c22a9b16fea6c4fb41c9778cc6ac714a0c93311e1a2cb286f8572a75a763",
+      "initial_images": "52a2626f1704019a178a459233b7d9afe163e95a95865d350cc1e5b7f4a28e9f",
+      "instruction": "Seat the M24 nut in its matching hex pocket.",
+      "candidate": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "stop": null,
+        "reason": null,
+        "first_contact": {
+          "m24": 113
+        },
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "applied_sha256": "6d8c641918f814ef2a0fbb38638241e8996b956c2ac56987a9f158f759cdac70",
+        "decoys_clear": true
+      },
+      "baseline": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "stop": null,
+        "reason": null,
+        "first_contact": {
+          "m24": 113
+        },
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "applied_sha256": "6d8c641918f814ef2a0fbb38638241e8996b956c2ac56987a9f158f759cdac70",
+        "decoys_clear": true
+      },
+      "equal_applied_actions": true
+    },
+    {
+      "seed": 8832121,
+      "room": "office",
+      "size": 36,
+      "initial_state": "d8b5b2d33e6effd0366cf1ef97ceedc6d4e16867f6bdc19dd5a79d6f0f71e8e2",
+      "initial_images": "a4704869c52a0fcbf8173776b9dd75c3d203c84c520ea579ee872cf472ad803f",
+      "instruction": "Place the M36 nut in its matching hex pocket.",
+      "candidate": {
+        "score": 97.2881869049588,
+        "success": true,
+        "steps": 256,
+        "stop": null,
+        "reason": null,
+        "first_contact": {
+          "m36": 110
+        },
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "applied_sha256": "538214e172c7f48d73e4588606d4f0d82e82a9d99141a215a7d77488bd824a7f",
+        "decoys_clear": true
+      },
+      "baseline": {
+        "score": 97.2881869049588,
+        "success": true,
+        "steps": 256,
+        "stop": null,
+        "reason": null,
+        "first_contact": {
+          "m36": 110
+        },
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "applied_sha256": "538214e172c7f48d73e4588606d4f0d82e82a9d99141a215a7d77488bd824a7f",
+        "decoys_clear": true
+      },
+      "equal_applied_actions": true
+    },
+    {
+      "seed": 8832122,
+      "room": "real_cell",
+      "size": 36,
+      "initial_state": "d1e78b6a3966bd42d11c50ae217096b97699caf66cfd0b3aa326c8fed338b73a",
+      "initial_images": "ac6a3436149aff3b267055a0cb04c369e82745dad8aa8a15140644a41a66bb25",
+      "instruction": "Put the M36 nut in its matching hex pocket.",
+      "candidate": {
+        "score": 4.155774916711018,
+        "success": false,
+        "steps": 1200,
+        "stop": null,
+        "reason": null,
+        "first_contact": {
+          "m36": 132
+        },
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "applied_sha256": "3c1ecf49a6e95b637ae19a4cced5e220d365a31d1aed99dbc83d336ee71c875a",
+        "decoys_clear": true
+      },
+      "baseline": {
+        "score": 4.155774916711018,
+        "success": false,
+        "steps": 1200,
+        "stop": null,
+        "reason": null,
+        "first_contact": {
+          "m36": 132
+        },
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "applied_sha256": "3c1ecf49a6e95b637ae19a4cced5e220d365a31d1aed99dbc83d336ee71c875a",
+        "decoys_clear": true
+      },
+      "equal_applied_actions": true
+    },
+    {
+      "seed": 8832123,
+      "room": "workshop",
+      "size": 24,
+      "initial_state": "0994ba6e46eb742d240768536478a713eca0d15b1198a859d56587d9a08af770",
+      "initial_images": "af40391771f5bc4236a97a61d078cc4fee044737b053593c17d8db283febc2e5",
+      "instruction": "Insert the M24 nut in its matching hex pocket.",
+      "candidate": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "stop": null,
+        "reason": "nut size or position unresolved",
+        "first_contact": {},
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "decoys_clear": true
+      },
+      "baseline": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "stop": null,
+        "reason": "nut size or position unresolved",
+        "first_contact": {},
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "decoys_clear": true
+      },
+      "equal_applied_actions": true
+    },
+    {
+      "seed": 8832220,
+      "room": "office",
+      "size": 24,
+      "initial_state": "f330cfb177247fdea3b57f57da0b77d9d4c3ff4ff5439538550090039d9dfc1c",
+      "initial_images": "5701cc2c03cb571027480b2f7fe57225e2898754aa631b55f480775f18e62dd6",
+      "instruction": "Seat the M24 nut in its matching hex pocket.",
+      "candidate": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "stop": null,
+        "reason": null,
+        "first_contact": {
+          "m24": 126
+        },
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "applied_sha256": "7f6ebf44ac5155a4956f357cb70c39c5338738437598fd53efc078cc574cf477",
+        "decoys_clear": true
+      },
+      "baseline": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "stop": null,
+        "reason": null,
+        "first_contact": {
+          "m24": 126
+        },
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "applied_sha256": "7f6ebf44ac5155a4956f357cb70c39c5338738437598fd53efc078cc574cf477",
+        "decoys_clear": true
+      },
+      "equal_applied_actions": true
+    },
+    {
+      "seed": 8832221,
+      "room": "real_cell",
+      "size": 36,
+      "initial_state": "070dabf06cb7593fb8d729f64a0de4b5847be7429ed92ff4ef6a15fb5ce74e2b",
+      "initial_images": "6c79203dd8a3a5c79380b10653dac0cdf70c3c8a80e89ef8856c68bac97955fc",
+      "instruction": "Place the M36 nut in its matching hex pocket.",
+      "candidate": {
+        "score": 85.09237222658506,
+        "success": true,
+        "steps": 241,
+        "stop": null,
+        "reason": null,
+        "first_contact": {
+          "m36": 108
+        },
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "applied_sha256": "05b04ead58c7b66d8af8124bc1dff1793513be53a10d53b5b3f3efd1810e83d8",
+        "decoys_clear": true
+      },
+      "baseline": {
+        "score": 85.09237222658506,
+        "success": true,
+        "steps": 241,
+        "stop": null,
+        "reason": null,
+        "first_contact": {
+          "m36": 108
+        },
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "applied_sha256": "05b04ead58c7b66d8af8124bc1dff1793513be53a10d53b5b3f3efd1810e83d8",
+        "decoys_clear": true
+      },
+      "equal_applied_actions": true
+    },
+    {
+      "seed": 8832222,
+      "room": "workshop",
+      "size": 36,
+      "initial_state": "cb6026845d979ae96fb2a6a3c9933cda55f2067c396f01e71024275638c14bde",
+      "initial_images": "167685e647ae42c20a2e2dbab9ff818af426263cb1fe90337194a77e4dfe100c",
+      "instruction": "Put the M36 nut in its matching hex pocket.",
+      "candidate": {
+        "score": 83.14390229566129,
+        "success": true,
+        "steps": 411,
+        "stop": null,
+        "reason": null,
+        "first_contact": {
+          "m36": 151
+        },
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "applied_sha256": "e8293218cadc9b6cc8e21658bf67e546860985cfa124264a3a4db223af3fb4b6",
+        "decoys_clear": true
+      },
+      "baseline": {
+        "score": 83.14390229566129,
+        "success": true,
+        "steps": 411,
+        "stop": null,
+        "reason": null,
+        "first_contact": {
+          "m36": 151
+        },
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "applied_sha256": "e8293218cadc9b6cc8e21658bf67e546860985cfa124264a3a4db223af3fb4b6",
+        "decoys_clear": true
+      },
+      "equal_applied_actions": true
+    },
+    {
+      "seed": 8832223,
+      "room": "industrial_bay",
+      "size": 24,
+      "initial_state": "934bbb1bfc46b0b87040c0aac8a51cd60c21a8f0851ea47c4a94c23ee8fdaf1d",
+      "initial_images": "bdf82d86477f12795f2350b28e674ccbdf5e2b9b4c71182840ecc1af38053646",
+      "instruction": "Insert the M24 nut in its matching hex pocket.",
+      "candidate": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "stop": null,
+        "reason": null,
+        "first_contact": {},
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "applied_sha256": "5642ca1daf7394c03b5c1cd37dda200404f89f94f48e08ae892bbf2e5b960954",
+        "decoys_clear": true
+      },
+      "baseline": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "stop": null,
+        "reason": null,
+        "first_contact": {},
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "applied_sha256": "5642ca1daf7394c03b5c1cd37dda200404f89f94f48e08ae892bbf2e5b960954",
+        "decoys_clear": true
+      },
+      "equal_applied_actions": true
+    },
+    {
+      "seed": 8832320,
+      "room": "real_cell",
+      "size": 24,
+      "initial_state": "5f7d8aeef51e8f4e242dccef26eefe03ffea35147e465f2cab390d80b9e9ce45",
+      "initial_images": "ab6fa8873d0ca4bd39ab4dc27dd826fc140645a472f390dad468a73caac9a33e",
+      "instruction": "Seat the M24 nut in its matching hex pocket.",
+      "candidate": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "stop": null,
+        "reason": "goal pocket unconfirmed",
+        "first_contact": {},
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "decoys_clear": true
+      },
+      "baseline": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "stop": null,
+        "reason": "goal pocket unconfirmed",
+        "first_contact": {},
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "decoys_clear": true
+      },
+      "equal_applied_actions": true
+    },
+    {
+      "seed": 8832321,
+      "room": "workshop",
+      "size": 36,
+      "initial_state": "474da095107a34bbe3ea72e8e74a81d74abb40192618552d28dfc2cfc1de6f72",
+      "initial_images": "d3a81a8efe10de490c13e9bfadac00587328ee7d4f3f283464a776889229e1e6",
+      "instruction": "Place the M36 nut in its matching hex pocket.",
+      "candidate": {
+        "score": 84.32251166316253,
+        "success": true,
+        "steps": 232,
+        "stop": null,
+        "reason": null,
+        "first_contact": {
+          "m36": 102
+        },
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "applied_sha256": "f8755e5a3ff86de870e1b1bcf3d7118775db0328c0705cde101da26dc3a7e835",
+        "decoys_clear": true
+      },
+      "baseline": {
+        "score": 84.32251166316253,
+        "success": true,
+        "steps": 232,
+        "stop": null,
+        "reason": null,
+        "first_contact": {
+          "m36": 102
+        },
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "applied_sha256": "f8755e5a3ff86de870e1b1bcf3d7118775db0328c0705cde101da26dc3a7e835",
+        "decoys_clear": true
+      },
+      "equal_applied_actions": true
+    },
+    {
+      "seed": 8832322,
+      "room": "industrial_bay",
+      "size": 36,
+      "initial_state": "50f4dd7ce3c4e2db0c46b1fa950ac3743327a95c6ffdb7796881cc0ccae254f7",
+      "initial_images": "5fb09c2450140823b9cbd01dab79a5f1df743283fefab62268e5d4257c1b1ecd",
+      "instruction": "Put the M36 nut in its matching hex pocket.",
+      "candidate": {
+        "score": 80.96253363209222,
+        "success": true,
+        "steps": 426,
+        "stop": null,
+        "reason": null,
+        "first_contact": {
+          "m36": 148
+        },
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "applied_sha256": "58876d3fe3d1efe47a238d075ee80c8071d3fb217813289704283247b99b4031",
+        "decoys_clear": true
+      },
+      "baseline": {
+        "score": 80.96253363209222,
+        "success": true,
+        "steps": 426,
+        "stop": null,
+        "reason": null,
+        "first_contact": {
+          "m36": 148
+        },
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "applied_sha256": "58876d3fe3d1efe47a238d075ee80c8071d3fb217813289704283247b99b4031",
+        "decoys_clear": true
+      },
+      "equal_applied_actions": true
+    },
+    {
+      "seed": 8832323,
+      "room": "office",
+      "size": 24,
+      "initial_state": "2517ba8952e50dbb4e674501c7cdadb151f3ff83a2ddac11e5497eebca74e625",
+      "initial_images": "75c80c9e49e996f3b42011d351b2a45daf760b38d704f3f3ca99367ede5eb132",
+      "instruction": "Insert the M24 nut in its matching hex pocket.",
+      "candidate": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "stop": null,
+        "reason": "goal pocket unconfirmed",
+        "first_contact": {},
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "decoys_clear": true
+      },
+      "baseline": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "stop": null,
+        "reason": "goal pocket unconfirmed",
+        "first_contact": {},
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "decoys_clear": true
+      },
+      "equal_applied_actions": true
+    },
+    {
+      "seed": 8832420,
+      "room": "workshop",
+      "size": 24,
+      "initial_state": "0f3609b4e520e6b1419b9f668a0a7a69569c383d33fafc91065031699a1bcdb0",
+      "initial_images": "a179c10b8437240e1887dbe24079a17fef1d9cfc44bb626179eba1f17f0f9c00",
+      "instruction": "Seat the M24 nut in its matching hex pocket.",
+      "candidate": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "stop": null,
+        "reason": null,
+        "first_contact": {
+          "m24": 125
+        },
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "applied_sha256": "6e3f245835085d8bd2dfa3fb0c33e78e080a2ad52b6e8bed69a6ad33afee2349",
+        "decoys_clear": true
+      },
+      "baseline": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "stop": null,
+        "reason": null,
+        "first_contact": {
+          "m24": 125
+        },
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "applied_sha256": "6e3f245835085d8bd2dfa3fb0c33e78e080a2ad52b6e8bed69a6ad33afee2349",
+        "decoys_clear": true
+      },
+      "equal_applied_actions": true
+    },
+    {
+      "seed": 8832421,
+      "room": "industrial_bay",
+      "size": 36,
+      "initial_state": "483d358f831dfcf10a2b1e86f75bf8871133cbfd9e7b7e627cafff962d1e73af",
+      "initial_images": "ef928c826bc78faa045dcfe838c1f9a34bc345266d19de030804a4de9b31d63d",
+      "instruction": "Place the M36 nut in its matching hex pocket.",
+      "candidate": {
+        "score": 92.21212378346793,
+        "success": true,
+        "steps": 248,
+        "stop": null,
+        "reason": null,
+        "first_contact": {
+          "m36": 102
+        },
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "applied_sha256": "6f25fb0ff893cdbbf00890a132437c38ff903f95b8f76b665c149e222a53e731",
+        "decoys_clear": true
+      },
+      "baseline": {
+        "score": 92.21212378346793,
+        "success": true,
+        "steps": 248,
+        "stop": null,
+        "reason": null,
+        "first_contact": {
+          "m36": 102
+        },
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "applied_sha256": "6f25fb0ff893cdbbf00890a132437c38ff903f95b8f76b665c149e222a53e731",
+        "decoys_clear": true
+      },
+      "equal_applied_actions": true
+    },
+    {
+      "seed": 8832422,
+      "room": "office",
+      "size": 36,
+      "initial_state": "561d633fe919dbca610c62e8caa38af9c8b8999604e6abba9789fa13fb705f09",
+      "initial_images": "0335470969785cdcfa2e9c945d1322230b54ad652949f01936bf3f3711ed90d8",
+      "instruction": "Put the M36 nut in its matching hex pocket.",
+      "candidate": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "stop": null,
+        "reason": "nut size or position unresolved",
+        "first_contact": {},
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "decoys_clear": true
+      },
+      "baseline": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "stop": null,
+        "reason": "nut size or position unresolved",
+        "first_contact": {},
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "decoys_clear": true
+      },
+      "equal_applied_actions": true
+    },
+    {
+      "seed": 8832423,
+      "room": "real_cell",
+      "size": 24,
+      "initial_state": "a8cab19f22fd770acb36ef23da6f31a682bcabf7a86846197a998c15aef64313",
+      "initial_images": "33bcec96f54fb8fd5bef78580005c38b8f4dd5ecf43d5cc16e7107941ebef20c",
+      "instruction": "Insert the M24 nut in its matching hex pocket.",
+      "candidate": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "stop": null,
+        "reason": null,
+        "first_contact": {},
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "applied_sha256": "dc32ad549c15246852ca3c5945569cab134c37848a8c91a7a1613b395f66c588",
+        "decoys_clear": true
+      },
+      "baseline": {
+        "score": 0.0,
+        "success": false,
+        "steps": 1200,
+        "stop": null,
+        "reason": null,
+        "first_contact": {},
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "applied_sha256": "dc32ad549c15246852ca3c5945569cab134c37848a8c91a7a1613b395f66c588",
+        "decoys_clear": true
+      },
+      "equal_applied_actions": true
+    }
+  ],
+  "static_grounding": [
+    {
+      "parent": 8832006,
+      "renderer": "mujoco",
+      "appearance": null,
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "nut size or position unresolved",
+      "stage": "hold",
+      "true_flat": false,
+      "nut_proposals": [
+        {
+          "kind": "nut",
+          "size": 16,
+          "xy": [
+            0.50127,
+            -0.214
+          ],
+          "length_mm": 35.0,
+          "changed": 0.0,
+          "left_support": 0.0,
+          "error_px": 0.94
+        },
+        {
+          "kind": "nut",
+          "size": 30,
+          "xy": [
+            0.70631,
+            -0.36067
+          ],
+          "length_mm": 68.5,
+          "changed": 0.0,
+          "left_support": 0.173,
+          "error_px": 1.38
+        }
+      ]
+    },
+    {
+      "parent": 8832007,
+      "renderer": "mujoco",
+      "appearance": null,
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "nut size or position unresolved",
+      "stage": "hold",
+      "true_flat": true,
+      "nut_proposals": [
+        {
+          "kind": "nut",
+          "size": 30,
+          "xy": [
+            0.66309,
+            -0.32982
+          ],
+          "length_mm": 69.8,
+          "changed": 0.977,
+          "left_support": 0.252,
+          "error_px": 1.69
+        },
+        {
+          "kind": "nut",
+          "size": 12,
+          "xy": [
+            0.50438,
+            -0.18903
+          ],
+          "length_mm": 38.4,
+          "changed": 0.0,
+          "left_support": 0.0,
+          "error_px": 0.91
+        }
+      ]
+    },
+    {
+      "parent": 8832006,
+      "renderer": "isaac-sim-6.2",
+      "appearance": "matte",
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "fixture unobserved",
+      "stage": "hold",
+      "true_flat": false,
+      "nut_proposals": []
+    },
+    {
+      "parent": 8832006,
+      "renderer": "isaac-sim-6.2",
+      "appearance": "metal",
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "fixture unobserved",
+      "stage": "hold",
+      "true_flat": false,
+      "nut_proposals": []
+    },
+    {
+      "parent": 8832007,
+      "renderer": "isaac-sim-6.2",
+      "appearance": "matte",
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "fixture unobserved",
+      "stage": "hold",
+      "true_flat": true,
+      "nut_proposals": []
+    },
+    {
+      "parent": 8832007,
+      "renderer": "isaac-sim-6.2",
+      "appearance": "metal",
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "fixture unobserved",
+      "stage": "hold",
+      "true_flat": true,
+      "nut_proposals": []
+    },
+    {
+      "parent": 8832120,
+      "renderer": "mujoco",
+      "appearance": null,
+      "source_error_mm": 2.2686768550532026,
+      "placement": {
+        "kind": "nut",
+        "seat": "hex_m24",
+        "source_xy": [
+          0.66002,
+          -0.38131
+        ],
+        "target_xy": [
+          0.50511,
+          -0.08867
+        ],
+        "pose": "on_edge",
+        "size": 24
+      },
+      "reason": null,
+      "stage": "nut_to_hex_m24/observe",
+      "true_flat": false,
+      "nut_proposals": [
+        {
+          "kind": "nut",
+          "size": 24,
+          "xy": [
+            0.66002,
+            -0.38131
+          ],
+          "length_mm": 53.3,
+          "changed": 0.985,
+          "left_support": 0.224,
+          "error_px": 1.05
+        },
+        {
+          "kind": "nut",
+          "size": 16,
+          "xy": [
+            0.50257,
+            -0.22904
+          ],
+          "length_mm": 31.5,
+          "changed": 0.0,
+          "left_support": 0.0,
+          "error_px": 1.11
+        },
+        {
+          "kind": "nut",
+          "size": 36,
+          "xy": [
+            0.58999,
+            -0.43652
+          ],
+          "length_mm": 104.6,
+          "changed": 0.0,
+          "left_support": 0.029,
+          "error_px": 2.07
+        }
+      ]
+    },
+    {
+      "parent": 8832121,
+      "renderer": "mujoco",
+      "appearance": null,
+      "source_error_mm": 7.370150195758004,
+      "placement": {
+        "kind": "nut",
+        "seat": "hex_m36",
+        "source_xy": [
+          0.70054,
+          -0.35482
+        ],
+        "target_xy": [
+          0.60532,
+          -0.03624
+        ],
+        "pose": "lying",
+        "size": 36
+      },
+      "reason": null,
+      "stage": "nut_to_hex_m36/observe",
+      "true_flat": true,
+      "nut_proposals": [
+        {
+          "kind": "nut",
+          "size": 36,
+          "xy": [
+            0.70054,
+            -0.35482
+          ],
+          "length_mm": 90.0,
+          "changed": 0.961,
+          "left_support": 0.655,
+          "error_px": 2.08
+        },
+        {
+          "kind": "nut",
+          "size": 20,
+          "xy": [
+            0.44617,
+            -0.08792
+          ],
+          "length_mm": 56.6,
+          "changed": 0.0,
+          "left_support": 0.0,
+          "error_px": 1.05
+        },
+        {
+          "kind": "nut",
+          "size": 12,
+          "xy": [
+            0.47607,
+            -0.23132
+          ],
+          "length_mm": 41.7,
+          "changed": 0.0,
+          "left_support": 0.0,
+          "error_px": 1.34
+        }
+      ]
+    },
+    {
+      "parent": 8832122,
+      "renderer": "mujoco",
+      "appearance": null,
+      "source_error_mm": 8.05993068529758,
+      "placement": {
+        "kind": "nut",
+        "seat": "hex_m36",
+        "source_xy": [
+          0.73675,
+          -0.34991
+        ],
+        "target_xy": [
+          0.62554,
+          -0.03912
+        ],
+        "pose": "on_edge",
+        "size": 36
+      },
+      "reason": null,
+      "stage": "nut_to_hex_m36/observe",
+      "true_flat": false,
+      "nut_proposals": [
+        {
+          "kind": "nut",
+          "size": 36,
+          "xy": [
+            0.73675,
+            -0.34991
+          ],
+          "length_mm": 73.5,
+          "changed": 0.985,
+          "left_support": 0.464,
+          "error_px": 0.91
+        },
+        {
+          "kind": "nut",
+          "size": 30,
+          "xy": [
+            0.50907,
+            -0.24142
+          ],
+          "length_mm": 84.4,
+          "changed": 0.0,
+          "left_support": 0.0,
+          "error_px": 1.21
+        },
+        {
+          "kind": "nut",
+          "size": 30,
+          "xy": [
+            0.64459,
+            -0.45397
+          ],
+          "length_mm": 76.8,
+          "changed": 0.0,
+          "left_support": 0.528,
+          "error_px": 1.41
+        }
+      ]
+    },
+    {
+      "parent": 8832123,
+      "renderer": "mujoco",
+      "appearance": null,
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "nut size or position unresolved",
+      "stage": "hold",
+      "true_flat": true,
+      "nut_proposals": [
+        {
+          "kind": "nut",
+          "size": 30,
+          "xy": [
+            0.67229,
+            -0.32511
+          ],
+          "length_mm": 71.9,
+          "changed": 0.98,
+          "left_support": 0.353,
+          "error_px": 0.92
+        },
+        {
+          "kind": "nut",
+          "size": 16,
+          "xy": [
+            0.47717,
+            -0.22847
+          ],
+          "length_mm": 34.5,
+          "changed": 0.0,
+          "left_support": 0.0,
+          "error_px": 0.83
+        }
+      ]
+    },
+    {
+      "parent": 8832120,
+      "renderer": "isaac-sim-6.2",
+      "appearance": "matte",
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "fixture unobserved",
+      "stage": "hold",
+      "true_flat": false,
+      "nut_proposals": []
+    },
+    {
+      "parent": 8832120,
+      "renderer": "isaac-sim-6.2",
+      "appearance": "metal",
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "nut size or position unresolved",
+      "stage": "hold",
+      "true_flat": false,
+      "nut_proposals": []
+    },
+    {
+      "parent": 8832121,
+      "renderer": "isaac-sim-6.2",
+      "appearance": "matte",
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "fixture unobserved",
+      "stage": "hold",
+      "true_flat": true,
+      "nut_proposals": []
+    },
+    {
+      "parent": 8832121,
+      "renderer": "isaac-sim-6.2",
+      "appearance": "metal",
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "fixture unobserved",
+      "stage": "hold",
+      "true_flat": true,
+      "nut_proposals": []
+    },
+    {
+      "parent": 8832122,
+      "renderer": "isaac-sim-6.2",
+      "appearance": "matte",
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "fixture unobserved",
+      "stage": "hold",
+      "true_flat": false,
+      "nut_proposals": []
+    },
+    {
+      "parent": 8832122,
+      "renderer": "isaac-sim-6.2",
+      "appearance": "metal",
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "nut size or position unresolved",
+      "stage": "hold",
+      "true_flat": false,
+      "nut_proposals": []
+    },
+    {
+      "parent": 8832123,
+      "renderer": "isaac-sim-6.2",
+      "appearance": "matte",
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "fixture unobserved",
+      "stage": "hold",
+      "true_flat": true,
+      "nut_proposals": []
+    },
+    {
+      "parent": 8832123,
+      "renderer": "isaac-sim-6.2",
+      "appearance": "metal",
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "fixture unobserved",
+      "stage": "hold",
+      "true_flat": true,
+      "nut_proposals": []
+    },
+    {
+      "parent": 8832220,
+      "renderer": "mujoco",
+      "appearance": null,
+      "source_error_mm": 3.6719560148631576,
+      "placement": {
+        "kind": "nut",
+        "seat": "hex_m24",
+        "source_xy": [
+          0.66925,
+          -0.36115
+        ],
+        "target_xy": [
+          0.5334,
+          -0.04559
+        ],
+        "pose": "on_edge",
+        "size": 24
+      },
+      "reason": null,
+      "stage": "nut_to_hex_m24/observe",
+      "true_flat": false,
+      "nut_proposals": [
+        {
+          "kind": "nut",
+          "size": 24,
+          "xy": [
+            0.66925,
+            -0.36115
+          ],
+          "length_mm": 57.9,
+          "changed": 0.958,
+          "left_support": 0.158,
+          "error_px": 0.63
+        },
+        {
+          "kind": "nut",
+          "size": 20,
+          "xy": [
+            0.52112,
+            -0.20066
+          ],
+          "length_mm": 53.1,
+          "changed": 0.0,
+          "left_support": 0.0,
+          "error_px": 2.16
+        }
+      ]
+    },
+    {
+      "parent": 8832221,
+      "renderer": "mujoco",
+      "appearance": null,
+      "source_error_mm": 8.363037831401078,
+      "placement": {
+        "kind": "nut",
+        "seat": "hex_m36",
+        "source_xy": [
+          0.74989,
+          -0.37839
+        ],
+        "target_xy": [
+          0.612,
+          -0.04799
+        ],
+        "pose": "lying",
+        "size": 36
+      },
+      "reason": null,
+      "stage": "nut_to_hex_m36/observe",
+      "true_flat": true,
+      "nut_proposals": [
+        {
+          "kind": "nut",
+          "size": 36,
+          "xy": [
+            0.74989,
+            -0.37839
+          ],
+          "length_mm": 78.0,
+          "changed": 0.989,
+          "left_support": 0.477,
+          "error_px": 1.48
+        },
+        {
+          "kind": "nut",
+          "size": 16,
+          "xy": [
+            0.44719,
+            -0.08959
+          ],
+          "length_mm": 52.1,
+          "changed": 0.0,
+          "left_support": 0.0,
+          "error_px": 0.96
+        },
+        {
+          "kind": "nut",
+          "size": 30,
+          "xy": [
+            0.50175,
+            -0.19488
+          ],
+          "length_mm": 74.9,
+          "changed": 0.0,
+          "left_support": 0.0,
+          "error_px": 0.81
+        },
+        {
+          "kind": "nut",
+          "size": 30,
+          "xy": [
+            0.64925,
+            -0.48036
+          ],
+          "length_mm": 75.9,
+          "changed": 0.0,
+          "left_support": 0.0,
+          "error_px": 1.52
+        }
+      ]
+    },
+    {
+      "parent": 8832222,
+      "renderer": "mujoco",
+      "appearance": null,
+      "source_error_mm": 1.1806312925316889,
+      "placement": {
+        "kind": "nut",
+        "seat": "hex_m36",
+        "source_xy": [
+          0.67677,
+          -0.298
+        ],
+        "target_xy": [
+          0.64762,
+          -0.10158
+        ],
+        "pose": "on_edge",
+        "size": 36
+      },
+      "reason": null,
+      "stage": "nut_to_hex_m36/observe",
+      "true_flat": false,
+      "nut_proposals": [
+        {
+          "kind": "nut",
+          "size": 36,
+          "xy": [
+            0.67677,
+            -0.298
+          ],
+          "length_mm": 90.0,
+          "changed": 0.973,
+          "left_support": 0.413,
+          "error_px": 1.06
+        },
+        {
+          "kind": "nut",
+          "size": 16,
+          "xy": [
+            0.48518,
+            -0.22987
+          ],
+          "length_mm": 33.2,
+          "changed": 0.0,
+          "left_support": 0.0,
+          "error_px": 1.1
+        },
+        {
+          "kind": "nut",
+          "size": 24,
+          "xy": [
+            0.59351,
+            -0.37909
+          ],
+          "length_mm": 57.9,
+          "changed": 0.0,
+          "left_support": 0.195,
+          "error_px": 0.93
+        }
+      ]
+    },
+    {
+      "parent": 8832223,
+      "renderer": "mujoco",
+      "appearance": null,
+      "source_error_mm": 0.9933403518934355,
+      "placement": {
+        "kind": "nut",
+        "seat": "hex_m24",
+        "source_xy": [
+          0.64288,
+          -0.30457
+        ],
+        "target_xy": [
+          0.49895,
+          -0.11181
+        ],
+        "pose": "on_edge",
+        "size": 24
+      },
+      "reason": null,
+      "stage": "nut_to_hex_m24/observe",
+      "true_flat": true,
+      "nut_proposals": [
+        {
+          "kind": "nut",
+          "size": 24,
+          "xy": [
+            0.64288,
+            -0.30457
+          ],
+          "length_mm": 56.5,
+          "changed": 0.987,
+          "left_support": 0.234,
+          "error_px": 0.42
+        },
+        {
+          "kind": "nut",
+          "size": 12,
+          "xy": [
+            0.51089,
+            -0.21959
+          ],
+          "length_mm": 28.9,
+          "changed": 0.0,
+          "left_support": 0.0,
+          "error_px": 0.59
+        }
+      ]
+    },
+    {
+      "parent": 8832220,
+      "renderer": "isaac-sim-6.2",
+      "appearance": "matte",
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "fixture unobserved",
+      "stage": "hold",
+      "true_flat": false,
+      "nut_proposals": []
+    },
+    {
+      "parent": 8832220,
+      "renderer": "isaac-sim-6.2",
+      "appearance": "metal",
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "fixture unobserved",
+      "stage": "hold",
+      "true_flat": false,
+      "nut_proposals": []
+    },
+    {
+      "parent": 8832221,
+      "renderer": "isaac-sim-6.2",
+      "appearance": "matte",
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "fixture unobserved",
+      "stage": "hold",
+      "true_flat": true,
+      "nut_proposals": []
+    },
+    {
+      "parent": 8832221,
+      "renderer": "isaac-sim-6.2",
+      "appearance": "metal",
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "fixture unobserved",
+      "stage": "hold",
+      "true_flat": true,
+      "nut_proposals": []
+    },
+    {
+      "parent": 8832222,
+      "renderer": "isaac-sim-6.2",
+      "appearance": "matte",
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "fixture unobserved",
+      "stage": "hold",
+      "true_flat": false,
+      "nut_proposals": []
+    },
+    {
+      "parent": 8832222,
+      "renderer": "isaac-sim-6.2",
+      "appearance": "metal",
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "fixture unobserved",
+      "stage": "hold",
+      "true_flat": false,
+      "nut_proposals": []
+    },
+    {
+      "parent": 8832223,
+      "renderer": "isaac-sim-6.2",
+      "appearance": "matte",
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "fixture unobserved",
+      "stage": "hold",
+      "true_flat": true,
+      "nut_proposals": []
+    },
+    {
+      "parent": 8832223,
+      "renderer": "isaac-sim-6.2",
+      "appearance": "metal",
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "nut size or position unresolved",
+      "stage": "hold",
+      "true_flat": true,
+      "nut_proposals": []
+    },
+    {
+      "parent": 8832320,
+      "renderer": "mujoco",
+      "appearance": null,
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "goal pocket unconfirmed",
+      "stage": "hold",
+      "true_flat": false,
+      "nut_proposals": [
+        {
+          "kind": "nut",
+          "size": 24,
+          "xy": [
+            0.70399,
+            -0.28121
+          ],
+          "length_mm": 54.1,
+          "changed": 0.988,
+          "left_support": 0.098,
+          "error_px": 0.58
+        },
+        {
+          "kind": "nut",
+          "size": 30,
+          "xy": [
+            0.49061,
+            -0.24227
+          ],
+          "length_mm": 75.1,
+          "changed": 0.0,
+          "left_support": 0.0,
+          "error_px": 1.07
+        },
+        {
+          "kind": "nut",
+          "size": 36,
+          "xy": [
+            0.58494,
+            -0.37938
+          ],
+          "length_mm": 100.1,
+          "changed": 0.0,
+          "left_support": 0.011,
+          "error_px": 1.84
+        }
+      ]
+    },
+    {
+      "parent": 8832321,
+      "renderer": "mujoco",
+      "appearance": null,
+      "source_error_mm": 6.2267955489232305,
+      "placement": {
+        "kind": "nut",
+        "seat": "hex_m36",
+        "source_xy": [
+          0.75111,
+          -0.29535
+        ],
+        "target_xy": [
+          0.58704,
+          -0.03474
+        ],
+        "pose": "lying",
+        "size": 36
+      },
+      "reason": null,
+      "stage": "nut_to_hex_m36/observe",
+      "true_flat": true,
+      "nut_proposals": [
+        {
+          "kind": "nut",
+          "size": 36,
+          "xy": [
+            0.75111,
+            -0.29535
+          ],
+          "length_mm": 88.0,
+          "changed": 0.98,
+          "left_support": 0.504,
+          "error_px": 2.81
+        },
+        {
+          "kind": "nut",
+          "size": 12,
+          "xy": [
+            0.42746,
+            -0.08002
+          ],
+          "length_mm": 33.3,
+          "changed": 0.0,
+          "left_support": 0.0,
+          "error_px": 0.25
+        },
+        {
+          "kind": "nut",
+          "size": 16,
+          "xy": [
+            0.52413,
+            -0.20979
+          ],
+          "length_mm": 34.1,
+          "changed": 0.0,
+          "left_support": 0.0,
+          "error_px": 0.85
+        },
+        {
+          "kind": "nut",
+          "size": 24,
+          "xy": [
+            0.6794,
+            -0.35164
+          ],
+          "length_mm": 54.1,
+          "changed": 0.0,
+          "left_support": 0.333,
+          "error_px": 0.89
+        }
+      ]
+    },
+    {
+      "parent": 8832322,
+      "renderer": "mujoco",
+      "appearance": null,
+      "source_error_mm": 2.3059144193636567,
+      "placement": {
+        "kind": "nut",
+        "seat": "hex_m36",
+        "source_xy": [
+          0.66569,
+          -0.37591
+        ],
+        "target_xy": [
+          0.53867,
+          -0.08468
+        ],
+        "pose": "on_edge",
+        "size": 36
+      },
+      "reason": null,
+      "stage": "nut_to_hex_m36/observe",
+      "true_flat": false,
+      "nut_proposals": [
+        {
+          "kind": "nut",
+          "size": 36,
+          "xy": [
+            0.66569,
+            -0.37591
+          ],
+          "length_mm": 91.7,
+          "changed": 0.978,
+          "left_support": 0.478,
+          "error_px": 0.76
+        },
+        {
+          "kind": "nut",
+          "size": 12,
+          "xy": [
+            0.49397,
+            -0.19777
+          ],
+          "length_mm": 29.1,
+          "changed": 0.0,
+          "left_support": 0.0,
+          "error_px": 0.54
+        },
+        {
+          "kind": "nut",
+          "size": 24,
+          "xy": [
+            0.55054,
+            -0.47417
+          ],
+          "length_mm": 59.7,
+          "changed": 0.0,
+          "left_support": 0.016,
+          "error_px": 1.78
+        }
+      ]
+    },
+    {
+      "parent": 8832323,
+      "renderer": "mujoco",
+      "appearance": null,
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "goal pocket unconfirmed",
+      "stage": "hold",
+      "true_flat": true,
+      "nut_proposals": [
+        {
+          "kind": "nut",
+          "size": 24,
+          "xy": [
+            0.62983,
+            -0.41499
+          ],
+          "length_mm": 55.9,
+          "changed": 0.995,
+          "left_support": 0.208,
+          "error_px": 1.46
+        },
+        {
+          "kind": "nut",
+          "size": 30,
+          "xy": [
+            0.47432,
+            -0.22176
+          ],
+          "length_mm": 76.3,
+          "changed": 0.0,
+          "left_support": 0.0,
+          "error_px": 1.05
+        },
+        {
+          "kind": "nut",
+          "size": 36,
+          "xy": [
+            0.73468,
+            -0.31959
+          ],
+          "length_mm": 78.9,
+          "changed": 0.0,
+          "left_support": 0.028,
+          "error_px": 1.63
+        }
+      ]
+    },
+    {
+      "parent": 8832320,
+      "renderer": "isaac-sim-6.2",
+      "appearance": "matte",
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "fixture unobserved",
+      "stage": "hold",
+      "true_flat": false,
+      "nut_proposals": []
+    },
+    {
+      "parent": 8832320,
+      "renderer": "isaac-sim-6.2",
+      "appearance": "metal",
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "fixture unobserved",
+      "stage": "hold",
+      "true_flat": false,
+      "nut_proposals": []
+    },
+    {
+      "parent": 8832321,
+      "renderer": "isaac-sim-6.2",
+      "appearance": "matte",
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "nut size or position unresolved",
+      "stage": "hold",
+      "true_flat": true,
+      "nut_proposals": []
+    },
+    {
+      "parent": 8832321,
+      "renderer": "isaac-sim-6.2",
+      "appearance": "metal",
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "fixture unobserved",
+      "stage": "hold",
+      "true_flat": true,
+      "nut_proposals": []
+    },
+    {
+      "parent": 8832322,
+      "renderer": "isaac-sim-6.2",
+      "appearance": "matte",
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "fixture unobserved",
+      "stage": "hold",
+      "true_flat": false,
+      "nut_proposals": []
+    },
+    {
+      "parent": 8832322,
+      "renderer": "isaac-sim-6.2",
+      "appearance": "metal",
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "fixture unobserved",
+      "stage": "hold",
+      "true_flat": false,
+      "nut_proposals": []
+    },
+    {
+      "parent": 8832323,
+      "renderer": "isaac-sim-6.2",
+      "appearance": "matte",
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "nut size or position unresolved",
+      "stage": "hold",
+      "true_flat": true,
+      "nut_proposals": []
+    },
+    {
+      "parent": 8832323,
+      "renderer": "isaac-sim-6.2",
+      "appearance": "metal",
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "fixture unobserved",
+      "stage": "hold",
+      "true_flat": true,
+      "nut_proposals": []
+    },
+    {
+      "parent": 8832420,
+      "renderer": "mujoco",
+      "appearance": null,
+      "source_error_mm": 6.170647405298088,
+      "placement": {
+        "kind": "nut",
+        "seat": "hex_m24",
+        "source_xy": [
+          0.73534,
+          -0.30307
+        ],
+        "target_xy": [
+          0.52243,
+          -0.09148
+        ],
+        "pose": "on_edge",
+        "size": 24
+      },
+      "reason": null,
+      "stage": "nut_to_hex_m24/observe",
+      "true_flat": false,
+      "nut_proposals": [
+        {
+          "kind": "nut",
+          "size": 24,
+          "xy": [
+            0.73534,
+            -0.30307
+          ],
+          "length_mm": 52.2,
+          "changed": 0.991,
+          "left_support": 0.39,
+          "error_px": 1.16
+        },
+        {
+          "kind": "nut",
+          "size": 16,
+          "xy": [
+            0.50973,
+            -0.23225
+          ],
+          "length_mm": 37.2,
+          "changed": 0.0,
+          "left_support": 0.0,
+          "error_px": 0.64
+        },
+        {
+          "kind": "nut",
+          "size": 36,
+          "xy": [
+            0.66369,
+            -0.38356
+          ],
+          "length_mm": 85.1,
+          "changed": 0.0,
+          "left_support": 0.018,
+          "error_px": 1.33
+        }
+      ]
+    },
+    {
+      "parent": 8832421,
+      "renderer": "mujoco",
+      "appearance": null,
+      "source_error_mm": 7.289657352544305,
+      "placement": {
+        "kind": "nut",
+        "seat": "hex_m36",
+        "source_xy": [
+          0.68868,
+          -0.34316
+        ],
+        "target_xy": [
+          0.54641,
+          -0.07082
+        ],
+        "pose": "lying",
+        "size": 36
+      },
+      "reason": null,
+      "stage": "nut_to_hex_m36/observe",
+      "true_flat": true,
+      "nut_proposals": [
+        {
+          "kind": "nut",
+          "size": 36,
+          "xy": [
+            0.68868,
+            -0.34316
+          ],
+          "length_mm": 83.2,
+          "changed": 0.925,
+          "left_support": 0.616,
+          "error_px": 1.45
+        },
+        {
+          "kind": "nut",
+          "size": 12,
+          "xy": [
+            0.481,
+            -0.21892
+          ],
+          "length_mm": 28.6,
+          "changed": 0.0,
+          "left_support": 0.0,
+          "error_px": 0.78
+        }
+      ]
+    },
+    {
+      "parent": 8832422,
+      "renderer": "mujoco",
+      "appearance": null,
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "nut size or position unresolved",
+      "stage": "hold",
+      "true_flat": false,
+      "nut_proposals": [
+        {
+          "kind": "nut",
+          "size": 36,
+          "xy": [
+            0.52444,
+            -0.20236
+          ],
+          "length_mm": 98.3,
+          "changed": 0.0,
+          "left_support": 0.0,
+          "error_px": 1.2
+        },
+        {
+          "kind": "nut",
+          "size": 30,
+          "xy": [
+            0.73278,
+            -0.28537
+          ],
+          "length_mm": 66.3,
+          "changed": 0.0,
+          "left_support": 0.0,
+          "error_px": 1.89
+        }
+      ]
+    },
+    {
+      "parent": 8832423,
+      "renderer": "mujoco",
+      "appearance": null,
+      "source_error_mm": 5.469120411300639,
+      "placement": {
+        "kind": "nut",
+        "seat": "hex_m24",
+        "source_xy": [
+          0.7582,
+          -0.36344
+        ],
+        "target_xy": [
+          0.54598,
+          -0.09059
+        ],
+        "pose": "on_edge",
+        "size": 24
+      },
+      "reason": null,
+      "stage": "nut_to_hex_m24/observe",
+      "true_flat": true,
+      "nut_proposals": [
+        {
+          "kind": "nut",
+          "size": 24,
+          "xy": [
+            0.7582,
+            -0.36344
+          ],
+          "length_mm": 50.4,
+          "changed": 0.989,
+          "left_support": 0.087,
+          "error_px": 1.11
+        },
+        {
+          "kind": "nut",
+          "size": 16,
+          "xy": [
+            0.48018,
+            -0.23524
+          ],
+          "length_mm": 31.0,
+          "changed": 0.0,
+          "left_support": 0.0,
+          "error_px": 1.27
+        },
+        {
+          "kind": "nut",
+          "size": 36,
+          "xy": [
+            0.67457,
+            -0.43949
+          ],
+          "length_mm": 81.2,
+          "changed": 0.0,
+          "left_support": 0.253,
+          "error_px": 2.98
+        }
+      ]
+    },
+    {
+      "parent": 8832420,
+      "renderer": "isaac-sim-6.2",
+      "appearance": "matte",
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "fixture unobserved",
+      "stage": "hold",
+      "true_flat": false,
+      "nut_proposals": []
+    },
+    {
+      "parent": 8832420,
+      "renderer": "isaac-sim-6.2",
+      "appearance": "metal",
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "nut size or position unresolved",
+      "stage": "hold",
+      "true_flat": false,
+      "nut_proposals": []
+    },
+    {
+      "parent": 8832421,
+      "renderer": "isaac-sim-6.2",
+      "appearance": "matte",
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "fixture unobserved",
+      "stage": "hold",
+      "true_flat": true,
+      "nut_proposals": []
+    },
+    {
+      "parent": 8832421,
+      "renderer": "isaac-sim-6.2",
+      "appearance": "metal",
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "fixture unobserved",
+      "stage": "hold",
+      "true_flat": true,
+      "nut_proposals": []
+    },
+    {
+      "parent": 8832422,
+      "renderer": "isaac-sim-6.2",
+      "appearance": "matte",
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "fixture unobserved",
+      "stage": "hold",
+      "true_flat": false,
+      "nut_proposals": []
+    },
+    {
+      "parent": 8832422,
+      "renderer": "isaac-sim-6.2",
+      "appearance": "metal",
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "fixture unobserved",
+      "stage": "hold",
+      "true_flat": false,
+      "nut_proposals": []
+    },
+    {
+      "parent": 8832423,
+      "renderer": "isaac-sim-6.2",
+      "appearance": "matte",
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "fixture unobserved",
+      "stage": "hold",
+      "true_flat": true,
+      "nut_proposals": []
+    },
+    {
+      "parent": 8832423,
+      "renderer": "isaac-sim-6.2",
+      "appearance": "metal",
+      "source_error_mm": null,
+      "placement": null,
+      "reason": "fixture unobserved",
+      "stage": "hold",
+      "true_flat": true,
+      "nut_proposals": []
+    }
+  ],
+  "metering": [
+    {
+      "object_id": "ap-9nQQUQWnNzRK0dMoJfmVQj",
+      "description": "rc-isaac-fastener-f8d547e89f",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "L40S",
+      "cost": "0.11591681"
+    },
+    {
+      "object_id": "ap-9nQQUQWnNzRK0dMoJfmVQj",
+      "description": "rc-isaac-fastener-f8d547e89f",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "Memory",
+      "cost": "0.01521780"
+    },
+    {
+      "object_id": "ap-9nQQUQWnNzRK0dMoJfmVQj",
+      "description": "rc-isaac-fastener-f8d547e89f",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "Network Egress",
+      "cost": "0.00001392"
+    },
+    {
+      "object_id": "ap-9nQQUQWnNzRK0dMoJfmVQj",
+      "description": "rc-isaac-fastener-f8d547e89f",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "CPU",
+      "cost": "0.02312648"
+    },
+    {
+      "object_id": "ap-GhpZZ1Qc6PDtGazIVmuNUi",
+      "description": "rc-isaac-cell-12dc68f505",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "L40S",
+      "cost": "0.11699982"
+    },
+    {
+      "object_id": "ap-GhpZZ1Qc6PDtGazIVmuNUi",
+      "description": "rc-isaac-cell-12dc68f505",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "Memory",
+      "cost": "0.01535998"
+    },
+    {
+      "object_id": "ap-GhpZZ1Qc6PDtGazIVmuNUi",
+      "description": "rc-isaac-cell-12dc68f505",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "Network Egress",
+      "cost": "0.00001458"
+    },
+    {
+      "object_id": "ap-GhpZZ1Qc6PDtGazIVmuNUi",
+      "description": "rc-isaac-cell-12dc68f505",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "CPU",
+      "cost": "0.02287809"
+    },
+    {
+      "object_id": "ap-Qo22SgPUBE3jT3MF7joHKW",
+      "description": "rc-isaac-fastener-940f47e8df",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "L40S",
+      "cost": "0.12025020"
+    },
+    {
+      "object_id": "ap-Qo22SgPUBE3jT3MF7joHKW",
+      "description": "rc-isaac-fastener-940f47e8df",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "Memory",
+      "cost": "0.01578669"
+    },
+    {
+      "object_id": "ap-Qo22SgPUBE3jT3MF7joHKW",
+      "description": "rc-isaac-fastener-940f47e8df",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "Network Egress",
+      "cost": "0.00001461"
+    },
+    {
+      "object_id": "ap-Qo22SgPUBE3jT3MF7joHKW",
+      "description": "rc-isaac-fastener-940f47e8df",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "CPU",
+      "cost": "0.02347204"
+    },
+    {
+      "object_id": "ap-dyluC0MM0ZZ8EHgSWMJFqv",
+      "description": "rc-isaac-fastener-3bf18f6552",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "Memory",
+      "cost": "0.00327113"
+    },
+    {
+      "object_id": "ap-dyluC0MM0ZZ8EHgSWMJFqv",
+      "description": "rc-isaac-fastener-3bf18f6552",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "Network Egress",
+      "cost": "9.6E-7"
+    },
+    {
+      "object_id": "ap-dyluC0MM0ZZ8EHgSWMJFqv",
+      "description": "rc-isaac-fastener-3bf18f6552",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "RTX-PRO-6000",
+      "cost": "0.03871692"
+    },
+    {
+      "object_id": "ap-dyluC0MM0ZZ8EHgSWMJFqv",
+      "description": "rc-isaac-fastener-3bf18f6552",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "CPU",
+      "cost": "0.00362636"
+    },
+    {
+      "object_id": "ap-gz5WsCFuSGPyuKRIGkPR8X",
+      "description": "rc-isaac-cell-dafbba6961",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "L40S",
+      "cost": "0.08558345"
+    },
+    {
+      "object_id": "ap-gz5WsCFuSGPyuKRIGkPR8X",
+      "description": "rc-isaac-cell-dafbba6961",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "Memory",
+      "cost": "0.01123557"
+    },
+    {
+      "object_id": "ap-gz5WsCFuSGPyuKRIGkPR8X",
+      "description": "rc-isaac-cell-dafbba6961",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "Network Egress",
+      "cost": "0.00000848"
+    },
+    {
+      "object_id": "ap-gz5WsCFuSGPyuKRIGkPR8X",
+      "description": "rc-isaac-cell-dafbba6961",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "CPU",
+      "cost": "0.01868764"
+    },
+    {
+      "object_id": "ap-pSDjf5lnFHO6AXpTYEVd5y",
+      "description": "rc-isaac-fastener-6b5d3bc618",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "L40S",
+      "cost": "0.12458338"
+    },
+    {
+      "object_id": "ap-pSDjf5lnFHO6AXpTYEVd5y",
+      "description": "rc-isaac-fastener-6b5d3bc618",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "Memory",
+      "cost": "0.01635556"
+    },
+    {
+      "object_id": "ap-pSDjf5lnFHO6AXpTYEVd5y",
+      "description": "rc-isaac-fastener-6b5d3bc618",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "Network Egress",
+      "cost": "0.00001463"
+    },
+    {
+      "object_id": "ap-pSDjf5lnFHO6AXpTYEVd5y",
+      "description": "rc-isaac-fastener-6b5d3bc618",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "CPU",
+      "cost": "0.02482222"
+    },
+    {
+      "object_id": "ap-1CNJdMRDAZO1OCrPM7g2tS",
+      "description": "rc-contact-lab-6bf15458a4",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "Memory",
+      "cost": "0.00027000"
+    },
+    {
+      "object_id": "ap-1CNJdMRDAZO1OCrPM7g2tS",
+      "description": "rc-contact-lab-6bf15458a4",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "CPU",
+      "cost": "0.00159638"
+    },
+    {
+      "object_id": "ap-3ANt9UO1Q66SweMVS0KUNK",
+      "description": "rc-contact-lab-cd8cc528d4",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "Memory",
+      "cost": "0.00005331"
+    },
+    {
+      "object_id": "ap-3ANt9UO1Q66SweMVS0KUNK",
+      "description": "rc-contact-lab-cd8cc528d4",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "CPU",
+      "cost": "0.00015761"
+    },
+    {
+      "object_id": "ap-Nz9Co8YOkraSpU4zfK2HZr",
+      "description": "rc-contact-6929e5ca1e",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "L40S",
+      "cost": "0.02383328"
+    },
+    {
+      "object_id": "ap-Nz9Co8YOkraSpU4zfK2HZr",
+      "description": "rc-contact-6929e5ca1e",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "Memory",
+      "cost": "0.00312888"
+    },
+    {
+      "object_id": "ap-Nz9Co8YOkraSpU4zfK2HZr",
+      "description": "rc-contact-6929e5ca1e",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "Network Egress",
+      "cost": "9.4E-7"
+    },
+    {
+      "object_id": "ap-Nz9Co8YOkraSpU4zfK2HZr",
+      "description": "rc-contact-6929e5ca1e",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "CPU",
+      "cost": "0.00352481"
+    },
+    {
+      "object_id": "ap-XXGkFpFBGix1ID5kdVG1j4",
+      "description": "rc-contact-lab-94f7eca5e7",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "L40S",
+      "cost": "0.00541915"
+    },
+    {
+      "object_id": "ap-XXGkFpFBGix1ID5kdVG1j4",
+      "description": "rc-contact-lab-94f7eca5e7",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "Memory",
+      "cost": "0.00071144"
+    },
+    {
+      "object_id": "ap-XXGkFpFBGix1ID5kdVG1j4",
+      "description": "rc-contact-lab-94f7eca5e7",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "CPU",
+      "cost": "0.00078869"
+    },
+    {
+      "object_id": "ap-ZutmDfh9wPdDTzprDQlsH1",
+      "description": "rc-contact-lab-7c3f7e6a2b",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "L40S",
+      "cost": "0.00758345"
+    },
+    {
+      "object_id": "ap-ZutmDfh9wPdDTzprDQlsH1",
+      "description": "rc-contact-lab-7c3f7e6a2b",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "Memory",
+      "cost": "0.00099557"
+    },
+    {
+      "object_id": "ap-ZutmDfh9wPdDTzprDQlsH1",
+      "description": "rc-contact-lab-7c3f7e6a2b",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "Network Egress",
+      "cost": "7.5E-7"
+    },
+    {
+      "object_id": "ap-ZutmDfh9wPdDTzprDQlsH1",
+      "description": "rc-contact-lab-7c3f7e6a2b",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "CPU",
+      "cost": "0.00110368"
+    },
+    {
+      "object_id": "ap-dFtniyWRaNHpqJA85gOFgP",
+      "description": "rc-contact-lab-5e716eb02b",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "Memory",
+      "cost": "0.00005335"
+    },
+    {
+      "object_id": "ap-dFtniyWRaNHpqJA85gOFgP",
+      "description": "rc-contact-lab-5e716eb02b",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "CPU",
+      "cost": "0.00015770"
+    },
+    {
+      "object_id": "ap-h8Wq9o8QGhFsbN6Q4PWAhV",
+      "description": "rc-contact-aac8e827b1",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "L40S",
+      "cost": "0.02816677"
+    },
+    {
+      "object_id": "ap-h8Wq9o8QGhFsbN6Q4PWAhV",
+      "description": "rc-contact-aac8e827b1",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "Memory",
+      "cost": "0.00369779"
+    },
+    {
+      "object_id": "ap-h8Wq9o8QGhFsbN6Q4PWAhV",
+      "description": "rc-contact-aac8e827b1",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "Network Egress",
+      "cost": "0.00000105"
+    },
+    {
+      "object_id": "ap-h8Wq9o8QGhFsbN6Q4PWAhV",
+      "description": "rc-contact-aac8e827b1",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "CPU",
+      "cost": "0.00488685"
+    },
+    {
+      "object_id": "ap-k8QN29rqQ1tHSREYwKsqo1",
+      "description": "rc-contact-05c92045bc",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "L40S",
+      "cost": "0.02708349"
+    },
+    {
+      "object_id": "ap-k8QN29rqQ1tHSREYwKsqo1",
+      "description": "rc-contact-05c92045bc",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "Memory",
+      "cost": "0.00355558"
+    },
+    {
+      "object_id": "ap-k8QN29rqQ1tHSREYwKsqo1",
+      "description": "rc-contact-05c92045bc",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "Network Egress",
+      "cost": "9.3E-7"
+    },
+    {
+      "object_id": "ap-k8QN29rqQ1tHSREYwKsqo1",
+      "description": "rc-contact-05c92045bc",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "CPU",
+      "cost": "0.00408607"
+    },
+    {
+      "object_id": "ap-kgblMbIHtrz5b4QbpJHdQM",
+      "description": "rc-contact-lab-b5e85dfdaf",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "L40S",
+      "cost": "0.00541714"
+    },
+    {
+      "object_id": "ap-kgblMbIHtrz5b4QbpJHdQM",
+      "description": "rc-contact-lab-b5e85dfdaf",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "Memory",
+      "cost": "0.00071117"
+    },
+    {
+      "object_id": "ap-kgblMbIHtrz5b4QbpJHdQM",
+      "description": "rc-contact-lab-b5e85dfdaf",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "CPU",
+      "cost": "0.00078840"
+    },
+    {
+      "object_id": "ap-vQbeDpMjCifSJ0WbYAE4LU",
+      "description": "rc-contact-lab-96444fb706",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "L40S",
+      "cost": "0.00758331"
+    },
+    {
+      "object_id": "ap-vQbeDpMjCifSJ0WbYAE4LU",
+      "description": "rc-contact-lab-96444fb706",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "Memory",
+      "cost": "0.00099555"
+    },
+    {
+      "object_id": "ap-vQbeDpMjCifSJ0WbYAE4LU",
+      "description": "rc-contact-lab-96444fb706",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "Network Egress",
+      "cost": "7.4E-7"
+    },
+    {
+      "object_id": "ap-vQbeDpMjCifSJ0WbYAE4LU",
+      "description": "rc-contact-lab-96444fb706",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "resource": "CPU",
+      "cost": "0.00110366"
+    }
+  ]
+}

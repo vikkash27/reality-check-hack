@@ -1,0 +1,2770 @@
+{
+  "calibration": "85e21066286a3c1c6a48f8fffec07c144d89fa162c1d1a4134a7e614fefb2a77",
+  "pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+  "releases": {
+    "baseline": {
+      "revision": "7dc723c6ce81fac35d72a179f6be42bc5663d0c3",
+      "tree_sha256": "89af0a077bef7774df19ccc9b65c1721236b2fda49b2a0c2b17ca6ed2edd18f6"
+    },
+    "candidate": {
+      "revision": "c11228afb56e525935cc41873a57bb8172a947c1",
+      "tree_sha256": "0105e898a977efa38b553a51329f9764b6dd77d143bb0742b4754ed30a74850e"
+    }
+  },
+  "split": "train",
+  "release_records_identical": true,
+  "bank": {
+    "stock": {
+      "panel_sha256": "86061c1753be0e7319d42b864ca06a31c42a234c4699fd661c156620e839e485",
+      "raw_sha256": "5c1d6b30ecf03abc1f41657abfd6c8a50bc093208044de465d853e1c4891ab3e",
+      "matched_reset_and_six_wire_views": 16,
+      "counts": {
+        "24": {
+          "release_success": 0,
+          "teacher_success": 6,
+          "trials": 8
+        },
+        "36": {
+          "release_success": 5,
+          "teacher_success": 7,
+          "trials": 8
+        }
+      },
+      "rows": [
+        {
+          "seed": 11963824,
+          "size": 24,
+          "m24_asset": "nut_m24",
+          "reset": "f542d732002ec0fe3419fc032cd6f30b93f54bb57fc54e10d9e8df77f4a3772e",
+          "images": "ce68a09535a08e309e60108638bd709e9d22c6c9daf01c12296b3682e60370af",
+          "instruction": "Seat the M24 nut in its matching hex pocket.",
+          "release_score": 0.0,
+          "release_success": false,
+          "release_prediction": [
+            {
+              "kind": "nut",
+              "seat": "hex_m24",
+              "source_xy": [
+                0.7522,
+                -0.36248
+              ],
+              "target_xy": [
+                0.53744,
+                -0.12512
+              ],
+              "pose": "on_edge",
+              "size": 24,
+              "nearest": "m24",
+              "source_error_mm": 4.7,
+              "seat_error_mm": 2.37
+            }
+          ],
+          "release_reason": null,
+          "release_bilateral_samples": 0,
+          "release_lift_mm": 0.0,
+          "release_stop": null,
+          "release_clamps": {
+            "joint_target": 0,
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "release_applied_sha256": "2a71db8d662f75a4a448f44e83a6c34dad3609d5d8593d133487811944eaea13",
+          "teacher_status": "correct",
+          "teacher_prediction": {
+            "kind": "nut",
+            "seat": "hex_m24",
+            "source_xy": [
+              0.75197,
+              -0.36194
+            ],
+            "target_xy": [
+              0.53744,
+              -0.12512
+            ],
+            "pose": "lying",
+            "size": 24
+          },
+          "teacher_score": 84.33945060481311,
+          "teacher_admitted": true,
+          "teacher_windows": 30
+        },
+        {
+          "seed": 11963824,
+          "size": 36,
+          "m24_asset": "nut_m24",
+          "reset": "f542d732002ec0fe3419fc032cd6f30b93f54bb57fc54e10d9e8df77f4a3772e",
+          "images": "7c01e166f6bd525ff2e7d3695dc98faff6f9e047dd04a4b7fffae2ce60fb1a9a",
+          "instruction": "Seat the M36 nut in its matching hex pocket.",
+          "release_score": 4.1563010075131475,
+          "release_success": false,
+          "release_prediction": [
+            {
+              "kind": "nut",
+              "seat": "hex_m36",
+              "source_xy": [
+                0.64457,
+                -0.47183
+              ],
+              "target_xy": [
+                0.61235,
+                -0.10526
+              ],
+              "pose": "lying",
+              "size": 36,
+              "nearest": "m36",
+              "source_error_mm": 9.79,
+              "seat_error_mm": 2.45
+            }
+          ],
+          "release_reason": null,
+          "release_bilateral_samples": 141,
+          "release_lift_mm": 189.47,
+          "release_stop": null,
+          "release_clamps": {
+            "joint_target": 0,
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "release_applied_sha256": "0c21b0cab2fcbf671756ec84252455ca82c2d5c62f852bee5dfeb7f29828816d",
+          "teacher_status": "correct",
+          "teacher_prediction": {
+            "kind": "nut",
+            "seat": "hex_m36",
+            "source_xy": [
+              0.64435,
+              -0.47042
+            ],
+            "target_xy": [
+              0.61235,
+              -0.10526
+            ],
+            "pose": "lying",
+            "size": 36
+          },
+          "teacher_score": 81.62938378877257,
+          "teacher_admitted": true,
+          "teacher_windows": 30
+        },
+        {
+          "seed": 11963825,
+          "size": 24,
+          "m24_asset": "nut_m24",
+          "reset": "a2ebf344cb0d985f0b88946fe4b6a8dd75853566ff06e4a7e653dda83a3ab9ff",
+          "images": "08dedd8995468360ae338da6b11186c964544e9bf6760b7a318b26ce83fc8e1a",
+          "instruction": "Place the M24 nut in its matching hex pocket.",
+          "release_score": 0.0,
+          "release_success": false,
+          "release_prediction": [],
+          "release_reason": "goal pocket unconfirmed",
+          "release_bilateral_samples": 0,
+          "release_lift_mm": 0.0,
+          "release_stop": null,
+          "release_clamps": {
+            "joint_target": 0,
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "release_applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+          "teacher_status": "no unique plan",
+          "teacher_prediction": null,
+          "teacher_score": 0.0,
+          "teacher_admitted": false,
+          "teacher_windows": 0
+        },
+        {
+          "seed": 11963825,
+          "size": 36,
+          "m24_asset": "nut_m24",
+          "reset": "a2ebf344cb0d985f0b88946fe4b6a8dd75853566ff06e4a7e653dda83a3ab9ff",
+          "images": "9d8eae0bb6918433a05312b98b4c3bcae4e4486e85244aeeb885e41125878f8b",
+          "instruction": "Place the M36 nut in its matching hex pocket.",
+          "release_score": 0.0,
+          "release_success": false,
+          "release_prediction": [],
+          "release_reason": "nut size or position unresolved",
+          "release_bilateral_samples": 0,
+          "release_lift_mm": 0.0,
+          "release_stop": null,
+          "release_clamps": {
+            "joint_target": 0,
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "release_applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+          "teacher_status": "correct",
+          "teacher_prediction": {
+            "kind": "nut",
+            "seat": "hex_m36",
+            "source_xy": [
+              0.66939,
+              -0.30613
+            ],
+            "target_xy": [
+              0.61871,
+              -0.07399
+            ],
+            "pose": "on_edge",
+            "size": 36
+          },
+          "teacher_score": 88.15631412563633,
+          "teacher_admitted": true,
+          "teacher_windows": 29
+        },
+        {
+          "seed": 11963826,
+          "size": 24,
+          "m24_asset": "nut_m24",
+          "reset": "309ad8439c0a651e6c18d5ad2a7b17d3ff9b753f3ffd50ef3306163a417f3bb5",
+          "images": "985a899402df9caeee3e325abb082fb854945dc5fcbb059719a0d18d10afda2a",
+          "instruction": "Put the M24 nut in its matching hex pocket.",
+          "release_score": 0.0,
+          "release_success": false,
+          "release_prediction": [
+            {
+              "kind": "nut",
+              "seat": "hex_m24",
+              "source_xy": [
+                0.73634,
+                -0.30032
+              ],
+              "target_xy": [
+                0.54003,
+                -0.0694
+              ],
+              "pose": "on_edge",
+              "size": 24,
+              "nearest": "m24",
+              "source_error_mm": 5.66,
+              "seat_error_mm": 2.45
+            }
+          ],
+          "release_reason": null,
+          "release_bilateral_samples": 0,
+          "release_lift_mm": 0.0,
+          "release_stop": null,
+          "release_clamps": {
+            "joint_target": 0,
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "release_applied_sha256": "f300bd263d5b817974fc579502cae3f976b1e45d12ff56b59fd863601134e09c",
+          "teacher_status": "correct",
+          "teacher_prediction": {
+            "kind": "nut",
+            "seat": "hex_m24",
+            "source_xy": [
+              0.73609,
+              -0.29981
+            ],
+            "target_xy": [
+              0.54003,
+              -0.0694
+            ],
+            "pose": "lying",
+            "size": 24
+          },
+          "teacher_score": 90.8139361771897,
+          "teacher_admitted": true,
+          "teacher_windows": 29
+        },
+        {
+          "seed": 11963826,
+          "size": 36,
+          "m24_asset": "nut_m24",
+          "reset": "309ad8439c0a651e6c18d5ad2a7b17d3ff9b753f3ffd50ef3306163a417f3bb5",
+          "images": "2aae2d25c71848834db8ab8bd2f3803ceb1d4bb9abba8cef11ea13922b76a0e2",
+          "instruction": "Put the M36 nut in its matching hex pocket.",
+          "release_score": 83.1226986706325,
+          "release_success": true,
+          "release_prediction": [
+            {
+              "kind": "nut",
+              "seat": "hex_m36",
+              "source_xy": [
+                0.66706,
+                -0.39962
+              ],
+              "target_xy": [
+                0.61752,
+                -0.07103
+              ],
+              "pose": "lying",
+              "size": 36,
+              "nearest": "m36",
+              "source_error_mm": 8.33,
+              "seat_error_mm": 2.24
+            }
+          ],
+          "release_reason": null,
+          "release_bilateral_samples": 124,
+          "release_lift_mm": 188.27,
+          "release_stop": null,
+          "release_clamps": {
+            "joint_target": 0,
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "release_applied_sha256": "7fbf3e99b6b9f36793cb7860d88f70624160b6b962402a1be1f4a9ed4c9dc6d1",
+          "teacher_status": "correct",
+          "teacher_prediction": {
+            "kind": "nut",
+            "seat": "hex_m36",
+            "source_xy": [
+              0.66738,
+              -0.39846
+            ],
+            "target_xy": [
+              0.61752,
+              -0.07103
+            ],
+            "pose": "on_edge",
+            "size": 36
+          },
+          "teacher_score": 86.72690623093574,
+          "teacher_admitted": true,
+          "teacher_windows": 28
+        },
+        {
+          "seed": 11963827,
+          "size": 24,
+          "m24_asset": "nut_m24",
+          "reset": "cf2fd8455fe552011835c387029420b84c7c51e73321c473031afe12e596c3fe",
+          "images": "4c748e2a422a96c5fdce7eb1f76dd0cddb493f3a181f40af0adb0d6b3d2872e9",
+          "instruction": "Insert the M24 nut in its matching hex pocket.",
+          "release_score": 0.0,
+          "release_success": false,
+          "release_prediction": [],
+          "release_reason": "nut size or position unresolved",
+          "release_bilateral_samples": 0,
+          "release_lift_mm": 0.0,
+          "release_stop": null,
+          "release_clamps": {
+            "joint_target": 0,
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "release_applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+          "teacher_status": "correct",
+          "teacher_prediction": {
+            "kind": "nut",
+            "seat": "hex_m24",
+            "source_xy": [
+              0.704,
+              -0.30475
+            ],
+            "target_xy": [
+              0.4776,
+              -0.07045
+            ],
+            "pose": "lying",
+            "size": 24
+          },
+          "teacher_score": 97.663580672421,
+          "teacher_admitted": true,
+          "teacher_windows": 29
+        },
+        {
+          "seed": 11963827,
+          "size": 36,
+          "m24_asset": "nut_m24",
+          "reset": "cf2fd8455fe552011835c387029420b84c7c51e73321c473031afe12e596c3fe",
+          "images": "eba911330e46d08d2167cbe9f83a3a9dc5789861a7c9e41b7746d17cafce821d",
+          "instruction": "Insert the M36 nut in its matching hex pocket.",
+          "release_score": 85.55149715543787,
+          "release_success": true,
+          "release_prediction": [
+            {
+              "kind": "nut",
+              "seat": "hex_m36",
+              "source_xy": [
+                0.60076,
+                -0.40686
+              ],
+              "target_xy": [
+                0.55281,
+                -0.08917
+              ],
+              "pose": "lying",
+              "size": 36,
+              "nearest": "m36",
+              "source_error_mm": 19.88,
+              "seat_error_mm": 1.31
+            }
+          ],
+          "release_reason": null,
+          "release_bilateral_samples": 123,
+          "release_lift_mm": 187.95,
+          "release_stop": null,
+          "release_clamps": {
+            "joint_target": 0,
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "release_applied_sha256": "5e0c612a8017ab4e9e8473beab6d803a2518833564e9e52afecb8d44bb3cd4da",
+          "teacher_status": "correct",
+          "teacher_prediction": {
+            "kind": "nut",
+            "seat": "hex_m36",
+            "source_xy": [
+              0.60175,
+              -0.40563
+            ],
+            "target_xy": [
+              0.55281,
+              -0.08917
+            ],
+            "pose": "on_edge",
+            "size": 36
+          },
+          "teacher_score": 0.0,
+          "teacher_admitted": false,
+          "teacher_windows": 0
+        },
+        {
+          "seed": 11963828,
+          "size": 24,
+          "m24_asset": "nut_m24",
+          "reset": "1c30a37ded3b9e71ee7424bb201934a027e706b359ba942822c207779eb0ac50",
+          "images": "4d070b6ccfea7eb10c31dff85d9d6d030fe9914b9473c0acd99cd49871a015a5",
+          "instruction": "Seat the M24 nut in its matching hex pocket.",
+          "release_score": 0.0,
+          "release_success": false,
+          "release_prediction": [
+            {
+              "kind": "nut",
+              "seat": "hex_m24",
+              "source_xy": [
+                0.67133,
+                -0.46299
+              ],
+              "target_xy": [
+                0.54437,
+                -0.09085
+              ],
+              "pose": "on_edge",
+              "size": 24,
+              "nearest": "m24",
+              "source_error_mm": 3.91,
+              "seat_error_mm": 2.69
+            }
+          ],
+          "release_reason": null,
+          "release_bilateral_samples": 0,
+          "release_lift_mm": 0.0,
+          "release_stop": null,
+          "release_clamps": {
+            "joint_target": 0,
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "release_applied_sha256": "a3b87aafd3d20893fb3828e58b0477c9d62f64a50cb3980f62f0684c35aa9444",
+          "teacher_status": "correct",
+          "teacher_prediction": {
+            "kind": "nut",
+            "seat": "hex_m24",
+            "source_xy": [
+              0.6711,
+              -0.46272
+            ],
+            "target_xy": [
+              0.54437,
+              -0.09085
+            ],
+            "pose": "lying",
+            "size": 24
+          },
+          "teacher_score": 0.0,
+          "teacher_admitted": false,
+          "teacher_windows": 0
+        },
+        {
+          "seed": 11963828,
+          "size": 36,
+          "m24_asset": "nut_m24",
+          "reset": "1c30a37ded3b9e71ee7424bb201934a027e706b359ba942822c207779eb0ac50",
+          "images": "c7010cb14e309ebfed824f9a23bf2f9f9383bcd83c3269a21753e4d677940651",
+          "instruction": "Seat the M36 nut in its matching hex pocket.",
+          "release_score": 4.129211754729522,
+          "release_success": false,
+          "release_prediction": [
+            {
+              "kind": "nut",
+              "seat": "hex_m36",
+              "source_xy": [
+                0.76708,
+                -0.36207
+              ],
+              "target_xy": [
+                0.62129,
+                -0.10031
+              ],
+              "pose": "lying",
+              "size": 36,
+              "nearest": "m36",
+              "source_error_mm": 7.01,
+              "seat_error_mm": 2.47
+            }
+          ],
+          "release_reason": null,
+          "release_bilateral_samples": 141,
+          "release_lift_mm": 188.83,
+          "release_stop": null,
+          "release_clamps": {
+            "joint_target": 0,
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "release_applied_sha256": "992c0ebab197af95105ebf4013f96e8d7f01e464cd41a112ada954b4a9a91ad2",
+          "teacher_status": "correct",
+          "teacher_prediction": {
+            "kind": "nut",
+            "seat": "hex_m36",
+            "source_xy": [
+              0.76669,
+              -0.36074
+            ],
+            "target_xy": [
+              0.62129,
+              -0.10031
+            ],
+            "pose": "lying",
+            "size": 36
+          },
+          "teacher_score": 90.98721653795694,
+          "teacher_admitted": true,
+          "teacher_windows": 30
+        },
+        {
+          "seed": 11963829,
+          "size": 24,
+          "m24_asset": "nut_m24",
+          "reset": "c617032abd202f616bf01dfe15a81843b0c88a5262063bc540b11482274c5661",
+          "images": "f23a47b4e757ddeedb6d37df66957818897b2b68d76a3d473947ce051de2e65e",
+          "instruction": "Place the M24 nut in its matching hex pocket.",
+          "release_score": 0.0,
+          "release_success": false,
+          "release_prediction": [
+            {
+              "kind": "nut",
+              "seat": "hex_m24",
+              "source_xy": [
+                0.57117,
+                -0.38744
+              ],
+              "target_xy": [
+                0.52346,
+                -0.04132
+              ],
+              "pose": "on_edge",
+              "size": 24,
+              "nearest": "m24",
+              "source_error_mm": 7.07,
+              "seat_error_mm": 1.1
+            }
+          ],
+          "release_reason": null,
+          "release_bilateral_samples": 0,
+          "release_lift_mm": 0.0,
+          "release_stop": null,
+          "release_clamps": {
+            "joint_target": 0,
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "release_applied_sha256": "0c66585dac4acfd33820f2d2e1db2478b82ba5bd13591c1183937bd4d37bcc8b",
+          "teacher_status": "correct",
+          "teacher_prediction": {
+            "kind": "nut",
+            "seat": "hex_m24",
+            "source_xy": [
+              0.5634,
+              -0.38946
+            ],
+            "target_xy": [
+              0.52346,
+              -0.04132
+            ],
+            "pose": "lying",
+            "size": 24
+          },
+          "teacher_score": 94.66978009060966,
+          "teacher_admitted": true,
+          "teacher_windows": 29
+        },
+        {
+          "seed": 11963829,
+          "size": 36,
+          "m24_asset": "nut_m24",
+          "reset": "c617032abd202f616bf01dfe15a81843b0c88a5262063bc540b11482274c5661",
+          "images": "826a36660452b6a47946c073ad260af6a001f74bd8345b982a37d61f0aa026a8",
+          "instruction": "Place the M36 nut in its matching hex pocket.",
+          "release_score": 85.25761333643885,
+          "release_success": true,
+          "release_prediction": [
+            {
+              "kind": "nut",
+              "seat": "hex_m36",
+              "source_xy": [
+                0.6596,
+                -0.31875
+              ],
+              "target_xy": [
+                0.60093,
+                -0.03918
+              ],
+              "pose": "lying",
+              "size": 36,
+              "nearest": "m36",
+              "source_error_mm": 9.5,
+              "seat_error_mm": 1.32
+            }
+          ],
+          "release_reason": null,
+          "release_bilateral_samples": 124,
+          "release_lift_mm": 188.92,
+          "release_stop": null,
+          "release_clamps": {
+            "joint_target": 0,
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "release_applied_sha256": "0fe2112e3daee846f290d265d59bcabed41e46eed2e0c28c858b151e24aa0f78",
+          "teacher_status": "correct",
+          "teacher_prediction": {
+            "kind": "nut",
+            "seat": "hex_m36",
+            "source_xy": [
+              0.64841,
+              -0.32025
+            ],
+            "target_xy": [
+              0.60093,
+              -0.03918
+            ],
+            "pose": "lying",
+            "size": 36
+          },
+          "teacher_score": 92.89302234141493,
+          "teacher_admitted": true,
+          "teacher_windows": 30
+        },
+        {
+          "seed": 11963830,
+          "size": 24,
+          "m24_asset": "nut_m24",
+          "reset": "7c735e313e17170fb3de0346e18b9e6577c24d653bc2070573838107812afe22",
+          "images": "b9a280093e79456255d2e653ae05d1ef3337afd962601ed0f8b34dd4cc2a2107",
+          "instruction": "Put the M24 nut in its matching hex pocket.",
+          "release_score": 0.0,
+          "release_success": false,
+          "release_prediction": [],
+          "release_reason": "nut size or position unresolved",
+          "release_bilateral_samples": 0,
+          "release_lift_mm": 0.0,
+          "release_stop": null,
+          "release_clamps": {
+            "joint_target": 0,
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "release_applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+          "teacher_status": "correct",
+          "teacher_prediction": {
+            "kind": "nut",
+            "seat": "hex_m24",
+            "source_xy": [
+              0.68363,
+              -0.34977
+            ],
+            "target_xy": [
+              0.55195,
+              -0.06591
+            ],
+            "pose": "lying",
+            "size": 24
+          },
+          "teacher_score": 96.22018510766353,
+          "teacher_admitted": true,
+          "teacher_windows": 28
+        },
+        {
+          "seed": 11963830,
+          "size": 36,
+          "m24_asset": "nut_m24",
+          "reset": "7c735e313e17170fb3de0346e18b9e6577c24d653bc2070573838107812afe22",
+          "images": "b5ee861c23701dc0e37489408eede3b1a32be06430b834f792d5fd791be1bbc4",
+          "instruction": "Put the M36 nut in its matching hex pocket.",
+          "release_score": 77.3720165869182,
+          "release_success": true,
+          "release_prediction": [
+            {
+              "kind": "nut",
+              "seat": "hex_m36",
+              "source_xy": [
+                0.58206,
+                -0.45005
+              ],
+              "target_xy": [
+                0.62875,
+                -0.05552
+              ],
+              "pose": "on_edge",
+              "size": 36,
+              "nearest": "m36",
+              "source_error_mm": 7.2,
+              "seat_error_mm": 1.33
+            }
+          ],
+          "release_reason": null,
+          "release_bilateral_samples": 140,
+          "release_lift_mm": 187.86,
+          "release_stop": null,
+          "release_clamps": {
+            "joint_target": 0,
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "release_applied_sha256": "1df27eeb8212977192d71f27a902ea0037c01215ad90e6317ef2a96ccc447e14",
+          "teacher_status": "correct",
+          "teacher_prediction": {
+            "kind": "nut",
+            "seat": "hex_m36",
+            "source_xy": [
+              0.56967,
+              -0.45432
+            ],
+            "target_xy": [
+              0.62875,
+              -0.05552
+            ],
+            "pose": "lying",
+            "size": 36
+          },
+          "teacher_score": 82.82631229715321,
+          "teacher_admitted": true,
+          "teacher_windows": 29
+        },
+        {
+          "seed": 11963831,
+          "size": 24,
+          "m24_asset": "nut_m24",
+          "reset": "c53639aa2c31a0dd617135cf04b97fc4971280df799ded5711cf42bdbcb5d8b6",
+          "images": "af352b0de71609753a89be73b83db1a878c1a3c3b1a0e9c4dc4367f8a6b8b0d7",
+          "instruction": "Insert the M24 nut in its matching hex pocket.",
+          "release_score": 0.0,
+          "release_success": false,
+          "release_prediction": [],
+          "release_reason": "nut size or position unresolved",
+          "release_bilateral_samples": 0,
+          "release_lift_mm": 0.0,
+          "release_stop": null,
+          "release_clamps": {
+            "joint_target": 0,
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "release_applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+          "teacher_status": "correct",
+          "teacher_prediction": {
+            "kind": "nut",
+            "seat": "hex_m24",
+            "source_xy": [
+              0.70219,
+              -0.30712
+            ],
+            "target_xy": [
+              0.50642,
+              -0.04321
+            ],
+            "pose": "lying",
+            "size": 24
+          },
+          "teacher_score": 89.86888155993297,
+          "teacher_admitted": true,
+          "teacher_windows": 27
+        },
+        {
+          "seed": 11963831,
+          "size": 36,
+          "m24_asset": "nut_m24",
+          "reset": "c53639aa2c31a0dd617135cf04b97fc4971280df799ded5711cf42bdbcb5d8b6",
+          "images": "943033c72b0874722a34b8d5d61b6fdb4b19ae35a38376596f00d630053ea6cd",
+          "instruction": "Insert the M36 nut in its matching hex pocket.",
+          "release_score": 88.05375504505241,
+          "release_success": true,
+          "release_prediction": [
+            {
+              "kind": "nut",
+              "seat": "hex_m36",
+              "source_xy": [
+                0.5803,
+                -0.40911
+              ],
+              "target_xy": [
+                0.58276,
+                -0.02985
+              ],
+              "pose": "lying",
+              "size": 36,
+              "nearest": "m36",
+              "source_error_mm": 3.48,
+              "seat_error_mm": 2.02
+            }
+          ],
+          "release_reason": null,
+          "release_bilateral_samples": 147,
+          "release_lift_mm": 188.6,
+          "release_stop": null,
+          "release_clamps": {
+            "joint_target": 0,
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "release_applied_sha256": "76fbddb4de05c8b01f64e4fa353862d9cbb41f9c81be6acae4ce222f059051c7",
+          "teacher_status": "correct",
+          "teacher_prediction": {
+            "kind": "nut",
+            "seat": "hex_m36",
+            "source_xy": [
+              0.57973,
+              -0.40858
+            ],
+            "target_xy": [
+              0.58276,
+              -0.02985
+            ],
+            "pose": "lying",
+            "size": 36
+          },
+          "teacher_score": 85.87151620475234,
+          "teacher_admitted": true,
+          "teacher_windows": 31
+        }
+      ]
+    },
+    "chamfers": {
+      "panel_sha256": "911cd622876f05ee4c6a343319dbe525f896aae71ba25cb40202ba2b8aefd410",
+      "raw_sha256": "70cb7c2dae18decea309bca9f02c74b367cebbe3380366b0bcd990db4bb5e047",
+      "matched_reset_and_six_wire_views": 16,
+      "counts": {
+        "24": {
+          "release_success": 0,
+          "teacher_success": 2,
+          "trials": 8
+        },
+        "36": {
+          "release_success": 4,
+          "teacher_success": 4,
+          "trials": 8
+        }
+      },
+      "rows": [
+        {
+          "seed": 11963900,
+          "size": 24,
+          "m24_asset": "nut_shallow_chamfer",
+          "reset": "661b11a555b99f49c509ac11514982ef79a9ffecf7c2f57a3cf9e4638dc690d5",
+          "images": "7c5336440facbd8cd7deb4213bc725295fa81cfcee6cee6c93ab4a59f24476bb",
+          "instruction": "Seat the M24 nut in its matching hex pocket.",
+          "release_score": 0.0,
+          "release_success": false,
+          "release_prediction": [],
+          "release_reason": "nut size or position unresolved",
+          "release_bilateral_samples": 0,
+          "release_lift_mm": 0.0,
+          "release_stop": null,
+          "release_clamps": {
+            "joint_target": 0,
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "release_applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+          "teacher_status": "no unique plan",
+          "teacher_prediction": null,
+          "teacher_score": 0.0,
+          "teacher_admitted": false,
+          "teacher_windows": 0
+        },
+        {
+          "seed": 11963900,
+          "size": 36,
+          "m24_asset": "nut_shallow_chamfer",
+          "reset": "661b11a555b99f49c509ac11514982ef79a9ffecf7c2f57a3cf9e4638dc690d5",
+          "images": "ee688448885d553149e6c05f39faabd605e07d3b86b674c5732a405a463133e6",
+          "instruction": "Seat the M36 nut in its matching hex pocket.",
+          "release_score": 0.0,
+          "release_success": false,
+          "release_prediction": [],
+          "release_reason": "nut size or position unresolved",
+          "release_bilateral_samples": 0,
+          "release_lift_mm": 0.0,
+          "release_stop": null,
+          "release_clamps": {
+            "joint_target": 0,
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "release_applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+          "teacher_status": "wrong source",
+          "teacher_prediction": {
+            "kind": "nut",
+            "seat": "hex_m36",
+            "source_xy": [
+              0.7734,
+              -0.29315
+            ],
+            "target_xy": [
+              0.56744,
+              -0.02762
+            ],
+            "pose": "on_edge",
+            "size": 36
+          },
+          "teacher_score": 0.0,
+          "teacher_admitted": false,
+          "teacher_windows": 0
+        },
+        {
+          "seed": 11963901,
+          "size": 24,
+          "m24_asset": "nut_deep_chamfer",
+          "reset": "8fa58fdb4644925b4c533a084c7a8bc4ed291497defa766b1c7ad06044deac4c",
+          "images": "fe342023d1300b6f33a1a16dfd0a2bdfdb4c6436fe3b7be7609d883ce88156ea",
+          "instruction": "Place the M24 nut in its matching hex pocket.",
+          "release_score": 0.0,
+          "release_success": false,
+          "release_prediction": [
+            {
+              "kind": "nut",
+              "seat": "hex_m24",
+              "source_xy": [
+                0.64462,
+                -0.45223
+              ],
+              "target_xy": [
+                0.51301,
+                -0.09359
+              ],
+              "pose": "on_edge",
+              "size": 24,
+              "nearest": "m24",
+              "source_error_mm": 6.52,
+              "seat_error_mm": 1.11
+            }
+          ],
+          "release_reason": null,
+          "release_bilateral_samples": 0,
+          "release_lift_mm": 0.0,
+          "release_stop": null,
+          "release_clamps": {
+            "joint_target": 0,
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "release_applied_sha256": "f823a6e81803420ddefb2e34484f540474b7f8e52acb9e9d8b8f22e1f12e941e",
+          "teacher_status": "correct",
+          "teacher_prediction": {
+            "kind": "nut",
+            "seat": "hex_m24",
+            "source_xy": [
+              0.63808,
+              -0.45507
+            ],
+            "target_xy": [
+              0.51301,
+              -0.09359
+            ],
+            "pose": "lying",
+            "size": 24
+          },
+          "teacher_score": 80.9446484757172,
+          "teacher_admitted": true,
+          "teacher_windows": 30
+        },
+        {
+          "seed": 11963901,
+          "size": 36,
+          "m24_asset": "nut_deep_chamfer",
+          "reset": "8fa58fdb4644925b4c533a084c7a8bc4ed291497defa766b1c7ad06044deac4c",
+          "images": "e8cf35bc0c65d3b893b27f59ace878df29dfcc36ba2aaa96c2766f41aea44336",
+          "instruction": "Place the M36 nut in its matching hex pocket.",
+          "release_score": 84.51414528285329,
+          "release_success": true,
+          "release_prediction": [
+            {
+              "kind": "nut",
+              "seat": "hex_m36",
+              "source_xy": [
+                0.73245,
+                -0.36824
+              ],
+              "target_xy": [
+                0.59034,
+                -0.09871
+              ],
+              "pose": "lying",
+              "size": 36,
+              "nearest": "m36",
+              "source_error_mm": 7.82,
+              "seat_error_mm": 1.03
+            }
+          ],
+          "release_reason": null,
+          "release_bilateral_samples": 125,
+          "release_lift_mm": 188.01,
+          "release_stop": null,
+          "release_clamps": {
+            "joint_target": 0,
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "release_applied_sha256": "85ac6d0cbf54c37beb523e51958ec9d89156955267bb2b363a64b6a1072ebe91",
+          "teacher_status": "correct",
+          "teacher_prediction": {
+            "kind": "nut",
+            "seat": "hex_m36",
+            "source_xy": [
+              0.7316,
+              -0.36692
+            ],
+            "target_xy": [
+              0.59034,
+              -0.09871
+            ],
+            "pose": "on_edge",
+            "size": 36
+          },
+          "teacher_score": 86.74781800142661,
+          "teacher_admitted": true,
+          "teacher_windows": 28
+        },
+        {
+          "seed": 11963902,
+          "size": 24,
+          "m24_asset": "nut_shallow_chamfer",
+          "reset": "ab454d562e56d15e9844d22db27c19e515f83c9e895628f8ee2f422130984776",
+          "images": "a77ddc017840798e3667ea55e4c1d3156c1a3dfc30d4001492899316afb1e53f",
+          "instruction": "Put the M24 nut in its matching hex pocket.",
+          "release_score": 0.0,
+          "release_success": false,
+          "release_prediction": [],
+          "release_reason": "nut size or position unresolved",
+          "release_bilateral_samples": 0,
+          "release_lift_mm": 0.0,
+          "release_stop": null,
+          "release_clamps": {
+            "joint_target": 0,
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "release_applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+          "teacher_status": "no unique plan",
+          "teacher_prediction": null,
+          "teacher_score": 0.0,
+          "teacher_admitted": false,
+          "teacher_windows": 0
+        },
+        {
+          "seed": 11963902,
+          "size": 36,
+          "m24_asset": "nut_shallow_chamfer",
+          "reset": "ab454d562e56d15e9844d22db27c19e515f83c9e895628f8ee2f422130984776",
+          "images": "ad21cfb2ff3a0b9d78d67aca3e5ec0f5b9f7c3c48ea3f392741acc51fecc6cc7",
+          "instruction": "Put the M36 nut in its matching hex pocket.",
+          "release_score": 96.86771383484191,
+          "release_success": true,
+          "release_prediction": [
+            {
+              "kind": "nut",
+              "seat": "hex_m36",
+              "source_xy": [
+                0.61444,
+                -0.44578
+              ],
+              "target_xy": [
+                0.55513,
+                -0.05253
+              ],
+              "pose": "lying",
+              "size": 36,
+              "nearest": "m36",
+              "source_error_mm": 10.18,
+              "seat_error_mm": 1.17
+            }
+          ],
+          "release_reason": null,
+          "release_bilateral_samples": 140,
+          "release_lift_mm": 187.81,
+          "release_stop": null,
+          "release_clamps": {
+            "joint_target": 0,
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "release_applied_sha256": "be81408d49e5a9ed07cf2e942b7a18743657c0219074761b5819edb283ce3ce2",
+          "teacher_status": "correct",
+          "teacher_prediction": {
+            "kind": "nut",
+            "seat": "hex_m36",
+            "source_xy": [
+              0.61418,
+              -0.44439
+            ],
+            "target_xy": [
+              0.55513,
+              -0.05253
+            ],
+            "pose": "lying",
+            "size": 36
+          },
+          "teacher_score": 90.9449152413655,
+          "teacher_admitted": true,
+          "teacher_windows": 30
+        },
+        {
+          "seed": 11963903,
+          "size": 24,
+          "m24_asset": "nut_deep_chamfer",
+          "reset": "4afc4144a2d19ad4bd97bd27269372a9fce7f718d6eaf779441bdd425e317ba5",
+          "images": "17c6fc815ae3c65f727d135cefda9fff2068de2e1ecf8073f8995eb31b9d4ace",
+          "instruction": "Insert the M24 nut in its matching hex pocket.",
+          "release_score": 0.0,
+          "release_success": false,
+          "release_prediction": [],
+          "release_reason": "nut size or position unresolved",
+          "release_bilateral_samples": 0,
+          "release_lift_mm": 0.0,
+          "release_stop": null,
+          "release_clamps": {
+            "joint_target": 0,
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "release_applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+          "teacher_status": "correct",
+          "teacher_prediction": {
+            "kind": "nut",
+            "seat": "hex_m24",
+            "source_xy": [
+              0.60154,
+              -0.43406
+            ],
+            "target_xy": [
+              0.4874,
+              -0.07811
+            ],
+            "pose": "on_edge",
+            "size": 24
+          },
+          "teacher_score": 0.0,
+          "teacher_admitted": false,
+          "teacher_windows": 0
+        },
+        {
+          "seed": 11963903,
+          "size": 36,
+          "m24_asset": "nut_deep_chamfer",
+          "reset": "4afc4144a2d19ad4bd97bd27269372a9fce7f718d6eaf779441bdd425e317ba5",
+          "images": "d46d7ae3c3c086d5fed08f47fb509dfe3e1005ffc4497d345ac057739c630b5e",
+          "instruction": "Insert the M36 nut in its matching hex pocket.",
+          "release_score": 0.0,
+          "release_success": false,
+          "release_prediction": [],
+          "release_reason": "nut size or position unresolved",
+          "release_bilateral_samples": 0,
+          "release_lift_mm": 0.0,
+          "release_stop": null,
+          "release_clamps": {
+            "joint_target": 0,
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "release_applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+          "teacher_status": "wrong source",
+          "teacher_prediction": {
+            "kind": "nut",
+            "seat": "hex_m36",
+            "source_xy": [
+              0.53391,
+              -0.19163
+            ],
+            "target_xy": [
+              0.56445,
+              -0.06974
+            ],
+            "pose": "on_edge",
+            "size": 36
+          },
+          "teacher_score": 0.0,
+          "teacher_admitted": false,
+          "teacher_windows": 0
+        },
+        {
+          "seed": 11963904,
+          "size": 24,
+          "m24_asset": "nut_shallow_chamfer",
+          "reset": "0f976a1607be2d850cc857897ba610012fa7756f1bc94e9551c3745d94fb6553",
+          "images": "47269d771f78c6e7731599aa5dcf9b8716d26c145a8ae1fa5f2da6d49e36bb28",
+          "instruction": "Seat the M24 nut in its matching hex pocket.",
+          "release_score": 0.0,
+          "release_success": false,
+          "release_prediction": [],
+          "release_reason": "nut size or position unresolved",
+          "release_bilateral_samples": 0,
+          "release_lift_mm": 0.0,
+          "release_stop": null,
+          "release_clamps": {
+            "joint_target": 0,
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "release_applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+          "teacher_status": "no unique plan",
+          "teacher_prediction": null,
+          "teacher_score": 0.0,
+          "teacher_admitted": false,
+          "teacher_windows": 0
+        },
+        {
+          "seed": 11963904,
+          "size": 36,
+          "m24_asset": "nut_shallow_chamfer",
+          "reset": "0f976a1607be2d850cc857897ba610012fa7756f1bc94e9551c3745d94fb6553",
+          "images": "d3b748f0fcb187d7932df9e5dc087cec4e82720ac8b66bf9e86422dfc4ea54bc",
+          "instruction": "Seat the M36 nut in its matching hex pocket.",
+          "release_score": 80.98364989389097,
+          "release_success": true,
+          "release_prediction": [
+            {
+              "kind": "nut",
+              "seat": "hex_m36",
+              "source_xy": [
+                0.68698,
+                -0.36768
+              ],
+              "target_xy": [
+                0.54497,
+                -0.04476
+              ],
+              "pose": "lying",
+              "size": 36,
+              "nearest": "m36",
+              "source_error_mm": 6.66,
+              "seat_error_mm": 1.11
+            }
+          ],
+          "release_reason": null,
+          "release_bilateral_samples": 132,
+          "release_lift_mm": 188.04,
+          "release_stop": null,
+          "release_clamps": {
+            "joint_target": 0,
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "release_applied_sha256": "05c85976aa43f520bdac4577235ed7b6bbc6725808c1f7f64891c3b69bc1a47b",
+          "teacher_status": "correct",
+          "teacher_prediction": {
+            "kind": "nut",
+            "seat": "hex_m36",
+            "source_xy": [
+              0.68666,
+              -0.36636
+            ],
+            "target_xy": [
+              0.54497,
+              -0.04476
+            ],
+            "pose": "lying",
+            "size": 36
+          },
+          "teacher_score": 81.80743390449315,
+          "teacher_admitted": true,
+          "teacher_windows": 29
+        },
+        {
+          "seed": 11963905,
+          "size": 24,
+          "m24_asset": "nut_deep_chamfer",
+          "reset": "15c14855b3569ad8ac9ba8d0880758ef49257143c3198ecb21776f74b0d30671",
+          "images": "8d2523464b7c28a0a976993942b61b0100363ab1e91c4d72de71dea466e7b07a",
+          "instruction": "Place the M24 nut in its matching hex pocket.",
+          "release_score": 0.0,
+          "release_success": false,
+          "release_prediction": [
+            {
+              "kind": "nut",
+              "seat": "hex_m24",
+              "source_xy": [
+                0.59104,
+                -0.45448
+              ],
+              "target_xy": [
+                0.49757,
+                -0.11266
+              ],
+              "pose": "on_edge",
+              "size": 24,
+              "nearest": "m24",
+              "source_error_mm": 4.16,
+              "seat_error_mm": 1.17
+            }
+          ],
+          "release_reason": null,
+          "release_bilateral_samples": 0,
+          "release_lift_mm": 0.0,
+          "release_stop": null,
+          "release_clamps": {
+            "joint_target": 0,
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "release_applied_sha256": "6472ea4584072644578e7b543bf778cd919e9bb2d9ac9edea2d3c9711e6ab609",
+          "teacher_status": "correct",
+          "teacher_prediction": {
+            "kind": "nut",
+            "seat": "hex_m24",
+            "source_xy": [
+              0.59098,
+              -0.45388
+            ],
+            "target_xy": [
+              0.49757,
+              -0.11266
+            ],
+            "pose": "lying",
+            "size": 24
+          },
+          "teacher_score": 89.56796006528236,
+          "teacher_admitted": true,
+          "teacher_windows": 30
+        },
+        {
+          "seed": 11963905,
+          "size": 36,
+          "m24_asset": "nut_deep_chamfer",
+          "reset": "15c14855b3569ad8ac9ba8d0880758ef49257143c3198ecb21776f74b0d30671",
+          "images": "95788caa93d676449e0a604aef9efaee8cab4789fe4daedc721fd6dfc0aa5b53",
+          "instruction": "Place the M36 nut in its matching hex pocket.",
+          "release_score": 0.0,
+          "release_success": false,
+          "release_prediction": [],
+          "release_reason": "nut size or position unresolved",
+          "release_bilateral_samples": 0,
+          "release_lift_mm": 0.0,
+          "release_stop": null,
+          "release_clamps": {
+            "joint_target": 0,
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "release_applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+          "teacher_status": "wrong source",
+          "teacher_prediction": {
+            "kind": "nut",
+            "seat": "hex_m36",
+            "source_xy": [
+              0.60566,
+              -0.44577
+            ],
+            "target_xy": [
+              0.57293,
+              -0.09457
+            ],
+            "pose": "on_edge",
+            "size": 36
+          },
+          "teacher_score": 0.0,
+          "teacher_admitted": false,
+          "teacher_windows": 0
+        },
+        {
+          "seed": 11963906,
+          "size": 24,
+          "m24_asset": "nut_shallow_chamfer",
+          "reset": "a9c459086230c39304ac23204a5739577b54a8e24b7c9c718ca3a955a771795f",
+          "images": "7123ae6fa02645a3350c29efbb2bbfbff6d4bca0d52c63e81e181efa9863a2fa",
+          "instruction": "Put the M24 nut in its matching hex pocket.",
+          "release_score": 0.0,
+          "release_success": false,
+          "release_prediction": [],
+          "release_reason": "nut size or position unresolved",
+          "release_bilateral_samples": 0,
+          "release_lift_mm": 0.0,
+          "release_stop": null,
+          "release_clamps": {
+            "joint_target": 0,
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "release_applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+          "teacher_status": "no unique plan",
+          "teacher_prediction": null,
+          "teacher_score": 0.0,
+          "teacher_admitted": false,
+          "teacher_windows": 0
+        },
+        {
+          "seed": 11963906,
+          "size": 36,
+          "m24_asset": "nut_shallow_chamfer",
+          "reset": "a9c459086230c39304ac23204a5739577b54a8e24b7c9c718ca3a955a771795f",
+          "images": "7d31458c7692b23c07ae96b1cf73854c6781ffe7138f186cd268539e2b5aad68",
+          "instruction": "Put the M36 nut in its matching hex pocket.",
+          "release_score": 3.969692395281673,
+          "release_success": false,
+          "release_prediction": [
+            {
+              "kind": "nut",
+              "seat": "hex_m36",
+              "source_xy": [
+                0.62857,
+                -0.45909
+              ],
+              "target_xy": [
+                0.54424,
+                -0.05646
+              ],
+              "pose": "lying",
+              "size": 36,
+              "nearest": "m36",
+              "source_error_mm": 13.08,
+              "seat_error_mm": 1.06
+            }
+          ],
+          "release_reason": null,
+          "release_bilateral_samples": 133,
+          "release_lift_mm": 187.49,
+          "release_stop": null,
+          "release_clamps": {
+            "joint_target": 0,
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "release_applied_sha256": "1ffa6971fb9c968511e34b71681da930040e4c0f11ca6573ffc150db63f5c1f8",
+          "teacher_status": "correct",
+          "teacher_prediction": {
+            "kind": "nut",
+            "seat": "hex_m36",
+            "source_xy": [
+              0.617,
+              -0.4636
+            ],
+            "target_xy": [
+              0.54424,
+              -0.05646
+            ],
+            "pose": "lying",
+            "size": 36
+          },
+          "teacher_score": 0.0,
+          "teacher_admitted": false,
+          "teacher_windows": 0
+        },
+        {
+          "seed": 11963907,
+          "size": 24,
+          "m24_asset": "nut_deep_chamfer",
+          "reset": "3184febd996d2f44f898c1f0fd5b79ffff59d9881e2bc08d0bd6741ce40da1c7",
+          "images": "4f8e636e0534d77d81f34466bb831550f5c335b4d895af8e61637ea3731efdd3",
+          "instruction": "Insert the M24 nut in its matching hex pocket.",
+          "release_score": 0.0,
+          "release_success": false,
+          "release_prediction": [],
+          "release_reason": "goal pocket unconfirmed",
+          "release_bilateral_samples": 0,
+          "release_lift_mm": 0.0,
+          "release_stop": null,
+          "release_clamps": {
+            "joint_target": 0,
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "release_applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+          "teacher_status": "no unique plan",
+          "teacher_prediction": null,
+          "teacher_score": 0.0,
+          "teacher_admitted": false,
+          "teacher_windows": 0
+        },
+        {
+          "seed": 11963907,
+          "size": 36,
+          "m24_asset": "nut_deep_chamfer",
+          "reset": "3184febd996d2f44f898c1f0fd5b79ffff59d9881e2bc08d0bd6741ce40da1c7",
+          "images": "4fa8e12f1fa03c0e7df3b0a73c1e7e82003d802875ea5395a01fd5131dfa93b3",
+          "instruction": "Insert the M36 nut in its matching hex pocket.",
+          "release_score": 98.21928094887363,
+          "release_success": true,
+          "release_prediction": [
+            {
+              "kind": "nut",
+              "seat": "hex_m36",
+              "source_xy": [
+                0.63232,
+                -0.44354
+              ],
+              "target_xy": [
+                0.56385,
+                -0.06896
+              ],
+              "pose": "lying",
+              "size": 36,
+              "nearest": "m36",
+              "source_error_mm": 10.71,
+              "seat_error_mm": 1.34
+            }
+          ],
+          "release_reason": null,
+          "release_bilateral_samples": 132,
+          "release_lift_mm": 187.72,
+          "release_stop": null,
+          "release_clamps": {
+            "joint_target": 0,
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "release_applied_sha256": "ae8962ee3d6eef07e3895958a9314a1dd93370dea23278617c64838798e0468e",
+          "teacher_status": "correct",
+          "teacher_prediction": {
+            "kind": "nut",
+            "seat": "hex_m36",
+            "source_xy": [
+              0.62104,
+              -0.44779
+            ],
+            "target_xy": [
+              0.56385,
+              -0.06896
+            ],
+            "pose": "lying",
+            "size": 36
+          },
+          "teacher_score": 81.34323956643162,
+          "teacher_admitted": true,
+          "teacher_windows": 29
+        }
+      ]
+    }
+  },
+  "train_windows": {
+    "sources": [
+      {
+        "manifest": "windows/manifest.json",
+        "sha256": "6583fc099366349be4df3e6fa36414e7a5786432a26d7fad37c521c0587ba0ba",
+        "windows": 379
+      },
+      {
+        "manifest": "chamfers/windows/manifest.json",
+        "sha256": "a3ec676e18596449df4bea59ab618a8acd9240fe51c67bd185839fba15df1106",
+        "windows": 176
+      }
+    ],
+    "counts": {
+      "windows": 555,
+      "goal_triplets": 555,
+      "goal_identical_to_current_all_views": 0,
+      "duplicate_roles_within_current_triplet": 0,
+      "duplicate_roles_within_goal_triplet": 0
+    },
+    "by_split": {
+      "train": 555
+    },
+    "by_variant": {
+      "m24": 232,
+      "m36": 323
+    },
+    "split_overlap": {
+      "parent": {
+        "groups": 13,
+        "cross_split": 0,
+        "examples": {}
+      },
+      "scene_group": {
+        "groups": 13,
+        "cross_split": 0,
+        "examples": {}
+      },
+      "current_rgb_and_state": {
+        "groups": 549,
+        "cross_split": 0,
+        "examples": {}
+      }
+    },
+    "unique_current_inputs": 549,
+    "repeated_current_input_groups": 6,
+    "different_condition_groups": 6,
+    "different_condition_and_action_groups": 6,
+    "same_condition_different_action_groups": 0,
+    "condition_pairs": {
+      "instruction_only": {
+        "pairs": 0,
+        "distinct_action": 0
+      },
+      "goal_only": {
+        "pairs": 0,
+        "distinct_action": 0
+      },
+      "both": {
+        "pairs": 6,
+        "distinct_action": 6
+      }
+    },
+    "pair_counts": {
+      "different_condition": 6,
+      "different_condition_and_action": 6,
+      "same_condition_different_action": 0
+    },
+    "action_thresholds": {
+      "max_one_joint_step_rad": 0.005,
+      "max_abs_gripper_change": 0.1
+    }
+  },
+  "archived_nontraining_inputs": {
+    "flux-lead-data/windows-v1/manifest.json": {
+      "sha256": "5c584775b3f86fa89c08b573f720ffadbe9c2823fedae1fc0cfc086f7fb3087a",
+      "nontraining_inputs": 70,
+      "overlap": 0
+    },
+    "flux-lead-data/pilot100/windows-v2/manifest.json": {
+      "sha256": "f895910e0de4ddba823f44e386f54636f150f8990271e810f84712f3b2a8a197",
+      "nontraining_inputs": 965,
+      "overlap": 0
+    },
+    "flux-lead-data/size-pilot/windows/manifest.json": {
+      "sha256": "c1c5920e2b233f63de5622cda8dd34fa470c317a00a6eae6906940267e4b6d80",
+      "nontraining_inputs": 0,
+      "overlap": 0
+    }
+  },
+  "crossover": {
+    "panel_sha256": "911cd622876f05ee4c6a343319dbe525f896aae71ba25cb40202ba2b8aefd410",
+    "pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+    "teacher": "70884103f7517f3aaa7dffef7d4887ca408d4c04",
+    "geometry": [
+      "nut_m24",
+      "nut_shallow_chamfer",
+      "nut_deep_chamfer"
+    ],
+    "design": "M24 request only, same eight training seeds, room and spawn draws",
+    "accepted_action_windows": 0,
+    "rows": [
+      {
+        "seed": 11963900,
+        "room": "office",
+        "part": "nut_m24",
+        "reset": "57e5ed81d9b8c71cf05413f5b31d4befa23707dd01880b4a79e07ee11abef6d4",
+        "images": "ce96e9b931db3e2a6d95652891c1a0bd6917696e9a27bb09c37294fc5f0cb54f",
+        "source_start": {
+          "xyz": [
+            0.7580843139080502,
+            -0.29394438144029844,
+            0.010688828037630622
+          ],
+          "yaw_deg": 22.883424807923372
+        },
+        "source_selected": [
+          {
+            "kind": "nut",
+            "seat": "hex_m24",
+            "source_xy": [
+              0.76151,
+              -0.29639
+            ],
+            "target_xy": [
+              0.49077,
+              -0.01634
+            ],
+            "pose": "lying",
+            "size": 24,
+            "nearest": "m24",
+            "source_error_mm": 4.21,
+            "seat_error_mm": 1.96
+          }
+        ],
+        "score": 96.50034717343787,
+        "success": true,
+        "applied_sha256": "5c15bfc1a9bb2e45cd2053927567e132d45ee6455095728bdd12b900bf03d9ab",
+        "steps": 248,
+        "stop": null,
+        "decoys_clear": true,
+        "released": true,
+        "hold": 6,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "bilateral_samples": 138,
+        "max_bilateral_lift_mm": 186.25,
+        "reason": null
+      },
+      {
+        "seed": 11963900,
+        "room": "office",
+        "part": "nut_shallow_chamfer",
+        "reset": "661b11a555b99f49c509ac11514982ef79a9ffecf7c2f57a3cf9e4638dc690d5",
+        "images": "7c5336440facbd8cd7deb4213bc725295fa81cfcee6cee6c93ab4a59f24476bb",
+        "source_start": {
+          "xyz": [
+            0.7579834248052107,
+            -0.2940575774330824,
+            0.009387513704482058
+          ],
+          "yaw_deg": 22.88335224253582
+        },
+        "source_selected": [],
+        "score": 0.0,
+        "success": false,
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "steps": 1200,
+        "stop": null,
+        "decoys_clear": true,
+        "released": true,
+        "hold": 0,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "bilateral_samples": 0,
+        "max_bilateral_lift_mm": 0.0,
+        "reason": "goal pocket unconfirmed"
+      },
+      {
+        "seed": 11963900,
+        "room": "office",
+        "part": "nut_deep_chamfer",
+        "reset": "64517849ea720ec3b578d5373733d5ab135c041d01a38119e9eccceb3281ef92",
+        "images": "3f587dfb5adb7a3db40e30e7a72ec0977df8c0b1193accf6a92666733681d99f",
+        "source_start": {
+          "xyz": [
+            0.7580803713192066,
+            -0.29393980402972003,
+            0.010434645106525805
+          ],
+          "yaw_deg": 22.88342946701557
+        },
+        "source_selected": [
+          {
+            "kind": "nut",
+            "seat": "hex_m24",
+            "source_xy": [
+              0.76149,
+              -0.2964
+            ],
+            "target_xy": [
+              0.49077,
+              -0.01634
+            ],
+            "pose": "lying",
+            "size": 24,
+            "nearest": "m24",
+            "source_error_mm": 4.2,
+            "seat_error_mm": 1.96
+          }
+        ],
+        "score": 93.9288755407608,
+        "success": true,
+        "applied_sha256": "04a551a387f67a74760973c350c36fb927c07dd2572a06ac7ae478f93360e3ac",
+        "steps": 248,
+        "stop": null,
+        "decoys_clear": true,
+        "released": true,
+        "hold": 6,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "bilateral_samples": 138,
+        "max_bilateral_lift_mm": 186.13,
+        "reason": null
+      },
+      {
+        "seed": 11963901,
+        "room": "real_cell",
+        "part": "nut_m24",
+        "reset": "91a0250bdd9d896cf6950644c87f94029680440532cc2a7bc7d14a6dc5dc56ae",
+        "images": "05fbb608e9be392e5aad261156520259a4f1b6cf6a38e7ab66e9bbd9117d5d2b",
+        "source_start": {
+          "xyz": [
+            0.6392516981482637,
+            -0.44853366330077543,
+            0.010688828037630622
+          ],
+          "yaw_deg": -15.698605895421714
+        },
+        "source_selected": [
+          {
+            "kind": "nut",
+            "seat": "hex_m24",
+            "source_xy": [
+              0.64468,
+              -0.45164
+            ],
+            "target_xy": [
+              0.51301,
+              -0.09359
+            ],
+            "pose": "on_edge",
+            "size": 24,
+            "nearest": "m24",
+            "source_error_mm": 6.25,
+            "seat_error_mm": 1.11
+          }
+        ],
+        "score": 94.59081995679543,
+        "success": true,
+        "applied_sha256": "ff6fae38c91b351ced35f075dc5a5188b381ba26853ebb734f586fd7d905eddc",
+        "steps": 256,
+        "stop": null,
+        "decoys_clear": true,
+        "released": true,
+        "hold": 6,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "bilateral_samples": 129,
+        "max_bilateral_lift_mm": 188.82,
+        "reason": null
+      },
+      {
+        "seed": 11963901,
+        "room": "real_cell",
+        "part": "nut_shallow_chamfer",
+        "reset": "f2a89ab25449db6d05ad9c82f7ff985fcc5d2b7adc6182f42ae6bf6e989a4da7",
+        "images": "3d17fc7670eaa8a1fff540f8d8a81ae8c1c62e58cb4183a73ad89e6274a3ca5a",
+        "source_start": {
+          "xyz": [
+            0.6391022385903752,
+            -0.44855923250901025,
+            0.009387513704482035
+          ],
+          "yaw_deg": -15.698678460809113
+        },
+        "source_selected": [],
+        "score": 0.0,
+        "success": false,
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "steps": 1200,
+        "stop": null,
+        "decoys_clear": true,
+        "released": true,
+        "hold": 0,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "bilateral_samples": 0,
+        "max_bilateral_lift_mm": 0.0,
+        "reason": "goal pocket unconfirmed"
+      },
+      {
+        "seed": 11963901,
+        "room": "real_cell",
+        "part": "nut_deep_chamfer",
+        "reset": "8fa58fdb4644925b4c533a084c7a8bc4ed291497defa766b1c7ad06044deac4c",
+        "images": "fe342023d1300b6f33a1a16dfd0a2bdfdb4c6436fe3b7be7609d883ce88156ea",
+        "source_start": {
+          "xyz": [
+            0.6392514707940877,
+            -0.4485276263309665,
+            0.010434645106525807
+          ],
+          "yaw_deg": -15.69860123632954
+        },
+        "source_selected": [
+          {
+            "kind": "nut",
+            "seat": "hex_m24",
+            "source_xy": [
+              0.63808,
+              -0.45507
+            ],
+            "target_xy": [
+              0.51301,
+              -0.09359
+            ],
+            "pose": "lying",
+            "size": 24,
+            "nearest": "m24",
+            "source_error_mm": 6.65,
+            "seat_error_mm": 1.11
+          }
+        ],
+        "score": 80.9446484757172,
+        "success": true,
+        "applied_sha256": "948e2688df25c654db9852073d72b04a724ed3534562e5b069568161f9d0095d",
+        "steps": 248,
+        "stop": null,
+        "decoys_clear": true,
+        "released": true,
+        "hold": 6,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "bilateral_samples": 129,
+        "max_bilateral_lift_mm": 185.29,
+        "reason": null
+      },
+      {
+        "seed": 11963902,
+        "room": "workshop",
+        "part": "nut_m24",
+        "reset": "3f3419ee590c37558d23c3a2d943d8114895c1585bf82a410d76396ea6d28a7f",
+        "images": "8cf26f7b3e1fe8f65de6886c13503ede59dc2fb0467fdfdb9b3ae43e08815a79",
+        "source_start": {
+          "xyz": [
+            0.7400882585501888,
+            -0.3528400502478119,
+            0.010688828037630613
+          ],
+          "yaw_deg": -44.59940231093329
+        },
+        "source_selected": [
+          {
+            "kind": "nut",
+            "seat": "hex_m24",
+            "source_xy": [
+              0.74058,
+              -0.35755
+            ],
+            "target_xy": [
+              0.47834,
+              -0.042
+            ],
+            "pose": "lying",
+            "size": 24,
+            "nearest": "m24",
+            "source_error_mm": 4.74,
+            "seat_error_mm": 0.94
+          }
+        ],
+        "score": 97.80451458911203,
+        "success": true,
+        "applied_sha256": "e6aec0df0329bb8854c9fdb622079bbd4615426bdf9e1b3c6e60d40330ccc78e",
+        "steps": 247,
+        "stop": null,
+        "decoys_clear": true,
+        "released": true,
+        "hold": 6,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "bilateral_samples": 138,
+        "max_bilateral_lift_mm": 185.8,
+        "reason": null
+      },
+      {
+        "seed": 11963902,
+        "room": "workshop",
+        "part": "nut_shallow_chamfer",
+        "reset": "ab454d562e56d15e9844d22db27c19e515f83c9e895628f8ee2f422130984776",
+        "images": "a77ddc017840798e3667ea55e4c1d3156c1a3dfc30d4001492899316afb1e53f",
+        "source_start": {
+          "xyz": [
+            0.7399450555540221,
+            -0.35279020202073114,
+            0.009387513704482065
+          ],
+          "yaw_deg": -44.599474876320805
+        },
+        "source_selected": [],
+        "score": 0.0,
+        "success": false,
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "steps": 1200,
+        "stop": null,
+        "decoys_clear": true,
+        "released": true,
+        "hold": 0,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "bilateral_samples": 0,
+        "max_bilateral_lift_mm": 0.0,
+        "reason": "goal pocket unconfirmed"
+      },
+      {
+        "seed": 11963902,
+        "room": "workshop",
+        "part": "nut_deep_chamfer",
+        "reset": "a02c9e3b454bfffa6b849f539cee74d7bdf91f1f0d95f99567fc3b811c78464b",
+        "images": "04e1427b027f4de903cbb4e970ef8917dbf2feb36fe852e88d6dec45e8d6a003",
+        "source_start": {
+          "xyz": [
+            0.7400909771458202,
+            -0.35283465525641405,
+            0.010434645106525808
+          ],
+          "yaw_deg": -44.59939765184101
+        },
+        "source_selected": [
+          {
+            "kind": "nut",
+            "seat": "hex_m24",
+            "source_xy": [
+              0.74094,
+              -0.3568
+            ],
+            "target_xy": [
+              0.47834,
+              -0.042
+            ],
+            "pose": "lying",
+            "size": 24,
+            "nearest": "m24",
+            "source_error_mm": 4.06,
+            "seat_error_mm": 0.94
+          }
+        ],
+        "score": 89.4631407835264,
+        "success": true,
+        "applied_sha256": "bcf7d05f2074518d6d2507c735de86cb761eaee1f1a41e421b3773f73fd2a466",
+        "steps": 248,
+        "stop": null,
+        "decoys_clear": true,
+        "released": true,
+        "hold": 6,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "bilateral_samples": 138,
+        "max_bilateral_lift_mm": 185.76,
+        "reason": null
+      },
+      {
+        "seed": 11963903,
+        "room": "industrial_bay",
+        "part": "nut_m24",
+        "reset": "730c5751e54ce1ce38f3474441b731bf2f2737485ca3dab9f70ac459e1a44db2",
+        "images": "8f8b173ee6a9b8aaf5cbba4374dbaf5bffb11452cb60f3bde4aa864fdfa77f50",
+        "source_start": {
+          "xyz": [
+            0.5872232488856894,
+            -0.43433412460042214,
+            0.010688828037630627
+          ],
+          "yaw_deg": 59.147781911113476
+        },
+        "source_selected": [
+          {
+            "kind": "nut",
+            "seat": "hex_m24",
+            "source_xy": [
+              0.59267,
+              -0.43725
+            ],
+            "target_xy": [
+              0.4874,
+              -0.07811
+            ],
+            "pose": "lying",
+            "size": 24,
+            "nearest": "m24",
+            "source_error_mm": 6.18,
+            "seat_error_mm": 1.65
+          }
+        ],
+        "score": 0.0,
+        "success": false,
+        "applied_sha256": "79b894064e14c35cf3b9413e0f2fce43c40cdb221253daab79c92fbe4f442227",
+        "steps": 1200,
+        "stop": null,
+        "decoys_clear": true,
+        "released": true,
+        "hold": 0,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "bilateral_samples": 0,
+        "max_bilateral_lift_mm": 0.0,
+        "reason": null
+      },
+      {
+        "seed": 11963903,
+        "room": "industrial_bay",
+        "part": "nut_shallow_chamfer",
+        "reset": "5d7c968528122a47e8cead5978dcdaaf244ef6f3b6c2a0e1340a03e5a441e0da",
+        "images": "df6cd5b1a609e8f5606b6bb2c3279cd8ec1fe434f31c2579b43a79d5908620e4",
+        "source_start": {
+          "xyz": [
+            0.5872088591193207,
+            -0.4344850712084595,
+            0.009387513704482054
+          ],
+          "yaw_deg": 59.14770934572571
+        },
+        "source_selected": [
+          {
+            "kind": "nut",
+            "seat": "hex_m24",
+            "source_xy": [
+              0.60028,
+              -0.43412
+            ],
+            "target_xy": [
+              0.4874,
+              -0.07811
+            ],
+            "pose": "on_edge",
+            "size": 24,
+            "nearest": "m24",
+            "source_error_mm": 13.08,
+            "seat_error_mm": 1.65
+          }
+        ],
+        "score": 0.0,
+        "success": false,
+        "applied_sha256": "d0338fb0d0a1c8748bfdf22cc913fb513e49032aef0d04712c24362876d39e4d",
+        "steps": 1200,
+        "stop": null,
+        "decoys_clear": true,
+        "released": true,
+        "hold": 0,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "bilateral_samples": 0,
+        "max_bilateral_lift_mm": 0.0,
+        "reason": null
+      },
+      {
+        "seed": 11963903,
+        "room": "industrial_bay",
+        "part": "nut_deep_chamfer",
+        "reset": "4afc4144a2d19ad4bd97bd27269372a9fce7f718d6eaf779441bdd425e317ba5",
+        "images": "17c6fc815ae3c65f727d135cefda9fff2068de2e1ecf8073f8995eb31b9d4ace",
+        "source_start": {
+          "xyz": [
+            0.5872173623985134,
+            -0.4343327659381684,
+            0.010434645106525807
+          ],
+          "yaw_deg": 59.14778657020568
+        },
+        "source_selected": [
+          {
+            "kind": "nut",
+            "seat": "hex_m24",
+            "source_xy": [
+              0.60154,
+              -0.43406
+            ],
+            "target_xy": [
+              0.4874,
+              -0.07811
+            ],
+            "pose": "on_edge",
+            "size": 24,
+            "nearest": "m24",
+            "source_error_mm": 14.33,
+            "seat_error_mm": 1.65
+          }
+        ],
+        "score": 0.0,
+        "success": false,
+        "applied_sha256": "ddcb406a38ec18bf6320a2d4d6d6858f749c8029dea98930e3084c9fe70782f9",
+        "steps": 1200,
+        "stop": null,
+        "decoys_clear": true,
+        "released": true,
+        "hold": 0,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "bilateral_samples": 0,
+        "max_bilateral_lift_mm": 0.0,
+        "reason": null
+      },
+      {
+        "seed": 11963904,
+        "room": "real_cell",
+        "part": "nut_m24",
+        "reset": "492128a1885cf0807c55fccdcc3a5f8b4988f0167d212f266a7c14b38e0c98cb",
+        "images": "fb648970a5d9a9c9154e88ae4c5206ca846323265e193ec269defda57e92008b",
+        "source_start": {
+          "xyz": [
+            0.6043164041315837,
+            -0.4434315385764712,
+            0.010688828037630618
+          ],
+          "yaw_deg": 11.11856630576923
+        },
+        "source_selected": [
+          {
+            "kind": "nut",
+            "seat": "hex_m24",
+            "source_xy": [
+              0.61937,
+              -0.44477
+            ],
+            "target_xy": [
+              0.46874,
+              -0.03076
+            ],
+            "pose": "on_edge",
+            "size": 24,
+            "nearest": "m24",
+            "source_error_mm": 15.11,
+            "seat_error_mm": 0.79
+          }
+        ],
+        "score": 94.32736736353664,
+        "success": true,
+        "applied_sha256": "b250d0c8e7d19d26c001e1b437453e8ae573ab3cdab5085fea51b61e53ca0c8a",
+        "steps": 272,
+        "stop": null,
+        "decoys_clear": true,
+        "released": true,
+        "hold": 6,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "bilateral_samples": 145,
+        "max_bilateral_lift_mm": 187.54,
+        "reason": null
+      },
+      {
+        "seed": 11963904,
+        "room": "real_cell",
+        "part": "nut_shallow_chamfer",
+        "reset": "0f976a1607be2d850cc857897ba610012fa7756f1bc94e9551c3745d94fb6553",
+        "images": "47269d771f78c6e7731599aa5dcf9b8716d26c145a8ae1fa5f2da6d49e36bb28",
+        "source_start": {
+          "xyz": [
+            0.6041945542741505,
+            -0.4435217857708744,
+            0.009387513704482053
+          ],
+          "yaw_deg": 11.118493740381538
+        },
+        "source_selected": [],
+        "score": 0.0,
+        "success": false,
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "steps": 1200,
+        "stop": null,
+        "decoys_clear": true,
+        "released": true,
+        "hold": 0,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "bilateral_samples": 0,
+        "max_bilateral_lift_mm": 0.0,
+        "reason": "goal pocket unconfirmed"
+      },
+      {
+        "seed": 11963904,
+        "room": "real_cell",
+        "part": "nut_deep_chamfer",
+        "reset": "ee781c343eb3c1b3723ac590c5baa0369c926cb4a64f36730b1cf8d92686d7b7",
+        "images": "f419252669e18ce9106207d726fb97f80a0bc80c225c3a8893d7efe3de106355",
+        "source_start": {
+          "xyz": [
+            0.6043134776802247,
+            -0.44342625344857906,
+            0.010434645106525824
+          ],
+          "yaw_deg": 11.118570964861444
+        },
+        "source_selected": [],
+        "score": 0.0,
+        "success": false,
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "steps": 1200,
+        "stop": null,
+        "decoys_clear": true,
+        "released": true,
+        "hold": 0,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "bilateral_samples": 0,
+        "max_bilateral_lift_mm": 0.0,
+        "reason": "goal pocket unconfirmed"
+      },
+      {
+        "seed": 11963905,
+        "room": "workshop",
+        "part": "nut_m24",
+        "reset": "2d165d9fdea3ff6e23a03cc0f47e5397ae6a87cfb49d85e69348badb7cec64b0",
+        "images": "7b6160270908d645029fb2eac94ba39614fd3941e99dae3a48dd77e93a46b8cb",
+        "source_start": {
+          "xyz": [
+            0.5925054005714748,
+            -0.4505936931083039,
+            0.010688828037630625
+          ],
+          "yaw_deg": 16.166398946922452
+        },
+        "source_selected": [
+          {
+            "kind": "nut",
+            "seat": "hex_m24",
+            "source_xy": [
+              0.59053,
+              -0.45475
+            ],
+            "target_xy": [
+              0.49757,
+              -0.11266
+            ],
+            "pose": "lying",
+            "size": 24,
+            "nearest": "m24",
+            "source_error_mm": 4.6,
+            "seat_error_mm": 1.17
+          }
+        ],
+        "score": 90.01233095376895,
+        "success": true,
+        "applied_sha256": "0076b9d76209e6e11d30c664ed94e49f9d321a81622a06c71b6d1ad16c394355",
+        "steps": 240,
+        "stop": null,
+        "decoys_clear": true,
+        "released": true,
+        "hold": 6,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "bilateral_samples": 129,
+        "max_bilateral_lift_mm": 186.71,
+        "reason": null
+      },
+      {
+        "seed": 11963905,
+        "room": "workshop",
+        "part": "nut_shallow_chamfer",
+        "reset": "8acc40a8a10e679cefc9df3632ffeefdb415e16f326fc0fde77633c7d9d1c452",
+        "images": "0bf114592f07e0a3a16e76575239378823f2f6d0b99afd6b22848f68cbf02127",
+        "source_start": {
+          "xyz": [
+            0.5923919639112507,
+            -0.45069431153589645,
+            0.00938751370448206
+          ],
+          "yaw_deg": 16.16632638153487
+        },
+        "source_selected": [
+          {
+            "kind": "nut",
+            "seat": "hex_m24",
+            "source_xy": [
+              0.59221,
+              -0.45384
+            ],
+            "target_xy": [
+              0.49757,
+              -0.11266
+            ],
+            "pose": "lying",
+            "size": 24,
+            "nearest": "m24",
+            "source_error_mm": 3.15,
+            "seat_error_mm": 1.17
+          }
+        ],
+        "score": 90.55149239746297,
+        "success": true,
+        "applied_sha256": "3c7db559153dac53d4903f410ac419547255c44f57ef161cf91aaef347facf04",
+        "steps": 240,
+        "stop": null,
+        "decoys_clear": true,
+        "released": true,
+        "hold": 6,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "bilateral_samples": 121,
+        "max_bilateral_lift_mm": 185.55,
+        "reason": null
+      },
+      {
+        "seed": 11963905,
+        "room": "workshop",
+        "part": "nut_deep_chamfer",
+        "reset": "15c14855b3569ad8ac9ba8d0880758ef49257143c3198ecb21776f74b0d30671",
+        "images": "8d2523464b7c28a0a976993942b61b0100363ab1e91c4d72de71dea466e7b07a",
+        "source_start": {
+          "xyz": [
+            0.5925020204455774,
+            -0.45058868596906987,
+            0.010434645106525803
+          ],
+          "yaw_deg": 16.166403606014676
+        },
+        "source_selected": [
+          {
+            "kind": "nut",
+            "seat": "hex_m24",
+            "source_xy": [
+              0.59098,
+              -0.45388
+            ],
+            "target_xy": [
+              0.49757,
+              -0.11266
+            ],
+            "pose": "lying",
+            "size": 24,
+            "nearest": "m24",
+            "source_error_mm": 3.63,
+            "seat_error_mm": 1.17
+          }
+        ],
+        "score": 89.56796006528236,
+        "success": true,
+        "applied_sha256": "171c86adfa3e26b5a6685565a4f6233951829e46104129441fdeb35a29e7df85",
+        "steps": 248,
+        "stop": null,
+        "decoys_clear": true,
+        "released": true,
+        "hold": 6,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "bilateral_samples": 129,
+        "max_bilateral_lift_mm": 185.9,
+        "reason": null
+      },
+      {
+        "seed": 11963906,
+        "room": "industrial_bay",
+        "part": "nut_m24",
+        "reset": "b5a63aae480abc868ad0fa23f6065e7d4f572064a331d736aa479fd61b547fa5",
+        "images": "698d89fe4ef27aac25e1f25b9dc90b8c27b167fdb596072aa5d5d1a4ab5ccbc6",
+        "source_start": {
+          "xyz": [
+            0.7066145889984857,
+            -0.3855069757430168,
+            0.01068882803763063
+          ],
+          "yaw_deg": 54.019942693039546
+        },
+        "source_selected": [],
+        "score": 0.0,
+        "success": false,
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "steps": 1200,
+        "stop": null,
+        "decoys_clear": true,
+        "released": true,
+        "hold": 0,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "bilateral_samples": 0,
+        "max_bilateral_lift_mm": 0.0,
+        "reason": "goal pocket unconfirmed"
+      },
+      {
+        "seed": 11963906,
+        "room": "industrial_bay",
+        "part": "nut_shallow_chamfer",
+        "reset": "a9c459086230c39304ac23204a5739577b54a8e24b7c9c718ca3a955a771795f",
+        "images": "7123ae6fa02645a3350c29efbb2bbfbff6d4bca0d52c63e81e181efa9863a2fa",
+        "source_start": {
+          "xyz": [
+            0.7065867654799969,
+            -0.3856560320936799,
+            0.009387513704482046
+          ],
+          "yaw_deg": 54.019870127652
+        },
+        "source_selected": [],
+        "score": 0.0,
+        "success": false,
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "steps": 1200,
+        "stop": null,
+        "decoys_clear": true,
+        "released": true,
+        "hold": 0,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "bilateral_samples": 0,
+        "max_bilateral_lift_mm": 0.0,
+        "reason": "goal pocket unconfirmed"
+      },
+      {
+        "seed": 11963906,
+        "room": "industrial_bay",
+        "part": "nut_deep_chamfer",
+        "reset": "5183417693bffc263b3f05b8642f79b08e47f5af0e876fa9cad042048e1bb23d",
+        "images": "66a0c49d53568634f6542434864a918eec50e12a350e59816da309426020d510",
+        "source_start": {
+          "xyz": [
+            0.7066088475053242,
+            -0.3855050963945466,
+            0.010434645106525803
+          ],
+          "yaw_deg": 54.01994735213184
+        },
+        "source_selected": [],
+        "score": 0.0,
+        "success": false,
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "steps": 1200,
+        "stop": null,
+        "decoys_clear": true,
+        "released": true,
+        "hold": 0,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "bilateral_samples": 0,
+        "max_bilateral_lift_mm": 0.0,
+        "reason": "goal pocket unconfirmed"
+      },
+      {
+        "seed": 11963907,
+        "room": "office",
+        "part": "nut_m24",
+        "reset": "b03c8732584ff66b4f7f18de064d8fe6c0d767c783ada11ebf00bc43ebca11fa",
+        "images": "661df2f3e55cc21ae4f9b748a6ddf3d63ea2de64ea02ee13c22d589475755c5b",
+        "source_start": {
+          "xyz": [
+            0.6874727109780564,
+            -0.37447723423128737,
+            0.010688828037630627
+          ],
+          "yaw_deg": 36.39785200288015
+        },
+        "source_selected": [
+          {
+            "kind": "nut",
+            "seat": "hex_m24",
+            "source_xy": [
+              0.69367,
+              -0.3764
+            ],
+            "target_xy": [
+              0.48869,
+              -0.05005
+            ],
+            "pose": "on_edge",
+            "size": 24,
+            "nearest": "m24",
+            "source_error_mm": 6.49,
+            "seat_error_mm": 1.57
+          }
+        ],
+        "score": 94.67370327680086,
+        "success": true,
+        "applied_sha256": "a2145db346aa3a46e6d6322d965dda430b42477acfcef156ae78aa1c743656f1",
+        "steps": 240,
+        "stop": null,
+        "decoys_clear": true,
+        "released": true,
+        "hold": 6,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "bilateral_samples": 130,
+        "max_bilateral_lift_mm": 189.45,
+        "reason": null
+      },
+      {
+        "seed": 11963907,
+        "room": "office",
+        "part": "nut_shallow_chamfer",
+        "reset": "ec10cfdfed44e60f26aec10439dcdb34014ea98072eeb437d77b059a66fda4c7",
+        "images": "6ae88305b88b5fd84bff0425c07a4bbaffc2b42ac5efd829b8b40b33d7ac52be",
+        "source_start": {
+          "xyz": [
+            0.6874010681770633,
+            -0.3746108727471423,
+            0.009387513704482051
+          ],
+          "yaw_deg": 36.397779437492574
+        },
+        "source_selected": [],
+        "score": 0.0,
+        "success": false,
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "steps": 1200,
+        "stop": null,
+        "decoys_clear": true,
+        "released": true,
+        "hold": 0,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "bilateral_samples": 0,
+        "max_bilateral_lift_mm": 0.0,
+        "reason": "goal pocket unconfirmed"
+      },
+      {
+        "seed": 11963907,
+        "room": "office",
+        "part": "nut_deep_chamfer",
+        "reset": "3184febd996d2f44f898c1f0fd5b79ffff59d9881e2bc08d0bd6741ce40da1c7",
+        "images": "4f8e636e0534d77d81f34466bb831550f5c335b4d895af8e61637ea3731efdd3",
+        "source_start": {
+          "xyz": [
+            0.6874678078591321,
+            -0.3744737049085182,
+            0.010434645106525814
+          ],
+          "yaw_deg": 36.39785666197233
+        },
+        "source_selected": [],
+        "score": 0.0,
+        "success": false,
+        "applied_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "steps": 1200,
+        "stop": null,
+        "decoys_clear": true,
+        "released": true,
+        "hold": 0,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "bilateral_samples": 0,
+        "max_bilateral_lift_mm": 0.0,
+        "reason": "goal pocket unconfirmed"
+      }
+    ],
+    "by_geometry": {
+      "nut_m24": {
+        "trials": 8,
+        "success": 6,
+        "scored_seeds": [
+          11963900,
+          11963901,
+          11963902,
+          11963904,
+          11963905,
+          11963907
+        ],
+        "abstentions": {
+          "goal pocket unconfirmed": 1
+        }
+      },
+      "nut_shallow_chamfer": {
+        "trials": 8,
+        "success": 1,
+        "scored_seeds": [
+          11963905
+        ],
+        "abstentions": {
+          "goal pocket unconfirmed": 6
+        }
+      },
+      "nut_deep_chamfer": {
+        "trials": 8,
+        "success": 4,
+        "scored_seeds": [
+          11963900,
+          11963901,
+          11963902,
+          11963905
+        ],
+        "abstentions": {
+          "goal pocket unconfirmed": 3
+        }
+      }
+    }
+  }
+}

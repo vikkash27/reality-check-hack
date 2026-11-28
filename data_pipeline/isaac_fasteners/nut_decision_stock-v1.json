@@ -1,0 +1,1207 @@
+{
+  "split": "train",
+  "panel_sha256": "86061c1753be0e7319d42b864ca06a31c42a234c4699fd661c156620e839e485",
+  "manifest": "windows/manifest.json",
+  "manifest_sha256": "6583fc099366349be4df3e6fa36414e7a5786432a26d7fad37c521c0587ba0ba",
+  "source": "70884103f7517f3aaa7dffef7d4887ca408d4c04",
+  "participant": "5ee65e40d5bf6f3ab16800a587aed3b52e8e7fed",
+  "calibration": "a52fd0e9b106abe1fd365b623806644de684725c87555915fe491c435ce78060",
+  "pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+  "runtime": {
+    "bundle_published_from": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+    "engine_image_id": "sha256:099424b5ca365e5f197f37301ebe0935b0f8a232a02c7ec01eb13351a9b43d17",
+    "engine_uv_lock_sha256": "127c8fa9b70ff84d1aff4c0008c981c83edce80c09a38ee6774e608cbea01e2a",
+    "mujoco": "4.0.1",
+    "numpy": "2.4.6",
+    "python": "3.12.13",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "mujoco_gl": "cgl"
+  },
+  "excluded_seed_count": 807,
+  "excluded_reset_count": 440,
+  "seed_overlap": 0,
+  "reset_overlap": 0,
+  "bilateral_gate": "both target pad normals >0.0001 N at every 20 Hz lift and transfer sample, with every transfer sample >=35 mm above settled height",
+  "by_size": {
+    "m24": {
+      "attempts": 8,
+      "placements": 6,
+      "admissions": 6,
+      "windows": 172,
+      "retained_transfers": 6,
+      "scores": [
+        84.33945060481311,
+        0.0,
+        90.8139361771897,
+        97.663580672421,
+        0.0,
+        94.66978009060966,
+        96.22018510766353,
+        89.86888155993297
+      ],
+      "failures": {
+        "goal pocket unconfirmed": 1,
+        "correct source, no pad contact": 1
+      }
+    },
+    "m36": {
+      "attempts": 8,
+      "placements": 7,
+      "admissions": 7,
+      "windows": 207,
+      "retained_transfers": 7,
+      "scores": [
+        81.62938378877257,
+        88.15631412563633,
+        86.72690623093574,
+        0.0,
+        90.98721653795694,
+        92.89302234141493,
+        82.82631229715321,
+        85.87151620475234
+      ],
+      "failures": {
+        "correct source, no pad contact": 1
+      }
+    }
+  },
+  "replayed_steps": 6757,
+  "rows": [
+    {
+      "seed": 11963824,
+      "size": 24,
+      "room": "real_cell",
+      "reset": "f542d732002ec0fe3419fc032cd6f30b93f54bb57fc54e10d9e8df77f4a3772e",
+      "score": 84.33945060481311,
+      "success": true,
+      "admitted": true,
+      "windows": 30,
+      "failure": null,
+      "final_stage": "nut_to_hex_m24/release",
+      "selection": "correct",
+      "released": true,
+      "hold": 6,
+      "decoys_clear": true,
+      "stop": null,
+      "replayed_steps": 248,
+      "trajectory_sha256": "3b46044d5dab0741ccb0890a7cba458739854a2443288ac88f0328d2c2fac2cb",
+      "pad": {
+        "geometry": {
+          "start_xyz_m": [
+            0.749388430984736,
+            -0.35871715280139754,
+            0.01068882803763063
+          ],
+          "axis_z": 0.9999999999937081,
+          "yaw_deg": 54.699750714381715,
+          "seat_xy_m": [
+            0.5355881573304782,
+            -0.12660397251752714
+          ],
+          "seat_yaw_deg": 14.718599846947662,
+          "across_flats_mm": 36.00000000000001,
+          "pocket_flats_mm": 41.0,
+          "thickness_mm": 21.5,
+          "mass_g": 10.637324445407968
+        },
+        "source": "pad_trace.npz",
+        "trace_sha256": "9c3163ac827eac07159192774d82019ef25ca700b5419c5ed2303b1eae3cd1f9",
+        "pad_order": [
+          "gripper/left_pad1",
+          "gripper/right_pad1"
+        ],
+        "positive_normal_threshold_N": 0.0001,
+        "bilateral_samples": 122,
+        "left_only_samples": 0,
+        "right_only_samples": 1,
+        "peak_pad_normal_N": [
+          44.650633662802434,
+          44.65376221898745
+        ],
+        "max_bilateral_lift_mm": 186.718595124021,
+        "min_transfer_lift_mm": 157.34490924009484,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "safety_peaks": {
+          "tcp_force_n": 45.27801939591667,
+          "momentum_kg_m_s": 3.948073052609479,
+          "power_w": 17.68952000501983
+        },
+        "all_lift_and_transfer_steps_retained": true,
+        "lift_steps": 32,
+        "lift_bilateral_steps": 32,
+        "transfer_steps": 40,
+        "transfer_bilateral_steps": 40
+      }
+    },
+    {
+      "seed": 11963824,
+      "size": 36,
+      "room": "real_cell",
+      "reset": "f542d732002ec0fe3419fc032cd6f30b93f54bb57fc54e10d9e8df77f4a3772e",
+      "score": 81.62938378877257,
+      "success": true,
+      "admitted": true,
+      "windows": 30,
+      "failure": null,
+      "final_stage": "nut_to_hex_m36/release",
+      "selection": "correct",
+      "released": true,
+      "hold": 6,
+      "decoys_clear": true,
+      "stop": null,
+      "replayed_steps": 248,
+      "trajectory_sha256": "861e1c3ac9c8fb13d41dffd3dd9241d4ab2ef2da2a792e95fad9b4d84d340c7a",
+      "pad": {
+        "geometry": {
+          "start_xyz_m": [
+            0.6468157065457272,
+            -0.46230319892253774,
+            0.015438092039570443
+          ],
+          "axis_z": 0.9999999565050178,
+          "yaw_deg": 10.91686944327649,
+          "seat_xy_m": [
+            0.6105450199971785,
+            -0.10691339763598971
+          ],
+          "seat_yaw_deg": 14.718599846947662,
+          "across_flats_mm": 55.0,
+          "pocket_flats_mm": 60.0,
+          "thickness_mm": 31.0,
+          "mass_g": 36.17103699684588
+        },
+        "source": "pad_trace.npz",
+        "trace_sha256": "32be49cc2572ac7a2548698d0639dfb3499ed07858d7e73c66b86c53f8d45ca1",
+        "pad_order": [
+          "gripper/left_pad1",
+          "gripper/right_pad1"
+        ],
+        "positive_normal_threshold_N": 0.0001,
+        "bilateral_samples": 124,
+        "left_only_samples": 1,
+        "right_only_samples": 0,
+        "peak_pad_normal_N": [
+          46.05116404992861,
+          46.08392914212419
+        ],
+        "max_bilateral_lift_mm": 187.9927799652225,
+        "min_transfer_lift_mm": 158.61443034933853,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "safety_peaks": {
+          "tcp_force_n": 33.53977624521132,
+          "momentum_kg_m_s": 3.825473002186601,
+          "power_w": 20.515337140884196
+        },
+        "all_lift_and_transfer_steps_retained": true,
+        "lift_steps": 32,
+        "lift_bilateral_steps": 32,
+        "transfer_steps": 40,
+        "transfer_bilateral_steps": 40
+      }
+    },
+    {
+      "seed": 11963825,
+      "size": 24,
+      "room": "workshop",
+      "reset": "a2ebf344cb0d985f0b88946fe4b6a8dd75853566ff06e4a7e653dda83a3ab9ff",
+      "score": 0.0,
+      "success": false,
+      "admitted": false,
+      "windows": 0,
+      "failure": "goal pocket unconfirmed",
+      "final_stage": "hold",
+      "selection": "no unique plan",
+      "released": true,
+      "hold": 0,
+      "decoys_clear": true,
+      "stop": null,
+      "replayed_steps": 1200,
+      "trajectory_sha256": "8fd10d0e18bf41740a3b2260e0949c384fc56b00bc035c8b67a2ea1b918eb89d",
+      "pad": {
+        "geometry": {
+          "start_xyz_m": [
+            0.5469402294211829,
+            -0.40088034625009444,
+            0.010688828037630622
+          ],
+          "axis_z": 0.9999999999937071,
+          "yaw_deg": 21.269125173495457,
+          "seat_xy_m": [
+            0.5418870494398536,
+            -0.09419025806549108
+          ],
+          "seat_yaw_deg": 14.38106798050037,
+          "across_flats_mm": 36.00000000000001,
+          "pocket_flats_mm": 41.0,
+          "thickness_mm": 21.5,
+          "mass_g": 10.637324445407968
+        },
+        "source": "pad_trace.npz",
+        "trace_sha256": "5431f834491bc3fcebdf7f7702a6ca1dfaf74f6fa1e8c0303c2c02b16d024d10",
+        "pad_order": [
+          "gripper/left_pad1",
+          "gripper/right_pad1"
+        ],
+        "positive_normal_threshold_N": 0.0001,
+        "bilateral_samples": 0,
+        "left_only_samples": 0,
+        "right_only_samples": 0,
+        "peak_pad_normal_N": [
+          0.0,
+          0.0
+        ],
+        "max_bilateral_lift_mm": 0.0,
+        "min_transfer_lift_mm": null,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "safety_peaks": {
+          "tcp_force_n": 0.0,
+          "momentum_kg_m_s": 0.00034897191110780704,
+          "power_w": 7.114433170688747e-06
+        },
+        "all_lift_and_transfer_steps_retained": false,
+        "lift_steps": 0,
+        "lift_bilateral_steps": 0,
+        "transfer_steps": 0,
+        "transfer_bilateral_steps": 0
+      }
+    },
+    {
+      "seed": 11963825,
+      "size": 36,
+      "room": "workshop",
+      "reset": "a2ebf344cb0d985f0b88946fe4b6a8dd75853566ff06e4a7e653dda83a3ab9ff",
+      "score": 88.15631412563633,
+      "success": true,
+      "admitted": true,
+      "windows": 29,
+      "failure": null,
+      "final_stage": "nut_to_hex_m36/release",
+      "selection": "correct",
+      "released": true,
+      "hold": 6,
+      "decoys_clear": true,
+      "stop": null,
+      "replayed_steps": 240,
+      "trajectory_sha256": "76adcd29b2e5727ed82f57e74158f5de9458852944440d979c82faab44eaefd5",
+      "pad": {
+        "geometry": {
+          "start_xyz_m": [
+            0.6535532163498091,
+            -0.30131608729837334,
+            0.015438092039570432
+          ],
+          "axis_z": 0.9999999565050175,
+          "yaw_deg": -6.725994042816615,
+          "seat_xy_m": [
+            0.6169586087851386,
+            -0.0749415963596132
+          ],
+          "seat_yaw_deg": 14.38106798050037,
+          "across_flats_mm": 55.0,
+          "pocket_flats_mm": 60.0,
+          "thickness_mm": 31.0,
+          "mass_g": 36.17103699684588
+        },
+        "source": "pad_trace.npz",
+        "trace_sha256": "b8ac925943a4bb3a69f8b17d7a795cdd8be33accc621a02b66b4c109e3fbcb03",
+        "pad_order": [
+          "gripper/left_pad1",
+          "gripper/right_pad1"
+        ],
+        "positive_normal_threshold_N": 0.0001,
+        "bilateral_samples": 124,
+        "left_only_samples": 1,
+        "right_only_samples": 0,
+        "peak_pad_normal_N": [
+          46.10825936221549,
+          46.20607686448083
+        ],
+        "max_bilateral_lift_mm": 187.98081210248145,
+        "min_transfer_lift_mm": 158.2308906100154,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "safety_peaks": {
+          "tcp_force_n": 35.632925979808064,
+          "momentum_kg_m_s": 3.5313304538643933,
+          "power_w": 18.231587708623444
+        },
+        "all_lift_and_transfer_steps_retained": true,
+        "lift_steps": 32,
+        "lift_bilateral_steps": 32,
+        "transfer_steps": 40,
+        "transfer_bilateral_steps": 40
+      }
+    },
+    {
+      "seed": 11963826,
+      "size": 24,
+      "room": "industrial_bay",
+      "reset": "309ad8439c0a651e6c18d5ad2a7b17d3ff9b753f3ffd50ef3306163a417f3bb5",
+      "score": 90.8139361771897,
+      "success": true,
+      "admitted": true,
+      "windows": 29,
+      "failure": null,
+      "final_stage": "nut_to_hex_m24/release",
+      "selection": "correct",
+      "released": true,
+      "hold": 6,
+      "decoys_clear": true,
+      "stop": null,
+      "replayed_steps": 240,
+      "trajectory_sha256": "7e7da447db66577acbbc022106239f30ca855086aecbc939ba260259dbe70090",
+      "pad": {
+        "geometry": {
+          "start_xyz_m": [
+            0.7370247594688896,
+            -0.29470133696396045,
+            0.010688828037630623
+          ],
+          "axis_z": 0.9999999999937077,
+          "yaw_deg": 51.39769365817562,
+          "seat_xy_m": [
+            0.5380216572339718,
+            -0.07081083146101333
+          ],
+          "seat_yaw_deg": -0.8963180432782306,
+          "across_flats_mm": 36.00000000000001,
+          "pocket_flats_mm": 41.0,
+          "thickness_mm": 21.5,
+          "mass_g": 10.637324445407968
+        },
+        "source": "pad_trace.npz",
+        "trace_sha256": "4ddea5d7b64e13ed8c06cef89b0558c699ef6b49d2f47f45069ad2adc4d8660f",
+        "pad_order": [
+          "gripper/left_pad1",
+          "gripper/right_pad1"
+        ],
+        "positive_normal_threshold_N": 0.0001,
+        "bilateral_samples": 122,
+        "left_only_samples": 0,
+        "right_only_samples": 0,
+        "peak_pad_normal_N": [
+          44.65137228034842,
+          44.652867257681024
+        ],
+        "max_bilateral_lift_mm": 186.26542851553594,
+        "min_transfer_lift_mm": 156.69288800838427,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "safety_peaks": {
+          "tcp_force_n": 52.87729213275494,
+          "momentum_kg_m_s": 3.798528740411787,
+          "power_w": 14.453471601990628
+        },
+        "all_lift_and_transfer_steps_retained": true,
+        "lift_steps": 32,
+        "lift_bilateral_steps": 32,
+        "transfer_steps": 40,
+        "transfer_bilateral_steps": 40
+      }
+    },
+    {
+      "seed": 11963826,
+      "size": 36,
+      "room": "industrial_bay",
+      "reset": "309ad8439c0a651e6c18d5ad2a7b17d3ff9b753f3ffd50ef3306163a417f3bb5",
+      "score": 86.72690623093574,
+      "success": true,
+      "admitted": true,
+      "windows": 28,
+      "failure": null,
+      "final_stage": "nut_to_hex_m36/release",
+      "selection": "correct",
+      "released": true,
+      "hold": 6,
+      "decoys_clear": true,
+      "stop": null,
+      "replayed_steps": 232,
+      "trajectory_sha256": "fdc770b2a611edb42c46abb679bf94ce80d5f404ff8e9dd54bf715980ef18941",
+      "pad": {
+        "geometry": {
+          "start_xyz_m": [
+            0.6604641310357732,
+            -0.39453282774311144,
+            0.015438092039570427
+          ],
+          "axis_z": 0.999999956505017,
+          "yaw_deg": 44.61600600591033,
+          "seat_xy_m": [
+            0.6155121743188534,
+            -0.07202316883883216
+          ],
+          "seat_yaw_deg": -0.8963180432782306,
+          "across_flats_mm": 55.0,
+          "pocket_flats_mm": 60.0,
+          "thickness_mm": 31.0,
+          "mass_g": 36.17103699684588
+        },
+        "source": "pad_trace.npz",
+        "trace_sha256": "d3e97bb63a4b361d5eabbe2c0b077b271b769e156253d85e92b5f77c9ac30d8a",
+        "pad_order": [
+          "gripper/left_pad1",
+          "gripper/right_pad1"
+        ],
+        "positive_normal_threshold_N": 0.0001,
+        "bilateral_samples": 124,
+        "left_only_samples": 1,
+        "right_only_samples": 0,
+        "peak_pad_normal_N": [
+          46.05418112111433,
+          46.11426967729141
+        ],
+        "max_bilateral_lift_mm": 187.9074708242297,
+        "min_transfer_lift_mm": 158.41789789223017,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "safety_peaks": {
+          "tcp_force_n": 30.65478778858722,
+          "momentum_kg_m_s": 3.680812094327807,
+          "power_w": 22.500008090147503
+        },
+        "all_lift_and_transfer_steps_retained": true,
+        "lift_steps": 32,
+        "lift_bilateral_steps": 32,
+        "transfer_steps": 40,
+        "transfer_bilateral_steps": 40
+      }
+    },
+    {
+      "seed": 11963827,
+      "size": 24,
+      "room": "office",
+      "reset": "cf2fd8455fe552011835c387029420b84c7c51e73321c473031afe12e596c3fe",
+      "score": 97.663580672421,
+      "success": true,
+      "admitted": true,
+      "windows": 29,
+      "failure": null,
+      "final_stage": "nut_to_hex_m24/release",
+      "selection": "correct",
+      "released": true,
+      "hold": 6,
+      "decoys_clear": true,
+      "stop": null,
+      "replayed_steps": 240,
+      "trajectory_sha256": "6b136ab9af56682fd778f1f48fd13a3cde5b193bbd583e6f18dae23049f07d44",
+      "pad": {
+        "geometry": {
+          "start_xyz_m": [
+            0.6951728765876605,
+            -0.29991604037878516,
+            0.010688828037630627
+          ],
+          "axis_z": 0.9999999999937077,
+          "yaw_deg": -7.327346325708752,
+          "seat_xy_m": [
+            0.47652502882217185,
+            -0.0709850807709043
+          ],
+          "seat_yaw_deg": -14.088514215327232,
+          "across_flats_mm": 36.00000000000001,
+          "pocket_flats_mm": 41.0,
+          "thickness_mm": 21.5,
+          "mass_g": 10.637324445407968
+        },
+        "source": "pad_trace.npz",
+        "trace_sha256": "dbfaa97de18dbaeeef0072ef7503fe00d48cb3507d5ed60bfb80472d39f50596",
+        "pad_order": [
+          "gripper/left_pad1",
+          "gripper/right_pad1"
+        ],
+        "positive_normal_threshold_N": 0.0001,
+        "bilateral_samples": 121,
+        "left_only_samples": 0,
+        "right_only_samples": 1,
+        "peak_pad_normal_N": [
+          44.649195368636086,
+          44.65109638636351
+        ],
+        "max_bilateral_lift_mm": 185.53200748276163,
+        "min_transfer_lift_mm": 155.7937845280284,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "safety_peaks": {
+          "tcp_force_n": 63.487090522901575,
+          "momentum_kg_m_s": 3.680847069619614,
+          "power_w": 13.67421495865606
+        },
+        "all_lift_and_transfer_steps_retained": true,
+        "lift_steps": 32,
+        "lift_bilateral_steps": 32,
+        "transfer_steps": 40,
+        "transfer_bilateral_steps": 40
+      }
+    },
+    {
+      "seed": 11963827,
+      "size": 36,
+      "room": "office",
+      "reset": "cf2fd8455fe552011835c387029420b84c7c51e73321c473031afe12e596c3fe",
+      "score": 0.0,
+      "success": false,
+      "admitted": false,
+      "windows": 0,
+      "failure": "correct source, no pad contact",
+      "final_stage": "await_score",
+      "selection": "correct",
+      "released": true,
+      "hold": 0,
+      "decoys_clear": true,
+      "stop": null,
+      "replayed_steps": 1200,
+      "trajectory_sha256": "c5d9d12e66b12ff5fa156e608b6d26ba0d48c8d8118b9218eeab6b185d3f371f",
+      "pad": {
+        "geometry": {
+          "start_xyz_m": [
+            0.5816195938163171,
+            -0.40149295813233177,
+            0.015438092039570429
+          ],
+          "axis_z": 0.9999999565050176,
+          "yaw_deg": 27.664384103069104,
+          "seat_xy_m": [
+            0.55169389330384,
+            -0.0898501758551231
+          ],
+          "seat_yaw_deg": -14.088514215327232,
+          "across_flats_mm": 55.0,
+          "pocket_flats_mm": 60.0,
+          "thickness_mm": 31.0,
+          "mass_g": 36.17103699684588
+        },
+        "source": "pad_trace.npz",
+        "trace_sha256": "b2cba9f4fcf093fd77d3b3660537da82bff3733bb0db985349b853b4948d91ec",
+        "pad_order": [
+          "gripper/left_pad1",
+          "gripper/right_pad1"
+        ],
+        "positive_normal_threshold_N": 0.0001,
+        "bilateral_samples": 0,
+        "left_only_samples": 0,
+        "right_only_samples": 0,
+        "peak_pad_normal_N": [
+          0.0,
+          0.0
+        ],
+        "max_bilateral_lift_mm": 0.0,
+        "min_transfer_lift_mm": null,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "safety_peaks": {
+          "tcp_force_n": 0.0,
+          "momentum_kg_m_s": 3.5024706358558797,
+          "power_w": 15.380881168960318
+        },
+        "all_lift_and_transfer_steps_retained": false,
+        "lift_steps": 0,
+        "lift_bilateral_steps": 0,
+        "transfer_steps": 0,
+        "transfer_bilateral_steps": 0
+      }
+    },
+    {
+      "seed": 11963828,
+      "size": 24,
+      "room": "workshop",
+      "reset": "1c30a37ded3b9e71ee7424bb201934a027e706b359ba942822c207779eb0ac50",
+      "score": 0.0,
+      "success": false,
+      "admitted": false,
+      "windows": 0,
+      "failure": "correct source, no pad contact",
+      "final_stage": "await_score",
+      "selection": "correct",
+      "released": true,
+      "hold": 0,
+      "decoys_clear": true,
+      "stop": null,
+      "replayed_steps": 1200,
+      "trajectory_sha256": "7a8a0e77b3bb14f42fa66525caa8209389c3dc96c7ae060040f17443a27edd1f",
+      "pad": {
+        "geometry": {
+          "start_xyz_m": [
+            0.672455741222062,
+            -0.45924857292653254,
+            0.010688828037630625
+          ],
+          "axis_z": 0.9999999999937074,
+          "yaw_deg": 48.239310056247206,
+          "seat_xy_m": [
+            0.5420373926422374,
+            -0.09218713712089335
+          ],
+          "seat_yaw_deg": -6.713575703348743,
+          "across_flats_mm": 36.00000000000001,
+          "pocket_flats_mm": 41.0,
+          "thickness_mm": 21.5,
+          "mass_g": 10.637324445407968
+        },
+        "source": "pad_trace.npz",
+        "trace_sha256": "6ffebb67e306871fb3fd05aaace97ce026928d30abb8f2615330a3357a6bb8a3",
+        "pad_order": [
+          "gripper/left_pad1",
+          "gripper/right_pad1"
+        ],
+        "positive_normal_threshold_N": 0.0001,
+        "bilateral_samples": 0,
+        "left_only_samples": 0,
+        "right_only_samples": 0,
+        "peak_pad_normal_N": [
+          0.0,
+          0.0
+        ],
+        "max_bilateral_lift_mm": 0.0,
+        "min_transfer_lift_mm": null,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "safety_peaks": {
+          "tcp_force_n": 0.0,
+          "momentum_kg_m_s": 3.8762301329197255,
+          "power_w": 15.081188924150723
+        },
+        "all_lift_and_transfer_steps_retained": false,
+        "lift_steps": 0,
+        "lift_bilateral_steps": 0,
+        "transfer_steps": 0,
+        "transfer_bilateral_steps": 0
+      }
+    },
+    {
+      "seed": 11963828,
+      "size": 36,
+      "room": "workshop",
+      "reset": "1c30a37ded3b9e71ee7424bb201934a027e706b359ba942822c207779eb0ac50",
+      "score": 90.98721653795694,
+      "success": true,
+      "admitted": true,
+      "windows": 30,
+      "failure": null,
+      "final_stage": "nut_to_hex_m36/release",
+      "selection": "correct",
+      "released": true,
+      "hold": 6,
+      "decoys_clear": true,
+      "stop": null,
+      "replayed_steps": 248,
+      "trajectory_sha256": "e5528295a8b132e1fab3b42e2cddc36ed2a80ca741f49c099eb7cec163a1c03b",
+      "pad": {
+        "geometry": {
+          "start_xyz_m": [
+            0.7628471996645917,
+            -0.3564829513727821,
+            0.015438092039570436
+          ],
+          "axis_z": 0.9999999565050178,
+          "yaw_deg": -6.886165264119935,
+          "seat_xy_m": [
+            0.6190059734071165,
+            -0.10124735649132088
+          ],
+          "seat_yaw_deg": -6.713575703348743,
+          "across_flats_mm": 55.0,
+          "pocket_flats_mm": 60.0,
+          "thickness_mm": 31.0,
+          "mass_g": 36.17103699684588
+        },
+        "source": "pad_trace.npz",
+        "trace_sha256": "aea64312c0eb0cabb48928a43b7e7ef0f9b991538595942958a2bf7c0229c735",
+        "pad_order": [
+          "gripper/left_pad1",
+          "gripper/right_pad1"
+        ],
+        "positive_normal_threshold_N": 0.0001,
+        "bilateral_samples": 125,
+        "left_only_samples": 0,
+        "right_only_samples": 0,
+        "peak_pad_normal_N": [
+          46.01371376873633,
+          46.12613447257448
+        ],
+        "max_bilateral_lift_mm": 188.00480054760592,
+        "min_transfer_lift_mm": 158.7273983395802,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "safety_peaks": {
+          "tcp_force_n": 26.841725815740364,
+          "momentum_kg_m_s": 3.9692389969641546,
+          "power_w": 18.167982791319748
+        },
+        "all_lift_and_transfer_steps_retained": true,
+        "lift_steps": 32,
+        "lift_bilateral_steps": 32,
+        "transfer_steps": 40,
+        "transfer_bilateral_steps": 40
+      }
+    },
+    {
+      "seed": 11963829,
+      "size": 24,
+      "room": "industrial_bay",
+      "reset": "c617032abd202f616bf01dfe15a81843b0c88a5262063bc540b11482274c5661",
+      "score": 94.66978009060966,
+      "success": true,
+      "admitted": true,
+      "windows": 29,
+      "failure": null,
+      "final_stage": "nut_to_hex_m24/release",
+      "selection": "correct",
+      "released": true,
+      "hold": 6,
+      "decoys_clear": true,
+      "stop": null,
+      "replayed_steps": 247,
+      "trajectory_sha256": "70dfb755e4370fd2c61bfabb465c24a98a2fbcadff39750cd000bd64cc155b09",
+      "pad": {
+        "geometry": {
+          "start_xyz_m": [
+            0.5649225253532384,
+            -0.38412786386370945,
+            0.010688828037630629
+          ],
+          "axis_z": 0.9999999999937079,
+          "yaw_deg": 11.951846265835444,
+          "seat_xy_m": [
+            0.5225075417645366,
+            -0.04186349589846289
+          ],
+          "seat_yaw_deg": 1.303250484088167,
+          "across_flats_mm": 36.00000000000001,
+          "pocket_flats_mm": 41.0,
+          "thickness_mm": 21.5,
+          "mass_g": 10.637324445407968
+        },
+        "source": "pad_trace.npz",
+        "trace_sha256": "fb0694b1016f708423409e5ce03f5705f8e75bb76a80c7d69d0826c4061fe9c8",
+        "pad_order": [
+          "gripper/left_pad1",
+          "gripper/right_pad1"
+        ],
+        "positive_normal_threshold_N": 0.0001,
+        "bilateral_samples": 126,
+        "left_only_samples": 0,
+        "right_only_samples": 1,
+        "peak_pad_normal_N": [
+          53.50337417656173,
+          52.901245207054764
+        ],
+        "max_bilateral_lift_mm": 185.4524403676704,
+        "min_transfer_lift_mm": 155.22333432739217,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "safety_peaks": {
+          "tcp_force_n": 76.6334889732076,
+          "momentum_kg_m_s": 3.261235043423376,
+          "power_w": 15.627920494566876
+        },
+        "all_lift_and_transfer_steps_retained": true,
+        "lift_steps": 32,
+        "lift_bilateral_steps": 32,
+        "transfer_steps": 48,
+        "transfer_bilateral_steps": 48
+      }
+    },
+    {
+      "seed": 11963829,
+      "size": 36,
+      "room": "industrial_bay",
+      "reset": "c617032abd202f616bf01dfe15a81843b0c88a5262063bc540b11482274c5661",
+      "score": 92.89302234141493,
+      "success": true,
+      "admitted": true,
+      "windows": 30,
+      "failure": null,
+      "final_stage": "nut_to_hex_m36/release",
+      "selection": "correct",
+      "released": true,
+      "hold": 6,
+      "decoys_clear": true,
+      "stop": null,
+      "replayed_steps": 248,
+      "trajectory_sha256": "912ed000e3bf3513306136e660c465c277f3370de78017b8042a3a20b7f496ea",
+      "pad": {
+        "geometry": {
+          "start_xyz_m": [
+            0.6509274070825763,
+            -0.3148751638006305,
+            0.015438092039570432
+          ],
+          "axis_z": 0.9999999565050175,
+          "yaw_deg": -34.78021735824203,
+          "seat_xy_m": [
+            0.5999874941128978,
+            -0.040100831978228765
+          ],
+          "seat_yaw_deg": 1.303250484088167,
+          "across_flats_mm": 55.0,
+          "pocket_flats_mm": 60.0,
+          "thickness_mm": 31.0,
+          "mass_g": 36.17103699684588
+        },
+        "source": "pad_trace.npz",
+        "trace_sha256": "b613e5826148b9ab9fd394634fd134dbc5702b5e843bdcb42e4d5499500e22e3",
+        "pad_order": [
+          "gripper/left_pad1",
+          "gripper/right_pad1"
+        ],
+        "positive_normal_threshold_N": 0.0001,
+        "bilateral_samples": 140,
+        "left_only_samples": 0,
+        "right_only_samples": 0,
+        "peak_pad_normal_N": [
+          46.03593366915538,
+          46.074864070931916
+        ],
+        "max_bilateral_lift_mm": 187.93614454338373,
+        "min_transfer_lift_mm": 158.23623429776202,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "safety_peaks": {
+          "tcp_force_n": 39.97843096699984,
+          "momentum_kg_m_s": 3.471566994214637,
+          "power_w": 13.134225218462362
+        },
+        "all_lift_and_transfer_steps_retained": true,
+        "lift_steps": 32,
+        "lift_bilateral_steps": 32,
+        "transfer_steps": 56,
+        "transfer_bilateral_steps": 56
+      }
+    },
+    {
+      "seed": 11963830,
+      "size": 24,
+      "room": "office",
+      "reset": "7c735e313e17170fb3de0346e18b9e6577c24d653bc2070573838107812afe22",
+      "score": 96.22018510766353,
+      "success": true,
+      "admitted": true,
+      "windows": 28,
+      "failure": null,
+      "final_stage": "nut_to_hex_m24/release",
+      "selection": "correct",
+      "released": true,
+      "hold": 6,
+      "decoys_clear": true,
+      "stop": null,
+      "replayed_steps": 239,
+      "trajectory_sha256": "82cb78f49694e378fb81c4261f2830a11eff4721b0016c94dbb81da4f80620e0",
+      "pad": {
+        "geometry": {
+          "start_xyz_m": [
+            0.6870460282419133,
+            -0.3450805108865251,
+            0.010688828037630625
+          ],
+          "axis_z": 0.9999999999937076,
+          "yaw_deg": 1.7428233076343242,
+          "seat_xy_m": [
+            0.5510605537510415,
+            -0.06671346904418436
+          ],
+          "seat_yaw_deg": 7.553059381868512,
+          "across_flats_mm": 36.00000000000001,
+          "pocket_flats_mm": 41.0,
+          "thickness_mm": 21.5,
+          "mass_g": 10.637324445407968
+        },
+        "source": "pad_trace.npz",
+        "trace_sha256": "80fdbda4c450d3d1380d41a6c757de9a7416119626238dd5590888ca6a9063ab",
+        "pad_order": [
+          "gripper/left_pad1",
+          "gripper/right_pad1"
+        ],
+        "positive_normal_threshold_N": 0.0001,
+        "bilateral_samples": 121,
+        "left_only_samples": 0,
+        "right_only_samples": 0,
+        "peak_pad_normal_N": [
+          44.65355174749712,
+          44.65071515550816
+        ],
+        "max_bilateral_lift_mm": 185.35966956428118,
+        "min_transfer_lift_mm": 155.69744828255017,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "safety_peaks": {
+          "tcp_force_n": 62.06135578448711,
+          "momentum_kg_m_s": 3.665471888206125,
+          "power_w": 16.181984070358396
+        },
+        "all_lift_and_transfer_steps_retained": true,
+        "lift_steps": 32,
+        "lift_bilateral_steps": 32,
+        "transfer_steps": 40,
+        "transfer_bilateral_steps": 40
+      }
+    },
+    {
+      "seed": 11963830,
+      "size": 36,
+      "room": "office",
+      "reset": "7c735e313e17170fb3de0346e18b9e6577c24d653bc2070573838107812afe22",
+      "score": 82.82631229715321,
+      "success": true,
+      "admitted": true,
+      "windows": 29,
+      "failure": null,
+      "final_stage": "nut_to_hex_m36/release",
+      "selection": "correct",
+      "released": true,
+      "hold": 6,
+      "decoys_clear": true,
+      "stop": null,
+      "replayed_steps": 240,
+      "trajectory_sha256": "ded193a11ed25b63738719cdd7ce62f02b8b7791bdefbe8ec336b8134527a42c",
+      "pad": {
+        "geometry": {
+          "start_xyz_m": [
+            0.577139776655045,
+            -0.4447972210618517,
+            0.01543809203957043
+          ],
+          "axis_z": 0.9999999565050175,
+          "yaw_deg": -21.9384767859469,
+          "seat_xy_m": [
+            0.6278881297332233,
+            -0.05652653777406772
+          ],
+          "seat_yaw_deg": 7.553059381868512,
+          "across_flats_mm": 55.0,
+          "pocket_flats_mm": 60.0,
+          "thickness_mm": 31.0,
+          "mass_g": 36.17103699684588
+        },
+        "source": "pad_trace.npz",
+        "trace_sha256": "247c01efe37f70204b44b81852723a80bfd8e6d63cab48ec7af59ec091bd2734",
+        "pad_order": [
+          "gripper/left_pad1",
+          "gripper/right_pad1"
+        ],
+        "positive_normal_threshold_N": 0.0001,
+        "bilateral_samples": 132,
+        "left_only_samples": 0,
+        "right_only_samples": 0,
+        "peak_pad_normal_N": [
+          46.01843494799439,
+          46.10635697274927
+        ],
+        "max_bilateral_lift_mm": 188.13440867209565,
+        "min_transfer_lift_mm": 158.45073031538143,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "safety_peaks": {
+          "tcp_force_n": 34.22851491531624,
+          "momentum_kg_m_s": 3.5114007007153205,
+          "power_w": 16.96456878774624
+        },
+        "all_lift_and_transfer_steps_retained": true,
+        "lift_steps": 32,
+        "lift_bilateral_steps": 32,
+        "transfer_steps": 48,
+        "transfer_bilateral_steps": 48
+      }
+    },
+    {
+      "seed": 11963831,
+      "size": 24,
+      "room": "real_cell",
+      "reset": "c53639aa2c31a0dd617135cf04b97fc4971280df799ded5711cf42bdbcb5d8b6",
+      "score": 89.86888155993297,
+      "success": true,
+      "admitted": true,
+      "windows": 27,
+      "failure": null,
+      "final_stage": "nut_to_hex_m24/release",
+      "selection": "correct",
+      "released": true,
+      "hold": 6,
+      "decoys_clear": true,
+      "stop": null,
+      "replayed_steps": 231,
+      "trajectory_sha256": "dc58798570975b163297395c28595fd06d40ecab12ee38e73e9d2601ddc3a0ee",
+      "pad": {
+        "geometry": {
+          "start_xyz_m": [
+            0.7042908721055857,
+            -0.3035278318719757,
+            0.010688828037630623
+          ],
+          "axis_z": 0.9999999999937077,
+          "yaw_deg": -46.122853977135144,
+          "seat_xy_m": [
+            0.508014180562865,
+            -0.04467635631130375
+          ],
+          "seat_yaw_deg": 10.060874741853711,
+          "across_flats_mm": 36.00000000000001,
+          "pocket_flats_mm": 41.0,
+          "thickness_mm": 21.5,
+          "mass_g": 10.637324445407968
+        },
+        "source": "pad_trace.npz",
+        "trace_sha256": "7c43a4d908baca1844d3954fc0b0d9f5b0b8806f52f0f3c0eddb0681906f0083",
+        "pad_order": [
+          "gripper/left_pad1",
+          "gripper/right_pad1"
+        ],
+        "positive_normal_threshold_N": 0.0001,
+        "bilateral_samples": 121,
+        "left_only_samples": 0,
+        "right_only_samples": 0,
+        "peak_pad_normal_N": [
+          44.648902839730155,
+          44.649088233919684
+        ],
+        "max_bilateral_lift_mm": 185.6319144664778,
+        "min_transfer_lift_mm": 155.9804955946773,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "safety_peaks": {
+          "tcp_force_n": 57.79053202383121,
+          "momentum_kg_m_s": 3.6774986202074293,
+          "power_w": 14.17150245465287
+        },
+        "all_lift_and_transfer_steps_retained": true,
+        "lift_steps": 32,
+        "lift_bilateral_steps": 32,
+        "transfer_steps": 40,
+        "transfer_bilateral_steps": 40
+      }
+    },
+    {
+      "seed": 11963831,
+      "size": 36,
+      "room": "real_cell",
+      "reset": "c53639aa2c31a0dd617135cf04b97fc4971280df799ded5711cf42bdbcb5d8b6",
+      "score": 85.87151620475234,
+      "success": true,
+      "admitted": true,
+      "windows": 31,
+      "failure": null,
+      "final_stage": "nut_to_hex_m36/release",
+      "selection": "correct",
+      "released": true,
+      "hold": 6,
+      "decoys_clear": true,
+      "stop": null,
+      "replayed_steps": 256,
+      "trajectory_sha256": "61b76caed58dff47ff60f1a1dd31c1a994e1e4bc6006a4f5a9af3056a76d0d8f",
+      "pad": {
+        "geometry": {
+          "start_xyz_m": [
+            0.578886235730814,
+            -0.4059354567841774,
+            0.015438092039570436
+          ],
+          "axis_z": 0.999999956505018,
+          "yaw_deg": 36.76405413214383,
+          "seat_xy_m": [
+            0.5843224399795816,
+            -0.031137540085684833
+          ],
+          "seat_yaw_deg": 10.060874741853711,
+          "across_flats_mm": 55.0,
+          "pocket_flats_mm": 60.0,
+          "thickness_mm": 31.0,
+          "mass_g": 36.17103699684588
+        },
+        "source": "pad_trace.npz",
+        "trace_sha256": "0c771803a47f2d97861a2652855ee2e25756fdca2f79bde320ff44cfffef2e7c",
+        "pad_order": [
+          "gripper/left_pad1",
+          "gripper/right_pad1"
+        ],
+        "positive_normal_threshold_N": 0.0001,
+        "bilateral_samples": 148,
+        "left_only_samples": 0,
+        "right_only_samples": 1,
+        "peak_pad_normal_N": [
+          46.00347180705789,
+          46.028785790944994
+        ],
+        "max_bilateral_lift_mm": 188.16403906440718,
+        "min_transfer_lift_mm": 158.34939678187212,
+        "clamps": {
+          "joint_target": 0,
+          "tcp_speed": 0,
+          "elbow_speed": 0,
+          "joint_clamp": 0
+        },
+        "safety_peaks": {
+          "tcp_force_n": 39.261073699055544,
+          "momentum_kg_m_s": 3.429184362013052,
+          "power_w": 15.119569986909863
+        },
+        "all_lift_and_transfer_steps_retained": true,
+        "lift_steps": 32,
+        "lift_bilateral_steps": 32,
+        "transfer_steps": 64,
+        "transfer_bilateral_steps": 64
+      }
+    }
+  ]
+}

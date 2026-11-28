@@ -1,0 +1,265 @@
+{
+  "seed": 8625200,
+  "engine": {
+    "bundle_published_from": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+    "engine_image_id": "sha256:099424b5ca365e5f197f37301ebe0935b0f8a232a02c7ec01eb13351a9b43d17",
+    "engine_uv_lock_sha256": "127c8fa9b70ff84d1aff4c0008c981c83edce80c09a38ee6774e608cbea01e2a",
+    "mujoco": "4.0.1",
+    "numpy": "2.4.6",
+    "python": "3.12.13",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "mujoco_gl": "cgl"
+  },
+  "native": {
+    "samples": 970,
+    "simulated_seconds": 4.8500000000000005,
+    "bilateral_samples": 900,
+    "peak_pad_force_N": [
+      44.97284579556944,
+      44.534015449159696
+    ],
+    "maximum_lift_mm": 141.5744902378821,
+    "final_lift_mm": 141.5268769649946,
+    "hold_duration_s": 2.0,
+    "hold_bilateral_samples": 400,
+    "hold_relative_slip_mm": 0.09444330794073445,
+    "hold_maximum_relative_slip_mm": 0.09444330794073445,
+    "retained_above_50mm": true
+  },
+  "target_mass_g": 64.5345400226658,
+  "native_task_score": 0.0,
+  "native_task_success": false,
+  "training_eligible": false,
+  "action_labels_accepted": 0,
+  "run": {
+    "image": "nvcr.io/nvidia/isaac-sim@sha256:bcb96e0b87c28ad446a2a6a2f0fdb7d82b9867f18b96a94c796912c61f07337f",
+    "gpu": "L40S",
+    "cpu": 6,
+    "memory_mib": 32768,
+    "timeout_s": 600,
+    "worker_sha256": "501f45b09d60b92e0f002e0b87b2f0659f1f349c85da4765a6797f0205c30a64",
+    "input_manifest_sha256": "5fdf09582c0d5346e8938fb7ed8f7736525fd8a59351fa240bc8f5d6b3f5ac8c",
+    "events": [
+      {
+        "event": "device",
+        "identity": "NVIDIA L40S, 620.70.06, 46068"
+      },
+      {
+        "event": "ready",
+        "startup_s": 39.924786346999994
+      },
+      {
+        "event": "qualification",
+        "isaac_lab_available": false,
+        "isaac_lab_path": null,
+        "articulation_roots": 0,
+        "source_joints": 19,
+        "source_equalities": 5,
+        "interpretation": "Prescribed UR12e/2F-140 body trajectories, dynamic fastener, PhysX contact"
+      },
+      {
+        "event": "stage_attached",
+        "stage_id": 9223002,
+        "attached": true,
+        "tensors_api": "(frontend_name, stage_id=-1, backend='physx')"
+      },
+      {
+        "event": "step",
+        "index": 0,
+        "xyz": [
+          0.6928228735923767,
+          -0.3063174784183502,
+          0.019685134291648865
+        ],
+        "pad_force_N": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "event": "step",
+        "index": 100,
+        "xyz": [
+          0.696574330329895,
+          -0.3048766553401947,
+          0.019568458199501038
+        ],
+        "pad_force_N": [
+          375.03680419921875,
+          376.0220642089844
+        ]
+      },
+      {
+        "event": "step",
+        "index": 200,
+        "xyz": [
+          0.6967678070068359,
+          -0.3048069477081299,
+          0.01965128816664219
+        ],
+        "pad_force_N": [
+          410.5399169921875,
+          411.8079833984375
+        ]
+      },
+      {
+        "event": "step",
+        "index": 300,
+        "xyz": [
+          0.6907827258110046,
+          -0.3035286068916321,
+          0.04072565585374832
+        ],
+        "pad_force_N": [
+          519.1123657226562,
+          526.1931762695312
+        ]
+      },
+      {
+        "event": "step",
+        "index": 400,
+        "xyz": [
+          0.6907917857170105,
+          -0.3035595118999481,
+          0.09330560266971588
+        ],
+        "pad_force_N": [
+          519.082275390625,
+          526.1913452148438
+        ]
+      },
+      {
+        "event": "step",
+        "index": 500,
+        "xyz": [
+          0.6907142400741577,
+          -0.3035731911659241,
+          0.14194054901599884
+        ],
+        "pad_force_N": [
+          519.0745849609375,
+          526.1982421875
+        ]
+      },
+      {
+        "event": "step",
+        "index": 600,
+        "xyz": [
+          0.6904013156890869,
+          -0.30350449681282043,
+          0.1597396731376648
+        ],
+        "pad_force_N": [
+          519.0883178710938,
+          526.193603515625
+        ]
+      },
+      {
+        "event": "step",
+        "index": 700,
+        "xyz": [
+          0.6905958652496338,
+          -0.30352532863616943,
+          0.16079959273338318
+        ],
+        "pad_force_N": [
+          519.1100463867188,
+          526.2054443359375
+        ]
+      },
+      {
+        "event": "step",
+        "index": 800,
+        "xyz": [
+          0.6905977129936218,
+          -0.30352410674095154,
+          0.16081085801124573
+        ],
+        "pad_force_N": [
+          519.0993041992188,
+          526.1997680664062
+        ]
+      },
+      {
+        "event": "step",
+        "index": 900,
+        "xyz": [
+          0.6905981302261353,
+          -0.3035241365432739,
+          0.16081120073795319
+        ],
+        "pad_force_N": [
+          519.07666015625,
+          526.1845703125
+        ]
+      },
+      {
+        "event": "complete",
+        "seed": 8625200,
+        "training_eligible": false,
+        "max_lift_mm": 141.21536318885592,
+        "bilateral_samples": 901,
+        "peak_pad_force_N": [
+          519.45947265625,
+          526.5510864257812
+        ],
+        "hold_z_drift_mm": 2.34009325504303,
+        "final_native_position_error_mm": 0.9058354746439696,
+        "replay_elapsed_s": 45.152776196,
+        "isaac_lab_available": false,
+        "limitations": [
+          "Prescribed native body poses; no exported articulation or servo equivalence",
+          "PhysX friction uses native sliding coefficient; torsion/rolling and solref differ"
+        ]
+      }
+    ],
+    "app_id": "ap-h8Wq9o8QGhFsbN6Q4PWAhV",
+    "sandbox_id": "sb-2v4paSgPY1T1mCTJ9AWr13",
+    "exit_code": 0,
+    "create_to_terminate_s": 64.89303370800008,
+    "queue_inclusive_wall_time_rate_estimate_usd": 0.06434144292148207,
+    "provider_usage": {
+      "app_id": "ap-h8Wq9o8QGhFsbN6Q4PWAhV",
+      "sandbox_id": "sb-2v4paSgPY1T1mCTJ9AWr13",
+      "gpu": "L40S",
+      "created_at": 1795905180.819674,
+      "started_at": 1795905192.345372,
+      "finished_at": 1795905247.010981,
+      "queue_s": 11.525697946548462,
+      "gpu_seconds": 52.000184535,
+      "cpu_core_seconds": 312.001107215,
+      "memory_gib_seconds": 1664.005905151,
+      "estimated_compute_usd": 0.05155818296685624
+    }
+  },
+  "measurement_scope": "Prescribed robot-body replay with a dynamic current-pack bolt",
+  "force_definition": {
+    "native": "Sum of individual pad-to-target contact wrench magnitudes",
+    "physx": "Magnitude of net normal pad-to-target contact force matrix"
+  },
+  "limitations": [
+    "Prescribed native body poses; no exported articulation or servo equivalence",
+    "PhysX friction uses native sliding coefficient; torsion/rolling and solref differ"
+  ],
+  "physx": {
+    "samples": 970,
+    "simulated_seconds": 4.8500000000000005,
+    "bilateral_samples": 901,
+    "peak_pad_force_N": [
+      519.45947265625,
+      526.5510864257812
+    ],
+    "maximum_lift_mm": 141.21536318885592,
+    "final_lift_mm": 141.21522907840517,
+    "hold_duration_s": 2.0,
+    "hold_bilateral_samples": 400,
+    "hold_relative_slip_mm": 0.6769568243005275,
+    "hold_maximum_relative_slip_mm": 0.6795487498785109,
+    "retained_above_50mm": true
+  },
+  "final_position_error_mm": 0.9058354746439696,
+  "isaac_lab_available": false,
+  "status": "measured_contact_probe",
+  "independent_layouts": 1,
+  "split": "heldout_contact_diagnostic"
+}
