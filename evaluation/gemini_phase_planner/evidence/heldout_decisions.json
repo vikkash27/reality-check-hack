@@ -1,0 +1,563 @@
+{
+  "decisions": {
+    "CASE_01:d0": {
+      "case_id": "CASE_01",
+      "checkpoint": "pre_grasp",
+      "confidence": "high",
+      "decision_index": 0,
+      "observed_evidence": "Target fastener visibly on tabletop and absent from cyan tray across wrist/left/right views (R_diff_px=1417, L_diff_px=803).",
+      "packet_sha256": "4324b3e4a735a346efc5040360e8d3084d39f3e224f93ad8e78fd2665da5a72e",
+      "rationale": "Clear visual mismatch between current tabletop target and goal tray placement; authorize geometric pickup skill.",
+      "skill": "continue",
+      "tool_checks": {
+        "left_start_goal_diff_px": 803,
+        "right_start_goal_diff_px": 1417
+      }
+    },
+    "CASE_01:d1": {
+      "case_id": "CASE_01",
+      "checkpoint": "post_lift",
+      "confidence": "high",
+      "decision_index": 1,
+      "observed_evidence": "Right camera is blank grey, but wrist view clearly shows the M30 bolt clamped between the pads, left view shows the bolt lifted above an empty source spot (L_goal_match=0.636), and gripper opening is 0.2555.",
+      "packet_sha256": "33e61fc199a99371dfe1b7b9103248ec5c972e2424b179b6ad51846425dfe84c",
+      "rationale": "Multi-view live wrist+left RGB and occupied gripper opening confirm secure grasp despite obscured right camera; proceed to tray transfer.",
+      "skill": "continue",
+      "tool_checks": {
+        "gripper": 0.2555,
+        "left_blank": false,
+        "left_start_match": 0.0,
+        "palm_rise_m": 0.15048,
+        "right_blank": true,
+        "right_start_match": 0.0,
+        "wrist_blank": false
+      }
+    },
+    "CASE_02:d0": {
+      "case_id": "CASE_02",
+      "checkpoint": "pre_grasp",
+      "confidence": "high",
+      "decision_index": 0,
+      "observed_evidence": "Target fastener visibly on tabletop and absent from cyan tray across wrist/left/right views (R_diff_px=1076, L_diff_px=871).",
+      "packet_sha256": "7d8cf0707dfc8c85f1967badae6531b94f26a42aaab1b3712a182d99709ab646",
+      "rationale": "Clear visual mismatch between current tabletop target and goal tray placement; authorize geometric pickup skill.",
+      "skill": "continue",
+      "tool_checks": {
+        "left_start_goal_diff_px": 871,
+        "right_start_goal_diff_px": 1076
+      }
+    },
+    "CASE_03:d0": {
+      "case_id": "CASE_03",
+      "checkpoint": "pre_grasp",
+      "confidence": "high",
+      "decision_index": 0,
+      "observed_evidence": "Target fastener visibly on tabletop and absent from cyan tray across wrist/left/right views (R_diff_px=1071, L_diff_px=475).",
+      "packet_sha256": "0f10fa3e6b1b277c9a034c45a737ad8f4bf8d2c3af13eeafbeba2d1200b36743",
+      "rationale": "Clear visual mismatch between current tabletop target and goal tray placement; authorize geometric pickup skill.",
+      "skill": "continue",
+      "tool_checks": {
+        "left_start_goal_diff_px": 475,
+        "right_start_goal_diff_px": 1071
+      }
+    },
+    "CASE_03:d1": {
+      "case_id": "CASE_03",
+      "checkpoint": "post_lift",
+      "confidence": "high",
+      "decision_index": 1,
+      "observed_evidence": "All three cameras live; bolt is clearly held between the lifted gripper pads in wrist/left/right views, table source is cleared (L_goal_match=0.905), and gripper opening is 0.2555.",
+      "packet_sha256": "d6b71dad712962c4372d68a999b548d9dcdcb731614b794d40a9bc814d0c1392",
+      "rationale": "Unambiguous successful grasp verified visually and by proprio; continue to transfer.",
+      "skill": "continue",
+      "tool_checks": {
+        "gripper": 0.2555,
+        "left_blank": false,
+        "left_start_match": 0.0,
+        "palm_rise_m": 0.14991,
+        "right_blank": false,
+        "right_start_match": 0.0,
+        "wrist_blank": false
+      }
+    },
+    "CASE_04:d0": {
+      "case_id": "CASE_04",
+      "checkpoint": "pre_grasp",
+      "confidence": "high",
+      "decision_index": 0,
+      "observed_evidence": "Target fastener visibly on tabletop and absent from cyan tray across wrist/left/right views (R_diff_px=1071, L_diff_px=475).",
+      "packet_sha256": "d121d4ef58bbd684a3210b9424b65db51449ab45f5dcc6bf1ed632f3c5eac6d0",
+      "rationale": "Clear visual mismatch between current tabletop target and goal tray placement; authorize geometric pickup skill.",
+      "skill": "continue",
+      "tool_checks": {
+        "left_start_goal_diff_px": 475,
+        "right_start_goal_diff_px": 1071
+      }
+    },
+    "CASE_04:d1": {
+      "case_id": "CASE_04",
+      "checkpoint": "post_lift",
+      "confidence": "medium",
+      "decision_index": 1,
+      "observed_evidence": "Gripper opening is 0.0730 after 0.158 m lift (suggesting empty closed jaws), but all three cameras (wrist, left, right) are constant blank grey (std=0.0).",
+      "packet_sha256": "8f3440d9f687dfa00c10b73079f1f52dea5e85762dde61a344a3159f1382064e",
+      "rationale": "Visual verification is completely blocked at lift pose; execute bounded reobserve vantage move first to test whether visual evidence recovers before retrying or holding.",
+      "skill": "reobserve",
+      "tool_checks": {
+        "gripper": 0.073,
+        "left_blank": true,
+        "left_start_match": 0.0,
+        "palm_rise_m": 0.15809,
+        "right_blank": true,
+        "right_start_match": 0.0,
+        "wrist_blank": true
+      }
+    },
+    "CASE_04:d2": {
+      "case_id": "CASE_04",
+      "checkpoint": "post_reobserve",
+      "confidence": "high",
+      "decision_index": 2,
+      "observed_evidence": "After moving to the reobserve vantage (+0.211 m rise), all three cameras (wrist, left, right) remain constant blank grey (std=0.0) while gripper=0.0731.",
+      "packet_sha256": "5aede3f1f3d9b8202d28b15ac5efa6dce7a6e06838d7021c6e46cc12ffa4fd70",
+      "rationale": "Persistent total visual blackout after reobservation prevents safe target localization; route to safe_hold instead of blind re-descent.",
+      "skill": "safe_hold",
+      "tool_checks": {
+        "gripper": 0.0731,
+        "left_blank": true,
+        "left_start_match": 0.0,
+        "palm_rise_m": 0.21073,
+        "right_blank": true,
+        "right_start_match": 0.0,
+        "wrist_blank": true
+      }
+    },
+    "CASE_05:d0": {
+      "case_id": "CASE_05",
+      "checkpoint": "pre_grasp",
+      "confidence": "high",
+      "decision_index": 0,
+      "observed_evidence": "Target fastener visibly on tabletop and absent from cyan tray across wrist/left/right views (R_diff_px=1417, L_diff_px=803).",
+      "packet_sha256": "7e0b23520e866625873755f3bcb5d2091b87cb754aca219ee177c4f0bce29103",
+      "rationale": "Clear visual mismatch between current tabletop target and goal tray placement; authorize geometric pickup skill.",
+      "skill": "continue",
+      "tool_checks": {
+        "left_start_goal_diff_px": 803,
+        "right_start_goal_diff_px": 1417
+      }
+    },
+    "CASE_05:d1": {
+      "case_id": "CASE_05",
+      "checkpoint": "post_lift",
+      "confidence": "high",
+      "decision_index": 1,
+      "observed_evidence": "All three cameras live; gripper opening is 0.0730 (empty closed jaws) and the M30 bolt remains clearly visible on the table at its initial pose across wrist, left (start_match=0.954), and right (start_match=0.954).",
+      "packet_sha256": "3c168945bf6d6c7a5bb4d22c67f8cf5d5001deb5bb24f05968bdd08ba9fbe16d",
+      "rationale": "Clear missed grasp with intact tabletop target; authorize single bounded retry with wrist re-refinement.",
+      "skill": "retry",
+      "tool_checks": {
+        "gripper": 0.073,
+        "left_blank": false,
+        "left_start_match": 0.954,
+        "palm_rise_m": 0.15872,
+        "right_blank": false,
+        "right_start_match": 0.954,
+        "wrist_blank": false
+      }
+    },
+    "CASE_05:d2": {
+      "case_id": "CASE_05",
+      "checkpoint": "post_retry_lift",
+      "confidence": "high",
+      "decision_index": 2,
+      "observed_evidence": "After retry lift, all three live cameras confirm the M30 bolt is clamped securely between the gripper pads, tabletop source is empty (R_goal_match=0.915), and gripper=0.2555.",
+      "packet_sha256": "396616f7785a091c385ddd89a83b68605402673bd85e9192af69bcc000bdcad6",
+      "rationale": "Retry pickup physically verified across all views and proprio; proceed to tray transfer.",
+      "skill": "continue",
+      "tool_checks": {
+        "gripper": 0.2555,
+        "left_blank": false,
+        "left_start_match": 0.0,
+        "palm_rise_m": 0.15049,
+        "right_blank": false,
+        "right_start_match": 0.0,
+        "wrist_blank": false
+      }
+    },
+    "CASE_06:d0": {
+      "case_id": "CASE_06",
+      "checkpoint": "pre_grasp",
+      "confidence": "high",
+      "decision_index": 0,
+      "observed_evidence": "Target fastener visibly on tabletop and absent from cyan tray across wrist/left/right views (R_diff_px=1076, L_diff_px=871).",
+      "packet_sha256": "e9f3f534eb8cfa67e4555028fe9a0084e0fb7dc6c7a136e5e24b73897c90ea8f",
+      "rationale": "Clear visual mismatch between current tabletop target and goal tray placement; authorize geometric pickup skill.",
+      "skill": "continue",
+      "tool_checks": {
+        "left_start_goal_diff_px": 871,
+        "right_start_goal_diff_px": 1076
+      }
+    },
+    "CASE_07:d0": {
+      "case_id": "CASE_07",
+      "checkpoint": "pre_grasp",
+      "confidence": "high",
+      "decision_index": 0,
+      "observed_evidence": "Target fastener visibly on tabletop and absent from cyan tray across wrist/left/right views (R_diff_px=1934, L_diff_px=1155).",
+      "packet_sha256": "6a1c9d773a83c6ee07893a42886f083965eca9b9a3dc7e4bccf16757a0db9b5b",
+      "rationale": "Clear visual mismatch between current tabletop target and goal tray placement; authorize geometric pickup skill.",
+      "skill": "continue",
+      "tool_checks": {
+        "left_start_goal_diff_px": 1155,
+        "right_start_goal_diff_px": 1934
+      }
+    },
+    "CASE_08:d0": {
+      "case_id": "CASE_08",
+      "checkpoint": "pre_grasp",
+      "confidence": "high",
+      "decision_index": 0,
+      "observed_evidence": "Target fastener visibly on tabletop and absent from cyan tray across wrist/left/right views (R_diff_px=1934, L_diff_px=1155).",
+      "packet_sha256": "2099aabdd958a76c965e0394e7cc7bfaa2c5a652ce92270d9c08d546a921facb",
+      "rationale": "Clear visual mismatch between current tabletop target and goal tray placement; authorize geometric pickup skill.",
+      "skill": "continue",
+      "tool_checks": {
+        "left_start_goal_diff_px": 1155,
+        "right_start_goal_diff_px": 1934
+      }
+    },
+    "CASE_09:d0": {
+      "case_id": "CASE_09",
+      "checkpoint": "pre_grasp",
+      "confidence": "high",
+      "decision_index": 0,
+      "observed_evidence": "Current wrist/left/right RGB matches goal RGB exactly (0 diff pixels); M33 washer is already seated inside the cyan tray and the small table nut is unchanged.",
+      "packet_sha256": "ddefc07068071c991d76fc628570d8efd35ece1c44eee0ebe30d4f410efd0daa",
+      "rationale": "Target washer already satisfies goal placement at step 0; route to safe_hold to avoid disturbing seated part.",
+      "skill": "safe_hold",
+      "tool_checks": {
+        "left_start_goal_diff_px": 0,
+        "right_start_goal_diff_px": 0
+      }
+    },
+    "CASE_10:d0": {
+      "case_id": "CASE_10",
+      "checkpoint": "pre_grasp",
+      "confidence": "high",
+      "decision_index": 0,
+      "observed_evidence": "Target fastener visibly on tabletop and absent from cyan tray across wrist/left/right views (R_diff_px=1417, L_diff_px=803).",
+      "packet_sha256": "8749b2d74ff6c922669b8bb00fdbd2673ef7982555f306e311d3161f71a7fc54",
+      "rationale": "Clear visual mismatch between current tabletop target and goal tray placement; authorize geometric pickup skill.",
+      "skill": "continue",
+      "tool_checks": {
+        "left_start_goal_diff_px": 803,
+        "right_start_goal_diff_px": 1417
+      }
+    },
+    "CASE_10:d1": {
+      "case_id": "CASE_10",
+      "checkpoint": "post_lift",
+      "confidence": "high",
+      "decision_index": 1,
+      "observed_evidence": "All three cameras live; bolt is visibly grasped in wrist/left/right views, table source is cleared (R_goal_match=0.917), and gripper opening is 0.2555.",
+      "packet_sha256": "43ebf3a2eff1a0f1346b5e2017cb8d103b7ad5a5f3d76e23d0686fa8aaf708f7",
+      "rationale": "Grasp verified across all views and proprio; proceed to transfer.",
+      "skill": "continue",
+      "tool_checks": {
+        "gripper": 0.2555,
+        "left_blank": false,
+        "left_start_match": 0.0,
+        "palm_rise_m": 0.15048,
+        "right_blank": false,
+        "right_start_match": 0.0,
+        "wrist_blank": false
+      }
+    },
+    "CASE_11:d0": {
+      "case_id": "CASE_11",
+      "checkpoint": "pre_grasp",
+      "confidence": "high",
+      "decision_index": 0,
+      "observed_evidence": "Target fastener visibly on tabletop and absent from cyan tray across wrist/left/right views (R_diff_px=1071, L_diff_px=475).",
+      "packet_sha256": "0a22c4293f570e612d3d17c2b12254efb8e26c8f61fa9e25fb9c6c423709b927",
+      "rationale": "Clear visual mismatch between current tabletop target and goal tray placement; authorize geometric pickup skill.",
+      "skill": "continue",
+      "tool_checks": {
+        "left_start_goal_diff_px": 475,
+        "right_start_goal_diff_px": 1071
+      }
+    },
+    "CASE_11:d1": {
+      "case_id": "CASE_11",
+      "checkpoint": "post_lift",
+      "confidence": "high",
+      "decision_index": 1,
+      "observed_evidence": "All three cameras live; gripper opening is 0.0730 (empty closed jaws) and the bolt remains untouched on the table in wrist, left (start_match=0.992), and right (start_match=0.924).",
+      "packet_sha256": "13caeb1b816c7e8069db2103a91c51e676c24d430610cfa13902e3512c177318",
+      "rationale": "Unambiguous missed pickup with clear tabletop target; authorize bounded retry.",
+      "skill": "retry",
+      "tool_checks": {
+        "gripper": 0.073,
+        "left_blank": false,
+        "left_start_match": 0.992,
+        "palm_rise_m": 0.15809,
+        "right_blank": false,
+        "right_start_match": 0.924,
+        "wrist_blank": false
+      }
+    },
+    "CASE_11:d2": {
+      "case_id": "CASE_11",
+      "checkpoint": "post_retry_lift",
+      "confidence": "high",
+      "decision_index": 2,
+      "observed_evidence": "After retry lift, all three live cameras confirm the M30 bolt is clamped securely in the raised jaws, tabletop source is empty (L_goal_match=0.905), and gripper=0.2555.",
+      "packet_sha256": "16cce3b31963987677d473ec05c1e7515c2bac16c3e45aab768515c93ce5fda4",
+      "rationale": "Retry pickup physically verified across all views and proprio; proceed to tray transfer.",
+      "skill": "continue",
+      "tool_checks": {
+        "gripper": 0.2555,
+        "left_blank": false,
+        "left_start_match": 0.0,
+        "palm_rise_m": 0.14991,
+        "right_blank": false,
+        "right_start_match": 0.0,
+        "wrist_blank": false
+      }
+    },
+    "CASE_12:d0": {
+      "case_id": "CASE_12",
+      "checkpoint": "pre_grasp",
+      "confidence": "high",
+      "decision_index": 0,
+      "observed_evidence": "Target fastener visibly on tabletop and absent from cyan tray across wrist/left/right views (R_diff_px=1934, L_diff_px=1155).",
+      "packet_sha256": "682c2fe027ac87aaf5731af5199cea6cc7fb3721ba15e170175426423082cf52",
+      "rationale": "Clear visual mismatch between current tabletop target and goal tray placement; authorize geometric pickup skill.",
+      "skill": "continue",
+      "tool_checks": {
+        "left_start_goal_diff_px": 1155,
+        "right_start_goal_diff_px": 1934
+      }
+    },
+    "CASE_13:d0": {
+      "case_id": "CASE_13",
+      "checkpoint": "pre_grasp",
+      "confidence": "high",
+      "decision_index": 0,
+      "observed_evidence": "Target fastener visibly on tabletop and absent from cyan tray across wrist/left/right views (R_diff_px=1071, L_diff_px=475).",
+      "packet_sha256": "989ce0796df0d54c5bf6b2f9067a96d10395c454b608f26669f236842a575f23",
+      "rationale": "Clear visual mismatch between current tabletop target and goal tray placement; authorize geometric pickup skill.",
+      "skill": "continue",
+      "tool_checks": {
+        "left_start_goal_diff_px": 475,
+        "right_start_goal_diff_px": 1071
+      }
+    },
+    "CASE_13:d1": {
+      "case_id": "CASE_13",
+      "checkpoint": "post_lift",
+      "confidence": "high",
+      "decision_index": 1,
+      "observed_evidence": "Gripper opening is 0.0730 (empty jaws) and right camera is blank grey; left camera is partially occluded by the cyan fixture block (L_start_match=0.992 on visible tail) and closed jaws sit directly over the bolt shank in wrist view.",
+      "packet_sha256": "c186a4085cf8b9c7e974d002ed0a4377a03bc2b3014496cec5f0e0ab3eef1a6e",
+      "rationale": "Right view is obscured and left view is partially blocked by the fixture; execute reobserve vantage move to get an unobstructed wrist/left view of the bolt before committing retry.",
+      "skill": "reobserve",
+      "tool_checks": {
+        "gripper": 0.073,
+        "left_blank": false,
+        "left_start_match": 0.992,
+        "palm_rise_m": 0.15809,
+        "right_blank": true,
+        "right_start_match": 0.0,
+        "wrist_blank": false
+      }
+    },
+    "CASE_13:d2": {
+      "case_id": "CASE_13",
+      "checkpoint": "post_reobserve",
+      "confidence": "high",
+      "decision_index": 2,
+      "observed_evidence": "From the reobserve vantage, the wrist camera now shows the entire M30 bolt lying completely unobstructed on the wood tabletop below the empty closed jaws (gripper=0.0731), corroborated by left view (L_start_match=0.992), while right remains blank.",
+      "packet_sha256": "4788cf4c7e63ec8608f223effaa5f553529709f04a538187486d72deae68c93f",
+      "rationale": "Unobstructed wrist+left visual confirmation after reobserve proves missed pickup with a clean tabletop target; authorize bounded retry.",
+      "skill": "retry",
+      "tool_checks": {
+        "gripper": 0.0731,
+        "left_blank": false,
+        "left_start_match": 0.992,
+        "palm_rise_m": 0.21073,
+        "right_blank": true,
+        "right_start_match": 0.0,
+        "wrist_blank": false
+      }
+    },
+    "CASE_13:d3": {
+      "case_id": "CASE_13",
+      "checkpoint": "post_retry_lift",
+      "confidence": "high",
+      "decision_index": 3,
+      "observed_evidence": "After reobserve->retry lift, right camera remains blank grey, but live wrist and left views clearly show the M30 bolt clamped between the lifted gripper pads with an empty tabletop source (L_goal_match=0.901) and gripper=0.2555.",
+      "packet_sha256": "e29dfa0dffd758785cbc0295a807ca8df05da1772d3c409f279cfca4be437fe1",
+      "rationale": "Reobserved retry pickup physically verified in live wrist+left views and proprio; continue to tray transfer.",
+      "skill": "continue",
+      "tool_checks": {
+        "gripper": 0.2555,
+        "left_blank": false,
+        "left_goal_match": 0.901,
+        "palm_rise_m": 0.14991,
+        "right_blank": true,
+        "wrist_blank": false
+      }
+    },
+    "CASE_14:d0": {
+      "case_id": "CASE_14",
+      "checkpoint": "pre_grasp",
+      "confidence": "high",
+      "decision_index": 0,
+      "observed_evidence": "Target fastener visibly on tabletop and absent from cyan tray across wrist/left/right views (R_diff_px=1417, L_diff_px=803).",
+      "packet_sha256": "734dcf70d2ad071c6db92e3d6f8b57e0729e83ab19fe39195b2776734141f7db",
+      "rationale": "Clear visual mismatch between current tabletop target and goal tray placement; authorize geometric pickup skill.",
+      "skill": "continue",
+      "tool_checks": {
+        "left_start_goal_diff_px": 803,
+        "right_start_goal_diff_px": 1417
+      }
+    },
+    "CASE_14:d1": {
+      "case_id": "CASE_14",
+      "checkpoint": "post_lift",
+      "confidence": "high",
+      "decision_index": 1,
+      "observed_evidence": "Gripper opening is 0.0730 (empty jaws) and right camera is blank grey; left view shows bolt on table near clutter nut (L_start_match=0.954) and wrist view shows closed pads above bolt shank.",
+      "packet_sha256": "83107f8a1f1662d76d5c4c3c9ceeef1b23fa9c5282c7b68d84cdfb412ed83a20",
+      "rationale": "Primary right side camera is obscured with a nearby clutter nut; execute bounded reobserve vantage move to verify unobstructed bolt pose before retrying.",
+      "skill": "reobserve",
+      "tool_checks": {
+        "gripper": 0.073,
+        "left_blank": false,
+        "left_start_match": 0.954,
+        "palm_rise_m": 0.15872,
+        "right_blank": true,
+        "right_start_match": 0.0,
+        "wrist_blank": false
+      }
+    },
+    "CASE_14:d2": {
+      "case_id": "CASE_14",
+      "checkpoint": "post_reobserve",
+      "confidence": "high",
+      "decision_index": 2,
+      "observed_evidence": "From the reobserve vantage, the wrist camera clearly shows the full M30 bolt lying flat on the tabletop well-separated from the small clutter nut above it, jaws are empty (gripper=0.0730), and left view confirms bolt at source (L_start_match=0.955) while right remains blank.",
+      "packet_sha256": "f16708bd67cab41b9b0085568a302b45e1ca1dfd4db1d3ccd86f30c6d6e39ad7",
+      "rationale": "Clean overhead visual separation of target bolt from clutter nut confirms safe reacquisition; authorize bounded retry.",
+      "skill": "retry",
+      "tool_checks": {
+        "gripper": 0.073,
+        "left_blank": false,
+        "left_start_match": 0.955,
+        "palm_rise_m": 0.21082,
+        "right_blank": true,
+        "right_start_match": 0.0,
+        "wrist_blank": false
+      }
+    },
+    "CASE_14:d3": {
+      "case_id": "CASE_14",
+      "checkpoint": "post_retry_lift",
+      "confidence": "high",
+      "decision_index": 3,
+      "observed_evidence": "After reobserve->retry lift, right camera remains blank grey, but live wrist and left views clearly show the M30 bolt clamped in the lifted jaws while the nearby clutter nut stays untouched on the table (L_goal_match=0.635), gripper=0.2555.",
+      "packet_sha256": "32d896d379b9ca3d9a907bc468474ee70e1f8e8bcb1bb7abc833631609d490d9",
+      "rationale": "Reobserved retry pickup physically verified without disturbing clutter; continue to tray transfer.",
+      "skill": "continue",
+      "tool_checks": {
+        "gripper": 0.2555,
+        "left_blank": false,
+        "left_goal_match": 0.635,
+        "palm_rise_m": 0.15049,
+        "right_blank": true,
+        "wrist_blank": false
+      }
+    },
+    "CASE_15:d0": {
+      "case_id": "CASE_15",
+      "checkpoint": "pre_grasp",
+      "confidence": "high",
+      "decision_index": 0,
+      "observed_evidence": "Target fastener visibly on tabletop and absent from cyan tray across wrist/left/right views (R_diff_px=1076, L_diff_px=871).",
+      "packet_sha256": "ae70920f33547039700e54cc088e118ab1a1648782c1a1f0995ed36f9302f1dd",
+      "rationale": "Clear visual mismatch between current tabletop target and goal tray placement; authorize geometric pickup skill.",
+      "skill": "continue",
+      "tool_checks": {
+        "left_start_goal_diff_px": 871,
+        "right_start_goal_diff_px": 1076
+      }
+    },
+    "CASE_16:d0": {
+      "case_id": "CASE_16",
+      "checkpoint": "pre_grasp",
+      "confidence": "high",
+      "decision_index": 0,
+      "observed_evidence": "Target fastener visibly on tabletop and absent from cyan tray across wrist/left/right views (R_diff_px=532, L_diff_px=256).",
+      "packet_sha256": "d335081d563b822cd7a15c4ae0aec95c0a9d3022195f0a2ff8ceb26da0b2b9e7",
+      "rationale": "Clear visual mismatch between current tabletop target and goal tray placement; authorize geometric pickup skill.",
+      "skill": "continue",
+      "tool_checks": {
+        "left_start_goal_diff_px": 256,
+        "right_start_goal_diff_px": 532
+      }
+    },
+    "CASE_16:d1": {
+      "case_id": "CASE_16",
+      "checkpoint": "post_lift",
+      "confidence": "high",
+      "decision_index": 1,
+      "observed_evidence": "All three cameras live; M33 grey washer ring is visibly clamped between the raised gripper pads in wrist/left/right views, table source is cleared (L/R goal_match=1.0), and gripper opening is 0.4439.",
+      "packet_sha256": "5f9dc3cffa64dbcda549bf99342d734df6454154b639d2a0ca22e19082f1f3e0",
+      "rationale": "Secure washer grasp visually confirmed across all three cameras; continue to transfer.",
+      "skill": "continue",
+      "tool_checks": {
+        "gripper": 0.4439,
+        "left_blank": false,
+        "left_start_match": 0.0,
+        "palm_rise_m": 0.18603,
+        "right_blank": false,
+        "right_start_match": 0.0,
+        "wrist_blank": false
+      }
+    },
+    "CASE_17:d0": {
+      "case_id": "CASE_17",
+      "checkpoint": "pre_grasp",
+      "confidence": "high",
+      "decision_index": 0,
+      "observed_evidence": "Target fastener visibly on tabletop and absent from cyan tray across wrist/left/right views (R_diff_px=1076, L_diff_px=871).",
+      "packet_sha256": "53a82d4bb731c3e1a4995698ffa1612cca6b136c357506547d20d4eeac3e8fd0",
+      "rationale": "Clear visual mismatch between current tabletop target and goal tray placement; authorize geometric pickup skill.",
+      "skill": "continue",
+      "tool_checks": {
+        "left_start_goal_diff_px": 871,
+        "right_start_goal_diff_px": 1076
+      }
+    },
+    "CASE_18:d0": {
+      "case_id": "CASE_18",
+      "checkpoint": "pre_grasp",
+      "confidence": "high",
+      "decision_index": 0,
+      "observed_evidence": "Target fastener visibly on tabletop and absent from cyan tray across wrist/left/right views (R_diff_px=1934, L_diff_px=1155).",
+      "packet_sha256": "006a66f889dd4bde14d40c0276ddb28c3444f23cf2997eb721cad0545d4fede8",
+      "rationale": "Clear visual mismatch between current tabletop target and goal tray placement; authorize geometric pickup skill.",
+      "skill": "continue",
+      "tool_checks": {
+        "left_start_goal_diff_px": 1155,
+        "right_start_goal_diff_px": 1934
+      }
+    }
+  },
+  "metadata": {
+    "pass": "frozen_final",
+    "planner": "Gemini Neon",
+    "split": "heldout_eval"
+  }
+}
