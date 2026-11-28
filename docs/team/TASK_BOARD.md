@@ -6,13 +6,13 @@ Status values: `READY`, `WAITING`, `ACTIVE`, `VERIFY`, `DONE`, `BLOCKED`. A scaf
 
 ## First submission — Kazy
 
-**Prepared; official submission status unconfirmed.** Kazy owns the form submission; Vikkash coordinates the shared cooldown.
+**Accepted at 13:23 London on 28 November.** Kazy submitted [Dexterous run #33](https://aiengine.exchange/sessions/045d4495-f69a-4c4a-bd6c-91b3394e84c3/policy/33) using the public team repository. The dashboard confirmed both revisions below. The next hourly slot is around **14:23 London**. Vikkash coordinates the shared cooldown.
 
-**Release available.** Kazy merged the placement controller and calibration exporter in `83680c22`. Vikkash independently verified the exported files against the [team release commit](https://github.com/vikkash27/reality-check-hack/tree/4437ceb9dcab7be8e8e52ee15bed89dd37d857a3) and the calibration payload against the [public HF revision](https://huggingface.co/Kazybek/dexterous-visionik-v1/tree/ab823f483316f619f091c7a2201249b8ef1f5127). The ARM64 v13 self-test passed all ten checks. Full public bolt-to-tray practice solved seeds 0 and 2 for 99.34 and 99.67 points using the byte-identical export. The published code solved an additional seed 4 for 101.82 points in 187 steps. All three obtained full precision with zero clamps. Seeds 0 and 2 informed development. Washer and fixture instructions still hold. Official submission remains with Kazy. [Seeds 0 and 2](../../evaluation/evidence/kazy_visionik/seeds_0_2.json) · [Seed 4](../../evaluation/evidence/kazy_visionik/seed_4.json)
+**Release available.** Kazy merged the placement controller and calibration exporter in `83680c22`. Vikkash independently verified the exported files against the [team release commit](https://github.com/vikkash27/reality-check-hack/tree/4437ceb9dcab7be8e8e52ee15bed89dd37d857a3) and the calibration payload against the [public HF revision](https://huggingface.co/Kazybek/dexterous-visionik-v1/tree/ab823f483316f619f091c7a2201249b8ef1f5127). The ARM64 v13 self-test passed all ten checks. Full public bolt-to-tray practice solved seeds 0 and 2 for 99.34 and 99.67 points using the byte-identical export. The published code solved an additional seed 4 for 101.82 points in 187 steps. All three obtained full precision with zero clamps. Seeds 0 and 2 informed development. Washer and fixture instructions still hold. [Seeds 0 and 2](../../evaluation/evidence/kazy_visionik/seeds_0_2.json) · [Seed 4](../../evaluation/evidence/kazy_visionik/seed_4.json)
 
 **Priority 1: scripted baseline.** Kazy selects the scripted policy, verifies its root manifest and entry point, runs the official self-test and public practice on the exact candidate, and takes that revision through the submission pipeline. Vikkash coordinates the team cooldown and release visibility. Teammate 4 captures case-level results. FLUX training can progress independently of this submission.
 
-The release is now in the **public team repository**, branch `runtime/visionik-v1`, at the same verified code SHA. Use these four exact submission-form values:
+The release is now in the **public team repository**, branch `runtime/visionik-v1`, at the same verified code SHA. Run #33 used these values.
 
 | Form field | Value |
 |---|---|
@@ -25,7 +25,7 @@ The pinned release root selects `challenger:VisionIK`; `main` still selects `pol
 
 The [Modal pinned amd64 v13 gate](https://modal.com/apps/kazybekkh/main/ap-ozSmQrm4dWnDDDYN25EU0L) passed on RTX PRO 6000: 20 release hashes, `rc_runtime` selfcheck and actual HTTP/duplicate/malformed-request checks, UID 10001, external networking blocked. Seeds 0 and 2 both succeeded in 222/225 steps for 99.344028/99.150375 points (mean 99.247202); each used under 0.3 seconds of the runner's 90-second act budget. This was a shared-sandbox practice check, not full organiser Docker isolation or an official submission.
 
-Record the dashboard acceptance timestamp, submission/run ID, outcome and earliest next submission here once confirmed. **Acceptance and cooldown start are not yet confirmed in this task record.** [Official submission guide](../competition/contestants/SUBMIT.md)
+The official dashboard showed the run queued, with zero teams ahead. The score is pending. [Official submission guide](../competition/contestants/SUBMIT.md)
 
 ## Core work
 
