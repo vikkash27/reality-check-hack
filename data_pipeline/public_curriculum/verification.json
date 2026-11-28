@@ -1,0 +1,65 @@
+{
+  "release": {
+    "windows": 8681,
+    "manifest_sha256": "afe0ba033bb8721c0122d725261827c0b2cc5fe66aa5fc39ff3012b3c731844b"
+  },
+  "raw_replay_archive": {
+    "tar_sha256": "0adc4d8c2cea21fcae890795558c2e348f10a1ea42c7d350c5ce9631b31f0feb",
+    "bytes": 2297088000,
+    "volume": "reality-check-flux3-pilot",
+    "volume_path": "datasets/public-curriculum/ffb8db6/0adc4d8c2cea21fcae890795558c2e348f10a1ea42c7d350c5ce9631b31f0feb/replay.tar"
+  },
+  "shard_catalog_sha256": "86c5322c74cbf9db90f17c915d3eb8d6c9e8980d372a16948858049480392fc8",
+  "training_archives_bytes": 2021468160,
+  "all_twelve_uploaded": true,
+  "remote_shard_00_download_checksum_verified": true,
+  "rollouts_replayed": 128,
+  "control_steps_replayed": 92432,
+  "serialized_window_audit": {
+    "windows": {
+      "train": 8146,
+      "validation": 535
+    },
+    "unique_current_and_state": 8681,
+    "unique_admitted_parents": 78,
+    "cross_split_inputs": 0,
+    "cross_split_parents": 0,
+    "byte_checks": [
+      "six_wire_views_after_preprocessing",
+      "measured_state_float32",
+      "applied_command_chunk_float32",
+      "commanded_target_differences_float64",
+      "absolute_gripper_float64"
+    ]
+  },
+  "source_run": {
+    "protocol_commit": "ffb8db6",
+    "collector_commit": "38d6959",
+    "pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+    "teacher": "7dc723c6ce81fac35d72a179f6be42bc5663d0c3",
+    "native_engine": {
+      "bundle_published_from": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+      "engine_image_id": "sha256:099424b5ca365e5f197f37301ebe0935b0f8a232a02c7ec01eb13351a9b43d17",
+      "engine_uv_lock_sha256": "127c8fa9b70ff84d1aff4c0008c981c83edce80c09a38ee6774e608cbea01e2a",
+      "mujoco": "4.0.1",
+      "numpy": "2.4.6",
+      "python": "3.11.15",
+      "platform": "macOS-27.0-arm64-arm-64bit",
+      "mujoco_gl": "cgl"
+    },
+    "workers": 3,
+    "safety": "enforce",
+    "gpu_jobs": 0,
+    "wall_minutes_to_shard_12": 15.14
+  },
+  "checks": {
+    "scaffold": "273 tests passed or skipped (16 skipped), LOCAL CHECKS PASSED",
+    "focused": "3 passed"
+  },
+  "sealed_panel": {
+    "reserved": 32,
+    "executed": 0,
+    "run88_paired_gain": null,
+    "student_revision": null
+  }
+}

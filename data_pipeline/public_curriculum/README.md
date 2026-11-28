@@ -41,3 +41,26 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
 The predeclared protocol uses consecutive independent seeds and stock public variation; no trajectory outcome selects or replaces a seed. Siblings use the same episode draw and regenerate the goal after the 3 mm translation. Their clearance check can reject a translated start, in which case its ledger records the reason. All attempted physical episodes run to a scored success, enforced protective stop, or the 1,200-step limit.
 
 The assembled release computes every route from the instruction. The initial shard-level route hint can be `unknown` for the fixture phrasing “smaller of the two bolts”. Use the assembled rows or the standalone `routing.py` at inference.
+
+## Measured curriculum
+
+DEX-11/16, core simulation/data lane, integration base `bd8fc0e`. Collection used the grey-kit participant at `7dc723c`, the five verified weight files at `ab823f4`, and stock pack `60b22ac`. Native macOS arm64 MuJoCo 4.0.1 ran with three CPU workers and enforced safety. Generation, replay and the twelve local shard publications took 15.1 minutes. The dataset has 104 independent executed parents, 24 paired siblings, and 32 additional sealed parents awaiting a frozen student.
+
+| Cohort | Executed | Teacher placements | Admitted windows |
+|---|---:|---:|---:|
+| Independent TRAIN, M30 bolt to tray | 24 | 16 | 590 |
+| Independent TRAIN, M33 washer to tray | 24 | 11 | 527 |
+| Independent TRAIN, two-part fixture | 48 | 44 | 5,445 |
+| Shifted TRAIN siblings | 24 | 18 | 1,584 |
+| Independent development | 8 | 6 | 535 |
+
+All 128 trajectories produced distinct reset hashes. The 33 failures comprise 28 time limits and five TCP-force stops. Across 17 pairs with two successful placements, the first 16 applied joint commands differed in every pair. One further parent contributed a successful shifted trajectory after its clean attempt failed. Thus 72 independent TRAIN parents contributed 8,146 positive windows. The 535 development windows are reserved for development. The frozen evaluation panel has zero executed resets.
+
+Each room contributed 24 independent TRAIN parents. The pack produced 21 uncluttered starts, 41 with one clutter part and 34 with two. All 96 had distinct fixture poses, light directions and tripod offsets. Realized tray bolts included 13 lying, six standing and five leaning. All 24 tray washers were flat. The 48 fixture starts included 16 leaning M16 bolts and 15 edge/tilted M30 nuts. Fixture yaw spanned −104.85° to −75.56°. The full goal-by-posture counts are in `results.json`. Independent washer placements and standing-bolt placements remain the sparsest successful tray groups. These are teacher collection results. The evaluation owner still needs a frozen student before scoring the paired Run 88 comparison.
+
+The replay archive contains the original camera JPEGs at every participant call, episode ledgers and trajectory journals for all successes and failures. Retrieve the path and SHA-256 from `verification.json`, extract it alongside the shard directories, and run the independent checks below with the pinned engine. The trained model receives none of the evaluator-only pose and outcome metadata.
+
+```sh
+python -m data_pipeline.public_curriculum.replay /path/to/data
+python -m data_pipeline.public_curriculum.audit /path/to/data /path/to/data/release-v2-12
+```
