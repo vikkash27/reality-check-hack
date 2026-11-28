@@ -21,6 +21,13 @@ class TransferWorld:
     def __init__(self, case: Case, engine_dir=None, width=640, height=360):
         self.case = case
         self.eng = load(engine_dir)
+        try:
+            from rc_engine.arm_limits import SafetyBox
+        except ImportError as exc:
+            raise RuntimeError(
+                "TransferWorld requires a practice engine with SafetyBox (60b22ac or later)"
+            ) from exc
+
         self.mj = self.eng.mujoco
         self.width, self.height = width, height
         self._renderer = None
@@ -42,6 +49,7 @@ class TransferWorld:
             self._grip_joint = self.model.joint(robot.GRIPPER_JOINT).id
             self._grip_act = self.model.actuator(robot.GRIPPER_ACTUATOR).id
             self._speed = SpeedScaler(self.model, 0.05)
+            self._box = SafetyBox(self.model)
             self._home = np.array(robot.HOME_Q)
             self._gain_ratio = np.divide(robot.ARM_KV, robot.ARM_KP)
             self._robot_root = self.model.body_rootid[self.model.body("base_link").id]
@@ -49,6 +57,7 @@ class TransferWorld:
 
     def reset(self):
         self.steps = self._hold = self._order_count = 0
+        self.applied_rows: list[tuple[float, ...]] = []
         self._goals_rgb = None
         if self._pack:
             env = self._pack
@@ -202,13 +211,16 @@ class TransferWorld:
         }
 
     def step(self, action):
+        """Apply one complete control row. A terminal episode must be reset before stepping."""
+        if self._score["done"]:
+            raise RuntimeError("episode is done; call reset before stepping")
         row = np.asarray(action, dtype=float)
         if row.shape != (7,) or not np.isfinite(row).all():
             raise ValueError("expected six finite joint increments and one gripper target")
-        if self.steps >= 1200:
-            raise RuntimeError("1200-step horizon reached")
         delta = np.clip(row[:6], -0.05, 0.05)
         opening = float(np.clip(row[6], 0.0, 1.0))
+        before = self.target.copy()
+        stop = None
         if self._pack:
             result = self._pack.step(self.eng.schema.JointDelta(delta.tolist(), opening))
             self.steps = self._pack.step_count
@@ -217,6 +229,8 @@ class TransferWorld:
             self._score = self._result(
                 result.success, ev.counted, len(ev.goals), ev.counted / len(ev.goals)
             )
+            self._score["done"] = result.done or self._score["done"]
+            stop = (result.limits or {}).get("protective_stop")
         else:
             m, d = self.model, self.data
             lo, hi = m.actuator_ctrlrange[:6].T
@@ -227,13 +241,25 @@ class TransferWorld:
             opened, closed = m.actuator_ctrlrange[self._grip_act]
             d.ctrl[self._grip_act] = closed + opening * (opened - closed)
             feedforward = self._gain_ratio * (delta / 0.05)
+            # The first violation wins. Finish this row, including its remaining physics substeps.
+            violation = None
             for _ in range(10):
                 self._cmd += 0.05 * (self.target - self._cmd)
                 d.ctrl[:6] = np.clip(self._cmd + feedforward, lo, hi)
                 self.mj.mj_step(m, d)
+                violation = violation or self._box.check(d)
             self.mj.mj_forward(m, d)
+            violation = violation or self._box.check(d)
             self.steps += 1
+            if violation is not None:
+                limit, value = violation
+                stop = {"limit": limit, "value": round(value, 3), "step": self.steps}
             self._score = self._team_score(advance=True)
+        self.applied_rows.append((*(self.target - before).tolist(), opening))
+        if stop is not None:
+            self._score.update(done=True, success=False, protective_stop=dict(stop), end_reason="protective_stop")
+        elif self._score["done"]:
+            self._score["end_reason"] = "done" if self._score["success"] else "step_limit"
         return self.score()
 
     def _result(self, success, placed, total, progress):
@@ -306,7 +332,10 @@ class TransferWorld:
         return dict(**result, hold_steps=self._hold, decoys_clear=clear)
 
     def score(self):
-        return self._score.copy()
+        result = self._score.copy()
+        if "protective_stop" in result:
+            result["protective_stop"] = result["protective_stop"].copy()
+        return result
 
     def close(self):
         if self._renderer is not None:

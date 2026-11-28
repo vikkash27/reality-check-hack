@@ -1,0 +1,191 @@
+{
+  "panel": "diagnostic",
+  "pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+  "weights_sha256": "85e21066286a3c1c6a48f8fffec07c144d89fa162c1d1a4134a7e614fefb2a77",
+  "sources": {
+    "submitted": "e795998212f7024918f1ca918c84eac8495aa3fffa80f678aab148f7e45584c8",
+    "handoff": "307bbf4a3cd4935db65ed144666960bca9816c87ba11e20e3b7d8250752eb521",
+    "challenger": "89af0a077bef7774df19ccc9b65c1721236b2fda49b2a0c2b17ca6ed2edd18f6"
+  },
+  "pairs": [
+    {
+      "task": "lab_ordered_fixture",
+      "seed": 746700,
+      "room": "office",
+      "instruction": "First seat the nut in its matching hex pocket, then stand the smaller bolt in its matching hole. Leave the larger bolt on the table.",
+      "initial_images": "6d2046b349d1a330199a0075419c486a185ba935fa4eb72513e980bc052fb905",
+      "initial_state": "24bc225165e268803b694f34d32ec6908368c48999b9c8f4d80d3e59897becf6",
+      "terminal": {
+        "submitted": {
+          "success": false,
+          "score": 0.0,
+          "steps": 1200,
+          "action_hash": "c6fa256ea7439229b8fbc1206cf5032f5395430070316686c308667a1c2ab6aa",
+          "selected": [],
+          "reason": "unobserved fixture",
+          "finished": [],
+          "first_contact": {},
+          "stop": null,
+          "safety_peaks": {
+            "tcp_force_n": 0.0,
+            "momentum_kg_m_s": 0.00034897191110780704,
+            "power_w": 7.114433170688747e-06
+          },
+          "in_process_act_s": 0.0096,
+          "calls": 75,
+          "final": {
+            "goals": {
+              "nut": {
+                "met": false,
+                "pose_ok": false,
+                "released": true,
+                "at_rest": true,
+                "wrong_seat": null,
+                "distance_m": 0.25941,
+                "quality": 0.0
+              },
+              "small_bolt": {
+                "met": false,
+                "pose_ok": false,
+                "released": true,
+                "at_rest": true,
+                "wrong_seat": null,
+                "distance_m": 0.1711,
+                "quality": 0.0
+              }
+            },
+            "violations": []
+          }
+        },
+        "handoff": {
+          "success": false,
+          "score": 0.0,
+          "steps": 1200,
+          "action_hash": "c6fa256ea7439229b8fbc1206cf5032f5395430070316686c308667a1c2ab6aa",
+          "selected": [],
+          "reason": "unobserved fixture",
+          "finished": [],
+          "first_contact": {},
+          "stop": null,
+          "safety_peaks": {
+            "tcp_force_n": 0.0,
+            "momentum_kg_m_s": 0.00034897191110780704,
+            "power_w": 7.114433170688747e-06
+          },
+          "in_process_act_s": 0.0488,
+          "calls": 75,
+          "final": {
+            "goals": {
+              "nut": {
+                "met": false,
+                "pose_ok": false,
+                "released": true,
+                "at_rest": true,
+                "wrong_seat": null,
+                "distance_m": 0.25941,
+                "quality": 0.0
+              },
+              "small_bolt": {
+                "met": false,
+                "pose_ok": false,
+                "released": true,
+                "at_rest": true,
+                "wrong_seat": null,
+                "distance_m": 0.1711,
+                "quality": 0.0
+              }
+            },
+            "violations": []
+          }
+        },
+        "challenger": {
+          "success": true,
+          "score": 76.37841493714768,
+          "steps": 1003,
+          "action_hash": "2dff9a14a40a104412d4fb7c878213112aeb05b76a180ab62eceee974f24faa0",
+          "selected": [
+            {
+              "kind": "nut",
+              "seat": "hex_m30",
+              "source_xy": [
+                0.82186,
+                -0.23931
+              ],
+              "target_xy": [
+                0.70354,
+                -0.02725
+              ],
+              "pose": "lying",
+              "size": 30,
+              "nearest": "nut",
+              "source_error_mm": 4.62,
+              "seat_error_mm": 1.75
+            },
+            {
+              "kind": "bolt",
+              "seat": "bore_m16",
+              "source_xy": [
+                0.55532,
+                -0.10659
+              ],
+              "target_xy": [
+                0.62559,
+                0.03848
+              ],
+              "pose": "leaning",
+              "size": 16,
+              "nearest": "small_bolt",
+              "source_error_mm": 0.59,
+              "seat_error_mm": 1.97
+            }
+          ],
+          "reason": null,
+          "finished": [
+            {
+              "skill": "nut_to_hex_m30",
+              "step": 304,
+              "stage": "done",
+              "reason": "",
+              "done": true
+            }
+          ],
+          "first_contact": {
+            "nut": 110,
+            "small_bolt": 424
+          },
+          "stop": null,
+          "safety_peaks": {
+            "tcp_force_n": 32.35380646537758,
+            "momentum_kg_m_s": 4.029938075055,
+            "power_w": 28.872865108000305
+          },
+          "in_process_act_s": 0.7004,
+          "calls": 155,
+          "final": {
+            "goals": {
+              "nut": {
+                "met": true,
+                "pose_ok": true,
+                "released": true,
+                "at_rest": true,
+                "wrong_seat": null,
+                "distance_m": 0.00129,
+                "quality": 0.8407
+              },
+              "small_bolt": {
+                "met": true,
+                "pose_ok": true,
+                "released": true,
+                "at_rest": true,
+                "wrong_seat": null,
+                "distance_m": 0.00031,
+                "quality": 1.0
+              }
+            },
+            "violations": []
+          }
+        }
+      }
+    }
+  ]
+}

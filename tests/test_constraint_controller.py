@@ -6,8 +6,10 @@ import unittest
 from pathlib import Path
 
 VISION = all(importlib.util.find_spec(m) for m in ("cv2", "numpy"))
+from data_pipeline.sim.engine import DEFAULT_ENGINE_DIR
+
 ENGINE = Path(
-    os.environ.get("RC_ENGINE_DIR", Path.home() / "Downloads/reality-check-practice/engine")
+    os.environ.get("RC_ENGINE_DIR", DEFAULT_ENGINE_DIR)
 )
 NATIVE = (
     VISION and importlib.util.find_spec("mujoco") and (ENGINE / "rc_engine/embodiment.py").is_file()

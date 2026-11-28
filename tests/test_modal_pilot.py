@@ -6,19 +6,17 @@ import stat
 import tempfile
 import unittest
 
-from infra.modal.pilot import ROOT, stage
+from infra.modal.pilot import ROOT, find_pinned_archive, stage
 
 
 class ModalPilotStageTests(unittest.TestCase):
     def test_staged_hold_is_readable_by_submission_uid(self):
-        downloads = Path.home() / "Downloads"
-        pack = downloads / "reality-check-practice"
-        archive = downloads / "reality-check-contestant-pack.zip"
-        if not (pack.is_dir() and archive.is_file() and shutil.which("uv")):
-            self.skipTest("requires the participant pack, archive and uv for the frozen lock")
+        archive = find_pinned_archive()
+        if not archive or not shutil.which("uv"):
+            self.skipTest("requires the SHA-pinned participant archive and uv")
         with tempfile.TemporaryDirectory() as temporary:
             directory = Path(temporary)
-            provenance = stage(pack, archive, directory)
+            provenance = stage(None, archive, directory)
             fixture = directory / "weights/policy_config.json"
             self.assertEqual(stat.S_IMODE(fixture.stat().st_mode), 0o444)
             self.assertEqual(json.loads(fixture.read_text())["backend"], "hold")

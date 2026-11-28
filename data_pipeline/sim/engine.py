@@ -8,7 +8,11 @@ import sys
 from pathlib import Path
 from types import SimpleNamespace
 
-DEFAULT_ENGINE_DIR = Path.home() / "Downloads" / "reality-check-practice" / "engine"
+IMPORTED_ENGINE_DIR = Path(__file__).resolve().parents[2] / ".local/contestant-pack/engine"
+DEFAULT_ENGINE_DIR = (
+    IMPORTED_ENGINE_DIR if IMPORTED_ENGINE_DIR.is_dir()
+    else Path.home() / "Downloads" / "reality-check-practice" / "engine"
+)
 ENV_VAR = "RC_ENGINE_DIR"
 
 

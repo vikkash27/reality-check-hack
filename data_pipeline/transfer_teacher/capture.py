@@ -134,12 +134,12 @@ def trial(world, mj, max_steps):
                     ev["max_contact_lift_m"], float(world.data.xpos[b, 2] - start_z[b])
                 )
         targets.append(np.array(world.target).copy())
-        actions.append(applied(targets[-2], targets[-1], command[-1]))
+        actions.append(np.asarray(world.applied_rows[-1], dtype=float))
         states.append(measured(world))
         commands.append(command)
         phases.append(phase)
         hashes.append(state_hash(world))
-        if result["success"] or (
+        if result["done"] or (
             phase.endswith(".hold")
             and teacher.index == len(teacher.goals) - 1
             and teacher.controller.state.phase_step >= 24
