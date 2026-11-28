@@ -1,9 +1,10 @@
 """One-shot custodian tool. Publish only the blinded commitments, keep manifests offline."""
+
 import json
-from pathlib import Path
 import secrets
 import sys
 from hashlib import sha256
+from pathlib import Path
 
 from identity import digest
 from panel import FAMILIES, ROOMS, specification
@@ -19,27 +20,45 @@ def reserve(directory):
         for i, room in enumerate(ROOMS):
             for family in FAMILIES:
                 # A fresh fixture-relative layout as well as a new seed and episode ID.
-                xy = [[round(x + random.uniform(-.024, .024), 7),
-                       round(y + random.uniform(-.018, .018), 7)]
-                      for x,y in ((.71,-.16), (.82,-.28), (.67,-.34))]
+                xy = [
+                    [
+                        round(x + random.uniform(-0.024, 0.024), 7),
+                        round(y + random.uniform(-0.018, 0.018), 7),
+                    ]
+                    for x, y in ((0.71, -0.16), (0.82, -0.28), (0.67, -0.34))
+                ]
                 if i % 2:
                     xy[:2] = reversed(xy[:2])
                 seed = random.randrange(1200000000, 1900000000)
                 if seed in seen:
                     raise ValueError("duplicate seed")
                 seen.add(seed)
-                row = dict(parent=secrets.token_hex(16), family=family, index=i, room=room,
-                           seed=seed, xy=xy, cases=[])
+                row = {
+                    "parent": secrets.token_hex(16),
+                    "family": family,
+                    "index": i,
+                    "room": room,
+                    "seed": seed,
+                    "xy": xy,
+                    "cases": [],
+                }
                 for v in range(2 if family == "goal" else 1):
-                    row["cases"].append(dict(episode_id=secrets.token_hex(16),
-                                             spec=specification(row,v)))
+                    row["cases"].append(
+                        {
+                            "episode_id": secrets.token_hex(16),
+                            "spec": specification(row, v),
+                        }
+                    )
                 rows.append(row)
         path = directory / (split + ".json")
-        path.write_text(json.dumps(dict(split=split, parents=rows), indent=2) + "\n")
+        path.write_text(json.dumps({"split": split, "parents": rows}, indent=2) + "\n")
         path.chmod(0o600)
-        splits[split] = dict(manifest_sha256=sha256(path.read_bytes()).hexdigest(),
-                             parents=len(rows), cases=sum(len(r["cases"]) for r in rows),
-                             parent_commitments=[digest(r) for r in rows])
+        splits[split] = {
+            "manifest_sha256": sha256(path.read_bytes()).hexdigest(),
+            "parents": len(rows),
+            "cases": sum(len(r["cases"]) for r in rows),
+            "parent_commitments": [digest(r) for r in rows],
+        }
     return splits
 
 

@@ -1,4 +1,5 @@
 """Frozen stock-geometry task specifications. All seed-bearing inputs stay with evaluation."""
+
 FAMILIES = ("size", "order", "goal", "partial")
 ROOMS = ("office", "workshop", "industrial_bay", "real_cell")
 SEATS = ("bore_m16", "bore_m24", "bore_m30", "hex_m24", "hex_m30", "hex_m36", "tray")
@@ -15,9 +16,16 @@ def specification(parent, variant):
         instruction = f"Place the {wording} bolt in the tray. Leave the other pieces where they are."
     elif family == "order":
         sizes = ["bolt_m24x70", "nut_m24", "washer_m20"]
-        poses = ["standing" if flip else "lying", "lying" if flip else "on_edge", "lying"]
+        poses = [
+            "standing" if flip else "lying",
+            "lying" if flip else "on_edge",
+            "lying",
+        ]
         targets = [(0, "bore_m24"), (1, "hex_m24")]
-        words = ["insert the bolt into its matching hole", "seat the nut in its matching pocket"]
+        words = [
+            "insert the bolt into its matching hole",
+            "seat the nut in its matching pocket",
+        ]
         if flip:
             words.reverse()
             targets.reverse()
@@ -34,10 +42,30 @@ def specification(parent, variant):
         raise ValueError(family)
     ids = ["piece_a", "piece_b", "ring"]
     xy = parent["xy"]
-    parts = [dict(id=name, part=kind, spawn=dict(xy=pos, jitter=[.008, .009], yaw_jitter_deg=28,
-                                                     pose=pose))
-             for name, kind, pos, pose in zip(ids, sizes, xy, poses)]
-    return dict(task_id="anonymous_tabletop", kind="tabletop", visibility="public",
-                instructions=[instruction], parts=parts, goals=[dict(part=ids[i], seat=s) for i,s in targets],
-                ordered=family == "order", decoys=[dict(part=name, not_in=list(SEATS)) for i,name in
-                                                    enumerate(ids) if i not in dict(targets)])
+    parts = [
+        {
+            "id": name,
+            "part": kind,
+            "spawn": {
+                "xy": pos,
+                "jitter": [0.008, 0.009],
+                "yaw_jitter_deg": 28,
+                "pose": pose,
+            },
+        }
+        for name, kind, pos, pose in zip(ids, sizes, xy, poses)
+    ]
+    return {
+        "task_id": "anonymous_tabletop",
+        "kind": "tabletop",
+        "visibility": "public",
+        "instructions": [instruction],
+        "parts": parts,
+        "goals": [{"part": ids[i], "seat": s} for i, s in targets],
+        "ordered": family == "order",
+        "decoys": [
+            {"part": name, "not_in": list(SEATS)}
+            for i, name in enumerate(ids)
+            if i not in dict(targets)
+        ],
+    }
