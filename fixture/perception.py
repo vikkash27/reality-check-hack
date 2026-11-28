@@ -294,8 +294,15 @@ _DIRECTIONS = np.column_stack(
 )
 
 
-def _fit(pixels, camera, kind, source, obs):
-    verts, poses, headings, heights = _templates(kind)
+def _fit(pixels, camera, kind, source, obs, nut_size=30):
+    rim_radius, half_height = .0135, .0128
+    if kind == "nut" and nut_size != 30:
+        from kit_choice import NUT_MM, nut_templates
+        verts, poses, headings, heights = nut_templates(nut_size)
+        rim_radius *= nut_size / 30
+        half_height = NUT_MM[nut_size][1] / 2000
+    else:
+        verts, poses, headings, heights = _templates(kind)
     hull = cv2.convexHull(pixels.astype("f")).reshape(-1, 2)
     supports = hull @ _DIRECTIONS.T
     lower, upper = supports.min(0), supports.max(0)
@@ -318,7 +325,7 @@ def _fit(pixels, camera, kind, source, obs):
         distance = cv2.distanceTransform(255 - edges, cv2.DIST_L2, 3)
         a = np.arange(36) * np.pi / 18
         rim = np.column_stack(
-            [0.0135 * np.cos(a), 0.0135 * np.sin(a), np.zeros_like(a)]
+            [rim_radius * np.cos(a), rim_radius * np.sin(a), np.zeros_like(a)]
         )
         normal = np.column_stack(
             [np.cos(headings), np.sin(headings), np.zeros(len(poses))]
@@ -333,7 +340,7 @@ def _fit(pixels, camera, kind, source, obs):
             upright,
         )
         rim_world = (
-            xyz[:, None, :] + planar + (0.0128 * normal * sign[:, None])[:, None, :]
+            xyz[:, None, :] + planar + (half_height * normal * sign[:, None])[:, None, :]
         )
         pix = np.rint(_project(rim_world, camera)).astype(int)
         err += 1.6 * np.minimum(
@@ -365,7 +372,12 @@ def _fit(pixels, camera, kind, source, obs):
             xyz[lean, :2] = local[lean] @ rz(yaw)[:2, :2].T + origin
             headings = np.where(lean, yaw + np.pi, headings)
     index = int(err.argmin())
+    evidence = {}
+    if nut_size != 30:
+        evidence = {"error_px": float(err[index]),
+                    "margin_px": float(err[poses != poses[index]].min() - err[index])}
     return {
+        **evidence,
         "xy": xyz[index, :2],
         "yaw": float(headings[index]),
         "pose": str(poses[index]),

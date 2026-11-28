@@ -25,7 +25,7 @@ def packet(rows):
     ]}
 
 
-def flat_rim(obs, prior):
+def flat_rim(obs, prior, width=.046, height=.0256):
     """Register the six upper flats in the wrist image to the M30 drawing."""
     image = decode(obs["images"]["wrist"]).astype(np.int16)
     camera = wrist_camera(obs["proprio"])
@@ -43,12 +43,12 @@ def flat_rim(obs, prior):
         for idx, contour in enumerate(contours):
             if hierarchy[0, idx, 2] < 0 or cv2.contourArea(contour) < 90:
                 continue
-            world = on_plane(contour[:, 0], camera, TABLE_Z + .0256)[:, :2]
+            world = on_plane(contour[:, 0], camera, TABLE_Z + height)[:, :2]
             xy = (world.max(0) + world.min(0)) / 2
-            if np.linalg.norm(xy - prior) > .024 or np.any(np.abs(np.ptp(world, axis=0) - .050) > .010):
+            if np.linalg.norm(xy - prior) > .024 or np.any(np.abs(np.ptp(world, axis=0) - .050 * width / .046) > .010):
                 continue
             support = ((world - xy) @ normals.transpose(0, 2, 1)).max(axis=1)
-            err = np.sqrt(np.mean((support - .023) ** 2, axis=1))
+            err = np.sqrt(np.mean((support - width / 2) ** 2, axis=1))
             i = int(err.argmin())
             if err[i] < .002 and (best is None or err[i] < best[0]):
                 # Refine the centre using the midpoint of opposite supporting lines.
@@ -60,6 +60,10 @@ def flat_rim(obs, prior):
 
 class NutSkill:
     """The router supplies the commanded joint target on entry, including after another skill."""
+
+    half_height = .0128
+    pinch_height = .015
+    nut_size = 30
 
     def reset(self, obs, commanded_q):
         from .perception import fixture_targets, locate_part
@@ -130,16 +134,24 @@ class NutSkill:
         state = obs["proprio"]
         ee = np.array(state["ee_pos"])
         elapsed = step - self.start
+        if self.nut_size != 30 and self.stage in ("observe", "reobserve"):
+            self.refined = False
         if self.stage in ("observe", "reobserve") and np.linalg.norm(ee[:2] - self.xy) < .085:
-            part = locate_part(obs, "nut", prior=self.xy)
+            if self.nut_size == 30:
+                part = locate_part(obs, "nut", prior=self.xy)
+            else:
+                from kit_choice import wrist_pose
+                part = wrist_pose(obs, self.xy, self.nut_size)
+                # Require current wrist evidence even when a side view suggested an edge.
+                self.edge_yaw = None
             if part is not None and part["source"] == "wrist":
                 self.xy, self.nut_yaw = np.asarray(part["xy"]), float(part["yaw"])
-                if self.stage == "observe":
+                if self.stage == "observe" and self.nut_size == 30:
                     self.xy = .55 * self.xy + .45 * self.side_xy
                 self.pose = part["pose"]
                 self.refined = True
-        grasp_z = TABLE_Z + FINGER_REACH + .015
-        release_z = self.top_z + self.held[2] + .0128 + .005
+        grasp_z = TABLE_Z + FINGER_REACH + self.pinch_height
+        release_z = self.top_z + self.held[2] + self.half_height + .005
         push_start = self.xy - .064 * self.push
         push_end = self.xy + .025 * self.push
         where = {
@@ -171,7 +183,7 @@ class NutSkill:
             w, x, y, z = state["ee_quat"]
             skew = np.array([[0, -z, y], [z, 0, -x], [-y, x, 0]])
             palm = np.eye(3) + 2 * (w * skew + skew @ skew)
-            self.held = palm.T @ (np.r_[self.xy, TABLE_Z + .0128] - ee)
+            self.held = palm.T @ (np.r_[self.xy, TABLE_Z + self.half_height] - ee)
             self.place_xy = self.pocket - (rz(self.place_heading) @ rx(math.pi) @ self.held)[:2]
             self._enter("lift", step + 8)
         elif self.stage == "release" and elapsed >= 24:
@@ -194,7 +206,7 @@ class NutSkill:
                         self.attempt += 1
                         self._enter("push_approach", step + 8)
                 else:
-                    rim = flat_rim(obs, self.xy)
+                    rim = flat_rim(obs, self.xy) if self.nut_size == 30 else None
                     if rim is not None:
                         self.xy, self.nut_yaw = rim
                     self.heading = equivalent(self.nut_yaw + math.pi / 2, self.heading)

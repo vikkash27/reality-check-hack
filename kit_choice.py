@@ -34,23 +34,30 @@ def tray_from_registration(wrist):
     return origin + rz(yaw)[:2, :2] @ [-.0735, 0], yaw + np.pi / 2
 
 
+@lru_cache(maxsize=len(NUT_MM))
+def nut_templates(size):
+    width, height = NUT_MM[size]
+    verts, poses, headings, heights = perception._templates("nut")
+    # On-edge templates have the local thickness axis in the table plane.
+    # For a flat nut, thickness is vertical and across-flats is horizontal.
+    flat = poses == "lying"
+    scaled = verts.copy() * (width / 46)
+    scaled[flat, :, 2] = verts[flat, :, 2] * (height / 25.6)
+    axes = np.column_stack((np.cos(headings[~flat]), np.sin(headings[~flat]),
+                            np.zeros(sum(~flat))))
+    axial = (verts[~flat] * axes[:, None, :]).sum(2)[:, :, None] * axes[:, None, :]
+    scaled[~flat] += axial * (height / 25.6 - width / 46)
+    z = TABLE_Z + (heights - TABLE_Z) * np.where(flat, height / 25.6, width / 46)
+    return scaled, poses, headings, z
+
+
 @lru_cache(maxsize=1)
 def kit_models():
     rows = list(grounding.models())
-    verts, poses, headings, heights = perception._templates("nut")
-    for size, (width, height) in NUT_MM.items():
+    for size in NUT_MM:
         if size == 30:
             continue
-        # On-edge templates have the local thickness axis in the table plane.
-        # For a flat nut, thickness is vertical and across-flats is horizontal.
-        flat = poses == "lying"
-        scaled = verts.copy() * (width / 46)
-        scaled[flat, :, 2] = verts[flat, :, 2] * (height / 25.6)
-        axes = np.column_stack((np.cos(headings[~flat]), np.sin(headings[~flat]),
-                                np.zeros(sum(~flat))))
-        axial = (verts[~flat] * axes[:, None, :]).sum(2)[:, :, None] * axes[:, None, :]
-        scaled[~flat] += axial * (height / 25.6 - width / 46)
-        z = TABLE_Z + (heights - TABLE_Z) * np.where(flat, height / 25.6, width / 46)
+        scaled, _, _, z = nut_templates(size)
         rows.append(("nut", size, scaled[::3], z[::3]))
     return tuple(rows)
 
@@ -110,8 +117,28 @@ def nut_placement(obs, selector):
     target = pocket_evidence(obs, camera, origin, yaw, source.size)
     if target is None:
         return [], inventory, "goal pocket unconfirmed"
-    pose = perception._fit(source.pixels, camera, "nut", "side", obs)
-    pose["xy"] = source.xy.copy()
+    pose = perception._fit(source.pixels, camera, "nut", "side", obs, nut_size=source.size)
+    if source.size == 30:
+        pose["xy"] = source.xy.copy()
     placement = grounding.Placement("nut", f"hex_m{source.size}", pose, source, target,
                                     yaw + np.pi / 6, perception.TOP)
     return [placement], inventory, None
+
+
+def wrist_pose(obs, prior, size):
+    """Require a fresh local size-matched rim or a decisive silhouette and bore fit."""
+    from fixture.nut import flat_rim
+
+    detection = perception._wrist_blob(obs, "nut", prior)
+    if detection is None:
+        return None
+    pose = perception._fit(*detection, "nut", "wrist", obs, nut_size=size)
+    if np.linalg.norm(pose["xy"] - prior) > .035:
+        return None
+    width, height = np.array(NUT_MM[size]) / 1000
+    rim = flat_rim(obs, pose["xy"], width, height)
+    if rim is not None and np.linalg.norm(rim[0] - pose["xy"]) < .009:
+        return dict(pose, pose="lying", xy=rim[0], yaw=rim[1])
+    if pose["error_px"] <= 4.0 and pose["margin_px"] >= 1.0:
+        return pose
+    return None

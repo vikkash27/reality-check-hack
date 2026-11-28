@@ -22,6 +22,11 @@ class GroundedNut(NutSkill):
         self.last_step = self.last_packet = None
         self.done = self.failed = self.refined = False
         self.reason, self.attempt = '', 0
+        self.nut_size = placement.source.size
+        if self.nut_size != 30:
+            from kit_choice import NUT_MM
+            self.half_height = NUT_MM[self.nut_size][1] / 2000
+            self.pinch_height = self.half_height + .0022
         pose = placement.part
         self.xy = pose['xy'].copy()
         self.nut_yaw, self.pose = pose['yaw'], pose['pose']
