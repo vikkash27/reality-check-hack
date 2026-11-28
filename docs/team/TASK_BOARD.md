@@ -25,7 +25,7 @@ The pinned release root selects `challenger:VisionIK`; `main` still selects `pol
 
 The [Modal pinned amd64 v13 gate](https://modal.com/apps/kazybekkh/main/ap-ozSmQrm4dWnDDDYN25EU0L) passed on RTX PRO 6000: 20 release hashes, `rc_runtime` selfcheck and actual HTTP/duplicate/malformed-request checks, UID 10001, external networking blocked. Seeds 0 and 2 both succeeded in 222/225 steps for 99.344028/99.150375 points (mean 99.247202); each used under 0.3 seconds of the runner's 90-second act budget. This was a shared-sandbox practice check, not full organiser Docker isolation or an official submission.
 
-The official dashboard showed the run queued, with zero teams ahead. The score is pending. [Official submission guide](../competition/contestants/SUBMIT.md)
+**Official result, 13:40 London.** Run #33 scored **6.40 overall**. On the tray task, repetitions 1 and 2 succeeded at 100% placement precision (100.15 and 100.92 points). Repetitions 3 and 4 missed, yielding a task mean of **50.27**. The fixture task scored 0.00. The four hidden task scores were 0.00, 0.62, 0.00 and 0.00, each weighted 1.5 times a public task. All repetitions ended normally. [Official submission guide](../competition/contestants/SUBMIT.md)
 
 ## Core work
 
