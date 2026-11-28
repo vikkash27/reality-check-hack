@@ -142,7 +142,7 @@ class HandoffTests(unittest.TestCase):
         )
 
     def test_recorded_control_transports_after_bilateral_lift(self):
-        paths = list((HERE / "evidence/recorded").glob("*.json"))
+        paths = list((HERE / "evidence/recorded").glob("*-recorded.json"))
         self.assertEqual(len(paths), 3)
         for p in paths:
             r = json.loads(p.read_text())

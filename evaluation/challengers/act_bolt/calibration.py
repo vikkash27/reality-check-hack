@@ -1,10 +1,11 @@
 """Diagnose the public smoke cases using evaluator-only pad and bolt positions."""
 
 import argparse
-import gzip
 import json
 import math
 from pathlib import Path
+
+from .traces import verified_trace
 
 SEEDS = (7942100, 7942104, 7942106)
 
@@ -26,9 +27,7 @@ def compare(folder):
         for arm in ("act", "recorded"):
             path = folder / f"{seed}-{arm}.json"
             meta = json.loads(path.read_bytes())
-            rows[arm] = json.loads(
-                gzip.decompress(path.with_suffix(".json.gz").read_bytes())
-            )["rows"]
+            rows[arm] = json.loads(verified_trace(path))["rows"]
             close = meta["events"]["close"]
             groups[arm] = {
                 "first_close": sample(rows[arm], close) if close else None,

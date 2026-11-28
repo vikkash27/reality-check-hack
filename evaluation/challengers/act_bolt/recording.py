@@ -1,12 +1,13 @@
 """Build a synchronized Rerun review from participant JPEGs and executed-row traces."""
 
 import argparse
-import gzip
 import hashlib
 import json
 from pathlib import Path
 
 from evaluation.rerun_journal import CAMERAS, Episode, blueprint, log_episode
+
+from .traces import verified_trace
 
 
 def record(reports, images, output):
@@ -21,7 +22,7 @@ def record(reports, images, output):
     prefixes = []
     for report in reports:
         meta = json.loads(report.read_bytes())
-        trace = json.loads(gzip.decompress(report.with_suffix(".json.gz").read_bytes()))
+        trace = json.loads(verified_trace(report))
         ep = Episode(path=report, task_id="bolt_to_tray", seed=meta["case"]["seed"])
         ep.end = {
             "steps": meta["steps"],

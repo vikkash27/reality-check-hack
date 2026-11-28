@@ -1,13 +1,14 @@
 """Fail closed on missing, mismatched or corrupted paired trials."""
 
 import argparse
-import gzip
 import hashlib
 import json
 import statistics
 import struct
 from collections import Counter
 from pathlib import Path
+
+from .traces import verified_trace
 
 HERE = Path(__file__).resolve().parent
 
@@ -21,10 +22,7 @@ def read_case(folder, seed, room, arm):
         or report["arm"] != arm
     ):
         raise ValueError(f"Case mismatch in {file}")
-    trace = file.with_suffix(".json.gz").read_bytes()
-    if hashlib.sha256(trace).hexdigest() != report["trace_sha256"]:
-        raise ValueError(f"Trace digest mismatch in {file}")
-    trace = json.loads(gzip.decompress(trace))
+    trace = json.loads(verified_trace(file))
     rows = trace["rows"]
     if [r[0] for r in rows] != list(range(1, report["steps"] + 1)):
         raise ValueError(f"Trace steps are incomplete in {file}")
