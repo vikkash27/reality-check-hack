@@ -1,0 +1,75 @@
+{
+  "pilot_id": "gemini-phase-planner-v1",
+  "tasks": ["DEX-10", "DEX-16"],
+  "planner_model": "Gemini Neon (offline development planner)",
+  "pack_published_from": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+  "baseline_commit": "7dc723c6ce81fac35d72a179f6be42bc5663d0c3",
+  "handcrafted_recovery_commit": "c0e6445480d16ca1310c7e282e6b905e0245e746",
+  "calibration_npz_sha256": "a52fd0e9b106abe1fd365b623806644de684725c87555915fe491c435ce78060",
+  "blind_shuffle_seed": 20261128,
+  "fixed_skills": ["continue", "reobserve", "retry", "safe_hold"],
+  "checkpoints": ["pre_grasp", "post_lift", "post_reobserve", "post_retry_lift"],
+  "limits": {
+    "max_planner_retries": 1,
+    "max_planner_reobserves": 1,
+    "reobserve_vantage_z_above_table_m": 0.34,
+    "reobserve_offset_xy_m": [-0.08, -0.04],
+    "reobserve_max_increment_rad": 0.024,
+    "episode_step_limit": 1200,
+    "act_budget_s": 90.0
+  },
+  "heldout_eval": {
+    "split": "heldout_eval",
+    "forbid_training": true,
+    "parents": {
+      "984100": {"room": "office", "expected_target": "bolt", "pose_filter": "lying"},
+      "984108": {"room": "workshop", "expected_target": "bolt", "pose_filter": "lying"},
+      "984110": {"room": "industrial_bay", "expected_target": "bolt", "pose_filter": "lying"},
+      "984112": {"room": "real_cell", "expected_target": "bolt", "pose_filter": "lying"},
+      "984101": {"room": "office", "expected_target": "washer", "pose_filter": "lying"}
+    },
+    "episodes": [
+      {"seed": 984100, "condition": "clean"},
+      {"seed": 984100, "condition": "miss"},
+      {"seed": 984100, "condition": "right_obscured_miss"},
+      {"seed": 984100, "condition": "right_obscured_clean"},
+      {"seed": 984108, "condition": "clean"},
+      {"seed": 984108, "condition": "miss"},
+      {"seed": 984108, "condition": "right_obscured_miss"},
+      {"seed": 984108, "condition": "all_obscured_miss"},
+      {"seed": 984110, "condition": "clean"},
+      {"seed": 984110, "condition": "miss"},
+      {"seed": 984110, "condition": "right_obscured_miss"},
+      {"seed": 984110, "condition": "right_obscured_clean"},
+      {"seed": 984112, "condition": "clean"},
+      {"seed": 984112, "condition": "miss"},
+      {"seed": 984112, "condition": "right_obscured_miss"},
+      {"seed": 984112, "condition": "all_obscured_miss"},
+      {"seed": 984101, "condition": "clean"},
+      {"seed": 984101, "condition": "seated"}
+    ]
+  },
+  "distill_train": {
+    "split": "distill_train",
+    "forbid_training": false,
+    "parents": {
+      "984504": {"room": "office", "expected_target": "bolt", "pose_filter": "lying"},
+      "984506": {"room": "workshop", "expected_target": "bolt", "pose_filter": "lying"}
+    },
+    "episodes": [
+      {"seed": 984504, "condition": "clean"},
+      {"seed": 984504, "condition": "miss"},
+      {"seed": 984504, "condition": "right_obscured_miss"},
+      {"seed": 984506, "condition": "clean"},
+      {"seed": 984506, "condition": "right_obscured_clean"},
+      {"seed": 984506, "condition": "all_obscured_miss"}
+    ]
+  },
+  "arms": ["baseline", "handcrafted_recovery", "gemini_phase_planner"],
+  "rules": {
+    "no_hidden_task_identification": true,
+    "no_hosted_calls_in_judging": true,
+    "no_privileged_sim_data_in_planner_or_student_inputs": true,
+    "no_heldout_panel_in_training": true
+  }
+}
