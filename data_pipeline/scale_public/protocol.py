@@ -1,4 +1,5 @@
 """Independent stock draws. Allocation and variation are fixed before seeing outcomes."""
+
 from pathlib import Path
 import importlib.util
 import os
@@ -24,9 +25,18 @@ def case(family, ordinal, split="train"):
         seed += ordinal % 2
     task = "bolt_and_nut_to_fixture" if family == "fixture" else "bolt_to_tray"
     parent = f"{task}:{seed}"
-    return dict(family=family, ordinal=ordinal, seed=seed, task=task, parent=parent,
-                scene_group=parent, room=ROOMS[(ordinal+i) % 4], split=split,
-                variant="clean", dx_m=(0.003, -0.003)[ordinal//9%2] if ordinal%9==8 else 0.0)
+    return dict(
+        family=family,
+        ordinal=ordinal,
+        seed=seed,
+        task=task,
+        parent=parent,
+        scene_group=parent,
+        room=ROOMS[(ordinal + i) % 4],
+        split=split,
+        variant="clean",
+        dx_m=(0.003, -0.003)[ordinal // 9 % 2] if ordinal % 9 == 8 else 0.0,
+    )
 
 
 def stock():
@@ -35,12 +45,19 @@ def stock():
     for name in ("collect", "protocol"):
         import hashlib
         import subprocess
+
         path = "data_pipeline/public_curriculum/" + name + ".py"
         expected = subprocess.check_output(["git", "show", STOCK + ":" + path])
-        if hashlib.sha256(expected).digest() != hashlib.sha256((root / path).read_bytes()).digest():
+        if (
+            hashlib.sha256(expected).digest()
+            != hashlib.sha256((root / path).read_bytes()).digest()
+        ):
             raise ValueError("Stock implementation mismatch: " + path)
-    spec = importlib.util.spec_from_file_location("scale_stock.collect", root / "data_pipeline/public_curriculum/collect.py")
+    spec = importlib.util.spec_from_file_location(
+        "scale_stock.collect", root / "data_pipeline/public_curriculum/collect.py"
+    )
     import types
+
     pkg = types.ModuleType("scale_stock")
     pkg.__path__ = [str(root / "data_pipeline/public_curriculum")]
     sys.modules["scale_stock"] = pkg
