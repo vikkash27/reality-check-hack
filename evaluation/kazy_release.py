@@ -11,7 +11,7 @@ from urllib.request import urlopen
 CODE = "4437ceb9dcab7be8e8e52ee15bed89dd37d857a3"
 MODEL = "ab823f483316f619f091c7a2201249b8ef1f5127"
 MODEL_URL = "https://huggingface.co/Kazybek/dexterous-visionik-v1"
-GIT_URL = "https://github.com/Kazybekkh/dexterous-visionik"
+GIT_URL = "https://github.com/vikkash27/reality-check-hack"
 HASHES = {
     ".gitattributes": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
     "config.json": "1b26003df8de81bf0759dc4ce33142e23464eaf5350ada084bf5274695da6ef5",
