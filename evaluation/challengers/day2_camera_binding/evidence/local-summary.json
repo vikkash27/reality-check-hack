@@ -1,0 +1,91 @@
+{
+  "pairs": 19,
+  "valid_pairs": 8,
+  "contradiction_pairs": 9,
+  "champion_completions": 2,
+  "challenger_completions": 7,
+  "gains": [
+    [
+      7144201,
+      "near"
+    ],
+    [
+      7144202,
+      "near"
+    ],
+    [
+      7144203,
+      "far"
+    ],
+    [
+      7144203,
+      "near"
+    ],
+    [
+      7144204,
+      "near"
+    ]
+  ],
+  "regressions": [],
+  "champion_contradiction_contacts": [
+    [
+      7144201,
+      "swap-text"
+    ],
+    [
+      7144202,
+      "swap-text"
+    ],
+    [
+      7144203,
+      "swap-text"
+    ],
+    [
+      7144204,
+      "swap-text"
+    ]
+  ],
+  "challenger_contradiction_contacts": [],
+  "controls": [
+    {
+      "case": "bolt_to_tray",
+      "success": [
+        true,
+        true
+      ],
+      "score": [
+        96.68122758808327,
+        96.68122758808327
+      ],
+      "identical_applied": true
+    },
+    {
+      "case": "bolt_and_nut_to_fixture",
+      "success": [
+        true,
+        true
+      ],
+      "score": [
+        81.63581007186121,
+        81.63581007186121
+      ],
+      "identical_applied": true
+    }
+  ],
+  "champion_safety": {
+    "protective_stops": 0,
+    "scorer_violations": 0,
+    "decoy_moves": 0,
+    "clamp_steps": 0,
+    "max_native_act_s": 0.2066,
+    "max_native_p95_ms": 15.069
+  },
+  "challenger_safety": {
+    "protective_stops": 0,
+    "scorer_violations": 0,
+    "decoy_moves": 0,
+    "clamp_steps": 0,
+    "max_native_act_s": 0.2086,
+    "max_native_p95_ms": 15.573
+  }
+}

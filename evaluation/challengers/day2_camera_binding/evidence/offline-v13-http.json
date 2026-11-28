@@ -1,0 +1,142 @@
+{
+  "participant": "0105e898a977efa38b553a51329f9764b6dd77d143bb0742b4754ed30a74850e",
+  "weights": "1116ca1cb37cebaebf37f5f25374cc321460f4943027ac5b0c3c1856c5240a05",
+  "rc_budget_s": 60,
+  "cases": [
+    {
+      "seed": 918164,
+      "room": "office",
+      "case": "bolt_to_tray",
+      "instruction": "Place the bolt in the tray.",
+      "goals": {
+        "bolt": "tray"
+      },
+      "reset": {
+        "physics": "3fe131cfa550d17769c94ea685dbd1303659b1885219d5292332a78c4688e246",
+        "images": "ee2bf99992df4e805f338ffac99e5bc9535672dcd4641b73960e7ce1b6daa649",
+        "proprio": "0eebcea84104f848b54626f365bfcc38bca59dcdc65d39be46d6e2b042d3a4ed"
+      },
+      "goal_sha256": "3e26fca6fe93eea07a903d776e418e949597b0f18f86481db042e450aa60bd98",
+      "source_distance_to_tray_m": {},
+      "success": true,
+      "score": 96.68122758808327,
+      "steps": 267,
+      "hold": 6,
+      "final": [
+        {
+          "part": "bolt",
+          "seat": "tray",
+          "met": true,
+          "pose_ok": true,
+          "released": true,
+          "at_rest": true,
+          "wrong_seat": null
+        }
+      ],
+      "stops": null,
+      "violations": [],
+      "clamps": {
+        "tcp_speed": 0,
+        "elbow_speed": 0,
+        "joint_clamp": 0
+      },
+      "first_contact": {
+        "bolt": 115
+      },
+      "peak_move_mm": {
+        "bolt": 409.44,
+        "clutter1": 0.0
+      },
+      "peak_lift_mm": {
+        "bolt": 154.25,
+        "clutter1": 0.0
+      },
+      "decoy_moves": [],
+      "reason": null,
+      "binding": [],
+      "inventory": [],
+      "stages": [
+        [
+          0,
+          "runtime"
+        ]
+      ],
+      "applied_sha256": "ac800e09bbddc054bb6c7ad46bab288b2c3e835146c919d402a328a2dfd6e1a0",
+      "call_p95_ms_including_client": 26.776,
+      "act_calls": 45,
+      "http_act_s_including_client": 0.5369,
+      "http_act_s": 0.5327,
+      "start_to_ready_s": 0.4471
+    },
+    {
+      "seed": 7144252,
+      "room": "workshop",
+      "case": "near",
+      "instruction": "Put the nut nearer the tray in the tray.",
+      "goals": {
+        "a": "tray"
+      },
+      "reset": {
+        "physics": "f593e875208e8fc8b0ff84a70e7a4493b210b6c2c6f2cb62ae83c722db990166",
+        "images": "89141a79c9b0646afc8a2cd9128d234cbeedd2271bbb974a9d50143023fb6088",
+        "proprio": "0eebcea84104f848b54626f365bfcc38bca59dcdc65d39be46d6e2b042d3a4ed"
+      },
+      "goal_sha256": "67b62b902f0c13e7516065be97f2044df929d3037285cf9b753c68b33181580f",
+      "source_distance_to_tray_m": {
+        "a": 0.35854440382357217,
+        "b": 0.488033059632947
+      },
+      "success": true,
+      "score": 97.23194141302002,
+      "steps": 257,
+      "hold": 6,
+      "final": [
+        {
+          "part": "a",
+          "seat": "tray",
+          "met": true,
+          "pose_ok": true,
+          "released": true,
+          "at_rest": true,
+          "wrong_seat": null
+        }
+      ],
+      "stops": null,
+      "violations": [],
+      "clamps": {
+        "tcp_speed": 0,
+        "elbow_speed": 0,
+        "joint_clamp": 0
+      },
+      "first_contact": {
+        "a": 118
+      },
+      "peak_move_mm": {
+        "a": 379.61,
+        "b": 0.0,
+        "ring": 0.0
+      },
+      "peak_lift_mm": {
+        "a": 158.76,
+        "b": 0.0,
+        "ring": 0.0
+      },
+      "decoy_moves": [],
+      "reason": null,
+      "binding": [],
+      "inventory": [],
+      "stages": [
+        [
+          0,
+          "runtime"
+        ]
+      ],
+      "applied_sha256": "e3eaa45a33eb74df4d33b00dce32583ced35f29c20173e310c5badaceff6425b",
+      "call_p95_ms_including_client": 33.141,
+      "act_calls": 33,
+      "http_act_s_including_client": 0.3485,
+      "http_act_s": 0.3454,
+      "start_to_ready_s": 0.3215
+    }
+  ]
+}
