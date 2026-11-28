@@ -1,4 +1,5 @@
 """Attach a single observation-conditioned waypoint correction to the pinned washer executor."""
+
 import base64
 import hashlib
 
@@ -7,8 +8,12 @@ import numpy as np
 
 def frame(arm, obs):
     image = base64.b64decode(obs["images"]["wrist"], validate=True)
-    return dict(jpeg=image, sha256=hashlib.sha256(image).hexdigest(),
-                gripper=float(obs["proprio"]["gripper"]), heading=float(arm.heading))
+    return dict(
+        jpeg=image,
+        sha256=hashlib.sha256(image).hexdigest(),
+        gripper=float(obs["proprio"]["gripper"]),
+        heading=float(arm.heading),
+    )
 
 
 def rotation(heading):
@@ -20,7 +25,7 @@ def bounded(vector):
     vector = np.asarray(vector, dtype=np.float64)
     if vector.shape != (2,) or not np.isfinite(vector).all():
         raise ValueError("invalid release correction")
-    return vector * min(1., .03 / max(1e-12, np.linalg.norm(vector)))
+    return vector * min(1.0, 0.03 / max(1e-12, np.linalg.norm(vector)))
 
 
 def install(policy, choose):
