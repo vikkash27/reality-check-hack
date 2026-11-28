@@ -22,7 +22,7 @@ def reset_identity(observation):
 
 
 def make_observation(obs):
-    import numpy as np
+    from training.playground_fit_data import frame_array
     from PIL import Image
     import torch
 
@@ -31,8 +31,8 @@ def make_observation(obs):
         with Image.open(io.BytesIO(base64.b64decode(obs["images"][cam], validate=True))) as image:
             if image.format != "JPEG" or image.size != (640, 360):
                 raise ValueError(f"Invalid wire JPEG for {cam}")
-            pixels = np.array(image.convert("RGB"))
-        sample["images." + cam] = torch.from_numpy(pixels).permute(2, 0, 1)[None].contiguous().to("cuda")
+            pixels = frame_array(image)
+        sample["images." + cam] = torch.from_numpy(pixels)[None].contiguous().to("cuda")
     state = [*obs["proprio"]["joint_pos"], obs["proprio"]["gripper"]]
     sample["state"] = torch.tensor([state], dtype=torch.float32, device="cuda")
     sample["task"] = [obs["instruction"]]
