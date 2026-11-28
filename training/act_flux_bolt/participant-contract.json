@@ -1,0 +1,52 @@
+{
+  "task": "DEX-12",
+  "protocol_revision": "97f9bc7fd898d2a42ac8e8d7d035f298d4bdd20d",
+  "schema_version": 3,
+  "contract": "v0",
+  "entry_point": "training.act_flux_bolt.participant:Participant",
+  "participant_scope": "public M30 bolt pickup + calibrated geometric transport",
+  "observation": {
+    "learned": [
+      "images.wrist",
+      "images.left",
+      "images.right",
+      "proprio.joint_pos",
+      "proprio.gripper"
+    ],
+    "geometric": "frozen e2fa168 public observation guard and goal-camera transport"
+  },
+  "actions": {
+    "type": "action_chunk",
+    "row_type": "joint_delta",
+    "prediction_horizon": 8,
+    "execute": 4,
+    "units": "six commanded-target increments in radians and absolute gripper opening [0,1]"
+  },
+  "architecture": "Frozen FLUX.3 Action single-frame KinoVAE, projected role-tagged spatial maps into HF LeRobot ACT",
+  "base_revision": "d540a6a8034004c43eb81758d2ca6ab645882126",
+  "vae_sha256": "db1c3211548371cf42c7230d52b5a99df5072f246d6bdfdc8fee99208ef58f01",
+  "visual_input": "Three PIL bilinear 192x108 RGB images, bottom edge padded to 160, normalized to [-1,1]",
+  "native_feature_shape": [
+    3,
+    96,
+    5,
+    6
+  ],
+  "role_channels": 3,
+  "runtime_image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+  "runtime_env": {
+    "F3_NATTEN_BACKEND": "flex-fna"
+  },
+  "weight_files": [
+    "model.safetensors",
+    "export.json",
+    "inventory.json",
+    "video_vae.safetensors",
+    "geometry/config.json",
+    "geometry/calibration.npz"
+  ],
+  "diagnostics_only": [
+    "train_mean.npy"
+  ],
+  "split_manifest_sha256": "328b1e53fc911c77afd38cdc4b3d067e8ea899b7f8ef49f7e287db4f2b49d4f3"
+}
