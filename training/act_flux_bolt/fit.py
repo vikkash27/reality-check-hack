@@ -275,7 +275,7 @@ def package_and_check(winner):
             "reset_call_ms_p50_p95_p99": (
                 1000 * np.percentile(timings[1:], [50, 95, 99])
             ).tolist(),
-            "selftest": (winner / "selftest.txt").read_text().strip().splitlines()[-1],
+            "selftest": checked.stdout.strip().splitlines()[-1],
             "cache_live_max_error": float(np.abs(live - cached).max()),
             "snapshot_files": {
                 str(p.relative_to(winner)): sha(p)
