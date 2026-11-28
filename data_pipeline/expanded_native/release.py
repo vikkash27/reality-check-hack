@@ -26,7 +26,8 @@ def exclusion_index(frozen_index, held_out):
     ]
     for path in held_out:
         doc = json.loads(path.read_text())
-        paths.append((path, doc["cases"] if "cases" in doc else doc["parents"]))
+        key = next(key for key in ("cases", "parents", "attempts") if key in doc)
+        paths.append((path, doc[key]))
     seeds, hashes, sources = set(), set(), []
     for path, rows in paths:
         source_seeds = {row["seed"] for row in rows}
@@ -48,13 +49,20 @@ def exclusion_index(frozen_index, held_out):
     return seeds | frozen_seeds, hashes, sources
 
 
-def assemble(output, shards, validation, frozen_index, held_out=()):
+def assemble(output, shards, validation, frozen_index, held_out=(), audits=()):
     if output.exists():
         raise FileExistsError(output)
     output.parent.mkdir(parents=True, exist_ok=True)
     excluded_seeds, excluded_hashes, exclusions = exclusion_index(
         frozen_index, held_out
     )
+    audited = {}
+    for path in audits:
+        audit = json.loads(path.read_text())
+        for identity, verdicts in audit["shards"].items():
+            if identity in audited:
+                raise ValueError(f"Duplicate independent audit for {identity}")
+            audited[identity] = (verdicts, sha256(path))
     with TemporaryDirectory(dir=output.parent) as work:
         stage = Path(work) / "release"
         stage.mkdir()
@@ -98,7 +106,38 @@ def assemble(output, shards, validation, frozen_index, held_out=()):
                         f"Identical reset assigned to separate groups in {shard}"
                     )
             source_episodes = manifest["source"]["episodes"]
-            for row in manifest["windows"]:
+            reported = {ep["parent"] for ep in report["episodes"] if ep["accepted"]}
+            all_parents = [ep["parent"] for ep in report["episodes"]]
+            if (
+                len(all_parents) != len(set(all_parents))
+                or set(source_episodes) != reported
+                or {row["parent"] for row in manifest["windows"]} != reported
+                or len(reported) != report["accepted"]
+            ):
+                raise ValueError(f"Accepted episode membership mismatch: {shard}")
+            admitted = set(source_episodes)
+            verdicts, audit_sha = None, None
+            if audits:
+                if manifest_sha not in audited:
+                    raise ValueError(f"Missing independent audit for {shard}")
+                verdicts, audit_sha = audited[manifest_sha]
+                if verdicts["report_sha256"] != sha256(shard / "report.json"):
+                    raise ValueError(f"Independent audit report identity mismatch: {shard}")
+                if set(verdicts["episodes"]) != admitted:
+                    raise ValueError(f"Independent audit membership mismatch: {shard}")
+                for episode in report["episodes"]:
+                    if not episode["accepted"]:
+                        continue
+                    verdict = verdicts["episodes"].get(episode["parent"])
+                    if verdict is None or verdict["trajectory_sha256"] != episode["trajectory_sha256"]:
+                        raise ValueError(f"Missing or mismatched trajectory audit: {episode['parent']}")
+                    trajectory = (shard / episode["trajectory"]).resolve()
+                    if not trajectory.is_relative_to(shard.resolve()) or sha256(trajectory) != verdict["trajectory_sha256"]:
+                        raise ValueError(f"Audited trajectory bytes changed: {episode['parent']}")
+                    if not verdict["accepted"]:
+                        admitted.remove(episode["parent"])
+            selected_windows = [row for row in manifest["windows"] if row["parent"] in admitted]
+            for row in selected_windows:
                 ep = source_episodes[row["parent"]]
                 if (
                     not ep["replayed"]
@@ -118,14 +157,24 @@ def assemble(output, shards, validation, frozen_index, held_out=()):
                 names.add(name)
                 shutil.copyfile(shard / name, stage / name)
             for row in report["episodes"]:
+                if row["accepted"] and row["parent"] not in admitted:
+                    row = dict(
+                        row,
+                        accepted=False,
+                        rejection="independent_audit: " + str(verdicts["episodes"][row["parent"]]["rejection"]),
+                        original_windows=row["windows"],
+                        windows=0,
+                    )
+                if verdicts and row["parent"] in verdicts["episodes"]:
+                    row = dict(row, independent_audit=verdicts["episodes"][row["parent"]])
                 if row["accepted"] and (
                     row["substep_peaks"]["tcp_force_n"] > 150 or row["protective_stop"]
                 ):
                     raise ValueError(f"Force safety failed for {row['parent']}")
                 attempts.append(row)
-            windows.extend(manifest["windows"])
-            episodes.update(source_episodes)
-            pairs.extend(report.get("pairs", []))
+            windows.extend(selected_windows)
+            episodes.update({key: value for key, value in source_episodes.items() if key in admitted})
+            pairs.extend(pair for pair in report.get("pairs", []) if set(pair["branches"]) <= admitted)
             remote_receipt_path = shard.parent.parent / "receipt.json"
             provenance = manifest["source"]
             source = {
@@ -139,6 +188,8 @@ def assemble(output, shards, validation, frozen_index, held_out=()):
                     if key != "engine_dir"
                 },
             }
+            if audit_sha:
+                source["independent_audit_sha256"] = audit_sha
             if remote_receipt_path.is_file():
                 receipt = json.loads(remote_receipt_path.read_text())
                 if (
@@ -223,11 +274,12 @@ if __name__ == "__main__":
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--validation", type=Path, required=True)
     parser.add_argument("--frozen-index", type=Path, required=True)
-    parser.add_argument("--held-out", type=Path, action="append", default=[])
+    parser.add_argument("--held-out", "--exclude", type=Path, action="append", default=[])
+    parser.add_argument("--audit", type=Path, action="append", default=[])
     parser.add_argument("shards", nargs="+", type=Path)
     args = parser.parse_args()
     report = assemble(
-        args.out, args.shards, args.validation, args.frozen_index, args.held_out
+        args.out, args.shards, args.validation, args.frozen_index, args.held_out, args.audit
     )
     print(
         json.dumps(
