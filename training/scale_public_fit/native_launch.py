@@ -1,12 +1,12 @@
 """One bounded, network-isolated RTX check of the full pretrained FLUX action transformer."""
 
 import argparse
-import asyncio
 import hashlib
 import json
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 import uuid
@@ -142,8 +142,16 @@ def launch(panel, native, dest):
                 sb.terminate()
                 record["client_s"] = time.monotonic() - start
                 (dest / "launch.json").write_text(json.dumps(record, indent=2))
-    (dest / "usage.json").write_text(
-        json.dumps(asyncio.run(meter(record["sandbox"])), indent=2)
+    # Open a fresh client for the post-termination meter, outside the app's task context.
+    subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "training.scale_public_fit.meter",
+            record["sandbox"],
+            str(dest / "usage.json"),
+        ],
+        check=True,
     )
     for e in vol.listdir(remote, recursive=True):
         if e.path.endswith(".json"):

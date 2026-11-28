@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/team/training/scale_public_fit/serve_native.py", line 37, in <module>
+    serve(Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3])
+  File "/team/training/scale_public_fit/serve_native.py", line 10, in serve
+    from training.transfer_fit import load
+  File "/team/training/transfer_fit.py", line 16, in <module>
+    from training.flux_goals import CANVAS, STREAMS
+  File "/team/training/flux_goals.py", line 21, in <module>
+    from training.playground_fit_data import HORIZON, frame_array, sha256
+  File "/team/training/playground_fit_data.py", line 10, in <module>
+    from data_pipeline.command_labels import CONTRACT_ID, JOINT_STEP_LIMIT
+ModuleNotFoundError: No module named 'data_pipeline'

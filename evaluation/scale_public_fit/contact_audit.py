@@ -1,6 +1,7 @@
 """Instrument frozen Mac rollouts without feeding contacts, part poses or scores to the policy."""
 
 import argparse
+import base64
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
 import gzip
@@ -14,7 +15,10 @@ from . import runner
 
 
 def audit(job):
-    case, fit, prior, out, loader = job
+    case, fit, prior, out, loader, capture = job
+    pictures = out / str(case["seed"])
+    if capture:
+        pictures.mkdir(exist_ok=True)
     sys.path.insert(0, str(loader))
     from scale_public import protocol
 
@@ -41,8 +45,17 @@ def audit(job):
         env = make_env(eng, case)
         reset, step = env.reset, env.step
 
+        def capture_views(observation):
+            packet = eng.schema.encode_obs(env.spec, env.step_count, observation, 90)
+            for role, b64 in packet["images"].items():
+                (pictures / f"{env.step_count:04}-{role}.jpg").write_bytes(
+                    base64.b64decode(b64)
+                )
+
         def new_reset(*args, **kwargs):
             result = reset(*args, **kwargs)
+            if capture:
+                capture_views(result)
             state["start"] = {n: env.part_pose(n)[0].copy() for n in env.part_body}
             state["pads"] = {
                 i: ("left" if "left_pad" in env.model.geom(i).name else "right")
@@ -55,7 +68,12 @@ def audit(job):
             return result
 
         def new_step(cmd):
+            camera_step = capture and (env.step_count + 1) % 4 == 0
+            if camera_step:
+                env.render = True
             result = step(cmd)
+            if camera_step:
+                capture_views(result.obs)
             contacts = defaultdict(set)
             for c in env.data.contact[: env.data.ncon]:
                 if c.dist > 0:
@@ -83,6 +101,7 @@ def audit(job):
                     step=int(env.step_count),
                     phase=state["phase"],
                     grip=float(cmd.gripper),
+                    measured_gripper=float(result.obs.gripper),
                     pads={n: sorted(sides) for n, sides in contacts.items()},
                     goals=goals,
                 )
@@ -169,6 +188,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("fit", "prior", "out", "loader"):
         p.add_argument(k, type=Path)
+    p.add_argument("--capture", action="store_true")
     a = p.parse_args()
     a.out.mkdir(exist_ok=True, parents=True)
     with ProcessPoolExecutor(2) as pool:
@@ -176,7 +196,7 @@ if __name__ == "__main__":
             pool.map(
                 audit,
                 [
-                    (r, a.fit, a.prior, a.out, a.loader)
+                    (r, a.fit, a.prior, a.out, a.loader, a.capture)
                     for r in runner.cases("development")
                 ],
             )
