@@ -9,4 +9,4 @@ Each replay used the frozen active FLUX patch hybrid and enforced safety. For ev
 | 25161016, bolt-first fixture | Smaller-bolt approach | The executor entered its bolt failure state at 151. The later nut observation also failed. No pad contacted either target. Maximum smaller-bolt rise was 0.060 mm. |
 | 25161017, nut-first fixture | Nut observation before grasp | The nut skill failed from its observation stage at 113. The smaller-bolt approach subsequently failed at 271. Neither target touched a finger pad. Maximum nut rise was below 0.001 mm. |
 
-All four lacked a target lift of 10 mm with pad contact. The engine recorded no geometrically seated target and no release in the goal pose. Its terminal released flag alone means the robot was clear of the target. The compressed per-step records preserve the evidence for these distinctions.
+All four lacked a target lift of 10 mm with pad contact. The engine recorded no geometrically seated target and no release in the goal pose. Its terminal released flag alone means the robot was clear of the target. The per-step JSONL records preserve the evidence for these distinctions.
