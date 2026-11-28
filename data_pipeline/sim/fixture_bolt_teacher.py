@@ -103,12 +103,18 @@ class FixtureBoltTeacher(BoltToTrayTeacher):
             "orient": 0.17,
             "standoff": 0.032,
             "align_release": self.release_height,
+            "raised_align": 0.18,
+            "raised_refine": 0.18,
         }
         if ph.name in heights:
             ph.pos, ph.rot, offset, axis = self._set_tip_goal(heights[ph.name])
-            ph.speed = {"orient": 0.006, "standoff": 0.004, "align_release": 0.002}[
-                ph.name
-            ]
+            ph.speed = {
+                "orient": 0.006,
+                "standoff": 0.004,
+                "align_release": 0.002,
+                "raised_align": 0.003,
+                "raised_refine": 0.003,
+            }[ph.name]
             ph.wait = 24
             self.plan_info[ph.name] = {
                 "tip_in_palm": offset.tolist(),
@@ -118,12 +124,29 @@ class FixtureBoltTeacher(BoltToTrayTeacher):
             }
         if ph.name == "retreat":
             palm, ph.rot = self._palm_pose()
-            ph.pos = palm + 0.10 * UP - 0.035 * ph.rot[:, 2]
+            ph.pos = palm + 0.065 * UP
             ph.speed, ph.wait = 0.005, 24
         super()._begin_phase(control_step)
 
     def _on_phase_end(self):
-        """The parent records tray-specific checks. This runner records the official fixture scorer."""
+        if self.phase.name != "settle":
+            return
+        pts = self.env.bolt_points(self.part.name)
+        lateral = float(np.linalg.norm(pts["tip"][:2] - self.seat.xy))
+        head_up = float(pts["axis"][2])
+        self.plan_info["release_check"] = {
+            "lateral_error_m": lateral,
+            "head_up_cosine": head_up,
+        }
+        if lateral > 0.003 or head_up < 0.995:
+            # A horizontal wrist can bottom on the table. Reacquire the bore axis
+            # at a higher standoff, then take a second measurement after settling.
+            next_index = self.state.phase_index + 1
+            self.phases[next_index:next_index] = [
+                Phase("raised_align", 0),
+                Phase("raised_refine", 0),
+                Phase("raised_settle", 0, wait=12),
+            ]
 
 
 def contacts(env):
@@ -172,6 +195,8 @@ def rollout(eng, args):
         history, actions, applied, hashes = {}, [], [], []
         scaled = {"tcp_speed": 0, "elbow_speed": 0, "joint_clamp": 0}
         bolt_met_steps = 0
+        force_peak = {"newton": 0.0}
+        first_pinch = None
         for step in range(1200):
             delta, grip, phase = teacher.act(step)
             if phase not in history:
@@ -181,6 +206,21 @@ def rollout(eng, args):
             (action,) = eng.schema.parse_action(wire_action(row))
             result = env.step(action)
             teacher.observe(env.target)
+            force = env.safety_peaks["tcp_force_n"]
+            if force > force_peak["newton"]:
+                force_peak = {
+                    "newton": force,
+                    "step": env.step_count,
+                    "phase": phase,
+                    "end_step_contacts": contacts(env),
+                }
+            if first_pinch is None and phase in ("close", "lift"):
+                pairs = contacts(env)["bolt"]
+                if all(
+                    any(f"gripper/{side}_pad1" in pair for pair in pairs)
+                    for side in ("left", "right")
+                ):
+                    first_pinch = snapshot(env, teacher)
             actions.append(row)
             applied.append([*(env.target - old), grip])
             hashes.append(env.state_hash())
@@ -204,6 +244,8 @@ def rollout(eng, args):
             "official_success": result.success,
             "official_final_eval": final,
             "consecutive_bolt_met_at_stop": bolt_met_steps,
+            "first_bilateral_bolt_pinch": first_pinch,
+            "tcp_force_peak": force_peak,
             "clamps": scaled,
             "safety_peaks": env.safety_peaks,
             "peak_abs_applied_rad": float(np.max(np.abs(np.array(applied)[:, :6]))),
