@@ -1,0 +1,20 @@
+[1/4] manifest.json
+PASS manifest.json is valid (model link is supplied in the dashboard; weights not downloaded)
+
+[2/4] your entry point (training.transfer_fit_policy:TransferPolicy)
+PASS entry point resolved by rc_runtime.loader (path appended last, shadow checks, Policy resolved)
+PASS load() in 38.2 s, act() in 17616 ms on a step-0 observation: valid action_chunk (16 actions)
+
+[3/4] example servers in examples/
+
+[4/4] SDK server HTTP contract
+PASS /healthz 200 {} immediately (after 19 ms, pre-weights)
+PASS /readyz not-ready before load, contract v0, schema_version 3, capabilities
+PASS /readyz flips ready after load() completes
+PASS /act echoes episode_id/step verbatim (body + X-RC-* headers) + action
+PASS malformed /act (missing step) -> 400 with readable message
+PASS /act rejects schema v2 and incomplete goal views
+PASS a failed load() stays not-ready and exposes only a bounded error
+
+10 passed · 0 skipped · 0 notes
+ALL PASS
