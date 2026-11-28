@@ -72,3 +72,16 @@ Native development does not reproduce the offline image sandbox. Judging uses am
 ## Modal
 
 The runtime owner implements launchers under `infra/modal/`. Use the digest in `docs/competition/runtime/release.json`. Do not assume nested Docker in a GPU worker. Native engine/policy/runner processes need a separate exact-image release check. This scaffold launches no cloud jobs.
+
+## Docker Desktop on Apple silicon
+
+If the policy container logs `[rc_runtime] ready` while the macOS launcher times out waiting for readiness, the launcher may be unable to reach Docker's internal policy bridge. Run the official launcher inside Docker's Linux VM. The policy keeps the image, isolated network and read-only mounts selected by the participant pack. Only the launcher container receives the Docker socket.
+
+After importing the pack, starting the engine on port 8090 and committing the intended policy, run a short functional check:
+
+```sh
+make smoke-weights
+tools/practice_desktop.sh .local/weights/contract-smoke --seeds 0 --max-steps 16
+```
+
+The script prints its run directory on stderr. It saves the official stdout JSON to `report.json`, stderr to `practice.log`, and per-episode journals under `journals/`. Pass `--engine http://127.0.0.1:PORT` for a different published engine port. Omit `--max-steps` to run full-length episodes. This uses the arm64 release on CPU. Judging uses the amd64 release on the RTX PRO 6000.
