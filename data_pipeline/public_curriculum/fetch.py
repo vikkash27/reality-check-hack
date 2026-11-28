@@ -3,9 +3,9 @@
 import argparse
 import hashlib
 import json
-from pathlib import Path
 import subprocess
 import tarfile
+from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from .assemble import assemble

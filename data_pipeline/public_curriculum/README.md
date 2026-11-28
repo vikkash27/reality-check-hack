@@ -12,13 +12,13 @@ The team's Modal volume is `reality-check-flux3-pilot`. On a machine with the Mo
 python -m data_pipeline.public_curriculum.fetch /path/to/data --shards 1
 ```
 
-The command checks the tar digest, manifest digest, frozen membership, window bytes and shapes, then runs the existing FLUX loader. The output directory is `release-01` for one shard or `release-12` for all twelve. The local collector exposes the same archives' contents as independent, atomically published directories named `shard-00` through `shard-11`. Use the release as one source. A larger release already contains the smaller prefixes. The early delivery called `first-read` overlaps shard 00.
+The command checks the tar digest, manifest digest, frozen membership, window bytes and shapes, then runs the existing FLUX loader. The output directory is `release-v2-01` for one shard or `release-v2-12` for all twelve. The local collector exposes the same archives' contents as independent, atomically published directories named `shard-00` through `shard-11`. Use the release as one source. A larger release already contains the smaller prefixes. The early delivery called `first-read` overlaps shard 00.
 
 ```python
 from pathlib import Path
 from training.transfer_fit_data import read
 
-rows, arrays, provenance = read([Path("/path/to/data/release-01")])
+rows, arrays, provenance = read([Path("/path/to/data/release-v2-01")])
 train = [r for r in rows if r["split"] == "train"]
 validation = [r for r in rows if r["split"] == "validation"]
 example = arrays[train[0]["file"]]
@@ -26,7 +26,7 @@ example = arrays[train[0]["file"]]
 
 At a teacher call boundary `t`, each example contains the wire JPEG decoded and resized to 192×108 for wrist, left and right and the three corresponding goal images. The measured state has seven elements. The next 16 actions contain six applied changes to the commanded joint target and the teacher's absolute gripper command. The journal retains both issued and applied commands as float64. Independent replay checks their applied values byte for byte and the physics state hash after every command. The exporter checks the serialized target and state against the journal after the loader's float32 conversion. At episode end, short tails are ineligible. Only completed, replayed, protective-stop-free episodes contribute windows. Failure and reset rejection records stay in the offline ledger.
 
-Use only instruction, six camera streams, measured proprioception and public step at inference. `publish.routing(instruction)` returns a coarse instruction-derived route, including the public phrase “bolt nearer the tray” in the fixture task. Reset geometry, parts, posture, teacher phase, seed, parent and outcome are evaluator or sampling metadata. Weight samples by parent if equal independent-layout influence is required. Siblings and long fixture episodes otherwise contribute more rows.
+Use only instruction, six camera streams, measured proprioception and public step at inference. `routing.routing(instruction)` returns a coarse instruction-derived route, including the public phrase “bolt nearer the tray” in the fixture task. Reset geometry, parts, posture, teacher phase, seed, parent and outcome are evaluator or sampling metadata. Weight samples by parent if equal independent-layout influence is required. Siblings and long fixture episodes otherwise contribute more rows.
 
 ## Reproduction
 
@@ -39,3 +39,5 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
 ```
 
 The predeclared protocol uses consecutive independent seeds and stock public variation; no trajectory outcome selects or replaces a seed. Siblings use the same episode draw and regenerate the goal after the 3 mm translation. Their clearance check can reject a translated start, in which case its ledger records the reason. All attempted physical episodes run to a scored success, enforced protective stop, or the 1,200-step limit.
+
+The assembled release computes every route from the instruction. The initial shard-level route hint can be `unknown` for the fixture phrasing “smaller of the two bolts”. Use the assembled rows or the standalone `routing.py` at inference.

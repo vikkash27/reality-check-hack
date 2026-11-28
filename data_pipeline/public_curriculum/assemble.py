@@ -3,13 +3,15 @@
 import argparse
 import json
 import os
-from pathlib import Path
 import shutil
+from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from training.playground_fit_data import sha256
 from training.transfer_fit_data import read
+
 from .protocol import HERE, TEACHER, cases
+from .routing import routing
 
 
 def assemble(root, catalog, count):
@@ -17,7 +19,7 @@ def assemble(root, catalog, count):
     entries = json.loads(catalog_bytes)
     if not 1 <= count <= min(12, len(entries)):
         raise ValueError("Choose a nonempty contiguous prefix of available shards")
-    output = root / f"release-{count:02}"
+    output = root / f"release-v2-{count:02}"
     receipts = []
     rows = []
     episodes = {}
@@ -71,7 +73,12 @@ def assemble(root, catalog, count):
                     os.link(folder / fn, stage / fn)
                 except OSError:
                     shutil.copyfile(folder / fn, stage / fn)
-                rows.append(row)
+                route = routing(row["instruction"])
+                if route == "unknown":
+                    raise ValueError(
+                        f"Unrecognised stock instruction: {row['instruction']}"
+                    )
+                rows.append({**row, "route": route})
             receipts.append(
                 dict(
                     name=name,
