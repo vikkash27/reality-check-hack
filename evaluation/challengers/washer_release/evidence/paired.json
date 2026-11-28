@@ -1,0 +1,1822 @@
+{
+  "runtime": {
+    "engine_dir": "/Users/vikkash/Downloads/reality-check-practice/engine",
+    "bundle_published_from": "f864e36a1fd1d948222db176a43043a7e3b8db03",
+    "engine_image_id": "sha256:1d180a3cf031c755bc3b64f88d189ae85237a1baee856ac895958ffbbb96ae45",
+    "engine_uv_lock_sha256": "127c8fa9b70ff84d1aff4c0008c981c83edce80c09a38ee6774e608cbea01e2a",
+    "mujoco": "4.0.1",
+    "numpy": "2.4.6",
+    "python": "3.11.15",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "mujoco_gl": "cgl"
+  },
+  "candidate_sources": {
+    "challenger.py": "06003d31a1ea0ae7b65b5827895a231f38bb34a9636d80df232fb20748b456e4",
+    "fixture/__init__.py": "41cf7a68dd805a5d0db3494c2e295423545867ed5e346138b36383ac466bb6f1",
+    "fixture/bolt.py": "e908e8e6bcf4dc91ee1a78a1d11173a977d1cd99ea9f41236bb5f5d0f32f7d16",
+    "fixture/held_bolt.py": "1f616391e428b153f308af344ea08deff9737716a4acf1852500f3fc22aa4f20",
+    "fixture/nut.py": "d3d6053c9be143896aec933c7c9ba2c46be3ac7448964a1e3ff0bd070183b1b8",
+    "fixture/perception.py": "e060bb51e4e281da579aa97e0e9b3299e20beb2f8a77377195ba86cd775352ed",
+    "fixture/policy.py": "8715f4b3132965ff17f3775b2b617c3cf80f272299424569202cf888680fdfdc",
+    "hybrid/__init__.py": "89b2d99dc40d9a007ba2ddd06ba212ede9a7e49bc1dd688d11018a64c93353c6",
+    "hybrid/planner.py": "b16826da0072edaed1b394e218b6eaf3bbe6598bbcf1cfc1c7500f12105a3b07",
+    "hybrid/policy.py": "9d9beb176a15edd165b515104dd024acc4a728f73303cc8c2258305f937c4cdb",
+    "kinematics.py": "50556d2e72ec56760f7d5f016e6f9d17c334085c04c4a39fd534b6284d94ded5",
+    "parameters.py": "46bcd900fb9959da8637933469694ee8992967ef90dcc205c4219c8f27c9636d",
+    "scripts/make_example_weights.py": "4e45a043fb78e6bb1302d71a9a1c7b26cdc467b8d9a45a5abc85a00182d7623d",
+    "scripts/selftest.py": "e079a54c1a25707cb2e4fa2048993d96959e63f47fdc3393adc4ff280785a906",
+    "tray.py": "7478608f9b1b145a18e2a28e56072e0505fc06610db9dbfa3b9b2c7ebc28f00c",
+    "vision.py": "954b554113f5b4f4a5f153f0842f3e0ea68ccd171953a075c46ed45c2d9427f3",
+    "washer.py": "e47cce8cb20cc4905dc9d0391cf680b6992bc2c5e8e8e1ef538508131c14ac23",
+    "washer_release_servo.py": "fe9685c5fbf970855942708a3315bf78fe7959b28c86928564171c144642f6f4",
+    "washer_rim.py": "c4512483e8275f2a707b89c44f1b48840fbbf1a8848c4d7c34394d1101612a25"
+  },
+  "reference_sources": {
+    "challenger.py": "06003d31a1ea0ae7b65b5827895a231f38bb34a9636d80df232fb20748b456e4",
+    "fixture/__init__.py": "41cf7a68dd805a5d0db3494c2e295423545867ed5e346138b36383ac466bb6f1",
+    "fixture/bolt.py": "e908e8e6bcf4dc91ee1a78a1d11173a977d1cd99ea9f41236bb5f5d0f32f7d16",
+    "fixture/held_bolt.py": "1f616391e428b153f308af344ea08deff9737716a4acf1852500f3fc22aa4f20",
+    "fixture/nut.py": "d3d6053c9be143896aec933c7c9ba2c46be3ac7448964a1e3ff0bd070183b1b8",
+    "fixture/perception.py": "e060bb51e4e281da579aa97e0e9b3299e20beb2f8a77377195ba86cd775352ed",
+    "fixture/policy.py": "8715f4b3132965ff17f3775b2b617c3cf80f272299424569202cf888680fdfdc",
+    "hybrid/__init__.py": "89b2d99dc40d9a007ba2ddd06ba212ede9a7e49bc1dd688d11018a64c93353c6",
+    "hybrid/planner.py": "b16826da0072edaed1b394e218b6eaf3bbe6598bbcf1cfc1c7500f12105a3b07",
+    "hybrid/policy.py": "9d9beb176a15edd165b515104dd024acc4a728f73303cc8c2258305f937c4cdb",
+    "kinematics.py": "50556d2e72ec56760f7d5f016e6f9d17c334085c04c4a39fd534b6284d94ded5",
+    "parameters.py": "46bcd900fb9959da8637933469694ee8992967ef90dcc205c4219c8f27c9636d",
+    "scripts/make_example_weights.py": "4e45a043fb78e6bb1302d71a9a1c7b26cdc467b8d9a45a5abc85a00182d7623d",
+    "scripts/selftest.py": "e079a54c1a25707cb2e4fa2048993d96959e63f47fdc3393adc4ff280785a906",
+    "tray.py": "7478608f9b1b145a18e2a28e56072e0505fc06610db9dbfa3b9b2c7ebc28f00c",
+    "vision.py": "954b554113f5b4f4a5f153f0842f3e0ea68ccd171953a075c46ed45c2d9427f3",
+    "washer.py": "67f6b8ead1302f59ee2f8e904fd97baf61220230cfc6ed9fd2dde4b85e2c7279",
+    "washer_rim.py": "c4512483e8275f2a707b89c44f1b48840fbbf1a8848c4d7c34394d1101612a25"
+  },
+  "logs": {
+    "dev": {
+      "baseline": "ec8b68e4f4bf2925abf7c37c7d7798f9d58931e9719856b299b7d92b4a21c611",
+      "candidate": "6c1b63cbb359488b10919e585845aaa84e611bcb9133a151c7881e29fb24f921"
+    },
+    "fresh": {
+      "baseline": "69a439a93342686bd78d56d2a617907a266fd3a948f9c86c6246da88b3f0e0b0",
+      "candidate": "0ab3ae4c584865aed13fc2643612d821f7f1d8871788c17470837f27c378fcb8"
+    },
+    "regression": {
+      "baseline": "71f3b44f30014deb9429698c287470252766a8431aab58c33c2339971718c0de",
+      "candidate": "441f984a66e701a834462e09a0156588e2783a4302952f9f3230f2df2882e6f5"
+    },
+    "brass": {
+      "baseline": "197a25e0007b1613e6c071e72a41c17a0d0014b3858a75a135f4f9d7a014926c",
+      "candidate": "24bc3f198400f20b797b818609763af17d63a978aa097a0a154c24b5c553a414"
+    },
+    "m30grey": {
+      "baseline": "3b44d434016a677d89c223b4bf9024df7ff8c9c7fd591158b22e498773a376a7",
+      "candidate": "a3388ac644576e5c096697824146f6765fccf60509101dfd5cc30d3afbb35cec"
+    }
+  },
+  "cases": [
+    {
+      "panel": "dev",
+      "seed": 93001,
+      "room": "real_cell",
+      "initial_state_hash": "80371f3e7b52c4ee9c2d2f8ddee3fc7bbc23556a1b0d35a04fecb59269c1e76d",
+      "instruction": "Pick up the washer and put it in the tray.",
+      "baseline": {
+        "steps": 1200,
+        "score": 3.974477714164187,
+        "success": false,
+        "action_sha256": "ccefdc0c2214bd07c478146261a7d5c2a4775cf504f6a803c8e665168422e68e",
+        "first_met_at_chunk_end": {},
+        "final": {
+          "goals": {
+            "washer": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.02537,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "stage_trace": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            96,
+            "lift"
+          ],
+          [
+            126,
+            "transfer"
+          ],
+          [
+            168,
+            "release"
+          ],
+          [
+            288,
+            "open"
+          ],
+          [
+            312,
+            "retreat"
+          ],
+          [
+            330,
+            "finished"
+          ]
+        ],
+        "policy_s": 0.2315,
+        "first_correction": null
+      },
+      "candidate": {
+        "steps": 191,
+        "score": 101.51389862460132,
+        "success": true,
+        "action_sha256": "34aada6d6118cb3382d0de32ffe92d635626815afc589290acab96741257b96e",
+        "first_met_at_chunk_end": {
+          "washer": 186
+        },
+        "final": {
+          "goals": {
+            "washer": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        "stage_trace": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            96,
+            "lift"
+          ],
+          [
+            126,
+            "transfer"
+          ],
+          [
+            168,
+            "release"
+          ]
+        ],
+        "policy_s": 0.1466,
+        "first_correction": {
+          "step": 174,
+          "delta_m": [
+            0.0020000000000000018,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "panel": "dev",
+      "seed": 93003,
+      "room": "workshop",
+      "initial_state_hash": "02d18f8e9b09fc42c88eb2c8e549db9ed5d79a28cd5c0bc21d22c148fcbeb214",
+      "instruction": "Put the washer in the tray.",
+      "baseline": {
+        "steps": 1200,
+        "score": 3.851036926789699,
+        "success": false,
+        "action_sha256": "f41220c8bfa6972381879339e4cc50f0ffaae46a43bd18da2c516cd2b10034ea",
+        "first_met_at_chunk_end": {},
+        "final": {
+          "goals": {
+            "washer": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.03665,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "stage_trace": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            96,
+            "lift"
+          ],
+          [
+            126,
+            "transfer"
+          ],
+          [
+            168,
+            "release"
+          ],
+          [
+            204,
+            "open"
+          ],
+          [
+            228,
+            "retreat"
+          ],
+          [
+            252,
+            "finished"
+          ]
+        ],
+        "policy_s": 0.2111,
+        "first_correction": null
+      },
+      "candidate": {
+        "steps": 189,
+        "score": 101.66576266274808,
+        "success": true,
+        "action_sha256": "e048c9d3206fc3f22d53241f2632c49ac7d80eae9afb35d8297602b1ccddcb1b",
+        "first_met_at_chunk_end": {
+          "washer": 186
+        },
+        "final": {
+          "goals": {
+            "washer": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        "stage_trace": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            96,
+            "lift"
+          ],
+          [
+            126,
+            "transfer"
+          ],
+          [
+            168,
+            "release"
+          ]
+        ],
+        "policy_s": 0.1575,
+        "first_correction": {
+          "step": 174,
+          "delta_m": [
+            0.0020000000000000018,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "panel": "fresh",
+      "seed": 93201,
+      "room": "workshop",
+      "initial_state_hash": "79188fe75ad87edbe8df1cec37be4888de32fb2ca4c9bbd2ff8c3d74b8e1add6",
+      "instruction": "Drop the washer into the tray.",
+      "baseline": {
+        "steps": 1200,
+        "score": 3.610088217770548,
+        "success": false,
+        "action_sha256": "fef102e1097070e942afd22e5fb586e25154658b63eb4a41355fa2d9c3c8226e",
+        "first_met_at_chunk_end": {},
+        "final": {
+          "goals": {
+            "washer": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.06547,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "stage_trace": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            96,
+            "lift"
+          ],
+          [
+            126,
+            "transfer"
+          ],
+          [
+            168,
+            "release"
+          ],
+          [
+            198,
+            "open"
+          ],
+          [
+            222,
+            "retreat"
+          ],
+          [
+            246,
+            "finished"
+          ]
+        ],
+        "policy_s": 0.1765,
+        "first_correction": null
+      },
+      "candidate": {
+        "steps": 1200,
+        "score": 3.610088217770548,
+        "success": false,
+        "action_sha256": "fef102e1097070e942afd22e5fb586e25154658b63eb4a41355fa2d9c3c8226e",
+        "first_met_at_chunk_end": {},
+        "final": {
+          "goals": {
+            "washer": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.06547,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "stage_trace": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            96,
+            "lift"
+          ],
+          [
+            126,
+            "transfer"
+          ],
+          [
+            168,
+            "release"
+          ],
+          [
+            198,
+            "open"
+          ],
+          [
+            222,
+            "retreat"
+          ],
+          [
+            246,
+            "finished"
+          ]
+        ],
+        "policy_s": 0.1566,
+        "first_correction": null
+      }
+    },
+    {
+      "panel": "fresh",
+      "seed": 93203,
+      "room": "office",
+      "initial_state_hash": "5fde527a38ef8dc308705aa8cc46934d30b7b54e24fd3cce70d189473513e585",
+      "instruction": "Put the washer in the tray.",
+      "baseline": {
+        "steps": 1200,
+        "score": 0.0,
+        "success": false,
+        "action_sha256": "8b3c1cb6a1af76f04cb43c6cf9fbcd8478183c2431cdaba3a67a656854d0e708",
+        "first_met_at_chunk_end": {},
+        "final": {
+          "goals": {
+            "washer": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.47287,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "stage_trace": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "missing"
+          ]
+        ],
+        "policy_s": 0.1177,
+        "first_correction": null
+      },
+      "candidate": {
+        "steps": 1200,
+        "score": 0.0,
+        "success": false,
+        "action_sha256": "8b3c1cb6a1af76f04cb43c6cf9fbcd8478183c2431cdaba3a67a656854d0e708",
+        "first_met_at_chunk_end": {},
+        "final": {
+          "goals": {
+            "washer": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.47287,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "stage_trace": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "missing"
+          ]
+        ],
+        "policy_s": 0.1159,
+        "first_correction": null
+      }
+    },
+    {
+      "panel": "fresh",
+      "seed": 93205,
+      "room": "industrial_bay",
+      "initial_state_hash": "21bf5bfc50ad5ef60187530edb128619e7ea9d148ad46cf8fce37060aa5b4579",
+      "instruction": "Drop the washer into the tray.",
+      "baseline": {
+        "steps": 1200,
+        "score": 4.020876825385679,
+        "success": false,
+        "action_sha256": "8333ece2e80a39722758bd9438a51b35ad432ac88fdcbcea002c6195cb5dad04",
+        "first_met_at_chunk_end": {},
+        "final": {
+          "goals": {
+            "washer": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.02303,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "stage_trace": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            96,
+            "lift"
+          ],
+          [
+            126,
+            "transfer"
+          ],
+          [
+            168,
+            "release"
+          ],
+          [
+            198,
+            "open"
+          ],
+          [
+            222,
+            "retreat"
+          ],
+          [
+            240,
+            "finished"
+          ]
+        ],
+        "policy_s": 0.1574,
+        "first_correction": null
+      },
+      "candidate": {
+        "steps": 189,
+        "score": 101.66576266274808,
+        "success": true,
+        "action_sha256": "9ec116ef60f1080d31ff123a7390b806d7ec35d94db5125fa8374b63e7d3f459",
+        "first_met_at_chunk_end": {
+          "washer": 186
+        },
+        "final": {
+          "goals": {
+            "washer": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        "stage_trace": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            96,
+            "lift"
+          ],
+          [
+            126,
+            "transfer"
+          ],
+          [
+            168,
+            "release"
+          ]
+        ],
+        "policy_s": 0.1483,
+        "first_correction": {
+          "step": 174,
+          "delta_m": [
+            0.0020000000000000018,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "panel": "fresh",
+      "seed": 93207,
+      "room": "real_cell",
+      "initial_state_hash": "e2bb4ba38c107bbae1ab68783488d7181d35038d8f35f8c7e1166619ce620248",
+      "instruction": "Pick up the washer and place it in the tray.",
+      "baseline": {
+        "steps": 1200,
+        "score": 4.1032604644676365,
+        "success": false,
+        "action_sha256": "c058ce342c858cb213fbe8f702ccb32a73cfdcc9ff6f22390146b8ed8f839a0b",
+        "first_met_at_chunk_end": {},
+        "final": {
+          "goals": {
+            "washer": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.01807,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "stage_trace": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            96,
+            "lift"
+          ],
+          [
+            126,
+            "transfer"
+          ],
+          [
+            168,
+            "release"
+          ],
+          [
+            258,
+            "open"
+          ],
+          [
+            282,
+            "retreat"
+          ],
+          [
+            306,
+            "finished"
+          ]
+        ],
+        "policy_s": 0.1545,
+        "first_correction": null
+      },
+      "candidate": {
+        "steps": 189,
+        "score": 101.66576266274808,
+        "success": true,
+        "action_sha256": "0422e94f489964e1ae6d520ed9bdd877533d98db2df511cd350e8fc2aaafac0e",
+        "first_met_at_chunk_end": {
+          "washer": 186
+        },
+        "final": {
+          "goals": {
+            "washer": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        "stage_trace": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            96,
+            "lift"
+          ],
+          [
+            126,
+            "transfer"
+          ],
+          [
+            168,
+            "release"
+          ]
+        ],
+        "policy_s": 0.145,
+        "first_correction": {
+          "step": 174,
+          "delta_m": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "panel": "regression",
+      "seed": 3,
+      "room": "workshop",
+      "initial_state_hash": "607f7fbc2bd4faa33cb411ce72c01ef8042c5b8bd5fa51e3fe3c10ab6771191a",
+      "instruction": "Put the washer in the tray.",
+      "baseline": {
+        "steps": 305,
+        "score": 94.76153258045632,
+        "success": true,
+        "action_sha256": "4282620fe34569315ab4251c72cb51fbbd2ac620c37084e9ebdc91615ab5b65c",
+        "first_met_at_chunk_end": {
+          "washer": 305
+        },
+        "final": {
+          "goals": {
+            "washer": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        "stage_trace": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            96,
+            "lift"
+          ],
+          [
+            126,
+            "transfer"
+          ],
+          [
+            168,
+            "release"
+          ],
+          [
+            288,
+            "missing"
+          ]
+        ],
+        "policy_s": 0.1601,
+        "first_correction": null
+      },
+      "candidate": {
+        "steps": 189,
+        "score": 101.66576266274808,
+        "success": true,
+        "action_sha256": "0425e3a83611e2d260d0311330804d8a0ae31e5e162e0c76e99a9bfeba00ff8e",
+        "first_met_at_chunk_end": {
+          "washer": 186
+        },
+        "final": {
+          "goals": {
+            "washer": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.00036,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        "stage_trace": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            96,
+            "lift"
+          ],
+          [
+            126,
+            "transfer"
+          ],
+          [
+            168,
+            "release"
+          ]
+        ],
+        "policy_s": 0.1478,
+        "first_correction": {
+          "step": 174,
+          "delta_m": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "panel": "regression",
+      "seed": 1,
+      "room": "real_cell",
+      "initial_state_hash": "3b46b3e1bff329a494f931977c0e013239771018be472087381b32a9ccf71c5d",
+      "instruction": "Pick up the washer and put it in the tray.",
+      "baseline": {
+        "steps": 1200,
+        "score": 4.04272738340347,
+        "success": false,
+        "action_sha256": "07a232db122b3cbffcd7cade59b2f03eb35bdbb278dd2a7e54658252a1c4d032",
+        "first_met_at_chunk_end": {},
+        "final": {
+          "goals": {
+            "washer": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.01812,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "stage_trace": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            96,
+            "lift"
+          ],
+          [
+            126,
+            "transfer"
+          ],
+          [
+            162,
+            "release"
+          ],
+          [
+            192,
+            "open"
+          ],
+          [
+            216,
+            "retreat"
+          ],
+          [
+            240,
+            "finished"
+          ]
+        ],
+        "policy_s": 0.1644,
+        "first_correction": null
+      },
+      "candidate": {
+        "steps": 185,
+        "score": 101.97437229979569,
+        "success": true,
+        "action_sha256": "d7a0abfd86c26452e050247f6db7f7a21cba253a3688be63b6c3cc05474bf70a",
+        "first_met_at_chunk_end": {
+          "washer": 180
+        },
+        "final": {
+          "goals": {
+            "washer": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        "stage_trace": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            96,
+            "lift"
+          ],
+          [
+            126,
+            "transfer"
+          ],
+          [
+            162,
+            "release"
+          ]
+        ],
+        "policy_s": 0.164,
+        "first_correction": {
+          "step": 168,
+          "delta_m": [
+            0.0020000000000000018,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "panel": "regression",
+      "seed": 93005,
+      "room": "industrial_bay",
+      "initial_state_hash": "f0c67a3070044662c6fa27583ee65f363bb827ae64d13f5b35f92f8ef11c3077",
+      "instruction": "Pick up the washer and put it in the tray.",
+      "baseline": {
+        "steps": 305,
+        "score": 94.76153258045632,
+        "success": true,
+        "action_sha256": "2f7b81843585acaa5f5ceaf8bd3c7a6f927d2f5f98244468ab89305e1f67466b",
+        "first_met_at_chunk_end": {
+          "washer": 305
+        },
+        "final": {
+          "goals": {
+            "washer": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        "stage_trace": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            96,
+            "lift"
+          ],
+          [
+            126,
+            "transfer"
+          ],
+          [
+            168,
+            "release"
+          ],
+          [
+            288,
+            "missing"
+          ]
+        ],
+        "policy_s": 0.1448,
+        "first_correction": null
+      },
+      "candidate": {
+        "steps": 189,
+        "score": 101.66576266274808,
+        "success": true,
+        "action_sha256": "d5ac9fc508eaee69f6961cf80680cba45a3813b658c04b89a48c2d1095a0a3f5",
+        "first_met_at_chunk_end": {
+          "washer": 186
+        },
+        "final": {
+          "goals": {
+            "washer": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        "stage_trace": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            96,
+            "lift"
+          ],
+          [
+            126,
+            "transfer"
+          ],
+          [
+            168,
+            "release"
+          ]
+        ],
+        "policy_s": 0.1459,
+        "first_correction": {
+          "step": 174,
+          "delta_m": [
+            0.006000000000000005,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "panel": "regression",
+      "seed": 93007,
+      "room": "industrial_bay",
+      "initial_state_hash": "1098ed67b5963c4c8d06d94ac67d38b6675edb7fde72f441f1c47491bc026598",
+      "instruction": "Move the washer to the tray.",
+      "baseline": {
+        "steps": 1200,
+        "score": 4.089104629106543,
+        "success": false,
+        "action_sha256": "68fdbfdc4c800d1588c2f7f0419ed08384732218263bd594fb6b8d7f2b0e3ebe",
+        "first_met_at_chunk_end": {},
+        "final": {
+          "goals": {
+            "washer": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.018,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        "stage_trace": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            96,
+            "lift"
+          ],
+          [
+            126,
+            "transfer"
+          ],
+          [
+            168,
+            "release"
+          ],
+          [
+            282,
+            "open"
+          ],
+          [
+            306,
+            "retreat"
+          ],
+          [
+            324,
+            "finished"
+          ]
+        ],
+        "policy_s": 0.1605,
+        "first_correction": null
+      },
+      "candidate": {
+        "steps": 189,
+        "score": 101.66576266274808,
+        "success": true,
+        "action_sha256": "140e06829ae5bff8eacb2804fe5fe49c81eb3873f1abe2358ad89aa192470455",
+        "first_met_at_chunk_end": {
+          "washer": 186
+        },
+        "final": {
+          "goals": {
+            "washer": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        "stage_trace": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            96,
+            "lift"
+          ],
+          [
+            126,
+            "transfer"
+          ],
+          [
+            168,
+            "release"
+          ]
+        ],
+        "policy_s": 0.1544,
+        "first_correction": {
+          "step": 174,
+          "delta_m": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "panel": "brass",
+      "seed": 93001,
+      "room": "real_cell",
+      "initial_state_hash": "d01ea21c10b9a69e98760a531ec83267e1ea502c4a0374c26275336edb6be6a5",
+      "instruction": "Pick up the washer and put it in the tray.",
+      "baseline": {
+        "steps": 303,
+        "score": 94.8564470702293,
+        "success": true,
+        "action_sha256": "fb705f91f9282aae844a10a2a4a7f828a593e7996aeaed28d1044ac8b401f3a9",
+        "first_met_at_chunk_end": {
+          "washer": 303
+        },
+        "final": {
+          "goals": {
+            "washer": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        "stage_trace": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            96,
+            "lift"
+          ],
+          [
+            126,
+            "transfer"
+          ],
+          [
+            168,
+            "release"
+          ],
+          [
+            288,
+            "missing"
+          ]
+        ],
+        "policy_s": 0.327,
+        "first_correction": null
+      },
+      "candidate": {
+        "steps": 303,
+        "score": 94.8564470702293,
+        "success": true,
+        "action_sha256": "fb705f91f9282aae844a10a2a4a7f828a593e7996aeaed28d1044ac8b401f3a9",
+        "first_met_at_chunk_end": {
+          "washer": 303
+        },
+        "final": {
+          "goals": {
+            "washer": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        "stage_trace": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            96,
+            "lift"
+          ],
+          [
+            126,
+            "transfer"
+          ],
+          [
+            168,
+            "release"
+          ],
+          [
+            288,
+            "missing"
+          ]
+        ],
+        "policy_s": 0.2917,
+        "first_correction": null
+      }
+    },
+    {
+      "panel": "brass",
+      "seed": 93003,
+      "room": "workshop",
+      "initial_state_hash": "429433b319e181b5e8c211dcfa8eddedd7581d541c86d48a5fc1beed66d2c618",
+      "instruction": "Put the washer in the tray.",
+      "baseline": {
+        "steps": 303,
+        "score": 94.8564470702293,
+        "success": true,
+        "action_sha256": "eb0ba99a8d03978a6caee750f881bb2c1d68a12dac605472eaa3087be7a7d41f",
+        "first_met_at_chunk_end": {
+          "washer": 303
+        },
+        "final": {
+          "goals": {
+            "washer": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        "stage_trace": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            96,
+            "lift"
+          ],
+          [
+            126,
+            "transfer"
+          ],
+          [
+            168,
+            "release"
+          ],
+          [
+            288,
+            "missing"
+          ]
+        ],
+        "policy_s": 0.3058,
+        "first_correction": null
+      },
+      "candidate": {
+        "steps": 303,
+        "score": 94.8564470702293,
+        "success": true,
+        "action_sha256": "eb0ba99a8d03978a6caee750f881bb2c1d68a12dac605472eaa3087be7a7d41f",
+        "first_met_at_chunk_end": {
+          "washer": 303
+        },
+        "final": {
+          "goals": {
+            "washer": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        "stage_trace": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            96,
+            "lift"
+          ],
+          [
+            126,
+            "transfer"
+          ],
+          [
+            168,
+            "release"
+          ],
+          [
+            288,
+            "missing"
+          ]
+        ],
+        "policy_s": 0.3534,
+        "first_correction": null
+      }
+    },
+    {
+      "panel": "m30grey",
+      "seed": 93001,
+      "room": "real_cell",
+      "initial_state_hash": "d01ea21c10b9a69e98760a531ec83267e1ea502c4a0374c26275336edb6be6a5",
+      "instruction": "Pick up the washer and put it in the tray.",
+      "baseline": {
+        "steps": 303,
+        "score": 94.8564470702293,
+        "success": true,
+        "action_sha256": "266ef62a185ee3485d40ad356d30fd60adb8453eb0dadb823aab798cbf0c6215",
+        "first_met_at_chunk_end": {
+          "washer": 303
+        },
+        "final": {
+          "goals": {
+            "washer": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        "stage_trace": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            96,
+            "lift"
+          ],
+          [
+            126,
+            "transfer"
+          ],
+          [
+            168,
+            "release"
+          ],
+          [
+            288,
+            "missing"
+          ]
+        ],
+        "policy_s": 0.1669,
+        "first_correction": null
+      },
+      "candidate": {
+        "steps": 184,
+        "score": 102.05256734438868,
+        "success": true,
+        "action_sha256": "66c0f534e3fb45dd968a9ecbdc8d33f84a538d7dc2a2208bd6ca9407ae9a4b44",
+        "first_met_at_chunk_end": {
+          "washer": 180
+        },
+        "final": {
+          "goals": {
+            "washer": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        "stage_trace": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            96,
+            "lift"
+          ],
+          [
+            126,
+            "transfer"
+          ],
+          [
+            168,
+            "release"
+          ]
+        ],
+        "policy_s": 0.1595,
+        "first_correction": {
+          "step": 174,
+          "delta_m": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "panel": "m30grey",
+      "seed": 93003,
+      "room": "workshop",
+      "initial_state_hash": "429433b319e181b5e8c211dcfa8eddedd7581d541c86d48a5fc1beed66d2c618",
+      "instruction": "Put the washer in the tray.",
+      "baseline": {
+        "steps": 303,
+        "score": 94.8564470702293,
+        "success": true,
+        "action_sha256": "62a4b183f1f60880b41e0fab83e0524adc70bdd9da0896ca172da10e0cf901e5",
+        "first_met_at_chunk_end": {
+          "washer": 303
+        },
+        "final": {
+          "goals": {
+            "washer": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        "stage_trace": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            96,
+            "lift"
+          ],
+          [
+            126,
+            "transfer"
+          ],
+          [
+            168,
+            "release"
+          ],
+          [
+            288,
+            "missing"
+          ]
+        ],
+        "policy_s": 0.1439,
+        "first_correction": null
+      },
+      "candidate": {
+        "steps": 184,
+        "score": 102.05256734438868,
+        "success": true,
+        "action_sha256": "66f26f3b3f7406aa78f699173f152074d45e441ef2b6c9049e78fd057f8cc0d9",
+        "first_met_at_chunk_end": {
+          "washer": 180
+        },
+        "final": {
+          "goals": {
+            "washer": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.00477,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        "stage_trace": [
+          [
+            0,
+            "approach"
+          ],
+          [
+            42,
+            "descend"
+          ],
+          [
+            66,
+            "close"
+          ],
+          [
+            96,
+            "lift"
+          ],
+          [
+            126,
+            "transfer"
+          ],
+          [
+            168,
+            "release"
+          ]
+        ],
+        "policy_s": 0.1406,
+        "first_correction": {
+          "step": 174,
+          "delta_m": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  ],
+  "development_ablations": {
+    "baseline-dev": [
+      {
+        "seed": 93001,
+        "score": 3.974477714164187,
+        "steps": 1200,
+        "success": false,
+        "action_sha256": "ccefdc0c2214bd07c478146261a7d5c2a4775cf504f6a803c8e665168422e68e"
+      },
+      {
+        "seed": 93003,
+        "score": 3.851036926789699,
+        "steps": 1200,
+        "success": false,
+        "action_sha256": "f41220c8bfa6972381879339e4cc50f0ffaae46a43bd18da2c516cd2b10034ea"
+      }
+    ],
+    "rev1-dev": [
+      {
+        "seed": 93001,
+        "score": 100.28378972354788,
+        "steps": 208,
+        "success": true,
+        "action_sha256": "7e2cbe4b0c5c945842c5c5a812ce4b853d7a1565a05fdad72fb3843b632ceafd"
+      },
+      {
+        "seed": 93003,
+        "score": 3.8403346793841293,
+        "steps": 1200,
+        "success": false,
+        "action_sha256": "dd50b5e0744b4f2669738899ec55161c0e6a3507d263c2c5ef8960cf65e95c34"
+      }
+    ],
+    "rev2-dev": [
+      {
+        "seed": 93001,
+        "score": 101.06766871039504,
+        "steps": 197,
+        "success": true,
+        "action_sha256": "c871866e4a9b862d43696b93c9ad55cbc564a7b1bc3d1226cfd6aed52101bd6f"
+      },
+      {
+        "seed": 93003,
+        "score": 3.5142228082472413,
+        "steps": 1200,
+        "success": false,
+        "action_sha256": "03983216da8160ad8359c32201a157617a4f1e4c03d874c12e8b4299887d1371"
+      }
+    ],
+    "rev3-dev": [
+      {
+        "seed": 93001,
+        "score": 101.51389862460132,
+        "steps": 191,
+        "success": true,
+        "action_sha256": "34aada6d6118cb3382d0de32ffe92d635626815afc589290acab96741257b96e"
+      },
+      {
+        "seed": 93003,
+        "score": 101.66576266274808,
+        "steps": 189,
+        "success": true,
+        "action_sha256": "e048c9d3206fc3f22d53241f2632c49ac7d80eae9afb35d8297602b1ccddcb1b"
+      }
+    ],
+    "no-xy-dev": [
+      {
+        "seed": 93001,
+        "score": 101.58963082164934,
+        "steps": 190,
+        "success": true,
+        "action_sha256": "84cd943b5a3519c7aa9480dae2a793ec7bb9285219cc28708c148ebd0d842677"
+      },
+      {
+        "seed": 93003,
+        "score": 101.66576266274808,
+        "steps": 189,
+        "success": true,
+        "action_sha256": "db916bb56c4f4a7d7cb6de0d0752a28b603e8dd1983f39a39a1fed22f2b54544"
+      }
+    ]
+  }
+}

@@ -69,6 +69,7 @@ def main():
     cli.add_argument("--skill",choices=["smaller_bolt_to_hole","nut_to_pocket"])
     selection = cli.add_mutually_exclusive_group()
     selection.add_argument("--combined",action="store_true",help="Test generalized goals and improved tray handling")
+    cli.add_argument("--washer-release",action="store_true",help="Enable the washer release challenger within --combined")
     selection.add_argument("--guarded",action="store_true",help="Test the geometry-aware regrasp challenger")
     selection.add_argument("--baseline",action="store_true",help="Run the frozen hybrid in the same engine and renderer")
     cli.add_argument("--order",choices=["instruction","nut-first","bolt-first"],default="instruction")
@@ -76,12 +77,14 @@ def main():
     cli.add_argument("--cap",type=int,default=1200)
     cli.add_argument("--journal-dir",type=Path,help="Save camera, proprio and action journals for Rerun")
     args = cli.parse_args()
+    if args.washer_release and not args.combined:
+        cli.error("--washer-release requires --combined")
     if args.out.exists(): cli.error("Choose a new output path")
     eng = engine.load()
     with TemporaryDirectory(prefix="fixture-eval-") as tmp:
         if args.combined:
             from evaluation.challengers.combined.export import export as export_combined
-            code = export_combined(Path(tmp) / "source")
+            code = export_combined(Path(tmp) / "source", washer_release=args.washer_release)
         else:
             code = export(Path(tmp) / "source", guarded=args.guarded)
         sys.path.insert(0,str(code))
@@ -102,7 +105,7 @@ def main():
             policy = FixturePolicy(args.skill, args.order)
         policy.load()
         env = eng.TabletopEnv(args.task)
-        report = dict(task=args.task,combined=args.combined,guarded=args.guarded,baseline=args.baseline,skill=args.skill,order=args.order,max_steps=args.cap,engine=engine.provenance(eng),
+        report = dict(task=args.task,combined=args.combined,washer_release=args.washer_release,guarded=args.guarded,baseline=args.baseline,skill=args.skill,order=args.order,max_steps=args.cap,engine=engine.provenance(eng),
                       sources={str(p.relative_to(code)):hashlib.sha256(p.read_bytes()).hexdigest()
                                for p in sorted(code.rglob("*.py"))},episodes=[])
         if args.journal_dir:
