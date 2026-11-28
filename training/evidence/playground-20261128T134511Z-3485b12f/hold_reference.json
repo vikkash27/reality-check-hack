@@ -1,0 +1,101 @@
+{
+  "description": "Predict six zero target increments and repeat current measured gripper opening on all 16 steps",
+  "scores": {
+    "all": {
+      "parents": 8,
+      "windows": 42,
+      "joint_mae_rad": 0.0036396835879524015,
+      "gripper_mae": 0.165785383226143,
+      "joint_over_limit_fraction": 0.0,
+      "grip_out_of_range_fraction": 0.0
+    },
+    "real_proxy": {
+      "parents": 6,
+      "windows": 18,
+      "joint_mae_rad": 0.003672166363685392,
+      "gripper_mae": 0.10777477340565787,
+      "joint_over_limit_fraction": 0.0,
+      "grip_out_of_range_fraction": 0.0
+    },
+    "real_proxy/bolt_to_fixture": {
+      "parents": 2,
+      "windows": 6,
+      "joint_mae_rad": 0.004238766113606592,
+      "gripper_mae": 0.14145731925964355,
+      "joint_over_limit_fraction": 0.0,
+      "grip_out_of_range_fraction": 0.0
+    },
+    "real_proxy/human_demo": {
+      "parents": 6,
+      "windows": 18,
+      "joint_mae_rad": 0.003672166363685392,
+      "gripper_mae": 0.10777477340565787,
+      "joint_over_limit_fraction": 0.0,
+      "grip_out_of_range_fraction": 0.0
+    },
+    "real_proxy/bolt_to_tray": {
+      "parents": 2,
+      "windows": 6,
+      "joint_mae_rad": 0.003129930715658702,
+      "gripper_mae": 0.0531007374326388,
+      "joint_over_limit_fraction": 0.0,
+      "grip_out_of_range_fraction": 0.0
+    },
+    "real_proxy/nut_to_fixture": {
+      "parents": 2,
+      "windows": 6,
+      "joint_mae_rad": 0.003647802261790882,
+      "gripper_mae": 0.12876626352469128,
+      "joint_over_limit_fraction": 0.0,
+      "grip_out_of_range_fraction": 0.0
+    },
+    "sim_applied": {
+      "parents": 2,
+      "windows": 24,
+      "joint_mae_rad": 0.0035422352607534296,
+      "gripper_mae": 0.33981721268759835,
+      "joint_over_limit_fraction": 0.0,
+      "grip_out_of_range_fraction": 0.0
+    },
+    "sim_applied/bolt_to_tray": {
+      "parents": 1,
+      "windows": 18,
+      "joint_mae_rad": 0.004549288421639868,
+      "gripper_mae": 0.4045371645026737,
+      "joint_over_limit_fraction": 0.0,
+      "grip_out_of_range_fraction": 0.0
+    },
+    "sim_applied/clean": {
+      "parents": 2,
+      "windows": 12,
+      "joint_mae_rad": 0.0035292259959075105,
+      "gripper_mae": 0.30285217364629113,
+      "joint_over_limit_fraction": 0.0,
+      "grip_out_of_range_fraction": 0.0
+    },
+    "sim_applied/delayed_close": {
+      "parents": 1,
+      "windows": 6,
+      "joint_mae_rad": 0.0047030206152195815,
+      "gripper_mae": 0.47575872639815014,
+      "joint_over_limit_fraction": 0.0,
+      "grip_out_of_range_fraction": 0.0
+    },
+    "sim_applied/missed_grasp_retry": {
+      "parents": 1,
+      "windows": 6,
+      "joint_mae_rad": 0.004421574757751993,
+      "gripper_mae": 0.4072456806898117,
+      "joint_over_limit_fraction": 0.0,
+      "grip_out_of_range_fraction": 0.0
+    },
+    "sim_applied/lab_nut_alignment": {
+      "parents": 1,
+      "windows": 6,
+      "joint_mae_rad": 0.0025351820998669914,
+      "gripper_mae": 0.275097260872523,
+      "joint_over_limit_fraction": 0.0,
+      "grip_out_of_range_fraction": 0.0
+    }
+  }
+}
