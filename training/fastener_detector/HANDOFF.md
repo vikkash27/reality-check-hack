@@ -14,6 +14,10 @@ The 439,721-parameter segmenter trained from random initialisation. Its single-i
 
 The staged safetensors has SHA-256 `c81dc194c86421b5f79bd73244b13772b13f5ef5f2df6360a5b40f8f53571929` and contains 1,773,740 bytes. It was produced by an offline RTX PRO 6000 run in the pinned AMD64 v13 image. Epoch 28 achieved development Dice of 0.880 bolt, 0.899 nut and 0.920 washer. The worker fit took 75.5 s, peaked at 1.22 GB CUDA allocation and cost about $0.08 at the observed compute rates, excluding scheduling and storage. The client observed 415 s from sandbox creation to exit. The checkpoint reloaded strictly from its local file and repeated predictions identically in native practice. [Training job](https://modal.com/apps/vikkash27/main/ap-VA2YhjUPu4D0dAxsjHkN2a) · [Training record](evidence/training.json)
 
+## Exact judged-image detector reload
+
+A second network-blocked sandbox reloaded the same checksum under the pinned v13 image and predicted all 180 primary holdout views. The three-view path includes JPEG decoding and mask post-processing. Model load was **238 ms**, cold three-view inference **3.12 s**, and warmed inference **20.6 ms p50 / 22.5 ms p95**. CUDA allocation peaked at **93.5 MB**. An identical repeated input produced exactly the same predictions. Discrete primary right-view recall and false-proposal counts agreed with the independent native CPU run. This measures detector inference. The paired terminal simulation separately measures the native policy path. [Offline reload](https://modal.com/apps/vikkash27/main/ap-wrHs50lsZ8Rj0P4rlWhvlH) · [Runtime record](evidence/runtime.json)
+
 ## Proposal recall and pose errors
 
 The unfiltered original holdout improved home right-camera target recall from 13/44 to 37/44, while false proposals increased from 0.71 to 1.19 per frame. This missed the motor test gate. A filter selected only on the 36 development home frames passed on a new confirmation set.
