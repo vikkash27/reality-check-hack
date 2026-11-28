@@ -12,10 +12,9 @@ from tempfile import TemporaryDirectory
 
 from data_pipeline.sim import engine
 from evaluation.challengers.fixture.benchmark import trial
-from evaluation.challengers.fixture.export import export
-from evaluation.challengers.hybrid.export import DEFAULT_RELEASE
+from evaluation.challengers.hybrid.export import DEFAULT_RELEASE, export as export_hybrid
 
-FROZEN = "e1a8f47"
+FROZEN = "e1a8f4799ea4d225b2c0d2431930363ab1ef77aa"
 FIXTURE = Path(__file__).resolve().parents[1]
 ROOT = FIXTURE.parents[2]
 DEV = (0, 1, 2, 3)
@@ -33,8 +32,14 @@ def main():
         cli.error("Use an unused output path and approved public comparison seeds")
     eng = engine.load()
     with TemporaryDirectory(prefix="fixture-identity-") as temp:
-        code = export(Path(temp) / "participant")
-        for path in (code/"fixture").glob("*.py"):
+        code = export_hybrid(Path(temp) / "participant")
+        package = code / "fixture"
+        package.mkdir()
+        (code / "manifest.json").write_text(json.dumps({
+            "schema_version": 3, "contract": "v0", "entry_point": "fixture.policy:FixturePolicy"
+        }) + "\n")
+        for module in ("__init__", "policy", "nut", "bolt", "perception"):
+            path = package / (module + ".py")
             path.write_bytes(subprocess.check_output(["git", "-C", str(ROOT), "show",
                 f"{FROZEN}:evaluation/challengers/fixture/{path.name}"]))
         baseline_sources = {str(p.relative_to(code)): hashlib.sha256(p.read_bytes()).hexdigest()
