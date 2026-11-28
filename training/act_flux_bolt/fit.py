@@ -211,23 +211,50 @@ def package_and_check(winner):
     del encoder
     torch.cuda.empty_cache()
     from .package import pack
+
     archive = winner.parent / "participant.zip"
-    files = pack("/team",archive)
-    dump(winner.parent/"participant-files.json",files)
+    files = pack("/team", archive)
+    dump(winner.parent / "participant-files.json", files)
     with tempfile.TemporaryDirectory() as copy:
         with zipfile.ZipFile(archive) as src:
             src.extractall(copy)
-        result = subprocess.run([sys.executable,"-I","-m","rc_runtime","--selfcheck","--submission",copy],
-            env={**os.environ,"RC_WEIGHTS_DIR":str(winner)},capture_output=True,text=True,timeout=180)
-        (winner/"loader-selfcheck.txt").write_text(result.stdout + result.stderr)
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-I",
+                "-m",
+                "rc_runtime",
+                "--selfcheck",
+                "--submission",
+                copy,
+            ],
+            env={**os.environ, "RC_WEIGHTS_DIR": str(winner)},
+            check=False,
+            capture_output=True,
+            text=True,
+            timeout=180,
+        )
+        (winner / "loader-selfcheck.txt").write_text(result.stdout + result.stderr)
         result.check_returncode()
-        for name in ("scripts","examples"):
-            shutil.copytree(Path("/team")/name,Path(copy)/name)
-        checked=subprocess.run([sys.executable,str(Path(copy)/"scripts/selftest.py"),"--weights",str(winner)],
-            cwd=copy,env={**os.environ,"PYTHONPATH":copy},capture_output=True,text=True,timeout=240)
-        (winner/"selftest.txt").write_text(checked.stdout+checked.stderr)
+        for name in ("scripts", "examples"):
+            shutil.copytree(Path("/team") / name, Path(copy) / name)
+        checked = subprocess.run(
+            [
+                sys.executable,
+                str(Path(copy) / "scripts/selftest.py"),
+                "--weights",
+                str(winner),
+            ],
+            cwd=copy,
+            env={**os.environ, "PYTHONPATH": copy},
+            check=False,
+            capture_output=True,
+            text=True,
+            timeout=240,
+        )
+        (winner / "selftest.txt").write_text(checked.stdout + checked.stderr)
         if checked.returncode or not checked.stdout.strip().endswith("ALL PASS"):
-            raise RuntimeError((checked.stdout+checked.stderr)[-2500:])
+            raise RuntimeError((checked.stdout + checked.stderr)[-2500:])
     os.environ["RC_WEIGHTS_DIR"] = str(winner)
     t = time.monotonic()
     policy = Participant()

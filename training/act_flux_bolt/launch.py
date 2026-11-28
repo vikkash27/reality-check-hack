@@ -76,7 +76,11 @@ def stage(folder, native_source, bundle):
         dest = folder / "calibration" / name
         dest.parent.mkdir(exist_ok=True)
         dest.write_bytes(data)
-    shutil.copytree(ROOT / "examples", folder / "examples", ignore=shutil.ignore_patterns("__pycache__"))
+    shutil.copytree(
+        ROOT / "examples",
+        folder / "examples",
+        ignore=shutil.ignore_patterns("__pycache__"),
+    )
     for name in ("selftest.py", "make_example_weights.py"):
         add(PLAIN, "scripts/" + name)
     shutil.copytree(ROOT / "scripts/sample_obs", folder / "scripts/sample_obs")
@@ -109,9 +113,20 @@ def launch(args):
         image.build(app)
         serving = args.stage == "serve"
         token = secrets.token_urlsafe(32) if serving else None
-        command = ["/opt/venv/bin/python","-u","-m","training.act_flux_bolt."+args.stage]
+        command = [
+            "/opt/venv/bin/python",
+            "-u",
+            "-m",
+            "training.act_flux_bolt." + args.stage,
+        ]
         if args.after:
-            command = ["/bin/sh","-ec",'while [ ! -e /tmp/dex12-input-ready ]; do sleep 2; done; exec "$@"',"run",*command]
+            command = [
+                "/bin/sh",
+                "-ec",
+                'while [ ! -e /tmp/dex12-input-ready ]; do sleep 2; done; exec "$@"',
+                "run",
+                *command,
+            ]
         sb = modal.Sandbox.create(
             *command,
             app=app,
@@ -148,9 +163,11 @@ def launch(args):
         print(receipt, flush=True)
         if args.after:
             # Queue GPU availability in parallel; only open the new snapshot after its producer exits.
-            deadline = time.monotonic()+7000
-            while time.monotonic()<deadline:
-                upstream=json.loads(args.after.read_bytes()) if args.after.exists() else {}
+            deadline = time.monotonic() + 7000
+            while time.monotonic() < deadline:
+                upstream = (
+                    json.loads(args.after.read_bytes()) if args.after.exists() else {}
+                )
                 if "exit" in upstream:
                     if upstream["exit"]:
                         sb.terminate()
@@ -161,7 +178,7 @@ def launch(args):
                 sb.terminate()
                 raise TimeoutError("Input stage incomplete")
             sb.reload_volumes()
-            proc=sb.exec("touch","/tmp/dex12-input-ready")
+            proc = sb.exec("touch", "/tmp/dex12-input-ready")
             if proc.wait():
                 raise RuntimeError("Could not signal input readiness")
         for line in sb.stdout:
@@ -197,5 +214,5 @@ if __name__ == "__main__":
     parser.add_argument("receipt", type=Path)
     parser.add_argument("--native-source", type=Path, required=True)
     parser.add_argument("--bundle", type=Path, required=True)
-    parser.add_argument("--after",type=Path)
+    parser.add_argument("--after", type=Path)
     launch(parser.parse_args())
