@@ -24,16 +24,24 @@ def archive(commit, dest, paths=()):
         tar.extractall(dest, filter="data")
 
 
-def run(root, calibration, opening):
+def run(root, calibration, opening=None, model=None):
     if sha256((calibration / "calibration.npz").read_bytes()).hexdigest() != CAL_SHA:
         raise ValueError("Wrong participant calibration")
-    if sha256(opening.read_bytes()).hexdigest() != OPENING_SHA:
+    if opening is not None and sha256(opening.read_bytes()).hexdigest() != OPENING_SHA:
         raise ValueError("Wrong opening-only competitor")
     weights = root / "weights"
     shutil.copytree(calibration, weights)
-    shutil.copyfile(HERE / "evidence/model.json", weights / "reobserve.json")
-    shutil.copyfile(opening, weights / "opening.json")
-    for arm in ARMS:
+    from .train import MODEL_SHA, write_frozen_fit
+    candidate = weights / "reobserve.json"
+    if model is None:
+        write_frozen_fit(candidate)
+    else:
+        if sha256(model.read_bytes()).hexdigest() != MODEL_SHA:
+            raise ValueError("Incorrect recovery head")
+        shutil.copyfile(model, candidate)
+    if opening is not None:
+        shutil.copyfile(opening, weights / "opening.json")
+    for arm in (ARMS if opening is not None else ("student",)):
         src = root / arm
         src.mkdir()
         archive(VERIFIED if arm == "verified" else BASE, src)
@@ -75,7 +83,9 @@ def run(root, calibration, opening):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
-    for name in ("root", "calibration", "opening"):
+    for name in ("root", "calibration"):
         cli.add_argument(name, type=Path)
+    cli.add_argument("opening", type=Path, nargs="?", help="Supply pinned control to build all five arms")
+    cli.add_argument("--model", type=Path, help="Use an external byte-identical immutable export")
     args = cli.parse_args()
-    run(args.root, args.calibration, args.opening)
+    run(args.root, args.calibration, args.opening, args.model)

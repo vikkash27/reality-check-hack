@@ -1,0 +1,25 @@
+{"image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4", "app": "ap-zsvtKmwHKxBpsR7D7CdIw2", "sandbox": "sb-X774K859EGw4FADNiv3sj9", "elapsed_s": 10.676963417005027, "cpu": 2, "memory_mib": 4096, "gpu": null, "block_network": true, "status": 0}
+{"ok": true, "entry_point": "onboard.policy:Student"}
+
+[1/4] manifest.json
+PASS manifest.json is valid (model link is supplied in the dashboard; weights not downloaded)
+
+[2/4] your entry point (onboard.policy:Student)
+PASS entry point resolved by rc_runtime.loader (path appended last, shadow checks, Policy resolved)
+PASS load() in 0.0 s, act() in 194 ms on a step-0 observation: valid action_chunk (6 actions)
+
+[3/4] example servers in examples/
+
+[4/4] SDK server HTTP contract
+PASS /healthz 200 {} immediately (after 33 ms, pre-weights)
+PASS /readyz not-ready before load, contract v0, schema_version 3, capabilities
+PASS /readyz flips ready after load() completes
+PASS /act echoes episode_id/step verbatim (body + X-RC-* headers) + action
+PASS malformed /act (missing step) -> 400 with readable message
+PASS /act rejects schema v2 and incomplete goal views
+PASS a failed load() stays not-ready and exposes only a bounded error
+
+10 passed · 0 skipped · 0 notes
+ALL PASS
+
+MEASURED {"calls": 85, "ready_s": 0.6998808759999999, "http_s": 1.547047646000001, "http_p95_s": 0.0392985561999998, "shape_mismatches": 0, "max_abs_command_error": 1.6510855183060613e-12, "participant_memory_kib": {"VmRSS": 271476}}

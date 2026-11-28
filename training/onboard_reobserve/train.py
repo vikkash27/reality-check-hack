@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 import cv2
+import numpy as np
 
 from .head import VIEWS, features, fit, predict, source_pixels
 
@@ -27,8 +28,32 @@ def records():
     return rows
 
 
+def cached_records():
+    path = HERE / "evidence/train_features.jsonl"
+    return [json.loads(line) for line in path.read_text().splitlines()]
+
+
+def write_frozen_fit(path):
+    rows, source = cached_records(), records()
+    if (len(rows) != len(source) or any(
+        r["packet"] != s["student_input"]["packet_sha256"] or r["skill"] != s["teacher_action"]["skill"]
+        for r, s in zip(rows, source)
+    )):
+        raise ValueError("Feature cache does not match permitted records")
+    model = fit([r["features"] for r in rows], [r["skill"] for r in rows])
+    raw = (json.dumps(model, separators=(",", ":")) + "\n").encode()
+    # LAPACK varies slightly across platforms. The recorded hash pins the exact
+    # macOS export; other systems must use an externally supplied exact snapshot.
+    if sha256(raw).hexdigest() != MODEL_SHA:
+        raise ValueError("Rebuilt weights differ from freeze; provide the exact model file")
+    path.write_bytes(raw)
+
+
+MODEL_SHA = "a985cfadea4c06499ee7db113b9d3828c04f65740305aab2b0ad7b5d6d1858b8"
+
+
 def run(packets, output):
-    x, labels, hashes = [], [], []
+    x, labels, hashes, audit = [], [], [], []
     for row in records():
         directory = packets / f"{row['case_id']}_d{row['decision_index']}"
         public = row["student_input"]
@@ -36,7 +61,6 @@ def run(packets, output):
             raise ValueError("Image packet does not match the pinned public observation")
         def image(name):
             raw = (directory / (name + ".png")).read_bytes()
-            import numpy as np
             rgb = cv2.imdecode(np.frombuffer(raw, np.uint8), cv2.IMREAD_COLOR)
             if rgb is None or rgb.shape != (360, 640, 3):
                 raise ValueError(name)
@@ -47,6 +71,9 @@ def run(packets, output):
         p = public["proprio"]
         x.append(features(cur, sources, p["gripper"], p["ee_pos"][2]))
         labels.append(row["teacher_action"]["skill"])
+        audit.append(dict(packet=public["packet_sha256"], features=x[-1].tolist(), skill=labels[-1]))
+    if audit != cached_records():
+        raise ValueError("Extracted training features differ from the freeze")
     model = fit(x, labels)
     output.write_text(json.dumps(model, separators=(",", ":")) + "\n")
     print("Train agreement", sum(predict(model, a) == b for a, b in zip(x, labels)), "/", len(x))
