@@ -4,36 +4,16 @@ import argparse
 import concurrent.futures
 import json
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
 import modal
-from modal_proto import api_pb2
 
 from .stage import HERE, SHARED, stage
 
 VOLUME = "reality-check-flux3-pilot"
 RUNTIME = "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4"
-
-
-def usage(sid):
-    import asyncio
-
-    from modal.client import _Client
-
-    async def fetch():
-        client = await _Client.from_env()
-        return await client.stub.SandboxGetResourceUsage(
-            api_pb2.SandboxGetResourceUsageRequest(sandbox_id=sid)
-        )
-
-    r = asyncio.run(fetch())
-    return {
-        "cpu_core_s": r.cpu_core_nanosecs / 1e9,
-        "gpu_s": r.gpu_nanosecs / 1e9,
-        "memory_gib_s": r.mem_gib_nanosecs / 1e9,
-        "gpu": r.gpu_type,
-    }
 
 
 def main(kind, run):
@@ -105,7 +85,9 @@ def main(kind, run):
             image = modal.Image.from_registry(
                 RUNTIME, setup_dockerfile_commands=["USER root", "ENTRYPOINT []"]
             )
-            image = image.add_local_dir(SHARED / "flux-lead-data/pilot100/weights", "/calibration")
+            image = image.add_local_dir(
+                SHARED / "flux-lead-data/pilot100/weights", "/calibration"
+            )
             tasks = {
                 arm: [
                     "/opt/venv/bin/python",
@@ -158,7 +140,17 @@ def main(kind, run):
                     exit_code=sb.returncode,
                     stdout=output[-900:],
                     stderr=err[-1600:],
-                    usage=usage(sb.object_id),
+                    usage=json.loads(
+                        subprocess.check_output(
+                            [
+                                sys.executable,
+                                "-m",
+                                "training.act_corrective_approach.meter",
+                                sb.object_id,
+                            ],
+                            text=True,
+                        )
+                    ),
                 )
                 file.write_text(json.dumps(record, indent=2) + "\n")
                 print(label, record, flush=True)
