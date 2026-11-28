@@ -42,14 +42,14 @@ def models():
     return rows
 
 
-def classify(pixels, camera):
+def classify(pixels, camera, model_rows=None):
     # Compare silhouette widths in multiple directions. Translation is a nuisance
     # parameter. Projection retains foreshortening and fastener thickness.
     dirs = perception._DIRECTIONS[::2]
     uv = (pixels.min(0) + pixels.max(0)) / 2
     spans = np.ptp(pixels @ dirs.T, axis=0)
     best = None
-    for kind, size, outlines, heights in models():
+    for kind, size, outlines, heights in (models() if model_rows is None else model_rows):
         centers = on_plane(uv, camera, heights)
         predicted = perception._project(outlines + centers[:, None], camera)
         widths = np.ptp(predicted @ dirs.T, axis=1)
@@ -75,7 +75,7 @@ def left_support(mask, xy):
     return float(patch.mean()) if patch.size else 0.
 
 
-def inventory(obs):
+def inventory(obs, outlines=None):
     goal = obs['goal']
     camera = perception._side_camera(goal['right'], goal['wrist'])
     current = decode(obs['images']['right']).astype(np.int16)
@@ -96,7 +96,7 @@ def inventory(obs):
             width, length = footprint(points)
             if not (.011 < width < .10 and .024 < length < .16):
                 continue
-            error, kind, size, xy = classify(pixels, camera)
+            error, kind, size, xy = classify(pixels, camera, outlines)
             if error > 4. or any(np.linalg.norm(row.xy - xy) < .024 for row in candidates):
                 continue
             fraction = changed[pixels[:, 1], pixels[:, 0]].mean()
@@ -145,6 +145,9 @@ class Placement:
 def ground(plan, obs):
     seats = perception.fixture_targets(obs)
     tray = detect_tray(None, None, goal_wrist=decode(obs['goal']['wrist']))
+    if tray is None and seats is not None:
+        from kit_choice import tray_from_registration
+        tray = tray_from_registration(obs['goal']['wrist'])
     if seats is None or tray is None:
         return [], [], 'unobserved fixture'
     candidates, cam = inventory(obs)

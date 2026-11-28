@@ -64,10 +64,16 @@ class FastenerPolicy(GuardedFixturePolicy):
         self.specialized = False
         if self.parse(self.instruction).skills or obs['step'] != 0:
             return
-        plan = route_instruction(self.instruction)
-        if not plan.ok:
-            return
-        self.constraints, self.inventory, self.grounding_reason = ground(plan, obs)
+        from kit_choice import request, nut_placement
+        selector = request(self.instruction)
+        if selector:
+            grounded = nut_placement(obs, selector)
+        else:
+            plan = route_instruction(self.instruction)
+            if not plan.ok:
+                return
+            grounded = ground(plan, obs)
+        self.constraints, self.inventory, self.grounding_reason = grounded
         if self.constraints:
             self.specialized = self.fixture = True
             self.pending = deque(self.constraints)
