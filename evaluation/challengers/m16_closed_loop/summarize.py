@@ -1,7 +1,6 @@
 """Verify every paired receipt, then publish compact evidence and panel statistics."""
 
 import argparse
-import gzip
 import json
 from collections import Counter
 from pathlib import Path
@@ -140,9 +139,7 @@ def publish(panel, source, output):
     receipt = json.loads((source / "launch.json").read_text())
     (output / f"{panel}-launch.json").write_text(json.dumps(receipt, indent=2) + "\n")
     lines = [json.dumps(p, separators=(",", ":")) for p in pairs]
-    (output / f"{panel}-pairs.jsonl.gz").write_bytes(
-        gzip.compress(("\n".join(lines) + "\n").encode(), mtime=0)
-    )
+    (output / f"{panel}-pairs.jsonl").write_text("\n".join(lines) + "\n")
     if panel in ("fresh", "depth"):
         fresh = [p for p in pairs if 98172000 <= p["base"]["seed"] <= 98172099]
         controls = [p for p in pairs if p not in fresh]
