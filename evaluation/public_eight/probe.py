@@ -21,13 +21,18 @@ def main():
         shutil.copyfile(source, target)
     run(os.environ["PUBLIC_TASK"])
     for journal in sorted(Path("/scratch/journals").glob("episode-*.jsonl")):
+        calls = []
+        first_motion = None
         actions = []
         targets = []
         for line in journal.open():
             row = json.loads(line)
             if row["type"] == "episode_start":
                 task, seed = row["task_id"], row["seed"]
+            elif row["type"] == "reset":
+                initial = row["response"]
             elif row["type"] == "step":
+                calls.append([row["step"], row["applied"], row["act_ms"]["total"]])
                 command = row["action"]
                 primitive = (
                     command["actions"]
@@ -40,6 +45,28 @@ def main():
             ):
                 state = row["response"]["simulator_state"]
                 targets.append(state["target"])
+                if (
+                    first_motion is None
+                    and state["target"] != initial["simulator_state"]["target"]
+                ):
+                    first_motion = {
+                        "step": row["step"],
+                        "target_before": initial["simulator_state"]["target"],
+                        "target_after": state["target"],
+                        "q_before": initial["observation"]["proprio"]["joint_pos"],
+                        "q_after": row["response"]["observation"]["proprio"][
+                            "joint_pos"
+                        ],
+                    }
+        emit(
+            "calls",
+            {
+                "task": task,
+                "seed": seed,
+                "requests": calls,
+                "first_motion": first_motion,
+            },
+        )
         evidence = json.dumps(
             {"commands": actions, "targets": targets}, separators=(",", ":")
         ).encode()
