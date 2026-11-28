@@ -1,0 +1,313 @@
+{
+  "scope": "Evaluator-only ground-truth part and seat localization; identical control code",
+  "variant": "reference_localization",
+  "task": "bolt_and_nut_to_fixture",
+  "engine": {
+    "engine_dir": "/Users/vikkash/Downloads/reality-check-practice/engine",
+    "bundle_published_from": "f864e36a1fd1d948222db176a43043a7e3b8db03",
+    "engine_image_id": "sha256:1d180a3cf031c755bc3b64f88d189ae85237a1baee856ac895958ffbbb96ae45",
+    "engine_uv_lock_sha256": "127c8fa9b70ff84d1aff4c0008c981c83edce80c09a38ee6774e608cbea01e2a",
+    "mujoco": "4.0.1",
+    "numpy": "2.4.6",
+    "python": "3.11.15",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "mujoco_gl": "cgl"
+  },
+  "max_steps": 1200,
+  "episodes": [
+    {
+      "seed": 10100,
+      "instruction": "Insert the smaller bolt into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+      "steps": 1200,
+      "success": false,
+      "score": 7.5,
+      "quality": 0.0,
+      "policy_s": 0.0218,
+      "action_sha256": "0539415bd407bc7aea742f39203561c99d20fc3178b0b590ddc57e31cc36ed41",
+      "initial_state_hash": "8b6bb599d419e753e2164d1961548f62fa62128cf66ae2519492e43a91ca47f9",
+      "first_met_at_chunk_end": {
+        "small_bolt": 396
+      },
+      "final": {
+        "goals": {
+          "small_bolt": {
+            "met": true,
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.00049,
+            "quality": 0.9346
+          },
+          "nut": {
+            "met": false,
+            "pose_ok": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.23957,
+            "quality": 0.0
+          }
+        },
+        "violations": []
+      }
+    },
+    {
+      "seed": 10101,
+      "instruction": "Put the smaller bolt in the hole that matches its size and the nut in the hex pocket that matches its size.",
+      "steps": 1200,
+      "success": false,
+      "score": 7.5,
+      "quality": 0.0,
+      "policy_s": 0.0208,
+      "action_sha256": "69f1fc7b5a63e3af27f80579791917cc8a277e01cf227c676be3e6dd1c98b7b3",
+      "initial_state_hash": "58206e91b8deb9ec10e2ccf8d828a8bcebd5b9545a723394502a2a8808ee4464",
+      "first_met_at_chunk_end": {
+        "small_bolt": 408
+      },
+      "final": {
+        "goals": {
+          "small_bolt": {
+            "met": true,
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.00018,
+            "quality": 1.0
+          },
+          "nut": {
+            "met": false,
+            "pose_ok": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.19008,
+            "quality": 0.0
+          }
+        },
+        "violations": []
+      }
+    },
+    {
+      "seed": 10102,
+      "instruction": "Insert the bolt nearer the tray into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+      "steps": 1200,
+      "success": false,
+      "score": 7.5,
+      "quality": 0.0,
+      "policy_s": 0.0301,
+      "action_sha256": "826bc7169073a19de17b7bcc7860b6f672e77549bc65ccf070c75217e0575de2",
+      "initial_state_hash": "c2211e293561ee2beca145f9b2633549fe0b8f6bdd37dd29219db67b1e5934cb",
+      "first_met_at_chunk_end": {
+        "small_bolt": 672
+      },
+      "final": {
+        "goals": {
+          "small_bolt": {
+            "met": true,
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.00075,
+            "quality": 0.7037
+          },
+          "nut": {
+            "met": false,
+            "pose_ok": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.25438,
+            "quality": 0.0
+          }
+        },
+        "violations": []
+      }
+    },
+    {
+      "seed": 10103,
+      "instruction": "Insert the smaller bolt into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+      "steps": 1200,
+      "success": false,
+      "score": 7.5,
+      "quality": 0.0,
+      "policy_s": 0.0188,
+      "action_sha256": "e40d0f12e394cbe95f859f9a4155a9606969f51a6b1f59b6eaa26cc9a868c266",
+      "initial_state_hash": "fb33e7c843cad683660d2b6cedcc2e79a3a8a73c7d4936a668f11d2df812ca2d",
+      "first_met_at_chunk_end": {
+        "small_bolt": 342
+      },
+      "final": {
+        "goals": {
+          "small_bolt": {
+            "met": true,
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.0003,
+            "quality": 1.0
+          },
+          "nut": {
+            "met": false,
+            "pose_ok": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.18849,
+            "quality": 0.0
+          }
+        },
+        "violations": []
+      }
+    },
+    {
+      "seed": 10104,
+      "instruction": "Put the smaller of the two bolts in its matching hole, then the nut in its matching hex pocket.",
+      "steps": 1200,
+      "success": false,
+      "score": 7.5,
+      "quality": 0.0,
+      "policy_s": 0.0336,
+      "action_sha256": "6fee2e7eb367fb2c64e4799f04f8c7590a3870d4a5ac84791f94a0febf40f4f6",
+      "initial_state_hash": "3212a6b900e3c55a3055cb74eed6e0642a706b259689e72bdc4240b3a786ceb1",
+      "first_met_at_chunk_end": {
+        "small_bolt": 678
+      },
+      "final": {
+        "goals": {
+          "small_bolt": {
+            "met": true,
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.00017,
+            "quality": 1.0
+          },
+          "nut": {
+            "met": false,
+            "pose_ok": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.18734,
+            "quality": 0.0
+          }
+        },
+        "violations": []
+      }
+    },
+    {
+      "seed": 10105,
+      "instruction": "Place the nut in the hex pocket that matches its size and the smaller bolt in the hole that matches its size.",
+      "steps": 1200,
+      "success": false,
+      "score": 7.5,
+      "quality": 0.0,
+      "policy_s": 0.0212,
+      "action_sha256": "0987421f656387542ec32d587367257e3b6538cf3795057d5db7bba454e2e7c8",
+      "initial_state_hash": "6ec5c100133375b35dc6858af0edd7e0ee4a87314a6b2b6ef0dc81cef66250df",
+      "first_met_at_chunk_end": {
+        "small_bolt": 360
+      },
+      "final": {
+        "goals": {
+          "small_bolt": {
+            "met": true,
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 5e-05,
+            "quality": 1.0
+          },
+          "nut": {
+            "met": false,
+            "pose_ok": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.20403,
+            "quality": 0.0
+          }
+        },
+        "violations": []
+      }
+    },
+    {
+      "seed": 10106,
+      "instruction": "Put the smaller of the two bolts in its matching hole, then the nut in its matching hex pocket.",
+      "steps": 1200,
+      "success": false,
+      "score": 7.5,
+      "quality": 0.0,
+      "policy_s": 0.0201,
+      "action_sha256": "20319367845a5802b5077b5071f36554cf17d476cd04fd469d81a4e742747ffd",
+      "initial_state_hash": "0013291b443a1e0fd64e1b7232d81a28c9c6d0d7343ee55d8a51a99103d5ffa8",
+      "first_met_at_chunk_end": {
+        "small_bolt": 354
+      },
+      "final": {
+        "goals": {
+          "small_bolt": {
+            "met": true,
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.00086,
+            "quality": 0.6101
+          },
+          "nut": {
+            "met": false,
+            "pose_ok": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.18442,
+            "quality": 0.0
+          }
+        },
+        "violations": []
+      }
+    },
+    {
+      "seed": 10107,
+      "instruction": "Insert the smaller bolt into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+      "steps": 1200,
+      "success": false,
+      "score": 0.0,
+      "quality": 0.0,
+      "policy_s": 0.0264,
+      "action_sha256": "a5b71571a505f03629ee38d074989ba728888d9f9e0e354d855e8d2e335c7efa",
+      "initial_state_hash": "ef165e1fe03878d749c71ba2a2c8ce7f39bf5d2f7ec23e5038555a3895f7d4e7",
+      "first_met_at_chunk_end": {},
+      "final": {
+        "goals": {
+          "small_bolt": {
+            "met": false,
+            "pose_ok": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.25151,
+            "quality": 0.0
+          },
+          "nut": {
+            "met": false,
+            "pose_ok": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.21703,
+            "quality": 0.0
+          }
+        },
+        "violations": []
+      }
+    }
+  ]
+}
