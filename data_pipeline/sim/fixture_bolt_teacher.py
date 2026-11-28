@@ -138,7 +138,8 @@ class FixtureBoltTeacher(BoltToTrayTeacher):
             "lateral_error_m": lateral,
             "head_up_cosine": head_up,
         }
-        if lateral > 0.003 or head_up < 0.995:
+        mouth_radius = self.seat.diameter / 2 + self.seat.chamfer
+        if lateral > mouth_radius or head_up < 0.995:
             # A horizontal wrist can bottom on the table. Reacquire the bore axis
             # at a higher standoff, then take a second measurement after settling.
             next_index = self.state.phase_index + 1
