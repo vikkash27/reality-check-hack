@@ -109,6 +109,7 @@ class RemotePickup:
         self.last_timing = {
             "round_trip_s": elapsed,
             "gpu_inference_s": elapsed_gpu,
+            "server_queue_s": float(reply.get("queue_s", 0)),
             "retries": attempt,
         }
         return action
