@@ -1,0 +1,93 @@
+RUNNER STDERR
+note: this harness drives an already-running policy. Only `python -m practice run` (contestants/PRACTICE.md) runs it in the published image with the judged mounts and checks.
+waiting for policy /healthz and /readyz ...
+warmup act 1/3
+warmup act 2/3
+warmup act 3/3
+  task          seed  result            steps   points  notes
+  bolt_to_tray     0  no success         1200     0.00
+Public task means:
+  bolt_to_tray     0.00 pts
+/act timing:
+  /act calls    75 calls, p50 2.5 ms, p95 3.0 ms, max 3.0 ms
+  /act per rep  median 0.2 s, max 0.2 s of the 90 s judged budget (1 repetitions)
+VERDICT: public mean 0.00 pts · 1 repetition · 0 with clamps · 0 safety notices
+RUNNER STDOUT
+{"scorer": "engine-v2", "total": 0.0, "breakdown": {"bolt_to_tray": 0.0}, "episodes": [{"task": "bolt_to_tray", "seed": 0, "success": false, "score": 0.0, "steps": 1200, "quality": 0.0, "quality_limit": null, "end_reason": null, "failure_code": null, "clamps": {}, "held": {}, "act": {"calls": 75, "total_s": 0.188, "p50_ms": 2.5, "p95_ms": 3.0}, "safety_peaks": {"tcp_force_n": 0.0, "momentum_kg_m_s": 0.0003955803947351358, "power_w": 7.114433170691139e-06}}], "startup": {"readyz_s": 0.01, "warmup_s": 0.53, "warmup_acts": 3}, "act_budget_s": 90.0}
+
+POLICY LOG
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+[rc_runtime] 127.0.0.1 "POST /act HTTP/1.1" 200 -
+
+ENGINE LOG
+[rc_engine] serving 1 tasks on 127.0.0.1:8090
+
+RESULT {"status": "hold_plumbing_complete", "task": "bolt_to_tray", "seed": 0, "arch": "x86_64", "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]", "mode": "cpu-practice", "sampled_peaks": {"summed_rss_kib": 1858116}, "policy_status": "ready", "policy_ready": {"ready": true, "contract": "v0", "schema_version": 3, "capabilities": {"chunking": true, "caching": false}}, "policy_start_to_ready_s": 0.222, "engine_ready": {"ready": true, "tasks": ["bolt_to_tray"], "schema_version": 3, "scorer": "engine-v2", "build": {"mujoco_gl": "osmesa", "jpeg_quality": 90, "render_offsamples": "0", "safety_stop": "measure", "mujoco": "4.0.1", "pillow": "13.0.0"}}, "engine_start_to_ready_s": 3.339, "render_probe": {"images": {"images": {"wrist": {"bytes": 63061, "sha256": "78c11a31b6f32ca5e7557ff4f3b4a58c8efbb7e2436c7aa3da441c9877a7a0a2"}, "left": {"bytes": 51656, "sha256": "a99d2f222bddb059403bc66d362e626c44c1d0856b2def2f099d799c226957d8"}, "right": {"bytes": 54600, "sha256": "d5ad26e447f51346807c95480985702ec928b11a9b8c8a4c3092fcaba6765a7d"}}, "goal": {"wrist": {"bytes": 70930, "sha256": "2ebfae222b6c473df3d1d3ca62106f955d64def74c2be0aa3ccef8c7120171b0"}, "left": {"bytes": 53089, "sha256": "b21af64aa5119f07a2a36079db75bd8cee86bf16bbea5c26e6578933c43fa61a"}, "right": {"bytes": 53480, "sha256": "1680c2601edca96282ed32f1f6043396bd7ec86b3599cf7f3f8432ce95ff008b"}}}, "seconds": 0.597}, "runner_elapsed_s": 306.15, "runner_argv": ["/opt/venv/bin/python", "-m", "rc_runner.practice", "--tasks", "bolt_to_tray", "--seeds", "0", "--judged", "--scenario-seconds", "60", "--max-steps", "1200"], "runner_exit": 0, "runner": {"scorer": "engine-v2", "total": 0.0, "breakdown": {"bolt_to_tray": 0.0}, "episodes": [{"task": "bolt_to_tray", "seed": 0, "success": false, "score": 0.0, "steps": 1200, "quality": 0.0, "quality_limit": null, "end_reason": null, "failure_code": null, "clamps": {}, "held": {}, "act": {"calls": 75, "total_s": 0.188, "p50_ms": 2.5, "p95_ms": 3.0}, "safety_peaks": {"tcp_force_n": 0.0, "momentum_kg_m_s": 0.0003955803947351358, "power_w": 7.114433170691139e-06}}], "startup": {"readyz_s": 0.01, "warmup_s": 0.53, "warmup_acts": 3}, "act_budget_s": 90.0}, "worker_wall_s": 310.757}

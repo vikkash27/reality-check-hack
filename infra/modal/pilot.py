@@ -50,6 +50,8 @@ def stage(pack, archive, stage_dir):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(subprocess.check_output(["git", "show", f"{SCAFFOLD}:{name}"], cwd=ROOT))
     weights = write_smoke_config(stage_dir / "weights")
+    # NamedTemporaryFile creates 0600. The policy runs as the unprivileged submission UID.
+    weights.chmod(0o444)
     worker = pilot / "worker.py"
     shutil.copyfile(Path(__file__).with_name("worker.py"), worker)
     requirements = stage_dir / "requirements.txt"
@@ -68,18 +70,10 @@ def stage(pack, archive, stage_dir):
     }
 
 
-# Driver-matched userspace EGL libraries for hosts exposing compute libraries only.
-GL_DEB = "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/libnvidia-gl_610.57.04-1ubuntu1_amd64.deb"
-GL_SHA = "e0b63679866231041c0f2d6319c1b449751786abed0016fb0a1ed0248667016b"
-
-
 def make_image(base, stage_dir):
     # Keep the image's /opt/venv intact. Only the engine sees the locked engine dependencies.
     return (base.add_local_file(stage_dir / "requirements.txt", "/opt/engine-requirements.txt", copy=True)
             .run_commands("mkdir -p /scratch/tmp /scratch/home",
-                          f"""python -c "import urllib.request; urllib.request.urlretrieve('{GL_DEB}', '/tmp/egl.deb')" """.rstrip(),
-                          f"echo '{GL_SHA}  /tmp/egl.deb' | sha256sum -c - && "
-                          "dpkg-deb -x /tmp/egl.deb /opt/pilot-graphics && rm /tmp/egl.deb",
                           "python -m pip install --disable-pip-version-check --require-hashes --no-deps "
                           "--target /opt/engine-deps -r /opt/engine-requirements.txt")
             .add_local_dir(stage_dir / "pilot", "/pilot")
@@ -99,24 +93,30 @@ def launch(stage_dir, output, record):
     with modal.enable_output(), app.run(environment_name="main"):
         record["app_id"] = app.app_id
         base = modal.Image.from_registry(record["v13_image"], setup_dockerfile_commands=["USER root", "ENTRYPOINT []"])
-        mode = "practice"
+        mode = "practice" if record["requested_gpu"] else "cpu-practice"
         try:
             base.build(app)
         except Exception as exc:
             record["pinned_build_error"] = f"{type(exc).__name__}: {exc}"
             save(output / "launch.json", record)
+            if not record["requested_gpu"]:
+                raise
             mode = "engine-probe"
             base = modal.Image.debian_slim(python_version="3.12").apt_install("libegl1", "libgl1", "libglx0")
+        if mode == "cpu-practice":
+            base = base.apt_install("libosmesa6")
         image = make_image(base, stage_dir)
         image.build(app)
         record.update(mode=mode, modal_image_id=image.object_id)
         save(output / "launch.json", record)
         started = time.monotonic()
+        render_env = {"MUJOCO_GL": "osmesa", "PYOPENGL_PLATFORM": "osmesa"} if mode == "cpu-practice" else {
+            "MUJOCO_GL": "egl", "PYOPENGL_PLATFORM": "egl", "NVIDIA_DRIVER_CAPABILITIES": "all",
+            "__EGL_VENDOR_LIBRARY_FILENAMES": "/scratch/nvidia-egl.json",
+        }
         sandbox = modal.Sandbox.create(
-            "python", "-u", "/pilot/worker.py", mode, app=app, image=image, gpu=GPU,
-            name=record["run_id"], timeout=CAP, cpu=4, memory=12288, block_network=True,
-            env={"MUJOCO_GL": "egl", "PYOPENGL_PLATFORM": "egl", "NVIDIA_DRIVER_CAPABILITIES": "all",
-                 "__EGL_VENDOR_LIBRARY_FILENAMES": "/scratch/nvidia-egl.json"})
+            "python", "-u", "/pilot/worker.py", mode, app=app, image=image, gpu=record["requested_gpu"],
+            name=record["run_id"], timeout=CAP, cpu=4, memory=12288, block_network=True, env=render_env)
         record["sandbox_id"] = sandbox.object_id
         save(output / "launch.json", record)
         try:
@@ -134,7 +134,7 @@ def launch(stage_dir, output, record):
             sandbox.terminate()
             record["client_create_to_cleanup_s"] = round(time.monotonic() - started, 3)
             save(output / "launch.json", record)
-    return record["exit_code"] or (0 if mode == "practice" else 2)
+    return record["exit_code"]
 
 
 def main():
@@ -142,6 +142,7 @@ def main():
     parser.add_argument("--pack", type=Path, default=Path.home() / "Downloads/reality-check-practice")
     parser.add_argument("--archive", type=Path, default=Path.home() / "Downloads/reality-check-contestant-pack.zip")
     parser.add_argument("--output-root", type=Path, default=ROOT / ".local/modal-pilots")
+    parser.add_argument("--cpu", action="store_true", help="Run corrected plumbing with software rendering and no GPU")
     args = parser.parse_args()
     if os.environ.get("MODAL_TOKEN_ID") or os.environ.get("MODAL_TOKEN_SECRET"):
         raise ValueError("Use configured profile authentication for workspace verification")
@@ -154,7 +155,7 @@ def main():
     with tempfile.TemporaryDirectory() as directory:
         stage_dir = Path(directory)
         record = stage(args.pack, args.archive, stage_dir)
-        record.update(run_id=run_id, requested_gpu=GPU, sandbox_timeout_s=CAP, workspace=OWNER,
+        record.update(run_id=run_id, requested_gpu=None if args.cpu else GPU, sandbox_timeout_s=CAP, workspace=OWNER,
                       created_utc=now.isoformat())
         save(output / "launch.json", record)
         try:

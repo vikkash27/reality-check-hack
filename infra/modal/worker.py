@@ -1,7 +1,6 @@
 """Runs inside one Modal Sandbox. Only compact metrics and logs go to stdout."""
 import base64
 from contextlib import ExitStack
-import ctypes
 import hashlib
 import io
 import json
@@ -54,7 +53,7 @@ def gpu_query(fields):
                                     "--format=csv,noheader,nounits"], text=True, timeout=10).strip()
 
 
-def sample_memory(stop, peaks):
+def sample_memory(stop, peaks, has_gpu):
     # RSS is the whole process namespace, and can double count shared pages.
     while not stop.is_set():
         rss = 0
@@ -65,11 +64,12 @@ def sample_memory(stop, peaks):
             except OSError:
                 continue
         peaks["summed_rss_kib"] = max(peaks.get("summed_rss_kib", 0), rss)
-        try:
-            used = int(gpu_query("memory.used"))
-            peaks["device_used_mib"] = max(peaks.get("device_used_mib", 0), used)
-        except (ValueError, OSError, subprocess.SubprocessError):
-            pass
+        if has_gpu:
+            try:
+                used = int(gpu_query("memory.used"))
+                peaks["device_used_mib"] = max(peaks.get("device_used_mib", 0), used)
+            except (ValueError, OSError, subprocess.SubprocessError):
+                pass
         stop.wait(1)
 
 
@@ -126,27 +126,20 @@ def run(mode, result):
     (SCRATCH / "nvidia-egl.json").write_text(json.dumps(
         {"file_format_version": "1.0.0", "ICD": {"library_path": "libEGL_nvidia.so.0"}}))
     result.update(task=TASK, seed=SEED, arch=platform.machine(), python=sys.version, mode=mode)
-    result["gpu_name_driver_total_mib"] = gpu_query("name,driver_version,memory.total")
-    print("GPU", result["gpu_name_driver_total_mib"], flush=True)
+    has_gpu = mode != "cpu-practice"
     engine_env = {**os.environ, "PYTHONPATH": ENGINE_PATH}
-    try:
-        ctypes.CDLL("libEGL_nvidia.so.0")
-        result["egl_libraries"] = "host"
-    except OSError as exc:
-        result["host_egl_loader_error"] = str(exc)
-        if gpu_query("driver_version") == "610.57.04":
-            libs = "/opt/pilot-graphics/usr/lib/x86_64-linux-gnu"
-            engine_env["LD_LIBRARY_PATH"] = libs + ":" + os.environ.get("LD_LIBRARY_PATH", "")
-            result["egl_libraries"] = "driver-matched 610.57.04 userspace overlay"
+    if has_gpu:
+        result["gpu_name_driver_total_mib"] = gpu_query("name,driver_version,memory.total")
+        print("GPU", result["gpu_name_driver_total_mib"], flush=True)
 
     peaks = {}
     result["sampled_peaks"] = peaks
     stop = threading.Event()
-    monitor = threading.Thread(target=sample_memory, args=(stop, peaks), daemon=True)
+    monitor = threading.Thread(target=sample_memory, args=(stop, peaks, has_gpu), daemon=True)
     monitor.start()
     try:
         with ExitStack() as stack:
-            if mode == "practice":
+            if mode != "engine-probe":
                 result["policy_status"] = "starting"
                 # The runtime runs with its submission UID; engine and runner are sibling processes.
                 for name in ("tmp", "home", "hf", "xdg", "pycache"):
@@ -164,11 +157,12 @@ def run(mode, result):
                     result["policy_error"] = traceback.format_exc()
             engine = service(stack, "engine", [sys.executable, "-m", "rc_engine", "--tasks", TASK], engine_env)
             result["engine_ready"], result["engine_start_to_ready_s"] = wait_ready(8090, engine)
-            result["egl"] = json.loads(subprocess.check_output(
-                [sys.executable, __file__, "egl"], env=engine_env, text=True, timeout=20))
+            if has_gpu:
+                result["egl"] = json.loads(subprocess.check_output(
+                    [sys.executable, __file__, "egl"], env=engine_env, text=True, timeout=20))
+                print("EGL", result["egl"], flush=True)
             result["render_probe"] = json.loads(subprocess.check_output(
                 [sys.executable, __file__, "reset"], env=engine_env, text=True, timeout=40))
-            print("EGL", result["egl"], flush=True)
             if result.get("policy_status") == "ready":
                 runner = [POLICY_PYTHON, "-m", "rc_runner.practice", "--tasks", TASK, "--seeds", str(SEED),
                           "--judged", "--scenario-seconds", "60", "--max-steps", "1200"]
