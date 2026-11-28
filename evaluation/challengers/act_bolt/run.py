@@ -45,6 +45,10 @@ def trial(job):
     if arm == "champion":
         policy = champion()
         policy.load()
+    elif arm.startswith("hybrid-"):
+        from .hybrid import controller
+
+        policy = controller(arm)
     elif arm == "recorded":
         from .replay import recorded_control
 
@@ -99,6 +103,9 @@ def trial(job):
                 policy.act(dict(packet, episode_id="warmup"))
                 warmup = time.monotonic() - start
             start = time.monotonic()
+            is_hybrid = arm.startswith("hybrid-")
+            if is_hybrid:
+                policy.pickup.last_timing = None
             action = policy.act(packet)
             elapsed.append(time.monotonic() - start)
             commands = engine.schema.parse_action(action)
@@ -113,6 +120,8 @@ def trial(job):
                     "count": len(commands),
                 }
             )
+            if is_hybrid:
+                calls[-1]["remote"] = policy.pickup.last_timing
             calls[-1].update(
                 measured_gripper=packet["proprio"]["gripper"],
                 palm_xyz=packet["proprio"]["ee_pos"],
@@ -206,6 +215,17 @@ def trial(job):
             "peak_safety": env.safety_peaks,
             "max_controller_target_error_rad": max_error if arm != "champion" else None,
         }
+        if arm.startswith("hybrid-"):
+            remote = [c["remote"] for c in calls if c["remote"] is not None]
+            report["remote_round_trip_seconds"] = sum(r["round_trip_s"] for r in remote)
+            report["gpu_inference_seconds"] = sum(r["gpu_inference_s"] for r in remote)
+            report["gpu_requests"] = len(remote)
+            report["bridge_retries"] = sum(r["retries"] for r in remote)
+            report["estimated_policy_seconds_without_bridge"] = (
+                sum(elapsed)
+                - report["remote_round_trip_seconds"]
+                + report["gpu_inference_seconds"]
+            )
         dest.mkdir(parents=True, exist_ok=True)
         prefix = dest / f"{case['seed']}-{arm}"
         trace = gzip.compress(
