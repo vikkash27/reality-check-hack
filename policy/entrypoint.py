@@ -63,13 +63,19 @@ class TeamPolicy(Policy):
                 backend = FluxProjectionBackend()
             else:
                 backend = FluxBackend()
+        elif backend_name == "cosmos_edge":
+            from policy.backends.cosmos_edge import CosmosEdgeBackend
+
+            backend = CosmosEdgeBackend()
         else:
-            raise ValueError("backend must explicitly be 'hold' or 'flux'")
+            raise ValueError("backend must explicitly be 'hold', 'flux', or 'cosmos_edge'")
         backend.load(weights_dir, config)
         self._chunk_size = chunk_size
         self._backend = backend
         if backend_name == "hold":
             print("[team-policy] HOLD CONTRACT SMOKE ONLY: no trained model or manipulation capability", flush=True)
+        elif backend_name == "cosmos_edge":
+            print("[team-policy] Cosmos3-Edge backend loaded from local model snapshot", flush=True)
         else:
             print("[team-policy] FLUX backend loaded from local model snapshot", flush=True)
 
