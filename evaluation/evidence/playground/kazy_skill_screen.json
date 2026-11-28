@@ -1,0 +1,140 @@
+{
+  "protocol": "team-composition-v1",
+  "mode": "screen",
+  "configured_cases": 64,
+  "max_steps": null,
+  "pack_revision": "f864e36a1fd1d948222db176a43043a7e3b8db03",
+  "task_pack_sha256": "b9d80464ea1a01051ce526e0736f78cb4c3013b1ca489bdc6ac24a21f93148c7",
+  "policy_revision": "4437ceb9dcab7be8e8e52ee15bed89dd37d857a3",
+  "weights_revision": "ab823f483316f619f091c7a2201249b8ef1f5127",
+  "provenance_basis": "operator-supplied policy and weights pins",
+  "engine": {
+    "ready": true,
+    "tasks": [
+      "bolt_to_tray",
+      "bolt_and_nut_to_fixture",
+      "lab_bolt_insertion",
+      "lab_nut_alignment",
+      "lab_nut_sort",
+      "lab_ordered_fixture"
+    ],
+    "schema_version": 3,
+    "scorer": "engine-v2",
+    "build": {
+      "mujoco_gl": "cgl",
+      "jpeg_quality": 90,
+      "render_offsamples": "0",
+      "safety_stop": "measure",
+      "mujoco": "4.0.1",
+      "pillow": "13.0.0"
+    }
+  },
+  "transfer_tasks": [
+    "lab_nut_sort",
+    "lab_ordered_fixture"
+  ],
+  "status": "finished",
+  "episodes": [
+    {
+      "room": "workshop",
+      "task": "lab_bolt_insertion",
+      "seed": 30000,
+      "success": false,
+      "score": 0.0,
+      "steps": 1200,
+      "quality": 0.0,
+      "quality_limit": null,
+      "end_reason": null,
+      "failure_code": null,
+      "clamps": {},
+      "held": {},
+      "act": {
+        "calls": 75,
+        "total_s": 0.584,
+        "p50_ms": 5.1,
+        "p95_ms": 20.9
+      },
+      "safety_peaks": {
+        "tcp_force_n": 0.0,
+        "momentum_kg_m_s": 7.052786898973539e-05,
+        "power_w": 1.0442338610898181e-08
+      }
+    },
+    {
+      "room": "office",
+      "task": "lab_nut_alignment",
+      "seed": 30100,
+      "success": false,
+      "score": 0.0,
+      "steps": 1200,
+      "quality": 0.0,
+      "quality_limit": null,
+      "end_reason": null,
+      "failure_code": null,
+      "clamps": {},
+      "held": {},
+      "act": {
+        "calls": 75,
+        "total_s": 0.476,
+        "p50_ms": 4.3,
+        "p95_ms": 18.8
+      },
+      "safety_peaks": {
+        "tcp_force_n": 0.0,
+        "momentum_kg_m_s": 7.052786898973539e-05,
+        "power_w": 1.0442338610898181e-08
+      }
+    },
+    {
+      "room": "industrial_bay",
+      "task": "lab_nut_sort",
+      "seed": 30200,
+      "success": false,
+      "score": 0.0,
+      "steps": 1200,
+      "quality": 0.0,
+      "quality_limit": null,
+      "end_reason": null,
+      "failure_code": null,
+      "clamps": {},
+      "held": {},
+      "act": {
+        "calls": 75,
+        "total_s": 0.552,
+        "p50_ms": 4.6,
+        "p95_ms": 20.5
+      },
+      "safety_peaks": {
+        "tcp_force_n": 0.0,
+        "momentum_kg_m_s": 7.052786898973539e-05,
+        "power_w": 1.0442338610898181e-08
+      }
+    },
+    {
+      "room": "real_cell",
+      "task": "lab_ordered_fixture",
+      "seed": 30300,
+      "success": false,
+      "score": 0.0,
+      "steps": 1200,
+      "quality": 0.0,
+      "quality_limit": null,
+      "end_reason": null,
+      "failure_code": null,
+      "clamps": {},
+      "held": {},
+      "act": {
+        "calls": 75,
+        "total_s": 0.548,
+        "p50_ms": 4.9,
+        "p95_ms": 17.3
+      },
+      "safety_peaks": {
+        "tcp_force_n": 0.0,
+        "momentum_kg_m_s": 7.052786898973157e-05,
+        "power_w": 1.0442338610896838e-08
+      }
+    }
+  ],
+  "successful_episodes": 0
+}

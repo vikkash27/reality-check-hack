@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f0"><title>Robot playground · Reality Check</title>
+  <link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/playground.css">
+  <script src="/playground.js" defer></script>
+</head>
+<body>
+  <header class="mast"><span class="brand-mark" aria-hidden="true">rc</span><span>reality check.</span><a class="head-tag" href="/recordings">Review recordings</a></header>
+  <main>
+    <div class="title"><div><h1>Robot playground</h1><p>Inspect the UR12e workcell and step through a reproducible manipulation task.</p></div><a id="trace" href="/api/trace" download="playground-trace.json" hidden>Download action trace</a></div>
+    <p id="notice" class="notice" role="status">Connecting to the local engine…</p>
+    <div class="workspace">
+      <section class="monitor panel" aria-label="Camera monitor">
+        <div class="panel-head"><h2>Workcell cameras</h2><div id="views" class="switch" aria-label="Camera angle">
+          <button type="button" data-view="left" aria-pressed="false">Left</button>
+          <button type="button" data-view="right" aria-pressed="true">Right</button>
+          <button type="button" data-view="wrist" aria-pressed="false">Wrist</button>
+        </div></div>
+        <div class="current"><img id="current" width="640" height="360" alt="Current right camera"><span class="overlay" id="frame-label">Current · Right</span></div>
+        <div class="compare">
+          <figure><button id="swap" type="button" aria-label="Enlarge goal view"><img id="goal" width="640" height="360" alt="Finished scene from the right camera"><span id="thumb-caption">Enlarge goal</span></button></figure>
+          <div><h3>Episode instruction</h3><p id="instruction">Waiting for a case.</p><p id="case-summary" class="meta"></p></div>
+        </div>
+        <div class="metrics">
+          <div><span>Step</span><strong id="step">—</strong></div><div><span>Sim time</span><strong id="sim-time">—</strong></div>
+          <div><span>Engine score</span><strong id="score">—</strong></div><div><span>Episode</span><strong id="outcome">—</strong></div>
+        </div>
+      </section>
+      <aside class="controls panel">
+        <div class="panel-head"><h2>Case controls</h2></div>
+        <form id="case-form">
+          <label>Saved setup<select id="preset"><option value="">Custom setup</option></select></label>
+          <label>Task<select id="task" required></select></label>
+          <div class="pair"><label>Seed<input type="number" id="seed" min="0" max="4294967295" value="4" step="1" required></label>
+            <label>Room<select id="room"><option value="">Seeded room</option></select></label></div>
+          <label>Policy perturbation<select id="fault"><option value="none">None</option><option value="open_gripper">Keep gripper open</option><option value="half_motion">Apply half of each arm increment</option></select></label>
+          <button type="submit" id="reset" class="secondary">Reset to setup</button>
+        </form>
+        <div class="policy"><h3>Kazy’s VisionIK</h3><p id="policy-note">Checking policy availability…</p>
+          <div class="pair"><button id="run" class="primary" disabled>Run policy</button><button id="once" disabled>Step one chunk</button></div>
+        </div>
+        <details class="manual"><summary>Manual controls</summary>
+          <label>Joint<select id="joint"><option>Shoulder pan</option><option>Shoulder lift</option><option>Elbow</option><option>Wrist 1</option><option>Wrist 2</option><option>Wrist 3</option></select></label>
+          <div class="pair"><button data-jog="-1">−0.025 rad</button><button data-jog="1">+0.025 rad</button></div>
+          <div class="three"><button data-mode="open">Open</button><button data-mode="close">Close</button><button data-mode="hold">Hold</button></div>
+          <p>Each click advances 50 ms. Manual actions interrupt the policy’s planned trajectory.</p>
+        </details>
+      </aside>
+    </div>
+    <section class="panel readings"><div class="panel-head"><h2>Robot and parts</h2><span class="meta" id="room-label"></span></div>
+      <div class="reading-grid"><div><h3>Robot telemetry</h3><dl id="telemetry"></dl></div>
+        <div><h3>Part positions</h3><ul id="parts"></ul><p class="meta">Engine world coordinates in metres.</p></div></div>
+    </section>
+  </main>
+</body></html>

@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Recovery recordings · Reality Check</title>
+<link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/playground.css"><script src="/recordings.js" defer></script></head>
+<body><header class="mast"><span class="brand-mark" aria-hidden="true">rc</span><span>reality check.</span><a class="head-tag" href="/">Live playground</a></header>
+<main><div class="title"><div><h1>Recovery recordings</h1><p>Compare the same starting scene across recorded trials, one control step at a time.</p></div></div>
+<p id="review-status" class="notice" role="status">Loading local recordings…</p>
+<section id="review" hidden>
+<div class="review-setup"><label>Parent seed<select id="parent"></select></label>
+<label>Camera<select id="camera"><option value="wrist">Wrist</option><option value="left">Left</option><option value="right">Right</option></select></label>
+<span id="split" class="meta"></span></div>
+<div class="trial-grid" id="trial-grid">
+<article class="panel trial" id="trial-a"><div class="panel-head"><label>First trial<select id="variant-a"></select></label><div id="outcome-a" class="trial-outcome"></div></div>
+<div class="trial-image"><img id="image-a" width="640" height="360" alt="First trial camera frame"><p id="ended-a" hidden></p></div><div class="trial-info" id="info-a"></div></article>
+<article class="panel trial" id="trial-b"><div class="panel-head"><label>Comparison trial<select id="variant-b"></select></label><div id="outcome-b" class="trial-outcome"></div></div>
+<div class="trial-image"><img id="image-b" width="640" height="360" alt="Comparison trial camera frame"><p id="ended-b" hidden></p></div><div class="trial-info" id="info-b"></div></article>
+</div>
+<div class="panel playback"><div class="playback-head"><h2>Recorded step <span id="counter"></span></h2><span class="meta">20 Hz · pre-action observations</span></div>
+<label><span class="sr-only">Recorded step</span><input type="range" id="scrub" min="0" value="0" step="1"></label>
+<div class="playback-tools"><button id="back">Previous step</button><button id="next">Next step</button><button id="injection">First injection</button><button id="retry">Assisted retry</button><button id="target">First corrective target</button></div>
+</div></section></main></body></html>
