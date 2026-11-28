@@ -4,6 +4,14 @@ This is the actionable ownership map for this repository. The machine-readable c
 
 Status values: `READY`, `WAITING`, `ACTIVE`, `VERIFY`, `DONE`, `BLOCKED`. A scaffold file's existence does not complete its corresponding model/training task.
 
+## First submission — Kazy
+
+**Priority 1: scripted baseline.** Kazy selects the scripted policy, verifies its root manifest and entry point, runs the official self-test and public practice on the exact candidate, and takes that revision through the submission pipeline. Vikkash coordinates the team cooldown and release visibility. Teammate 4 captures case-level results. FLUX training can progress independently of this submission.
+
+The existing camera/IK prototype completed zero placements across three capped native episodes and lifted one bolt. Its package manifest selects `challenger:VisionIK` when the challenger directory is exported as the policy root. The repository root manifest still selects `TeamPolicy`. Kazy must verify the actual submission entry point with the chosen code snapshot.
+
+The dashboard requires a **public GitHub code repo** and a **team-owned public, ungated Hugging Face model repo**, including for this pipeline exercise. The shared development repository was private at the last check. Pin both revisions and record the acceptance timestamp, run ID, outcome and earliest next submission here. First submission status: awaiting Kazy's run. [Official submission guide](../competition/contestants/SUBMIT.md)
+
 ## Core work
 
 The four humans and Codex/Cursor/Antigravity workers own these capabilities. Start the ready work, with one writer per owned scope; the thirteen rows do not require thirteen live threads. Core owners operate heavy jobs on Modal.

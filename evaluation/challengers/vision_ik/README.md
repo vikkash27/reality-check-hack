@@ -28,7 +28,7 @@ From the repository root, prepare a temporary export and a local policy environm
 pack="$HOME/Downloads/reality-check-practice"
 run_dir=$(mktemp -d)
 mkdir -p "$run_dir/policy" "$run_dir/empty-weights"
-git archive 022c5ea0b46923c8a10844e39e55e1acb7a806c8:evaluation/challengers/vision_ik | tar -x -C "$run_dir/policy"
+git archive f1ebed4:evaluation/challengers/vision_ik | tar -x -C "$run_dir/policy"
 uv venv "$run_dir/venv" --python 3.11
 py="$run_dir/venv/bin/python"
 uv pip install --python "$py" ./rc_sdk 'numpy==2.4.6' 'opencv-python-headless==4.13.0.92'

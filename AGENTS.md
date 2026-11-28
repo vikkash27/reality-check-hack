@@ -2,7 +2,7 @@
 
 ## Mission and current status
 
-We are four humans building a competitive FLUX.3 Action policy for Reality Check on 28–29 November 2026. Work continues overnight. The shared repository is [vikkash27/reality-check-hack](https://github.com/vikkash27/reality-check-hack). Use the existing checkout/history; merge scaffold additions on `setup/team-scaffold` after inspecting current files and teammate changes.
+We are four humans building a competitive FLUX.3 Action policy for Reality Check on 28–29 November 2026. Work continues overnight. The shared repository is [vikkash27/reality-check-hack](https://github.com/vikkash27/reality-check-hack). Use `main` as the shared integration branch. Start isolated worker tasks from its current commit and push verified milestones regularly. Kazy owns the first scripted-baseline submission pipeline run; Vikkash coordinates the shared hourly slot.
 
 Core humans and Codex/Cursor/Antigravity agents own implementation, architecture, training, data generation and evaluation. **Devin is for 2–50 optional lightweight QA sessions only.** Heavy jobs run on Modal under core ownership.
 

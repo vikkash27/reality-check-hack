@@ -13,6 +13,8 @@ The four humans own outcomes. Core implementation agents use Codex, Cursor or An
 
 Vikkash coordinates the shared submission cooldown. All four can make implementation decisions in their area. Shared contracts are agreed between the producer and consumer and recorded before dependent work changes.
 
+Kazy owns the first scripted-baseline submission pipeline run. This task assignment stands independently of the three workstream placeholders. Vikkash coordinates the shared cooldown; Kazy reports the submission ID, pinned revisions and outcome.
+
 ## Thirteen core capabilities
 
 These are responsibilities to cover, not thirteen mandatory simultaneous sessions. One worker may cover adjacent capabilities; add a core worker when independent ready work warrants it. The lead coordinates the four human owners. All roles below belong to humans or core Codex/Cursor/Antigravity workers, including architecture, training, generation and model experiments.
