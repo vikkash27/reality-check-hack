@@ -75,7 +75,7 @@ def summary(root):
             failures[
                 why
                 if isinstance(why, str)
-                else str(why.get("kind", why.get("reason", "protective_stop")))
+                else str(why.get("limit", "protective_stop"))
             ] += 1
         subtype = (
             "fixture"
