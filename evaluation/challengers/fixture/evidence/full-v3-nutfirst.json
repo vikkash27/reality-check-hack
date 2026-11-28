@@ -1,0 +1,633 @@
+{
+  "task": "bolt_and_nut_to_fixture",
+  "skill": null,
+  "order": "nut-first",
+  "max_steps": 1200,
+  "engine": {
+    "engine_dir": "/Users/vikkash/Downloads/reality-check-practice/engine",
+    "bundle_published_from": "f864e36a1fd1d948222db176a43043a7e3b8db03",
+    "engine_image_id": "sha256:1d180a3cf031c755bc3b64f88d189ae85237a1baee856ac895958ffbbb96ae45",
+    "engine_uv_lock_sha256": "127c8fa9b70ff84d1aff4c0008c981c83edce80c09a38ee6774e608cbea01e2a",
+    "mujoco": "4.0.1",
+    "numpy": "2.4.6",
+    "python": "3.11.15",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "mujoco_gl": "cgl"
+  },
+  "sources": {
+    "challenger.py": "06003d31a1ea0ae7b65b5827895a231f38bb34a9636d80df232fb20748b456e4",
+    "fixture/__init__.py": "41cf7a68dd805a5d0db3494c2e295423545867ed5e346138b36383ac466bb6f1",
+    "fixture/bolt.py": "e908e8e6bcf4dc91ee1a78a1d11173a977d1cd99ea9f41236bb5f5d0f32f7d16",
+    "fixture/held_bolt.py": "1f616391e428b153f308af344ea08deff9737716a4acf1852500f3fc22aa4f20",
+    "fixture/nut.py": "d3d6053c9be143896aec933c7c9ba2c46be3ac7448964a1e3ff0bd070183b1b8",
+    "fixture/perception.py": "e060bb51e4e281da579aa97e0e9b3299e20beb2f8a77377195ba86cd775352ed",
+    "fixture/policy.py": "8715f4b3132965ff17f3775b2b617c3cf80f272299424569202cf888680fdfdc",
+    "hybrid/__init__.py": "89b2d99dc40d9a007ba2ddd06ba212ede9a7e49bc1dd688d11018a64c93353c6",
+    "hybrid/planner.py": "b16826da0072edaed1b394e218b6eaf3bbe6598bbcf1cfc1c7500f12105a3b07",
+    "hybrid/policy.py": "9d9beb176a15edd165b515104dd024acc4a728f73303cc8c2258305f937c4cdb",
+    "kinematics.py": "50556d2e72ec56760f7d5f016e6f9d17c334085c04c4a39fd534b6284d94ded5",
+    "parameters.py": "46bcd900fb9959da8637933469694ee8992967ef90dcc205c4219c8f27c9636d",
+    "scripts/make_example_weights.py": "4e45a043fb78e6bb1302d71a9a1c7b26cdc467b8d9a45a5abc85a00182d7623d",
+    "scripts/selftest.py": "e079a54c1a25707cb2e4fa2048993d96959e63f47fdc3393adc4ff280785a906",
+    "tray.py": "7478608f9b1b145a18e2a28e56072e0505fc06610db9dbfa3b9b2c7ebc28f00c",
+    "vision.py": "954b554113f5b4f4a5f153f0842f3e0ea68ccd171953a075c46ed45c2d9427f3",
+    "washer.py": "c1ab1c7b4383152690a62ca1d1fe1ea7e54a4565f230d8def3ccb0c53fa572da"
+  },
+  "episodes": [
+    {
+      "seed": 0,
+      "instruction": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+      "steps": 715,
+      "success": true,
+      "score": 76.31822570257327,
+      "quality": 0.5066662489639984,
+      "policy_s": 0.2993,
+      "action_sha256": "d04e7f716822275c7dda0c69df4ff2f8eed60f4ad942706738ad311678337c59",
+      "initial_state_hash": "92d35636fa3d4bd7b603451e08c9e554516be6e0926a4547317a686f27b8792a",
+      "first_met_at_chunk_end": {
+        "nut": 248,
+        "small_bolt": 712
+      },
+      "final": {
+        "goals": {
+          "small_bolt": {
+            "met": true,
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.00097,
+            "quality": 0.5224
+          },
+          "nut": {
+            "met": true,
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.00057,
+            "quality": 1.0
+          }
+        },
+        "violations": []
+      },
+      "stage_trace": [
+        [
+          0,
+          "nut_to_pocket/observe"
+        ],
+        [
+          48,
+          "nut_to_pocket/orient"
+        ],
+        [
+          80,
+          "nut_to_pocket/descend"
+        ],
+        [
+          104,
+          "nut_to_pocket/close"
+        ],
+        [
+          136,
+          "nut_to_pocket/lift"
+        ],
+        [
+          168,
+          "nut_to_pocket/transfer"
+        ],
+        [
+          208,
+          "nut_to_pocket/lower"
+        ],
+        [
+          232,
+          "nut_to_pocket/release"
+        ],
+        [
+          264,
+          "nut_to_pocket/retreat"
+        ],
+        [
+          296,
+          "nut_to_pocket/done"
+        ],
+        [
+          304,
+          "smaller_bolt_to_hole/approach"
+        ],
+        [
+          424,
+          "smaller_bolt_to_hole/descend"
+        ],
+        [
+          442,
+          "smaller_bolt_to_hole/close"
+        ],
+        [
+          472,
+          "smaller_bolt_to_hole/lift"
+        ],
+        [
+          502,
+          "smaller_bolt_to_hole/orient"
+        ],
+        [
+          568,
+          "smaller_bolt_to_hole/pivot"
+        ],
+        [
+          658,
+          "smaller_bolt_to_hole/align"
+        ],
+        [
+          682,
+          "smaller_bolt_to_hole/insert"
+        ],
+        [
+          700,
+          "smaller_bolt_to_hole/open"
+        ]
+      ]
+    },
+    {
+      "seed": 1,
+      "instruction": "Place the nut in the hex pocket that matches its size and the smaller bolt in the hole that matches its size.",
+      "steps": 1084,
+      "success": true,
+      "score": 75.38212848748222,
+      "quality": 0.832284071878607,
+      "policy_s": 0.2347,
+      "action_sha256": "01a613ef30eb6f29fc5b08e08ce58d20c696b54ad95c75e2380f3a16aee0269f",
+      "initial_state_hash": "f3d246fa41494922c19f3932adb16a7ceffa3a5559e3bd5338bd283155deef4a",
+      "first_met_at_chunk_end": {
+        "nut": 408,
+        "small_bolt": 1082
+      },
+      "final": {
+        "goals": {
+          "small_bolt": {
+            "met": true,
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.00045,
+            "quality": 0.9582
+          },
+          "nut": {
+            "met": true,
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.00131,
+            "quality": 0.8326
+          }
+        },
+        "violations": []
+      },
+      "stage_trace": [
+        [
+          0,
+          "nut_to_pocket/observe"
+        ],
+        [
+          48,
+          "nut_to_pocket/push_approach"
+        ],
+        [
+          120,
+          "nut_to_pocket/push_down"
+        ],
+        [
+          144,
+          "nut_to_pocket/push_across"
+        ],
+        [
+          168,
+          "nut_to_pocket/push_up"
+        ],
+        [
+          200,
+          "nut_to_pocket/reobserve"
+        ],
+        [
+          216,
+          "nut_to_pocket/orient"
+        ],
+        [
+          240,
+          "nut_to_pocket/descend"
+        ],
+        [
+          264,
+          "nut_to_pocket/close"
+        ],
+        [
+          296,
+          "nut_to_pocket/lift"
+        ],
+        [
+          328,
+          "nut_to_pocket/transfer"
+        ],
+        [
+          368,
+          "nut_to_pocket/lower"
+        ],
+        [
+          392,
+          "nut_to_pocket/release"
+        ],
+        [
+          424,
+          "nut_to_pocket/retreat"
+        ],
+        [
+          456,
+          "nut_to_pocket/done"
+        ],
+        [
+          464,
+          "smaller_bolt_to_hole/approach"
+        ],
+        [
+          482,
+          "smaller_bolt_to_hole/descend"
+        ],
+        [
+          506,
+          "smaller_bolt_to_hole/close"
+        ],
+        [
+          536,
+          "smaller_bolt_to_hole/lift"
+        ],
+        [
+          566,
+          "smaller_bolt_to_hole/carry_out"
+        ],
+        [
+          590,
+          "smaller_bolt_to_hole/lay_flat"
+        ],
+        [
+          686,
+          "smaller_bolt_to_hole/drop"
+        ],
+        [
+          710,
+          "smaller_bolt_to_hole/reobserve"
+        ],
+        [
+          752,
+          "smaller_bolt_to_hole/approach"
+        ],
+        [
+          764,
+          "smaller_bolt_to_hole/descend"
+        ],
+        [
+          782,
+          "smaller_bolt_to_hole/close"
+        ],
+        [
+          812,
+          "smaller_bolt_to_hole/lift"
+        ],
+        [
+          842,
+          "smaller_bolt_to_hole/orient"
+        ],
+        [
+          938,
+          "smaller_bolt_to_hole/pivot"
+        ],
+        [
+          1028,
+          "smaller_bolt_to_hole/align"
+        ],
+        [
+          1052,
+          "smaller_bolt_to_hole/insert"
+        ],
+        [
+          1070,
+          "smaller_bolt_to_hole/open"
+        ]
+      ]
+    },
+    {
+      "seed": 2,
+      "instruction": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+      "steps": 792,
+      "success": true,
+      "score": 75.86406631503922,
+      "quality": 0.5333577640217287,
+      "policy_s": 0.2353,
+      "action_sha256": "538c03f9cdbbba070f1d94048877fdc56dc2386b13ad25f5c9fa7bd140d8835a",
+      "initial_state_hash": "e3a0cec7a73d405b51df245a605facc30105c054894b8865408134831462b052",
+      "first_met_at_chunk_end": {
+        "nut": 392,
+        "small_bolt": 790
+      },
+      "final": {
+        "goals": {
+          "small_bolt": {
+            "met": true,
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.00039,
+            "quality": 1.0
+          },
+          "nut": {
+            "met": true,
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.0021,
+            "quality": 0.5334
+          }
+        },
+        "violations": []
+      },
+      "stage_trace": [
+        [
+          0,
+          "nut_to_pocket/observe"
+        ],
+        [
+          40,
+          "nut_to_pocket/push_approach"
+        ],
+        [
+          104,
+          "nut_to_pocket/push_down"
+        ],
+        [
+          128,
+          "nut_to_pocket/push_across"
+        ],
+        [
+          152,
+          "nut_to_pocket/push_up"
+        ],
+        [
+          184,
+          "nut_to_pocket/reobserve"
+        ],
+        [
+          208,
+          "nut_to_pocket/orient"
+        ],
+        [
+          232,
+          "nut_to_pocket/descend"
+        ],
+        [
+          256,
+          "nut_to_pocket/close"
+        ],
+        [
+          288,
+          "nut_to_pocket/lift"
+        ],
+        [
+          320,
+          "nut_to_pocket/transfer"
+        ],
+        [
+          352,
+          "nut_to_pocket/lower"
+        ],
+        [
+          376,
+          "nut_to_pocket/release"
+        ],
+        [
+          408,
+          "nut_to_pocket/retreat"
+        ],
+        [
+          440,
+          "nut_to_pocket/done"
+        ],
+        [
+          448,
+          "smaller_bolt_to_hole/approach"
+        ],
+        [
+          526,
+          "smaller_bolt_to_hole/descend"
+        ],
+        [
+          544,
+          "smaller_bolt_to_hole/close"
+        ],
+        [
+          574,
+          "smaller_bolt_to_hole/lift"
+        ],
+        [
+          604,
+          "smaller_bolt_to_hole/orient"
+        ],
+        [
+          646,
+          "smaller_bolt_to_hole/pivot"
+        ],
+        [
+          736,
+          "smaller_bolt_to_hole/align"
+        ],
+        [
+          760,
+          "smaller_bolt_to_hole/insert"
+        ],
+        [
+          778,
+          "smaller_bolt_to_hole/open"
+        ]
+      ]
+    },
+    {
+      "seed": 3,
+      "instruction": "Put the smaller bolt in the hole that matches its size and the nut in the hex pocket that matches its size.",
+      "steps": 1200,
+      "success": false,
+      "score": 2.0976138819332433,
+      "quality": 0.0,
+      "policy_s": 0.545,
+      "action_sha256": "b0f5cd8864ae45ffefd7a8173837610da707e4a8c9dc1ee7b97d49ad02c3fb0b",
+      "initial_state_hash": "ff093aea154f26627a123194edad1792ac9800fdc9c7248b74e524625b4ff441",
+      "first_met_at_chunk_end": {
+        "nut": 248
+      },
+      "final": {
+        "goals": {
+          "small_bolt": {
+            "met": false,
+            "pose_ok": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.24971,
+            "quality": 0.0
+          },
+          "nut": {
+            "met": false,
+            "pose_ok": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.00468,
+            "quality": 0.0
+          }
+        },
+        "violations": []
+      },
+      "stage_trace": [
+        [
+          0,
+          "nut_to_pocket/observe"
+        ],
+        [
+          48,
+          "nut_to_pocket/orient"
+        ],
+        [
+          80,
+          "nut_to_pocket/descend"
+        ],
+        [
+          104,
+          "nut_to_pocket/close"
+        ],
+        [
+          136,
+          "nut_to_pocket/lift"
+        ],
+        [
+          168,
+          "nut_to_pocket/transfer"
+        ],
+        [
+          208,
+          "nut_to_pocket/lower"
+        ],
+        [
+          232,
+          "nut_to_pocket/release"
+        ],
+        [
+          264,
+          "nut_to_pocket/retreat"
+        ],
+        [
+          296,
+          "nut_to_pocket/done"
+        ],
+        [
+          304,
+          "smaller_bolt_to_hole/approach"
+        ],
+        [
+          382,
+          "smaller_bolt_to_hole/descend"
+        ],
+        [
+          406,
+          "smaller_bolt_to_hole/close"
+        ],
+        [
+          436,
+          "smaller_bolt_to_hole/lift"
+        ],
+        [
+          466,
+          "smaller_bolt_to_hole/carry_out"
+        ],
+        [
+          490,
+          "smaller_bolt_to_hole/lay_flat"
+        ],
+        [
+          586,
+          "smaller_bolt_to_hole/drop"
+        ],
+        [
+          610,
+          "smaller_bolt_to_hole/reobserve"
+        ],
+        [
+          652,
+          "smaller_bolt_to_hole/approach"
+        ],
+        [
+          754,
+          "smaller_bolt_to_hole/descend"
+        ],
+        [
+          778,
+          "smaller_bolt_to_hole/close"
+        ],
+        [
+          808,
+          "smaller_bolt_to_hole/lift"
+        ],
+        [
+          838,
+          "smaller_bolt_to_hole/retry"
+        ],
+        [
+          862,
+          "smaller_bolt_to_hole/approach"
+        ],
+        [
+          874,
+          "smaller_bolt_to_hole/descend"
+        ],
+        [
+          898,
+          "smaller_bolt_to_hole/close"
+        ],
+        [
+          928,
+          "smaller_bolt_to_hole/lift"
+        ],
+        [
+          958,
+          "smaller_bolt_to_hole/retry"
+        ],
+        [
+          982,
+          "smaller_bolt_to_hole/approach"
+        ],
+        [
+          994,
+          "smaller_bolt_to_hole/descend"
+        ],
+        [
+          1018,
+          "smaller_bolt_to_hole/close"
+        ],
+        [
+          1048,
+          "smaller_bolt_to_hole/lift"
+        ],
+        [
+          1078,
+          "smaller_bolt_to_hole/failed"
+        ],
+        [
+          1084,
+          "await_score"
+        ]
+      ]
+    }
+  ]
+}

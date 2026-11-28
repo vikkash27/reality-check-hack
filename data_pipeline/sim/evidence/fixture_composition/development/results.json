@@ -1,0 +1,230 @@
+{
+  "runtime": {
+    "engine_dir": "/Users/vikkash/Downloads/reality-check-practice/engine",
+    "bundle_published_from": "f864e36a1fd1d948222db176a43043a7e3b8db03",
+    "engine_image_id": "sha256:1d180a3cf031c755bc3b64f88d189ae85237a1baee856ac895958ffbbb96ae45",
+    "engine_uv_lock_sha256": "127c8fa9b70ff84d1aff4c0008c981c83edce80c09a38ee6774e608cbea01e2a",
+    "mujoco": "4.0.1",
+    "numpy": "2.4.6",
+    "python": "3.11.15",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "mujoco_gl": "cgl"
+  },
+  "task": "bolt_and_nut_to_fixture",
+  "goal_hold_required": 6,
+  "bolt_teacher_sha256": "2b121730386d98ae7356d6a2c33706ac85b48a7d5e4e4e7907677592af8f7814",
+  "source_sha256": "127c5f7526b800b9de6c9790faac512e2a34451799a8abb479e785d6fc8973ef",
+  "nut_sha256": "3d06aa6d5967aff8e4cc4d8d325502850887d5eaa724bbee21585790971d8a62",
+  "episodes": [
+    {
+      "seed": 10000,
+      "room": "real_cell",
+      "order": [
+        "bolt",
+        "nut"
+      ],
+      "steps": 828,
+      "score": 75.3443054109815,
+      "success": true,
+      "quality": 0.5161925632776182,
+      "hold_steps": [
+        823,
+        824,
+        825,
+        826,
+        827,
+        828
+      ],
+      "first_met": {
+        "small_bolt": 412,
+        "nut": 823
+      },
+      "end": "success",
+      "unsupported": null,
+      "last_phase": "nut.release",
+      "final_goals": {
+        "goals": [
+          {
+            "goal": {
+              "part": "small_bolt",
+              "seat": "bore_m16",
+              "on": "",
+              "pose": ""
+            },
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "met": true,
+            "distance": 0.00036260989621596826,
+            "doneness": 1.0,
+            "quality": 1.0,
+            "quality_limit": null
+          },
+          {
+            "goal": {
+              "part": "nut",
+              "seat": "hex_m30",
+              "on": "",
+              "pose": ""
+            },
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "met": true,
+            "distance": 0.0021394634183927604,
+            "doneness": 1.0,
+            "quality": 0.5183660117369854,
+            "quality_limit": "nut_m30 position"
+          }
+        ],
+        "decoys_clear": true,
+        "order_ok": true,
+        "success_now": true,
+        "doneness": 1.0,
+        "counted": 2,
+        "unmet_progress": [],
+        "violations": [],
+        "quality": 0.5183660117369854,
+        "quality_limit": "nut_m30 position"
+      },
+      "handoff": {
+        "step": 465,
+        "goals": {
+          "small_bolt": true,
+          "nut": false
+        },
+        "command": [
+          -1.8641821103076532,
+          -3.096451203708604,
+          -2.7189122010630156,
+          3.173024808710779,
+          0.2878734748302224,
+          -0.08721241938492402
+        ]
+      },
+      "engine_limits": {
+        "tcp_speed": 0,
+        "elbow_speed": 0,
+        "joint_clamp": 0
+      },
+      "replay": {
+        "mode": "fast",
+        "steps": 828,
+        "success": true,
+        "done": true,
+        "score": 75.3443054109815,
+        "first_hash_mismatch_step": null,
+        "hashes_match": true,
+        "steps_per_second": 455.79044805648317
+      },
+      "trajectory_sha256": "212af2cd7c780d193f0d8f35623b8d1a3178472fae2932719700b7882fa69bda"
+    },
+    {
+      "seed": 10000,
+      "room": "real_cell",
+      "order": [
+        "nut",
+        "bolt"
+      ],
+      "steps": 727,
+      "score": 75.36311256273011,
+      "success": true,
+      "quality": 0.43851850102393664,
+      "hold_steps": [
+        722,
+        723,
+        724,
+        725,
+        726,
+        727
+      ],
+      "first_met": {
+        "nut": 322,
+        "small_bolt": 722
+      },
+      "end": "success",
+      "unsupported": null,
+      "last_phase": "bolt.release",
+      "final_goals": {
+        "goals": [
+          {
+            "goal": {
+              "part": "small_bolt",
+              "seat": "bore_m16",
+              "on": "",
+              "pose": ""
+            },
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "met": true,
+            "distance": 0.0010463765579527859,
+            "doneness": 1.0,
+            "quality": 0.4607271525830063,
+            "quality_limit": "bolt_m16x50 position"
+          },
+          {
+            "goal": {
+              "part": "nut",
+              "seat": "hex_m30",
+              "on": "",
+              "pose": ""
+            },
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "met": true,
+            "distance": 0.0021356258314861433,
+            "doneness": 1.0,
+            "quality": 0.5198280685379323,
+            "quality_limit": "nut_m30 position"
+          }
+        ],
+        "decoys_clear": true,
+        "order_ok": true,
+        "success_now": true,
+        "doneness": 1.0,
+        "counted": 2,
+        "unmet_progress": [],
+        "violations": [],
+        "quality": 0.4607271525830063,
+        "quality_limit": "bolt_m16x50 position"
+      },
+      "handoff": {
+        "step": 339,
+        "goals": {
+          "small_bolt": false,
+          "nut": true
+        },
+        "command": [
+          -3.0088899794570145,
+          -1.7354648519260418,
+          -2.1393785209579788,
+          -0.8375454467395126,
+          1.5707963260599431,
+          0.9749674794218858
+        ]
+      },
+      "engine_limits": {
+        "tcp_speed": 0,
+        "elbow_speed": 0,
+        "joint_clamp": 0
+      },
+      "replay": {
+        "mode": "fast",
+        "steps": 727,
+        "success": true,
+        "done": true,
+        "score": 75.36311256273011,
+        "first_hash_mismatch_step": null,
+        "hashes_match": true,
+        "steps_per_second": 473.71064734298267
+      },
+      "trajectory_sha256": "5804ebdfaa0b3bfac79b962a737b9462ab7acf42cea2b3d0b78c1c461914e975"
+    }
+  ]
+}

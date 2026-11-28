@@ -1,0 +1,2924 @@
+{
+  "task": "bolt_and_nut_to_fixture",
+  "skill": "nut_to_pocket",
+  "max_steps": 1200,
+  "engine": {
+    "engine_dir": "/Users/vikkash/Downloads/reality-check-practice/engine",
+    "bundle_published_from": "f864e36a1fd1d948222db176a43043a7e3b8db03",
+    "engine_image_id": "sha256:1d180a3cf031c755bc3b64f88d189ae85237a1baee856ac895958ffbbb96ae45",
+    "engine_uv_lock_sha256": "127c8fa9b70ff84d1aff4c0008c981c83edce80c09a38ee6774e608cbea01e2a",
+    "mujoco": "4.0.1",
+    "numpy": "2.4.6",
+    "python": "3.11.15",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "mujoco_gl": "cgl"
+  },
+  "sources": {
+    "challenger.py": "06003d31a1ea0ae7b65b5827895a231f38bb34a9636d80df232fb20748b456e4",
+    "fixture/__init__.py": "41cf7a68dd805a5d0db3494c2e295423545867ed5e346138b36383ac466bb6f1",
+    "fixture/bolt.py": "e908e8e6bcf4dc91ee1a78a1d11173a977d1cd99ea9f41236bb5f5d0f32f7d16",
+    "fixture/held_bolt.py": "9a9503fa52f85a1773a45070b20e76d938862c0b6f2c1f07ee1e2e2c457a357c",
+    "fixture/nut.py": "d3d6053c9be143896aec933c7c9ba2c46be3ac7448964a1e3ff0bd070183b1b8",
+    "fixture/perception.py": "e060bb51e4e281da579aa97e0e9b3299e20beb2f8a77377195ba86cd775352ed",
+    "fixture/policy.py": "0258df4bf376b17d96a1ab9510158f45cca657a318e9fd79dea29a28125ef906",
+    "hybrid/__init__.py": "89b2d99dc40d9a007ba2ddd06ba212ede9a7e49bc1dd688d11018a64c93353c6",
+    "hybrid/planner.py": "b16826da0072edaed1b394e218b6eaf3bbe6598bbcf1cfc1c7500f12105a3b07",
+    "hybrid/policy.py": "9d9beb176a15edd165b515104dd024acc4a728f73303cc8c2258305f937c4cdb",
+    "kinematics.py": "50556d2e72ec56760f7d5f016e6f9d17c334085c04c4a39fd534b6284d94ded5",
+    "parameters.py": "46bcd900fb9959da8637933469694ee8992967ef90dcc205c4219c8f27c9636d",
+    "scripts/make_example_weights.py": "4e45a043fb78e6bb1302d71a9a1c7b26cdc467b8d9a45a5abc85a00182d7623d",
+    "scripts/selftest.py": "e079a54c1a25707cb2e4fa2048993d96959e63f47fdc3393adc4ff280785a906",
+    "tray.py": "7478608f9b1b145a18e2a28e56072e0505fc06610db9dbfa3b9b2c7ebc28f00c",
+    "vision.py": "954b554113f5b4f4a5f153f0842f3e0ea68ccd171953a075c46ed45c2d9427f3",
+    "washer.py": "c1ab1c7b4383152690a62ca1d1fe1ea7e54a4565f230d8def3ccb0c53fa572da"
+  },
+  "episodes": [
+    {
+      "seed": 0,
+      "instruction": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+      "steps": 1200,
+      "success": false,
+      "score": 7.5,
+      "quality": 0.0,
+      "policy_s": 0.0899,
+      "action_sha256": "bf435c806ca59d7a0111333179a64e43042f34c9864f3493a2e9eb5ff1fb9ffe",
+      "initial_state_hash": "92d35636fa3d4bd7b603451e08c9e554516be6e0926a4547317a686f27b8792a",
+      "first_met_at_chunk_end": {
+        "nut": 248
+      },
+      "final": {
+        "goals": {
+          "small_bolt": {
+            "met": false,
+            "pose_ok": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.33554,
+            "quality": 0.0
+          },
+          "nut": {
+            "met": true,
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.00057,
+            "quality": 1.0
+          }
+        },
+        "violations": []
+      },
+      "stages": [
+        {
+          "step": 0,
+          "stage": "nut_to_pocket/observe",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.33613,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.24308,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 48,
+          "stage": "nut_to_pocket/orient",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.33608,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.24308,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 80,
+          "stage": "nut_to_pocket/descend",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.33607,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.24308,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 104,
+          "stage": "nut_to_pocket/close",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.33605,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.24308,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 136,
+          "stage": "nut_to_pocket/lift",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.33604,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": false,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.24333,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 168,
+          "stage": "nut_to_pocket/transfer",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.33602,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": false,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.22334,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 208,
+          "stage": "nut_to_pocket/lower",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.33601,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": false,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.08464,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 232,
+          "stage": "nut_to_pocket/release",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.33599,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": false,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.01677,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 264,
+          "stage": "nut_to_pocket/retreat",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.33598,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.00057,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 296,
+          "stage": "nut_to_pocket/done",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.33596,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.00057,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 304,
+          "stage": "await_score",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.33596,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.00057,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        }
+      ]
+    },
+    {
+      "seed": 1,
+      "instruction": "Place the nut in the hex pocket that matches its size and the smaller bolt in the hole that matches its size.",
+      "steps": 1200,
+      "success": false,
+      "score": 7.5,
+      "quality": 0.0,
+      "policy_s": 0.114,
+      "action_sha256": "bb274b96cf73c40d60988e110fe7c343562f1ff8594e61eda6dbfeb8418b02b3",
+      "initial_state_hash": "f3d246fa41494922c19f3932adb16a7ceffa3a5559e3bd5338bd283155deef4a",
+      "first_met_at_chunk_end": {
+        "nut": 408
+      },
+      "final": {
+        "goals": {
+          "small_bolt": {
+            "met": false,
+            "pose_ok": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.15466,
+            "quality": 0.0
+          },
+          "nut": {
+            "met": true,
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.00132,
+            "quality": 0.8324
+          }
+        },
+        "violations": []
+      },
+      "stages": [
+        {
+          "step": 0,
+          "stage": "nut_to_pocket/observe",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.15432,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.2191,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 48,
+          "stage": "nut_to_pocket/push_approach",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.15433,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.2191,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 120,
+          "stage": "nut_to_pocket/push_down",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.15435,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.2191,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 144,
+          "stage": "nut_to_pocket/push_across",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.15436,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.2191,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 168,
+          "stage": "nut_to_pocket/push_up",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.15436,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.24972,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 200,
+          "stage": "nut_to_pocket/reobserve",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.15437,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.25315,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 216,
+          "stage": "nut_to_pocket/orient",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.15438,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.25315,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 240,
+          "stage": "nut_to_pocket/descend",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.15438,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.25315,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 264,
+          "stage": "nut_to_pocket/close",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.15439,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.25315,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 296,
+          "stage": "nut_to_pocket/lift",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.1544,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": false,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.25631,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 328,
+          "stage": "nut_to_pocket/transfer",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.15441,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": false,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.23813,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 368,
+          "stage": "nut_to_pocket/lower",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.15442,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": false,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.08532,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 392,
+          "stage": "nut_to_pocket/release",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.15442,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": false,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.01769,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 424,
+          "stage": "nut_to_pocket/retreat",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.15443,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.00132,
+              "quality": 0.8321
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 456,
+          "stage": "nut_to_pocket/done",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.15444,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.00132,
+              "quality": 0.8324
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 464,
+          "stage": "await_score",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.15444,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.00131,
+              "quality": 0.8327
+            }
+          },
+          "violations": []
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "instruction": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+      "steps": 1200,
+      "success": false,
+      "score": 7.5,
+      "quality": 0.0,
+      "policy_s": 0.1141,
+      "action_sha256": "a309ee12e7c9ae08d2f25d0d6b6319390044d6a176ff778042d1dac807bd5fdc",
+      "initial_state_hash": "e3a0cec7a73d405b51df245a605facc30105c054894b8865408134831462b052",
+      "first_met_at_chunk_end": {
+        "nut": 392
+      },
+      "final": {
+        "goals": {
+          "small_bolt": {
+            "met": false,
+            "pose_ok": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.2938,
+            "quality": 0.0
+          },
+          "nut": {
+            "met": true,
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.0021,
+            "quality": 0.5336
+          }
+        },
+        "violations": []
+      },
+      "stages": [
+        {
+          "step": 0,
+          "stage": "nut_to_pocket/observe",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.29351,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.20889,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 40,
+          "stage": "nut_to_pocket/push_approach",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.29351,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.20889,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 104,
+          "stage": "nut_to_pocket/push_down",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.29353,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.20889,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 128,
+          "stage": "nut_to_pocket/push_across",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.29354,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.20889,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 152,
+          "stage": "nut_to_pocket/push_up",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.29354,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.23834,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 184,
+          "stage": "nut_to_pocket/reobserve",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.29355,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.24433,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 208,
+          "stage": "nut_to_pocket/orient",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.29356,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.24433,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 232,
+          "stage": "nut_to_pocket/descend",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.29356,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.24433,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 256,
+          "stage": "nut_to_pocket/close",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.29357,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.24433,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 288,
+          "stage": "nut_to_pocket/lift",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.29357,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": false,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.24746,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 320,
+          "stage": "nut_to_pocket/transfer",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.29358,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": false,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.22832,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 352,
+          "stage": "nut_to_pocket/lower",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.29359,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": false,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.08408,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 376,
+          "stage": "nut_to_pocket/release",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.2936,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": false,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.01736,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 408,
+          "stage": "nut_to_pocket/retreat",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.2936,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0021,
+              "quality": 0.5332
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 440,
+          "stage": "nut_to_pocket/done",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.29361,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0021,
+              "quality": 0.5336
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 448,
+          "stage": "await_score",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.29361,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0021,
+              "quality": 0.5333
+            }
+          },
+          "violations": []
+        }
+      ]
+    },
+    {
+      "seed": 3,
+      "instruction": "Put the smaller bolt in the hole that matches its size and the nut in the hex pocket that matches its size.",
+      "steps": 1200,
+      "success": false,
+      "score": 7.5,
+      "quality": 0.0,
+      "policy_s": 0.0774,
+      "action_sha256": "ac6bb8da0378c8a0df66fe30131f7aa508181e8aad1b07a0afd4c4a6ab154b92",
+      "initial_state_hash": "ff093aea154f26627a123194edad1792ac9800fdc9c7248b74e524625b4ff441",
+      "first_met_at_chunk_end": {
+        "nut": 248
+      },
+      "final": {
+        "goals": {
+          "small_bolt": {
+            "met": false,
+            "pose_ok": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.16432,
+            "quality": 0.0
+          },
+          "nut": {
+            "met": true,
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.0013,
+            "quality": 0.8394
+          }
+        },
+        "violations": []
+      },
+      "stages": [
+        {
+          "step": 0,
+          "stage": "nut_to_pocket/observe",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.16372,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.23159,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 48,
+          "stage": "nut_to_pocket/orient",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.16375,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.23159,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 80,
+          "stage": "nut_to_pocket/descend",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.16376,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.23159,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 104,
+          "stage": "nut_to_pocket/close",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.16377,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.23159,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 136,
+          "stage": "nut_to_pocket/lift",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.16379,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": false,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.23157,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 168,
+          "stage": "nut_to_pocket/transfer",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.1638,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": false,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.2106,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 208,
+          "stage": "nut_to_pocket/lower",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.16382,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": false,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.08401,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 232,
+          "stage": "nut_to_pocket/release",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.16383,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": false,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0168,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 264,
+          "stage": "nut_to_pocket/retreat",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.16385,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0013,
+              "quality": 0.8394
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 296,
+          "stage": "nut_to_pocket/done",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.16386,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0013,
+              "quality": 0.8394
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 304,
+          "stage": "await_score",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.16386,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0013,
+              "quality": 0.8394
+            }
+          },
+          "violations": []
+        }
+      ]
+    },
+    {
+      "seed": 40,
+      "instruction": "Put the smaller of the two bolts in its matching hole, then the nut in its matching hex pocket.",
+      "steps": 1200,
+      "success": false,
+      "score": 7.5,
+      "quality": 0.0,
+      "policy_s": 0.1229,
+      "action_sha256": "1d2466e87f3fcc96a7b8548bd8eaf4133f3045c67bef0894ec7ee35bb739c570",
+      "initial_state_hash": "a8035307625dc6b1eee0f5252e63c8b89a254e4c87d6c9ba6c37bac54657507d",
+      "first_met_at_chunk_end": {
+        "nut": 416
+      },
+      "final": {
+        "goals": {
+          "small_bolt": {
+            "met": false,
+            "pose_ok": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.28876,
+            "quality": 0.0
+          },
+          "nut": {
+            "met": true,
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.0009,
+            "quality": 0.9915
+          }
+        },
+        "violations": []
+      },
+      "stages": [
+        {
+          "step": 0,
+          "stage": "nut_to_pocket/observe",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.28847,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.20076,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 48,
+          "stage": "nut_to_pocket/push_approach",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.28847,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.20076,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 120,
+          "stage": "nut_to_pocket/push_down",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.28849,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.20076,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 144,
+          "stage": "nut_to_pocket/push_across",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.28849,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.20076,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 168,
+          "stage": "nut_to_pocket/push_up",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.2885,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.22963,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 200,
+          "stage": "nut_to_pocket/reobserve",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.28851,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.23037,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 224,
+          "stage": "nut_to_pocket/orient",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.28851,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.23037,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 248,
+          "stage": "nut_to_pocket/descend",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.28852,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.23037,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 272,
+          "stage": "nut_to_pocket/close",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.28853,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.23037,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 304,
+          "stage": "nut_to_pocket/lift",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.28853,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": false,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.23351,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 336,
+          "stage": "nut_to_pocket/transfer",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.28854,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": false,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.21272,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 376,
+          "stage": "nut_to_pocket/lower",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.28855,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": false,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.08444,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 400,
+          "stage": "nut_to_pocket/release",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.28856,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": false,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.01704,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 432,
+          "stage": "nut_to_pocket/retreat",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.28857,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0009,
+              "quality": 0.9915
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 464,
+          "stage": "nut_to_pocket/done",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.28857,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0009,
+              "quality": 0.9915
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 472,
+          "stage": "await_score",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.28858,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0009,
+              "quality": 0.9915
+            }
+          },
+          "violations": []
+        }
+      ]
+    },
+    {
+      "seed": 41,
+      "instruction": "Seat the nut in its hex pocket and the smaller bolt in its hole.",
+      "steps": 1200,
+      "success": false,
+      "score": 7.5,
+      "quality": 0.0,
+      "policy_s": 0.0818,
+      "action_sha256": "89a354fe0841a798612f55b96c79c4e3bbd823547cf710501df9b1f233fbb78c",
+      "initial_state_hash": "15738958ef886c92040c728a4bb790311f70c6aeef24804c0482b7fd1cd8eba6",
+      "first_met_at_chunk_end": {
+        "nut": 240
+      },
+      "final": {
+        "goals": {
+          "small_bolt": {
+            "met": false,
+            "pose_ok": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.50757,
+            "quality": 0.0
+          },
+          "nut": {
+            "met": true,
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.00163,
+            "quality": 0.7126
+          }
+        },
+        "violations": []
+      },
+      "stages": [
+        {
+          "step": 0,
+          "stage": "nut_to_pocket/observe",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.50803,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.23015,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 48,
+          "stage": "nut_to_pocket/orient",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.50799,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.23015,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 80,
+          "stage": "nut_to_pocket/descend",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.50798,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.23015,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 104,
+          "stage": "nut_to_pocket/close",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.50797,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.23015,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 136,
+          "stage": "nut_to_pocket/lift",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.50796,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": false,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.2331,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 168,
+          "stage": "nut_to_pocket/transfer",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.50795,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": false,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.21206,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 200,
+          "stage": "nut_to_pocket/lower",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.50794,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": false,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.08377,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 224,
+          "stage": "nut_to_pocket/release",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.50793,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": false,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.01632,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 256,
+          "stage": "nut_to_pocket/retreat",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.50791,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.00163,
+              "quality": 0.7126
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 288,
+          "stage": "nut_to_pocket/done",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.5079,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.00163,
+              "quality": 0.7126
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 296,
+          "stage": "await_score",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.5079,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.00163,
+              "quality": 0.7126
+            }
+          },
+          "violations": []
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "instruction": "Insert the smaller bolt into the hole that matches its size, then seat the nut in the hex pocket that matches its size.",
+      "steps": 1200,
+      "success": false,
+      "score": 7.5,
+      "quality": 0.0,
+      "policy_s": 0.077,
+      "action_sha256": "a6838fdb1044449f65352d6f6dfe1fa86d204b0426392d020288009c72135ca2",
+      "initial_state_hash": "825753720b200df50a56453093a52f9114f5b5854b07841054abc9afcef3acdc",
+      "first_met_at_chunk_end": {
+        "nut": 248
+      },
+      "final": {
+        "goals": {
+          "small_bolt": {
+            "met": false,
+            "pose_ok": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.15509,
+            "quality": 0.0
+          },
+          "nut": {
+            "met": true,
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.00041,
+            "quality": 1.0
+          }
+        },
+        "violations": []
+      },
+      "stages": [
+        {
+          "step": 0,
+          "stage": "nut_to_pocket/observe",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.15446,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.21248,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 48,
+          "stage": "nut_to_pocket/orient",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.15448,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.21248,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 72,
+          "stage": "nut_to_pocket/descend",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.15449,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.21248,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 96,
+          "stage": "nut_to_pocket/close",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.1545,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.21248,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 128,
+          "stage": "nut_to_pocket/lift",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.15452,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": false,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.21417,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 160,
+          "stage": "nut_to_pocket/transfer",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.15453,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": false,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.19167,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 208,
+          "stage": "nut_to_pocket/lower",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.15456,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": false,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.08433,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 232,
+          "stage": "nut_to_pocket/release",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.15457,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": false,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.0161,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 264,
+          "stage": "nut_to_pocket/retreat",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.15459,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.00041,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 296,
+          "stage": "nut_to_pocket/done",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.1546,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.00041,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 304,
+          "stage": "await_score",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.15461,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.00041,
+              "quality": 1.0
+            }
+          },
+          "violations": []
+        }
+      ]
+    },
+    {
+      "seed": 43,
+      "instruction": "Seat the nut in its hex pocket and the smaller bolt in its hole.",
+      "steps": 1200,
+      "success": false,
+      "score": 7.5,
+      "quality": 0.0,
+      "policy_s": 0.0713,
+      "action_sha256": "203880242be713697920101facc9888638438d0ce61e1d7b4c97a4e9b7fda856",
+      "initial_state_hash": "54df8fe5751e712cdda313efa70018e7c7152656340fef4b4a7710b46fe496a1",
+      "first_met_at_chunk_end": {
+        "nut": 240
+      },
+      "final": {
+        "goals": {
+          "small_bolt": {
+            "met": false,
+            "pose_ok": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.48073,
+            "quality": 0.0
+          },
+          "nut": {
+            "met": true,
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.00153,
+            "quality": 0.7499
+          }
+        },
+        "violations": []
+      },
+      "stages": [
+        {
+          "step": 0,
+          "stage": "nut_to_pocket/observe",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.48119,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.20239,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 48,
+          "stage": "nut_to_pocket/orient",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.48115,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.20239,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 80,
+          "stage": "nut_to_pocket/descend",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.48114,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.20239,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 104,
+          "stage": "nut_to_pocket/close",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.48113,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.20239,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 136,
+          "stage": "nut_to_pocket/lift",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.48112,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": false,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.20751,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 168,
+          "stage": "nut_to_pocket/transfer",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.4811,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": false,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.18345,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 200,
+          "stage": "nut_to_pocket/lower",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.48109,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": false,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.08362,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 224,
+          "stage": "nut_to_pocket/release",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.48108,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": false,
+              "pose_ok": false,
+              "released": false,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.01609,
+              "quality": 0.0
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 256,
+          "stage": "nut_to_pocket/retreat",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.48107,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.00153,
+              "quality": 0.7499
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 288,
+          "stage": "nut_to_pocket/done",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.48106,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.00153,
+              "quality": 0.7499
+            }
+          },
+          "violations": []
+        },
+        {
+          "step": 296,
+          "stage": "await_score",
+          "goals": {
+            "small_bolt": {
+              "met": false,
+              "pose_ok": false,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.48106,
+              "quality": 0.0
+            },
+            "nut": {
+              "met": true,
+              "pose_ok": true,
+              "released": true,
+              "at_rest": true,
+              "wrong_seat": null,
+              "distance_m": 0.00153,
+              "quality": 0.7499
+            }
+          },
+          "violations": []
+        }
+      ]
+    }
+  ]
+}

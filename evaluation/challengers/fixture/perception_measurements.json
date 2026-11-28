@@ -1,0 +1,2043 @@
+{
+  "engine": {
+    "bundle_published_from": "f864e36a1fd1d948222db176a43043a7e3b8db03",
+    "engine_image_id": "sha256:1d180a3cf031c755bc3b64f88d189ae85237a1baee856ac895958ffbbb96ae45",
+    "engine_uv_lock_sha256": "127c8fa9b70ff84d1aff4c0008c981c83edce80c09a38ee6774e608cbea01e2a",
+    "mujoco": "4.0.1",
+    "numpy": "2.4.6",
+    "python": "3.12.13",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "mujoco_gl": "cgl"
+  },
+  "perception_sha256": "e060bb51e4e281da579aa97e0e9b3299e20beb2f8a77377195ba86cd775352ed",
+  "public_task": "bolt_and_nut_to_fixture",
+  "profile": "public",
+  "jpeg_quality": 90,
+  "measurement": "Reset detections receive only the encoded public packet. Wrist diagnostics use an evaluator-positioned arm 235 mm above the current part, heading zero, and the vision-derived side prior. Only the evaluator reads engine labels. Metrics are pose estimates on still frames.",
+  "development_seeds": [
+    0,
+    23
+  ],
+  "validation_seeds": [
+    24,
+    55
+  ],
+  "rows": [
+    {
+      "seed": 0,
+      "room": "office",
+      "reset_perception_ms": 26.041,
+      "hole_mm": 1.6924,
+      "pocket_mm": 1.521,
+      "fixture_yaw_error_deg": 0.137,
+      "bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 4.826,
+        "yaw_deg": 0.4585
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 1.9621,
+        "yaw_deg": 3.3825
+      },
+      "wrist_bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 1.255,
+        "yaw_deg": 0.4585
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 4.3748,
+        "yaw_deg": 3.3825
+      }
+    },
+    {
+      "seed": 1,
+      "room": "real_cell",
+      "reset_perception_ms": 21.9944,
+      "hole_mm": 1.371,
+      "pocket_mm": 1.7044,
+      "fixture_yaw_error_deg": 0.2479,
+      "bolt": {
+        "actual_pose": "leaning",
+        "detected_pose": "leaning",
+        "source": "side",
+        "xy_mm": 0.914,
+        "yaw_deg": 0.2485
+      },
+      "nut": {
+        "actual_pose": "on_edge",
+        "detected_pose": "on_edge",
+        "source": "side",
+        "xy_mm": 2.0708,
+        "yaw_deg": 8.9756
+      },
+      "wrist_bolt": {
+        "actual_pose": "leaning",
+        "detected_pose": "leaning",
+        "source": "wrist",
+        "xy_mm": 0.9074,
+        "yaw_deg": 0.2485
+      },
+      "wrist_nut": {
+        "actual_pose": "on_edge",
+        "detected_pose": "on_edge",
+        "source": "wrist",
+        "xy_mm": 5.898,
+        "yaw_deg": 11.0244
+      }
+    },
+    {
+      "seed": 2,
+      "room": "industrial_bay",
+      "reset_perception_ms": 21.9503,
+      "hole_mm": 2.1796,
+      "pocket_mm": 2.6037,
+      "fixture_yaw_error_deg": 0.5383,
+      "bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 0.736,
+        "yaw_deg": 1.1464
+      },
+      "nut": {
+        "actual_pose": "on_edge",
+        "detected_pose": "on_edge",
+        "source": "side",
+        "xy_mm": 3.57,
+        "yaw_deg": 8.4982
+      },
+      "wrist_bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 2.1722,
+        "yaw_deg": 1.1464
+      },
+      "wrist_nut": {
+        "actual_pose": "on_edge",
+        "detected_pose": "on_edge",
+        "source": "wrist",
+        "xy_mm": 2.5897,
+        "yaw_deg": 11.5018
+      }
+    },
+    {
+      "seed": 3,
+      "room": "workshop",
+      "reset_perception_ms": 21.905,
+      "hole_mm": 1.2222,
+      "pocket_mm": 0.9351,
+      "fixture_yaw_error_deg": 0.2509,
+      "bolt": {
+        "actual_pose": "leaning",
+        "detected_pose": "leaning",
+        "source": "side",
+        "xy_mm": 2.3551,
+        "yaw_deg": 0.2515
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 2.0917,
+        "yaw_deg": 0.0746
+      },
+      "wrist_bolt": {
+        "actual_pose": "leaning",
+        "detected_pose": "leaning",
+        "source": "wrist",
+        "xy_mm": 1.8792,
+        "yaw_deg": 0.2515
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 4.455,
+        "yaw_deg": 2.0746
+      }
+    },
+    {
+      "seed": 4,
+      "room": "real_cell",
+      "reset_perception_ms": 21.6778,
+      "hole_mm": 2.0331,
+      "pocket_mm": 1.2159,
+      "fixture_yaw_error_deg": 0.4718,
+      "bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 1.5381,
+        "yaw_deg": 0.5747
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 3.3237,
+        "yaw_deg": 1.7019
+      },
+      "wrist_bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 2.5961,
+        "yaw_deg": 0.5747
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 4.9752,
+        "yaw_deg": 6.2981
+      }
+    },
+    {
+      "seed": 5,
+      "room": "industrial_bay",
+      "reset_perception_ms": 21.6703,
+      "hole_mm": 0.991,
+      "pocket_mm": 1.0995,
+      "fixture_yaw_error_deg": 0.061,
+      "bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 9.222,
+        "yaw_deg": 3.0804
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 4.3565,
+        "yaw_deg": 18.9255
+      },
+      "wrist_bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 9.222,
+        "yaw_deg": 3.0804
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 3.9336,
+        "yaw_deg": 0.9255
+      }
+    },
+    {
+      "seed": 6,
+      "room": "office",
+      "reset_perception_ms": 21.4363,
+      "hole_mm": 1.7333,
+      "pocket_mm": 1.9396,
+      "fixture_yaw_error_deg": 0.4145,
+      "bolt": {
+        "actual_pose": "leaning",
+        "detected_pose": "leaning",
+        "source": "side",
+        "xy_mm": 2.1969,
+        "yaw_deg": 0.4154
+      },
+      "nut": {
+        "actual_pose": "on_edge",
+        "detected_pose": "on_edge",
+        "source": "side",
+        "xy_mm": 0.9511,
+        "yaw_deg": 0.7951
+      },
+      "wrist_bolt": {
+        "actual_pose": "leaning",
+        "detected_pose": "leaning",
+        "source": "wrist",
+        "xy_mm": 0.9993,
+        "yaw_deg": 0.4154
+      },
+      "wrist_nut": {
+        "actual_pose": "on_edge",
+        "detected_pose": "on_edge",
+        "source": "wrist",
+        "xy_mm": 3.1255,
+        "yaw_deg": 8.7951
+      }
+    },
+    {
+      "seed": 7,
+      "room": "workshop",
+      "reset_perception_ms": 21.781,
+      "hole_mm": 1.1877,
+      "pocket_mm": 1.5627,
+      "fixture_yaw_error_deg": 0.2152,
+      "bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 3.8275,
+        "yaw_deg": 0.5412
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 2.6758,
+        "yaw_deg": 0.1758
+      },
+      "wrist_bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 1.3913,
+        "yaw_deg": 4.5412
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 3.8873,
+        "yaw_deg": 0.1758
+      }
+    },
+    {
+      "seed": 8,
+      "room": "workshop",
+      "reset_perception_ms": 21.5022,
+      "hole_mm": 1.1888,
+      "pocket_mm": 1.6598,
+      "fixture_yaw_error_deg": 0.3038,
+      "bolt": {
+        "actual_pose": "leaning",
+        "detected_pose": "leaning",
+        "source": "side",
+        "xy_mm": 1.9349,
+        "yaw_deg": 0.3043
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 1.4758,
+        "yaw_deg": 0.4172
+      },
+      "wrist_bolt": {
+        "actual_pose": "leaning",
+        "detected_pose": "leaning",
+        "source": "wrist",
+        "xy_mm": 1.7546,
+        "yaw_deg": 0.3043
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 3.9336,
+        "yaw_deg": 4.4172
+      }
+    },
+    {
+      "seed": 9,
+      "room": "real_cell",
+      "reset_perception_ms": 22.179,
+      "hole_mm": 1.6659,
+      "pocket_mm": 1.6962,
+      "fixture_yaw_error_deg": 0.0317,
+      "bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 4.4572,
+        "yaw_deg": 1.8111
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 1.1111,
+        "yaw_deg": 4.4047
+      },
+      "wrist_bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 1.1234,
+        "yaw_deg": 2.1889
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 3.9102,
+        "yaw_deg": 0.4047
+      }
+    },
+    {
+      "seed": 10,
+      "room": "industrial_bay",
+      "reset_perception_ms": 21.6142,
+      "hole_mm": 1.587,
+      "pocket_mm": 2.1349,
+      "fixture_yaw_error_deg": 0.3158,
+      "bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 3.8423,
+        "yaw_deg": 0.2932
+      },
+      "nut": {
+        "actual_pose": "on_edge",
+        "detected_pose": "on_edge",
+        "source": "side",
+        "xy_mm": 3.4611,
+        "yaw_deg": 5.5305
+      },
+      "wrist_bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 2.659,
+        "yaw_deg": 3.7068
+      },
+      "wrist_nut": {
+        "actual_pose": "on_edge",
+        "detected_pose": "on_edge",
+        "source": "wrist",
+        "xy_mm": 3.6444,
+        "yaw_deg": 5.5305
+      }
+    },
+    {
+      "seed": 11,
+      "room": "workshop",
+      "reset_perception_ms": 21.4789,
+      "hole_mm": 1.0556,
+      "pocket_mm": 1.2185,
+      "fixture_yaw_error_deg": 0.1944,
+      "bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 18.858,
+        "yaw_deg": 170.09
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 5.06,
+        "yaw_deg": 10.8997
+      },
+      "wrist_bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 1.78,
+        "yaw_deg": 2.09
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 4.455,
+        "yaw_deg": 0.8997
+      }
+    },
+    {
+      "seed": 12,
+      "room": "office",
+      "reset_perception_ms": 21.326,
+      "hole_mm": 2.1351,
+      "pocket_mm": 1.3626,
+      "fixture_yaw_error_deg": 0.443,
+      "bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 1.4684,
+        "yaw_deg": 2.6407
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 3.8163,
+        "yaw_deg": 13.7786
+      },
+      "wrist_bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 0.8291,
+        "yaw_deg": 1.3593
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 6.094,
+        "yaw_deg": 1.7786
+      }
+    },
+    {
+      "seed": 13,
+      "room": "industrial_bay",
+      "reset_perception_ms": 22.0501,
+      "hole_mm": 1.9865,
+      "pocket_mm": 1.1793,
+      "fixture_yaw_error_deg": 0.5917,
+      "bolt": {
+        "actual_pose": "leaning",
+        "detected_pose": "leaning",
+        "source": "side",
+        "xy_mm": 0.8551,
+        "yaw_deg": 0.5911
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 4.6397,
+        "yaw_deg": 10.6244
+      },
+      "wrist_bolt": {
+        "actual_pose": "leaning",
+        "detected_pose": "leaning",
+        "source": "wrist",
+        "xy_mm": 1.7606,
+        "yaw_deg": 0.5911
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 5.0052,
+        "yaw_deg": 3.3756
+      }
+    },
+    {
+      "seed": 14,
+      "room": "real_cell",
+      "reset_perception_ms": 22.9899,
+      "hole_mm": 1.9072,
+      "pocket_mm": 2.3422,
+      "fixture_yaw_error_deg": 0.2568,
+      "bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 2.0557,
+        "yaw_deg": 0.1644
+      },
+      "nut": {
+        "actual_pose": "on_edge",
+        "detected_pose": "on_edge",
+        "source": "side",
+        "xy_mm": 1.7579,
+        "yaw_deg": 0.0301
+      },
+      "wrist_bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 1.3912,
+        "yaw_deg": 0.1644
+      },
+      "wrist_nut": {
+        "actual_pose": "on_edge",
+        "detected_pose": "on_edge",
+        "source": "wrist",
+        "xy_mm": 4.6772,
+        "yaw_deg": 0.0301
+      }
+    },
+    {
+      "seed": 15,
+      "room": "real_cell",
+      "reset_perception_ms": 22.435,
+      "hole_mm": 2.0296,
+      "pocket_mm": 2.3898,
+      "fixture_yaw_error_deg": 0.3499,
+      "bolt": {
+        "actual_pose": "leaning",
+        "detected_pose": "leaning",
+        "source": "side",
+        "xy_mm": 2.1691,
+        "yaw_deg": 0.3504
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 1.5657,
+        "yaw_deg": 4.5794
+      },
+      "wrist_bolt": {
+        "actual_pose": "leaning",
+        "detected_pose": "leaning",
+        "source": "wrist",
+        "xy_mm": 1.905,
+        "yaw_deg": 0.3504
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 4.3592,
+        "yaw_deg": 6.5794
+      }
+    },
+    {
+      "seed": 16,
+      "room": "workshop",
+      "reset_perception_ms": 21.6558,
+      "hole_mm": 1.8152,
+      "pocket_mm": 1.4087,
+      "fixture_yaw_error_deg": 0.3328,
+      "bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 3.0596,
+        "yaw_deg": 0.3555
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 1.3424,
+        "yaw_deg": 0.6583
+      },
+      "wrist_bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 0.8351,
+        "yaw_deg": 0.3555
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 3.9102,
+        "yaw_deg": 0.6583
+      }
+    },
+    {
+      "seed": 17,
+      "room": "workshop",
+      "reset_perception_ms": 21.6262,
+      "hole_mm": 1.9924,
+      "pocket_mm": 2.3655,
+      "fixture_yaw_error_deg": 0.256,
+      "bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 3.2109,
+        "yaw_deg": 0.5353
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 2.5367,
+        "yaw_deg": 0.1832
+      },
+      "wrist_bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 4.2562,
+        "yaw_deg": 4.5353
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 4.427,
+        "yaw_deg": 1.8168
+      }
+    },
+    {
+      "seed": 18,
+      "room": "workshop",
+      "reset_perception_ms": 22.1193,
+      "hole_mm": 0.714,
+      "pocket_mm": 0.6809,
+      "fixture_yaw_error_deg": 0.1279,
+      "bolt": {
+        "actual_pose": "leaning",
+        "detected_pose": "leaning",
+        "source": "side",
+        "xy_mm": 2.8366,
+        "yaw_deg": 0.1271
+      },
+      "nut": {
+        "actual_pose": "on_edge",
+        "detected_pose": "on_edge",
+        "source": "side",
+        "xy_mm": 2.4376,
+        "yaw_deg": 0.5217
+      },
+      "wrist_bolt": {
+        "actual_pose": "leaning",
+        "detected_pose": "leaning",
+        "source": "wrist",
+        "xy_mm": 1.2472,
+        "yaw_deg": 0.1271
+      },
+      "wrist_nut": {
+        "actual_pose": "on_edge",
+        "detected_pose": "on_edge",
+        "source": "wrist",
+        "xy_mm": 3.0765,
+        "yaw_deg": 0.5217
+      }
+    },
+    {
+      "seed": 19,
+      "room": "workshop",
+      "reset_perception_ms": 21.798,
+      "hole_mm": 2.1317,
+      "pocket_mm": 1.4024,
+      "fixture_yaw_error_deg": 0.42,
+      "bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 3.9517,
+        "yaw_deg": 1.5677
+      },
+      "nut": {
+        "actual_pose": "on_edge",
+        "detected_pose": "on_edge",
+        "source": "side",
+        "xy_mm": 4.8303,
+        "yaw_deg": 2.6999
+      },
+      "wrist_bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 3.9517,
+        "yaw_deg": 1.5677
+      },
+      "wrist_nut": {
+        "actual_pose": "on_edge",
+        "detected_pose": "on_edge",
+        "source": "wrist",
+        "xy_mm": 4.6103,
+        "yaw_deg": 13.3001
+      }
+    },
+    {
+      "seed": 20,
+      "room": "workshop",
+      "reset_perception_ms": 21.2718,
+      "hole_mm": 1.0529,
+      "pocket_mm": 0.8945,
+      "fixture_yaw_error_deg": 0.0919,
+      "bolt": {
+        "actual_pose": "leaning",
+        "detected_pose": "leaning",
+        "source": "side",
+        "xy_mm": 0.7821,
+        "yaw_deg": 0.0917
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 1.5575,
+        "yaw_deg": 1.6441
+      },
+      "wrist_bolt": {
+        "actual_pose": "leaning",
+        "detected_pose": "leaning",
+        "source": "wrist",
+        "xy_mm": 0.7682,
+        "yaw_deg": 0.0917
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 3.8512,
+        "yaw_deg": 1.6441
+      }
+    },
+    {
+      "seed": 21,
+      "room": "real_cell",
+      "reset_perception_ms": 22.5689,
+      "hole_mm": 1.5692,
+      "pocket_mm": 1.6358,
+      "fixture_yaw_error_deg": 0.0497,
+      "bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 10.797,
+        "yaw_deg": 0.5881
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 2.5727,
+        "yaw_deg": 0.504
+      },
+      "wrist_bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 10.797,
+        "yaw_deg": 0.5881
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 4.9999,
+        "yaw_deg": 3.496
+      }
+    },
+    {
+      "seed": 22,
+      "room": "industrial_bay",
+      "reset_perception_ms": 22.0181,
+      "hole_mm": 1.2687,
+      "pocket_mm": 1.7541,
+      "fixture_yaw_error_deg": 0.4068,
+      "bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 2.5731,
+        "yaw_deg": 0.6864
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 2.6363,
+        "yaw_deg": 1.0863
+      },
+      "wrist_bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 0.8351,
+        "yaw_deg": 0.6864
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 3.91,
+        "yaw_deg": 5.0863
+      }
+    },
+    {
+      "seed": 23,
+      "room": "real_cell",
+      "reset_perception_ms": 22.148,
+      "hole_mm": 0.9719,
+      "pocket_mm": 1.0207,
+      "fixture_yaw_error_deg": 0.063,
+      "bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 4.1407,
+        "yaw_deg": 2.2813
+      },
+      "nut": {
+        "actual_pose": "on_edge",
+        "detected_pose": "on_edge",
+        "source": "side",
+        "xy_mm": 1.7671,
+        "yaw_deg": 6.9951
+      },
+      "wrist_bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 0.706,
+        "yaw_deg": 1.7187
+      },
+      "wrist_nut": {
+        "actual_pose": "on_edge",
+        "detected_pose": "on_edge",
+        "source": "wrist",
+        "xy_mm": 8.6935,
+        "yaw_deg": 2.9951
+      }
+    },
+    {
+      "seed": 24,
+      "room": "workshop",
+      "reset_perception_ms": 40.8499,
+      "hole_mm": 1.2869,
+      "pocket_mm": 0.8893,
+      "fixture_yaw_error_deg": 0.3077,
+      "bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 5.3972,
+        "yaw_deg": 0.4843
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 3.3579,
+        "yaw_deg": 2.5485
+      },
+      "wrist_bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 1.0134,
+        "yaw_deg": 0.4843
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 4.427,
+        "yaw_deg": 1.4515
+      }
+    },
+    {
+      "seed": 25,
+      "room": "industrial_bay",
+      "reset_perception_ms": 21.9406,
+      "hole_mm": 2.4057,
+      "pocket_mm": 2.2945,
+      "fixture_yaw_error_deg": 0.0671,
+      "bolt": {
+        "actual_pose": "leaning",
+        "detected_pose": "leaning",
+        "source": "side",
+        "xy_mm": 1.99,
+        "yaw_deg": 0.0668
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 2.0104,
+        "yaw_deg": 1.2769
+      },
+      "wrist_bolt": {
+        "actual_pose": "leaning",
+        "detected_pose": "leaning",
+        "source": "wrist",
+        "xy_mm": 2.6631,
+        "yaw_deg": 0.0668
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 4.4557,
+        "yaw_deg": 1.2769
+      }
+    },
+    {
+      "seed": 26,
+      "room": "workshop",
+      "reset_perception_ms": 21.8085,
+      "hole_mm": 1.2376,
+      "pocket_mm": 1.4605,
+      "fixture_yaw_error_deg": 0.1944,
+      "bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 2.9421,
+        "yaw_deg": 1.9435
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 2.0881,
+        "yaw_deg": 0.7401
+      },
+      "wrist_bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 1.3055,
+        "yaw_deg": 2.0565
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 4.404,
+        "yaw_deg": 6.7401
+      }
+    },
+    {
+      "seed": 27,
+      "room": "office",
+      "reset_perception_ms": 21.7829,
+      "hole_mm": 1.8821,
+      "pocket_mm": 2.0071,
+      "fixture_yaw_error_deg": 0.1337,
+      "bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 5.3578,
+        "yaw_deg": 2.7281
+      },
+      "nut": {
+        "actual_pose": "on_edge",
+        "detected_pose": "on_edge",
+        "source": "side",
+        "xy_mm": 1.4083,
+        "yaw_deg": 1.5868
+      },
+      "wrist_bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 4.5674,
+        "yaw_deg": 13.2719
+      },
+      "wrist_nut": {
+        "actual_pose": "on_edge",
+        "detected_pose": "on_edge",
+        "source": "wrist",
+        "xy_mm": 3.0764,
+        "yaw_deg": 10.4132
+      }
+    },
+    {
+      "seed": 28,
+      "room": "office",
+      "reset_perception_ms": 22.8946,
+      "hole_mm": 1.4244,
+      "pocket_mm": 1.6461,
+      "fixture_yaw_error_deg": 0.1678,
+      "bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 1.842,
+        "yaw_deg": 0.0574
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 1.8486,
+        "yaw_deg": 0.0433
+      },
+      "wrist_bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 1.9061,
+        "yaw_deg": 0.0574
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 4.3272,
+        "yaw_deg": 1.9567
+      }
+    },
+    {
+      "seed": 29,
+      "room": "real_cell",
+      "reset_perception_ms": 22.3777,
+      "hole_mm": 1.5869,
+      "pocket_mm": 1.147,
+      "fixture_yaw_error_deg": 0.2554,
+      "bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 6.4033,
+        "yaw_deg": 2.8459
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 1.4738,
+        "yaw_deg": 5.4071
+      },
+      "wrist_bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 0.8572,
+        "yaw_deg": 1.1541
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 3.9274,
+        "yaw_deg": 9.4071
+      }
+    },
+    {
+      "seed": 30,
+      "room": "real_cell",
+      "reset_perception_ms": 22.8282,
+      "hole_mm": 1.1906,
+      "pocket_mm": 0.8285,
+      "fixture_yaw_error_deg": 0.2348,
+      "bolt": {
+        "actual_pose": "leaning",
+        "detected_pose": "leaning",
+        "source": "side",
+        "xy_mm": 2.7373,
+        "yaw_deg": 0.2343
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 3.0356,
+        "yaw_deg": 10.0714
+      },
+      "wrist_bolt": {
+        "actual_pose": "leaning",
+        "detected_pose": "leaning",
+        "source": "wrist",
+        "xy_mm": 1.7597,
+        "yaw_deg": 0.2343
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 3.7942,
+        "yaw_deg": 4.0714
+      }
+    },
+    {
+      "seed": 31,
+      "room": "real_cell",
+      "reset_perception_ms": 22.7,
+      "hole_mm": 0.953,
+      "pocket_mm": 1.3591,
+      "fixture_yaw_error_deg": 0.2894,
+      "bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 8.6733,
+        "yaw_deg": 1.6361
+      },
+      "nut": {
+        "actual_pose": "on_edge",
+        "detected_pose": "on_edge",
+        "source": "side",
+        "xy_mm": 6.7791,
+        "yaw_deg": 29.2798
+      },
+      "wrist_bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 3.4633,
+        "yaw_deg": 6.3639
+      },
+      "wrist_nut": {
+        "actual_pose": "on_edge",
+        "detected_pose": "on_edge",
+        "source": "wrist",
+        "xy_mm": 1.6643,
+        "yaw_deg": 2.7202
+      }
+    },
+    {
+      "seed": 32,
+      "room": "real_cell",
+      "reset_perception_ms": 21.9693,
+      "hole_mm": 0.7959,
+      "pocket_mm": 0.9616,
+      "fixture_yaw_error_deg": 0.1131,
+      "bolt": {
+        "actual_pose": "leaning",
+        "detected_pose": "leaning",
+        "source": "side",
+        "xy_mm": 1.7007,
+        "yaw_deg": 0.1135
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 1.4242,
+        "yaw_deg": 0.1939
+      },
+      "wrist_bolt": {
+        "actual_pose": "leaning",
+        "detected_pose": "leaning",
+        "source": "wrist",
+        "xy_mm": 1.1546,
+        "yaw_deg": 0.1135
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 3.8874,
+        "yaw_deg": 1.8061
+      }
+    },
+    {
+      "seed": 33,
+      "room": "real_cell",
+      "reset_perception_ms": 22.0561,
+      "hole_mm": 1.2462,
+      "pocket_mm": 1.2593,
+      "fixture_yaw_error_deg": 0.0682,
+      "bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 3.3084,
+        "yaw_deg": 0.4863
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 2.3148,
+        "yaw_deg": 2.1251
+      },
+      "wrist_bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 1.5044,
+        "yaw_deg": 3.5137
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 3.9058,
+        "yaw_deg": 0.1251
+      }
+    },
+    {
+      "seed": 34,
+      "room": "workshop",
+      "reset_perception_ms": 22.4499,
+      "hole_mm": 2.2375,
+      "pocket_mm": 2.5846,
+      "fixture_yaw_error_deg": 0.2716,
+      "bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 1.5575,
+        "yaw_deg": 0.5646
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 2.8918,
+        "yaw_deg": 4.7404
+      },
+      "wrist_bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 1.5261,
+        "yaw_deg": 0.5646
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 5.9882,
+        "yaw_deg": 0.7404
+      }
+    },
+    {
+      "seed": 35,
+      "room": "office",
+      "reset_perception_ms": 22.0193,
+      "hole_mm": 1.3502,
+      "pocket_mm": 0.7962,
+      "fixture_yaw_error_deg": 0.3113,
+      "bolt": {
+        "actual_pose": "leaning",
+        "detected_pose": "leaning",
+        "source": "side",
+        "xy_mm": 2.4054,
+        "yaw_deg": 0.3111
+      },
+      "nut": {
+        "actual_pose": "on_edge",
+        "detected_pose": "on_edge",
+        "source": "side",
+        "xy_mm": 1.0941,
+        "yaw_deg": 0.6334
+      },
+      "wrist_bolt": {
+        "actual_pose": "leaning",
+        "detected_pose": "leaning",
+        "source": "wrist",
+        "xy_mm": 1.5965,
+        "yaw_deg": 0.3111
+      },
+      "wrist_nut": {
+        "actual_pose": "on_edge",
+        "detected_pose": "on_edge",
+        "source": "wrist",
+        "xy_mm": 2.3014,
+        "yaw_deg": 0.6334
+      }
+    },
+    {
+      "seed": 36,
+      "room": "office",
+      "reset_perception_ms": 21.7218,
+      "hole_mm": 1.4353,
+      "pocket_mm": 1.5927,
+      "fixture_yaw_error_deg": 0.0958,
+      "bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 8.4887,
+        "yaw_deg": 7.63
+      },
+      "nut": {
+        "actual_pose": "on_edge",
+        "detected_pose": "on_edge",
+        "source": "side",
+        "xy_mm": 3.0751,
+        "yaw_deg": 6.7631
+      },
+      "wrist_bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 2.8643,
+        "yaw_deg": 0.37
+      },
+      "wrist_nut": {
+        "actual_pose": "on_edge",
+        "detected_pose": "on_edge",
+        "source": "wrist",
+        "xy_mm": 2.597,
+        "yaw_deg": 5.2369
+      }
+    },
+    {
+      "seed": 37,
+      "room": "real_cell",
+      "reset_perception_ms": 21.9978,
+      "hole_mm": 2.0733,
+      "pocket_mm": 2.4924,
+      "fixture_yaw_error_deg": 0.3733,
+      "bolt": {
+        "actual_pose": "leaning",
+        "detected_pose": "leaning",
+        "source": "side",
+        "xy_mm": 2.6131,
+        "yaw_deg": 0.3739
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 2.1034,
+        "yaw_deg": 2.9791
+      },
+      "wrist_bolt": {
+        "actual_pose": "leaning",
+        "detected_pose": "leaning",
+        "source": "wrist",
+        "xy_mm": 2.0156,
+        "yaw_deg": 0.3739
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 4.4556,
+        "yaw_deg": 5.0209
+      }
+    },
+    {
+      "seed": 38,
+      "room": "office",
+      "reset_perception_ms": 21.6457,
+      "hole_mm": 1.6279,
+      "pocket_mm": 2.2843,
+      "fixture_yaw_error_deg": 0.397,
+      "bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 2.492,
+        "yaw_deg": 1.2229
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 3.2581,
+        "yaw_deg": 3.7109
+      },
+      "wrist_bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 1.37,
+        "yaw_deg": 2.7771
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 4.3271,
+        "yaw_deg": 3.7109
+      }
+    },
+    {
+      "seed": 39,
+      "room": "office",
+      "reset_perception_ms": 21.8525,
+      "hole_mm": 2.2724,
+      "pocket_mm": 1.7713,
+      "fixture_yaw_error_deg": 0.372,
+      "bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 2.4105,
+        "yaw_deg": 1.8475
+      },
+      "nut": {
+        "actual_pose": "on_edge",
+        "detected_pose": "on_edge",
+        "source": "side",
+        "xy_mm": 3.4935,
+        "yaw_deg": 4.421
+      },
+      "wrist_bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 0.8291,
+        "yaw_deg": 1.8475
+      },
+      "wrist_nut": {
+        "actual_pose": "on_edge",
+        "detected_pose": "on_edge",
+        "source": "wrist",
+        "xy_mm": 2.3174,
+        "yaw_deg": 0.421
+      }
+    },
+    {
+      "seed": 40,
+      "room": "office",
+      "reset_perception_ms": 22.4187,
+      "hole_mm": 1.7538,
+      "pocket_mm": 1.5701,
+      "fixture_yaw_error_deg": 0.1322,
+      "bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 0.9829,
+        "yaw_deg": 2.5153
+      },
+      "nut": {
+        "actual_pose": "on_edge",
+        "detected_pose": "on_edge",
+        "source": "side",
+        "xy_mm": 2.1733,
+        "yaw_deg": 8.113
+      },
+      "wrist_bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 1.3183,
+        "yaw_deg": 1.4847
+      },
+      "wrist_nut": {
+        "actual_pose": "on_edge",
+        "detected_pose": "on_edge",
+        "source": "wrist",
+        "xy_mm": 5.4067,
+        "yaw_deg": 4.113
+      }
+    },
+    {
+      "seed": 41,
+      "room": "office",
+      "reset_perception_ms": 21.8277,
+      "hole_mm": 1.6445,
+      "pocket_mm": 2.3694,
+      "fixture_yaw_error_deg": 0.465,
+      "bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 5.028,
+        "yaw_deg": 2.4417
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 2.3821,
+        "yaw_deg": 1.6698
+      },
+      "wrist_bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 4.3851,
+        "yaw_deg": 9.5583
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 4.4024,
+        "yaw_deg": 3.6698
+      }
+    },
+    {
+      "seed": 42,
+      "room": "office",
+      "reset_perception_ms": 22.0859,
+      "hole_mm": 1.7125,
+      "pocket_mm": 2.0521,
+      "fixture_yaw_error_deg": 0.2335,
+      "bolt": {
+        "actual_pose": "leaning",
+        "detected_pose": "leaning",
+        "source": "side",
+        "xy_mm": 2.7027,
+        "yaw_deg": 0.2337
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 2.1878,
+        "yaw_deg": 4.3132
+      },
+      "wrist_bolt": {
+        "actual_pose": "leaning",
+        "detected_pose": "leaning",
+        "source": "wrist",
+        "xy_mm": 2.4736,
+        "yaw_deg": 0.2337
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 3.9084,
+        "yaw_deg": 1.6868
+      }
+    },
+    {
+      "seed": 43,
+      "room": "workshop",
+      "reset_perception_ms": 21.975,
+      "hole_mm": 1.6027,
+      "pocket_mm": 0.9348,
+      "fixture_yaw_error_deg": 0.378,
+      "bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 7.8009,
+        "yaw_deg": 0.7982
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 4.9245,
+        "yaw_deg": 8.8013
+      },
+      "wrist_bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 3.1443,
+        "yaw_deg": 39.2018
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 4.3686,
+        "yaw_deg": 1.1987
+      }
+    },
+    {
+      "seed": 44,
+      "room": "office",
+      "reset_perception_ms": 21.3916,
+      "hole_mm": 1.0871,
+      "pocket_mm": 0.9497,
+      "fixture_yaw_error_deg": 0.0901,
+      "bolt": {
+        "actual_pose": "leaning",
+        "detected_pose": "leaning",
+        "source": "side",
+        "xy_mm": 1.5379,
+        "yaw_deg": 0.0896
+      },
+      "nut": {
+        "actual_pose": "on_edge",
+        "detected_pose": "on_edge",
+        "source": "side",
+        "xy_mm": 2.235,
+        "yaw_deg": 4.6634
+      },
+      "wrist_bolt": {
+        "actual_pose": "leaning",
+        "detected_pose": "leaning",
+        "source": "wrist",
+        "xy_mm": 1.7043,
+        "yaw_deg": 0.0896
+      },
+      "wrist_nut": {
+        "actual_pose": "on_edge",
+        "detected_pose": "on_edge",
+        "source": "wrist",
+        "xy_mm": 3.2099,
+        "yaw_deg": 4.6634
+      }
+    },
+    {
+      "seed": 45,
+      "room": "office",
+      "reset_perception_ms": 21.7587,
+      "hole_mm": 1.9179,
+      "pocket_mm": 2.2745,
+      "fixture_yaw_error_deg": 0.3243,
+      "bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 3.2043,
+        "yaw_deg": 0.1809
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 0.7511,
+        "yaw_deg": 3.4853
+      },
+      "wrist_bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 0.383,
+        "yaw_deg": 0.1809
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 3.7804,
+        "yaw_deg": 5.4853
+      }
+    },
+    {
+      "seed": 46,
+      "room": "office",
+      "reset_perception_ms": 21.8684,
+      "hole_mm": 1.4271,
+      "pocket_mm": 1.8374,
+      "fixture_yaw_error_deg": 0.3683,
+      "bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 10.9607,
+        "yaw_deg": 170.3542
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 1.3302,
+        "yaw_deg": 0.6866
+      },
+      "wrist_bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 1.9575,
+        "yaw_deg": 1.6458
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 3.7924,
+        "yaw_deg": 0.6866
+      }
+    },
+    {
+      "seed": 47,
+      "room": "office",
+      "reset_perception_ms": 22.2877,
+      "hole_mm": 2.0537,
+      "pocket_mm": 2.3343,
+      "fixture_yaw_error_deg": 0.2838,
+      "bolt": {
+        "actual_pose": "leaning",
+        "detected_pose": "leaning",
+        "source": "side",
+        "xy_mm": 1.1209,
+        "yaw_deg": 0.2846
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 0.6601,
+        "yaw_deg": 7.2112
+      },
+      "wrist_bolt": {
+        "actual_pose": "leaning",
+        "detected_pose": "leaning",
+        "source": "wrist",
+        "xy_mm": 1.6566,
+        "yaw_deg": 0.2846
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 5.4231,
+        "yaw_deg": 0.7888
+      }
+    },
+    {
+      "seed": 48,
+      "room": "office",
+      "reset_perception_ms": 22.198,
+      "hole_mm": 0.7589,
+      "pocket_mm": 0.6645,
+      "fixture_yaw_error_deg": 0.0735,
+      "bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 3.1057,
+        "yaw_deg": 0.8281
+      },
+      "nut": {
+        "actual_pose": "on_edge",
+        "detected_pose": "on_edge",
+        "source": "side",
+        "xy_mm": 1.7779,
+        "yaw_deg": 6.3032
+      },
+      "wrist_bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 3.0575,
+        "yaw_deg": 0.8281
+      },
+      "wrist_nut": {
+        "actual_pose": "on_edge",
+        "detected_pose": "on_edge",
+        "source": "wrist",
+        "xy_mm": 8.3481,
+        "yaw_deg": 2.3032
+      }
+    },
+    {
+      "seed": 49,
+      "room": "office",
+      "reset_perception_ms": 21.7021,
+      "hole_mm": 2.1336,
+      "pocket_mm": 2.789,
+      "fixture_yaw_error_deg": 0.5456,
+      "bolt": {
+        "actual_pose": "leaning",
+        "detected_pose": "leaning",
+        "source": "side",
+        "xy_mm": 1.9392,
+        "yaw_deg": 0.5464
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 2.1335,
+        "yaw_deg": 2.5573
+      },
+      "wrist_bolt": {
+        "actual_pose": "leaning",
+        "detected_pose": "leaning",
+        "source": "wrist",
+        "xy_mm": 1.8635,
+        "yaw_deg": 0.5464
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 4.3272,
+        "yaw_deg": 0.5573
+      }
+    },
+    {
+      "seed": 50,
+      "room": "office",
+      "reset_perception_ms": 21.6367,
+      "hole_mm": 1.1464,
+      "pocket_mm": 0.9199,
+      "fixture_yaw_error_deg": 0.2707,
+      "bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 3.2774,
+        "yaw_deg": 1.1257
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 2.7884,
+        "yaw_deg": 5.8585
+      },
+      "wrist_bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 1.6282,
+        "yaw_deg": 1.1257
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 3.7803,
+        "yaw_deg": 5.8585
+      }
+    },
+    {
+      "seed": 51,
+      "room": "office",
+      "reset_perception_ms": 21.9252,
+      "hole_mm": 1.3196,
+      "pocket_mm": 1.3411,
+      "fixture_yaw_error_deg": 0.0126,
+      "bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 5.9976,
+        "yaw_deg": 1.2945
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 3.618,
+        "yaw_deg": 4.6935
+      },
+      "wrist_bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 1.3627,
+        "yaw_deg": 1.2945
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 3.7804,
+        "yaw_deg": 4.6935
+      }
+    },
+    {
+      "seed": 52,
+      "room": "workshop",
+      "reset_perception_ms": 21.7171,
+      "hole_mm": 2.1365,
+      "pocket_mm": 2.9997,
+      "fixture_yaw_error_deg": 0.6989,
+      "bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 1.6397,
+        "yaw_deg": 2.8273
+      },
+      "nut": {
+        "actual_pose": "on_edge",
+        "detected_pose": "on_edge",
+        "source": "side",
+        "xy_mm": 3.1343,
+        "yaw_deg": 6.6251
+      },
+      "wrist_bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 1.8501,
+        "yaw_deg": 2.8273
+      },
+      "wrist_nut": {
+        "actual_pose": "on_edge",
+        "detected_pose": "on_edge",
+        "source": "wrist",
+        "xy_mm": 2.5969,
+        "yaw_deg": 5.3749
+      }
+    },
+    {
+      "seed": 53,
+      "room": "workshop",
+      "reset_perception_ms": 21.8583,
+      "hole_mm": 1.6261,
+      "pocket_mm": 1.8084,
+      "fixture_yaw_error_deg": 0.4022,
+      "bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 3.0804,
+        "yaw_deg": 2.1323
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 1.1506,
+        "yaw_deg": 6.1023
+      },
+      "wrist_bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 5.6276,
+        "yaw_deg": 9.8677
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 4.4909,
+        "yaw_deg": 2.1023
+      }
+    },
+    {
+      "seed": 54,
+      "room": "workshop",
+      "reset_perception_ms": 21.3532,
+      "hole_mm": 1.2406,
+      "pocket_mm": 1.1711,
+      "fixture_yaw_error_deg": 0.1103,
+      "bolt": {
+        "actual_pose": "leaning",
+        "detected_pose": "leaning",
+        "source": "side",
+        "xy_mm": 4.2488,
+        "yaw_deg": 0.11
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 0.8334,
+        "yaw_deg": 0.4178
+      },
+      "wrist_bolt": {
+        "actual_pose": "leaning",
+        "detected_pose": "leaning",
+        "source": "wrist",
+        "xy_mm": 2.0996,
+        "yaw_deg": 0.11
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 4.4908,
+        "yaw_deg": 6.4178
+      }
+    },
+    {
+      "seed": 55,
+      "room": "office",
+      "reset_perception_ms": 22.678,
+      "hole_mm": 2.3149,
+      "pocket_mm": 2.9522,
+      "fixture_yaw_error_deg": 0.3864,
+      "bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 3.279,
+        "yaw_deg": 0.8982
+      },
+      "nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "side",
+        "xy_mm": 2.7547,
+        "yaw_deg": 5.9329
+      },
+      "wrist_bolt": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 5.6975,
+        "yaw_deg": 11.1018
+      },
+      "wrist_nut": {
+        "actual_pose": "lying",
+        "detected_pose": "lying",
+        "source": "wrist",
+        "xy_mm": 4.7548,
+        "yaw_deg": 1.9329
+      }
+    }
+  ]
+}

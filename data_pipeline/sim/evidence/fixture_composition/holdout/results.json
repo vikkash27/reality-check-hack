@@ -1,0 +1,804 @@
+{
+  "runtime": {
+    "engine_dir": "/Users/vikkash/Downloads/reality-check-practice/engine",
+    "bundle_published_from": "f864e36a1fd1d948222db176a43043a7e3b8db03",
+    "engine_image_id": "sha256:1d180a3cf031c755bc3b64f88d189ae85237a1baee856ac895958ffbbb96ae45",
+    "engine_uv_lock_sha256": "127c8fa9b70ff84d1aff4c0008c981c83edce80c09a38ee6774e608cbea01e2a",
+    "mujoco": "4.0.1",
+    "numpy": "2.4.6",
+    "python": "3.11.15",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "mujoco_gl": "cgl"
+  },
+  "task": "bolt_and_nut_to_fixture",
+  "goal_hold_required": 6,
+  "bolt_teacher_sha256": "2b121730386d98ae7356d6a2c33706ac85b48a7d5e4e4e7907677592af8f7814",
+  "source_sha256": "127c5f7526b800b9de6c9790faac512e2a34451799a8abb479e785d6fc8973ef",
+  "nut_sha256": "3d06aa6d5967aff8e4cc4d8d325502850887d5eaa724bbee21585790971d8a62",
+  "episodes": [
+    {
+      "seed": 10100,
+      "room": "real_cell",
+      "order": [
+        "bolt",
+        "nut"
+      ],
+      "steps": 495,
+      "score": 7.5,
+      "success": false,
+      "quality": 0.0,
+      "hold_steps": [],
+      "first_met": {
+        "small_bolt": 417
+      },
+      "end": "unsupported",
+      "unsupported": "This teacher needs a nut lying flat on the table",
+      "last_phase": "bolt.hold",
+      "final_goals": {
+        "goals": [
+          {
+            "goal": {
+              "part": "small_bolt",
+              "seat": "bore_m16",
+              "on": "",
+              "pose": ""
+            },
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "met": true,
+            "distance": 0.0006619687940941644,
+            "doneness": 1.0,
+            "quality": 0.7822759436921485,
+            "quality_limit": "bolt_m16x50 position"
+          },
+          {
+            "goal": {
+              "part": "nut",
+              "seat": "hex_m30",
+              "on": "",
+              "pose": ""
+            },
+            "pose_ok": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "met": false,
+            "distance": 0.239572484368628,
+            "doneness": 0.0,
+            "quality": 0.0,
+            "quality_limit": null
+          }
+        ],
+        "decoys_clear": true,
+        "order_ok": true,
+        "success_now": false,
+        "doneness": 0.5,
+        "counted": 1,
+        "unmet_progress": [
+          0.0
+        ],
+        "violations": [],
+        "quality": 0.0,
+        "quality_limit": null
+      },
+      "handoff": {
+        "step": 495,
+        "goals": {
+          "small_bolt": true,
+          "nut": false
+        },
+        "command": [
+          -1.9485158282847563,
+          -3.461014861066638,
+          -2.792526803190927,
+          2.9427324417556084,
+          0.4436831306518282,
+          0.5893234024362091
+        ]
+      },
+      "engine_limits": {
+        "tcp_speed": 0,
+        "elbow_speed": 0,
+        "joint_clamp": 0
+      }
+    },
+    {
+      "seed": 10100,
+      "room": "real_cell",
+      "order": [
+        "nut",
+        "bolt"
+      ],
+      "steps": 0,
+      "score": null,
+      "success": false,
+      "quality": null,
+      "hold_steps": [],
+      "first_met": {},
+      "end": "unsupported",
+      "unsupported": "This teacher needs a nut lying flat on the table",
+      "last_phase": null,
+      "final_goals": null,
+      "handoff": null,
+      "engine_limits": {}
+    },
+    {
+      "seed": 10101,
+      "room": "office",
+      "order": [
+        "bolt",
+        "nut"
+      ],
+      "steps": 860,
+      "score": 77.72286524781728,
+      "success": true,
+      "quality": 0.7875445379533146,
+      "hold_steps": [
+        855,
+        856,
+        857,
+        858,
+        859,
+        860
+      ],
+      "first_met": {
+        "small_bolt": 438,
+        "nut": 855
+      },
+      "end": "success",
+      "unsupported": null,
+      "last_phase": "nut.retreat",
+      "final_goals": {
+        "goals": [
+          {
+            "goal": {
+              "part": "small_bolt",
+              "seat": "bore_m16",
+              "on": "",
+              "pose": ""
+            },
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "met": true,
+            "distance": 0.000660555622918298,
+            "doneness": 1.0,
+            "quality": 0.787635423186841,
+            "quality_limit": "bolt_m16x50 position"
+          },
+          {
+            "goal": {
+              "part": "nut",
+              "seat": "hex_m30",
+              "on": "",
+              "pose": ""
+            },
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "met": true,
+            "distance": 0.0008816849036733913,
+            "doneness": 1.0,
+            "quality": 0.9976144363720034,
+            "quality_limit": "nut_m30 position"
+          }
+        ],
+        "decoys_clear": true,
+        "order_ok": true,
+        "success_now": true,
+        "doneness": 1.0,
+        "counted": 2,
+        "unmet_progress": [],
+        "violations": [],
+        "quality": 0.787635423186841,
+        "quality_limit": "bolt_m16x50 position"
+      },
+      "handoff": {
+        "step": 516,
+        "goals": {
+          "small_bolt": true,
+          "nut": false
+        },
+        "command": [
+          -2.2780228433021388,
+          -2.891411799279164,
+          -2.792526803190927,
+          2.4415084256853326,
+          0.6526516256485297,
+          0.4691176530798808
+        ]
+      },
+      "engine_limits": {
+        "tcp_speed": 0,
+        "elbow_speed": 0,
+        "joint_clamp": 0
+      },
+      "replay": {
+        "mode": "fast",
+        "steps": 860,
+        "success": true,
+        "done": true,
+        "score": 77.72286524781728,
+        "first_hash_mismatch_step": null,
+        "hashes_match": true,
+        "steps_per_second": 464.7171496209952
+      },
+      "trajectory_sha256": "762cb2932f30b05af56fef597ae0dd61b5158743522f99c0dc6b5ba0c2faf27d"
+    },
+    {
+      "seed": 10101,
+      "room": "office",
+      "order": [
+        "nut",
+        "bolt"
+      ],
+      "steps": 755,
+      "score": 74.9136257747003,
+      "success": true,
+      "quality": 0.42051221658162696,
+      "hold_steps": [
+        750,
+        751,
+        752,
+        753,
+        754,
+        755
+      ],
+      "first_met": {
+        "nut": 316,
+        "small_bolt": 750
+      },
+      "end": "success",
+      "unsupported": null,
+      "last_phase": "bolt.release",
+      "final_goals": {
+        "goals": [
+          {
+            "goal": {
+              "part": "small_bolt",
+              "seat": "bore_m16",
+              "on": "",
+              "pose": ""
+            },
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "met": true,
+            "distance": 0.00012131787144221032,
+            "doneness": 1.0,
+            "quality": 1.0,
+            "quality_limit": null
+          },
+          {
+            "goal": {
+              "part": "nut",
+              "seat": "hex_m30",
+              "on": "",
+              "pose": ""
+            },
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "met": true,
+            "distance": 0.0023963109571640048,
+            "doneness": 1.0,
+            "quality": 0.42051221658162696,
+            "quality_limit": "nut_m30 position"
+          }
+        ],
+        "decoys_clear": true,
+        "order_ok": true,
+        "success_now": true,
+        "doneness": 1.0,
+        "counted": 2,
+        "unmet_progress": [],
+        "violations": [],
+        "quality": 0.42051221658162696,
+        "quality_limit": "nut_m30 position"
+      },
+      "handoff": {
+        "step": 334,
+        "goals": {
+          "small_bolt": false,
+          "nut": true
+        },
+        "command": [
+          -3.039251358790839,
+          -1.7960912770607411,
+          -2.061933791763176,
+          -0.8543637575989177,
+          1.5707963250101271,
+          -0.07148538077542727
+        ]
+      },
+      "engine_limits": {
+        "tcp_speed": 0,
+        "elbow_speed": 0,
+        "joint_clamp": 0
+      },
+      "replay": {
+        "mode": "fast",
+        "steps": 755,
+        "success": true,
+        "done": true,
+        "score": 74.9136257747003,
+        "first_hash_mismatch_step": null,
+        "hashes_match": true,
+        "steps_per_second": 470.080968009506
+      },
+      "trajectory_sha256": "f2ba1ac58d139cd1d3654b8c2acd74c96028874f44ffb298bf35eff0627b1280"
+    },
+    {
+      "seed": 10102,
+      "room": "office",
+      "order": [
+        "bolt",
+        "nut"
+      ],
+      "steps": 0,
+      "score": null,
+      "success": false,
+      "quality": null,
+      "hold_steps": [],
+      "first_met": {},
+      "end": "unsupported",
+      "unsupported": "expected a lying M16x50 bolt",
+      "last_phase": null,
+      "final_goals": null,
+      "handoff": null,
+      "engine_limits": {}
+    },
+    {
+      "seed": 10102,
+      "room": "office",
+      "order": [
+        "nut",
+        "bolt"
+      ],
+      "steps": 351,
+      "score": 7.5,
+      "success": false,
+      "quality": 0.0,
+      "hold_steps": [],
+      "first_met": {
+        "nut": 333
+      },
+      "end": "unsupported",
+      "unsupported": "expected a lying M16x50 bolt",
+      "last_phase": "nut.hold",
+      "final_goals": {
+        "goals": [
+          {
+            "goal": {
+              "part": "small_bolt",
+              "seat": "bore_m16",
+              "on": "",
+              "pose": ""
+            },
+            "pose_ok": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "met": false,
+            "distance": 0.15477350013846594,
+            "doneness": 0.0,
+            "quality": 0.0,
+            "quality_limit": null
+          },
+          {
+            "goal": {
+              "part": "nut",
+              "seat": "hex_m30",
+              "on": "",
+              "pose": ""
+            },
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "met": true,
+            "distance": 0.0023502397204800277,
+            "doneness": 1.0,
+            "quality": 0.43806432539073736,
+            "quality_limit": "nut_m30 position"
+          }
+        ],
+        "decoys_clear": true,
+        "order_ok": true,
+        "success_now": false,
+        "doneness": 0.5,
+        "counted": 1,
+        "unmet_progress": [
+          0.0
+        ],
+        "violations": [],
+        "quality": 0.0,
+        "quality_limit": null
+      },
+      "handoff": {
+        "step": 351,
+        "goals": {
+          "small_bolt": false,
+          "nut": true
+        },
+        "command": [
+          -2.9434713050815864,
+          -1.794079606783416,
+          -2.0645816322586494,
+          -0.8537275871610631,
+          1.5707963250395736,
+          -0.09222819275585052
+        ]
+      },
+      "engine_limits": {
+        "tcp_speed": 0,
+        "elbow_speed": 0,
+        "joint_clamp": 0
+      }
+    },
+    {
+      "seed": 10103,
+      "room": "industrial_bay",
+      "order": [
+        "bolt",
+        "nut"
+      ],
+      "steps": 866,
+      "score": 79.70595475769156,
+      "success": true,
+      "quality": 1.0,
+      "hold_steps": [
+        861,
+        862,
+        863,
+        864,
+        865,
+        866
+      ],
+      "first_met": {
+        "small_bolt": 446,
+        "nut": 861
+      },
+      "end": "success",
+      "unsupported": null,
+      "last_phase": "nut.retreat",
+      "final_goals": {
+        "goals": [
+          {
+            "goal": {
+              "part": "small_bolt",
+              "seat": "bore_m16",
+              "on": "",
+              "pose": ""
+            },
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "met": true,
+            "distance": 0.0002058877324321331,
+            "doneness": 1.0,
+            "quality": 1.0,
+            "quality_limit": null
+          },
+          {
+            "goal": {
+              "part": "nut",
+              "seat": "hex_m30",
+              "on": "",
+              "pose": ""
+            },
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "met": true,
+            "distance": 0.00042894266394374674,
+            "doneness": 1.0,
+            "quality": 1.0,
+            "quality_limit": null
+          }
+        ],
+        "decoys_clear": true,
+        "order_ok": true,
+        "success_now": true,
+        "doneness": 1.0,
+        "counted": 2,
+        "unmet_progress": [],
+        "violations": [],
+        "quality": 1.0,
+        "quality_limit": null
+      },
+      "handoff": {
+        "step": 524,
+        "goals": {
+          "small_bolt": true,
+          "nut": false
+        },
+        "command": [
+          -2.23077112127924,
+          -2.887689261945814,
+          -2.792526803190927,
+          2.4262764499112563,
+          0.6673876845875325,
+          0.48159059366409884
+        ]
+      },
+      "engine_limits": {
+        "tcp_speed": 0,
+        "elbow_speed": 0,
+        "joint_clamp": 0
+      },
+      "replay": {
+        "mode": "fast",
+        "steps": 866,
+        "success": true,
+        "done": true,
+        "score": 79.70595475769156,
+        "first_hash_mismatch_step": null,
+        "hashes_match": true,
+        "steps_per_second": 450.497335192657
+      },
+      "trajectory_sha256": "43b6f99a532c19c62f16736926f4f0cae701286ad151f6298f4b90864b8b0d65"
+    },
+    {
+      "seed": 10103,
+      "room": "industrial_bay",
+      "order": [
+        "nut",
+        "bolt"
+      ],
+      "steps": 769,
+      "score": 79.5247221269434,
+      "success": true,
+      "quality": 0.834054123575139,
+      "hold_steps": [
+        764,
+        765,
+        766,
+        767,
+        768,
+        769
+      ],
+      "first_met": {
+        "nut": 315,
+        "small_bolt": 764
+      },
+      "end": "success",
+      "unsupported": null,
+      "last_phase": "bolt.release",
+      "final_goals": {
+        "goals": [
+          {
+            "goal": {
+              "part": "small_bolt",
+              "seat": "bore_m16",
+              "on": "",
+              "pose": ""
+            },
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "met": true,
+            "distance": 0.00020905656765697245,
+            "doneness": 1.0,
+            "quality": 1.0,
+            "quality_limit": null
+          },
+          {
+            "goal": {
+              "part": "nut",
+              "seat": "hex_m30",
+              "on": "",
+              "pose": ""
+            },
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "met": true,
+            "distance": 0.0013108922481772259,
+            "doneness": 1.0,
+            "quality": 0.834054123575139,
+            "quality_limit": "nut_m30 position"
+          }
+        ],
+        "decoys_clear": true,
+        "order_ok": true,
+        "success_now": true,
+        "doneness": 1.0,
+        "counted": 2,
+        "unmet_progress": [],
+        "violations": [],
+        "quality": 0.834054123575139,
+        "quality_limit": "nut_m30 position"
+      },
+      "handoff": {
+        "step": 333,
+        "goals": {
+          "small_bolt": false,
+          "nut": true
+        },
+        "command": [
+          -2.996100307105186,
+          -1.7855989738219529,
+          -2.0756861913584714,
+          -0.8511036600911928,
+          1.5707963251673802,
+          0.10252187530397999
+        ]
+      },
+      "engine_limits": {
+        "tcp_speed": 0,
+        "elbow_speed": 0,
+        "joint_clamp": 0
+      },
+      "replay": {
+        "mode": "fast",
+        "steps": 769,
+        "success": true,
+        "done": true,
+        "score": 79.5247221269434,
+        "first_hash_mismatch_step": null,
+        "hashes_match": true,
+        "steps_per_second": 467.32473107194886
+      },
+      "trajectory_sha256": "635ec44ae51ef4134aae558bc38be2a2311785870727417ce8b9dc9eacea53bc"
+    },
+    {
+      "seed": 10104,
+      "room": "industrial_bay",
+      "order": [
+        "bolt",
+        "nut"
+      ],
+      "steps": 0,
+      "score": null,
+      "success": false,
+      "quality": null,
+      "hold_steps": [],
+      "first_met": {},
+      "end": "unsupported",
+      "unsupported": "expected a lying M16x50 bolt",
+      "last_phase": null,
+      "final_goals": null,
+      "handoff": null,
+      "engine_limits": {}
+    },
+    {
+      "seed": 10104,
+      "room": "industrial_bay",
+      "order": [
+        "nut",
+        "bolt"
+      ],
+      "steps": 0,
+      "score": null,
+      "success": false,
+      "quality": null,
+      "hold_steps": [],
+      "first_met": {},
+      "end": "unsupported",
+      "unsupported": "This teacher needs a nut lying flat on the table",
+      "last_phase": null,
+      "final_goals": null,
+      "handoff": null,
+      "engine_limits": {}
+    },
+    {
+      "seed": 10105,
+      "room": "real_cell",
+      "order": [
+        "bolt",
+        "nut"
+      ],
+      "steps": 515,
+      "score": 7.5,
+      "success": false,
+      "quality": 0.0,
+      "hold_steps": [],
+      "first_met": {
+        "small_bolt": 437
+      },
+      "end": "unsupported",
+      "unsupported": "This teacher needs a nut lying flat on the table",
+      "last_phase": "bolt.hold",
+      "final_goals": {
+        "goals": [
+          {
+            "goal": {
+              "part": "small_bolt",
+              "seat": "bore_m16",
+              "on": "",
+              "pose": ""
+            },
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "met": true,
+            "distance": 0.00014385495999775467,
+            "doneness": 1.0,
+            "quality": 1.0,
+            "quality_limit": null
+          },
+          {
+            "goal": {
+              "part": "nut",
+              "seat": "hex_m30",
+              "on": "",
+              "pose": ""
+            },
+            "pose_ok": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "met": false,
+            "distance": 0.20402817916910282,
+            "doneness": 0.0,
+            "quality": 0.0,
+            "quality_limit": null
+          }
+        ],
+        "decoys_clear": true,
+        "order_ok": true,
+        "success_now": false,
+        "doneness": 0.5,
+        "counted": 1,
+        "unmet_progress": [
+          0.0
+        ],
+        "violations": [],
+        "quality": 0.0,
+        "quality_limit": null
+      },
+      "handoff": {
+        "step": 515,
+        "goals": {
+          "small_bolt": true,
+          "nut": false
+        },
+        "command": [
+          -2.2149353982230493,
+          -2.9158362083988094,
+          -2.792526803190927,
+          2.4757651016411093,
+          0.6396449898495842,
+          0.4668886804838589
+        ]
+      },
+      "engine_limits": {
+        "tcp_speed": 0,
+        "elbow_speed": 0,
+        "joint_clamp": 0
+      }
+    },
+    {
+      "seed": 10105,
+      "room": "real_cell",
+      "order": [
+        "nut",
+        "bolt"
+      ],
+      "steps": 0,
+      "score": null,
+      "success": false,
+      "quality": null,
+      "hold_steps": [],
+      "first_met": {},
+      "end": "unsupported",
+      "unsupported": "This teacher needs a nut lying flat on the table",
+      "last_phase": null,
+      "final_goals": null,
+      "handoff": null,
+      "engine_limits": {}
+    }
+  ]
+}
