@@ -70,6 +70,46 @@ def audit(private, metadata_roots):
         cmd = ["rg", "-w", "-F", "-f", str(pattern)]
         result = subprocess.run(cmd + ["-q", "--text", "-"], input=data, check=False)
         assert result.returncode == 1, "private identifier intersects a published blob"
+        worktree_files = []
+        inventory = subprocess.check_output(
+            ["git", "worktree", "list", "--porcelain"], text=True
+        )
+        roots = [
+            Path(line.removeprefix("worktree "))
+            for line in inventory.splitlines()
+            if line.startswith("worktree ")
+        ]
+        missing = [r for r in roots if not r.is_dir()]
+        for checkout in roots:
+            if checkout in missing:
+                continue
+            dirty = subprocess.check_output(
+                [
+                    "git",
+                    "-C",
+                    str(checkout),
+                    "ls-files",
+                    "-mo",
+                    "--exclude-standard",
+                    "-z",
+                ]
+            )
+            for raw in dirty.split(b"\0"):
+                rel = raw.decode()
+                f = checkout / rel
+                if (
+                    f.is_file()
+                    and f.suffix in suffixes
+                    and not rel.startswith("evaluation/hidden_proxy_v2/")
+                ):
+                    worktree_files.append(str(f))
+        for i in range(0, len(worktree_files), 100):
+            result = subprocess.run(
+                cmd + ["-q", "--", *worktree_files[i : i + 100]], check=False
+            )
+            assert result.returncode == 1, (
+                "unpublished worktree identifier matched or read failed"
+            )
         local_count = 0
         for root in metadata_roots:
             files = subprocess.run(
@@ -103,6 +143,9 @@ def audit(private, metadata_roots):
         "linux_diagnostic_resets": len(linux),
         "reachable_text_blobs": len(blobs),
         "text_blob_set_sha256": sha256("\n".join(sorted(blobs)).encode()).hexdigest(),
+        "worktrees_audited": len(roots) - len(missing),
+        "registered_checkouts_missing_from_disk": len(missing),
+        "unpublished_text_files": len(worktree_files),
         "local_metadata_files": local_count,
         "local_roots": [str(p.name) for p in metadata_roots],
         "curriculum_rows": {k: len(v) for k, v in curriculum.items()},

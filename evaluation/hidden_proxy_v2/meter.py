@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 from modal.client import _Client
+from modal.exception import ResourceExhaustedError
 from modal_proto import api_pb2
 
 
@@ -40,7 +41,17 @@ async def measure(root, rates):
             "estimated_usd": (cpu * rates[0] + gib * rates[1]) / 3600,
         }
 
-    detail = await asyncio.gather(*(one(row) for row in rows))
+    detail = []
+    for row in rows:
+        for delay in (1, 3, 8, 15, 30):
+            try:
+                detail.append(await one(row))
+                break
+            except ResourceExhaustedError:
+                await asyncio.sleep(delay)
+        else:
+            raise RuntimeError("Modal did not return a resource meter")
+        await asyncio.sleep(0.35)
     return {
         "source": "Modal SandboxGetResourceUsage and modal billing rates",
         "hourly_usd_cpu_gib": rates,
