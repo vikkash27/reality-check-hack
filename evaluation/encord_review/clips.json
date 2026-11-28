@@ -1,0 +1,296 @@
+{
+  "version": 1,
+  "clips": [
+    {
+      "clip_id": "fixture-full-v3-dev-003",
+      "seed": 3,
+      "split": "fixture_development",
+      "training_eligible": false,
+      "companion": "fixture-full-v3-dev-002",
+      "video": "fixture-full-v3-dev-003.mp4",
+      "video_sha256": "a957d032b99c9d2439c7529e8917dfd4ac5fce30971c689c0c47919b81d9db2e",
+      "frame_map": "fixture-full-v3-dev-003.csv",
+      "frame_map_sha256": "bddad4aa17c970e4614c563c3cdfea842e6b7107f8ae610668500d0fabd934da",
+      "stream": {
+        "nb_frames": 1200,
+        "width": 1920,
+        "height": 386,
+        "codec_name": "h264",
+        "r_frame_rate": "20/1"
+      },
+      "policy_calls": 172,
+      "instruction": "Put the smaller bolt in the hole that matches its size and the nut in the hex pocket that matches its size.",
+      "score": 0.0,
+      "success": false,
+      "scorer_terminal": {
+        "goals": {
+          "small_bolt": {
+            "met": false,
+            "pose_ok": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.26013,
+            "quality": 0.0
+          },
+          "nut": {
+            "met": true,
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.00226,
+            "quality": 0.4707
+          }
+        },
+        "violations": [
+          "decoy large_bolt in bore_m16"
+        ]
+      },
+      "archived_benchmark": "full-v3-requested.json",
+      "archived_sha256": "46b4f8af7cc1f56fe42b56f8cd669b443de4ffb22aa6f075b215a0778f87fba0",
+      "action_sha256": "0db061ad568bd42ac40d732f77c482b367cd74d879585c1029c0130d4d110bd6",
+      "initial_state_hash": "ff093aea154f26627a123194edad1792ac9800fdc9c7248b74e524625b4ff441",
+      "source_match": {
+        "initial_state_hash": true,
+        "action_sha256": true,
+        "instruction": true,
+        "final": true,
+        "steps": true,
+        "score": true,
+        "success": true
+      },
+      "review_status": "pending_human_review",
+      "suggested_windows": [
+        {
+          "start_frame": 90,
+          "end_frame": 150,
+          "question": "identity_at_first_lift"
+        },
+        {
+          "start_frame": 294,
+          "end_frame": 504,
+          "question": "identity_after_regrasp"
+        },
+        {
+          "start_frame": 636,
+          "end_frame": 726,
+          "question": "identity_at_bore"
+        }
+      ]
+    },
+    {
+      "clip_id": "fixture-full-v3-dev-002",
+      "seed": 2,
+      "split": "fixture_development",
+      "training_eligible": false,
+      "companion": "fixture-full-v3-dev-003",
+      "video": "fixture-full-v3-dev-002.mp4",
+      "video_sha256": "489626c185e2a2316ef82468ef2c6b2d025bc0d69942067f857b6ebce1cb1834",
+      "frame_map": "fixture-full-v3-dev-002.csv",
+      "frame_map_sha256": "9fa0454e808b2d1c98343ea5c781f31e2e97f14c57b954c06ab4c51b6641b6c0",
+      "stream": {
+        "nb_frames": 789,
+        "width": 1920,
+        "height": 386,
+        "codec_name": "h264",
+        "r_frame_rate": "20/1"
+      },
+      "policy_calls": 116,
+      "instruction": "Seat the smaller bolt in its matching hole and the nut in its matching hex pocket.",
+      "score": 76.49952012974823,
+      "success": true,
+      "scorer_terminal": {
+        "goals": {
+          "small_bolt": {
+            "met": true,
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.00032,
+            "quality": 1.0
+          },
+          "nut": {
+            "met": true,
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.00196,
+            "quality": 0.5885
+          }
+        },
+        "violations": []
+      },
+      "archived_benchmark": "full-v3-requested.json",
+      "archived_sha256": "46b4f8af7cc1f56fe42b56f8cd669b443de4ffb22aa6f075b215a0778f87fba0",
+      "action_sha256": "dc9e75d907483a9ee27bcfc2ba794ebcd590c9f00e5c57ef0a5a2b8a583959a5",
+      "initial_state_hash": "e3a0cec7a73d405b51df245a605facc30105c054894b8865408134831462b052",
+      "source_match": {
+        "initial_state_hash": true,
+        "action_sha256": true,
+        "instruction": true,
+        "final": true,
+        "steps": true,
+        "score": true,
+        "success": true
+      },
+      "review_status": "pending_human_review",
+      "suggested_windows": [
+        {
+          "start_frame": 0,
+          "end_frame": 168,
+          "question": "identity_at_first_lift"
+        },
+        {
+          "start_frame": 300,
+          "end_frame": 390,
+          "question": "identity_at_bore"
+        }
+      ]
+    },
+    {
+      "clip_id": "fixture-full-v3-fresh-071",
+      "seed": 71,
+      "split": "fixture_fresh_evaluation",
+      "training_eligible": false,
+      "companion": "fixture-full-v3-fresh-069",
+      "video": "fixture-full-v3-fresh-071.mp4",
+      "video_sha256": "1b305f0c9579bb43e627c2d9a24fe1ed52caf6f081a90cd249f7b690e3fb15a1",
+      "frame_map": "fixture-full-v3-fresh-071.csv",
+      "frame_map_sha256": "eb23e1611bbdce714b7a5420911cc60d1654c6e06269fe2861f14cdfb677403f",
+      "stream": {
+        "nb_frames": 1200,
+        "width": 1920,
+        "height": 386,
+        "codec_name": "h264",
+        "r_frame_rate": "20/1"
+      },
+      "policy_calls": 169,
+      "instruction": "Place the nut in the hex pocket that matches its size and the smaller bolt in the hole that matches its size.",
+      "score": 9.570426981370401,
+      "success": false,
+      "scorer_terminal": {
+        "goals": {
+          "small_bolt": {
+            "met": true,
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.00072,
+            "quality": 0.7387
+          },
+          "nut": {
+            "met": false,
+            "pose_ok": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.00673,
+            "quality": 0.0
+          }
+        },
+        "violations": []
+      },
+      "archived_benchmark": "full-v3-fresh.json",
+      "archived_sha256": "7e8cc601eecf66847f14da43fadb8637a0244e4c681ed6ab7e2593ba0ad68f79",
+      "action_sha256": "f4a5bf67ef2cab380fb6a0460814e6f98bd39b37946d9bc252378b806d7a81c3",
+      "initial_state_hash": "e8eea65128354263a881e915f69c68b5baa910068150e9654d75e9e113194769",
+      "source_match": {
+        "initial_state_hash": true,
+        "action_sha256": true,
+        "instruction": true,
+        "final": true,
+        "steps": true,
+        "score": true,
+        "success": true
+      },
+      "review_status": "pending_human_review",
+      "suggested_windows": [
+        {
+          "start_frame": 200,
+          "end_frame": 256,
+          "question": "nut_placement_reference"
+        },
+        {
+          "start_frame": 416,
+          "end_frame": 560,
+          "question": "seated_nut_moves_during_bolt_lay_flat"
+        }
+      ]
+    },
+    {
+      "clip_id": "fixture-full-v3-fresh-069",
+      "seed": 69,
+      "split": "fixture_fresh_evaluation",
+      "training_eligible": false,
+      "companion": "fixture-full-v3-fresh-071",
+      "video": "fixture-full-v3-fresh-069.mp4",
+      "video_sha256": "f52b8c30b3f140d80ea4ca7953400079e643b402a811db01848c073688c98c75",
+      "frame_map": "fixture-full-v3-fresh-069.csv",
+      "frame_map_sha256": "b2095c947aefc90e80ad01ce6c7a073fb276f22bfa6b1c130f96caee4d646cfb",
+      "stream": {
+        "nb_frames": 825,
+        "width": 1920,
+        "height": 386,
+        "codec_name": "h264",
+        "r_frame_rate": "20/1"
+      },
+      "policy_calls": 119,
+      "instruction": "Place the nut in the hex pocket that matches its size and the smaller bolt in the hole that matches its size.",
+      "score": 75.37984776839943,
+      "success": true,
+      "scorer_terminal": {
+        "goals": {
+          "small_bolt": {
+            "met": true,
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.00078,
+            "quality": 0.6798
+          },
+          "nut": {
+            "met": true,
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.00214,
+            "quality": 0.517
+          }
+        },
+        "violations": []
+      },
+      "archived_benchmark": "full-v3-fresh.json",
+      "archived_sha256": "7e8cc601eecf66847f14da43fadb8637a0244e4c681ed6ab7e2593ba0ad68f79",
+      "action_sha256": "ccc421094845ce03fb5f365731ad233cd86731e6a982c11b82266af053c05f0a",
+      "initial_state_hash": "b33fda678c5ecedfab04784749a18b3fbd9d0edc4e0c2156101a4328e980121f",
+      "source_match": {
+        "initial_state_hash": true,
+        "action_sha256": true,
+        "instruction": true,
+        "final": true,
+        "steps": true,
+        "score": true,
+        "success": true
+      },
+      "review_status": "pending_human_review",
+      "suggested_windows": [
+        {
+          "start_frame": 360,
+          "end_frame": 448,
+          "question": "nut_placement_reference"
+        },
+        {
+          "start_frame": 456,
+          "end_frame": 678,
+          "question": "seated_nut_during_bolt_pick_and_orient"
+        }
+      ]
+    }
+  ]
+}

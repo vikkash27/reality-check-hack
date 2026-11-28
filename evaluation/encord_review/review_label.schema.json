@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Reviewed fixture event linked to a source observation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["clip_id","split","training_eligible","start_frame","end_frame","first_visible_source_step","camera_roles","event","assessment","reviewer","note","project_id","label_export_revision"],
+  "properties": {
+    "clip_id": {"enum":["fixture-full-v3-dev-002","fixture-full-v3-dev-003","fixture-full-v3-fresh-069","fixture-full-v3-fresh-071"]},
+    "split": {"enum":["fixture_development","fixture_fresh_evaluation"]},
+    "training_eligible": {"const":false},
+    "start_frame": {"type":"integer","minimum":0},
+    "end_frame": {"type":"integer","minimum":0},
+    "first_visible_source_step": {"type":["integer","null"],"minimum":0},
+    "camera_roles":{"type":"array","uniqueItems":true,"items":{"enum":["wrist","left","right"]}},
+    "event":{"enum":["correct_first_grasp","wrong_object_regrasp","wrong_bolt_enters_bore","nut_seated","seated_nut_disturbed","goal_preserved","other","indeterminate"]},
+    "assessment":{"enum":["visible","contradicted","occluded_or_uncertain"]},
+    "reviewer":{"type":"string","minLength":1},
+    "note":{"type":"string","minLength":1},
+    "project_id":{"type":["string","null"]},
+    "label_export_revision":{"type":["string","null"]}
+  }
+}

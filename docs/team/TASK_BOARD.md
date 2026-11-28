@@ -62,7 +62,7 @@ The evaluation comparator is available via `python3 -m evaluation.compare --help
 
 ### Encord review handoff
 
-Teammate 4 owns the failure labels and review queue. When labelled rollout clips are ready, use Encord's Mervin CLI to operate the review workflow. Teammate 3 carries reviewed labels back to the source episode and split. Keep the project identifier, clip IDs and label export revision with the review evidence.
+Teammate 4 owns the failure labels and review queue. The local [review packet](../../evaluation/encord_review/README.md) contains exact simulator steps, synchronized clips and label fields. Encord documents Merlin via MCP. Confirm the sponsor workspace and available connector before importing the clips. Teammate 3 carries reviewed labels back to the source episode and split. Keep the project identifier, clip IDs and label export revision with the review evidence.
 
 ## Additional core experiments after the first pipeline works
 

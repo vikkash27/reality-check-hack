@@ -149,5 +149,5 @@ PYTHONPATH="$pack:$pack/runner:$pack/checks/rc_checks" RC_TEST_OFFICIAL_WRITER=1
 ```
 
 When a candidate and synchronized rollout evidence are ready for review, use
-Encord's Mervin CLI to inspect the first material divergence from its paired
+Encord's review workspace to inspect the first material divergence from its paired
 baseline. Retain the task, seed, journal step and candidate revision with the finding.

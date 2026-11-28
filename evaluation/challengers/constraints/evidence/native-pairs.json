@@ -1,0 +1,1997 @@
+{
+  "horizon": 360,
+  "transfer_world_revision": "15104cb0ec82910c26eb61e9952ca5dcf8f18998",
+  "runtime": {
+    "engine_dir": "/Users/vikkash/.t3/projects/reality-check-hack/.local/contestant-pack/engine",
+    "bundle_published_from": "f864e36a1fd1d948222db176a43043a7e3b8db03",
+    "engine_image_id": "sha256:1d180a3cf031c755bc3b64f88d189ae85237a1baee856ac895958ffbbb96ae45",
+    "engine_uv_lock_sha256": "127c8fa9b70ff84d1aff4c0008c981c83edce80c09a38ee6774e608cbea01e2a",
+    "mujoco": "4.0.1",
+    "numpy": "2.4.6",
+    "python": "3.11.15",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "mujoco_gl": "cgl"
+  },
+  "opencv": "4.13.0",
+  "elapsed_seconds": 13.067874291999033,
+  "source_sha256": {
+    "data_pipeline/sim/engine.py": "d10f9d95da917ef172178aef971f55bafc07cadc913f98398f49f79e43a28f40",
+    "data_pipeline/transfer_world/__init__.py": "956dc98c51c89c30a20c59d78265527a6176cb71dc2b80477116be8b30261ba7",
+    "data_pipeline/transfer_world/audit.py": "9a5a01c3c2dffd57a1af821d770e92f61f4f9cf868895fbd448d503b16788ea7",
+    "data_pipeline/transfer_world/catalog.py": "84343357fac3b83a6d476d5d3c67e2805c12c7dd5ad595f0326b8864f381dba9",
+    "data_pipeline/transfer_world/geometry.py": "7c7eacc403394cf0e1f5e00c0a90866b41b06bb99dcaa18def94dc189f10fb82",
+    "data_pipeline/transfer_world/world.py": "ccaa6344b5d62240efc7fe5d40ec72a45ea37857a5d50f7fe351a0b0c20cd313",
+    "evaluation/challengers/constraints/__init__.py": "2a064c096434d3c397f0d104f4a020542cbcf8dc33d9da5a3b0aeab3b49e61b7",
+    "evaluation/challengers/constraints/benchmark.py": "f404b90261e33feba73fd71184791fefcce0b23c50cf752d531e07c1d058d48b",
+    "evaluation/challengers/constraints/controller.py": "29d98109230a13afc4ccecdb88162c624bf627604f60f334cee7ce664e77b3d2",
+    "evaluation/challengers/constraints/scenes.py": "7cc4a87abb3b7049f560fe227a646264d6d3f6adf81fb5540136acdf877b68f9",
+    "evaluation/challengers/constraints/vision.py": "da0502168e27c95c36206bbad1cb2821ad56d34e7eb46930cad17a477015195e",
+    "evaluation/challengers/vision_ik/kinematics.py": "50556d2e72ec56760f7d5f016e6f9d17c334085c04c4a39fd534b6284d94ded5"
+  },
+  "rows": [
+    {
+      "case": {
+        "case_id": "bin_drop-60000",
+        "split": "development",
+        "family": "bin_drop",
+        "source": "team",
+        "seed": 60000,
+        "feasible": true,
+        "shape": "block"
+      },
+      "cohort": "development_iteration",
+      "mode": "noop",
+      "observation_sha256": "165fe28449c6ef8150ed1815396c8bb9bb0b9725567f1b375618dedc89afe89a",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 9.018920898995475e-08,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "source_xyz_m": [
+        0.5631067354761508,
+        -0.18137644012188883,
+        0.021891066648465067
+      ],
+      "final_xyz_m": [
+        0.5631067355212386,
+        -0.18137644049720628,
+        0.021892244579783848
+      ],
+      "goal_xyz_m": [
+        0.5866358673339301,
+        0.07374852162122353,
+        0.027
+      ],
+      "max_lift_m": 1.1779326359526165e-06,
+      "max_lift_with_pad_contact_m": 0.0,
+      "pad_contact_samples": 0,
+      "max_xy_displacement_m": 3.780160263444228e-10,
+      "final": [
+        {
+          "object": "item0",
+          "support": "target",
+          "xy_error_m": 0.2562076625313717,
+          "z_error_m": 0.005107755420216152,
+          "xy_tolerance_m": 0.024,
+          "support_contact": false,
+          "released": true,
+          "angular_speed": 1.350103780487101e-08,
+          "speed_mps": 6.645183955001845e-16,
+          "upright_cos": 1.000000000000001,
+          "upright_required": false
+        }
+      ],
+      "phases": [],
+      "inference_seconds": 0,
+      "inference_calls": 0
+    },
+    {
+      "case": {
+        "case_id": "bin_drop-60000",
+        "split": "development",
+        "family": "bin_drop",
+        "source": "team",
+        "seed": 60000,
+        "feasible": true,
+        "shape": "block"
+      },
+      "cohort": "development_iteration",
+      "mode": "constraints",
+      "observation_sha256": "165fe28449c6ef8150ed1815396c8bb9bb0b9725567f1b375618dedc89afe89a",
+      "score": {
+        "success": true,
+        "placed": 1,
+        "total": 1,
+        "progress": 0.9859699321080142,
+        "steps": 232,
+        "done": true,
+        "hold_steps": 6,
+        "decoys_clear": true
+      },
+      "source_xyz_m": [
+        0.5631067354761508,
+        -0.18137644012188883,
+        0.021891066648465067
+      ],
+      "final_xyz_m": [
+        0.5835233603261352,
+        0.07554491035386768,
+        0.026892051102425898
+      ],
+      "goal_xyz_m": [
+        0.5866358673339301,
+        0.07374852162122353,
+        0.027
+      ],
+      "max_lift_m": 0.11877366217036708,
+      "max_lift_with_pad_contact_m": 0.11877366217036708,
+      "pad_contact_samples": 132,
+      "max_xy_displacement_m": 0.25859995252052537,
+      "final": [
+        {
+          "object": "item0",
+          "support": "target",
+          "xy_error_m": 0.0035937045443864292,
+          "z_error_m": 0.00010794889757410192,
+          "xy_tolerance_m": 0.024,
+          "support_contact": true,
+          "released": true,
+          "angular_speed": 3.28506333868766e-05,
+          "speed_mps": 6.633602790239744e-06,
+          "upright_cos": 0.9999999999995394,
+          "upright_required": false
+        }
+      ],
+      "phases": [
+        [
+          0,
+          "above_source"
+        ],
+        [
+          48,
+          "engage"
+        ],
+        [
+          76,
+          "close"
+        ],
+        [
+          104,
+          "raise"
+        ],
+        [
+          132,
+          "carry"
+        ],
+        [
+          168,
+          "lower"
+        ],
+        [
+          192,
+          "align"
+        ],
+        [
+          220,
+          "open"
+        ]
+      ],
+      "inference_seconds": 0.031771583133377135,
+      "inference_calls": 58
+    },
+    {
+      "case": {
+        "case_id": "bin_drop-60001",
+        "split": "development",
+        "family": "bin_drop",
+        "source": "team",
+        "seed": 60001,
+        "feasible": true,
+        "shape": "brick"
+      },
+      "cohort": "development_iteration",
+      "mode": "noop",
+      "observation_sha256": "d46fe967b5a6cb9910d0a91e3a14b838b1fdf238a838e067de9b9509f238df7a",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 0.0,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "source_xyz_m": [
+        0.5544113238855951,
+        -0.14722048712254532,
+        0.01789250889768263
+      ],
+      "final_xyz_m": [
+        0.5544113239297404,
+        -0.14722048739734536,
+        0.017892244579783844
+      ],
+      "goal_xyz_m": [
+        0.5562181718179893,
+        0.07712470123412146,
+        0.023
+      ],
+      "max_lift_m": 0.0,
+      "max_lift_with_pad_contact_m": 0.0,
+      "pad_contact_samples": 0,
+      "max_xy_displacement_m": 2.783255601667521e-10,
+      "final": [
+        {
+          "object": "item0",
+          "support": "target",
+          "xy_error_m": 0.22435246457612115,
+          "z_error_m": 0.0051077554202161556,
+          "xy_tolerance_m": 0.024,
+          "support_contact": false,
+          "released": true,
+          "angular_speed": 7.568045653354184e-10,
+          "speed_mps": 1.6932878189705375e-16,
+          "upright_cos": 1.0000000000000007,
+          "upright_required": false
+        }
+      ],
+      "phases": [],
+      "inference_seconds": 0,
+      "inference_calls": 0
+    },
+    {
+      "case": {
+        "case_id": "bin_drop-60001",
+        "split": "development",
+        "family": "bin_drop",
+        "source": "team",
+        "seed": 60001,
+        "feasible": true,
+        "shape": "brick"
+      },
+      "cohort": "development_iteration",
+      "mode": "constraints",
+      "observation_sha256": "d46fe967b5a6cb9910d0a91e3a14b838b1fdf238a838e067de9b9509f238df7a",
+      "score": {
+        "success": true,
+        "placed": 1,
+        "total": 1,
+        "progress": 0.9787819482736673,
+        "steps": 232,
+        "done": true,
+        "hold_steps": 6,
+        "decoys_clear": true
+      },
+      "source_xyz_m": [
+        0.5544113238855951,
+        -0.14722048712254532,
+        0.01789250889768263
+      ],
+      "final_xyz_m": [
+        0.5514698898585803,
+        0.07746317298044358,
+        0.022891986283103977
+      ],
+      "goal_xyz_m": [
+        0.5562181718179893,
+        0.07712470123412146,
+        0.023
+      ],
+      "max_lift_m": 0.1213193221068615,
+      "max_lift_with_pad_contact_m": 0.1213193221068615,
+      "pad_contact_samples": 132,
+      "max_xy_displacement_m": 0.22470291309062002,
+      "final": [
+        {
+          "object": "item0",
+          "support": "target",
+          "xy_error_m": 0.004760330313025293,
+          "z_error_m": 0.00010801371689602227,
+          "xy_tolerance_m": 0.024,
+          "support_contact": true,
+          "released": true,
+          "angular_speed": 3.600573951577688e-05,
+          "speed_mps": 8.82741166557335e-06,
+          "upright_cos": 0.9999999999994352,
+          "upright_required": false
+        }
+      ],
+      "phases": [
+        [
+          0,
+          "above_source"
+        ],
+        [
+          52,
+          "engage"
+        ],
+        [
+          80,
+          "close"
+        ],
+        [
+          108,
+          "raise"
+        ],
+        [
+          136,
+          "carry"
+        ],
+        [
+          168,
+          "lower"
+        ],
+        [
+          192,
+          "align"
+        ],
+        [
+          220,
+          "open"
+        ]
+      ],
+      "inference_seconds": 0.029565914999693632,
+      "inference_calls": 58
+    },
+    {
+      "case": {
+        "case_id": "bin_drop-60002",
+        "split": "development",
+        "family": "bin_drop",
+        "source": "team",
+        "seed": 60002,
+        "feasible": true,
+        "shape": "puck"
+      },
+      "cohort": "development_iteration",
+      "mode": "noop",
+      "observation_sha256": "d0f8a15c1abd94023a7800e137e8d83df8b00ba8096f9385a48ad0d70ab7b4cd",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 2.2320851826851396e-06,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "source_xyz_m": [
+        0.5314257824314911,
+        -0.15859058367884896,
+        0.012889162531839875
+      ],
+      "final_xyz_m": [
+        0.5314245034998446,
+        -0.15859003578361305,
+        0.012890292421471713
+      ],
+      "goal_xyz_m": [
+        0.53741316400155,
+        0.08312408084825676,
+        0.018
+      ],
+      "max_lift_m": 2.492356208616195e-06,
+      "max_lift_with_pad_contact_m": 0.0,
+      "pad_contact_samples": 0,
+      "max_xy_displacement_m": 6.766619182967873e-06,
+      "final": [
+        {
+          "object": "item0",
+          "support": "target",
+          "xy_error_m": 0.24178829217670952,
+          "z_error_m": 0.005109707578528286,
+          "xy_tolerance_m": 0.024,
+          "support_contact": false,
+          "released": true,
+          "angular_speed": 0.016035126698259513,
+          "speed_mps": 0.0002153849629242542,
+          "upright_cos": 0.9999998210453553,
+          "upright_required": false
+        }
+      ],
+      "phases": [],
+      "inference_seconds": 0,
+      "inference_calls": 0
+    },
+    {
+      "case": {
+        "case_id": "bin_drop-60002",
+        "split": "development",
+        "family": "bin_drop",
+        "source": "team",
+        "seed": 60002,
+        "feasible": true,
+        "shape": "puck"
+      },
+      "cohort": "development_iteration",
+      "mode": "constraints",
+      "observation_sha256": "d0f8a15c1abd94023a7800e137e8d83df8b00ba8096f9385a48ad0d70ab7b4cd",
+      "score": {
+        "success": true,
+        "placed": 1,
+        "total": 1,
+        "progress": 0.9605618476615687,
+        "steps": 232,
+        "done": true,
+        "hold_steps": 6,
+        "decoys_clear": true
+      },
+      "source_xyz_m": [
+        0.5314257824314911,
+        -0.15859058367884896,
+        0.012889162531839875
+      ],
+      "final_xyz_m": [
+        0.5469490216566831,
+        0.08296383015674337,
+        0.017890392982991252
+      ],
+      "goal_xyz_m": [
+        0.53741316400155,
+        0.08312408084825676,
+        0.018
+      ],
+      "max_lift_m": 0.11769878985159145,
+      "max_lift_with_pad_contact_m": 0.11769878985159145,
+      "pad_contact_samples": 124,
+      "max_xy_displacement_m": 0.2458284201644958,
+      "final": [
+        {
+          "object": "item0",
+          "support": "target",
+          "xy_error_m": 0.009537204071586754,
+          "z_error_m": 0.00010960701700874625,
+          "xy_tolerance_m": 0.024,
+          "support_contact": true,
+          "released": true,
+          "angular_speed": 0.007854916725821,
+          "speed_mps": 0.0001034137443088159,
+          "upright_cos": 0.9999998540600743,
+          "upright_required": false
+        }
+      ],
+      "phases": [
+        [
+          0,
+          "above_source"
+        ],
+        [
+          48,
+          "engage"
+        ],
+        [
+          76,
+          "close"
+        ],
+        [
+          104,
+          "raise"
+        ],
+        [
+          132,
+          "carry"
+        ],
+        [
+          168,
+          "lower"
+        ],
+        [
+          192,
+          "align"
+        ],
+        [
+          220,
+          "open"
+        ]
+      ],
+      "inference_seconds": 0.02929608285194263,
+      "inference_calls": 58
+    },
+    {
+      "case": {
+        "case_id": "bin_drop-60003",
+        "split": "development",
+        "family": "bin_drop",
+        "source": "team",
+        "seed": 60003,
+        "feasible": true,
+        "shape": "block"
+      },
+      "cohort": "post_freeze",
+      "mode": "noop",
+      "observation_sha256": "c9e2c07e572f4c639bc974bfed766e7adef4a47ad2268a934eb48518596a29d5",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 9.172177195537756e-08,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "source_xyz_m": [
+        0.511506333579679,
+        -0.1378902271409496,
+        0.021891066648465136
+      ],
+      "final_xyz_m": [
+        0.5115063338406793,
+        -0.13789022690617508,
+        0.02189224457978385
+      ],
+      "goal_xyz_m": [
+        0.5817897235624836,
+        0.11004600320495841,
+        0.027
+      ],
+      "max_lift_m": 1.177932635862411e-06,
+      "max_lift_with_pad_contact_m": 0.0,
+      "pad_contact_samples": 0,
+      "max_xy_displacement_m": 3.510564999808384e-10,
+      "final": [
+        {
+          "object": "item0",
+          "support": "target",
+          "xy_error_m": 0.2577055084248452,
+          "z_error_m": 0.005107755420216149,
+          "xy_tolerance_m": 0.024,
+          "support_contact": false,
+          "released": true,
+          "angular_speed": 5.1875554219611944e-08,
+          "speed_mps": 1.4200452333355596e-15,
+          "upright_cos": 1.0000000000000004,
+          "upright_required": false
+        }
+      ],
+      "phases": [],
+      "inference_seconds": 0,
+      "inference_calls": 0
+    },
+    {
+      "case": {
+        "case_id": "bin_drop-60003",
+        "split": "development",
+        "family": "bin_drop",
+        "source": "team",
+        "seed": 60003,
+        "feasible": true,
+        "shape": "block"
+      },
+      "cohort": "post_freeze",
+      "mode": "constraints",
+      "observation_sha256": "c9e2c07e572f4c639bc974bfed766e7adef4a47ad2268a934eb48518596a29d5",
+      "score": {
+        "success": true,
+        "placed": 1,
+        "total": 1,
+        "progress": 0.9218018494039477,
+        "steps": 233,
+        "done": true,
+        "hold_steps": 6,
+        "decoys_clear": true
+      },
+      "source_xyz_m": [
+        0.511506333579679,
+        -0.1378902271409496,
+        0.021891066648465136
+      ],
+      "final_xyz_m": [
+        0.601757780167761,
+        0.10730162798519764,
+        0.026892169240647645
+      ],
+      "goal_xyz_m": [
+        0.5817897235624836,
+        0.11004600320495841,
+        0.027
+      ],
+      "max_lift_m": 0.12321843533746507,
+      "max_lift_with_pad_contact_m": 0.12321843533746507,
+      "pad_contact_samples": 135,
+      "max_xy_displacement_m": 0.2621378612521086,
+      "final": [
+        {
+          "object": "item0",
+          "support": "target",
+          "xy_error_m": 0.020155765426755727,
+          "z_error_m": 0.00010783075935235503,
+          "xy_tolerance_m": 0.024,
+          "support_contact": true,
+          "released": true,
+          "angular_speed": 7.521093577397902e-06,
+          "speed_mps": 2.5729463135120294e-06,
+          "upright_cos": 0.9999999999999748,
+          "upright_required": false
+        }
+      ],
+      "phases": [
+        [
+          0,
+          "above_source"
+        ],
+        [
+          48,
+          "engage"
+        ],
+        [
+          76,
+          "close"
+        ],
+        [
+          104,
+          "raise"
+        ],
+        [
+          132,
+          "carry"
+        ],
+        [
+          168,
+          "lower"
+        ],
+        [
+          192,
+          "align"
+        ],
+        [
+          220,
+          "open"
+        ]
+      ],
+      "inference_seconds": 0.03014679902116768,
+      "inference_calls": 59
+    },
+    {
+      "case": {
+        "case_id": "platform_place-60100",
+        "split": "development",
+        "family": "platform_place",
+        "source": "team",
+        "seed": 60100,
+        "feasible": true,
+        "shape": "block"
+      },
+      "cohort": "development_iteration",
+      "mode": "noop",
+      "observation_sha256": "c9bc0e74b24aad0ddebb73dad06a3d8dae6eeef4da7e0fb442f91318c561ca9f",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 8.163590898835338e-07,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "source_xyz_m": [
+        0.526263555049605,
+        -0.15821713805340756,
+        0.02189106664863328
+      ],
+      "final_xyz_m": [
+        0.5262635562776822,
+        -0.15821713731925188,
+        0.021892244579783834
+      ],
+      "goal_xyz_m": [
+        0.5404272969497658,
+        0.09565902272923535,
+        0.068
+      ],
+      "max_lift_m": 1.1779320319531272e-06,
+      "max_lift_with_pad_contact_m": 0.0,
+      "pad_contact_samples": 0,
+      "max_xy_displacement_m": 1.87348255461217e-09,
+      "final": [
+        {
+          "object": "item0",
+          "support": "target",
+          "xy_error_m": 0.2542709503478349,
+          "z_error_m": 0.04610775542021617,
+          "xy_tolerance_m": 0.024,
+          "support_contact": false,
+          "released": true,
+          "angular_speed": 3.552363288811275e-08,
+          "speed_mps": 2.8114314555113457e-15,
+          "upright_cos": 0.9999999999999997,
+          "upright_required": false
+        }
+      ],
+      "phases": [],
+      "inference_seconds": 0,
+      "inference_calls": 0
+    },
+    {
+      "case": {
+        "case_id": "platform_place-60100",
+        "split": "development",
+        "family": "platform_place",
+        "source": "team",
+        "seed": 60100,
+        "feasible": true,
+        "shape": "block"
+      },
+      "cohort": "development_iteration",
+      "mode": "constraints",
+      "observation_sha256": "c9bc0e74b24aad0ddebb73dad06a3d8dae6eeef4da7e0fb442f91318c561ca9f",
+      "score": {
+        "success": true,
+        "placed": 1,
+        "total": 1,
+        "progress": 0.9832156098255931,
+        "steps": 232,
+        "done": true,
+        "hold_steps": 6,
+        "decoys_clear": true
+      },
+      "source_xyz_m": [
+        0.526263555049605,
+        -0.15821713805340756,
+        0.02189106664863328
+      ],
+      "final_xyz_m": [
+        0.5430244538720423,
+        0.09913120171509844,
+        0.06789203381718499
+      ],
+      "goal_xyz_m": [
+        0.5404272969497658,
+        0.09565902272923535,
+        0.068
+      ],
+      "max_lift_m": 0.159010101453887,
+      "max_lift_with_pad_contact_m": 0.159010101453887,
+      "pad_contact_samples": 128,
+      "max_xy_displacement_m": 0.2604729441902769,
+      "final": [
+        {
+          "object": "item0",
+          "support": "target",
+          "xy_error_m": 0.004336040934861939,
+          "z_error_m": 0.00010796618281501413,
+          "xy_tolerance_m": 0.024,
+          "support_contact": true,
+          "released": true,
+          "angular_speed": 3.9265318136913065e-05,
+          "speed_mps": 7.23501628692936e-06,
+          "upright_cos": 0.9999999999993411,
+          "upright_required": false
+        }
+      ],
+      "phases": [
+        [
+          0,
+          "above_source"
+        ],
+        [
+          40,
+          "engage"
+        ],
+        [
+          72,
+          "close"
+        ],
+        [
+          100,
+          "raise"
+        ],
+        [
+          132,
+          "carry"
+        ],
+        [
+          168,
+          "lower"
+        ],
+        [
+          192,
+          "align"
+        ],
+        [
+          220,
+          "open"
+        ]
+      ],
+      "inference_seconds": 0.028256003046408296,
+      "inference_calls": 58
+    },
+    {
+      "case": {
+        "case_id": "platform_place-60101",
+        "split": "development",
+        "family": "platform_place",
+        "source": "team",
+        "seed": 60101,
+        "feasible": true,
+        "shape": "brick"
+      },
+      "cohort": "development_iteration",
+      "mode": "noop",
+      "observation_sha256": "e8bf672eb7a5f42efaf12bb0643ab1cf553a607745ca8a75e8b795faa3a014c7",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 8.181282724617489e-07,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "source_xyz_m": [
+        0.5890812345482778,
+        -0.16959191830271442,
+        0.0178910666484651
+      ],
+      "final_xyz_m": [
+        0.5890812342928534,
+        -0.1695919185233059,
+        0.01789224457978383
+      ],
+      "goal_xyz_m": [
+        0.5396652197649497,
+        0.07893717822465302,
+        0.064
+      ],
+      "max_lift_m": 1.177932635924861e-06,
+      "max_lift_with_pad_contact_m": 0.0,
+      "pad_contact_samples": 0,
+      "max_xy_displacement_m": 3.3749402249212335e-10,
+      "final": [
+        {
+          "object": "item0",
+          "support": "target",
+          "xy_error_m": 0.2533942667508054,
+          "z_error_m": 0.04610775542021617,
+          "xy_tolerance_m": 0.024,
+          "support_contact": false,
+          "released": true,
+          "angular_speed": 1.3423302391802735e-08,
+          "speed_mps": 1.157295982454165e-15,
+          "upright_cos": 1.0,
+          "upright_required": false
+        }
+      ],
+      "phases": [],
+      "inference_seconds": 0,
+      "inference_calls": 0
+    },
+    {
+      "case": {
+        "case_id": "platform_place-60101",
+        "split": "development",
+        "family": "platform_place",
+        "source": "team",
+        "seed": 60101,
+        "feasible": true,
+        "shape": "brick"
+      },
+      "cohort": "development_iteration",
+      "mode": "constraints",
+      "observation_sha256": "e8bf672eb7a5f42efaf12bb0643ab1cf553a607745ca8a75e8b795faa3a014c7",
+      "score": {
+        "success": true,
+        "placed": 1,
+        "total": 1,
+        "progress": 0.9897646996402153,
+        "steps": 227,
+        "done": true,
+        "hold_steps": 6,
+        "decoys_clear": true
+      },
+      "source_xyz_m": [
+        0.5890812345482778,
+        -0.16959191830271442,
+        0.0178910666484651
+      ],
+      "final_xyz_m": [
+        0.5395229625656239,
+        0.08156728269119576,
+        0.0638921741473201
+      ],
+      "goal_xyz_m": [
+        0.5396652197649497,
+        0.07893717822465302,
+        0.064
+      ],
+      "max_lift_m": 0.14968403597419164,
+      "max_lift_with_pad_contact_m": 0.14968403597419164,
+      "pad_contact_samples": 134,
+      "max_xy_displacement_m": 0.26117970303496063,
+      "final": [
+        {
+          "object": "item0",
+          "support": "target",
+          "xy_error_m": 0.0026339488635294555,
+          "z_error_m": 0.00010782585267990474,
+          "xy_tolerance_m": 0.024,
+          "support_contact": true,
+          "released": true,
+          "angular_speed": 6.580185528801316e-05,
+          "speed_mps": 2.6757471024768144e-06,
+          "upright_cos": 0.9999999999981116,
+          "upright_required": false
+        }
+      ],
+      "phases": [
+        [
+          0,
+          "above_source"
+        ],
+        [
+          44,
+          "engage"
+        ],
+        [
+          72,
+          "close"
+        ],
+        [
+          100,
+          "raise"
+        ],
+        [
+          128,
+          "carry"
+        ],
+        [
+          164,
+          "lower"
+        ],
+        [
+          188,
+          "align"
+        ],
+        [
+          216,
+          "open"
+        ]
+      ],
+      "inference_seconds": 0.02920995600288734,
+      "inference_calls": 57
+    },
+    {
+      "case": {
+        "case_id": "platform_place-60102",
+        "split": "development",
+        "family": "platform_place",
+        "source": "team",
+        "seed": 60102,
+        "feasible": true,
+        "shape": "puck"
+      },
+      "cohort": "development_iteration",
+      "mode": "noop",
+      "observation_sha256": "19f5d8630bd218df3f181b9ad28020c2697c744660b177546a712e7ecabeb7bd",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 1.8373644331659555e-05,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "source_xyz_m": [
+        0.5396199338019185,
+        -0.14045471554850125,
+        0.012889125533027585
+      ],
+      "final_xyz_m": [
+        0.5396235517267941,
+        -0.14045164263718463,
+        0.012891331211420411
+      ],
+      "goal_xyz_m": [
+        0.5533613851817021,
+        0.056828060596716086,
+        0.059
+      ],
+      "max_lift_m": 2.8705794975717597e-06,
+      "max_lift_with_pad_contact_m": 0.0,
+      "pad_contact_samples": 0,
+      "max_xy_displacement_m": 6.369337116296548e-06,
+      "final": [
+        {
+          "object": "item0",
+          "support": "target",
+          "xy_error_m": 0.19775745087376792,
+          "z_error_m": 0.04610866878857958,
+          "xy_tolerance_m": 0.024,
+          "support_contact": false,
+          "released": true,
+          "angular_speed": 0.0041010776143858094,
+          "speed_mps": 5.3382575795303084e-05,
+          "upright_cos": 0.999999959504905,
+          "upright_required": false
+        }
+      ],
+      "phases": [],
+      "inference_seconds": 0,
+      "inference_calls": 0
+    },
+    {
+      "case": {
+        "case_id": "platform_place-60102",
+        "split": "development",
+        "family": "platform_place",
+        "source": "team",
+        "seed": 60102,
+        "feasible": true,
+        "shape": "puck"
+      },
+      "cohort": "development_iteration",
+      "mode": "constraints",
+      "observation_sha256": "19f5d8630bd218df3f181b9ad28020c2697c744660b177546a712e7ecabeb7bd",
+      "score": {
+        "success": true,
+        "placed": 1,
+        "total": 1,
+        "progress": 0.9459008206642052,
+        "steps": 232,
+        "done": true,
+        "hold_steps": 6,
+        "decoys_clear": true
+      },
+      "source_xyz_m": [
+        0.5396199338019185,
+        -0.14045471554850125,
+        0.012889125533027585
+      ],
+      "final_xyz_m": [
+        0.5642648182888645,
+        0.05549084961967595,
+        0.05889079829953257
+      ],
+      "goal_xyz_m": [
+        0.5533613851817021,
+        0.056828060596716086,
+        0.059
+      ],
+      "max_lift_m": 0.15789092524030876,
+      "max_lift_with_pad_contact_m": 0.15789092524030876,
+      "pad_contact_samples": 122,
+      "max_xy_displacement_m": 0.19831755393830855,
+      "final": [
+        {
+          "object": "item0",
+          "support": "target",
+          "xy_error_m": 0.010985125703399263,
+          "z_error_m": 0.00010920170046743033,
+          "xy_tolerance_m": 0.024,
+          "support_contact": true,
+          "released": true,
+          "angular_speed": 0.0065218099692492945,
+          "speed_mps": 8.430839225998417e-05,
+          "upright_cos": 0.9999998940206617,
+          "upright_required": false
+        }
+      ],
+      "phases": [
+        [
+          0,
+          "above_source"
+        ],
+        [
+          44,
+          "engage"
+        ],
+        [
+          76,
+          "close"
+        ],
+        [
+          104,
+          "raise"
+        ],
+        [
+          136,
+          "carry"
+        ],
+        [
+          168,
+          "lower"
+        ],
+        [
+          192,
+          "align"
+        ],
+        [
+          220,
+          "open"
+        ]
+      ],
+      "inference_seconds": 0.03148112795315683,
+      "inference_calls": 58
+    },
+    {
+      "case": {
+        "case_id": "platform_place-60103",
+        "split": "development",
+        "family": "platform_place",
+        "source": "team",
+        "seed": 60103,
+        "feasible": true,
+        "shape": "block"
+      },
+      "cohort": "post_freeze",
+      "mode": "noop",
+      "observation_sha256": "ce74926e52c0497c45a60486b8ee46f36236b58841568a8f51783ca5717f6622",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 8.545889123023898e-07,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "source_xyz_m": [
+        0.5229139840540726,
+        -0.15737286447616253,
+        0.021891066648469598
+      ],
+      "final_xyz_m": [
+        0.5229139841333331,
+        -0.15737286449164448,
+        0.02189224457978373
+      ],
+      "goal_xyz_m": [
+        0.55137008513732,
+        0.08883096943765789,
+        0.068
+      ],
+      "max_lift_m": 1.1779326313417215e-06,
+      "max_lift_with_pad_contact_m": 0.0,
+      "pad_contact_samples": 0,
+      "max_xy_displacement_m": 3.086330311859424e-10,
+      "final": [
+        {
+          "object": "item0",
+          "support": "target",
+          "xy_error_m": 0.24784284844601953,
+          "z_error_m": 0.04610775542021628,
+          "xy_tolerance_m": 0.024,
+          "support_contact": false,
+          "released": true,
+          "angular_speed": 4.2107617480742267e-07,
+          "speed_mps": 1.5241933397689053e-14,
+          "upright_cos": 1.0,
+          "upright_required": false
+        }
+      ],
+      "phases": [],
+      "inference_seconds": 0,
+      "inference_calls": 0
+    },
+    {
+      "case": {
+        "case_id": "platform_place-60103",
+        "split": "development",
+        "family": "platform_place",
+        "source": "team",
+        "seed": 60103,
+        "feasible": true,
+        "shape": "block"
+      },
+      "cohort": "post_freeze",
+      "mode": "constraints",
+      "observation_sha256": "ce74926e52c0497c45a60486b8ee46f36236b58841568a8f51783ca5717f6622",
+      "score": {
+        "success": true,
+        "placed": 1,
+        "total": 1,
+        "progress": 0.9393714798682541,
+        "steps": 235,
+        "done": true,
+        "hold_steps": 6,
+        "decoys_clear": true
+      },
+      "source_xyz_m": [
+        0.5229139840540726,
+        -0.15737286447616253,
+        0.021891066648469598
+      ],
+      "final_xyz_m": [
+        0.5362392976736676,
+        0.08667377747728972,
+        0.0678915872028042
+      ],
+      "goal_xyz_m": [
+        0.55137008513732,
+        0.08883096943765789,
+        0.068
+      ],
+      "max_lift_m": 0.15565638912318686,
+      "max_lift_with_pad_contact_m": 0.15565638912318686,
+      "pad_contact_samples": 120,
+      "max_xy_displacement_m": 0.2504183208505521,
+      "final": [
+        {
+          "object": "item0",
+          "support": "target",
+          "xy_error_m": 0.01528378900744501,
+          "z_error_m": 0.00010841279719581154,
+          "xy_tolerance_m": 0.024,
+          "support_contact": true,
+          "released": true,
+          "angular_speed": 0.0001902387887461965,
+          "speed_mps": 2.2795964930063936e-05,
+          "upright_cos": 0.9999999999845438,
+          "upright_required": false
+        }
+      ],
+      "phases": [
+        [
+          0,
+          "above_source"
+        ],
+        [
+          44,
+          "engage"
+        ],
+        [
+          76,
+          "close"
+        ],
+        [
+          104,
+          "raise"
+        ],
+        [
+          136,
+          "carry"
+        ],
+        [
+          172,
+          "lower"
+        ],
+        [
+          196,
+          "align"
+        ],
+        [
+          224,
+          "open"
+        ]
+      ],
+      "inference_seconds": 0.02860683505423367,
+      "inference_calls": 59
+    },
+    {
+      "case": {
+        "case_id": "loose-block-stack-851201",
+        "split": "training",
+        "family": "loose_block_stack",
+        "source": "team",
+        "seed": 851201,
+        "feasible": true,
+        "shape": "block"
+      },
+      "cohort": "development_iteration",
+      "mode": "noop",
+      "observation_sha256": "e19ace863bc62a25fada55abced517d3ea587e20e920031c36be64d699e98b25",
+      "score": {
+        "success": false,
+        "placed": 1,
+        "total": 2,
+        "progress": 0.49461297841356017,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "source_xyz_m": [
+        0.5521932788725868,
+        -0.15815844650369,
+        0.021891066648465067
+      ],
+      "final_xyz_m": [
+        0.5521932786236201,
+        -0.15815844620072309,
+        0.021892244579783778
+      ],
+      "goal_xyz_m": [
+        0.5746874958685341,
+        0.06625764621202684,
+        0.093
+      ],
+      "max_lift_m": 1.177932635924861e-06,
+      "max_lift_with_pad_contact_m": 0.0,
+      "pad_contact_samples": 0,
+      "max_xy_displacement_m": 3.92139489387426e-10,
+      "final": [
+        {
+          "object": "foundation",
+          "support": "footprint",
+          "xy_error_m": 3.9255368362340145e-10,
+          "z_error_m": 0.00010775542021619622,
+          "xy_tolerance_m": 0.01,
+          "support_contact": true,
+          "released": true,
+          "angular_speed": 1.554759126789609e-08,
+          "speed_mps": 9.173099330646455e-16,
+          "upright_cos": 0.999999999999999,
+          "upright_required": true
+        },
+        {
+          "object": "item0",
+          "support": "foundation",
+          "xy_error_m": 0.22554062237936054,
+          "z_error_m": 0.07110775542021622,
+          "xy_tolerance_m": 0.015,
+          "support_contact": false,
+          "released": true,
+          "angular_speed": 4.081749742160505e-09,
+          "speed_mps": 4.540657118440712e-16,
+          "upright_cos": 0.9999999999999981,
+          "upright_required": true
+        }
+      ],
+      "phases": [],
+      "inference_seconds": 0,
+      "inference_calls": 0
+    },
+    {
+      "case": {
+        "case_id": "loose-block-stack-851201",
+        "split": "training",
+        "family": "loose_block_stack",
+        "source": "team",
+        "seed": 851201,
+        "feasible": true,
+        "shape": "block"
+      },
+      "cohort": "development_iteration",
+      "mode": "constraints",
+      "observation_sha256": "e19ace863bc62a25fada55abced517d3ea587e20e920031c36be64d699e98b25",
+      "score": {
+        "success": true,
+        "placed": 2,
+        "total": 2,
+        "progress": 0.9657430348731615,
+        "steps": 235,
+        "done": true,
+        "hold_steps": 6,
+        "decoys_clear": true
+      },
+      "source_xyz_m": [
+        0.5521932788725868,
+        -0.15815844650369,
+        0.021891066648465067
+      ],
+      "final_xyz_m": [
+        0.561774766578071,
+        0.06590356040278743,
+        0.09275628581601947
+      ],
+      "goal_xyz_m": [
+        0.5746874958685341,
+        0.06625764621202684,
+        0.093
+      ],
+      "max_lift_m": 0.18058687770106838,
+      "max_lift_with_pad_contact_m": 0.18058687770106838,
+      "pad_contact_samples": 129,
+      "max_xy_displacement_m": 0.23163845619228038,
+      "final": [
+        {
+          "object": "foundation",
+          "support": "footprint",
+          "xy_error_m": 1.1825475233837037e-05,
+          "z_error_m": 0.0001383042913212229,
+          "xy_tolerance_m": 0.01,
+          "support_contact": true,
+          "released": true,
+          "angular_speed": 2.7183435988373155e-07,
+          "speed_mps": 3.565252072586297e-07,
+          "upright_cos": 0.999999935500005,
+          "upright_required": true
+        },
+        {
+          "object": "item0",
+          "support": "foundation",
+          "xy_error_m": 0.012917583152009792,
+          "z_error_m": 0.00024371418398053124,
+          "xy_tolerance_m": 0.015,
+          "support_contact": true,
+          "released": true,
+          "angular_speed": 7.28817336740297e-05,
+          "speed_mps": 1.8961720037999944e-05,
+          "upright_cos": 0.9999995844311936,
+          "upright_required": true
+        }
+      ],
+      "phases": [
+        [
+          0,
+          "above_source"
+        ],
+        [
+          40,
+          "engage"
+        ],
+        [
+          76,
+          "close"
+        ],
+        [
+          104,
+          "raise"
+        ],
+        [
+          140,
+          "carry"
+        ],
+        [
+          172,
+          "lower"
+        ],
+        [
+          196,
+          "align"
+        ],
+        [
+          224,
+          "open"
+        ]
+      ],
+      "inference_seconds": 0.02834129089023918,
+      "inference_calls": 59
+    },
+    {
+      "case": {
+        "case_id": "loose-block-stack-851202",
+        "split": "training",
+        "family": "loose_block_stack",
+        "source": "team",
+        "seed": 851202,
+        "feasible": true,
+        "shape": "block"
+      },
+      "cohort": "development_iteration",
+      "mode": "noop",
+      "observation_sha256": "8ddbfaa6441af0b805a66d97e6f9e363e4da399ed805ebe3e3723dfa32868c2c",
+      "score": {
+        "success": false,
+        "placed": 1,
+        "total": 2,
+        "progress": 0.49461298258196107,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "source_xyz_m": [
+        0.5671421174574784,
+        -0.13782748079270504,
+        0.021891066648705833
+      ],
+      "final_xyz_m": [
+        0.567142118796689,
+        -0.13782747952125365,
+        0.02189224457978387
+      ],
+      "goal_xyz_m": [
+        0.5942327522022565,
+        0.08577175723298255,
+        0.093
+      ],
+      "max_lift_m": 1.177931959441686e-06,
+      "max_lift_with_pad_contact_m": 0.0,
+      "pad_contact_samples": 0,
+      "max_xy_displacement_m": 2.241351496540973e-09,
+      "final": [
+        {
+          "object": "foundation",
+          "support": "footprint",
+          "xy_error_m": 4.315890159990691e-10,
+          "z_error_m": 0.0001077554202161754,
+          "xy_tolerance_m": 0.01,
+          "support_contact": true,
+          "released": true,
+          "angular_speed": 1.1783815238301035e-09,
+          "speed_mps": 7.342550550530412e-16,
+          "upright_cos": 1.000000000000001,
+          "upright_required": true
+        },
+        {
+          "object": "item0",
+          "support": "foundation",
+          "xy_error_m": 0.22523436925876084,
+          "z_error_m": 0.07110775542021613,
+          "xy_tolerance_m": 0.015,
+          "support_contact": false,
+          "released": true,
+          "angular_speed": 1.2832762344749686e-09,
+          "speed_mps": 6.637074776114957e-16,
+          "upright_cos": 1.0000000000000016,
+          "upright_required": true
+        }
+      ],
+      "phases": [],
+      "inference_seconds": 0,
+      "inference_calls": 0
+    },
+    {
+      "case": {
+        "case_id": "loose-block-stack-851202",
+        "split": "training",
+        "family": "loose_block_stack",
+        "source": "team",
+        "seed": 851202,
+        "feasible": true,
+        "shape": "block"
+      },
+      "cohort": "development_iteration",
+      "mode": "constraints",
+      "observation_sha256": "8ddbfaa6441af0b805a66d97e6f9e363e4da399ed805ebe3e3723dfa32868c2c",
+      "score": {
+        "success": true,
+        "placed": 2,
+        "total": 2,
+        "progress": 0.9849292752392287,
+        "steps": 227,
+        "done": true,
+        "hold_steps": 6,
+        "decoys_clear": true
+      },
+      "source_xyz_m": [
+        0.5671421174574784,
+        -0.13782748079270504,
+        0.021891066648705833
+      ],
+      "final_xyz_m": [
+        0.5940147517526105,
+        0.08193798837226973,
+        0.09272248127981161
+      ],
+      "goal_xyz_m": [
+        0.5942327522022565,
+        0.08577175723298255,
+        0.093
+      ],
+      "max_lift_m": 0.17762735804350924,
+      "max_lift_with_pad_contact_m": 0.17762735804350924,
+      "pad_contact_samples": 139,
+      "max_xy_displacement_m": 0.22938155907292457,
+      "final": [
+        {
+          "object": "foundation",
+          "support": "footprint",
+          "xy_error_m": 3.518183667705571e-06,
+          "z_error_m": 0.00013836825823142218,
+          "xy_tolerance_m": 0.01,
+          "support_contact": true,
+          "released": true,
+          "angular_speed": 2.6077159407134146e-06,
+          "speed_mps": 3.517608039279671e-07,
+          "upright_cos": 0.9999999943036819,
+          "upright_required": true
+        },
+        {
+          "object": "item0",
+          "support": "foundation",
+          "xy_error_m": 0.0038399619624961277,
+          "z_error_m": 0.0002775187201883855,
+          "xy_tolerance_m": 0.015,
+          "support_contact": true,
+          "released": true,
+          "angular_speed": 2.771944744800464e-05,
+          "speed_mps": 1.2188648269816555e-05,
+          "upright_cos": 0.9999999941899598,
+          "upright_required": true
+        }
+      ],
+      "phases": [
+        [
+          0,
+          "above_source"
+        ],
+        [
+          40,
+          "engage"
+        ],
+        [
+          72,
+          "close"
+        ],
+        [
+          100,
+          "raise"
+        ],
+        [
+          132,
+          "carry"
+        ],
+        [
+          164,
+          "lower"
+        ],
+        [
+          188,
+          "align"
+        ],
+        [
+          216,
+          "open"
+        ]
+      ],
+      "inference_seconds": 0.028408997954102233,
+      "inference_calls": 57
+    },
+    {
+      "case": {
+        "case_id": "loose-block-stack-851203",
+        "split": "training",
+        "family": "loose_block_stack",
+        "source": "team",
+        "seed": 851203,
+        "feasible": true,
+        "shape": "block"
+      },
+      "cohort": "development_iteration",
+      "mode": "noop",
+      "observation_sha256": "451d71cb4bc68ec876c3ab1a676ca1d1a29867dc1ea29852cf8a9c96d45e1f52",
+      "score": {
+        "success": false,
+        "placed": 1,
+        "total": 2,
+        "progress": 0.49461281784451294,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "source_xyz_m": [
+        0.5062637086248558,
+        -0.13932100980875936,
+        0.02189106664846912
+      ],
+      "final_xyz_m": [
+        0.506263708735228,
+        -0.13932100980298387,
+        0.021892244579783848
+      ],
+      "goal_xyz_m": [
+        0.6075052449617896,
+        0.09695430277949002,
+        0.093
+      ],
+      "max_lift_m": 1.1779326318205052e-06,
+      "max_lift_with_pad_contact_m": 0.0,
+      "pad_contact_samples": 0,
+      "max_xy_displacement_m": 2.921111813164381e-10,
+      "final": [
+        {
+          "object": "foundation",
+          "support": "footprint",
+          "xy_error_m": 3.963349918029003e-10,
+          "z_error_m": 0.00010775542021618234,
+          "xy_tolerance_m": 0.01,
+          "support_contact": true,
+          "released": true,
+          "angular_speed": 8.41733416916385e-09,
+          "speed_mps": 1.0413905712939321e-15,
+          "upright_cos": 1.0,
+          "upright_required": true
+        },
+        {
+          "object": "item0",
+          "support": "foundation",
+          "xy_error_m": 0.2570522748264639,
+          "z_error_m": 0.07110775542021615,
+          "xy_tolerance_m": 0.015,
+          "support_contact": false,
+          "released": true,
+          "angular_speed": 1.1368062260256319e-07,
+          "speed_mps": 5.392141717384535e-16,
+          "upright_cos": 1.0000000000000002,
+          "upright_required": true
+        }
+      ],
+      "phases": [],
+      "inference_seconds": 0,
+      "inference_calls": 0
+    },
+    {
+      "case": {
+        "case_id": "loose-block-stack-851203",
+        "split": "training",
+        "family": "loose_block_stack",
+        "source": "team",
+        "seed": 851203,
+        "feasible": true,
+        "shape": "block"
+      },
+      "cohort": "development_iteration",
+      "mode": "constraints",
+      "observation_sha256": "451d71cb4bc68ec876c3ab1a676ca1d1a29867dc1ea29852cf8a9c96d45e1f52",
+      "score": {
+        "success": true,
+        "placed": 2,
+        "total": 2,
+        "progress": 0.9713997685842594,
+        "steps": 240,
+        "done": true,
+        "hold_steps": 6,
+        "decoys_clear": true
+      },
+      "source_xyz_m": [
+        0.5062637086248558,
+        -0.13932100980875936,
+        0.02189106664846912
+      ],
+      "final_xyz_m": [
+        0.5959709526306928,
+        0.0976151783577965,
+        0.09275938386012324
+      ],
+      "goal_xyz_m": [
+        0.6075052449617896,
+        0.09695430277949002,
+        0.093
+      ],
+      "max_lift_m": 0.18538093138646528,
+      "max_lift_with_pad_contact_m": 0.18538093138646528,
+      "pad_contact_samples": 120,
+      "max_xy_displacement_m": 0.2625002532479189,
+      "final": [
+        {
+          "object": "foundation",
+          "support": "footprint",
+          "xy_error_m": 1.0576802567071987e-05,
+          "z_error_m": 0.00013832624053233128,
+          "xy_tolerance_m": 0.01,
+          "support_contact": true,
+          "released": true,
+          "angular_speed": 8.114525152760487e-07,
+          "speed_mps": 1.317154088168598e-07,
+          "upright_cos": 0.99999994840874,
+          "upright_required": true
+        },
+        {
+          "object": "item0",
+          "support": "foundation",
+          "xy_error_m": 0.01155320977517507,
+          "z_error_m": 0.000240616139876762,
+          "xy_tolerance_m": 0.015,
+          "support_contact": true,
+          "released": true,
+          "angular_speed": 3.352044937529829e-05,
+          "speed_mps": 6.3870395370841965e-06,
+          "upright_cos": 0.9999996739476913,
+          "upright_required": true
+        }
+      ],
+      "phases": [
+        [
+          0,
+          "above_source"
+        ],
+        [
+          40,
+          "engage"
+        ],
+        [
+          80,
+          "close"
+        ],
+        [
+          108,
+          "raise"
+        ],
+        [
+          148,
+          "carry"
+        ],
+        [
+          180,
+          "lower"
+        ],
+        [
+          200,
+          "align"
+        ],
+        [
+          228,
+          "open"
+        ]
+      ],
+      "inference_seconds": 0.028779249027138576,
+      "inference_calls": 60
+    },
+    {
+      "case": {
+        "case_id": "loose-block-stack-851204",
+        "split": "training",
+        "family": "loose_block_stack",
+        "source": "team",
+        "seed": 851204,
+        "feasible": true,
+        "shape": "block"
+      },
+      "cohort": "post_freeze",
+      "mode": "noop",
+      "observation_sha256": "c2ef58d0efbe1491932ae9ef6aba888e0dc6d77d860ce45e10ca5a6b4f1a3c62",
+      "score": {
+        "success": false,
+        "placed": 1,
+        "total": 2,
+        "progress": 0.4946127054201151,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "source_xyz_m": [
+        0.5502301514755865,
+        -0.18640311329081316,
+        0.021891066648710822
+      ],
+      "final_xyz_m": [
+        0.5502301525862416,
+        -0.18640311181417438,
+        0.02189224457978383
+      ],
+      "goal_xyz_m": [
+        0.5779813340421591,
+        0.10092146919213213,
+        0.093
+      ],
+      "max_lift_m": 1.1779319544526212e-06,
+      "max_lift_with_pad_contact_m": 0.0,
+      "pad_contact_samples": 0,
+      "max_xy_displacement_m": 2.264457414668247e-09,
+      "final": [
+        {
+          "object": "foundation",
+          "support": "footprint",
+          "xy_error_m": 3.991978887953994e-10,
+          "z_error_m": 0.00010775542021614071,
+          "xy_tolerance_m": 0.01,
+          "support_contact": true,
+          "released": true,
+          "angular_speed": 8.904359204357045e-09,
+          "speed_mps": 2.7657470027124065e-15,
+          "upright_cos": 1.0000000000000002,
+          "upright_required": true
+        },
+        {
+          "object": "item0",
+          "support": "foundation",
+          "xy_error_m": 0.2886616408923237,
+          "z_error_m": 0.07110775542021616,
+          "xy_tolerance_m": 0.015,
+          "support_contact": false,
+          "released": true,
+          "angular_speed": 3.60383015020541e-07,
+          "speed_mps": 7.753179069353638e-15,
+          "upright_cos": 1.0000000000000002,
+          "upright_required": true
+        }
+      ],
+      "phases": [],
+      "inference_seconds": 0,
+      "inference_calls": 0
+    },
+    {
+      "case": {
+        "case_id": "loose-block-stack-851204",
+        "split": "training",
+        "family": "loose_block_stack",
+        "source": "team",
+        "seed": 851204,
+        "feasible": true,
+        "shape": "block"
+      },
+      "cohort": "post_freeze",
+      "mode": "constraints",
+      "observation_sha256": "c2ef58d0efbe1491932ae9ef6aba888e0dc6d77d860ce45e10ca5a6b4f1a3c62",
+      "score": {
+        "success": true,
+        "placed": 2,
+        "total": 2,
+        "progress": 0.9726530819477153,
+        "steps": 235,
+        "done": true,
+        "hold_steps": 6,
+        "decoys_clear": true
+      },
+      "source_xyz_m": [
+        0.5502301514755865,
+        -0.18640311329081316,
+        0.021891066648710822
+      ],
+      "final_xyz_m": [
+        0.5659905094799992,
+        0.09907441010731342,
+        0.09275776493839026
+      ],
+      "goal_xyz_m": [
+        0.5779813340421591,
+        0.10092146919213213,
+        0.093
+      ],
+      "max_lift_m": 0.1805822503093583,
+      "max_lift_with_pad_contact_m": 0.1805822503093583,
+      "pad_contact_samples": 149,
+      "max_xy_displacement_m": 0.2893988843100885,
+      "final": [
+        {
+          "object": "foundation",
+          "support": "footprint",
+          "xy_error_m": 1.1106708676922263e-05,
+          "z_error_m": 0.0001383185847357235,
+          "xy_tolerance_m": 0.01,
+          "support_contact": true,
+          "released": true,
+          "angular_speed": 3.151011809624815e-06,
+          "speed_mps": 2.2085110746608037e-07,
+          "upright_cos": 0.999999943130054,
+          "upright_required": true
+        },
+        {
+          "object": "item0",
+          "support": "foundation",
+          "xy_error_m": 0.012132250448425034,
+          "z_error_m": 0.0002422350616097385,
+          "xy_tolerance_m": 0.015,
+          "support_contact": true,
+          "released": true,
+          "angular_speed": 5.642641337267267e-05,
+          "speed_mps": 7.518967058507434e-06,
+          "upright_cos": 0.9999996059400763,
+          "upright_required": true
+        }
+      ],
+      "phases": [
+        [
+          0,
+          "above_source"
+        ],
+        [
+          40,
+          "engage"
+        ],
+        [
+          72,
+          "close"
+        ],
+        [
+          100,
+          "raise"
+        ],
+        [
+          132,
+          "carry"
+        ],
+        [
+          172,
+          "lower"
+        ],
+        [
+          196,
+          "align"
+        ],
+        [
+          224,
+          "open"
+        ]
+      ],
+      "inference_seconds": 0.029064040107186884,
+      "inference_calls": 59
+    }
+  ]
+}
