@@ -29,6 +29,7 @@
         <a class="nav-link" href="planners.html">Model comparison</a>
         <a class="nav-link" id="live-playground" hidden href="http://127.0.0.1:8771/">Live playground</a>
         <a class="nav-link" id="demo-catalog" hidden href="http://127.0.0.1:8796/">Demonstration replays</a>
+        <a class="nav-link" id="transfer-scorecard" hidden href="?run=local-transfer-v1">Transfer scorecard</a>
         <a class="nav-link" href="#history"
           ><svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M4 5h12M4 10h12M4 15h12" />
@@ -178,6 +179,7 @@
         <div id="report-content" hidden>
           <div class="metrics" id="metrics"></div>
           <div id="diagnostic-context" class="diagnostic-context" hidden></div>
+          <div id="transfer-context" class="diagnostic-context" hidden></div>
           <div class="score-heading">
             <h3>Task scores</h3>
             <label for="compare-run"
@@ -212,6 +214,7 @@
                   <th scope="col">Act time</th>
                   <th scope="col">Clamps</th>
                   <th scope="col">Cameras</th>
+                  <th scope="col" id="transfer-diagnostics" hidden>Transfer diagnostics</th>
                 </tr>
               </thead>
               <tbody id="episode-rows"></tbody>

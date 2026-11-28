@@ -15,6 +15,10 @@ const state = {
 const taskNames = {
   bolt_to_tray: "Bolt to tray",
   bolt_and_nut_to_fixture: "Bolt + nut to fixture",
+  local_smaller_bolt_selection: "Shorter bolt selection",
+  local_nut_before_bolt: "Nut before bolt",
+  local_washer_over_standing_bolt: "Washer over standing bolt",
+  local_washer_before_bolt: "Washer before bolt in bore",
 };
 const candidateNames = {
   vision_ik: "Camera + IK scripted policy",
@@ -150,6 +154,7 @@ function renderConnection() {
     : "Report review";
   $("live-playground").hidden = !state.connected;
   $("demo-catalog").hidden = !state.connected;
+  $("transfer-scorecard").hidden = !state.runs.some((run) => run.id === "local-transfer-v1");
   $("runner-note").textContent = state.connected
     ? "Runs execute on this machine. Local practice uses no EngineExchange submission slot."
     : "Import reports or review published results here. Start the local console on your Mac to launch benchmarks.";
@@ -235,8 +240,50 @@ function compatibleCases(report, reference) {
       JSON.stringify(row[field]) === JSON.stringify(match[field]));
   })) return false;
   return ["execution", "pack", "max_steps", "profile", "room", "camera_configuration", "timing", "act_budget_s",
-    "engine", "modal_sandbox", "platform", "runtime_image"].every((field) =>
+    "engine", "modal_sandbox", "platform", "runtime_image", "suite_sha256"].every((field) =>
     JSON.stringify(report.protocol[field] ?? null) === JSON.stringify(reference.protocol[field] ?? null));
+}
+function renderTransfer(report) {
+  const panel = $("transfer-context");
+  const transfer = report.transfer;
+  panel.hidden = !transfer;
+  $("transfer-diagnostics").hidden = report.report_kind !== "local_transfer";
+  if (!transfer) return;
+  const usage = transfer.usage;
+  panel.replaceChildren(
+    element("strong", "", "Local transfer estimate"),
+    element("span", "", `Public mean ${number(transfer.public_mean, 2)} · held-out mean ${number(transfer.held_out_mean, 2)}. Public tasks count 25% and authored held-out tasks count 75%.`),
+    element("span", "", `Public completions ${transfer.public_solved}/${transfer.public_gate_target}. New trained candidates need 8/8 on untouched confirmation layouts.`),
+    element("span", "", `Measured peak overlap ${usage.overlapping_workers_peak} workers · ${number(usage.worker_window_wall_seconds, 1)} s worker window.` +
+      (Number.isFinite(usage.reserved_cpu_core_seconds) ? ` ${number(usage.reserved_cpu_core_seconds, 1)} reserved CPU-core seconds.` : "")),
+  );
+  const list = element("ul", "transfer-task-scores");
+  for (const task of transfer.tasks) {
+    list.append(element("li", "",
+      `${taskName(task.task)} · ${task.segment === "public" ? "Public" : "Held-out"} ×${task.weight} · ${number(task.score, 2)} points · ${task.solved}/${task.repetitions} solved`));
+  }
+  panel.append(list);
+}
+function transferDiagnostics(row) {
+  const cell = element("td");
+  const details = element("details");
+  const stage = row.diagnostics?.stage;
+  const reason = row.diagnostics?.reason;
+  const summary = [row.terminal?.replaceAll("_", " "), stage, reason].filter(Boolean).join(" · ");
+  const force = row.safety_peaks?.tcp_force_n;
+  const stop = row.counterfactual_dynamic_stop;
+  const actual = row.enforced_protective_stop;
+  details.append(
+    element("summary", "", summary || "Episode diagnostics"),
+    element("p", "", `${row.room?.replaceAll("_", " ")} · wall ${number(row.episode_wall_s, 2)} s · ${row.arm_motion_steps ?? "—"} arm-motion steps.`),
+    element("p", "", `Act p95 ${number(row.act?.p95_ms, 1)} ms · peak force ${number(force, 1)} N.`),
+    element("p", "", stop
+      ? `Diagnostic dynamic stop at step ${stop.step} · ${stop.limit} ${number(stop.value, 2)}. Scored run records the notice and continues.`
+      : "Dynamic thresholds stayed within limits."),
+  );
+  if (actual) details.append(element("p", "", `Enforced protective stop at step ${actual.step} · ${actual.limit}.`));
+  cell.append(details);
+  return cell;
 }
 function renderReport(report, run) {
   const rows = report.episodes;
@@ -255,14 +302,15 @@ function renderReport(report, run) {
     metric(
       "Tasks solved",
       `${complete} / ${rows.length}`,
-      report.report_kind
+      report.report_kind === "public_diagnostic_summary"
         ? `${report.strict_successes ?? 0} strict passes`
         : `${number((complete / rows.length) * 100, 0)}% task success`,
     ),
     metric(
-      report.report_kind ? "Diagnostic mean score" : "Reported mean score",
+      report.report_kind === "local_transfer" ? "Weighted local estimate" :
+        report.report_kind ? "Diagnostic mean score" : "Reported mean score",
       number(report.total, 2),
-      report.report_kind
+      report.report_kind === "local_transfer" ? "Engine v2 · 6 task means" : report.report_kind
         ? "Public diagnostic summary"
         : report.scorer || "Practice report",
     ),
@@ -278,6 +326,7 @@ function renderReport(report, run) {
     ),
   );
   const diagnostic = report.report_kind === "public_diagnostic_summary";
+  renderTransfer(report);
   $("diagnostic-context").hidden = !diagnostic;
   if (diagnostic) {
     const coverage = `${report.completed_cases ?? rows.length} / ${report.expected_cases ?? "—"} configured cases`;
@@ -343,6 +392,7 @@ function renderReport(report, run) {
         cameras.replaceChildren(replay);
       }
       tr.append(cameras);
+      if (report.report_kind === "local_transfer") tr.append(transferDiagnostics(row));
       return tr;
     }),
   );
@@ -354,6 +404,8 @@ function renderReport(report, run) {
     ["GPU", protocol.gpu],
     ["Modal app", protocol.modal_app],
     ["Modal sandbox", protocol.modal_sandbox],
+    ["Suite SHA-256", protocol.suite_sha256],
+    ["Worker image", protocol.runtime_image],
     ["Case seeds", protocol.seeds?.join(", ")],
     ["Case room", protocol.room || (protocol.profile ? "Assigned by seed" : null)],
     ["Step limit", protocol.max_steps],
