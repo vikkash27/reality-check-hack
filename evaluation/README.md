@@ -115,6 +115,26 @@ memory is a launcher log measurement when available.
   inconsistent totals reject the comparison. Rerun an invalid bank and retain
   the original as debugging evidence.
 
+## Review an episode in Rerun
+
+[Rerun](https://rerun.io) is a timeline viewer for robot data. `evaluation/rerun_journal.py`
+turns practice-runner journals (`--judged --journal-dir DIR`) into one `.rrd` recording with a
+tab per episode. Each tab shows the three cameras and goal views, joint positions, action deltas,
+gripper opening against its target, palm path, `/act` latency and chunk length, clamp, hold and
+failure events, and the outcome summary. It is a development tool. The judged policy never imports it.
+
+```sh
+pip install rerun-sdk                      # viewer and SDK, development machines only
+python -m evaluation.rerun_journal .local/runs/x/journals --out .local/runs/x/review.rrd
+rerun .local/runs/x/review.rrd             # or pass --spawn instead of --out
+```
+
+By default, judged journals hold joint state, actions and a packed simulator snapshot for every
+step, but camera images only as digests. To see frames, re-render them from the snapshots with a
+local engine that serves the replay endpoint. Start the engine with `RC_ENGINE_REPLAY=1` and the
+same tasks, then pass `--engine http://127.0.0.1:PORT --render-every 5`. Hidden-task journals
+cannot be re-rendered locally.
+
 ## Verify the report schema
 
 The portable tests include the two actual seed-0 rows from the participant
