@@ -10,7 +10,9 @@ from unittest.mock import patch
 
 from data_pipeline.transfer_world.catalog import FAMILIES, cases, layout
 
-ENGINE = Path(os.environ.get("RC_ENGINE_DIR", Path.home() / "Downloads/reality-check-practice/engine"))
+from data_pipeline.sim.engine import DEFAULT_ENGINE_DIR
+
+ENGINE = Path(os.environ.get("RC_ENGINE_DIR", DEFAULT_ENGINE_DIR))
 NATIVE = (ENGINE / "rc_engine/tasks/tabletop.py").exists() and importlib.util.find_spec(
     "mujoco"
 ) is not None
