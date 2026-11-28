@@ -12,8 +12,12 @@ class DecisionDataset:
         from lerobot.datasets import LeRobotDataset
 
         require(horizon > 0, "Invalid action horizon")
-        self.dataset = LeRobotDataset("private/act-bolt", root=root, video_backend="pyav",
-                                      delta_timestamps={"action": [i / 20 for i in range(horizon)]})
+        self.dataset = LeRobotDataset(
+            "private/act-bolt",
+            root=root,
+            video_backend="pyav",
+            delta_timestamps={"action": [i / 20 for i in range(horizon)]},
+        )
         self.indices = []
         for ep in self.dataset.meta.episodes:
             frames = starts(np.array(ep["call_step"]), ep["length"], horizon)
@@ -28,5 +32,8 @@ class DecisionDataset:
 
     def __getitem__(self, index):
         item = self.dataset[self.indices[index]]
-        require(bool(item["camera_fresh"]) and not item["action_is_pad"].any(), "Invalid chunk start")
+        require(
+            bool(item["camera_fresh"]) and not item["action_is_pad"].any(),
+            "Invalid chunk start",
+        )
         return {key: item[key] for key in self.keys}

@@ -13,18 +13,23 @@ class ExportTests(unittest.TestCase):
     def test_applied_targets_and_absolute_grip(self):
         from data_pipeline.act_bolt.raw import validate_trajectory
 
-        targets = np.arange(24).reshape(4, 6) * .001
+        targets = np.arange(24).reshape(4, 6) * 0.001
         requested = np.zeros((3, 7))
-        requested[:, 6] = [.75, .25, 0]
+        requested[:, 6] = [0.75, 0.25, 0]
         applied = np.column_stack((np.diff(targets, axis=0), requested[:, 6]))
-        journal = dict(state=np.zeros((3, 7)), target=targets, requested=requested, action=applied)
+        journal = {
+            "state": np.zeros((3, 7)),
+            "target": targets,
+            "requested": requested,
+            "action": applied,
+        }
         state, actions = validate_trajectory(journal, 3)
         self.assertEqual(state.dtype, np.float32)
         np.testing.assert_array_equal(actions, applied.astype(np.float32))
-        journal["action"][1, 6] = -.5
+        journal["action"][1, 6] = -0.5
         with self.assertRaisesRegex(ValueError, "Gripper range"):
             validate_trajectory(journal, 3)
-        journal["action"][1, 6] = .25
+        journal["action"][1, 6] = 0.25
         journal["action"][1, 0] = 0
         with self.assertRaises(AssertionError):
             validate_trajectory(journal, 3)

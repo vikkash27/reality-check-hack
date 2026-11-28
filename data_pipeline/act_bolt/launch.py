@@ -10,19 +10,46 @@ VOLUME = "reality-check-flux3-pilot"
 
 
 def launch(stage, revision=None):
-    if stage == "verify" and (not revision or len(revision) != 64 or any(c not in "0123456789abcdef" for c in revision)):
+    if stage == "verify" and (
+        not revision
+        or len(revision) != 64
+        or any(c not in "0123456789abcdef" for c in revision)
+    ):
         raise ValueError("Supply the published release SHA256 for verification")
     here = Path(__file__).resolve().parent
-    image = modal.Image.from_registry(IMAGE, setup_dockerfile_commands=["USER root", "ENTRYPOINT []"])
-    image = image.add_local_dir(here, "/team/data_pipeline/act_bolt", ignore=["__pycache__", "*.pyc", "evidence"])
+    image = modal.Image.from_registry(
+        IMAGE, setup_dockerfile_commands=["USER root", "ENTRYPOINT []"]
+    )
+    image = image.add_local_dir(
+        here,
+        "/team/data_pipeline/act_bolt",
+        ignore=["__pycache__", "*.pyc", "evidence"],
+    )
     volume = modal.Volume.from_name(VOLUME, environment_name="main")
-    with modal.enable_output(), modal.App("dex12-act-bolt-data").run(environment_name="main") as app:
+    with (
+        modal.enable_output(),
+        modal.App("dex12-act-bolt-data").run(environment_name="main") as app,
+    ):
         sb = modal.Sandbox.create(
-            "/opt/venv/bin/python", "-u", "-m", "data_pipeline.act_bolt." + stage, "/volume",
+            "/opt/venv/bin/python",
+            "-u",
+            "-m",
+            "data_pipeline.act_bolt." + stage,
+            "/volume",
             *([revision] if stage == "verify" else []),
-            app=app, image=image, workdir="/team", timeout=900, cpu=2, memory=6144,
-            block_network=True, volumes={"/volume": volume},
-            env={"HF_HUB_OFFLINE": "1", "OMP_NUM_THREADS": "2", "PYTHONDONTWRITEBYTECODE": "1"},
+            app=app,
+            image=image,
+            workdir="/team",
+            timeout=900,
+            cpu=2,
+            memory=6144,
+            block_network=True,
+            volumes={"/volume": volume},
+            env={
+                "HF_HUB_OFFLINE": "1",
+                "OMP_NUM_THREADS": "2",
+                "PYTHONDONTWRITEBYTECODE": "1",
+            },
         )
         print("Sandbox", sb.object_id, flush=True)
         for line in sb.stdout:

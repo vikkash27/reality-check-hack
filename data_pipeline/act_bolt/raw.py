@@ -4,7 +4,6 @@ import hashlib
 import io
 import json
 import tarfile
-from pathlib import Path
 
 import numpy as np
 from PIL import Image
@@ -40,19 +39,27 @@ def select(index_bytes):
             if ep["split"] == "train" and ep["seed"] not in seeds:
                 continue
             require(ep["split"] in ("train", "validation"), "Unexpected split")
-            parents.append(dict(ep, shard_path=shard["path"], shard_sha256=shard["sha256"]))
-    require(sum(e["split"] == "train" for e in parents) == 101 and len(parents) == 105,
-            "Wrong frozen population")
+            parents.append(
+                dict(ep, shard_path=shard["path"], shard_sha256=shard["sha256"])
+            )
+    require(
+        sum(e["split"] == "train" for e in parents) == 101 and len(parents) == 105,
+        "Wrong frozen population",
+    )
     for key in ("seed", "parent", "initial_hash", "trajectory_sha256"):
         require(len({e[key] for e in parents}) == len(parents), "Repeated " + key)
     return sorted(parents, key=lambda ep: (ep["split"], ep["seed"]))
 
 
 def validate_trajectory(journal, steps):
-    state, action, target, req = (journal[k] for k in ("state", "action", "target", "requested"))
+    state, action, target, req = (
+        journal[k] for k in ("state", "action", "target", "requested")
+    )
     require(state.shape == req.shape == action.shape == (steps, 7), "Wrong row count")
     require(target.shape == (steps + 1, 6), "Wrong commanded-target trace")
-    require(all(np.isfinite(a).all() for a in (state, action, target, req)), "Nonfinite")
+    require(
+        all(np.isfinite(a).all() for a in (state, action, target, req)), "Nonfinite"
+    )
     require(((action[:, 6] >= 0) & (action[:, 6] <= 1)).all(), "Gripper range")
     np.testing.assert_array_equal(action[:, :6], np.diff(target, axis=0))
     np.testing.assert_array_equal(action[:, 6], req[:, 6])
@@ -68,9 +75,18 @@ def convert(source, ep, output):
             return src.extractfile(prefix + name).read()
 
         meta = json.loads(read("episode.json"))
-        require(all(meta[k] == ep[k] for k in ep if not k.startswith("shard_")), "Parent mismatch")
-        require(meta["admitted"] and meta["success"] and meta["replayed"] and meta["decoys_clear"]
-                and not meta["protective_stop"], "Admission mismatch")
+        require(
+            all(meta[k] == ep[k] for k in ep if not k.startswith("shard_")),
+            "Parent mismatch",
+        )
+        require(
+            meta["admitted"]
+            and meta["success"]
+            and meta["replayed"]
+            and meta["decoys_clear"]
+            and not meta["protective_stop"],
+            "Admission mismatch",
+        )
         trajectory = read("trajectory.npz")
         require(digest(trajectory) == ep["trajectory_sha256"], "Wrong journal")
         with np.load(io.BytesIO(trajectory), allow_pickle=False) as journal:
@@ -78,32 +94,57 @@ def convert(source, ep, output):
         steps = np.array([c["frame"] for c in meta["calls"]], dtype=np.int32)
         phases = np.array([c["phase"] for c in meta["calls"]], dtype=str)
         gaps = np.diff(np.r_[steps, len(action)])
-        require(steps[0] == 0 and np.all((gaps > 0) & (gaps <= 16)), "Invalid call grid")
+        require(
+            steps[0] == 0 and np.all((gaps > 0) & (gaps <= 16)), "Invalid call grid"
+        )
         jpgs = [f"{t}-{r}.jpg" for t in ["goal", *steps] for r in ROLES]
-        require(sorted(prefix + n for n in jpgs) ==
-                sorted(n for n in src.getnames() if n.endswith(".jpg")), "Unaligned JPEG set")
-        fields = ("seed", "parent", "split", "steps", "instruction", "initial_hash", "trajectory_sha256")
+        require(
+            sorted(prefix + n for n in jpgs)
+            == sorted(n for n in src.getnames() if n.endswith(".jpg")),
+            "Unaligned JPEG set",
+        )
+        fields = (
+            "seed",
+            "parent",
+            "split",
+            "steps",
+            "instruction",
+            "initial_hash",
+            "trajectory_sha256",
+        )
         header = {k: meta[k] for k in fields}
         arrays = io.BytesIO()
-        np.savez_compressed(arrays, state=state, action=action, call_step=steps, phase=phases)
+        np.savez_compressed(
+            arrays, state=state, action=action, call_step=steps, phase=phases
+        )
         output.parent.mkdir(parents=True, exist_ok=True)
         tmp = output.with_suffix(".tmp")
         with tarfile.open(tmp, mode="w") as out:
+
             def put(name, payload):
                 item = tarfile.TarInfo(name)
                 item.size = len(payload)
                 out.addfile(item, io.BytesIO(payload))
+
             put("episode.json", json.dumps(header, sort_keys=True).encode())
             put("trajectory.npz", arrays.getvalue())
             for name in jpgs:
                 data = read(name)
                 with Image.open(io.BytesIO(data)) as im:
-                    require((im.format, im.size, im.mode) == ("JPEG", (640, 360), "RGB"), "Wrong camera")
+                    require(
+                        (im.format, im.size, im.mode) == ("JPEG", (640, 360), "RGB"),
+                        "Wrong camera",
+                    )
                     im.load()
                 put(name, data)
         tmp.replace(output)
-    return dict(header, raw_sha256=file_sha(output), calls=len(steps),
-                windows8=int((steps + 8 <= len(action)).sum()), jpeg_count=len(jpgs))
+    return dict(
+        header,
+        raw_sha256=file_sha(output),
+        calls=len(steps),
+        windows8=int((steps + 8 <= len(action)).sum()),
+        jpeg_count=len(jpgs),
+    )
 
 
 def starts(call_step, length, horizon):
