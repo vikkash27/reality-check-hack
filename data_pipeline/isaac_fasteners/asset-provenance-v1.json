@@ -1,0 +1,47 @@
+{
+  "schema": "reality-check-asset-provenance-v1",
+  "reference_pack_revision": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+  "real_kit": {
+    "fabrication": "3D printed, confirmed by Vikkash",
+    "print_material": null,
+    "surface_finish": null,
+    "real_world_parameters_measured_in_this_workstream": false
+  },
+  "simulation": {
+    "official_geometry_source": "current organiser kit",
+    "materials_and_scene_physics": "as supplied by the organiser for native scored runs",
+    "scorecard": "original native scorer",
+    "catalogue_variants": "development geometry; pack nominal contact rules used in native authored scenes",
+    "catalogue_revision": "827f45cdffe63ae699351fdba58c50de73e4d40a",
+    "catalogue_attribution": "SimReady Hardware by Project Sim (Kaedim), CC BY 4.0"
+  },
+  "training_join": {
+    "actuation_target_key": "windows[].object_id",
+    "scene_membership": "frozen panel task part IDs",
+    "perception_shape_key": "rows[].physical.*.geometry",
+    "geometry_lookup": "geometry[stock or derivative object ID]",
+    "action_label_source": "native MuJoCo applied commands from replay-verified train parents",
+    "stock_manifest_sha256": "6583fc099366349be4df3e6fa36414e7a5786432a26d7fad37c521c0587ba0ba",
+    "chamfer_manifest_sha256": "a3ec676e18596449df4bea59ab618a8acd9240fe51c67bd185839fba15df1106"
+  },
+  "geometry": {
+    "nut_m12": {"origin": "official_organiser_kit", "shape": "M12 hex nut"},
+    "nut_m24": {"origin": "official_organiser_kit", "shape": "M24 hex nut"},
+    "nut_m30": {"origin": "official_organiser_kit", "shape": "M30 hex nut"},
+    "nut_m36": {"origin": "official_organiser_kit", "shape": "M36 hex nut"},
+    "washer_m16": {"origin": "official_organiser_kit", "shape": "M16 flat ring with a circular through-bore"},
+    "washer_m33": {"origin": "official_organiser_kit", "shape": "M33 flat ring with a circular through-bore"},
+    "nut_shallow_chamfer": {"origin": "local_projectsim_catalogue_derivative", "shape": "35.0004 mm across-flats hex nut, 20 mm thick, 0.6952 mm axial chamfer", "mesh_sha256": "64e7ee14652b66d173be684ec4aa491e23b56782b6802fe5579236d4a739f485"},
+    "nut_deep_chamfer": {"origin": "local_projectsim_catalogue_derivative", "shape": "36.0004 mm across-flats hex nut, 21 mm thick, 1.7969 mm axial chamfer", "mesh_sha256": "d3cd2f11b2ce148bfccd3997627fb1dc3a5c290b9306a165f9f15b7a667d7c2b"},
+    "washer_wide_rim": {"origin": "local_projectsim_catalogue_derivative", "shape": "flat ring with a 60 mm outside diameter, 31 mm bore and 2.5 mm thickness", "mesh_sha256": "d37b5918fb258d3bed1f980884b35beeb95ba530fe98a6cad0bdb60f0fe691d7"},
+    "washer_narrow_rim": {"origin": "local_projectsim_catalogue_derivative", "shape": "flat ring with a 58 mm outside diameter, 36 mm bore and 3.4 mm thickness", "mesh_sha256": "678b4f4a860174485c5289caa52854e2c976e89db42906a113f6892174d84354"}
+  },
+  "render_only_robustness": {
+    "appearance_a": {"legacy_archive_key": "matte", "applies_to": ["target_shader", "table_shader", "lighting"]},
+    "appearance_b": {"legacy_archive_key": "metal", "applies_to": ["target_shader", "table_shader", "lighting"]},
+    "interpretation": "synthetic appearance hypotheses for vision evaluation",
+    "changes_native_contact_physics": false,
+    "observed_real_finish": false,
+    "action_training_eligible": false
+  }
+}

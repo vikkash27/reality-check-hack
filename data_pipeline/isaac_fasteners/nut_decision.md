@@ -13,15 +13,15 @@ Both banks used a third washer or nut, varying initial XY and yaw, the four publ
 
 ## Acceptance and split
 
-Each admitted episode passed the original native score, six consecutive released seat-hold steps, clear distractors and enforced protective stops. Replay regenerated each applied action, state and post-step physics hash and checked the public JPEG bytes for every exported frame. At each 20 Hz sample in the recorded lift and transfer stages, both named pad colliders exerted greater than 0.0001 N normal force on the requested nut. Every transfer sample exceeded 35 mm above the settled start. This gate measures control-boundary contact. No teacher rollout triggered a stop, joint clamp, joint-target limit or TCP/elbow speed clamp. The two banks contain 555 windows from 19 episodes across 13 contributing parent layouts. Six parents supplied two different requested-condition/action pairs from identical initial public inputs.
+Each admitted episode passed the original native score, six consecutive released seat-hold steps, clear distractors and enforced protective stops. Replay regenerated each applied action, state and post-step physics hash and checked the public JPEG bytes for every exported frame. At each 20 Hz sample in the recorded lift and transfer stages, both named pad colliders exerted greater than 0.0001 N normal force on the requested nut. Every transfer sample exceeded 35 mm above the settled start. This gate measures control-boundary contact. No teacher rollout triggered a stop, joint clamp, joint-target limit or TCP/elbow speed clamp. The two banks contain 555 windows from 19 episodes across 13 contributing parent layouts. Six parents supplied a pair of different goal/instruction combinations with different applied actions from identical initial public inputs. A second teacher execution and replay for stock parent 11963824 and deep-chamfer parent 11963901 reproduced all four native journals, all four pad traces and all 118 exported windows byte for byte.
 
-Both panels were frozen before collection. The first checked 807 prior seeds and 440 state hashes. The second checked 815 seeds and 448 state hashes including the stock panel. The two admission sets and archived validation banks have zero matching parent seeds or reset hashes. A separate readback found no matching current RGB/state input among the 70 and 965 archived nontraining inputs in the original windows and pilot100 banks, respectively. All new labels are train-only. A learner fit and independent post-fit evaluation remain open.
+Both panels were frozen before collection. The first checked 807 prior seeds and 440 state hashes. The second checked 815 seeds and 448 state hashes including the stock panel. The two training panels are disjoint. Neither intersects the predeclared exclusion index by seed or reset hash. A separate readback found no matching current RGB/state input among the 70 and 965 archived nontraining inputs in the original windows and pilot100 banks, respectively. All new labels are train-only. A learner fit and independent post-fit evaluation remain open.
 
 ## Reproduction
 
-Run from the repository root with the current participant pack, the archived teacher sources, calibration and an environment containing the pack's MuJoCo, OpenCV, NumPy and Pillow. macOS needs headless CoreGraphics access for native rendering. The two frozen source Git objects may reside in the read-only T3 clone. The local root of this run was `.local/isaac-fasteners/flat-nut-decision-v1`.
+Run from the repository root with the current participant pack, the archived teacher sources, calibration and an environment containing the pack's MuJoCo, OpenCV, NumPy and Pillow. macOS needs headless CoreGraphics access for native rendering. The two frozen source Git objects may reside in the read-only T3 clone. The 288 MiB replay archive contains both frozen panels, all 32 native journals and pad traces, original JPEGs and scores. Its SHA-256 is `0687e42587da32edadbd9f8bfa6f899bf8f683bf83607d1b1404b69dea205a36`. It is stored in the private volume `reality-check-flux3-pilot` at `/isaac-fasteners/20261128T2227/evidence/nut-replay-v1.tar.gz`. The local root of this run was `.local/isaac-fasteners/flat-nut-decision-v1`.
 
-Set `SHARED` to the T3 project's `.local` directory, `RELEASES` to the prepared paired release bundle and `PY` to its native practice Python. Use each exact frozen `panel.json` from the evidence bundle when reproducing the published bank. Fresh layouts need their own exclusion scan and output directory.
+Set `SHARED` to the T3 project's `.local` directory, `RELEASES` to the prepared paired release bundle, `PY` to its native practice Python, `REPLAY_ARCHIVE` to the evidence tarball and `OUT` to a fresh output directory. Use each exact frozen `panel.json` from the evidence bundle when reproducing the published bank. Fresh layouts need their own exclusion scan and output directory.
 
 ```sh
 export RC_ENGINE_DIR="$SHARED/contestant-pack/engine"
@@ -31,6 +31,7 @@ export GIT_ALTERNATE_OBJECT_DIRECTORIES="$SHARED/../.git/objects"
 export PYTHONPATH=.:rc_sdk OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 MOD=data_pipeline.isaac_fasteners
 mkdir -p "$OUT/extern/participant" "$OUT/chamfers"
+tar -xzf "$REPLAY_ARCHIVE" -C "$OUT" panel.json chamfers/panel.json
 git archive 70884103f7517f3aaa7dffef7d4887ca408d4c04 training/nut_perception | tar -xf - -C "$OUT/extern"
 git archive 5ee65e40d5bf6f3ab16800a587aed3b52e8e7fed | tar -xf - -C "$OUT/extern/participant"
 ln -s ../extern "$OUT/chamfers/extern"

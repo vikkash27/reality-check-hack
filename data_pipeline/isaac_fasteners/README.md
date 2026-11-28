@@ -8,7 +8,7 @@ Use the private Modal volume `reality-check-flux3-pilot` and the immutable prefi
 
 `native-references.tar.gz` contains the entire 104-parent MuJoCo bank, with 86 training and 18 validation layouts and 624 current or goal RGB/mask pairs. The target has zero visible pixels in 12 wrist views and one left view. All 104 native reset hashes are unique. Use the Isaac shard archives for cross-renderer pairs.
 
-The matte-grey and metallic variants change target finish, table material and light together. They hold the geometry, camera calibration and physics fixed. The M24 and M36 use the current organiser geometry. The seeded decoy cycles through M16 washer, M12 nut and M30 nut. Native segmentation measures target visibility in all views. Goal images use the organiser’s goal arm pose and the same layout. These data supervise perception. They carry zero expert action labels.
+The two synthetic appearance variants change the target shader, table shader and lighting together. They hold geometry, camera calibration and physics fixed. They are visual robustness hypotheses for a 3D-printed kit with unspecified print material and surface finish. The M24 and M36 use the current organiser geometry. The seeded decoy cycles through M16 washer, M12 nut and M30 nut. Native segmentation measures target visibility in all views. Goal images use the organiser’s goal arm pose and the same layout. These data supervise perception and carry zero expert action labels. [Asset provenance and archive key mapping](asset-provenance-v1.json)
 
 On 18 matched, held-out authored MuJoCo layouts, both the candidate `c11228a` and the parent `7dc723c` completed six cases, all M36, and averaged 29.288 points. Every matched pair had byte-identical applied commands. There were zero stops or clamps. Each episode used the published native scorer, current pack and exact `ab823f4` camera calibration. At step zero, the candidate grounded a placement in 12 of 18 native inputs and zero of 36 Isaac inputs. Fixture registration was the first failure on 30 Isaac inputs. This measures an RGB transfer gap on geometrically matched images.
 
@@ -23,6 +23,8 @@ Isaac Lab 3.0 also completed the 970-step replay in its own `SimulationContext`,
 ## Native action-data admission
 
 The separate flat-nut training bank contributes 555 native MuJoCo action windows from 13 independent train-only parents. It includes 172 stock flat-M24 windows and 60 deep-chamfer Project Sim M24 windows. The frozen release missed every M24 grasp on the eight matched stock training resets. The teacher completed six there. The published bundles retain the exact admitted cases, source pins, applied-action hashes and contact gates. [23:10 decision and artifact paths](DECISION_2310.md)
+
+The new morphology cases use local derivatives of the pinned public Project Sim catalogue and the verified collision meshes. Join `asset-provenance-v1.json` on the target’s manifest `object_id` and use the frozen scene specs for distractor geometry. The shell, active Modal workspace, designated project environment files and named Keychain checks had no Project Sim credential at 23:02 London. The workstream used zero vendor generation credits. The prepared washer request specifies dimensions and geometry. [Training metadata](asset-provenance-v1.json) · [Shape-only request](projectsim-washer-shape-v2.json)
 
 ## Reproduce
 

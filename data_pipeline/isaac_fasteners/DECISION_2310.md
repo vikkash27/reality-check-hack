@@ -11,6 +11,8 @@ On those same eight M24 resets, both frozen release policies made zero bilateral
 
 The stock windows and exact admitted rows are in the private Modal volume `reality-check-flux3-pilot`, at `/isaac-fasteners/20261128T2227/training/flat-nut-stock-v1.tar.gz`. The archive SHA-256 is `4a8eedfe88ee37da89dc17257412707f0569a9d5c55e4d0a533c0ade26097c07`. The included `manifest.json` is SHA-256 `6583fc099366349be4df3e6fa36414e7a5786432a26d7fad37c521c0587ba0ba`. All 379 window payloads match that manifest.
 
+In the same training folder, `asset-provenance-v1.json` identifies the supplied 3D-printed kit geometry and the local catalogue derivatives by object ID. It gives separate identifiers to the synthetic render styles. The scored native runs use the organiser’s materials, physics and scorer. [Training geometry metadata](asset-provenance-v1.json)
+
 ## Geometry and simulator gates
 
 Both Project Sim M24 derivatives passed four passive mixed-scene pocket drops each. Stock M24 also passed four. Stock M36 passed three and settled outside the native seating tolerance after the 15° release. These checks validate pocket fit for the tested releases. The native teacher’s actual reach, grip and scored hold determine action-label admission. [Pocket fit measurements](seat-fit-v1.json)
