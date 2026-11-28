@@ -2,6 +2,21 @@
 
 Use the repository root for all commands. The shared Modal volume is `reality-check-flux3-pilot` in environment `main`. Only the four seeds listed in the source manifest enter the test. The previous randomized Isaac pilot established the converter and cached image. Its train and development images are separate from this panel.
 
+## Replay the saved capture
+
+Download the checked archive to skip both scene conversion and the billed renderer. Then continue at **Frozen models and scoring**.
+
+```sh
+MOD=evaluation.isaac_pickup_alignment
+RUN="$PWD/.local/dex17-saved"
+mkdir -p "$RUN"
+modal volume get reality-check-flux3-pilot /evaluations/dex17/isaac-transfer/de2b96cb4a/capture.tar.gz "$RUN/capture.tar.gz"
+shasum -a 256 "$RUN/capture.tar.gz"
+tar -xzf "$RUN/capture.tar.gz" -C "$RUN"
+```
+
+Expected SHA-256 is `f638cfaee42cf2cce98e01df9c55666caa8880fa596ab5c20c6b752497d180d6`.
+
 ## CPU preparation
 
 Set `ENGINE` to the **engine directory inside the portal pack** published at `60b22acaa2deda6b93b18d8af04e178f62a7c561`. Set `ENGINE_PY` to Python with the pack's MuJoCo 4.0.1, NumPy, Pillow and OpenUSD 25.11. The installer for the supplied practice engine and `usd-core==25.11` provides these dependencies. Choose a fresh output directory.
