@@ -102,10 +102,11 @@ def main(fit_run, seed, steps, name):
 
     base = Path("/flux/models/d540a6a8034004c43eb81758d2ca6ab645882126")
     fit_dir = Path("/flux/runs") / fit_run
+    fit_report_sha = hashlib.sha256((fit_dir / "report.json").read_bytes()).hexdigest()
     output = Path("/flux/runs") / name
     output.mkdir(exist_ok=False)
     report = {"fit_run": fit_run, "trials": [], "journal_volume_directory": str(output),
-              "gpu": torch.cuda.get_device_name(), "torch": str(torch.__version__)}
+              "gpu": torch.cuda.get_device_name(), "torch": str(torch.__version__), "fit_report_sha256": fit_report_sha}
     SCRATCH.mkdir(exist_ok=True)
     (SCRATCH / "nvidia-egl.json").write_text(json.dumps(
         {"file_format_version": "1.0.0", "ICD": {"library_path": "libEGL_nvidia.so.0"}}))

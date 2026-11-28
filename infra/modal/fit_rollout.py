@@ -62,7 +62,10 @@ def launch(args):
                 tar.extractall(root, filter="data")
             training = args.fit_source / "training"
             worker = Path(__file__).with_name("fit_rollout_worker.py")
-            record.update(worker_sha256=sha256(worker), fit_loader_sha256=sha256(training / "playground_fit.py"))
+            record.update(worker_sha256=sha256(worker), fit_loader_sha256=sha256(training / "playground_fit.py"),
+                          camera_preprocessor_sha256=sha256(training / "playground_fit_data.py"),
+                          rollout_source_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT,
+                                                                       text=True).strip())
             image = (image.add_local_dir(root / "src", "/upstream")
                      .add_local_dir(training, "/team/training", ignore=["**/__pycache__/**", "*.pyc"])
                      .add_local_dir(ROOT / "policy", "/team/policy", ignore=["**/__pycache__/**", "*.pyc"])
