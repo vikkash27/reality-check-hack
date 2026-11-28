@@ -1,0 +1,344 @@
+{
+ "task": "DEX-16",
+ "refs": {
+  "run88": "8db9cd58780dcdebb055a58fcc8d5b9151e161cd",
+  "grey_kit_adapter": "3e8f147e05ef6a40f78fffab9c690de9e992a539",
+  "nut_perception": "17e77e640fa8712f61efc6f17d18ff014274d061",
+  "washer": "1090660fb68beebeaed5211a7ae3d848f6aa3266",
+  "curriculum": "643a49468f4370cc3d35e88dd506c7b6715bc85b"
+ },
+ "counts": {
+  "PROVEN": 17,
+  "UNVERIFIABLE": 2,
+  "REJECT": 3,
+  "FAIL": 4,
+  "WARN": 1
+ },
+ "checks": [
+  {
+   "check": "run88.total_reweighted",
+   "status": "PROVEN",
+   "detail": "(public + 1.5*hidden)/8.0 = 14.523 vs 14.52"
+  },
+  {
+   "check": "run88.bolt_to_tray.mean_and_denominator",
+   "status": "PROVEN",
+   "detail": "mean 76.19 vs 76.19; completed 3/4"
+  },
+  {
+   "check": "run88.bolt_and_nut_to_fixture.mean_and_denominator",
+   "status": "PROVEN",
+   "detail": "mean 39.99 vs 39.99; completed 2/4"
+  },
+  {
+   "check": "kit_native.paired_flips",
+   "status": "PROVEN",
+   "detail": "n=64 gains=11 losses=0 exact McNemar p=0.0009766"
+  },
+  {
+   "check": "kit_native.reset_hashes_committed",
+   "status": "UNVERIFIABLE",
+   "detail": "64 native pairs carry no reset/camera hash in Git; README 'matched pairs share initial physics' is only machine-checkable for the 8 AMD64 journals",
+   "severity": "low"
+  },
+  {
+   "check": "amd64.same_reset_and_six_camera_hashes",
+   "status": "PROVEN",
+   "detail": "8 journals x arms ['baseline', 'handoff', 'kit']"
+  },
+  {
+   "check": "sealed_kit.denominators",
+   "status": "PROVEN",
+   "detail": "13 cases / 11 parents; families {'bolt_insert': 3, 'nut_pocket': 5, 'tray': 4, 'ordered': 1}; siblings ['parent-03', 'parent-04'] scored with parent"
+  },
+  {
+   "check": "grey_kit.same_reset_and_obs_hash",
+   "status": "PROVEN",
+   "detail": "4 layouts, arms ['classical', 'flux2', 'flux31']"
+  },
+  {
+   "check": "grey_kit.executed_action_hash",
+   "status": "UNVERIFIABLE",
+   "detail": "engine.py records no per-episode action hash; causal control relies on first_close/score only",
+   "severity": "low"
+  },
+  {
+   "check": "grey_kit.gpu_flux31_vs_classical",
+   "status": "REJECT",
+   "detail": {
+    "n": 3,
+    "placed": [
+     2,
+     2
+    ],
+    "mean_score_delta": -0.7045111885897168,
+    "score_wins": 1,
+    "score_losses": 2
+   }
+  },
+  {
+   "check": "grey_kit.causal_control_same_reset_as_flux",
+   "status": "FAIL",
+   "detail": "zero/early-hold control exists only on the Mac CPU renderer (0 reset hashes shared with GPU FLUX arms); state31 vs early_hold there: placed (2, 3), mean delta -29.19. FLUX-vs-zero is not paired",
+   "severity": "low"
+  },
+  {
+   "check": "nut.same_reset_and_wire_hash",
+   "status": "PROVEN",
+   "detail": "11 arms x 16 requests; mismatch []"
+  },
+  {
+   "check": "nut.arm_table",
+   "status": "PROVEN",
+   "detail": {
+    "disabled": {
+     "placed": 6,
+     "n": 16,
+     "changed_vs_flux": 6,
+     "mean_score": 33.768
+    },
+    "flux-goal": {
+     "placed": 0,
+     "n": 16,
+     "changed_vs_flux": 15,
+     "mean_score": 0.0
+    },
+    "flux-instruction": {
+     "placed": 0,
+     "n": 16,
+     "changed_vs_flux": 15,
+     "mean_score": 0.0
+    },
+    "flux-native_goal": {
+     "placed": 0,
+     "n": 16,
+     "changed_vs_flux": 15,
+     "mean_score": 0.0
+    },
+    "flux-native_instruction": {
+     "placed": 11,
+     "n": 16,
+     "changed_vs_flux": 0,
+     "mean_score": 61.248
+    },
+    "flux": {
+     "placed": 11,
+     "n": 16,
+     "changed_vs_flux": 0,
+     "mean_score": 61.248
+    },
+    "rgb-goal": {
+     "placed": 0,
+     "n": 16,
+     "changed_vs_flux": 15,
+     "mean_score": 0.0
+    },
+    "rgb-instruction": {
+     "placed": 0,
+     "n": 16,
+     "changed_vs_flux": 15,
+     "mean_score": 0.0
+    },
+    "rgb": {
+     "placed": 11,
+     "n": 16,
+     "changed_vs_flux": 0,
+     "mean_score": 61.248
+    },
+    "shipping": {
+     "placed": 5,
+     "n": 16,
+     "changed_vs_flux": 15,
+     "mean_score": 28.35
+    },
+    "zero": {
+     "placed": 11,
+     "n": 16,
+     "changed_vs_flux": 0,
+     "mean_score": 61.248
+    }
+   }
+  },
+  {
+   "check": "nut.causal_flux_vs_zero_rgb",
+   "status": "FAIL",
+   "detail": "zero-feature and RGB arms emit byte-identical action streams to FLUX on every request: no causal model contribution to factual placements (correctly reported in HANDOFF)"
+  },
+  {
+   "check": "nut.action_hash_is_executed_rows",
+   "status": "FAIL",
+   "detail": "action_sha256 hashes every full policy response incl. unexecuted chunk tails and the post-done chunk. Equality claims stay valid; 'action streams changed' counts (shipping 15, disabled 6, native_goal 15) may include tail-only differences",
+   "severity": "low"
+  },
+  {
+   "check": "washer.split_disjoint",
+   "status": "PROVEN",
+   "detail": "6 seed groups pairwise disjoint"
+  },
+  {
+   "check": "washer.denominators",
+   "status": "PROVEN",
+   "detail": {
+    "pilot_train": 6,
+    "fresh_train": 24,
+    "curriculum_train": 4,
+    "washer_test": 12,
+    "bolt_test": 2,
+    "fixture_test": 2
+   }
+  },
+  {
+   "check": "washer.curriculum_parents_are_train_arm",
+   "status": "PROVEN",
+   "detail": "curriculum arms ['train', 'validation', 'sealed']; washer curriculum_train [7942101, 7942103, 7942105, 7942107]"
+  },
+  {
+   "check": "washer.executed_row_hash",
+   "status": "PROVEN",
+   "detail": "hashes env.target delta after each env.step and breaks on done: true executed rows only"
+  },
+  {
+   "check": "washer.same_reset_and_decision_jpeg",
+   "status": "PROVEN",
+   "detail": "16 cases; report.py asserts identical initial hash and release JPEG across arms"
+  },
+  {
+   "check": "washer.flux_gate",
+   "status": "REJECT",
+   "detail": {
+    "reasons": [
+     "rgb: candidate worse (baseline)",
+     "rgb_only: candidate worse (baseline)",
+     "train_mean: candidate worse (baseline)",
+     "zero: no paired evidence candidate is better (causal)",
+     "random: no paired evidence candidate is better (causal)"
+    ],
+    "incumbent": {
+     "placed": [
+      11,
+      8
+     ],
+     "placement_wins": 3,
+     "placement_losses": 0,
+     "mcnemar_p": 0.25,
+     "mean_score_delta": 25.050222695933257,
+     "score_wins": 10,
+     "score_losses": 1,
+     "sign_flip_p": 0.0087890625
+    },
+    "rgb": {
+     "placed": [
+      11,
+      12
+     ],
+     "placement_wins": 0,
+     "placement_losses": 1,
+     "mcnemar_p": 1.0,
+     "mean_score_delta": -7.181826346852684,
+     "score_wins": 3,
+     "score_losses": 2,
+     "sign_flip_p": 0.9375
+    },
+    "rgb_only": {
+     "placed": [
+      11,
+      12
+     ],
+     "placement_wins": 0,
+     "placement_losses": 1,
+     "mcnemar_p": 1.0,
+     "mean_score_delta": -7.1645778338811255,
+     "score_wins": 3,
+     "score_losses": 2,
+     "sign_flip_p": 0.9375
+    },
+    "train_mean": {
+     "placed": [
+      11,
+      12
+     ],
+     "placement_wins": 0,
+     "placement_losses": 1,
+     "mcnemar_p": 1.0,
+     "mean_score_delta": -8.014375211409204,
+     "score_wins": 2,
+     "score_losses": 5,
+     "sign_flip_p": 0.453125
+    },
+    "zero": {
+     "placed": [
+      11,
+      11
+     ],
+     "placement_wins": 1,
+     "placement_losses": 1,
+     "mcnemar_p": 1.0,
+     "mean_score_delta": 1.6194284313895342,
+     "score_wins": 7,
+     "score_losses": 3,
+     "sign_flip_p": 0.544921875
+    },
+    "random": {
+     "placed": [
+      11,
+      10
+     ],
+     "placement_wins": 1,
+     "placement_losses": 0,
+     "mcnemar_p": 1.0,
+     "mean_score_delta": 6.856486230372112,
+     "score_wins": 5,
+     "score_losses": 4,
+     "sign_flip_p": 0.71875
+    }
+   }
+  },
+  {
+   "check": "washer.rgb_gate_vs_fixed_offset",
+   "status": "REJECT",
+   "detail": {
+    "reasons": [
+     "train_mean: no paired evidence candidate is better (baseline)"
+    ],
+    "vs_train_mean": {
+     "placed": [
+      12,
+      12
+     ],
+     "mean_score_delta": -0.8325488645565192,
+     "score_wins": 2,
+     "score_losses": 4,
+     "sign_flip_p": 0.34375
+    },
+    "note": "train_mean was chosen after seeing RGB test outcomes; any 12/12 arm here is test-selected, so neither RGB nor train_mean is promotable on this panel"
+   }
+  },
+  {
+   "check": "washer.bolt_fixture_regression_hash",
+   "status": "PROVEN",
+   "detail": "2 bolt + 2 fixture cases byte-identical"
+  },
+  {
+   "check": "washer.causal_controls_in_distribution",
+   "status": "FAIL",
+   "detail": "zero mode feeds raw zeros before (x-mean)/scale; random draws one per-frame N(mean,std) across all 1440 channels. Neither is the training-mean point, so a FLUX>zero/random win could come from extrapolated offsets. Did not inflate the published result (zero tied FLUX 11/12). Use the train-mean feature and a cross-case feature permutation. See test_gate.WasherControlRepro",
+   "severity": "low"
+  },
+  {
+   "check": "curriculum.sealed_frozen_32",
+   "status": "PROVEN",
+   "detail": "sealed 7942500..7942531 n=32, disjoint from train/validation; outcomes not read"
+  },
+  {
+   "check": "curriculum.sealed_not_assembled",
+   "status": "PROVEN",
+   "detail": "assemble.py ledger only admits train/validation cases"
+  },
+  {
+   "check": "curriculum.mixed_split_shard",
+   "status": "WARN",
+   "detail": "['shard-00'] hold both train and validation windows; per-row split preserved by assemble.py, but consumers taking whole shards as 'training' must filter split",
+   "severity": "low"
+  }
+ ]
+}
