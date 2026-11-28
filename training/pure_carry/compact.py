@@ -13,6 +13,7 @@ from torch.nn import functional as F
 from training.pure_vla.model import load_policy, tokenize
 
 BASE = '093539de0c5633194670ddb1399b03bbd2d8956c574f8a2d0995d84199b58cfb'
+COMPACT_INPUT = '9a9b1c0078b9c2a2f5e05f0357ae2056b0ec3b850a0f301055e57f19c05e41f9'
 ORIGINAL = '71cd7d2ebd87ca251868572531126a94360fcae76ddce4dae35bb20819a76077'
 
 
@@ -25,7 +26,10 @@ def load_windows(root, original):
     assert manifest['index_sha256'] == ORIGINAL
     records = [r for r in manifest['records'] if r['split'] == 'train']
     assert len(records) == 300 and len({r['scene_group'] for r in records}) == 300
-    with np.load(original / 'original300.npz', allow_pickle=False) as z:
+    archive = original / 'original300.npz'
+    if sha256(archive.read_bytes()).hexdigest() != COMPACT_INPUT:
+        raise ValueError('Original cloud compact dataset changed')
+    with np.load(archive, allow_pickle=False) as z:
         old = {k: z[k] for k in ('images', 'state', 'action')}
         old['tokens'] = np.asarray([tokenize(t) for t in z['instruction']])
     old['mask'] = np.ones(old['action'].shape[:2], bool)
@@ -94,7 +98,7 @@ def main():
     extra = np.concatenate([rng.permutation(len(rows)) for _ in range(len(slots)//len(rows)+1)])[:len(slots)]
     treated[slots] = n + extra
     args.output.mkdir(parents=True, exist_ok=False)
-    report = dict(base=BASE, train_parents=300, terminal_parent_count=len({r[0] for r in rows}),
+    report = dict(base=BASE, compact_input_sha256=COMPACT_INPUT, train_parents=300, terminal_parent_count=len({r[0] for r in rows}),
                   terminal_windows=len(rows), generic_windows=n, terminal_draws=len(slots), draws=draws,
                   terminal_data_hash=sha256(json.dumps(rows).encode()).hexdigest(), gpu=torch.cuda.get_device_name(),
                   torch=str(torch.__version__), optimizer='AdamW 0.0003 cosine to 0.00005, batch 128, clip norm 5')
