@@ -1,0 +1,20 @@
+{
+  "task": "DEX-10 follow-on",
+  "learner_source": "f0a86eb",
+  "overlay_sha256": "2170dcc997af9045af25007c426ba285f713f83be1af60125efa31f0a807be80",
+  "state_only_control_sha256": "83c8ba0e89c83294f1373ee09fd99726f976896d7775dbabceb24ae4e3ca862b",
+  "classical_controls": ["0e70938", "7dc723c"],
+  "pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+  "scenario": "bolt_to_tray",
+  "profile": "public",
+  "max_steps": 360,
+  "diagnostic": [10038, 861214, 861222],
+  "holdout": [4906312, 4906313, 4906314, 4906315],
+  "holdout_design": "Two fresh public bolt and two washer layouts. All views and counterfactuals of a reset remain grouped. No tuning once any holdout is rendered.",
+  "intervention": "Intercept premature close on the first grasp attempt. Ground a unique changed grey part in current versus goal side RGB, refine from the live wrist, correct the approach and lift using IK. Return control to the frozen learner after lift. Unmatched instructions, unchanged goals and ambiguous source components must abstain.",
+  "counterfactuals": "Same reset with unmatched instruction and current triplet copied into goal. Same goal and source pixels with synthetic near versus far palm, same close proposal.",
+  "primary": "Count engine success (released and settled placement) and target-contact lift >= 0.03 m separately. Also log first commanded close, measured opening, contact geoms, wrong-part contact, safety stop and controller provenance.",
+  "gate": "Require a paired placement gain on fresh live FLUX parents, no fresh placement loss or new protective stop, and correct abstention in counterfactuals. Otherwise retain the classical release and report the failure.",
+  "cpu_panel": "Full seven-parent paired state-and-clock comparison plus both classical exports. State-and-clock is the frozen DEX-10 ablation, never a proxy score for FLUX.",
+  "gpu_panel": "One RTX PRO 6000, timeout <= 290 s, no retries. Run fresh pairs in listed order, then guarded diagnostics with archived exact baseline reset verification when time allows. Record incomplete pairs. No weights updated."
+}
