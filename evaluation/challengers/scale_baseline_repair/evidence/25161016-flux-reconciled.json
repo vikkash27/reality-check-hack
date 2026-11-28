@@ -1,0 +1,355 @@
+{
+  "case": {
+    "seed": 25161016,
+    "task": "bolt_and_nut_to_fixture",
+    "room": "industrial_bay",
+    "dx_m": 0
+  },
+  "source": "/tmp/rc-grey-kit-export",
+  "initial_hash": "263b585cebbaa93191ffd063542c1b65ef604177d06bc1d80ed23fef53b0f3ae",
+  "reset_camera_sha256": {
+    "images": {
+      "wrist": "b74be08bf5ee3eef7da938047764fb0e916e6f6593970bfab46791801dffb776",
+      "left": "5a0ff06ba2ddf21ec11313fce2ee003c88a5b2b19028f2598f42768600d59078",
+      "right": "52750443cd60e7f2e357f44507f246d16d47c42cd812b183653ae0e9aa010623"
+    },
+    "goal": {
+      "wrist": "444fc815aae8691f137a70edb16477dc72d18e4de9aea42b1ea4ab3c6d59a960",
+      "left": "847404f8a0be475c56ad18d69d0f7f17d189eb13b9b3071bedf1e26d3ce3ae4f",
+      "right": "9152a65cd53184ed52caa6a7b556c5c82bfba1adb68db32ff6af43fa7b89e9ab"
+    }
+  },
+  "applied_sha256": "d816796f8ce87b455e119905e1595d30ffc3ec6b36ccac9c2c5d52f584c819a1",
+  "terminal_hash": "44c91649dca3574614acb57f5f50841b54bcaca02e3ff6e0768eeda4631871b3",
+  "steps": 1200,
+  "success": false,
+  "score": 7.6301045377042644,
+  "protective_stop": null,
+  "stages": [
+    {
+      "step": 0,
+      "phase": "smaller_bolt_to_hole/approach",
+      "diagnostic": {
+        "stage": "smaller_bolt_to_hole/approach",
+        "reason": null,
+        "finished": [],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 84,
+      "phase": "smaller_bolt_to_hole/descend",
+      "diagnostic": {
+        "stage": "smaller_bolt_to_hole/descend",
+        "reason": null,
+        "finished": [],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 102,
+      "phase": "smaller_bolt_to_hole/close",
+      "diagnostic": {
+        "stage": "smaller_bolt_to_hole/close",
+        "reason": null,
+        "finished": [],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 132,
+      "phase": "smaller_bolt_to_hole/lift",
+      "diagnostic": {
+        "stage": "smaller_bolt_to_hole/lift",
+        "reason": null,
+        "finished": [],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 282,
+      "phase": "smaller_bolt_to_hole/failed",
+      "diagnostic": {
+        "stage": "smaller_bolt_to_hole/failed",
+        "reason": null,
+        "finished": [],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 288,
+      "phase": "nut_to_pocket/observe",
+      "diagnostic": {
+        "stage": "nut_to_pocket/observe",
+        "reason": null,
+        "finished": [
+          {
+            "skill": "smaller_bolt_to_hole",
+            "step": 288,
+            "stage": "failed",
+            "reason": "waypoint_timeout_lift",
+            "done": false
+          }
+        ],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 400,
+      "phase": "nut_to_pocket/orient",
+      "diagnostic": {
+        "stage": "nut_to_pocket/orient",
+        "reason": null,
+        "finished": [
+          {
+            "skill": "smaller_bolt_to_hole",
+            "step": 288,
+            "stage": "failed",
+            "reason": "waypoint_timeout_lift",
+            "done": false
+          }
+        ],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 424,
+      "phase": "nut_to_pocket/descend",
+      "diagnostic": {
+        "stage": "nut_to_pocket/descend",
+        "reason": null,
+        "finished": [
+          {
+            "skill": "smaller_bolt_to_hole",
+            "step": 288,
+            "stage": "failed",
+            "reason": "waypoint_timeout_lift",
+            "done": false
+          }
+        ],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 456,
+      "phase": "nut_to_pocket/close",
+      "diagnostic": {
+        "stage": "nut_to_pocket/close",
+        "reason": null,
+        "finished": [
+          {
+            "skill": "smaller_bolt_to_hole",
+            "step": 288,
+            "stage": "failed",
+            "reason": "waypoint_timeout_lift",
+            "done": false
+          }
+        ],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 488,
+      "phase": "nut_to_pocket/lift",
+      "diagnostic": {
+        "stage": "nut_to_pocket/lift",
+        "reason": null,
+        "finished": [
+          {
+            "skill": "smaller_bolt_to_hole",
+            "step": 288,
+            "stage": "failed",
+            "reason": "waypoint_timeout_lift",
+            "done": false
+          }
+        ],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 608,
+      "phase": "nut_to_pocket/transfer",
+      "diagnostic": {
+        "stage": "nut_to_pocket/transfer",
+        "reason": null,
+        "finished": [
+          {
+            "skill": "smaller_bolt_to_hole",
+            "step": 288,
+            "stage": "failed",
+            "reason": "waypoint_timeout_lift",
+            "done": false
+          }
+        ],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 648,
+      "phase": "nut_to_pocket/lower",
+      "diagnostic": {
+        "stage": "nut_to_pocket/lower",
+        "reason": null,
+        "finished": [
+          {
+            "skill": "smaller_bolt_to_hole",
+            "step": 288,
+            "stage": "failed",
+            "reason": "waypoint_timeout_lift",
+            "done": false
+          }
+        ],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 680,
+      "phase": "nut_to_pocket/release",
+      "diagnostic": {
+        "stage": "nut_to_pocket/release",
+        "reason": null,
+        "finished": [
+          {
+            "skill": "smaller_bolt_to_hole",
+            "step": 288,
+            "stage": "failed",
+            "reason": "waypoint_timeout_lift",
+            "done": false
+          }
+        ],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 712,
+      "phase": "nut_to_pocket/retreat",
+      "diagnostic": {
+        "stage": "nut_to_pocket/retreat",
+        "reason": null,
+        "finished": [
+          {
+            "skill": "smaller_bolt_to_hole",
+            "step": 288,
+            "stage": "failed",
+            "reason": "waypoint_timeout_lift",
+            "done": false
+          }
+        ],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 760,
+      "phase": "nut_to_pocket/done",
+      "diagnostic": {
+        "stage": "nut_to_pocket/done",
+        "reason": null,
+        "finished": [
+          {
+            "skill": "smaller_bolt_to_hole",
+            "step": 288,
+            "stage": "failed",
+            "reason": "waypoint_timeout_lift",
+            "done": false
+          }
+        ],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 768,
+      "phase": "await_score",
+      "diagnostic": {
+        "stage": "await_score",
+        "reason": null,
+        "finished": [
+          {
+            "skill": "smaller_bolt_to_hole",
+            "step": 288,
+            "stage": "failed",
+            "reason": "waypoint_timeout_lift",
+            "done": false
+          },
+          {
+            "skill": "nut_to_pocket",
+            "step": 768,
+            "stage": "done",
+            "reason": "",
+            "done": true
+          }
+        ],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    }
+  ],
+  "goals": {
+    "small_bolt": {
+      "first_pad": 113,
+      "first_contact_lift_10mm": 139,
+      "first_contact_lift_55mm": 143,
+      "first_met": null,
+      "max_gain_m": 0.23472018498655015,
+      "min_distance_m": 0.2728448756188695,
+      "final": {
+        "gain_m": 5.9617944957792227e-05,
+        "distance_m": 0.2749884279111981,
+        "met": false,
+        "pose": false,
+        "released": true,
+        "pad": false
+      }
+    },
+    "nut": {
+      "first_pad": 467,
+      "first_contact_lift_10mm": 481,
+      "first_contact_lift_55mm": 500,
+      "first_met": 692,
+      "max_gain_m": 0.18802816956637275,
+      "min_distance_m": 0.0005194282121590533,
+      "final": {
+        "gain_m": 0.10203408690958972,
+        "distance_m": 0.0005342915908794141,
+        "met": true,
+        "pose": true,
+        "released": true,
+        "pad": false
+      }
+    }
+  },
+  "mix": "flux",
+  "reconcile": true,
+  "max_tracked_target_error_rad": 0.0,
+  "max_nominal_target_drift_rad": 0.04938931672135283
+}

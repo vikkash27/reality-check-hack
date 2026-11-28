@@ -1,0 +1,104 @@
+{
+  "input_commit": "81ca49d9e4cb5c2bba4afc3a88d08440f28f6709",
+  "original_freeze": {
+    "models": {
+      "flux": "857324a11cb5074443c7b7fc1688872932ca8828b097a125b650cf4283fe4248",
+      "state": "3c4d4a01fe0bd449f53b7ff1a1405ae32debb187f991670d17ca9e6fb881b105",
+      "rgb": "6fabd539b82c12ce354cea70f5ffa844daead35b0cde218bab7b7ba60fdfcdb2"
+    },
+    "panel": [
+      {
+        "seed": 25161000,
+        "task": "bolt_to_tray",
+        "room": "office",
+        "dx_m": 0
+      },
+      {
+        "seed": 25161001,
+        "task": "bolt_to_tray",
+        "room": "workshop",
+        "dx_m": 0
+      },
+      {
+        "seed": 25161016,
+        "task": "bolt_and_nut_to_fixture",
+        "room": "industrial_bay",
+        "dx_m": 0
+      },
+      {
+        "seed": 25161017,
+        "task": "bolt_and_nut_to_fixture",
+        "room": "real_cell",
+        "dx_m": 0
+      }
+    ],
+    "arms": [
+      "shadow",
+      "flux",
+      "zero",
+      "state",
+      "rgb",
+      "standalone"
+    ],
+    "evaluator": "e7c1715bca0ec9c575216a50418727621115da8b8dc8de4c02fe2baf687b79ac",
+    "mixer": "6054c83e17afa09710c1da8a71ffde17cd0f3be254acf4f7e7e4004d6f85a854",
+    "policy": "f681ac04d8eadcf67198374f82d0d811bb201e9a9cf83a4b2dac59597b66bf8e",
+    "pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+    "executor": "7dc723c6ce81fac35d72a179f6be42bc5663d0c3",
+    "os": "macOS-27.0-arm64-arm-64bit",
+    "hardware": "arm64",
+    "safety": "enforce",
+    "fit": "44cd49f53f5df8d9b8c60f8ce98f0068f1bad2579652d1c04216bc347a37b24b"
+  },
+  "panel": "fresh",
+  "seeds": [
+    25161100,
+    25161101,
+    25161116,
+    25161117
+  ],
+  "student_module_sha256": "f681ac04d8eadcf67198374f82d0d811bb201e9a9cf83a4b2dac59597b66bf8e",
+  "teacher_sources": {
+    "bolt_transport/__init__.py": "ff2cae12a3cab084fc784f9d8b4dc5720310c348bbdfc85d8b16cda6f350b5e8",
+    "bolt_transport/controller.py": "10d6bd43f6a73672f7d21746fba4a6f2596b07fd0f5e1bc2bbb95154b749d248",
+    "bolt_transport/entrypoint.py": "31670fee9983065dad262ae1d733f48e3d42d97646cc1ba547bc5e246d3c8594",
+    "bolt_transport/pose.py": "8efa99e096315d9304909d78b77a90e9c467b3213025de5899443dbcca643eb9",
+    "challenger.py": "06003d31a1ea0ae7b65b5827895a231f38bb34a9636d80df232fb20748b456e4",
+    "clipped_tray.py": "571381bf1ffbdd8d489b08abae9762ace509b088fab4707beeca49e6a1cd4901",
+    "combined/__init__.py": "1c5b58604c5e6e2c6899893a4a0f5179a48a894c8a054a69575475be7868e8bc",
+    "combined/policy.py": "8cc3e35bd8aa191add156b069ef17206c491ce4ab1e94ca2bb90771fa49c8be1",
+    "fastener_goals/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fastener_goals/grounding.py": "fee0e207dee02ee9f8e5d1f5b6e0d9d57ba870c834d6bd3399e2a9ef9fd1adf4",
+    "fastener_goals/policy.py": "147e2be8762194a17d2906dd651b06b53849797643911adb057cbaf6414250e2",
+    "fixture/__init__.py": "41cf7a68dd805a5d0db3494c2e295423545867ed5e346138b36383ac466bb6f1",
+    "fixture/bolt.py": "4a707c438dec16ac8352a5c195fcb11753f1bc1bad929f7265657bf0faf3cddb",
+    "fixture/bolt_identity.py": "34b2b52483f5302865021c5dbe97a547c4766d6a7820811fe453d0856a4e6fcc",
+    "fixture/clearance.py": "787534493da8f79c83cbe3d72a5d769e4c2043019f284820a2a512957a29a059",
+    "fixture/guarded.py": "a7eda9b25628414a320aef5cd9b44a850f46ab65ca5d188fe8ce405c5f8a707a",
+    "fixture/intent.py": "96220308222d43becd1b9bfb162affda103f428f8942142e9d1e80c3b6126599",
+    "fixture/nut.py": "d3d6053c9be143896aec933c7c9ba2c46be3ac7448964a1e3ff0bd070183b1b8",
+    "fixture/perception.py": "423af34469c92a7eebaceddfe57637523d97af6b799ebee2891ae118be1fc419",
+    "fixture/policy.py": "88754a0811dd8aacc7f8ce430f3240f6dbbab1662149f5071ace9ed165c903ea",
+    "hybrid/__init__.py": "89b2d99dc40d9a007ba2ddd06ba212ede9a7e49bc1dd688d11018a64c93353c6",
+    "hybrid/planner.py": "b16826da0072edaed1b394e218b6eaf3bbe6598bbcf1cfc1c7500f12105a3b07",
+    "hybrid/policy.py": "9d9beb176a15edd165b515104dd024acc4a728f73303cc8c2258305f937c4cdb",
+    "kinematics.py": "50556d2e72ec56760f7d5f016e6f9d17c334085c04c4a39fd534b6284d94ded5",
+    "kit_choice.py": "0c9b48c38e804145bd94cfe81c0f314a28183b486fcc3c99a68ab80a18f951c5",
+    "parameters.py": "46bcd900fb9959da8637933469694ee8992967ef90dcc205c4219c8f27c9636d",
+    "registration.py": "8a7a26594394712adad6ac39fa55ae9c990fd7c928ef9a6f9b411e24abb1c836",
+    "scripts/make_example_weights.py": "4e45a043fb78e6bb1302d71a9a1c7b26cdc467b8d9a45a5abc85a00182d7623d",
+    "scripts/selftest.py": "e079a54c1a25707cb2e4fa2048993d96959e63f47fdc3393adc4ff280785a906",
+    "transfer_dispatch/__init__.py": "fca08260a2f1809be9d659d37f782763bd7ac44a8ae875abadeed15a229b44df",
+    "transfer_dispatch/constraints/__init__.py": "2a064c096434d3c397f0d104f4a020542cbcf8dc33d9da5a3b0aeab3b49e61b7",
+    "transfer_dispatch/constraints/controller.py": "97e605ec218791405edf2f58bd2877111b509e021afc9a0227e6f3cd52534092",
+    "transfer_dispatch/constraints/vision.py": "a62528eab87faafe084b744497262c8f4bc0c1512f7d13c73b4619e52743a59b",
+    "transfer_dispatch/goals.py": "401383e1ee8ce3254c79f8ab830f0a286c8e95ca7d9e06d57c7056f3467808a5",
+    "transfer_dispatch/observer.py": "584faa7076c8c41735def701cbe33f4685ee3df117aca286fe260b1a0466a5f5",
+    "transfer_dispatch/policy.py": "5f4244d121efb2e61deb1e9a25e7a74f99b666153486454f7134d9eed88f84ad",
+    "tray.py": "8dfa3c187ac148cbe1f1e9b3c40b2c3fd2e7ab3a34972058d9b27658454d6f94",
+    "vision.py": "954b554113f5b4f4a5f153f0842f3e0ea68ccd171953a075c46ed45c2d9427f3",
+    "washer.py": "67f6b8ead1302f59ee2f8e904fd97baf61220230cfc6ed9fd2dde4b85e2c7279",
+    "washer_rim.py": "c4512483e8275f2a707b89c44f1b48840fbbf1a8848c4d7c34394d1101612a25"
+  },
+  "adapter_sha256": "6e17b6ad2588510846d3a40411d7ab730c0f707a88c6ba2e66b5973354d9d97d"
+}

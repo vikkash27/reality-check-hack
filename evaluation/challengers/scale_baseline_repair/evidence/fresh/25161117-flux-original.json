@@ -1,0 +1,159 @@
+{
+  "case": {
+    "seed": 25161117,
+    "task": "bolt_and_nut_to_fixture",
+    "room": "real_cell",
+    "dx_m": 0
+  },
+  "source": "/tmp/rc-grey-kit-export",
+  "initial_hash": "1ecb3049cb6103bc06e5fec3cd1db0fe15a996ab4823e6d0b43ffa134e92775b",
+  "reset_camera_sha256": {
+    "images": {
+      "wrist": "5ee36d727fb20e2e39e06c8b69c586aa872767072da75fbcdbe651faa9a92ca1",
+      "left": "21103eca5dbb87baa680e6eb01a0bbc5d136abbc26d1773f9721bdc6bf58dc90",
+      "right": "7f357fdf936a089617eaeda78d427de2f5a98ab9e49e29f542f85a0fd8e2d387"
+    },
+    "goal": {
+      "wrist": "4b555557fd8dc7be742ce51e793fe2f458f9e3a6f1ba068fc4757b84ebcfd1c6",
+      "left": "828032b06c866e18721c3b780f3a35bca06924d475a62ec31c59d2ace2bea6ad",
+      "right": "4173f26531ecf2d20a5afd0884c98f88395db6accb9d588f94ca4f35c0225f38"
+    }
+  },
+  "applied_sha256": "e6813661f0d182a939fbcf2cfd15ab1418e78bd036c3a9f9b7949342ef0651e1",
+  "terminal_hash": "538fc9fde859a04878c23c46de2e57f874090cd2c5e645168de5dc2df9a76245",
+  "steps": 1200,
+  "success": false,
+  "score": 0.0,
+  "protective_stop": null,
+  "stages": [
+    {
+      "step": 0,
+      "phase": "smaller_bolt_to_hole/approach",
+      "diagnostic": {
+        "stage": "smaller_bolt_to_hole/approach",
+        "reason": null,
+        "finished": [],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 150,
+      "phase": "smaller_bolt_to_hole/failed",
+      "diagnostic": {
+        "stage": "smaller_bolt_to_hole/failed",
+        "reason": null,
+        "finished": [],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 156,
+      "phase": "nut_to_pocket/observe",
+      "diagnostic": {
+        "stage": "nut_to_pocket/observe",
+        "reason": null,
+        "finished": [
+          {
+            "skill": "smaller_bolt_to_hole",
+            "step": 156,
+            "stage": "failed",
+            "reason": "waypoint_timeout_approach",
+            "done": false
+          }
+        ],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 268,
+      "phase": "nut_to_pocket/failed",
+      "diagnostic": {
+        "stage": "nut_to_pocket/failed",
+        "reason": null,
+        "finished": [
+          {
+            "skill": "smaller_bolt_to_hole",
+            "step": 156,
+            "stage": "failed",
+            "reason": "waypoint_timeout_approach",
+            "done": false
+          }
+        ],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 276,
+      "phase": "await_score",
+      "diagnostic": {
+        "stage": "await_score",
+        "reason": null,
+        "finished": [
+          {
+            "skill": "smaller_bolt_to_hole",
+            "step": 156,
+            "stage": "failed",
+            "reason": "waypoint_timeout_approach",
+            "done": false
+          },
+          {
+            "skill": "nut_to_pocket",
+            "step": 276,
+            "stage": "failed",
+            "reason": "observe waypoint unreachable",
+            "done": false
+          }
+        ],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    }
+  ],
+  "goals": {
+    "small_bolt": {
+      "first_pad": null,
+      "first_contact_lift_10mm": null,
+      "first_contact_lift_55mm": null,
+      "first_met": null,
+      "max_gain_m": 5.967692609991186e-05,
+      "min_distance_m": 0.5190612709332486,
+      "final": {
+        "gain_m": 5.961794495785988e-05,
+        "distance_m": 0.5191796601245252,
+        "met": false,
+        "pose": false,
+        "released": true,
+        "pad": false
+      }
+    },
+    "nut": {
+      "first_pad": null,
+      "first_contact_lift_10mm": null,
+      "first_contact_lift_55mm": null,
+      "first_met": null,
+      "max_gain_m": 1.8614723925475252e-07,
+      "min_distance_m": 0.21462790871968088,
+      "final": {
+        "gain_m": 1.861472391055663e-07,
+        "distance_m": 0.21462790985685415,
+        "met": false,
+        "pose": false,
+        "released": true,
+        "pad": false
+      }
+    }
+  },
+  "mix": "flux",
+  "reconcile": false,
+  "max_tracked_target_error_rad": 0.0,
+  "max_nominal_target_drift_rad": 0.37973782118164634
+}

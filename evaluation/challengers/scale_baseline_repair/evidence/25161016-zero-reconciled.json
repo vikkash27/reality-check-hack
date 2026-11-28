@@ -1,0 +1,360 @@
+{
+  "case": {
+    "seed": 25161016,
+    "task": "bolt_and_nut_to_fixture",
+    "room": "industrial_bay",
+    "dx_m": 0
+  },
+  "source": "/tmp/rc-grey-kit-export",
+  "initial_hash": "263b585cebbaa93191ffd063542c1b65ef604177d06bc1d80ed23fef53b0f3ae",
+  "reset_camera_sha256": {
+    "images": {
+      "wrist": "b74be08bf5ee3eef7da938047764fb0e916e6f6593970bfab46791801dffb776",
+      "left": "5a0ff06ba2ddf21ec11313fce2ee003c88a5b2b19028f2598f42768600d59078",
+      "right": "52750443cd60e7f2e357f44507f246d16d47c42cd812b183653ae0e9aa010623"
+    },
+    "goal": {
+      "wrist": "444fc815aae8691f137a70edb16477dc72d18e4de9aea42b1ea4ab3c6d59a960",
+      "left": "847404f8a0be475c56ad18d69d0f7f17d189eb13b9b3071bedf1e26d3ce3ae4f",
+      "right": "9152a65cd53184ed52caa6a7b556c5c82bfba1adb68db32ff6af43fa7b89e9ab"
+    }
+  },
+  "applied_sha256": "00820c416ad070f0524673b99bde01c1596fc2e80cfba58bdd5f86a8308aea24",
+  "terminal_hash": "c6b11197a7d57fb330d336cc2b1830b9b1672929016350c68ed2c9a6e50de601",
+  "steps": 758,
+  "success": true,
+  "score": 77.90737418958034,
+  "protective_stop": null,
+  "stages": [
+    {
+      "step": 0,
+      "phase": "smaller_bolt_to_hole/approach",
+      "diagnostic": {
+        "stage": "smaller_bolt_to_hole/approach",
+        "reason": null,
+        "finished": [],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 108,
+      "phase": "smaller_bolt_to_hole/descend",
+      "diagnostic": {
+        "stage": "smaller_bolt_to_hole/descend",
+        "reason": null,
+        "finished": [],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 132,
+      "phase": "smaller_bolt_to_hole/close",
+      "diagnostic": {
+        "stage": "smaller_bolt_to_hole/close",
+        "reason": null,
+        "finished": [],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 162,
+      "phase": "smaller_bolt_to_hole/lift",
+      "diagnostic": {
+        "stage": "smaller_bolt_to_hole/lift",
+        "reason": null,
+        "finished": [],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 198,
+      "phase": "smaller_bolt_to_hole/orient",
+      "diagnostic": {
+        "stage": "smaller_bolt_to_hole/orient",
+        "reason": null,
+        "finished": [],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 240,
+      "phase": "smaller_bolt_to_hole/pivot",
+      "diagnostic": {
+        "stage": "smaller_bolt_to_hole/pivot",
+        "reason": null,
+        "finished": [],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 336,
+      "phase": "smaller_bolt_to_hole/align",
+      "diagnostic": {
+        "stage": "smaller_bolt_to_hole/align",
+        "reason": null,
+        "finished": [],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 360,
+      "phase": "smaller_bolt_to_hole/insert",
+      "diagnostic": {
+        "stage": "smaller_bolt_to_hole/insert",
+        "reason": null,
+        "finished": [],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 378,
+      "phase": "smaller_bolt_to_hole/open",
+      "diagnostic": {
+        "stage": "smaller_bolt_to_hole/open",
+        "reason": null,
+        "finished": [],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 408,
+      "phase": "smaller_bolt_to_hole/retreat",
+      "diagnostic": {
+        "stage": "smaller_bolt_to_hole/retreat",
+        "reason": null,
+        "finished": [],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 432,
+      "phase": "smaller_bolt_to_hole/finished",
+      "diagnostic": {
+        "stage": "smaller_bolt_to_hole/finished",
+        "reason": null,
+        "finished": [],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 438,
+      "phase": "nut_to_pocket/observe",
+      "diagnostic": {
+        "stage": "nut_to_pocket/observe",
+        "reason": null,
+        "finished": [
+          {
+            "skill": "smaller_bolt_to_hole",
+            "step": 438,
+            "stage": "finished",
+            "reason": null,
+            "done": true
+          }
+        ],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 534,
+      "phase": "nut_to_pocket/orient",
+      "diagnostic": {
+        "stage": "nut_to_pocket/orient",
+        "reason": null,
+        "finished": [
+          {
+            "skill": "smaller_bolt_to_hole",
+            "step": 438,
+            "stage": "finished",
+            "reason": null,
+            "done": true
+          }
+        ],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 566,
+      "phase": "nut_to_pocket/descend",
+      "diagnostic": {
+        "stage": "nut_to_pocket/descend",
+        "reason": null,
+        "finished": [
+          {
+            "skill": "smaller_bolt_to_hole",
+            "step": 438,
+            "stage": "finished",
+            "reason": null,
+            "done": true
+          }
+        ],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 598,
+      "phase": "nut_to_pocket/close",
+      "diagnostic": {
+        "stage": "nut_to_pocket/close",
+        "reason": null,
+        "finished": [
+          {
+            "skill": "smaller_bolt_to_hole",
+            "step": 438,
+            "stage": "finished",
+            "reason": null,
+            "done": true
+          }
+        ],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 630,
+      "phase": "nut_to_pocket/lift",
+      "diagnostic": {
+        "stage": "nut_to_pocket/lift",
+        "reason": null,
+        "finished": [
+          {
+            "skill": "smaller_bolt_to_hole",
+            "step": 438,
+            "stage": "finished",
+            "reason": null,
+            "done": true
+          }
+        ],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 670,
+      "phase": "nut_to_pocket/transfer",
+      "diagnostic": {
+        "stage": "nut_to_pocket/transfer",
+        "reason": null,
+        "finished": [
+          {
+            "skill": "smaller_bolt_to_hole",
+            "step": 438,
+            "stage": "finished",
+            "reason": null,
+            "done": true
+          }
+        ],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 710,
+      "phase": "nut_to_pocket/lower",
+      "diagnostic": {
+        "stage": "nut_to_pocket/lower",
+        "reason": null,
+        "finished": [
+          {
+            "skill": "smaller_bolt_to_hole",
+            "step": 438,
+            "stage": "finished",
+            "reason": null,
+            "done": true
+          }
+        ],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 742,
+      "phase": "nut_to_pocket/release",
+      "diagnostic": {
+        "stage": "nut_to_pocket/release",
+        "reason": null,
+        "finished": [
+          {
+            "skill": "smaller_bolt_to_hole",
+            "step": 438,
+            "stage": "finished",
+            "reason": null,
+            "done": true
+          }
+        ],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    }
+  ],
+  "goals": {
+    "small_bolt": {
+      "first_pad": 144,
+      "first_contact_lift_10mm": 170,
+      "first_contact_lift_55mm": 174,
+      "first_met": 388,
+      "max_gain_m": 0.2873066988919118,
+      "min_distance_m": 0.00038253107764338676,
+      "final": {
+        "gain_m": 0.0805494303524975,
+        "distance_m": 0.0007831879402374376,
+        "met": true,
+        "pose": true,
+        "released": true,
+        "pad": false
+      }
+    },
+    "nut": {
+      "first_pad": 612,
+      "first_contact_lift_10mm": 640,
+      "first_contact_lift_55mm": 644,
+      "first_met": 753,
+      "max_gain_m": 0.18659703599572808,
+      "min_distance_m": 0.0009503674404351249,
+      "final": {
+        "gain_m": 0.10203408617353919,
+        "distance_m": 0.000950698640657312,
+        "met": true,
+        "pose": true,
+        "released": true,
+        "pad": false
+      }
+    }
+  },
+  "mix": "zero",
+  "reconcile": true,
+  "max_tracked_target_error_rad": 0.0,
+  "max_nominal_target_drift_rad": 0.03999999999999959
+}

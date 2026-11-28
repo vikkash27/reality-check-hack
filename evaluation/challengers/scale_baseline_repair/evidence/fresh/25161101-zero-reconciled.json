@@ -1,0 +1,185 @@
+{
+  "case": {
+    "seed": 25161101,
+    "task": "bolt_to_tray",
+    "room": "workshop",
+    "dx_m": 0
+  },
+  "source": "/tmp/rc-grey-kit-export",
+  "initial_hash": "f0adeb737d26253e5da315f156578c60675d057406990e343656ed7fbcc9af8f",
+  "reset_camera_sha256": {
+    "images": {
+      "wrist": "02231b2ab52913225e89ae805eb4987279dee4c547259a4aebdbc43d8f05ca10",
+      "left": "f0373d7440684087f7e35c235468093ab0972ec473ed3a92df89a86814ec40d1",
+      "right": "ef947af5e2d7b3d3b16b11f18d4a4bdd0cc5c2adca162a929f9ae3fb3633e8b8"
+    },
+    "goal": {
+      "wrist": "ead9fe46710065b4a388253cc118372f4abd87492cd0fb153a6fb897bfd3cd8b",
+      "left": "d1f1a5952fcd105c72f103dade34238de5089b13aa74677fa99673fa450cb7d4",
+      "right": "d133e62c6c28892564417c6af56385142320dbebef78e76d6a2f2aed8de8257c"
+    }
+  },
+  "applied_sha256": "b5fbac0f17c39c232980ac8171fa58fe66a0b4dd63a0df68e37186298505813d",
+  "terminal_hash": "f3c045c50ad5d8d03d405bf8f2f2c6facd70bcffed9d50240fd383b4cb66e9cd",
+  "steps": 329,
+  "success": true,
+  "score": 93.66874916760639,
+  "protective_stop": null,
+  "stages": [
+    {
+      "step": 0,
+      "phase": "approach",
+      "diagnostic": {
+        "plan_source": "rules",
+        "plan": {
+          "skills": [
+            "washer_to_tray"
+          ]
+        },
+        "stage": "approach",
+        "reason": null,
+        "grasp_observed": false,
+        "release_observed": false,
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 48,
+      "phase": "descend",
+      "diagnostic": {
+        "plan_source": "rules",
+        "plan": {
+          "skills": [
+            "washer_to_tray"
+          ]
+        },
+        "stage": "descend",
+        "reason": null,
+        "grasp_observed": false,
+        "release_observed": false,
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 78,
+      "phase": "close",
+      "diagnostic": {
+        "plan_source": "rules",
+        "plan": {
+          "skills": [
+            "washer_to_tray"
+          ]
+        },
+        "stage": "close",
+        "reason": null,
+        "grasp_observed": false,
+        "release_observed": false,
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 108,
+      "phase": "lift",
+      "diagnostic": {
+        "plan_source": "rules",
+        "plan": {
+          "skills": [
+            "washer_to_tray"
+          ]
+        },
+        "stage": "lift",
+        "reason": null,
+        "grasp_observed": false,
+        "release_observed": false,
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 144,
+      "phase": "transfer",
+      "diagnostic": {
+        "plan_source": "rules",
+        "plan": {
+          "skills": [
+            "washer_to_tray"
+          ]
+        },
+        "stage": "transfer",
+        "reason": null,
+        "grasp_observed": true,
+        "release_observed": false,
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 192,
+      "phase": "release",
+      "diagnostic": {
+        "plan_source": "rules",
+        "plan": {
+          "skills": [
+            "washer_to_tray"
+          ]
+        },
+        "stage": "release",
+        "reason": null,
+        "grasp_observed": true,
+        "release_observed": false,
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 312,
+      "phase": "missing",
+      "diagnostic": {
+        "plan_source": "rules",
+        "plan": {
+          "skills": [
+            "washer_to_tray"
+          ]
+        },
+        "stage": "missing",
+        "reason": "target_missing_or_retries_exhausted",
+        "grasp_observed": true,
+        "release_observed": false,
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    }
+  ],
+  "goals": {
+    "washer": {
+      "first_pad": 86,
+      "first_contact_lift_10mm": 115,
+      "first_contact_lift_55mm": 120,
+      "first_met": 324,
+      "max_gain_m": 0.19128030554309988,
+      "min_distance_m": 0.0,
+      "final": {
+        "gain_m": 0.004001942932497424,
+        "distance_m": 0.0,
+        "met": true,
+        "pose": true,
+        "released": true,
+        "pad": false
+      }
+    }
+  },
+  "mix": "zero",
+  "reconcile": true,
+  "max_tracked_target_error_rad": 0.0,
+  "max_nominal_target_drift_rad": 0.13440000000000119
+}

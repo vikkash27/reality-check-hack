@@ -1,0 +1,123 @@
+{
+  "case": {
+    "seed": 25161016,
+    "task": "bolt_and_nut_to_fixture",
+    "room": "industrial_bay",
+    "dx_m": 0
+  },
+  "source": "/private/tmp/rc-300-baseline-repair/evaluation/challengers/scale_baseline_repair/scratch/integrated-source",
+  "initial_hash": "263b585cebbaa93191ffd063542c1b65ef604177d06bc1d80ed23fef53b0f3ae",
+  "reset_camera_sha256": {
+    "images": {
+      "wrist": "b74be08bf5ee3eef7da938047764fb0e916e6f6593970bfab46791801dffb776",
+      "left": "5a0ff06ba2ddf21ec11313fce2ee003c88a5b2b19028f2598f42768600d59078",
+      "right": "52750443cd60e7f2e357f44507f246d16d47c42cd812b183653ae0e9aa010623"
+    },
+    "goal": {
+      "wrist": "444fc815aae8691f137a70edb16477dc72d18e4de9aea42b1ea4ab3c6d59a960",
+      "left": "847404f8a0be475c56ad18d69d0f7f17d189eb13b9b3071bedf1e26d3ce3ae4f",
+      "right": "9152a65cd53184ed52caa6a7b556c5c82bfba1adb68db32ff6af43fa7b89e9ab"
+    }
+  },
+  "applied_sha256": "b42b9b3b6ed85eaef28fa611b5d9da296b3290ff1e01e186ec7ee48e8838207a",
+  "terminal_hash": "55df0af8a89fcb4edbecdfde48f11ebcef7790e207c766fc492d60f16da6d260",
+  "steps": 1200,
+  "success": false,
+  "score": 0.0,
+  "protective_stop": null,
+  "stages": [
+    {
+      "step": 0,
+      "phase": "smaller_bolt_to_hole/failed",
+      "diagnostic": {
+        "stage": "smaller_bolt_to_hole/failed",
+        "reason": null,
+        "finished": [],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 6,
+      "phase": "nut_to_pocket/failed",
+      "diagnostic": {
+        "stage": "nut_to_pocket/failed",
+        "reason": null,
+        "finished": [
+          {
+            "skill": "smaller_bolt_to_hole",
+            "step": 6,
+            "stage": "failed",
+            "reason": "small_bolt_or_bore_unseen",
+            "done": false
+          }
+        ],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    },
+    {
+      "step": 18,
+      "phase": "await_score",
+      "diagnostic": {
+        "stage": "await_score",
+        "reason": null,
+        "finished": [
+          {
+            "skill": "smaller_bolt_to_hole",
+            "step": 6,
+            "stage": "failed",
+            "reason": "small_bolt_or_bore_unseen",
+            "done": false
+          },
+          {
+            "skill": "nut_to_pocket",
+            "step": 18,
+            "stage": "failed",
+            "reason": "nut or matching pocket unobserved",
+            "done": false
+          }
+        ],
+        "grounding_reason": null,
+        "inventory": [],
+        "placements": []
+      }
+    }
+  ],
+  "goals": {
+    "small_bolt": {
+      "first_pad": null,
+      "first_contact_lift_10mm": null,
+      "first_contact_lift_55mm": null,
+      "first_met": null,
+      "max_gain_m": 5.967692609990145e-05,
+      "min_distance_m": 0.3027575793062633,
+      "final": {
+        "gain_m": 5.961794495785641e-05,
+        "distance_m": 0.30316853763347523,
+        "met": false,
+        "pose": false,
+        "released": true,
+        "pad": false
+      }
+    },
+    "nut": {
+      "first_pad": null,
+      "first_contact_lift_10mm": null,
+      "first_contact_lift_55mm": null,
+      "first_met": null,
+      "max_gain_m": 1.8614723919230247e-07,
+      "min_distance_m": 0.21912221956913547,
+      "final": {
+        "gain_m": 1.861472391281177e-07,
+        "distance_m": 0.21912222145131405,
+        "met": false,
+        "pose": false,
+        "released": true,
+        "pad": false
+      }
+    }
+  }
+}
