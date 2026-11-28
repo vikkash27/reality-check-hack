@@ -5,9 +5,9 @@ import base64
 import hashlib
 import io
 import json
-from pathlib import Path
 import subprocess
 import sys
+from pathlib import Path
 from zipfile import ZipFile
 
 import numpy as np
@@ -40,7 +40,9 @@ def jpeg(frame):
 def predict(mode, packets, source, weights):
     cmd = [sys.executable, str(HERE / "infer.py"), mode, str(source), str(weights)]
     text = "".join(json.dumps(packet) + "\n" for packet in packets)
-    result = subprocess.run(cmd, input=text, capture_output=True, text=True)
+    result = subprocess.run(
+        cmd, check=False, input=text, capture_output=True, text=True
+    )
     if result.returncode:
         raise RuntimeError(result.stderr[-5000:])
     return [json.loads(line) for line in result.stdout.splitlines()]
@@ -57,12 +59,14 @@ def score(args):
     keys, packets = [], []
     archive = ZipFile(run / "isaac/samples.zip") if not args.native_only else None
     domains = DOMAINS if archive else DOMAINS[:1]
+    if args.native_brass:
+        domains = (*domains, "native_brass")
     photos = {}
 
     def frame(stem, domain, kind):
-        if domain == "native":
+        if domain in ("native", "native_brass"):
             path = (
-                run / (stem + "_native.png")
+                run / f"{stem}_{domain}.png"
                 if kind == "rgb"
                 else run / "pack" / ("reference_" + stem + ".png")
             )
@@ -86,6 +90,28 @@ def score(args):
             keys.append((seed, domain))
             packets.append(packet)
     predictions = predict("detector", packets, args.source, args.weights)
+    # Diagnostic hybrids restore exactly one public role, current and goal together.
+    # All other pixels and all proprioception stay fixed at this parent's pose.
+    hybrids = []
+    hybrid_keys = []
+    by_key = dict(zip(keys, packets, strict=True))
+    if args.view_swaps:
+        for (seed, domain), packet in by_key.items():
+            if domain == "native":
+                continue
+            for role in ROLES:
+                mixed = packet.copy()
+                for field in ("images", "goal"):
+                    mixed[field] = {
+                        **packet[field],
+                        role: by_key[seed, "native"][field][role],
+                    }
+                hybrid_keys.append((seed, domain, role))
+                hybrids.append(mixed)
+    hybrid_results = (
+        predict("detector", hybrids, args.source, args.weights) if hybrids else []
+    )
+    swaps = dict(zip(hybrid_keys, hybrid_results, strict=True))
     act_keys = [i for i, (seed, _) in enumerate(keys) if seed % 2 == 0]
     act = {}
     if args.act_package:
@@ -105,16 +131,27 @@ def score(args):
         det["aim_to_body_xy_mm"] = (
             float(np.linalg.norm(xyz[:2] - xy) * 1000) if xy is not None else None
         )
-        row = dict(
-            seed=seed,
-            domain=domain,
-            object=case["target"],
-            prediction=det,
-            views={},
-            rgb_packet_sha256=hashlib.sha256(
+        row = {
+            "seed": seed,
+            "domain": domain,
+            "object": case["target"],
+            "prediction": det,
+            "views": {},
+            "rgb_packet_sha256": hashlib.sha256(
                 json.dumps(packet, sort_keys=True).encode()
             ).hexdigest(),
-        )
+        }
+        if args.view_swaps and domain != "native":
+            row["native_role_restored"] = {}
+            for role in ROLES:
+                result = swaps[seed, domain, role]
+                target = result["target_xy_m"]
+                row["native_role_restored"][role] = {
+                    "stage": result["stage"],
+                    "aim_to_body_xy_mm": None
+                    if target is None
+                    else float(1000 * np.linalg.norm(xyz[:2] - target)),
+                }
         for group in ("current", "goal"):
             pose = case["poses"][group]
             for role, cam in pose["cameras"].items():
@@ -124,16 +161,18 @@ def score(args):
                 pixels = photos[stem, domain].astype(float)
                 ref_pixels = photos[stem, "native"]
                 union = int((ref | mask).sum())
-                view = dict(
-                    visible_px=int(mask.sum()),
-                    native_visible_px=int(ref.sum()),
-                    native_iou=float((ref & mask).sum() / union) if union else None,
-                    body_origin_uv=project(pose["xyz"], cam).tolist(),
-                    rgb_mae=float(np.abs(pixels - ref_pixels).mean()),
-                    target_rgb_mae=float(np.abs(pixels - ref_pixels)[ref & mask].mean())
+                view = {
+                    "visible_px": int(mask.sum()),
+                    "native_visible_px": int(ref.sum()),
+                    "native_iou": float((ref & mask).sum() / union) if union else None,
+                    "body_origin_uv": project(pose["xyz"], cam).tolist(),
+                    "rgb_mae": float(np.abs(pixels - ref_pixels).mean()),
+                    "target_rgb_mae": float(
+                        np.abs(pixels - ref_pixels)[ref & mask].mean()
+                    )
                     if (ref & mask).any()
                     else None,
-                )
+                }
                 if ref.any() and mask.any():
                     view["silhouette_centroid_shift_px"] = float(
                         np.linalg.norm(
@@ -156,22 +195,27 @@ def score(args):
                 similarity[role] = float(
                     np.dot(x, y) / (np.linalg.norm(x) * np.linalg.norm(y))
                 )
-            row["act"] = dict(
-                feature_shape=a["shape"],
-                spatial_cosine_to_native=similarity,
-                first_action=a["first_action"],
-                max_joint_delta_difference_rad=float(
+            row["act"] = {
+                "feature_shape": a["shape"],
+                "spatial_cosine_to_native": similarity,
+                "first_action": a["first_action"],
+                "max_joint_delta_difference_rad": float(
                     np.max(
                         np.abs(
                             np.subtract(a["first_action"][:6], ref["first_action"][:6])
                         )
                     )
                 ),
-            )
+            }
         rows.append(row)
     if archive:
         archive.close()
-    result = dict(version=1, seed_unit="reset parent", split="transfer_only", rows=rows)
+    result = {
+        "version": 1,
+        "seed_unit": "reset parent",
+        "split": "transfer_only",
+        "rows": rows,
+    }
     args.output.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
     for r in rows:
         d = r["prediction"]
@@ -183,5 +227,7 @@ if __name__ == "__main__":
     for name in ("run", "source", "weights", "output"):
         p.add_argument(name, type=Path)
     p.add_argument("--act-package", type=Path)
+    p.add_argument("--view-swaps", action="store_true")
+    p.add_argument("--native-brass", action="store_true")
     p.add_argument("--native-only", action="store_true")
     score(p.parse_args())

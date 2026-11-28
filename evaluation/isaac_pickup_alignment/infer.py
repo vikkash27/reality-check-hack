@@ -5,8 +5,8 @@ import hashlib
 import importlib
 import json
 import os
-from pathlib import Path
 import sys
+from pathlib import Path
 
 import numpy as np
 
@@ -32,15 +32,15 @@ def load_detector(source, weights):
         combined = getattr(policy, "original", policy)
         executor = combined.baseline.executor.active
         xy = executor.target
-        return dict(
-            target_xy_m=None if xy is None else np.asarray(xy).tolist(),
-            stage=executor.stage,
-            wrist_refined=bool(getattr(executor, "refined", False)),
-            nonzero_arm=any(np.any(row["values"]) for row in response["actions"]),
-            actions_sha256=hashlib.sha256(
+        return {
+            "target_xy_m": None if xy is None else np.asarray(xy).tolist(),
+            "stage": executor.stage,
+            "wrist_refined": bool(getattr(executor, "refined", False)),
+            "nonzero_arm": any(np.any(row["values"]) for row in response["actions"]),
+            "actions_sha256": hashlib.sha256(
                 json.dumps(response, sort_keys=True).encode()
             ).hexdigest(),
-        )
+        }
 
     return infer
 
@@ -66,9 +66,11 @@ def load_act(source, weights):
         for key in INPUTS:
             fmap = model.model.backbone(batch[key])["feature_map"]
             features[key.rsplit(".", 1)[-1]] = fmap.flatten().tolist()
-        return dict(
-            first_action=action, spatial_features=features, shape=list(fmap.shape)
-        )
+        return {
+            "first_action": action,
+            "spatial_features": features,
+            "shape": list(fmap.shape),
+        }
 
     return infer
 

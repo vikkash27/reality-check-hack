@@ -6,7 +6,6 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 
-import numpy as np
 from PIL import Image
 from pxr import Sdf, Usd
 
@@ -42,17 +41,17 @@ def prepare(out, engine):
     pack = out / "pack"
     pack.mkdir()
     roles = conversion.ROLES
-    report = dict(
-        seeds=SEEDS,
-        split="transfer_only",
-        task=TASK,
-        engine=source,
-        classes=CLASSES,
-        roles=roles,
-        size=conversion.SIZE,
-        usd=Usd.GetVersion(),
-        cases=[],
-    )
+    report = {
+        "seeds": SEEDS,
+        "split": "transfer_only",
+        "task": TASK,
+        "engine": source,
+        "classes": CLASSES,
+        "roles": roles,
+        "size": conversion.SIZE,
+        "usd": Usd.GetVersion(),
+        "cases": [],
+    }
     public = {}
     assets = eng.dir / "rc_engine/assets"
     filenames = [
@@ -88,26 +87,27 @@ def prepare(out, engine):
                 }
                 for i in range(m.njnt)
             ]
-            case = dict(
-                seed=seed,
-                target=target,
-                asset=env._parts[target].part.part_id,
-                target_visual_meshes=[
+            case = {
+                "seed": seed,
+                "target": target,
+                "asset": env._parts[target].part.part_id,
+                "target_visual_meshes": [
                     m.mesh(m.geom_dataid[i]).name
                     for i in range(m.ngeom)
                     if m.geom_bodyid[i] == b
                     and m.geom_group[i] < 3
                     and m.geom_dataid[i] >= 0
                 ],
-                nq=m.nq,
-                nv=m.nv,
-                nu=m.nu,
-                joints=joints,
-                poses={},
-            )
-            public[str(seed)] = dict(
-                instruction=env.spec.sentence(), proprio=eng.schema.encode_proprio(raw)
-            )
+                "nq": m.nq,
+                "nv": m.nv,
+                "nu": m.nu,
+                "joints": joints,
+                "poses": {},
+            }
+            public[str(seed)] = {
+                "instruction": env.spec.sentence(),
+                "proprio": eng.schema.encode_proprio(raw),
+            }
             prototype = f"prototype_{seed}.usdc"
             for group, state, frames in (
                 ("current", d, raw.images),
@@ -129,22 +129,22 @@ def prepare(out, engine):
                 cameras = {}
                 for role in roles:
                     i = m.camera(role).id
-                    cameras[role] = dict(
-                        usd_path=layout[1][role].removeprefix("/Cell"),
-                        position=state.cam_xpos[i].tolist(),
-                        rotation=state.cam_xmat[i].reshape(3, 3).tolist(),
-                        fovy=float(m.cam_fovy[i]),
-                    )
+                    cameras[role] = {
+                        "usd_path": layout[1][role].removeprefix("/Cell"),
+                        "position": state.cam_xpos[i].tolist(),
+                        "rotation": state.cam_xmat[i].reshape(3, 3).tolist(),
+                        "fovy": float(m.cam_fovy[i]),
+                    }
                     Image.fromarray(frames[role]).save(
                         out / f"{stem}_{role}_native.png"
                     )
-                case["poses"][group] = dict(
-                    cameras=cameras,
-                    xyz=state.xpos[b].tolist(),
-                    rotation=state.xmat[b].reshape(3, 3).tolist(),
-                    fk=fk,
-                    qpos_sha256=hashlib.sha256(state.qpos.tobytes()).hexdigest(),
-                )
+                case["poses"][group] = {
+                    "cameras": cameras,
+                    "xyz": state.xpos[b].tolist(),
+                    "rotation": state.xmat[b].reshape(3, 3).tolist(),
+                    "fk": fk,
+                    "qpos_sha256": hashlib.sha256(state.qpos.tobytes()).hexdigest(),
+                }
             (pack / "prototype.usdc").rename(pack / prototype)
             report["cases"].append(case)
             print("Prepared", seed, target, case["target_visual_meshes"], flush=True)

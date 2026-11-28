@@ -1,12 +1,13 @@
 """Independently verify native mesh files, pose identity and the USD dynamics boundary."""
 
 import argparse
-from collections import Counter
 import hashlib
 import json
+from collections import Counter
 from pathlib import Path
 
 from pxr import Usd, UsdPhysics
+
 from data_pipeline.sim.engine import load
 
 
@@ -14,12 +15,17 @@ def audit(run, engine):
     manifest = json.loads((run / "pack/manifest.json").read_text())
     eng = load(engine)
     env = eng.TabletopEnv(manifest["task"])
-    env.render = False
     rows = []
     try:
         for c in manifest["cases"]:
             seed = c["seed"]
-            env.reset(seed)
+            raw = env.reset(seed)
+            wire = eng.schema.encode_obs(env.spec, 0, raw, 90)
+            del wire["task_id"]
+            wire["episode_id"] = "episode"
+            wire_hash = hashlib.sha256(
+                json.dumps(wire, sort_keys=True).encode()
+            ).hexdigest()
             tgt = env.task.goals[0].part
             part = env._parts[tgt].part
             path = part.mesh_path.resolve()
@@ -27,16 +33,17 @@ def audit(run, engine):
             mesh_hash = hashlib.sha256(path.read_bytes()).hexdigest()
             if mesh_hash != manifest["asset_sha256"][asset]:
                 raise ValueError(asset)
-            row = dict(
-                seed=seed,
-                asset=asset,
-                sha256=mesh_hash,
-                split=manifest["split"],
-                part_body=env.model.body(env.part_body[tgt]).name,
-                mass_kg=float(env.model.body_mass[env.part_body[tgt]]),
-                actuators=[env.model.actuator(i).name for i in range(env.model.nu)],
-                joint_types=dict(Counter(j["type"] for j in c["joints"])),
-            )
+            row = {
+                "seed": seed,
+                "asset": asset,
+                "sha256": mesh_hash,
+                "split": manifest["split"],
+                "native_rgb_packet_sha256": wire_hash,
+                "part_body": env.model.body(env.part_body[tgt]).name,
+                "mass_kg": float(env.model.body_mass[env.part_body[tgt]]),
+                "actuators": [env.model.actuator(i).name for i in range(env.model.nu)],
+                "joint_types": dict(Counter(j["type"] for j in c["joints"])),
+            }
             if tgt == "bolt":
                 row["bolt_geometry_world_m"] = {
                     k: v.tolist() for k, v in env.bolt_points(tgt).items()
