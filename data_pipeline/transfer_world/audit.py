@@ -91,9 +91,11 @@ def staged_finish(world):
         w.data.joint(goal.object + "_free").qvel[:] = 0.0
         w.mj.mj_forward(w.model, w.data)
         for _ in range(HOLD + 3):
-            w.step((0, 0, 0, 0, 0, 0, 1))
-    check(w.score()["success"], f"staged released goal failed: {w.score()}")
-    return w.score()
+            score = w.step((0, 0, 0, 0, 0, 0, 1))
+            if score["done"]:
+                check(score["success"], f"staged finish ended early: {score}")
+                return score
+    raise ValueError(f"staged released goal failed: {w.score()}")
 
 
 def run_case(w, output, views):
@@ -140,7 +142,8 @@ def run_case(w, output, views):
     time0 = w.data.time
     before = w.data.qpos[:6].copy()
     for action in PROBE:
-        w.step(action)
+        outcome = w.step(action)
+        check(not outcome["done"], f"probe ended early: {outcome}")
     check(abs(w.data.time - time0 - 0.05 * len(PROBE)) < 1e-8, "control rate mismatch")
     check(
         np.isfinite(w.data.qpos).all() and np.isfinite(w.data.qvel).all(),
