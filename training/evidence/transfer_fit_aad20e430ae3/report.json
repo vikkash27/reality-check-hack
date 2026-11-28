@@ -1,0 +1,912 @@
+{
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "cold_load_seconds": 48.386910916000005,
+  "metrics": {
+    "stationary": {
+      "all": {
+        "dynamic": {
+          "joint_mae_rad": 0.0026448893618079097,
+          "gripper_mae": 0.3690367641246603,
+          "joint_over_limit_fraction": 0.0,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 13,
+          "action_rows": 4910
+        },
+        "all_steps": {
+          "joint_mae_rad": 0.0025487135736965705,
+          "gripper_mae": 0.35331512789636554,
+          "joint_over_limit_fraction": 0.0,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 13,
+          "action_rows": 5104
+        },
+        "stationary": {
+          "joint_mae_rad": 0.000256413403505338,
+          "gripper_mae": 0.003216017191932046,
+          "joint_over_limit_fraction": 0.0,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 13,
+          "action_rows": 194
+        },
+        "balanced": {
+          "joint_mae_rad": 0.001450651382656624,
+          "gripper_mae": 0.18612639065829617,
+          "joint_over_limit_fraction": 0.0,
+          "grip_out_of_range_fraction": 0.0
+        }
+      },
+      "legacy/legacy_scene/bolt_to_tray": {
+        "dynamic": {
+          "joint_mae_rad": 0.0055943124443225386,
+          "gripper_mae": 0.3203206118026403,
+          "joint_over_limit_fraction": 0.0,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 1,
+          "action_rows": 1316
+        },
+        "all_steps": {
+          "joint_mae_rad": 0.005477915824728543,
+          "gripper_mae": 0.3137142185476564,
+          "joint_over_limit_fraction": 0.0,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 1,
+          "action_rows": 1344
+        },
+        "stationary": {
+          "joint_mae_rad": 7.274703810773124e-06,
+          "gripper_mae": 0.0032137355634144376,
+          "joint_over_limit_fraction": 0.0,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 1,
+          "action_rows": 28
+        },
+        "balanced": {
+          "joint_mae_rad": 0.002800793574066656,
+          "gripper_mae": 0.16176717368302737,
+          "joint_over_limit_fraction": 0.0,
+          "grip_out_of_range_fraction": 0.0
+        }
+      },
+      "legacy/legacy_scene/lab_nut_alignment": {
+        "dynamic": {
+          "joint_mae_rad": 0.00270275555089621,
+          "gripper_mae": 0.28828798601793687,
+          "joint_over_limit_fraction": 0.0,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 1,
+          "action_rows": 430
+        },
+        "stationary": {
+          "joint_mae_rad": 0.0003870632996646843,
+          "gripper_mae": 0.003215968608856201,
+          "joint_over_limit_fraction": 0.0,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 1,
+          "action_rows": 18
+        },
+        "all_steps": {
+          "joint_mae_rad": 0.002609714344373515,
+          "gripper_mae": 0.27683419960417915,
+          "joint_over_limit_fraction": 0.0,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 1,
+          "action_rows": 448
+        },
+        "balanced": {
+          "joint_mae_rad": 0.001544909425280447,
+          "gripper_mae": 0.14575197731339654,
+          "joint_over_limit_fraction": 0.0,
+          "grip_out_of_range_fraction": 0.0
+        }
+      },
+      "transfer/validation_family_object/peg_socket": {
+        "dynamic": {
+          "joint_mae_rad": 0.002208250053393288,
+          "gripper_mae": 0.37952262196382264,
+          "joint_over_limit_fraction": 0.0,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 3,
+          "action_rows": 967
+        },
+        "stationary": {
+          "joint_mae_rad": 0.0002657606172304594,
+          "gripper_mae": 0.0032162440347147515,
+          "joint_over_limit_fraction": 0.0,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 3,
+          "action_rows": 41
+        },
+        "all_steps": {
+          "joint_mae_rad": 0.002129257506704374,
+          "gripper_mae": 0.36421725520538906,
+          "joint_over_limit_fraction": 0.0,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 3,
+          "action_rows": 1008
+        },
+        "balanced": {
+          "joint_mae_rad": 0.0012370053353118738,
+          "gripper_mae": 0.1913694329992687,
+          "joint_over_limit_fraction": 0.0,
+          "grip_out_of_range_fraction": 0.0
+        }
+      },
+      "transfer/validation_family_object/sphere_capture": {
+        "dynamic": {
+          "joint_mae_rad": 0.002432717943513027,
+          "gripper_mae": 0.38128768373856736,
+          "joint_over_limit_fraction": 0.0,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 8,
+          "action_rows": 2197
+        },
+        "stationary": {
+          "joint_mae_rad": 0.0002677192988003198,
+          "gripper_mae": 0.0032162234023377133,
+          "joint_over_limit_fraction": 0.0,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 8,
+          "action_rows": 107
+        },
+        "all_steps": {
+          "joint_mae_rad": 0.0023322342211050304,
+          "gripper_mae": 0.36373705986059374,
+          "joint_over_limit_fraction": 0.0,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 8,
+          "action_rows": 2304
+        },
+        "balanced": {
+          "joint_mae_rad": 0.0013502186211566732,
+          "gripper_mae": 0.19225195357045255,
+          "joint_over_limit_fraction": 0.0,
+          "grip_out_of_range_fraction": 0.0
+        }
+      }
+    },
+    "prefit": {
+      "all": {
+        "dynamic": {
+          "joint_mae_rad": 0.022750085193095685,
+          "gripper_mae": 0.5142988731746452,
+          "joint_over_limit_fraction": 0.051426657514693636,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 13,
+          "action_rows": 4910
+        },
+        "all_steps": {
+          "joint_mae_rad": 0.022678695735823665,
+          "gripper_mae": 0.5121507893295979,
+          "joint_over_limit_fraction": 0.05208333333333327,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 13,
+          "action_rows": 5104
+        },
+        "stationary": {
+          "joint_mae_rad": 0.021073190479364297,
+          "gripper_mae": 0.4631609447483077,
+          "joint_over_limit_fraction": 0.06616496039572961,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 13,
+          "action_rows": 194
+        },
+        "balanced": {
+          "joint_mae_rad": 0.021911637836229993,
+          "gripper_mae": 0.48872990896147644,
+          "joint_over_limit_fraction": 0.05879580895521162,
+          "grip_out_of_range_fraction": 0.0
+        }
+      },
+      "legacy/legacy_scene/bolt_to_tray": {
+        "dynamic": {
+          "joint_mae_rad": 0.024039397597182714,
+          "gripper_mae": 0.5231618316657275,
+          "joint_over_limit_fraction": 0.05205167173252261,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 1,
+          "action_rows": 1316
+        },
+        "all_steps": {
+          "joint_mae_rad": 0.023997652710975325,
+          "gripper_mae": 0.5217588851893586,
+          "joint_over_limit_fraction": 0.05208333333333318,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 1,
+          "action_rows": 1344
+        },
+        "stationary": {
+          "joint_mae_rad": 0.022035643059228147,
+          "gripper_mae": 0.4558204008000238,
+          "joint_over_limit_fraction": 0.05357142857142857,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 1,
+          "action_rows": 28
+        },
+        "balanced": {
+          "joint_mae_rad": 0.02303752032820543,
+          "gripper_mae": 0.48949111623287567,
+          "joint_over_limit_fraction": 0.05281155015197559,
+          "grip_out_of_range_fraction": 0.0
+        }
+      },
+      "legacy/legacy_scene/lab_nut_alignment": {
+        "dynamic": {
+          "joint_mae_rad": 0.022552946487138438,
+          "gripper_mae": 0.5095131908738336,
+          "joint_over_limit_fraction": 0.05155038759689927,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 1,
+          "action_rows": 430
+        },
+        "stationary": {
+          "joint_mae_rad": 0.02282863079259793,
+          "gripper_mae": 0.44384804368019104,
+          "joint_over_limit_fraction": 0.06481481481481481,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 1,
+          "action_rows": 18
+        },
+        "all_steps": {
+          "joint_mae_rad": 0.022564023088697076,
+          "gripper_mae": 0.5068748590669462,
+          "joint_over_limit_fraction": 0.05208333333333339,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 1,
+          "action_rows": 448
+        },
+        "balanced": {
+          "joint_mae_rad": 0.022690788639868183,
+          "gripper_mae": 0.47668061727701233,
+          "joint_over_limit_fraction": 0.05818260120585704,
+          "grip_out_of_range_fraction": 0.0
+        }
+      },
+      "transfer/validation_family_object/peg_socket": {
+        "dynamic": {
+          "joint_mae_rad": 0.022612998758157365,
+          "gripper_mae": 0.5075161172297902,
+          "joint_over_limit_fraction": 0.05136135308433054,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 3,
+          "action_rows": 967
+        },
+        "stationary": {
+          "joint_mae_rad": 0.020985092943868577,
+          "gripper_mae": 0.46919158745161343,
+          "joint_over_limit_fraction": 0.06898656898656898,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 3,
+          "action_rows": 41
+        },
+        "all_steps": {
+          "joint_mae_rad": 0.022547285744203404,
+          "gripper_mae": 0.505968916629042,
+          "joint_over_limit_fraction": 0.052083333333333294,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 3,
+          "action_rows": 1008
+        },
+        "balanced": {
+          "joint_mae_rad": 0.02179904585101297,
+          "gripper_mae": 0.48835385234070183,
+          "joint_over_limit_fraction": 0.06017396103544976,
+          "grip_out_of_range_fraction": 0.0
+        }
+      },
+      "transfer/validation_family_object/sphere_capture": {
+        "dynamic": {
+          "joint_mae_rad": 0.022664970893931328,
+          "gripper_mae": 0.516332747130182,
+          "joint_over_limit_fraction": 0.05135755363857548,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 8,
+          "action_rows": 2197
+        },
+        "stationary": {
+          "joint_mae_rad": 0.020766490443538014,
+          "gripper_mae": 0.4642311343616181,
+          "joint_over_limit_fraction": 0.06684981684981683,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 8,
+          "action_rows": 107
+        },
+        "all_steps": {
+          "joint_mae_rad": 0.022577438941678133,
+          "gripper_mae": 0.5139274708926678,
+          "joint_over_limit_fraction": 0.052083333333333266,
+          "grip_out_of_range_fraction": 0.0,
+          "parents": 8,
+          "action_rows": 2304
+        },
+        "balanced": {
+          "joint_mae_rad": 0.02171573066873467,
+          "gripper_mae": 0.49028194074590004,
+          "joint_over_limit_fraction": 0.05910368524419615,
+          "grip_out_of_range_fraction": 0.0
+        }
+      }
+    },
+    "legacy": {
+      "all": {
+        "dynamic": {
+          "joint_mae_rad": 0.019394322063034708,
+          "gripper_mae": 0.39240408604035976,
+          "joint_over_limit_fraction": 0.02327648388559299,
+          "grip_out_of_range_fraction": 0.2468818705989687,
+          "parents": 13,
+          "action_rows": 4910
+        },
+        "all_steps": {
+          "joint_mae_rad": 0.019320246023467443,
+          "gripper_mae": 0.4141667492139597,
+          "joint_over_limit_fraction": 0.022855616605616615,
+          "grip_out_of_range_fraction": 0.25,
+          "parents": 13,
+          "action_rows": 5104
+        },
+        "stationary": {
+          "joint_mae_rad": 0.017638180136316364,
+          "gripper_mae": 0.9029989801497708,
+          "joint_over_limit_fraction": 0.013751917598071445,
+          "grip_out_of_range_fraction": 0.3156992580069503,
+          "parents": 13,
+          "action_rows": 194
+        },
+        "balanced": {
+          "joint_mae_rad": 0.018516251099675536,
+          "gripper_mae": 0.6477015330950653,
+          "joint_over_limit_fraction": 0.018514200741832215,
+          "grip_out_of_range_fraction": 0.2812905643029595
+        }
+      },
+      "legacy/legacy_scene/bolt_to_tray": {
+        "dynamic": {
+          "joint_mae_rad": 0.02069190467564859,
+          "gripper_mae": 0.31346476646451604,
+          "joint_over_limit_fraction": 0.02418946301925032,
+          "grip_out_of_range_fraction": 0.25,
+          "parents": 1,
+          "action_rows": 1316
+        },
+        "all_steps": {
+          "joint_mae_rad": 0.020642009931353164,
+          "gripper_mae": 0.3256192062094453,
+          "joint_over_limit_fraction": 0.02418154761904768,
+          "grip_out_of_range_fraction": 0.25,
+          "parents": 1,
+          "action_rows": 1344
+        },
+        "stationary": {
+          "joint_mae_rad": 0.01829695694946817,
+          "gripper_mae": 0.8968778742211205,
+          "joint_over_limit_fraction": 0.023809523809523808,
+          "grip_out_of_range_fraction": 0.25,
+          "parents": 1,
+          "action_rows": 28
+        },
+        "balanced": {
+          "joint_mae_rad": 0.019494430812558382,
+          "gripper_mae": 0.6051713203428183,
+          "joint_over_limit_fraction": 0.023999493414387063,
+          "grip_out_of_range_fraction": 0.25
+        }
+      },
+      "legacy/legacy_scene/lab_nut_alignment": {
+        "dynamic": {
+          "joint_mae_rad": 0.01915934305897979,
+          "gripper_mae": 0.44365337844504865,
+          "joint_over_limit_fraction": 0.023643410852713174,
+          "grip_out_of_range_fraction": 0.25116279069767444,
+          "parents": 1,
+          "action_rows": 430
+        },
+        "stationary": {
+          "joint_mae_rad": 0.019324131154765684,
+          "gripper_mae": 0.8791779047913022,
+          "joint_over_limit_fraction": 0.018518518518518517,
+          "grip_out_of_range_fraction": 0.2222222222222222,
+          "parents": 1,
+          "action_rows": 18
+        },
+        "all_steps": {
+          "joint_mae_rad": 0.0191659640092569,
+          "gripper_mae": 0.4611521317357464,
+          "joint_over_limit_fraction": 0.023437499999999993,
+          "grip_out_of_range_fraction": 0.25,
+          "parents": 1,
+          "action_rows": 448
+        },
+        "balanced": {
+          "joint_mae_rad": 0.019241737106872735,
+          "gripper_mae": 0.6614156416181755,
+          "joint_over_limit_fraction": 0.021080964685615846,
+          "grip_out_of_range_fraction": 0.23669250645994833
+        }
+      },
+      "transfer/validation_family_object/peg_socket": {
+        "dynamic": {
+          "joint_mae_rad": 0.0193358724547292,
+          "gripper_mae": 0.4500510315511829,
+          "joint_over_limit_fraction": 0.025849470222871762,
+          "grip_out_of_range_fraction": 0.24612041612983868,
+          "parents": 3,
+          "action_rows": 967
+        },
+        "stationary": {
+          "joint_mae_rad": 0.017635691412912182,
+          "gripper_mae": 0.9039371804003314,
+          "joint_over_limit_fraction": 0.012210012210012208,
+          "grip_out_of_range_fraction": 0.3406593406593407,
+          "parents": 3,
+          "action_rows": 41
+        },
+        "all_steps": {
+          "joint_mae_rad": 0.019267223213636688,
+          "gripper_mae": 0.46852524797358214,
+          "joint_over_limit_fraction": 0.02529761904761905,
+          "grip_out_of_range_fraction": 0.25,
+          "parents": 3,
+          "action_rows": 1008
+        },
+        "balanced": {
+          "joint_mae_rad": 0.01848578193382069,
+          "gripper_mae": 0.6769941059757572,
+          "joint_over_limit_fraction": 0.019029741216441985,
+          "grip_out_of_range_fraction": 0.2933898783945897
+        }
+      },
+      "transfer/validation_family_object/sphere_capture": {
+        "dynamic": {
+          "joint_mae_rad": 0.01928341521507941,
+          "gripper_mae": 0.3742477348701956,
+          "joint_over_limit_fraction": 0.022151625746516267,
+          "grip_out_of_range_fraction": 0.24624253483742536,
+          "parents": 8,
+          "action_rows": 2197
+        },
+        "stationary": {
+          "joint_mae_rad": 0.017346022428642794,
+          "gripper_mae": 0.9063899277167007,
+          "joint_over_limit_fraction": 0.012477106227106226,
+          "grip_out_of_range_fraction": 0.32623626373626374,
+          "parents": 8,
+          "action_rows": 107
+        },
+        "all_steps": {
+          "joint_mae_rad": 0.01919419434044458,
+          "gripper_mae": 0.3989775822394424,
+          "joint_over_limit_fraction": 0.0217013888888889,
+          "grip_out_of_range_fraction": 0.25,
+          "parents": 8,
+          "action_rows": 2304
+        },
+        "balanced": {
+          "joint_mae_rad": 0.0183147188218611,
+          "gripper_mae": 0.6403188312934481,
+          "joint_over_limit_fraction": 0.017314365986811246,
+          "grip_out_of_range_fraction": 0.28623939928684455
+        }
+      }
+    },
+    "mixed": {
+      "all": {
+        "dynamic": {
+          "joint_mae_rad": 0.019519970815569946,
+          "gripper_mae": 0.39608595521535744,
+          "joint_over_limit_fraction": 0.021688269658151908,
+          "grip_out_of_range_fraction": 0.37626495203211585,
+          "parents": 13,
+          "action_rows": 4910
+        },
+        "all_steps": {
+          "joint_mae_rad": 0.01943951539656138,
+          "gripper_mae": 0.4214370627250745,
+          "joint_over_limit_fraction": 0.021329365079365083,
+          "grip_out_of_range_fraction": 0.37715583028083033,
+          "parents": 13,
+          "action_rows": 5104
+        },
+        "stationary": {
+          "joint_mae_rad": 0.017608302051510767,
+          "gripper_mae": 0.9902148984097602,
+          "joint_over_limit_fraction": 0.013751917598071445,
+          "grip_out_of_range_fraction": 0.39546351084812625,
+          "parents": 13,
+          "action_rows": 194
+        },
+        "balanced": {
+          "joint_mae_rad": 0.01856413643354036,
+          "gripper_mae": 0.6931504268125588,
+          "joint_over_limit_fraction": 0.017720093628111677,
+          "grip_out_of_range_fraction": 0.38586423144012105
+        }
+      },
+      "legacy/legacy_scene/bolt_to_tray": {
+        "dynamic": {
+          "joint_mae_rad": 0.0210773897244762,
+          "gripper_mae": 0.3083633238557262,
+          "joint_over_limit_fraction": 0.020770010131712303,
+          "grip_out_of_range_fraction": 0.364741641337386,
+          "parents": 1,
+          "action_rows": 1316
+        },
+        "all_steps": {
+          "joint_mae_rad": 0.02101866767978728,
+          "gripper_mae": 0.32238243735351024,
+          "joint_over_limit_fraction": 0.020833333333333377,
+          "grip_out_of_range_fraction": 0.3645833333333333,
+          "parents": 1,
+          "action_rows": 1344
+        },
+        "stationary": {
+          "joint_mae_rad": 0.01825873157940805,
+          "gripper_mae": 0.9812807717493602,
+          "joint_over_limit_fraction": 0.023809523809523808,
+          "grip_out_of_range_fraction": 0.35714285714285715,
+          "parents": 1,
+          "action_rows": 28
+        },
+        "balanced": {
+          "joint_mae_rad": 0.019668060651942126,
+          "gripper_mae": 0.6448220478025433,
+          "joint_over_limit_fraction": 0.022289766970618054,
+          "grip_out_of_range_fraction": 0.3609422492401216
+        }
+      },
+      "legacy/legacy_scene/lab_nut_alignment": {
+        "dynamic": {
+          "joint_mae_rad": 0.019470102695185086,
+          "gripper_mae": 0.4604050968968591,
+          "joint_over_limit_fraction": 0.027131782945736413,
+          "grip_out_of_range_fraction": 0.36046511627906974,
+          "parents": 1,
+          "action_rows": 430
+        },
+        "stationary": {
+          "joint_mae_rad": 0.019546070498310857,
+          "gripper_mae": 0.9569773773352305,
+          "joint_over_limit_fraction": 0.018518518518518517,
+          "grip_out_of_range_fraction": 0.3333333333333333,
+          "parents": 1,
+          "action_rows": 18
+        },
+        "all_steps": {
+          "joint_mae_rad": 0.019473154972989244,
+          "gripper_mae": 0.4803566617359008,
+          "joint_over_limit_fraction": 0.026785714285714267,
+          "grip_out_of_range_fraction": 0.359375,
+          "parents": 1,
+          "action_rows": 448
+        },
+        "balanced": {
+          "joint_mae_rad": 0.01950808659674797,
+          "gripper_mae": 0.7086912371160448,
+          "joint_over_limit_fraction": 0.022825150732127465,
+          "grip_out_of_range_fraction": 0.3468992248062015
+        }
+      },
+      "transfer/validation_family_object/peg_socket": {
+        "dynamic": {
+          "joint_mae_rad": 0.0193740336970598,
+          "gripper_mae": 0.4604184708911529,
+          "joint_over_limit_fraction": 0.021372164426411308,
+          "grip_out_of_range_fraction": 0.3691838291380625,
+          "parents": 3,
+          "action_rows": 967
+        },
+        "stationary": {
+          "joint_mae_rad": 0.017657898873049808,
+          "gripper_mae": 0.9804596162977672,
+          "joint_over_limit_fraction": 0.012210012210012208,
+          "grip_out_of_range_fraction": 0.41391941391941395,
+          "parents": 3,
+          "action_rows": 41
+        },
+        "all_steps": {
+          "joint_mae_rad": 0.019304780848509086,
+          "gripper_mae": 0.4815897673723244,
+          "joint_over_limit_fraction": 0.020998677248677256,
+          "grip_out_of_range_fraction": 0.37103174603174605,
+          "parents": 3,
+          "action_rows": 1008
+        },
+        "balanced": {
+          "joint_mae_rad": 0.018515966285054804,
+          "gripper_mae": 0.7204390435944601,
+          "joint_over_limit_fraction": 0.016791088318211758,
+          "grip_out_of_range_fraction": 0.39155162152873824
+        }
+      },
+      "transfer/validation_family_object/sphere_capture": {
+        "dynamic": {
+          "joint_mae_rad": 0.019386253386446072,
+          "gripper_mae": 0.3748866980467004,
+          "joint_over_limit_fraction": 0.021241152399911527,
+          "grip_out_of_range_fraction": 0.38233576642335765,
+          "parents": 8,
+          "action_rows": 2197
+        },
+        "stationary": {
+          "joint_mae_rad": 0.017266178496596455,
+          "gripper_mae": 0.9991445851686236,
+          "joint_over_limit_fraction": 0.012477106227106226,
+          "grip_out_of_range_fraction": 0.40109890109890106,
+          "parents": 8,
+          "action_rows": 107
+        },
+        "all_steps": {
+          "joint_mae_rad": 0.019288441869624272,
+          "gripper_mae": 0.40389667677744806,
+          "joint_over_limit_fraction": 0.02083333333333334,
+          "grip_out_of_range_fraction": 0.3832465277777778,
+          "parents": 8,
+          "action_rows": 2304
+        },
+        "balanced": {
+          "joint_mae_rad": 0.018326215941521264,
+          "gripper_mae": 0.687015641607662,
+          "joint_over_limit_fraction": 0.016859129313508876,
+          "grip_out_of_range_fraction": 0.3917173337611294
+        }
+      }
+    }
+  },
+  "fits": {
+    "legacy": {
+      "updates": 300,
+      "seconds": 31.539781927999996,
+      "windows_per_second": 9.511796900969367,
+      "first_20_mean_loss": 1.6983355641365052,
+      "last_20_mean_loss": 1.7487626522779465,
+      "drawn_windows": 173,
+      "draws_by_parent": {
+        "lab_nut_alignment:11002": 56,
+        "lab_nut_alignment:11001": 53,
+        "bolt_to_tray:10004": 70,
+        "lab_nut_alignment:11003": 45,
+        "bolt_to_tray:10006": 76
+      },
+      "rows": 252,
+      "parents": 5,
+      "export": "de21b481ecc03b5f8a25d6eab4f6dfe60c897dc26cac280f2c3081bc261a4134"
+    },
+    "mixed": {
+      "updates": 300,
+      "seconds": 39.52493555199999,
+      "windows_per_second": 7.590145203533919,
+      "first_20_mean_loss": 1.7053240358829498,
+      "last_20_mean_loss": 1.4467320322990418,
+      "drawn_windows": 281,
+      "draws_by_parent": {
+        "lab_nut_alignment:11001": 6,
+        "bin_drop-60009": 4,
+        "bin_drop-60007": 8,
+        "ordered_pair-60403": 4,
+        "wrong_bin_recovery-60210": 5,
+        "ordered_pair-60408": 2,
+        "color_sort-60305": 2,
+        "rod_alignment-60609": 7,
+        "platform_place-60101": 2,
+        "bin_drop-60008": 1,
+        "bolt_to_tray:10006": 7,
+        "bin_drop-60010": 3,
+        "rod_alignment-60604": 1,
+        "ordered_pair-60401": 4,
+        "color_sort-60308": 3,
+        "wrong_bin_recovery-60204": 3,
+        "color_sort-60306": 3,
+        "platform_place-60109": 4,
+        "bin_drop-60000": 3,
+        "size_selection-60505": 1,
+        "size_selection-60500": 6,
+        "bin_drop-60001": 1,
+        "color_sort-60302": 2,
+        "occluded_retrieval-60702": 6,
+        "color_sort-60309": 1,
+        "size_selection-60509": 2,
+        "color_sort-60303": 2,
+        "ordered_pair-60400": 3,
+        "rod_alignment-60603": 5,
+        "ordered_pair-60405": 4,
+        "occluded_retrieval-60704": 3,
+        "rod_alignment-60606": 4,
+        "ordered_pair-60409": 3,
+        "size_selection-60501": 2,
+        "ordered_pair-60411": 1,
+        "platform_place-60108": 2,
+        "platform_place-60105": 6,
+        "size_selection-60508": 1,
+        "ordered_pair-60406": 5,
+        "color_sort-60304": 4,
+        "rod_alignment-60608": 5,
+        "occluded_retrieval-60708": 6,
+        "platform_place-60111": 2,
+        "bolt_to_tray:10004": 11,
+        "occluded_retrieval-60710": 6,
+        "bin_drop-60011": 2,
+        "size_selection-60504": 2,
+        "occluded_retrieval-60700": 2,
+        "platform_place-60104": 1,
+        "rod_alignment-60601": 3,
+        "color_sort-60307": 2,
+        "lab_nut_alignment:11003": 8,
+        "ordered_pair-60402": 3,
+        "wrong_bin_recovery-60200": 6,
+        "ordered_pair-60407": 1,
+        "size_selection-60510": 3,
+        "bin_drop-60005": 2,
+        "wrong_bin_recovery-60202": 4,
+        "bin_drop-60004": 5,
+        "bin_drop-60002": 1,
+        "platform_place-60107": 4,
+        "lab_nut_alignment:11002": 8,
+        "platform_place-60100": 5,
+        "bin_drop-60006": 2,
+        "size_selection-60511": 2,
+        "rod_alignment-60607": 1,
+        "size_selection-60506": 6,
+        "color_sort-60311": 1,
+        "ordered_pair-60410": 2,
+        "platform_place-60103": 1,
+        "platform_place-60106": 3,
+        "size_selection-60507": 3,
+        "rod_alignment-60610": 3,
+        "size_selection-60502": 3,
+        "occluded_retrieval-60703": 4,
+        "color_sort-60300": 2,
+        "occluded_retrieval-60706": 10,
+        "color_sort-60301": 7,
+        "platform_place-60110": 2,
+        "platform_place-60102": 2,
+        "rod_alignment-60605": 2,
+        "wrong_bin_recovery-60206": 6,
+        "ordered_pair-60404": 3,
+        "size_selection-60503": 1,
+        "color_sort-60310": 3,
+        "bin_drop-60003": 3
+      },
+      "rows": 2247,
+      "parents": 86,
+      "export": "afa013be29e56ac693619912f4c1296788062d1f6818dc4347c81d15fa3a74cb"
+    }
+  },
+  "sources_sha256": "f4fd2cc129539801b1a3a0207f6dcd835a3083f23214ba8ad5f821a8c4c539e3",
+  "image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+  "training_serving_probe_max_abs": 0.0,
+  "cold_reload_seconds": 30.498067028000037,
+  "cold_reload_max_abs": 0.0,
+  "goal_swap_probe": {
+    "source": "legacy-cde26e5fba24367e3120-0.npz",
+    "donor": "legacy-c7fe9f48bc419a6587b1-0.npz",
+    "max_abs_per_channel": [
+      0.0021728575229644775,
+      0.0007812492549419403,
+      0.0002807602286338806,
+      0.0006103515625,
+      0.001171877607703209,
+      0.000732421875,
+      0.00390625
+    ]
+  },
+  "peak_cuda_allocated_bytes": 26073997312,
+  "elapsed_before_rollouts_s": 333.025523554,
+  "rollouts": [
+    {
+      "case": "sphere_capture-60812",
+      "variant": "legacy",
+      "calls": 75,
+      "max_progress": 7.693968795408068e-10,
+      "inference_seconds": 11.406037608000133,
+      "clipped_values": 533,
+      "initial_observation_sha256": "dbf34b1bc965f405d5b97cfd35f166fe91450d6f3db8324bdb99f448e308e7fe",
+      "outcome": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 0.0,
+        "steps": 1200,
+        "done": true,
+        "hold_steps": 0,
+        "decoys_clear": true
+      }
+    },
+    {
+      "case": "sphere_capture-60813",
+      "variant": "legacy",
+      "calls": 75,
+      "max_progress": 9.356236896351788e-10,
+      "inference_seconds": 12.150884250999809,
+      "clipped_values": 514,
+      "initial_observation_sha256": "6701aae3e445e0476fd41a9991db729affac7ee3802a2d21cbcb90a538206406",
+      "outcome": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 0.0,
+        "steps": 1200,
+        "done": true,
+        "hold_steps": 0,
+        "decoys_clear": true
+      }
+    },
+    {
+      "case": "peg_socket-60912",
+      "variant": "legacy",
+      "calls": 75,
+      "max_progress": 1.3282606879272407e-05,
+      "inference_seconds": 11.929277636000279,
+      "clipped_values": 584,
+      "initial_observation_sha256": "b9c32104cfdec2dc11f845eeb334d35ab4e758754fd1ad61eed09186020d2971",
+      "outcome": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 0.0,
+        "steps": 1200,
+        "done": true,
+        "hold_steps": 0,
+        "decoys_clear": true
+      }
+    },
+    {
+      "case": "sphere_capture-60812",
+      "variant": "mixed",
+      "calls": 75,
+      "max_progress": 0.1458393870703626,
+      "inference_seconds": 11.52185820699981,
+      "clipped_values": 535,
+      "initial_observation_sha256": "dbf34b1bc965f405d5b97cfd35f166fe91450d6f3db8324bdb99f448e308e7fe",
+      "outcome": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 0.12743445980754275,
+        "steps": 1200,
+        "done": true,
+        "hold_steps": 0,
+        "decoys_clear": true
+      }
+    },
+    {
+      "case": "sphere_capture-60813",
+      "variant": "mixed",
+      "calls": 75,
+      "max_progress": 0.6370499143344148,
+      "inference_seconds": 11.937640889000136,
+      "clipped_values": 578,
+      "initial_observation_sha256": "6701aae3e445e0476fd41a9991db729affac7ee3802a2d21cbcb90a538206406",
+      "outcome": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 0.0,
+        "steps": 1200,
+        "done": true,
+        "hold_steps": 0,
+        "decoys_clear": true
+      }
+    },
+    {
+      "case": "peg_socket-60912",
+      "variant": "mixed",
+      "calls": 75,
+      "max_progress": 1.3282606879272407e-05,
+      "inference_seconds": 11.623818650999908,
+      "clipped_values": 531,
+      "initial_observation_sha256": "b9c32104cfdec2dc11f845eeb334d35ab4e758754fd1ad61eed09186020d2971",
+      "outcome": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 0.0,
+        "steps": 1200,
+        "done": true,
+        "hold_steps": 0,
+        "decoys_clear": true
+      }
+    }
+  ],
+  "elapsed_seconds": 415.302894577
+}

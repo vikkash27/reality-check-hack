@@ -1,0 +1,71 @@
+{
+  "app_id": "ap-jkxkFcNe99Hsm6KqTQRDKs",
+  "base": "d540a6a8034004c43eb81758d2ca6ab645882126",
+  "code_revision": "48691abf6f0cac7da1a2edf5aa431a5fc7f471e0",
+  "exit_code": 0,
+  "gpu": "RTX-PRO-6000",
+  "image_id": "im-Zv7bXueZNCVGu54cpYUrUG",
+  "inputs": [
+    {
+      "path": "/tmp/rc-transfer-legacy-01",
+      "sha256": "06ea5ad0b0628404a96f4eae789a26e263365c2acb38a241cd91b0c3cafcc3d1"
+    },
+    {
+      "path": "/Users/vikkash/.t3/projects/reality-check-hack/.local/transfer-teacher/expanded-v1",
+      "sha256": "d73eb9b6cc02ec6bc318f1a2b97a12bfb14ffe4d637cd1ede21422a5be859e25"
+    }
+  ],
+  "native_source_manifest_sha256": "eeb264cddc6fa3d53148bef693c9ea5605cda297c7a8a51b417bf7477d5129a3",
+  "network_blocked": true,
+  "pack": {
+    "engine_requirements_sha256": "814488e4ef68b05185d5dba9b3930f1c26def8bb3f8260bc3a2d5075e2de43a9",
+    "hold_config_sha256": "38d0adc550a703a321dc7d6a12edeef45a89c9925488fc809c224cf1e126ba69",
+    "launcher_sha256": "a83d5494086315211d6a55479eace3c586a9089d6cbbf565a514a49d58821661",
+    "pack_archive_sha256": "c0273d7860575cea92398587577cbc1ff540fd40af9e31ec07301dc9effcdffe",
+    "pack_published_from": "f864e36a1fd1d948222db176a43043a7e3b8db03",
+    "policy_commit": "5ce09465ea03ff63e1bbb6c5e1d580d0e5564f11",
+    "release": "rc-policy-v13",
+    "v13_config_digest": "sha256:9d4611253f9af0603b9d14cf40851db6d531811e0a5eea2de78997c3051bb1fb",
+    "v13_image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+    "worker_sha256": "d537857608c3481bbcc5e47ff8aae52c89d653fc38a46810c502cb793dd43ac2"
+  },
+  "policy_image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+  "remote": "runs/transfer-fit-aad20e430ae3",
+  "run_id": "transfer-fit-aad20e430ae3",
+  "sandbox_id": "sb-1bPo1PvsDhiuzruZ63fgsf",
+  "sandbox_timeout": 900,
+  "steps": 300,
+  "training_and_world_sha256": {
+    "data_pipeline/__init__.py": "ec45ae01bfd9cb3873749557c3a55825a951b735e11ed67219c547294ad83093",
+    "data_pipeline/command_labels.py": "2d7d815c583494c10de45ba413dabb0a692cacc651920c53d4086008a76aed89",
+    "data_pipeline/sim/__init__.py": "d3143f1b18865b1f80f051d5ff964c24d23c567d8e1f48afba40ef64f35e4aef",
+    "data_pipeline/sim/engine.py": "d10f9d95da917ef172178aef971f55bafc07cadc913f98398f49f79e43a28f40",
+    "data_pipeline/transfer_world/__init__.py": "956dc98c51c89c30a20c59d78265527a6176cb71dc2b80477116be8b30261ba7",
+    "data_pipeline/transfer_world/audit.py": "9a5a01c3c2dffd57a1af821d770e92f61f4f9cf868895fbd448d503b16788ea7",
+    "data_pipeline/transfer_world/catalog.py": "84343357fac3b83a6d476d5d3c67e2805c12c7dd5ad595f0326b8864f381dba9",
+    "data_pipeline/transfer_world/geometry.py": "7c7eacc403394cf0e1f5e00c0a90866b41b06bb99dcaa18def94dc189f10fb82",
+    "data_pipeline/transfer_world/world.py": "ccaa6344b5d62240efc7fe5d40ec72a45ea37857a5d50f7fe351a0b0c20cd313",
+    "policy/__init__.py": "acd9b8e78ef152bf92ff17f25b36626f6aea274533eb79245ce792a09ac8e659",
+    "policy/actions.py": "f258fc945c982b268ec70d213c4ae22bc14646d863359ab4f4436b739430b323",
+    "training/__init__.py": "15b3f6e1362037fc68211cbe5362f8258a97feac6569f1a0e7a153e4172da13d",
+    "training/export_snapshot.py": "84d4ed38584e778fa931775fa4fdabbf3842a6d0229523a93167b9de2d33bc18",
+    "training/flux_goals.py": "e631b4a11479d853ef8a19b496d44ef903bcf5f3c2460277e85fea2f66808012",
+    "training/flux_pilot_step.py": "db659e53511a715e0292c9f14ecd752e5b645a413dd0760a126c0b25b18dae79",
+    "training/modal_pilot.py": "5c0d26974aeca6d1ca634fc26a6063b1b8656993bb0241fc18d0a5f04aa26a07",
+    "training/package_flux_fit.py": "a12e9ebd1ccaeca863f2d8d92b76dfb7f04d8fa53d926e61129e19e271f12c2a",
+    "training/pilot_window.py": "662da67fe35fb31bf8f7dd9aa003332bf1163e1b024ffdf0a127325cd8edf9cf",
+    "training/playground_fit.py": "6087dfef09ddb21844fa4daa507269ade36d34b00ce00daaf18f47dcd9106a79",
+    "training/playground_fit_calibration.py": "b4f2f657c2a835ba5af54447f0df091a80cfb659e33cc6892d4e290f1fd1414d",
+    "training/playground_fit_calibration_data.py": "438ea80b6a8325ba6cb7e448e2960401cb7071e29e687b104769af820fe295bb",
+    "training/playground_fit_data.py": "e68e35a1835cb0824ded10370fb4bdc4e36bea6f814d77f5c28c3ba6dd5b5251",
+    "training/transfer_fit.py": "1162f3c872d4e61be0ded5aacd4f20a477c8f4eaf9e267c0756b347e375e826e",
+    "training/transfer_fit_data.py": "3f0419f8a3f961f3df3ffa0e03692480f45beed2b37aec772c2d11e91f91eadc",
+    "training/transfer_fit_policy.py": "b3a440a4b68a80d0b099c9c3899b94109b65c14bd74efafcced071d44bbdd69d",
+    "training/transfer_fit_rollout.py": "f45453c6afa9af82048d4fc68c6e95977ce0adb705465ccb847ed43665df5bae",
+    "training/ur12e_contract.py": "47cd6b5ae401ddc229215c761f1a48305aef9a68a5c96f576762a91ff12f174c",
+    "training/ur12e_dataset_plug.py": "f75818c7ba1f5cb2937c714099b034e770d557984d8267ee7863e1ad79e1443f",
+    "training/visual_windows.py": "ea1bfc39a65db73f6738173867d97a9783323f40c838f51e8b39992a71a298aa"
+  },
+  "volume": "reality-check-flux3-pilot",
+  "wall_s": 628.1122674579965
+}

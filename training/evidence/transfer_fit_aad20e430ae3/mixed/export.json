@@ -1,0 +1,71 @@
+{
+  "base": "d540a6a8034004c43eb81758d2ca6ab645882126",
+  "upstream": "aea7863fbbbda1e282fa7bde2054e290bf09b3f8",
+  "rank": 16,
+  "seed": 42,
+  "camera_order": [
+    "images.wrist",
+    "images.left",
+    "images.right",
+    "images.goal_wrist",
+    "images.goal_left",
+    "images.goal_right"
+  ],
+  "canvas_hw": [
+    160,
+    288
+  ],
+  "horizon": 16,
+  "image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+  "bounds": {
+    "action_normalization": {
+      "q01": [
+        -0.05,
+        -0.05,
+        -0.05,
+        -0.05,
+        -0.05,
+        -0.05,
+        0.0
+      ],
+      "q99": [
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        1.0
+      ]
+    },
+    "state_normalization": {
+      "q01": [
+        -3.4289568567276003,
+        -2.2519897031784057,
+        -2.3030552792549135,
+        -1.3655259609222412,
+        1.567282339334488,
+        0.39975893586874006,
+        0.2554321762919426
+      ],
+      "q99": [
+        -2.69191730260849,
+        -1.2789593935012817,
+        -1.8197278583049774,
+        -0.3846443900465965,
+        1.5777317810058593,
+        1.224692940711975,
+        0.9967873960733413
+      ]
+    }
+  },
+  "sha256": "afa013be29e56ac693619912f4c1296788062d1f6818dc4347c81d15fa3a74cb",
+  "change_l2": {
+    "dit.single_blocks.26.attn_out.down.weight": 4.458231449127197,
+    "dit.single_blocks.26.attn_out.up.weight": 3.9123096466064453,
+    "dit.single_blocks.27.attn_out.down.weight": 1.997249722480774,
+    "dit.single_blocks.27.attn_out.up.weight": 1.6084213256835938,
+    "dit.final_layer.action_prediction_ur12e.linear.weight": 2.7710225582122803
+  },
+  "trainable_parameters": 218112
+}
