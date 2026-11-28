@@ -1,4 +1,5 @@
 """Participant class for an offline bundle with a frozen ridge head, calibration and native VAE."""
+
 import os
 from pathlib import Path
 
@@ -10,10 +11,15 @@ from .head import digest, load_picker
 
 class LearnedWasherPolicy(TransferDispatchPolicy):
     def load(self):
-        from native import Encoder
         import json
+
+        from native import Encoder
+
         root = Path(os.environ.get("RC_WEIGHTS_DIR", "/weights"))
-        if digest(root/"calibration.npz") != json.loads((root/"frozen.json").read_text())["calibration_sha256"]:
+        if (
+            digest(root / "calibration.npz")
+            != json.loads((root / "frozen.json").read_text())["calibration_sha256"]
+        ):
             raise ValueError("calibration digest mismatch")
         super().load()
         self.encoder = Encoder(root)
