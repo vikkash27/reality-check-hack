@@ -1,9 +1,9 @@
 """Create relocatable, immutable trainer inputs and a separate evaluator ledger."""
 
 import argparse
-from collections import Counter
 import json
 import os
+from collections import Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -12,21 +12,10 @@ import numpy as np
 from data_pipeline.sim import engine
 from training.playground_fit_data import sha256
 from training.transfer_fit_data import read, validate
+
 from .collect import verify_inputs, write
 from .protocol import BASE, HERE, TEACHER, cases
-
-
-def routing(instruction):
-    """Coarse route from participant-visible language. Geometry comes from current/goal RGB."""
-    words = set(instruction.lower().rstrip(".").split())
-    if "nut" in words and "bolt" in words and "hole" in words:
-        return "fixture"
-    if "tray" in words:
-        if "washer" in words:
-            return "washer_to_tray"
-        if "bolt" in words:
-            return "bolt_to_tray"
-    return "unknown"
+from .routing import routing
 
 
 def publish(root, batch, name):

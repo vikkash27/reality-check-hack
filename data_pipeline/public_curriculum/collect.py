@@ -2,14 +2,14 @@
 
 import argparse
 import base64
-from concurrent.futures import ProcessPoolExecutor
-from dataclasses import asdict, replace
 import importlib
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
+from concurrent.futures import ProcessPoolExecutor
+from dataclasses import asdict, replace
+from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import numpy as np
@@ -19,6 +19,7 @@ from data_pipeline.sim import engine
 from data_pipeline.sim.replay import wire_action
 from training.playground_fit_data import frame_array, sha256
 from training.transfer_fit_data import validate
+
 from .protocol import HERE, PACK, ROLES, TEACHER, cases
 
 
@@ -291,6 +292,8 @@ def windows(case, folder, meta, data):
 
 def run(args):
     case, root = args
+    if not any(case == planned for arm in ("train", "validation") for planned in cases(arm)):
+        raise ValueError("Unplanned episode cannot enter the data collector")
     dest = root / "episodes" / f"{case['seed']}-{case['variant']}"
     if (dest / "episode.json").exists():
         return

@@ -3,6 +3,7 @@ import unittest
 from collections import Counter
 from pathlib import Path
 
+from .collect import run
 from .protocol import FIXTURE, ROOMS, TRAY, cases
 from .publish import publish
 from .routing import routing
@@ -50,6 +51,8 @@ class PublicCurriculumTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaisesRegex(ValueError, "Unplanned"):
                 publish(Path(tmp), [next(cases("sealed"))], "bad")
+            with self.assertRaisesRegex(ValueError, "Unplanned"):
+                run((next(cases("sealed")), Path(tmp)))
             self.assertEqual(list(Path(tmp).iterdir()), [])
 
     def test_wire_route(self):
