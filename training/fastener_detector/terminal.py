@@ -50,12 +50,13 @@ def terminal_cases():
         yield seed,room,None,task
 
 
-def detector_overlay(detector, stock):
+def detector_overlay(detector, stock, rules=None):
     from fastener_goals.grounding import Candidate, _change, left_support
     from fixture.bolt_identity import footprint
     from kinematics import TABLE_Z,on_plane
     from spatial_tray import request
     from vision import decode
+    from .calibrate import qualifies
 
     stats = []
     def inventory(obs,outlines=None):
@@ -71,7 +72,8 @@ def detector_overlay(detector, stock):
         left = _change(decode(obs["images"]["left"]).astype(np.int16),decode(obs["goal"]["left"]).astype(np.int16))
         extra = []
         for found in detections:
-            if found.kind!="nut" or found.confidence<.72 or len(found.pixels)<28:
+            if (found.kind!="nut" or found.confidence<.72 or len(found.pixels)<28
+                    or (rules is not None and not qualifies(vars(found),rules))):
                 continue
             pixels = found.pixels
             points = on_plane(pixels,camera,TABLE_Z+found.height_m)[:,:2]
@@ -168,6 +170,7 @@ def main():
     parser.add_argument("calibration",type=Path)
     parser.add_argument("checkpoint",type=Path)
     parser.add_argument("out",type=Path)
+    parser.add_argument("--filter",type=Path)
     args=parser.parse_args()
     if os.environ.get("RC_SAFETY_STOP")!="enforce":
         raise ValueError("Set RC_SAFETY_STOP=enforce")
@@ -186,10 +189,14 @@ def main():
     constructor=getattr(importlib.import_module(module),name)
     learned=Detector(args.checkpoint,"cpu")
     stock=grounding.inventory
-    overlay,stats=detector_overlay(learned,stock)
+    checkpoint=sha256(args.checkpoint.read_bytes()).hexdigest()
+    calibration=json.loads(args.filter.read_text()) if args.filter else None
+    if calibration and (calibration["split"]!="dev" or calibration["checkpoint"]!=checkpoint):
+        raise ValueError("Post-filter provenance mismatch")
+    overlay,stats=detector_overlay(learned,stock,calibration["rules"] if calibration else None)
     paired=[]
     report=dict(adaptive=ADAPTIVE_SHA,calibration=CALIBRATION_SHA,pack=PACK_SHA,
-                detector=sha256(args.checkpoint.read_bytes()).hexdigest(),paired=paired)
+                detector=checkpoint,post_filter=calibration,paired=paired)
     started=perf_counter()
     for seed,room,desired,spec in terminal_cases():
         grounding.inventory=stock

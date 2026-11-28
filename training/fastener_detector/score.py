@@ -204,18 +204,29 @@ def main():
     parser.add_argument("final",type=Path)
     parser.add_argument("predictions",type=Path)
     parser.add_argument("output",type=Path)
+    parser.add_argument("--partition",choices=("final","confirm"),default="final")
+    parser.add_argument("--filter",type=Path)
     args = parser.parse_args()
     cv2.setNumThreads(1)
     manifest = read(args.final/"manifest.json")
-    if manifest["pack"]!=PACK_SHA or manifest["split"]!="final":
+    if manifest["pack"]!=PACK_SHA or manifest["split"]!=args.partition:
         raise ValueError("Holdout mismatch")
     parents = {r["seed"]:r for r in manifest["parents"]}
     truth = {(r["parent"],r["pose"]):r for r in read(args.final/"truth.json")}
     obs = read(args.final/"observations.json")
     predictions = parse_predictions(args.predictions,obs)
+    calibration = read(args.filter) if args.filter else None
+    if calibration:
+        from .calibrate import qualifies
+
+        if calibration["split"]!="dev" or args.partition!="confirm":
+            raise ValueError("Post-filter results must use an independent confirmation panel")
+        for row in predictions.values():
+            row["predictions"] = {v:[d for d in ds if qualifies(d,calibration["rules"])]
+                                  for v,ds in row["predictions"].items()}
     samples = use_geometry(args.final,parents,obs,truth,predictions)
     result = dict(adaptive=ADAPTIVE_SHA,manifest=sha256((args.final/"manifest.json").read_bytes()).hexdigest(),
-                  accepted_min_iou=MATCH_IOU,minimum_gt_pixels=MIN_VISIBLE,
+                  accepted_min_iou=MATCH_IOU,minimum_gt_pixels=MIN_VISIBLE,calibration=calibration,
                   metrics=report(samples),sample_results=samples)
     with args.output.open("x") as out:
         json.dump(result,out,indent=2,allow_nan=False)

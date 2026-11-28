@@ -12,6 +12,7 @@ SPLITS = {
     "train": (7681100, 144, ("office", "workshop")),
     "dev": (7682100, 36, ("office", "workshop")),
     "final": (7683100, 48, ("industrial_bay", "real_cell")),
+    "confirm": (7685100, 48, ("industrial_bay", "real_cell")),
 }
 B16, B24, B30 = "bolt_m16x50", "bolt_m24x70", "bolt_m30x100"
 N24, N30, N36 = "nut_m24", "nut_m30", "nut_m36"
@@ -20,6 +21,8 @@ TRAIN_GROUPS = ((B16, N24, W33), (B24, N30, W33), (B30, N36, W33),
                 (B16, N36, W20), (B24, N24, W20), (B30, N30, W20))
 FINAL_GROUPS = ((B16, N30, W33, N30), (B24, N36, W20, B30), (B30, N24, W33, B24),
                 (B16, N24, W20, W33), (B24, N30, W20, N36), (B30, N36, W20, W33))
+CONFIRM_GROUPS = ((B16, N36, W33, B24), (B24, N24, W33, N30), (B30, N30, W33, N36),
+                  (B16, N24, W20, N24), (B30, N24, W20, W33), (B24, N36, W33, N36))
 FINISHES = {
     "neutral": None,
     "warm": ([.64, .52, .37], .38, .46),
@@ -45,8 +48,8 @@ class Parent:
 
 def panel(split):
     base, total, rooms = SPLITS[split]
-    groups = FINAL_GROUPS if split == "final" else TRAIN_GROUPS
-    finishes = ("neutral", "neutral", "bronze", "graphite") if split == "final" else (
+    groups = {"final": FINAL_GROUPS, "confirm": CONFIRM_GROUPS}.get(split, TRAIN_GROUPS)
+    finishes = ("neutral", "neutral", "bronze", "graphite") if split in {"final", "confirm"} else (
         "neutral", "neutral", "warm", "dark", "cool")
     for index in range(total):
         group = groups[index % len(groups)]

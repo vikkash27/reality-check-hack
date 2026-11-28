@@ -33,3 +33,18 @@ PYTHONPATH="$PACK/engine:$PACK/starter/rc_sdk" RC_RENDER_OFFSAMPLES=0 RC_SAFETY_
 ```
 
 The terminal overlay offers learned right-view nut proposals only for the explicit nearer/farther tray route, at step zero and only when the frozen inventory has fewer than two eligible nuts. It retains the same registration, source-to-goal change checks, destination selection, wrist refinement, action and safety handling. The terminal screen uses eight fresh twin-nut layouts with paired near/far requests and two separate public controls.
+
+## Separate confirmation of the detector filter
+
+The first holdout exposed extra false proposals. A post-filter was selected with confidence and mask-area cutoffs per family. It used only the 36 development home right-camera frames, maximised matched target proposals under a per-family false-proposal budget, and left the neural weights untouched. The resulting rules are recorded in `evidence/dev-filter.json`. Confirm uses 48 new seeds and six different four-part combinations. The initial final set is retained as the untouched result for the original detector. The same terminal admission criteria apply to confirmation.
+
+```sh
+PYTHONPATH="$PACK/engine" RC_RENDER_OFFSAMPLES=0 \
+  python -m training.fastener_detector.capture "$PACK" "$OUT" confirm
+python -m training.fastener_detector.calibrate "$OUT/dev" local-fit/fastener_detector.safetensors local-filter.json
+python -m training.fastener_detector.predict "$OUT/confirm" local-fit/fastener_detector.safetensors local-confirm \
+  --device cpu --partition confirm
+PYTHONPATH="$ADAPTIVE:$PACK/starter/rc_sdk" \
+  python -m training.fastener_detector.score "$OUT/confirm" local-confirm/predictions.json confirm-score.json \
+  --partition confirm --filter local-filter.json
+```
