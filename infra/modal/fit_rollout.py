@@ -68,6 +68,7 @@ def launch(args):
                                                                        text=True).strip())
             image = (image.add_local_dir(root / "src", "/upstream")
                      .add_local_dir(training, "/team/training", ignore=["**/__pycache__/**", "*.pyc"])
+                     .add_local_file(ROOT / "data_pipeline" / "command_labels.py", "/team/data_pipeline/command_labels.py")
                      .add_local_dir(ROOT / "policy", "/team/policy", ignore=["**/__pycache__/**", "*.pyc"])
                      .add_local_file(worker, "/eval/fit_rollout_worker.py"))
             image.build(app)

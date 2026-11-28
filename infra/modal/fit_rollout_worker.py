@@ -32,7 +32,7 @@ def make_observation(obs):
             if image.format != "JPEG" or image.size != (640, 360):
                 raise ValueError(f"Invalid wire JPEG for {cam}")
             pixels = frame_array(image)
-        sample["images." + cam] = torch.from_numpy(pixels)[None].contiguous().to("cuda")
+        sample["images." + cam] = torch.from_numpy(pixels.copy())[None].contiguous().to("cuda")
     state = [*obs["proprio"]["joint_pos"], obs["proprio"]["gripper"]]
     sample["state"] = torch.tensor([state], dtype=torch.float32, device="cuda")
     sample["task"] = [obs["instruction"]]
@@ -102,11 +102,14 @@ def main(fit_run, seed, steps, name):
 
     base = Path("/flux/models/d540a6a8034004c43eb81758d2ca6ab645882126")
     fit_dir = Path("/flux/runs") / fit_run
-    fit_report_sha = hashlib.sha256((fit_dir / "report.json").read_bytes()).hexdigest()
+    fit_report = (fit_dir / "report.json").read_bytes()
+    fit_report_sha = hashlib.sha256(fit_report).hexdigest()
+    overlay_sha = json.loads(fit_report)["projection_sha256"]
     output = Path("/flux/runs") / name
     output.mkdir(exist_ok=False)
     report = {"fit_run": fit_run, "trials": [], "journal_volume_directory": str(output),
-              "gpu": torch.cuda.get_device_name(), "torch": str(torch.__version__), "fit_report_sha256": fit_report_sha}
+              "gpu": torch.cuda.get_device_name(), "torch": str(torch.__version__), "fit_report_sha256": fit_report_sha,
+              "fitted_projection_sha256": overlay_sha}
     SCRATCH.mkdir(exist_ok=True)
     (SCRATCH / "nvidia-egl.json").write_text(json.dumps(
         {"file_format_version": "1.0.0", "ICD": {"library_path": "libEGL_nvidia.so.0"}}))
