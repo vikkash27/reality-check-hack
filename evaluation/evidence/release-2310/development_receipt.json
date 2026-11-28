@@ -1,0 +1,1179 @@
+{
+  "pack": "b19c5a62c68c830ffa174b880e1d592a42abd9bc",
+  "safety": "enforce",
+  "act_budget_s": 60,
+  "runtime": "native CPU MuJoCo, direct policy act timing",
+  "models": {
+    "v1": {
+      "training": {
+        "original_parents": 300,
+        "expanded_parents": 18,
+        "original_receipt_sha256": "ee1a0cf910c6a5d5fccd25dbb64a50bf01c899e9abd4a42e691ff1ba0d1249b9",
+        "expanded_manifest_sha256": "a0afd2606661298141d1b81049a35cb4f689a3e7c6277df0eaa6cd31aa277edb",
+        "scorecard_sha256": "80d8c4614fbb4e3c2610edb6275604d9fcca885cdb40710de58c5da677dae94d",
+        "terminal_parent_overlap": false,
+        "initialization_sha256": "e9222e6a1e3e10763de1b10971c3e6a562fe8fd73ae25f915c835e89b544dbd9",
+        "initialized_from": "random PyTorch linear layers",
+        "optimizer": "AdamW",
+        "seed": 72191,
+        "samples": 11335,
+        "rows": 45340,
+        "history": [
+          0.13390249825186198,
+          0.09783904949824015,
+          0.0691691936718093,
+          0.061143574201398425,
+          0.05718866073422962,
+          0.05428095799353388,
+          0.052647091365522806,
+          0.05102708455589083,
+          0.049242477946811254,
+          0.04830951715509097,
+          0.04705723938014772,
+          0.045855517271492216,
+          0.04497271900375684,
+          0.04448172003030777
+        ],
+        "params": 222972,
+        "seconds": 4.051583791000667,
+        "format": "scratch-action-v1",
+        "inputs": 1279,
+        "horizon": 4,
+        "joint_cap_rad": 0.018,
+        "sha256": "1519d5a92b101a725117af68a741c61136ba52d6fbba5e2a56cf70740f204afb"
+      },
+      "local_official_harness": "ALL PASS",
+      "cases": {
+        "fixture": {
+          "checkpoint_sha256": "1519d5a92b101a725117af68a741c61136ba52d6fbba5e2a56cf70740f204afb",
+          "initial_hash": "6d0824e762db51e6c2de1938726ec366afb4a0c5d31b1fc0299d3f91d0769797",
+          "initial_observation_sha256": "0b679fb9ba21a3b46dd3adfc6dea9b7b2fbc9b74a9a1a781ab3347d514bef4c2",
+          "terminal_hash": "e9895415fb61c1c30b64a06c852569f6bc03f5f18a955166bb19c8fc70e1cc34",
+          "result": false,
+          "score": 0.0,
+          "stop": {
+            "limit": "tcp_force_n",
+            "value": 155.5,
+            "step": 171
+          },
+          "safety_peaks": {
+            "tcp_force_n": 155.51064453488,
+            "momentum_kg_m_s": 2.546573341264682,
+            "power_w": 3.5587664921500393
+          },
+          "limits": {
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "contact_geoms_at_stop": [
+            [
+              "clutter_shelf",
+              "part_clutter0_hit_0"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter0_hit_1"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter0_hit_10"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter0_hit_11"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter0_hit_12"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter0_hit_13"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter0_hit_14"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter0_hit_15"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter0_hit_2"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter0_hit_3"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter0_hit_4"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter0_hit_5"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter0_hit_6"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter0_hit_7"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter0_hit_8"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter0_hit_9"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter1_hit_0"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter1_hit_1"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter1_hit_10"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter1_hit_11"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter1_hit_12"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter1_hit_13"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter1_hit_14"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter1_hit_15"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter1_hit_2"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter1_hit_3"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter1_hit_4"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter1_hit_5"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter1_hit_6"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter1_hit_7"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter1_hit_8"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter1_hit_9"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter2_hit_0"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter2_hit_1"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter2_hit_10"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter2_hit_11"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter2_hit_12"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter2_hit_13"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter2_hit_14"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter2_hit_15"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter2_hit_2"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter2_hit_3"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter2_hit_4"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter2_hit_5"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter2_hit_6"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter2_hit_7"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter2_hit_8"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter2_hit_9"
+            ],
+            [
+              "gripper/right_pad1",
+              "table"
+            ],
+            [
+              "part_large_bolt_hit_0",
+              "table"
+            ],
+            [
+              "part_large_bolt_hit_1",
+              "table"
+            ],
+            [
+              "part_nut_hit_0",
+              "table"
+            ],
+            [
+              "part_small_bolt_hit_0",
+              "table"
+            ],
+            [
+              "part_small_bolt_hit_1",
+              "table"
+            ]
+          ],
+          "first_requested_contact": null,
+          "first_contact": {},
+          "max_target_lift_mm": 0.00018614723917668996,
+          "violations": [],
+          "goals": [
+            {
+              "met": false,
+              "released": true,
+              "at_rest": true,
+              "pose_ok": false
+            },
+            {
+              "met": false,
+              "released": true,
+              "at_rest": true,
+              "pose_ok": false
+            }
+          ],
+          "steps": 171,
+          "act_s": 0.3050703750050161,
+          "end_reason": "protective_stop",
+          "elapsed_s": 5.484039166000002,
+          "minimum_xy_error_mm": 173.48138851306854,
+          "terminal_xy_error_mm": 225.97299564935406,
+          "trace_sha256": "6291cff1f089b48dce72ef979fa790033381a89f446c508c952a732668e76fe8",
+          "replay_sha256": "8b07398b5bee3ac93fc2919fc025913b30906250f852c781f9cc785d12894a95"
+        },
+        "mixed": {
+          "checkpoint_sha256": "1519d5a92b101a725117af68a741c61136ba52d6fbba5e2a56cf70740f204afb",
+          "initial_hash": "614b44bae3f8b198c174a55c954904fd038026f84295f54166753d74d0296f8f",
+          "initial_observation_sha256": "397c4d2fdb1c4e0c6895fec7880a28af669a36c181c806928c21589a50a31951",
+          "terminal_hash": "7454057dd5ff7146f16d2316ab11f07bc41bd591fd9b7b5fb76d34881def4a02",
+          "result": false,
+          "score": 0.0,
+          "stop": null,
+          "safety_peaks": {
+            "tcp_force_n": 108.88132531559604,
+            "momentum_kg_m_s": 2.8180207122055294,
+            "power_w": 48.37661993260803
+          },
+          "limits": {
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "contact_geoms_at_stop": [],
+          "first_requested_contact": null,
+          "first_contact": {},
+          "max_target_lift_mm": 0.00018614723918536358,
+          "violations": [],
+          "goals": [
+            {
+              "met": false,
+              "released": true,
+              "at_rest": true,
+              "pose_ok": false
+            }
+          ],
+          "steps": 1200,
+          "act_s": 2.099218337003549,
+          "end_reason": "step_limit",
+          "elapsed_s": 16.20881883400034,
+          "minimum_xy_error_mm": 51.60215444736511,
+          "terminal_xy_error_mm": 137.1600720022425,
+          "trace_sha256": "d06e8dca012b0b91fe4a676573ff3cbf3b5a75ca65e92735b835181b2ed9370b",
+          "replay_sha256": "92bdd7868b4c4e6aeee33f10df3687ddc27363182bb950bfa3b8031954d6829b"
+        },
+        "tray": {
+          "checkpoint_sha256": "1519d5a92b101a725117af68a741c61136ba52d6fbba5e2a56cf70740f204afb",
+          "initial_hash": "932c5777d6368c11e244bb163abdcd81e58a22dbe014753fe31b32594c302828",
+          "initial_observation_sha256": "e3eed19fba3eaece788786b0eb6ac69e7b98d86659b125070869af3fa3fdf201",
+          "terminal_hash": "128c96d5869b1be6454b0a93aaa3377dbb6ec50d9df5b4817f064cef78d4cd10",
+          "result": false,
+          "score": 0.0,
+          "stop": {
+            "limit": "tcp_force_n",
+            "value": 156.8,
+            "step": 125
+          },
+          "safety_peaks": {
+            "tcp_force_n": 156.8257254324963,
+            "momentum_kg_m_s": 2.6981354956515764,
+            "power_w": 7.134483511164014
+          },
+          "limits": {
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "contact_geoms_at_stop": [
+            [
+              "clutter_shelf",
+              "part_clutter0_hit_0"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter2_hit_0"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter3_hit_0"
+            ],
+            [
+              "gripper/left_pad1",
+              "table"
+            ],
+            [
+              "part_bolt_hit_0",
+              "table"
+            ],
+            [
+              "part_bolt_hit_1",
+              "table"
+            ],
+            [
+              "part_clutter1_hit_0",
+              "table"
+            ]
+          ],
+          "first_requested_contact": null,
+          "first_contact": {},
+          "max_target_lift_mm": 0.002103969541075723,
+          "violations": [],
+          "goals": [
+            {
+              "met": false,
+              "released": true,
+              "at_rest": true,
+              "pose_ok": false
+            }
+          ],
+          "steps": 125,
+          "act_s": 0.22870079100175644,
+          "end_reason": "protective_stop",
+          "elapsed_s": 4.085854082999504,
+          "minimum_xy_error_mm": 12.225486347745038,
+          "terminal_xy_error_mm": 77.73013156823444,
+          "trace_sha256": "e7cbe28a5c0131ad5d7f1c3c863be0d07871cc3d3a60f37a37bb5eca5d6b62f8",
+          "replay_sha256": "fb5fafed6c572f70ae42cc44da4083b350d958b57b808f5f49c7bc9a8a56efe4"
+        },
+        "washer": {
+          "checkpoint_sha256": "1519d5a92b101a725117af68a741c61136ba52d6fbba5e2a56cf70740f204afb",
+          "initial_hash": "cc50d594f69a8692218b60e12c5896e707a5c66c93973b88fa51dbfd7ae5dc83",
+          "initial_observation_sha256": "5d5896f55f5f19822edb79661d94be5ef74644f7a4f66d6e4c92ff7899abbdbe",
+          "terminal_hash": "1bc0a304d01d4318e790726528bfb5209a1fc029e2c47721174a62d1144677dc",
+          "result": false,
+          "score": 0.0,
+          "stop": {
+            "limit": "tcp_force_n",
+            "value": 170.6,
+            "step": 66
+          },
+          "safety_peaks": {
+            "tcp_force_n": 170.60965328924095,
+            "momentum_kg_m_s": 2.563511777730141,
+            "power_w": 10.576185570119199
+          },
+          "limits": {
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "contact_geoms_at_stop": [
+            [
+              "gripper/left_pad1",
+              "table"
+            ],
+            [
+              "part_part_hit_0",
+              "table"
+            ],
+            [
+              "part_part_hit_1",
+              "table"
+            ],
+            [
+              "part_part_hit_10",
+              "table"
+            ],
+            [
+              "part_part_hit_11",
+              "table"
+            ],
+            [
+              "part_part_hit_12",
+              "table"
+            ],
+            [
+              "part_part_hit_13",
+              "table"
+            ],
+            [
+              "part_part_hit_14",
+              "table"
+            ],
+            [
+              "part_part_hit_15",
+              "table"
+            ],
+            [
+              "part_part_hit_2",
+              "table"
+            ],
+            [
+              "part_part_hit_3",
+              "table"
+            ],
+            [
+              "part_part_hit_4",
+              "table"
+            ],
+            [
+              "part_part_hit_5",
+              "table"
+            ],
+            [
+              "part_part_hit_6",
+              "table"
+            ],
+            [
+              "part_part_hit_7",
+              "table"
+            ],
+            [
+              "part_part_hit_8",
+              "table"
+            ],
+            [
+              "part_part_hit_9",
+              "table"
+            ]
+          ],
+          "first_requested_contact": null,
+          "first_contact": {},
+          "max_target_lift_mm": 0.00025262306879410626,
+          "violations": [],
+          "goals": [
+            {
+              "met": false,
+              "released": true,
+              "at_rest": true,
+              "pose_ok": false
+            }
+          ],
+          "steps": 66,
+          "act_s": 0.12103100200511108,
+          "end_reason": "protective_stop",
+          "elapsed_s": 3.659799083001417,
+          "minimum_xy_error_mm": 61.05496857795054,
+          "terminal_xy_error_mm": 87.82267601776812,
+          "trace_sha256": "62f3e4eb1957a882c3e156ed3a838425d910338df91d10fb0acf0432abd1c605",
+          "replay_sha256": "eb9bb158ef57aad873a476ae00f45ddb17400cc30fa76799234e24f693fbe683"
+        }
+      }
+    },
+    "v2": {
+      "training": {
+        "original_parents": 300,
+        "expanded_parents": 18,
+        "original_receipt_sha256": "ee1a0cf910c6a5d5fccd25dbb64a50bf01c899e9abd4a42e691ff1ba0d1249b9",
+        "expanded_manifest_sha256": "a0afd2606661298141d1b81049a35cb4f689a3e7c6277df0eaa6cd31aa277edb",
+        "scorecard_sha256": "80d8c4614fbb4e3c2610edb6275604d9fcca885cdb40710de58c5da677dae94d",
+        "terminal_parent_overlap": false,
+        "initialization_sha256": "e9222e6a1e3e10763de1b10971c3e6a562fe8fd73ae25f915c835e89b544dbd9",
+        "initialized_from": "random PyTorch linear layers",
+        "optimizer": "AdamW",
+        "seed": 72191,
+        "samples": 11335,
+        "rows": 45340,
+        "prefix_weight": 4.0,
+        "prefix_samples": 2647,
+        "history": [
+          0.13567104819748138,
+          0.08692783912022908,
+          0.06662719696760178,
+          0.061995147003067866,
+          0.05825083702802658,
+          0.05600218491421805,
+          0.05399106169740359,
+          0.0522656741241614,
+          0.050477098011308244,
+          0.04883064180612564,
+          0.04816377494070265,
+          0.04595587791668044,
+          0.045402795407507156,
+          0.044844116104973686
+        ],
+        "params": 222972,
+        "seconds": 3.9750159159993927,
+        "format": "scratch-action-v1",
+        "inputs": 1279,
+        "horizon": 4,
+        "joint_cap_rad": 0.018,
+        "sha256": "c13a0a67199185e383e9d442b77b8ec1f69f58a803ecc011adc0204a5d11ef74"
+      },
+      "local_official_harness": "ALL PASS",
+      "cases": {
+        "fixture": {
+          "checkpoint_sha256": "c13a0a67199185e383e9d442b77b8ec1f69f58a803ecc011adc0204a5d11ef74",
+          "initial_hash": "6d0824e762db51e6c2de1938726ec366afb4a0c5d31b1fc0299d3f91d0769797",
+          "initial_observation_sha256": "0b679fb9ba21a3b46dd3adfc6dea9b7b2fbc9b74a9a1a781ab3347d514bef4c2",
+          "terminal_hash": "344ea40f7567e4c00464aaf59e1cedcdc09ad281a08adc8c6b6254d9bb251854",
+          "result": false,
+          "score": 0.0,
+          "stop": {
+            "limit": "tcp_force_n",
+            "value": 151.0,
+            "step": 141
+          },
+          "safety_peaks": {
+            "tcp_force_n": 151.024835854303,
+            "momentum_kg_m_s": 2.740089186277618,
+            "power_w": 4.552984358463645
+          },
+          "limits": {
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "contact_geoms_at_stop": [
+            [
+              "clutter_shelf",
+              "part_clutter0_hit_0"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter0_hit_1"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter0_hit_10"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter0_hit_11"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter0_hit_12"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter0_hit_13"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter0_hit_14"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter0_hit_15"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter0_hit_2"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter0_hit_3"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter0_hit_4"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter0_hit_5"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter0_hit_6"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter0_hit_7"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter0_hit_8"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter0_hit_9"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter1_hit_0"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter1_hit_1"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter1_hit_10"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter1_hit_11"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter1_hit_12"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter1_hit_13"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter1_hit_14"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter1_hit_15"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter1_hit_2"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter1_hit_3"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter1_hit_4"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter1_hit_5"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter1_hit_6"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter1_hit_7"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter1_hit_8"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter1_hit_9"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter2_hit_0"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter2_hit_1"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter2_hit_10"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter2_hit_11"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter2_hit_12"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter2_hit_13"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter2_hit_14"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter2_hit_15"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter2_hit_2"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter2_hit_3"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter2_hit_4"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter2_hit_5"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter2_hit_6"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter2_hit_7"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter2_hit_8"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter2_hit_9"
+            ],
+            [
+              "gripper/left_pad1",
+              "table"
+            ],
+            [
+              "gripper/right_pad1",
+              "table"
+            ],
+            [
+              "part_large_bolt_hit_0",
+              "table"
+            ],
+            [
+              "part_large_bolt_hit_1",
+              "table"
+            ],
+            [
+              "part_nut_hit_0",
+              "table"
+            ],
+            [
+              "part_small_bolt_hit_0",
+              "table"
+            ],
+            [
+              "part_small_bolt_hit_1",
+              "table"
+            ]
+          ],
+          "first_requested_contact": null,
+          "first_contact": {},
+          "max_target_lift_mm": 0.00018614723917668996,
+          "violations": [],
+          "goals": [
+            {
+              "met": false,
+              "released": true,
+              "at_rest": true,
+              "pose_ok": false
+            },
+            {
+              "met": false,
+              "released": true,
+              "at_rest": true,
+              "pose_ok": false
+            }
+          ],
+          "steps": 141,
+          "act_s": 0.3081117120000272,
+          "end_reason": "protective_stop",
+          "elapsed_s": 5.019447582999419,
+          "minimum_xy_error_mm": 118.69061653550949,
+          "terminal_xy_error_mm": 201.53815529262576,
+          "trace_sha256": "a71ef59105772d04867442f982e6affc9535439235caa8d23a7ff8c255835bd1",
+          "replay_sha256": "625526808eadfd3700b552dc825c108eb96363c6cac3a001f1146555c1e4b419"
+        },
+        "mixed": {
+          "checkpoint_sha256": "c13a0a67199185e383e9d442b77b8ec1f69f58a803ecc011adc0204a5d11ef74",
+          "initial_hash": "614b44bae3f8b198c174a55c954904fd038026f84295f54166753d74d0296f8f",
+          "initial_observation_sha256": "397c4d2fdb1c4e0c6895fec7880a28af669a36c181c806928c21589a50a31951",
+          "terminal_hash": "de55f2870561faefbea503cb94ea9ec1a9f303575a7386905d1e23b57161026e",
+          "result": false,
+          "score": 0.0,
+          "stop": {
+            "limit": "tcp_force_n",
+            "value": 157.6,
+            "step": 109
+          },
+          "safety_peaks": {
+            "tcp_force_n": 157.6126789227325,
+            "momentum_kg_m_s": 2.5806456490587526,
+            "power_w": 3.8755992715489804
+          },
+          "limits": {
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "contact_geoms_at_stop": [
+            [
+              "gripper/left_pad1",
+              "table"
+            ],
+            [
+              "gripper/right_pad1",
+              "table"
+            ],
+            [
+              "part_bolt_hit_0",
+              "table"
+            ],
+            [
+              "part_bolt_hit_1",
+              "table"
+            ],
+            [
+              "part_nut_hit_0",
+              "table"
+            ],
+            [
+              "part_washer_hit_0",
+              "table"
+            ],
+            [
+              "part_washer_hit_1",
+              "table"
+            ],
+            [
+              "part_washer_hit_10",
+              "table"
+            ],
+            [
+              "part_washer_hit_11",
+              "table"
+            ],
+            [
+              "part_washer_hit_12",
+              "table"
+            ],
+            [
+              "part_washer_hit_13",
+              "table"
+            ],
+            [
+              "part_washer_hit_14",
+              "table"
+            ],
+            [
+              "part_washer_hit_15",
+              "table"
+            ],
+            [
+              "part_washer_hit_2",
+              "table"
+            ],
+            [
+              "part_washer_hit_3",
+              "table"
+            ],
+            [
+              "part_washer_hit_4",
+              "table"
+            ],
+            [
+              "part_washer_hit_5",
+              "table"
+            ],
+            [
+              "part_washer_hit_6",
+              "table"
+            ],
+            [
+              "part_washer_hit_7",
+              "table"
+            ],
+            [
+              "part_washer_hit_8",
+              "table"
+            ],
+            [
+              "part_washer_hit_9",
+              "table"
+            ]
+          ],
+          "first_requested_contact": null,
+          "first_contact": {},
+          "max_target_lift_mm": 0.0001861472391732205,
+          "violations": [],
+          "goals": [
+            {
+              "met": false,
+              "released": true,
+              "at_rest": true,
+              "pose_ok": false
+            }
+          ],
+          "steps": 109,
+          "act_s": 0.25729721000243444,
+          "end_reason": "protective_stop",
+          "elapsed_s": 4.426585749999504,
+          "minimum_xy_error_mm": 132.56487860387927,
+          "terminal_xy_error_mm": 168.81090462236756,
+          "trace_sha256": "c0ec17ef5a925bd8795f0b5d2f937bae63f598024356bcf4cd4867a68ece75a0",
+          "replay_sha256": "52f6eb96e9e27bb6010bc4f3c1272a9efbdef9cefb4f132065a3aa4fbd421e91"
+        },
+        "tray": {
+          "checkpoint_sha256": "c13a0a67199185e383e9d442b77b8ec1f69f58a803ecc011adc0204a5d11ef74",
+          "initial_hash": "932c5777d6368c11e244bb163abdcd81e58a22dbe014753fe31b32594c302828",
+          "initial_observation_sha256": "e3eed19fba3eaece788786b0eb6ac69e7b98d86659b125070869af3fa3fdf201",
+          "terminal_hash": "a12575a2aaa3e18deebe3c14ef2345ccf085093c6e5d91b853f9439d26a0e4a0",
+          "result": false,
+          "score": 0.0,
+          "stop": {
+            "limit": "tcp_force_n",
+            "value": 151.8,
+            "step": 109
+          },
+          "safety_peaks": {
+            "tcp_force_n": 151.83525162729845,
+            "momentum_kg_m_s": 2.7504681943245406,
+            "power_w": 9.921785377035324
+          },
+          "limits": {
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "contact_geoms_at_stop": [
+            [
+              "clutter_shelf",
+              "part_clutter0_hit_0"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter2_hit_0"
+            ],
+            [
+              "clutter_shelf",
+              "part_clutter3_hit_0"
+            ],
+            [
+              "gripper/left_pad1",
+              "table"
+            ],
+            [
+              "gripper/right_pad1",
+              "table"
+            ],
+            [
+              "part_bolt_hit_0",
+              "table"
+            ],
+            [
+              "part_bolt_hit_1",
+              "table"
+            ],
+            [
+              "part_clutter1_hit_0",
+              "table"
+            ]
+          ],
+          "first_requested_contact": 91,
+          "first_contact": {
+            "bolt": 91
+          },
+          "max_target_lift_mm": 2.8073660689055155,
+          "violations": [],
+          "goals": [
+            {
+              "met": false,
+              "released": true,
+              "at_rest": true,
+              "pose_ok": false
+            }
+          ],
+          "steps": 109,
+          "act_s": 0.24506733699672623,
+          "end_reason": "protective_stop",
+          "elapsed_s": 3.8720094580003206,
+          "minimum_xy_error_mm": 40.72110234035304,
+          "terminal_xy_error_mm": 132.34916763915288,
+          "trace_sha256": "9d71104422dbf4ea82c1dbf7f12c26c1a6bf57c69902c5ba6006eb44147b0ae0",
+          "replay_sha256": "e0f2cb57a9fdc7746adbce37e596651238030c00f0fde4bb1be08e95dd03ff0a"
+        },
+        "washer": {
+          "checkpoint_sha256": "c13a0a67199185e383e9d442b77b8ec1f69f58a803ecc011adc0204a5d11ef74",
+          "initial_hash": "cc50d594f69a8692218b60e12c5896e707a5c66c93973b88fa51dbfd7ae5dc83",
+          "initial_observation_sha256": "5d5896f55f5f19822edb79661d94be5ef74644f7a4f66d6e4c92ff7899abbdbe",
+          "terminal_hash": "ad8387683ff3a0b1cda871ace261cba8cd3ae8ae337cbcb8d34eb85473c93477",
+          "result": false,
+          "score": 0.0,
+          "stop": {
+            "limit": "tcp_force_n",
+            "value": 169.0,
+            "step": 62
+          },
+          "safety_peaks": {
+            "tcp_force_n": 169.03663045614445,
+            "momentum_kg_m_s": 2.707701963148611,
+            "power_w": 13.427786911860645
+          },
+          "limits": {
+            "tcp_speed": 0,
+            "elbow_speed": 0,
+            "joint_clamp": 0
+          },
+          "contact_geoms_at_stop": [
+            [
+              "gripper/left_pad1",
+              "table"
+            ],
+            [
+              "part_part_hit_0",
+              "table"
+            ],
+            [
+              "part_part_hit_1",
+              "table"
+            ],
+            [
+              "part_part_hit_10",
+              "table"
+            ],
+            [
+              "part_part_hit_11",
+              "table"
+            ],
+            [
+              "part_part_hit_12",
+              "table"
+            ],
+            [
+              "part_part_hit_13",
+              "table"
+            ],
+            [
+              "part_part_hit_14",
+              "table"
+            ],
+            [
+              "part_part_hit_15",
+              "table"
+            ],
+            [
+              "part_part_hit_2",
+              "table"
+            ],
+            [
+              "part_part_hit_3",
+              "table"
+            ],
+            [
+              "part_part_hit_4",
+              "table"
+            ],
+            [
+              "part_part_hit_5",
+              "table"
+            ],
+            [
+              "part_part_hit_6",
+              "table"
+            ],
+            [
+              "part_part_hit_7",
+              "table"
+            ],
+            [
+              "part_part_hit_8",
+              "table"
+            ],
+            [
+              "part_part_hit_9",
+              "table"
+            ]
+          ],
+          "first_requested_contact": null,
+          "first_contact": {},
+          "max_target_lift_mm": 0.00025262306879410626,
+          "violations": [],
+          "goals": [
+            {
+              "met": false,
+              "released": true,
+              "at_rest": true,
+              "pose_ok": false
+            }
+          ],
+          "steps": 62,
+          "act_s": 0.14940175100491615,
+          "end_reason": "protective_stop",
+          "elapsed_s": 3.5580519169998297,
+          "minimum_xy_error_mm": 21.63811560862246,
+          "terminal_xy_error_mm": 61.59114504428958,
+          "trace_sha256": "e8c6278708f8a90b88993e5eefb0c00c7e5e12791d985e5ca36005ab45073856",
+          "replay_sha256": "1fe3e998b5fc384bfd19f03d6be2a2e17cd061b4f446573cf5a0187ab00590cc"
+        }
+      }
+    }
+  }
+}
