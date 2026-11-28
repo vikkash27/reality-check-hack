@@ -32,10 +32,21 @@ class BoltSkill:
         self.target = self.hole = None
         self.retries = 0
         self.regrasped = False
+        self.laydown_heading = None
 
     def observe_part(self, obs):
         from .perception import locate_part
-        return locate_part(obs, "bolt", prior=self.target)
+        part = locate_part(obs, "bolt", prior=self.target)
+        if self.stage == "reobserve":
+            self.laydown_heading = self.heading
+        # The controlled tilt preserves azimuth. After lay-down, a partly
+        # occluded head can reverse the silhouette estimate by half a turn.
+        if part is not None and (self.stage == "reobserve" or self.regrasped):
+            if self.laydown_heading is not None and np.cos(
+                part["yaw"] + np.pi - self.laydown_heading
+            ) < -.8:
+                part = dict(part, yaw=part["yaw"] + np.pi)
+        return part
 
     def observe_seat(self, obs):
         from .perception import fixture_targets

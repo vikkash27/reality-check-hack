@@ -10,6 +10,7 @@ import numpy as np
 from kinematics import TABLE_Z, arm, on_plane, right_camera, rz
 from vision import blobs, fixture
 from registration import registered_target
+from clipped_tray import clipped_target
 
 
 def goal_wrist_camera(goal_arm_q=None):
@@ -94,4 +95,6 @@ def detect_tray(current, goal, camera=None, *, goal_wrist=None, goal_arm_q=None)
             candidates.append((len(pixels), centre, np.arctan2(axis[1], axis[0])))
     if candidates:
         return max(candidates, key=lambda item: item[0])[1:]
+    if goal_wrist is not None:
+        return clipped_target(goal_wrist, goal_arm_q, goal_wrist_camera)
     return None

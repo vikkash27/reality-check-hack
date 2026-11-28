@@ -8,16 +8,61 @@ from functools import lru_cache
 
 import cv2
 import numpy as np
-from kinematics import TABLE_Z, on_plane, right_camera, rz, wrist_camera
-from tray import detect_tray
+from kinematics import HOME, TABLE_Z, on_plane, right_camera, rz, wrist_camera
+from registration import _silhouette_fit
+from tray import detect_tray, goal_wrist_camera
 from vision import decode, fixture
 
 TOP = TABLE_Z + 0.115
 
 
+def _clipped_fixture(image):
+    """Recover a 230 mm top edge when the goal wrist crops exactly one end."""
+    mask = fixture(image).astype(np.uint8)
+    contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    if not contours:
+        return None
+    contour = max(contours, key=cv2.contourArea)
+    pixels = cv2.approxPolyDP(contour, 2, True).reshape(-1, 2)
+    height, width = mask.shape
+    on_border = ((pixels.min(1) < 3) | (pixels[:, 0] > width - 4)
+                 | (pixels[:, 1] > height - 4))
+    if not on_border.any():
+        return None
+    best_fit, best = .85, None
+    for pose in (None, HOME):
+        camera = goal_wrist_camera(pose)
+        points = on_plane(pixels, camera, TOP)[:, :2]
+        for start in range(len(points)):
+            end = (start + 1) % len(points)
+            if on_border[start] == on_border[end]:
+                continue
+            visible, clipped = (end, start) if on_border[start] else (start, end)
+            segment = points[clipped] - points[visible]
+            length = np.linalg.norm(segment)
+            if not .120 < length < .232:
+                continue
+            axis = segment / length
+            midpoint = points[visible] + .115 * axis
+            if axis[0] < 0:
+                axis = -axis
+            heading = np.arctan2(axis[1], axis[0])
+            if abs(heading) > .39:
+                continue
+            inward = np.array([-axis[1], axis[0]])
+            target = (midpoint + .1985 * inward, heading)
+            fit = _silhouette_fit(contour, mask.shape, target, camera)
+            if fit > best_fit:
+                best_fit, best = fit, target
+    return best
+
+
 @lru_cache(maxsize=2)
 def _fixture(goal_wrist):
-    result = detect_tray(None, None, goal_wrist=decode(goal_wrist))
+    image = decode(goal_wrist)
+    result = detect_tray(None, None, goal_wrist=image)
+    if result is None:
+        result = _clipped_fixture(image)
     if result is None:
         return None
     tray, heading = result
