@@ -1,6 +1,8 @@
 """Independent stock draws. Allocation and variation are fixed before seeing outcomes."""
 
 from pathlib import Path
+from functools import cache
+import json
 import importlib.util
 import os
 import sys
@@ -13,6 +15,11 @@ TRAIN_START = 23681000
 ROOMS = ("office", "workshop", "industrial_bay", "real_cell")
 
 
+@cache
+def hard_cases():
+    return json.loads(Path(__file__).with_name("hard_cases.json").read_text())
+
+
 def case(family, ordinal, split="train"):
     if split not in ("train", "validation") or not 0 <= ordinal < 10000:
         raise ValueError("Outside the declared collection panel")
@@ -23,9 +30,14 @@ def case(family, ordinal, split="train"):
     # Alternate fixture task variants; bolt and washer variants require even and odd.
     if family == "fixture":
         seed += ordinal % 2
+    stratum = {}
+    if split == "train" and 32 <= ordinal < 32 + 8 * 160 and ordinal % 8 == 0:
+        seed, requested = hard_cases()[family][(ordinal - 32) // 8]
+        stratum["requested_stress"] = requested
     task = "bolt_and_nut_to_fixture" if family == "fixture" else "bolt_to_tray"
     parent = f"{task}:{seed}"
     return dict(
+        **stratum,
         family=family,
         ordinal=ordinal,
         seed=seed,
