@@ -89,6 +89,8 @@ def decisions(folder, meta, destination):
         )
     }
     header.update(records=records, outcome=outcome, view_order=ROLES, role="critique")
+    if "intervention" in meta:
+        header["intervention"] = meta["intervention"]
     destination.parent.mkdir(parents=True, exist_ok=True)
     tmp = destination.with_suffix(".partial")
     with tarfile.open(tmp, "w") as tar:
@@ -100,6 +102,8 @@ def decisions(folder, meta, destination):
 
         put("events.json", json.dumps(header, sort_keys=True).encode())
         put("commands.npz", labels.getvalue())
+        if (folder / "intervention.npz").exists():
+            tar.add(folder / "intervention.npz", arcname="intervention.npz")
         for r in ROLES:
             for prefix in ["goal", *frames]:
                 name = f"{prefix}-{r}.jpg"
