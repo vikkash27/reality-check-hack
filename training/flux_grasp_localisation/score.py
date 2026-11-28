@@ -191,6 +191,7 @@ def report(rows, records):
                         ),
                     }
                 )
+    rigid = {r["index"]: r["error_mm"] for r in records if r["model"] == "rigid"}
     results = {}
     for model in sorted({r["model"] for r in records}):
         results[model] = {}
@@ -209,6 +210,18 @@ def report(rows, records):
                 for val in sorted({r[key] for r in sel}):
                     groups[val] = [r for r in sel if r[key] == val]
             results[model][split] = {k: describe(v) for k, v in groups.items()}
+            if model not in {"rigid", "wrist"}:
+                paired = [
+                    (rigid[r["index"]], r["error_mm"])
+                    for r in sel
+                    if r["index"] in rigid
+                ]
+                results[model][split]["hypothetical_substitution"] = {
+                    "available_frames": len(paired),
+                    "rigid_within_8mm": sum(a <= 8 for a, b in paired),
+                    "would_lose_8mm_accuracy": sum(a <= 8 < b for a, b in paired),
+                    "would_gain_8mm_accuracy": sum(b <= 8 < a for a, b in paired),
+                }
     return results
 
 
