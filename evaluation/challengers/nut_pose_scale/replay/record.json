@@ -1,0 +1,96 @@
+{
+  "seed": 905612,
+  "room": "industrial_bay",
+  "instruction": "Seat the M24 nut in its matching hex pocket.",
+  "evaluation_commit": "9745af8",
+  "candidate_runtime_commit": "5ee65e40d5bf6f3ab16800a587aed3b52e8e7fed",
+  "before_commit": "7dc723c6ce81fac35d72a179f6be42bc5663d0c3",
+  "before_source_sha256": "89af0a077bef7774df19ccc9b65c1721236b2fda49b2a0c2b17ca6ed2edd18f6",
+  "after_source_sha256": "6244f71870d5347b11ec637df2f56eb212423f84d58a1cc956a31233a28350cf",
+  "weights_sha256": "85e21066286a3c1c6a48f8fffec07c144d89fa162c1d1a4134a7e614fefb2a77",
+  "runtime": {
+    "engine_dir": "/private/tmp/rc-pack-run88-4gbg4w7g/reality-check-practice/engine",
+    "bundle_published_from": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+    "engine_image_id": "sha256:099424b5ca365e5f197f37301ebe0935b0f8a232a02c7ec01eb13351a9b43d17",
+    "engine_uv_lock_sha256": "127c8fa9b70ff84d1aff4c0008c981c83edce80c09a38ee6774e608cbea01e2a",
+    "mujoco": "4.0.1",
+    "numpy": "2.4.6",
+    "python": "3.11.15",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "mujoco_gl": "cgl"
+  },
+  "initial_state": "17d7e6faf9a6430f553614a864fdd61fded8b3d8757f06324d7b13dfe69f0b32",
+  "paired_initial_public_hashes": {
+    "images": "77e9391be35e2e9abd7c516898809eb6f1e8cd76c167ae07369f5c2545be7362",
+    "goal": "c2182b81078da6c7c2fef3b1d404f53ea8ff5e3e0c9c9b5f328136a357e5edf0",
+    "proprio": "822aa8c481a8841d97390806930a6da68ad2a4561cf9871bf214377f71b44661"
+  },
+  "outcomes": {
+    "before": {
+      "success": false,
+      "score": 0.0,
+      "steps": 1200,
+      "action_hash": "e5c98b291dd384ea69cb45c732ad26f489ce6af589e24a6d8396c008961aab41",
+      "pinch_lift_mm": {},
+      "pinch_steps": {},
+      "stop": null,
+      "final": {
+        "goals": {
+          "m24": {
+            "met": false,
+            "pose_ok": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.30665,
+            "quality": 0.0
+          }
+        },
+        "violations": []
+      }
+    },
+    "after": {
+      "success": true,
+      "score": 98.70837695368309,
+      "steps": 232,
+      "action_hash": "30bcc1117a88aa4748fc9c7db477e8d5e432a3a47279ef72d2bcaf0bb8041ed4",
+      "pinch_lift_mm": {
+        "m24": 186.38
+      },
+      "pinch_steps": {
+        "m24": 121
+      },
+      "stop": null,
+      "final": {
+        "goals": {
+          "m24": {
+            "met": true,
+            "pose_ok": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null,
+            "distance_m": 0.00055,
+            "quality": 1.0
+          }
+        },
+        "violations": []
+      }
+    }
+  },
+  "video": {
+    "file": "m24-before-after.mp4",
+    "width": 1280,
+    "height": 656,
+    "encoded_fps": 20,
+    "actual_rgb_sampling_hz": 10,
+    "playback_speed": 2,
+    "simulated_seconds": 60,
+    "terminal_frame_rule": "Successful policy terminates at step232. Its actual terminal RGB frame is explicitly held while the other full episode continues.",
+    "frame_interpolation": false
+  },
+  "published_evidence_parity": "Both exact action streams, terminal scores, steps and bilateral lifts match paired.json.",
+  "artifacts": {
+    "m24-before-after.mp4": "c5ed10c88bb91b5cf6d377f084abd4b0aaf3e76e4dd1bf7c6234b032581de1eb",
+    "m24-contact-sheet.png": "f19425556e0636eb18c8ae1f24c65c5d1491326f9538b6e06b882100e6c703df"
+  }
+}

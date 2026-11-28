@@ -6,7 +6,7 @@ Status values: `READY`, `WAITING`, `ACTIVE`, `VERIFY`, `DONE`, `BLOCKED`. A scaf
 
 ## Run 88 and the FLUX release decision
 
-Vikkash submitted Run 88 at 15:59 London on 28 November. It scored 14.52, with 76.19 on bolt-to-tray, 39.99 on the ordered fixture and zero on each of four hidden tasks. The team chose to wait for a qualified FLUX candidate for the next eligible slot at 16:59. Vikkash coordinates release. Kazy owns the scripted baseline.
+Vikkash submitted Run 88 at 15:59 London on 28 November. It scored 14.52, with 76.19 on bolt-to-tray, 39.99 on the two-part fixture and zero on each of four hidden tasks. The team chose to wait for a qualified FLUX candidate for the next eligible slot at 16:59. Vikkash coordinates release. Kazy owns the scripted baseline.
 
 | Workstream | Measured result | Release implication |
 |---|---|---|
