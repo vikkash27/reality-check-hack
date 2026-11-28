@@ -7,6 +7,7 @@ import numpy as np
 from challenger import JOINT_LIMITS, VisionIK, chunk
 from kinematics import TABLE_Z, arm, on_plane, right_camera, servo, wrist_camera
 from tray import detect_tray
+from washer_release_servo import update_release, release_waypoint, release_grip
 from vision import blobs, decode, fixture
 from washer_rim import side_prior, wrist_refine
 
@@ -109,8 +110,10 @@ class WasherTray(VisionIK):
 
         placing = self.stage in ("transfer","release","open","retreat")
         xy = self.tray if placing else self.target
-        goal = np.r_[xy, TABLE_Z + HEIGHTS[self.stage]]
-        grip = GRIPPER.get(self.stage, 0.)
+        update_release(self, obs, pose)
+        xy, height = release_waypoint(self, xy, HEIGHTS[self.stage])
+        goal = np.r_[xy, TABLE_Z + height]
+        grip = release_grip(self,pose,GRIPPER.get(self.stage, 0.))
         n = int(self.parameters.control["chunk_steps"])
         delta = servo(self.command, goal, self.heading)
         cap = .018 if self.stage in ("descend", "close", "release", "open") else .028
