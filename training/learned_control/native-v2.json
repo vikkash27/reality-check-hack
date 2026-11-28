@@ -1,0 +1,2741 @@
+{
+  "model_sha256": "aac03af4f5395ec4dc18a835a260c29a5aecbcaf65f9c363e6110c0cac19b744",
+  "fit_sha256": "84c37351854cbb2d9bfb181abd2218ab586e213cd7c13065e2ec94f9f2a8b167",
+  "horizon": 360,
+  "runtime": {
+    "engine_dir": "/Users/vikkash/.t3/projects/reality-check-hack/.local/contestant-pack/engine",
+    "bundle_published_from": "f864e36a1fd1d948222db176a43043a7e3b8db03",
+    "engine_image_id": "sha256:1d180a3cf031c755bc3b64f88d189ae85237a1baee856ac895958ffbbb96ae45",
+    "engine_uv_lock_sha256": "127c8fa9b70ff84d1aff4c0008c981c83edce80c09a38ee6774e608cbea01e2a",
+    "mujoco": "4.0.1",
+    "numpy": "2.4.6",
+    "python": "3.11.15",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "mujoco_gl": "cgl"
+  },
+  "machine": "arm64",
+  "numpy": "2.4.6",
+  "opencv": "4.13.0",
+  "elapsed_s": 63.687831291987095,
+  "process_peak_rss_native_units": 690536448,
+  "source_sha256": {
+    "evaluate.py": "86927bb6c2253e9503c2ea1269c50b41c2207fd407ad540995ce6eeef0d8d537",
+    "fit.py": "d38a10f3d8010505f306f96e711cdde7db1bdbe0cdfafec6909634ec7c95910e",
+    "panel.py": "7bbe4895d26f9b7ec1ad445fe986476c438d9a6474aa9aa71752e6dd74e19b29",
+    "policy.py": "108cd0fe9233658327fa5ace692c821fd2445b616835ac9904e54b90eaf7880c"
+  },
+  "rows": [
+    {
+      "case": "bin_drop-60018",
+      "mode": "learned",
+      "initial_observation_sha256": "7e5a1b385250b2877ab515b4b137fa99d15151eb7af6feb4ad4a5b16634e76c2",
+      "initial_physics_sha256": "58150a1c6551120f05a6a52be560cd4d9460ce0840806954d52c9d4e3105cc96",
+      "score": {
+        "success": true,
+        "placed": 1,
+        "total": 1,
+        "progress": 0.9519162523655202,
+        "steps": 197,
+        "done": true,
+        "hold_steps": 6,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "approach"
+        ],
+        [
+          52,
+          "descend"
+        ],
+        [
+          76,
+          "close"
+        ],
+        [
+          96,
+          "lift"
+        ],
+        [
+          124,
+          "transfer"
+        ],
+        [
+          164,
+          "lower"
+        ],
+        [
+          184,
+          "release"
+        ],
+        [
+          196,
+          "finished"
+        ]
+      ],
+      "pad_contact_steps": 87,
+      "max_pad_contact_lift_m": 0.1318519549093391,
+      "final": {
+        "object": "item0",
+        "support": "target",
+        "xy_error_m": 0.013627465097196517,
+        "z_error_m": 0.0001079629708417261,
+        "xy_tolerance_m": 0.024,
+        "support_contact": true,
+        "released": true,
+        "angular_speed": 1.1069732862043553e-05,
+        "speed_mps": 7.07809457424339e-06,
+        "upright_cos": 0.9999999999999472,
+        "upright_required": false
+      },
+      "calls": 50,
+      "load_s": 0.0006434170063585043,
+      "policy_s": 0.02738104379386641
+    },
+    {
+      "case": "bin_drop-60018",
+      "mode": "goal_shuffle",
+      "initial_observation_sha256": "7e5a1b385250b2877ab515b4b137fa99d15151eb7af6feb4ad4a5b16634e76c2",
+      "initial_physics_sha256": "58150a1c6551120f05a6a52be560cd4d9460ce0840806954d52c9d4e3105cc96",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 0.0,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "approach"
+        ],
+        [
+          52,
+          "descend"
+        ],
+        [
+          76,
+          "close"
+        ],
+        [
+          96,
+          "lift"
+        ],
+        [
+          124,
+          "transfer"
+        ],
+        [
+          284,
+          "unresolved"
+        ]
+      ],
+      "pad_contact_steps": 187,
+      "max_pad_contact_lift_m": 0.12332972412858952,
+      "final": {
+        "object": "item0",
+        "support": "target",
+        "xy_error_m": 0.7838149632866519,
+        "z_error_m": 0.5051077554202164,
+        "xy_tolerance_m": 0.024,
+        "support_contact": false,
+        "released": true,
+        "angular_speed": 1.3078914775030942e-09,
+        "speed_mps": 7.048811278881354e-11,
+        "upright_cos": 0.9999999999999987,
+        "upright_required": false
+      },
+      "calls": 90,
+      "load_s": 0.0005274589930195361,
+      "policy_s": 0.029558503156295046,
+      "goal_donor": "bin_drop-60019"
+    },
+    {
+      "case": "bin_drop-60018",
+      "mode": "classical",
+      "initial_observation_sha256": "7e5a1b385250b2877ab515b4b137fa99d15151eb7af6feb4ad4a5b16634e76c2",
+      "initial_physics_sha256": "58150a1c6551120f05a6a52be560cd4d9460ce0840806954d52c9d4e3105cc96",
+      "score": {
+        "success": true,
+        "placed": 1,
+        "total": 1,
+        "progress": 0.9656866833012479,
+        "steps": 237,
+        "done": true,
+        "hold_steps": 6,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "above_source"
+        ],
+        [
+          48,
+          "engage"
+        ],
+        [
+          76,
+          "close"
+        ],
+        [
+          104,
+          "raise"
+        ],
+        [
+          132,
+          "carry"
+        ],
+        [
+          172,
+          "lower"
+        ],
+        [
+          196,
+          "align"
+        ],
+        [
+          224,
+          "open"
+        ]
+      ],
+      "pad_contact_steps": 135,
+      "max_pad_contact_lift_m": 0.12969065481697126,
+      "final": {
+        "object": "item0",
+        "support": "target",
+        "xy_error_m": 0.009724479821974318,
+        "z_error_m": 0.0001078695425511221,
+        "xy_tolerance_m": 0.024,
+        "support_contact": true,
+        "released": true,
+        "angular_speed": 1.750715321930475e-05,
+        "speed_mps": 3.908439398997862e-06,
+        "upright_cos": 0.9999999999998688,
+        "upright_required": false
+      },
+      "calls": 60,
+      "load_s": 9.374984074383974e-06,
+      "policy_s": 0.051324999978533015
+    },
+    {
+      "case": "bin_drop-60018",
+      "mode": "hold",
+      "initial_observation_sha256": "7e5a1b385250b2877ab515b4b137fa99d15151eb7af6feb4ad4a5b16634e76c2",
+      "initial_physics_sha256": "58150a1c6551120f05a6a52be560cd4d9460ce0840806954d52c9d4e3105cc96",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 7.397181700508071e-08,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "hold"
+        ]
+      ],
+      "pad_contact_steps": 0,
+      "max_pad_contact_lift_m": 0.0,
+      "final": {
+        "object": "item0",
+        "support": "target",
+        "xy_error_m": 0.28337388730420315,
+        "z_error_m": 0.005107755420216086,
+        "xy_tolerance_m": 0.024,
+        "support_contact": false,
+        "released": true,
+        "angular_speed": 1.8400624237441536e-08,
+        "speed_mps": 1.509094439986858e-15,
+        "upright_cos": 1.0000000000000016,
+        "upright_required": false
+      },
+      "calls": 90,
+      "load_s": 1.2500095181167126e-07,
+      "policy_s": 0.0003932470572181046
+    },
+    {
+      "case": "bin_drop-60019",
+      "mode": "learned",
+      "initial_observation_sha256": "babb322f2bcceae3410b9cd81e47e93c453decc7dc6098acdc20363aeb3b5119",
+      "initial_physics_sha256": "bf5b3034d9cfa610213515aae4277421336c8a4826abf8a313bab89ff227e985",
+      "score": {
+        "success": true,
+        "placed": 1,
+        "total": 1,
+        "progress": 0.9842415211538184,
+        "steps": 190,
+        "done": true,
+        "hold_steps": 6,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "approach"
+        ],
+        [
+          48,
+          "descend"
+        ],
+        [
+          72,
+          "close"
+        ],
+        [
+          92,
+          "lift"
+        ],
+        [
+          120,
+          "transfer"
+        ],
+        [
+          156,
+          "lower"
+        ],
+        [
+          176,
+          "release"
+        ],
+        [
+          188,
+          "finished"
+        ]
+      ],
+      "pad_contact_steps": 89,
+      "max_pad_contact_lift_m": 0.1390226167608408,
+      "final": {
+        "object": "item0",
+        "support": "target",
+        "xy_error_m": 0.00412049080163202,
+        "z_error_m": 0.00010782771952487502,
+        "xy_tolerance_m": 0.024,
+        "support_contact": true,
+        "released": true,
+        "angular_speed": 6.600513563618053e-06,
+        "speed_mps": 2.4668832368056565e-06,
+        "upright_cos": 0.999999999999982,
+        "upright_required": false
+      },
+      "calls": 48,
+      "load_s": 0.00039733402081765234,
+      "policy_s": 0.022052998916478828
+    },
+    {
+      "case": "bin_drop-60019",
+      "mode": "goal_shuffle",
+      "initial_observation_sha256": "babb322f2bcceae3410b9cd81e47e93c453decc7dc6098acdc20363aeb3b5119",
+      "initial_physics_sha256": "bf5b3034d9cfa610213515aae4277421336c8a4826abf8a313bab89ff227e985",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 0.0,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "unresolved"
+        ]
+      ],
+      "pad_contact_steps": 0,
+      "max_pad_contact_lift_m": 0.0,
+      "final": {
+        "object": "item0",
+        "support": "target",
+        "xy_error_m": 0.2615173437320505,
+        "z_error_m": 0.005107755420216152,
+        "xy_tolerance_m": 0.024,
+        "support_contact": false,
+        "released": true,
+        "angular_speed": 2.6735291318230314e-10,
+        "speed_mps": 2.707457731039544e-16,
+        "upright_cos": 1.0000000000000009,
+        "upright_required": false
+      },
+      "calls": 90,
+      "load_s": 0.00034045797656290233,
+      "policy_s": 0.011950002983212471,
+      "goal_donor": "bin_drop-60018"
+    },
+    {
+      "case": "bin_drop-60019",
+      "mode": "classical",
+      "initial_observation_sha256": "babb322f2bcceae3410b9cd81e47e93c453decc7dc6098acdc20363aeb3b5119",
+      "initial_physics_sha256": "bf5b3034d9cfa610213515aae4277421336c8a4826abf8a313bab89ff227e985",
+      "score": {
+        "success": true,
+        "placed": 1,
+        "total": 1,
+        "progress": 0.9740025077327379,
+        "steps": 224,
+        "done": true,
+        "hold_steps": 6,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "above_source"
+        ],
+        [
+          48,
+          "engage"
+        ],
+        [
+          72,
+          "close"
+        ],
+        [
+          100,
+          "raise"
+        ],
+        [
+          124,
+          "carry"
+        ],
+        [
+          160,
+          "lower"
+        ],
+        [
+          184,
+          "align"
+        ],
+        [
+          212,
+          "open"
+        ]
+      ],
+      "pad_contact_steps": 135,
+      "max_pad_contact_lift_m": 0.12486646539271729,
+      "final": {
+        "object": "item0",
+        "support": "target",
+        "xy_error_m": 0.006799233312388689,
+        "z_error_m": 0.0001080396221815709,
+        "xy_tolerance_m": 0.024,
+        "support_contact": true,
+        "released": true,
+        "angular_speed": 9.36607207559321e-06,
+        "speed_mps": 9.688171019166643e-06,
+        "upright_cos": 0.9999999999999626,
+        "upright_required": false
+      },
+      "calls": 56,
+      "load_s": 2.1669839043170214e-06,
+      "policy_s": 0.03670204692753032
+    },
+    {
+      "case": "bin_drop-60019",
+      "mode": "hold",
+      "initial_observation_sha256": "babb322f2bcceae3410b9cd81e47e93c453decc7dc6098acdc20363aeb3b5119",
+      "initial_physics_sha256": "bf5b3034d9cfa610213515aae4277421336c8a4826abf8a313bab89ff227e985",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 0.0,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "hold"
+        ]
+      ],
+      "pad_contact_steps": 0,
+      "max_pad_contact_lift_m": 0.0,
+      "final": {
+        "object": "item0",
+        "support": "target",
+        "xy_error_m": 0.2615173437320505,
+        "z_error_m": 0.005107755420216152,
+        "xy_tolerance_m": 0.024,
+        "support_contact": false,
+        "released": true,
+        "angular_speed": 2.6735291318230314e-10,
+        "speed_mps": 2.707457731039544e-16,
+        "upright_cos": 1.0000000000000009,
+        "upright_required": false
+      },
+      "calls": 90,
+      "load_s": 2.910092007368803e-07,
+      "policy_s": 0.0004709137720055878
+    },
+    {
+      "case": "platform_place-60118",
+      "mode": "learned",
+      "initial_observation_sha256": "a666069811571775ce423552b8776f3d1cd4c060012882985ffc5d41154d616d",
+      "initial_physics_sha256": "2b024a4bd0710ccaf887fa3ea00c3456dac24f947991d666de8efee36bd7b928",
+      "score": {
+        "success": true,
+        "placed": 1,
+        "total": 1,
+        "progress": 0.946772642845762,
+        "steps": 187,
+        "done": true,
+        "hold_steps": 6,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "approach"
+        ],
+        [
+          48,
+          "descend"
+        ],
+        [
+          72,
+          "close"
+        ],
+        [
+          92,
+          "lift"
+        ],
+        [
+          120,
+          "transfer"
+        ],
+        [
+          156,
+          "lower"
+        ],
+        [
+          176,
+          "release"
+        ]
+      ],
+      "pad_contact_steps": 85,
+      "max_pad_contact_lift_m": 0.14036684142095374,
+      "final": {
+        "object": "item0",
+        "support": "target",
+        "xy_error_m": 0.01363379242809835,
+        "z_error_m": 0.00010776028645567703,
+        "xy_tolerance_m": 0.024,
+        "support_contact": true,
+        "released": true,
+        "angular_speed": 1.6634918461776086e-05,
+        "speed_mps": 4.0132613467476176e-07,
+        "upright_cos": 0.9999999999998799,
+        "upright_required": false
+      },
+      "calls": 47,
+      "load_s": 0.00033333300962112844,
+      "policy_s": 0.021858623949810863
+    },
+    {
+      "case": "platform_place-60118",
+      "mode": "goal_shuffle",
+      "initial_observation_sha256": "a666069811571775ce423552b8776f3d1cd4c060012882985ffc5d41154d616d",
+      "initial_physics_sha256": "2b024a4bd0710ccaf887fa3ea00c3456dac24f947991d666de8efee36bd7b928",
+      "score": {
+        "success": true,
+        "placed": 1,
+        "total": 1,
+        "progress": 0.9506134816422557,
+        "steps": 187,
+        "done": true,
+        "hold_steps": 6,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "approach"
+        ],
+        [
+          48,
+          "descend"
+        ],
+        [
+          72,
+          "close"
+        ],
+        [
+          92,
+          "lift"
+        ],
+        [
+          120,
+          "transfer"
+        ],
+        [
+          156,
+          "lower"
+        ],
+        [
+          176,
+          "release"
+        ]
+      ],
+      "pad_contact_steps": 85,
+      "max_pad_contact_lift_m": 0.14149144699910252,
+      "final": {
+        "object": "item0",
+        "support": "target",
+        "xy_error_m": 0.012649926218043547,
+        "z_error_m": 0.00010776180333284258,
+        "xy_tolerance_m": 0.024,
+        "support_contact": true,
+        "released": true,
+        "angular_speed": 2.3051556463285027e-05,
+        "speed_mps": 5.51172010398597e-07,
+        "upright_cos": 0.9999999999997738,
+        "upright_required": false
+      },
+      "calls": 47,
+      "load_s": 0.0003479169972706586,
+      "policy_s": 0.020092538179596886,
+      "goal_donor": "platform_place-60119"
+    },
+    {
+      "case": "platform_place-60118",
+      "mode": "classical",
+      "initial_observation_sha256": "a666069811571775ce423552b8776f3d1cd4c060012882985ffc5d41154d616d",
+      "initial_physics_sha256": "2b024a4bd0710ccaf887fa3ea00c3456dac24f947991d666de8efee36bd7b928",
+      "score": {
+        "success": true,
+        "placed": 1,
+        "total": 1,
+        "progress": 0.9795076616481625,
+        "steps": 227,
+        "done": true,
+        "hold_steps": 6,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "above_source"
+        ],
+        [
+          44,
+          "engage"
+        ],
+        [
+          72,
+          "close"
+        ],
+        [
+          100,
+          "raise"
+        ],
+        [
+          128,
+          "carry"
+        ],
+        [
+          164,
+          "lower"
+        ],
+        [
+          188,
+          "align"
+        ],
+        [
+          216,
+          "open"
+        ]
+      ],
+      "pad_contact_steps": 140,
+      "max_pad_contact_lift_m": 0.15617622184680305,
+      "final": {
+        "object": "item0",
+        "support": "target",
+        "xy_error_m": 0.005247998079221224,
+        "z_error_m": 0.0001087297417234484,
+        "xy_tolerance_m": 0.024,
+        "support_contact": true,
+        "released": true,
+        "angular_speed": 3.669515365787389e-05,
+        "speed_mps": 3.322771997971045e-05,
+        "upright_cos": 0.9999999999994263,
+        "upright_required": false
+      },
+      "calls": 57,
+      "load_s": 1.500011421740055e-06,
+      "policy_s": 0.03736041995580308
+    },
+    {
+      "case": "platform_place-60118",
+      "mode": "hold",
+      "initial_observation_sha256": "a666069811571775ce423552b8776f3d1cd4c060012882985ffc5d41154d616d",
+      "initial_physics_sha256": "2b024a4bd0710ccaf887fa3ea00c3456dac24f947991d666de8efee36bd7b928",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 8.333442870211982e-07,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "hold"
+        ]
+      ],
+      "pad_contact_steps": 0,
+      "max_pad_contact_lift_m": 0.0,
+      "final": {
+        "object": "item0",
+        "support": "target",
+        "xy_error_m": 0.2519664342674507,
+        "z_error_m": 0.04610775542021614,
+        "xy_tolerance_m": 0.024,
+        "support_contact": false,
+        "released": true,
+        "angular_speed": 7.089683265160369e-10,
+        "speed_mps": 8.212008091767802e-16,
+        "upright_cos": 1.0000000000000016,
+        "upright_required": false
+      },
+      "calls": 90,
+      "load_s": 8.399365469813347e-08,
+      "policy_s": 0.0004439580370672047
+    },
+    {
+      "case": "platform_place-60119",
+      "mode": "learned",
+      "initial_observation_sha256": "190adeb57ac26d288607af11120d321f8770dcd1972fa59692ee6770a5c0f967",
+      "initial_physics_sha256": "78fc893e66965283779f5bf64e3addf7524f2e173ed19fdf6fbf3d3bebdf3716",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 0.8942673818813899,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "approach"
+        ],
+        [
+          52,
+          "descend"
+        ],
+        [
+          76,
+          "close"
+        ],
+        [
+          96,
+          "lift"
+        ],
+        [
+          124,
+          "transfer"
+        ],
+        [
+          160,
+          "lower"
+        ],
+        [
+          180,
+          "release"
+        ],
+        [
+          192,
+          "finished"
+        ]
+      ],
+      "pad_contact_steps": 83,
+      "max_pad_contact_lift_m": 0.14564716157470348,
+      "final": {
+        "object": "item0",
+        "support": "target",
+        "xy_error_m": 0.02919616642654234,
+        "z_error_m": 9.134609151680018e-05,
+        "xy_tolerance_m": 0.024,
+        "support_contact": true,
+        "released": true,
+        "angular_speed": 8.560917387824247e-09,
+        "speed_mps": 9.27332689923012e-11,
+        "upright_cos": 0.9999996776518862,
+        "upright_required": false
+      },
+      "calls": 90,
+      "load_s": 0.003679957997519523,
+      "policy_s": 0.08319470411515795
+    },
+    {
+      "case": "platform_place-60119",
+      "mode": "goal_shuffle",
+      "initial_observation_sha256": "190adeb57ac26d288607af11120d321f8770dcd1972fa59692ee6770a5c0f967",
+      "initial_physics_sha256": "78fc893e66965283779f5bf64e3addf7524f2e173ed19fdf6fbf3d3bebdf3716",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 0.8627150858981772,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "approach"
+        ],
+        [
+          52,
+          "descend"
+        ],
+        [
+          76,
+          "close"
+        ],
+        [
+          96,
+          "lift"
+        ],
+        [
+          124,
+          "transfer"
+        ],
+        [
+          160,
+          "lower"
+        ],
+        [
+          180,
+          "release"
+        ],
+        [
+          192,
+          "finished"
+        ]
+      ],
+      "pad_contact_steps": 83,
+      "max_pad_contact_lift_m": 0.14451450305344726,
+      "final": {
+        "object": "item0",
+        "support": "target",
+        "xy_error_m": 0.03790884809055674,
+        "z_error_m": 8.90514279999477e-05,
+        "xy_tolerance_m": 0.024,
+        "support_contact": true,
+        "released": true,
+        "angular_speed": 8.525332749666581e-09,
+        "speed_mps": 9.148936267630585e-11,
+        "upright_cos": 0.9999998929355864,
+        "upright_required": false
+      },
+      "calls": 90,
+      "load_s": 0.0009527910151518881,
+      "policy_s": 0.02528237595106475,
+      "goal_donor": "platform_place-60118"
+    },
+    {
+      "case": "platform_place-60119",
+      "mode": "classical",
+      "initial_observation_sha256": "190adeb57ac26d288607af11120d321f8770dcd1972fa59692ee6770a5c0f967",
+      "initial_physics_sha256": "78fc893e66965283779f5bf64e3addf7524f2e173ed19fdf6fbf3d3bebdf3716",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 0.8947580179789839,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "above_source"
+        ],
+        [
+          44,
+          "engage"
+        ],
+        [
+          76,
+          "close"
+        ],
+        [
+          104,
+          "raise"
+        ],
+        [
+          132,
+          "carry"
+        ],
+        [
+          168,
+          "lower"
+        ],
+        [
+          192,
+          "align"
+        ],
+        [
+          220,
+          "open"
+        ],
+        [
+          248,
+          "retract"
+        ],
+        [
+          272,
+          "finished"
+        ]
+      ],
+      "pad_contact_steps": 142,
+      "max_pad_contact_lift_m": 0.1601748557484862,
+      "final": {
+        "object": "item0",
+        "support": "target",
+        "xy_error_m": 0.029060689195975882,
+        "z_error_m": 8.991643577567487e-05,
+        "xy_tolerance_m": 0.024,
+        "support_contact": true,
+        "released": true,
+        "angular_speed": 1.7598791766431966e-08,
+        "speed_mps": 1.5820583544960086e-10,
+        "upright_cos": 0.9999997505109188,
+        "upright_required": false
+      },
+      "calls": 90,
+      "load_s": 1.2375006917864084e-05,
+      "policy_s": 0.04974295510328375
+    },
+    {
+      "case": "platform_place-60119",
+      "mode": "hold",
+      "initial_observation_sha256": "190adeb57ac26d288607af11120d321f8770dcd1972fa59692ee6770a5c0f967",
+      "initial_physics_sha256": "78fc893e66965283779f5bf64e3addf7524f2e173ed19fdf6fbf3d3bebdf3716",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 0.0,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "hold"
+        ]
+      ],
+      "pad_contact_steps": 0,
+      "max_pad_contact_lift_m": 0.0,
+      "final": {
+        "object": "item0",
+        "support": "target",
+        "xy_error_m": 0.2722567985734784,
+        "z_error_m": 0.04610775542021614,
+        "xy_tolerance_m": 0.024,
+        "support_contact": false,
+        "released": true,
+        "angular_speed": 1.4094939076751573e-07,
+        "speed_mps": 3.0829883216836322e-15,
+        "upright_cos": 0.9999999999999994,
+        "upright_required": false
+      },
+      "calls": 90,
+      "load_s": 1.66997779160738e-07,
+      "policy_s": 0.0003421288274694234
+    },
+    {
+      "case": "color_sort-60318-item0",
+      "mode": "learned",
+      "initial_observation_sha256": "411b74bc788315125de53ffe60d31e8e784cdfdaac75d40d8d21e25dbef90d81",
+      "initial_physics_sha256": "ac4535942eaad8657edc07640177bcbe060fecb1d3109e97279c49f3c5a8beaa",
+      "score": {
+        "success": true,
+        "placed": 1,
+        "total": 1,
+        "progress": 0.9531300693565965,
+        "steps": 177,
+        "done": true,
+        "hold_steps": 6,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "approach"
+        ],
+        [
+          48,
+          "descend"
+        ],
+        [
+          72,
+          "close"
+        ],
+        [
+          92,
+          "lift"
+        ],
+        [
+          116,
+          "transfer"
+        ],
+        [
+          148,
+          "lower"
+        ],
+        [
+          164,
+          "release"
+        ],
+        [
+          176,
+          "finished"
+        ]
+      ],
+      "pad_contact_steps": 79,
+      "max_pad_contact_lift_m": 0.13668149311950534,
+      "final": {
+        "object": "item0",
+        "support": "target0",
+        "xy_error_m": 0.011629343404876598,
+        "z_error_m": 0.00010799883066168331,
+        "xy_tolerance_m": 0.024,
+        "support_contact": true,
+        "released": true,
+        "angular_speed": 1.6857935056670003e-05,
+        "speed_mps": 8.304503350568554e-06,
+        "upright_cos": 0.9999999999998801,
+        "upright_required": false
+      },
+      "calls": 45,
+      "load_s": 0.000531375000718981,
+      "policy_s": 0.021365170105127618
+    },
+    {
+      "case": "color_sort-60318-item0",
+      "mode": "goal_shuffle",
+      "initial_observation_sha256": "411b74bc788315125de53ffe60d31e8e784cdfdaac75d40d8d21e25dbef90d81",
+      "initial_physics_sha256": "ac4535942eaad8657edc07640177bcbe060fecb1d3109e97279c49f3c5a8beaa",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 9.76403403685211e-08,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "unresolved"
+        ]
+      ],
+      "pad_contact_steps": 0,
+      "max_pad_contact_lift_m": 0.0,
+      "final": {
+        "object": "item0",
+        "support": "target0",
+        "xy_error_m": 0.24807759032322085,
+        "z_error_m": 0.005107755420216149,
+        "xy_tolerance_m": 0.024,
+        "support_contact": false,
+        "released": true,
+        "angular_speed": 1.5912119403345537e-08,
+        "speed_mps": 7.232225753688093e-16,
+        "upright_cos": 0.9999999999999996,
+        "upright_required": false
+      },
+      "calls": 90,
+      "load_s": 0.0005024999845772982,
+      "policy_s": 0.01283874805085361,
+      "goal_donor": "color_sort-60318-item1"
+    },
+    {
+      "case": "color_sort-60318-item0",
+      "mode": "classical",
+      "initial_observation_sha256": "411b74bc788315125de53ffe60d31e8e784cdfdaac75d40d8d21e25dbef90d81",
+      "initial_physics_sha256": "ac4535942eaad8657edc07640177bcbe060fecb1d3109e97279c49f3c5a8beaa",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 0.8857610598357496,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "above_source"
+        ],
+        [
+          48,
+          "engage"
+        ],
+        [
+          68,
+          "close"
+        ],
+        [
+          96,
+          "raise"
+        ],
+        [
+          116,
+          "carry"
+        ],
+        [
+          144,
+          "lower"
+        ],
+        [
+          324,
+          "unresolved"
+        ]
+      ],
+      "pad_contact_steps": 254,
+      "max_pad_contact_lift_m": 0.09975926406764694,
+      "final": {
+        "object": "item0",
+        "support": "target0",
+        "xy_error_m": 0.02834592530474954,
+        "z_error_m": 0.00010775542021615805,
+        "xy_tolerance_m": 0.024,
+        "support_contact": true,
+        "released": true,
+        "angular_speed": 1.0579931861423036e-09,
+        "speed_mps": 2.4258509970726836e-11,
+        "upright_cos": 1.0000000000000007,
+        "upright_required": false
+      },
+      "calls": 90,
+      "load_s": 1.7500133253633976e-06,
+      "policy_s": 0.03644845596863888
+    },
+    {
+      "case": "color_sort-60318-item0",
+      "mode": "hold",
+      "initial_observation_sha256": "411b74bc788315125de53ffe60d31e8e784cdfdaac75d40d8d21e25dbef90d81",
+      "initial_physics_sha256": "ac4535942eaad8657edc07640177bcbe060fecb1d3109e97279c49f3c5a8beaa",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 9.76403403685211e-08,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "hold"
+        ]
+      ],
+      "pad_contact_steps": 0,
+      "max_pad_contact_lift_m": 0.0,
+      "final": {
+        "object": "item0",
+        "support": "target0",
+        "xy_error_m": 0.24807759032322085,
+        "z_error_m": 0.005107755420216149,
+        "xy_tolerance_m": 0.024,
+        "support_contact": false,
+        "released": true,
+        "angular_speed": 1.5912119403345537e-08,
+        "speed_mps": 7.232225753688093e-16,
+        "upright_cos": 0.9999999999999996,
+        "upright_required": false
+      },
+      "calls": 90,
+      "load_s": 1.2500095181167126e-07,
+      "policy_s": 0.00027379614766687155
+    },
+    {
+      "case": "color_sort-60318-item1",
+      "mode": "learned",
+      "initial_observation_sha256": "28bcc0c1758ebee5e3f03ec6ac0d854654e255b5fef1e50e37f841896c891574",
+      "initial_physics_sha256": "ac4535942eaad8657edc07640177bcbe060fecb1d3109e97279c49f3c5a8beaa",
+      "score": {
+        "success": true,
+        "placed": 1,
+        "total": 1,
+        "progress": 0.9013417286596536,
+        "steps": 201,
+        "done": true,
+        "hold_steps": 6,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "approach"
+        ],
+        [
+          52,
+          "descend"
+        ],
+        [
+          80,
+          "close"
+        ],
+        [
+          100,
+          "lift"
+        ],
+        [
+          132,
+          "transfer"
+        ],
+        [
+          168,
+          "lower"
+        ],
+        [
+          188,
+          "release"
+        ],
+        [
+          200,
+          "finished"
+        ]
+      ],
+      "pad_contact_steps": 87,
+      "max_pad_contact_lift_m": 0.1352611928531351,
+      "final": {
+        "object": "item1",
+        "support": "target1",
+        "xy_error_m": 0.023041928846113637,
+        "z_error_m": 0.00010803211930539638,
+        "xy_tolerance_m": 0.024,
+        "support_contact": true,
+        "released": true,
+        "angular_speed": 1.0826624475535882e-05,
+        "speed_mps": 9.433953199838565e-06,
+        "upright_cos": 0.9999999999999504,
+        "upright_required": false
+      },
+      "calls": 51,
+      "load_s": 0.00033454099320806563,
+      "policy_s": 0.021207126090303063
+    },
+    {
+      "case": "color_sort-60318-item1",
+      "mode": "goal_shuffle",
+      "initial_observation_sha256": "28bcc0c1758ebee5e3f03ec6ac0d854654e255b5fef1e50e37f841896c891574",
+      "initial_physics_sha256": "ac4535942eaad8657edc07640177bcbe060fecb1d3109e97279c49f3c5a8beaa",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 1.0892360124969969e-07,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "unresolved"
+        ]
+      ],
+      "pad_contact_steps": 0,
+      "max_pad_contact_lift_m": 0.0,
+      "final": {
+        "object": "item1",
+        "support": "target1",
+        "xy_error_m": 0.23349961779852915,
+        "z_error_m": 0.005107755420216149,
+        "xy_tolerance_m": 0.024,
+        "support_contact": false,
+        "released": true,
+        "angular_speed": 1.0623992503405523e-08,
+        "speed_mps": 8.47436896634913e-16,
+        "upright_cos": 1.0000000000000013,
+        "upright_required": false
+      },
+      "calls": 90,
+      "load_s": 0.0003600830095820129,
+      "policy_s": 0.011682127136737108,
+      "goal_donor": "color_sort-60318-item0"
+    },
+    {
+      "case": "color_sort-60318-item1",
+      "mode": "classical",
+      "initial_observation_sha256": "28bcc0c1758ebee5e3f03ec6ac0d854654e255b5fef1e50e37f841896c891574",
+      "initial_physics_sha256": "ac4535942eaad8657edc07640177bcbe060fecb1d3109e97279c49f3c5a8beaa",
+      "score": {
+        "success": true,
+        "placed": 1,
+        "total": 1,
+        "progress": 0.9534094723232615,
+        "steps": 237,
+        "done": true,
+        "hold_steps": 6,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "above_source"
+        ],
+        [
+          44,
+          "engage"
+        ],
+        [
+          76,
+          "close"
+        ],
+        [
+          104,
+          "raise"
+        ],
+        [
+          136,
+          "carry"
+        ],
+        [
+          172,
+          "lower"
+        ],
+        [
+          196,
+          "align"
+        ],
+        [
+          224,
+          "open"
+        ]
+      ],
+      "pad_contact_steps": 120,
+      "max_pad_contact_lift_m": 0.13840849935954244,
+      "final": {
+        "object": "item1",
+        "support": "target1",
+        "xy_error_m": 0.01088093768945948,
+        "z_error_m": 0.00010804282369857379,
+        "xy_tolerance_m": 0.024,
+        "support_contact": true,
+        "released": true,
+        "angular_speed": 1.2256351516550869e-05,
+        "speed_mps": 9.799543048933343e-06,
+        "upright_cos": 0.9999999999999363,
+        "upright_required": false
+      },
+      "calls": 60,
+      "load_s": 1.9579892978072166e-06,
+      "policy_s": 0.03678629398928024
+    },
+    {
+      "case": "color_sort-60318-item1",
+      "mode": "hold",
+      "initial_observation_sha256": "28bcc0c1758ebee5e3f03ec6ac0d854654e255b5fef1e50e37f841896c891574",
+      "initial_physics_sha256": "ac4535942eaad8657edc07640177bcbe060fecb1d3109e97279c49f3c5a8beaa",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 1.0892360124969969e-07,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "hold"
+        ]
+      ],
+      "pad_contact_steps": 0,
+      "max_pad_contact_lift_m": 0.0,
+      "final": {
+        "object": "item1",
+        "support": "target1",
+        "xy_error_m": 0.23349961779852915,
+        "z_error_m": 0.005107755420216149,
+        "xy_tolerance_m": 0.024,
+        "support_contact": false,
+        "released": true,
+        "angular_speed": 1.0623992503405523e-08,
+        "speed_mps": 8.47436896634913e-16,
+        "upright_cos": 1.0000000000000013,
+        "upright_required": false
+      },
+      "calls": 90,
+      "load_s": 1.6600824892520905e-07,
+      "policy_s": 0.0002802130184136331
+    },
+    {
+      "case": "color_sort-60319-item0",
+      "mode": "learned",
+      "initial_observation_sha256": "002f0ce5addad2a30713ff16a3504d24650cff65cc62e168a07ae3ce1f524c1a",
+      "initial_physics_sha256": "ee2b699b5cb50796bdce1ef29c84f71dfb14ba508c464731c9b59087146c1c36",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 0.8908200158208873,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "approach"
+        ],
+        [
+          48,
+          "descend"
+        ],
+        [
+          68,
+          "close"
+        ],
+        [
+          88,
+          "lift"
+        ],
+        [
+          112,
+          "transfer"
+        ],
+        [
+          140,
+          "lower"
+        ],
+        [
+          156,
+          "release"
+        ],
+        [
+          168,
+          "finished"
+        ]
+      ],
+      "pad_contact_steps": 77,
+      "max_pad_contact_lift_m": 0.13616120845994045,
+      "final": {
+        "object": "item0",
+        "support": "target0",
+        "xy_error_m": 0.026721010653859893,
+        "z_error_m": 0.012792765221131725,
+        "xy_tolerance_m": 0.024,
+        "support_contact": true,
+        "released": true,
+        "angular_speed": 0.02724956573063937,
+        "speed_mps": 0.000705665180132394,
+        "upright_cos": 9.609231466090051e-11,
+        "upright_required": false
+      },
+      "calls": 90,
+      "load_s": 0.0003097500011790544,
+      "policy_s": 0.02002854089369066
+    },
+    {
+      "case": "color_sort-60319-item0",
+      "mode": "goal_shuffle",
+      "initial_observation_sha256": "002f0ce5addad2a30713ff16a3504d24650cff65cc62e168a07ae3ce1f524c1a",
+      "initial_physics_sha256": "ee2b699b5cb50796bdce1ef29c84f71dfb14ba508c464731c9b59087146c1c36",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 1.5358563967726724e-05,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "unresolved"
+        ]
+      ],
+      "pad_contact_steps": 0,
+      "max_pad_contact_lift_m": 0.0,
+      "final": {
+        "object": "item0",
+        "support": "target0",
+        "xy_error_m": 0.27129278526458106,
+        "z_error_m": 0.00510929050645445,
+        "xy_tolerance_m": 0.024,
+        "support_contact": false,
+        "released": true,
+        "angular_speed": 0.0033870328729174765,
+        "speed_mps": 4.3919239501315174e-05,
+        "upright_cos": 0.9999999229560387,
+        "upright_required": false
+      },
+      "calls": 90,
+      "load_s": 0.0003228339774068445,
+      "policy_s": 0.012732372182654217,
+      "goal_donor": "color_sort-60319-item1"
+    },
+    {
+      "case": "color_sort-60319-item0",
+      "mode": "classical",
+      "initial_observation_sha256": "002f0ce5addad2a30713ff16a3504d24650cff65cc62e168a07ae3ce1f524c1a",
+      "initial_physics_sha256": "ee2b699b5cb50796bdce1ef29c84f71dfb14ba508c464731c9b59087146c1c36",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 1.5358563967726724e-05,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "unresolved"
+        ]
+      ],
+      "pad_contact_steps": 0,
+      "max_pad_contact_lift_m": 0.0,
+      "final": {
+        "object": "item0",
+        "support": "target0",
+        "xy_error_m": 0.27129278526458106,
+        "z_error_m": 0.00510929050645445,
+        "xy_tolerance_m": 0.024,
+        "support_contact": false,
+        "released": true,
+        "angular_speed": 0.0033870328729174765,
+        "speed_mps": 4.3919239501315174e-05,
+        "upright_cos": 0.9999999229560387,
+        "upright_required": false
+      },
+      "calls": 90,
+      "load_s": 2.00001522898674e-06,
+      "policy_s": 0.014488953136606142
+    },
+    {
+      "case": "color_sort-60319-item0",
+      "mode": "hold",
+      "initial_observation_sha256": "002f0ce5addad2a30713ff16a3504d24650cff65cc62e168a07ae3ce1f524c1a",
+      "initial_physics_sha256": "ee2b699b5cb50796bdce1ef29c84f71dfb14ba508c464731c9b59087146c1c36",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 1.5358563967726724e-05,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "hold"
+        ]
+      ],
+      "pad_contact_steps": 0,
+      "max_pad_contact_lift_m": 0.0,
+      "final": {
+        "object": "item0",
+        "support": "target0",
+        "xy_error_m": 0.27129278526458106,
+        "z_error_m": 0.00510929050645445,
+        "xy_tolerance_m": 0.024,
+        "support_contact": false,
+        "released": true,
+        "angular_speed": 0.0033870328729174765,
+        "speed_mps": 4.3919239501315174e-05,
+        "upright_cos": 0.9999999229560387,
+        "upright_required": false
+      },
+      "calls": 90,
+      "load_s": 1.2500095181167126e-07,
+      "policy_s": 0.00027537811547517776
+    },
+    {
+      "case": "color_sort-60319-item1",
+      "mode": "learned",
+      "initial_observation_sha256": "afbbab2b52aa7207230839df00d4b14dccaad0ad6a643c2eaffcaa57f1c5b551",
+      "initial_physics_sha256": "ee2b699b5cb50796bdce1ef29c84f71dfb14ba508c464731c9b59087146c1c36",
+      "score": {
+        "success": true,
+        "placed": 1,
+        "total": 1,
+        "progress": 0.9566635501923647,
+        "steps": 193,
+        "done": true,
+        "hold_steps": 6,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "approach"
+        ],
+        [
+          52,
+          "descend"
+        ],
+        [
+          76,
+          "close"
+        ],
+        [
+          96,
+          "lift"
+        ],
+        [
+          124,
+          "transfer"
+        ],
+        [
+          160,
+          "lower"
+        ],
+        [
+          180,
+          "release"
+        ],
+        [
+          192,
+          "finished"
+        ]
+      ],
+      "pad_contact_steps": 84,
+      "max_pad_contact_lift_m": 0.13521699870466952,
+      "final": {
+        "object": "item1",
+        "support": "target1",
+        "xy_error_m": 0.011847716301500095,
+        "z_error_m": 0.00010954990432994471,
+        "xy_tolerance_m": 0.024,
+        "support_contact": true,
+        "released": true,
+        "angular_speed": 0.0032690155850322107,
+        "speed_mps": 4.39453587381893e-05,
+        "upright_cos": 0.9999999062150395,
+        "upright_required": false
+      },
+      "calls": 49,
+      "load_s": 0.0003211670264136046,
+      "policy_s": 0.02077729202574119
+    },
+    {
+      "case": "color_sort-60319-item1",
+      "mode": "goal_shuffle",
+      "initial_observation_sha256": "afbbab2b52aa7207230839df00d4b14dccaad0ad6a643c2eaffcaa57f1c5b551",
+      "initial_physics_sha256": "ee2b699b5cb50796bdce1ef29c84f71dfb14ba508c464731c9b59087146c1c36",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 0.0,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "unresolved"
+        ]
+      ],
+      "pad_contact_steps": 0,
+      "max_pad_contact_lift_m": 0.0,
+      "final": {
+        "object": "item1",
+        "support": "target1",
+        "xy_error_m": 0.2733533092792,
+        "z_error_m": 0.005109206847176416,
+        "xy_tolerance_m": 0.024,
+        "support_contact": false,
+        "released": true,
+        "angular_speed": 0.003970533576716394,
+        "speed_mps": 5.209632068737531e-05,
+        "upright_cos": 0.9999999180425201,
+        "upright_required": false
+      },
+      "calls": 90,
+      "load_s": 0.00036875001387670636,
+      "policy_s": 0.012137868034187704,
+      "goal_donor": "color_sort-60319-item0"
+    },
+    {
+      "case": "color_sort-60319-item1",
+      "mode": "classical",
+      "initial_observation_sha256": "afbbab2b52aa7207230839df00d4b14dccaad0ad6a643c2eaffcaa57f1c5b551",
+      "initial_physics_sha256": "ee2b699b5cb50796bdce1ef29c84f71dfb14ba508c464731c9b59087146c1c36",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 0.8668781877500351,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "above_source"
+        ],
+        [
+          52,
+          "engage"
+        ],
+        [
+          80,
+          "close"
+        ],
+        [
+          108,
+          "raise"
+        ],
+        [
+          132,
+          "carry"
+        ],
+        [
+          172,
+          "lower"
+        ],
+        [
+          352,
+          "unresolved"
+        ]
+      ],
+      "pad_contact_steps": 257,
+      "max_pad_contact_lift_m": 0.11267145659525525,
+      "final": {
+        "object": "item1",
+        "support": "target1",
+        "xy_error_m": 0.034189645980937856,
+        "z_error_m": 0.012478346881187125,
+        "xy_tolerance_m": 0.024,
+        "support_contact": true,
+        "released": true,
+        "angular_speed": 0.07684564199038375,
+        "speed_mps": 0.004253360432080273,
+        "upright_cos": 0.760188632737441,
+        "upright_required": false
+      },
+      "calls": 90,
+      "load_s": 2.0840088836848736e-06,
+      "policy_s": 0.03838536993134767
+    },
+    {
+      "case": "color_sort-60319-item1",
+      "mode": "hold",
+      "initial_observation_sha256": "afbbab2b52aa7207230839df00d4b14dccaad0ad6a643c2eaffcaa57f1c5b551",
+      "initial_physics_sha256": "ee2b699b5cb50796bdce1ef29c84f71dfb14ba508c464731c9b59087146c1c36",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 0.0,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "hold"
+        ]
+      ],
+      "pad_contact_steps": 0,
+      "max_pad_contact_lift_m": 0.0,
+      "final": {
+        "object": "item1",
+        "support": "target1",
+        "xy_error_m": 0.2733533092792,
+        "z_error_m": 0.005109206847176416,
+        "xy_tolerance_m": 0.024,
+        "support_contact": false,
+        "released": true,
+        "angular_speed": 0.003970533576716394,
+        "speed_mps": 5.209632068737531e-05,
+        "upright_cos": 0.9999999180425201,
+        "upright_required": false
+      },
+      "calls": 90,
+      "load_s": 2.0800507627427578e-07,
+      "policy_s": 0.0002995909017045051
+    },
+    {
+      "case": "sphere_capture-60818",
+      "mode": "learned",
+      "initial_observation_sha256": "19efd1a03957596aed99c86096fcf4d9ac5efd0c213d2ebefaa70b7e667c214e",
+      "initial_physics_sha256": "c61704c09035eea06f8a62bbcf995f7f8d2b552db973256e5567dc80bb84ff77",
+      "score": {
+        "success": true,
+        "placed": 1,
+        "total": 1,
+        "progress": 0.9658758581922322,
+        "steps": 189,
+        "done": true,
+        "hold_steps": 6,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "approach"
+        ],
+        [
+          48,
+          "descend"
+        ],
+        [
+          72,
+          "close"
+        ],
+        [
+          92,
+          "lift"
+        ],
+        [
+          120,
+          "transfer"
+        ],
+        [
+          156,
+          "lower"
+        ],
+        [
+          176,
+          "release"
+        ],
+        [
+          188,
+          "finished"
+        ]
+      ],
+      "pad_contact_steps": 84,
+      "max_pad_contact_lift_m": 0.12511052797118544,
+      "final": {
+        "object": "item0",
+        "support": "target",
+        "xy_error_m": 0.008338975614322144,
+        "z_error_m": 0.00036718184714088983,
+        "xy_tolerance_m": 0.019,
+        "support_contact": true,
+        "released": true,
+        "angular_speed": 0.3015574892486849,
+        "speed_mps": 0.007182014632572769,
+        "upright_cos": 0.9693235393248815,
+        "upright_required": false
+      },
+      "calls": 48,
+      "load_s": 0.00035783398197963834,
+      "policy_s": 0.020430165983270854
+    },
+    {
+      "case": "sphere_capture-60818",
+      "mode": "goal_shuffle",
+      "initial_observation_sha256": "19efd1a03957596aed99c86096fcf4d9ac5efd0c213d2ebefaa70b7e667c214e",
+      "initial_physics_sha256": "c61704c09035eea06f8a62bbcf995f7f8d2b552db973256e5567dc80bb84ff77",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 0.0,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "approach"
+        ],
+        [
+          48,
+          "descend"
+        ],
+        [
+          72,
+          "close"
+        ],
+        [
+          92,
+          "lift"
+        ],
+        [
+          120,
+          "transfer"
+        ],
+        [
+          280,
+          "unresolved"
+        ]
+      ],
+      "pad_contact_steps": 188,
+      "max_pad_contact_lift_m": 0.12377545570040104,
+      "final": {
+        "object": "item0",
+        "support": "target",
+        "xy_error_m": 0.9053873887617393,
+        "z_error_m": 0.5053671818424601,
+        "xy_tolerance_m": 0.019,
+        "support_contact": false,
+        "released": true,
+        "angular_speed": 0.931165120584742,
+        "speed_mps": 0.022176882891104654,
+        "upright_cos": -0.974603552264412,
+        "upright_required": false
+      },
+      "calls": 90,
+      "load_s": 0.00035708400537259877,
+      "policy_s": 0.027857079810928553,
+      "goal_donor": "sphere_capture-60819"
+    },
+    {
+      "case": "sphere_capture-60818",
+      "mode": "classical",
+      "initial_observation_sha256": "19efd1a03957596aed99c86096fcf4d9ac5efd0c213d2ebefaa70b7e667c214e",
+      "initial_physics_sha256": "c61704c09035eea06f8a62bbcf995f7f8d2b552db973256e5567dc80bb84ff77",
+      "score": {
+        "success": true,
+        "placed": 1,
+        "total": 1,
+        "progress": 0.9941971070793422,
+        "steps": 230,
+        "done": true,
+        "hold_steps": 6,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "above_source"
+        ],
+        [
+          48,
+          "engage"
+        ],
+        [
+          76,
+          "close"
+        ],
+        [
+          104,
+          "raise"
+        ],
+        [
+          128,
+          "carry"
+        ],
+        [
+          164,
+          "lower"
+        ],
+        [
+          188,
+          "align"
+        ],
+        [
+          216,
+          "open"
+        ]
+      ],
+      "pad_contact_steps": 125,
+      "max_pad_contact_lift_m": 0.11662326021034304,
+      "final": {
+        "object": "item0",
+        "support": "target",
+        "xy_error_m": 0.0013711232295994704,
+        "z_error_m": 0.00036718184357728903,
+        "xy_tolerance_m": 0.019,
+        "support_contact": true,
+        "released": true,
+        "angular_speed": 0.062704003534166,
+        "speed_mps": 0.0012727268670083937,
+        "upright_cos": 0.9937859224033853,
+        "upright_required": false
+      },
+      "calls": 58,
+      "load_s": 1.1669762898236513e-06,
+      "policy_s": 0.04149712703656405
+    },
+    {
+      "case": "sphere_capture-60818",
+      "mode": "hold",
+      "initial_observation_sha256": "19efd1a03957596aed99c86096fcf4d9ac5efd0c213d2ebefaa70b7e667c214e",
+      "initial_physics_sha256": "c61704c09035eea06f8a62bbcf995f7f8d2b552db973256e5567dc80bb84ff77",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 7.169620452884828e-10,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "hold"
+        ]
+      ],
+      "pad_contact_steps": 0,
+      "max_pad_contact_lift_m": 0.0,
+      "final": {
+        "object": "item0",
+        "support": "target",
+        "xy_error_m": 0.24454962234757488,
+        "z_error_m": 0.005367181840767697,
+        "xy_tolerance_m": 0.019,
+        "support_contact": false,
+        "released": true,
+        "angular_speed": 0.0,
+        "speed_mps": 2.8242970048382414e-11,
+        "upright_cos": 0.9999999999999999,
+        "upright_required": false
+      },
+      "calls": 90,
+      "load_s": 3.7500285543501377e-07,
+      "policy_s": 0.0002537970431149006
+    },
+    {
+      "case": "sphere_capture-60819",
+      "mode": "learned",
+      "initial_observation_sha256": "6169947912fb3e2162367de3307d5c5e94708ab74f75b119ac727b5bd9c8e77b",
+      "initial_physics_sha256": "17df88c216d96c170910b7baa957acf2eb9c24d0e11728fac8c9d570155916ed",
+      "score": {
+        "success": true,
+        "placed": 1,
+        "total": 1,
+        "progress": 0.9443797138519988,
+        "steps": 193,
+        "done": true,
+        "hold_steps": 6,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "approach"
+        ],
+        [
+          52,
+          "descend"
+        ],
+        [
+          76,
+          "close"
+        ],
+        [
+          96,
+          "lift"
+        ],
+        [
+          124,
+          "transfer"
+        ],
+        [
+          160,
+          "lower"
+        ],
+        [
+          180,
+          "release"
+        ],
+        [
+          192,
+          "finished"
+        ]
+      ],
+      "pad_contact_steps": 84,
+      "max_pad_contact_lift_m": 0.12526107737391745,
+      "final": {
+        "object": "item0",
+        "support": "target",
+        "xy_error_m": 0.01599808871944048,
+        "z_error_m": 0.00036718184786677446,
+        "xy_tolerance_m": 0.019,
+        "support_contact": true,
+        "released": true,
+        "angular_speed": 0.14359163164662847,
+        "speed_mps": 0.003419836407199005,
+        "upright_cos": 0.9910434615132875,
+        "upright_required": false
+      },
+      "calls": 49,
+      "load_s": 0.00032412499422207475,
+      "policy_s": 0.020622330048354343
+    },
+    {
+      "case": "sphere_capture-60819",
+      "mode": "goal_shuffle",
+      "initial_observation_sha256": "6169947912fb3e2162367de3307d5c5e94708ab74f75b119ac727b5bd9c8e77b",
+      "initial_physics_sha256": "17df88c216d96c170910b7baa957acf2eb9c24d0e11728fac8c9d570155916ed",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 0.27815090856345903,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "approach"
+        ],
+        [
+          52,
+          "descend"
+        ],
+        [
+          76,
+          "close"
+        ],
+        [
+          96,
+          "lift"
+        ],
+        [
+          124,
+          "transfer"
+        ],
+        [
+          152,
+          "lower"
+        ],
+        [
+          168,
+          "release"
+        ],
+        [
+          180,
+          "finished"
+        ]
+      ],
+      "pad_contact_steps": 72,
+      "max_pad_contact_lift_m": 0.12429491159381369,
+      "final": {
+        "object": "item0",
+        "support": "target",
+        "xy_error_m": 0.20761110330867885,
+        "z_error_m": 0.005367181842460163,
+        "xy_tolerance_m": 0.019,
+        "support_contact": false,
+        "released": true,
+        "angular_speed": 0.13374143482816836,
+        "speed_mps": 0.0031852403513834434,
+        "upright_cos": 0.3204197019423269,
+        "upright_required": false
+      },
+      "calls": 90,
+      "load_s": 0.00040616700425744057,
+      "policy_s": 0.02183137903921306,
+      "goal_donor": "sphere_capture-60818"
+    },
+    {
+      "case": "sphere_capture-60819",
+      "mode": "classical",
+      "initial_observation_sha256": "6169947912fb3e2162367de3307d5c5e94708ab74f75b119ac727b5bd9c8e77b",
+      "initial_physics_sha256": "17df88c216d96c170910b7baa957acf2eb9c24d0e11728fac8c9d570155916ed",
+      "score": {
+        "success": true,
+        "placed": 1,
+        "total": 1,
+        "progress": 0.989456701279219,
+        "steps": 234,
+        "done": true,
+        "hold_steps": 6,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "above_source"
+        ],
+        [
+          48,
+          "engage"
+        ],
+        [
+          76,
+          "close"
+        ],
+        [
+          104,
+          "raise"
+        ],
+        [
+          132,
+          "carry"
+        ],
+        [
+          168,
+          "lower"
+        ],
+        [
+          192,
+          "align"
+        ],
+        [
+          220,
+          "open"
+        ]
+      ],
+      "pad_contact_steps": 128,
+      "max_pad_contact_lift_m": 0.11849739685480067,
+      "final": {
+        "object": "item0",
+        "support": "target",
+        "xy_error_m": 0.003011067331818432,
+        "z_error_m": 0.00036718184809649,
+        "xy_tolerance_m": 0.019,
+        "support_contact": true,
+        "released": true,
+        "angular_speed": 0.24919976466554888,
+        "speed_mps": 0.005927501038877699,
+        "upright_cos": 0.9847881118075399,
+        "upright_required": false
+      },
+      "calls": 59,
+      "load_s": 1.5830155462026596e-06,
+      "policy_s": 0.039818252000259236
+    },
+    {
+      "case": "sphere_capture-60819",
+      "mode": "hold",
+      "initial_observation_sha256": "6169947912fb3e2162367de3307d5c5e94708ab74f75b119ac727b5bd9c8e77b",
+      "initial_physics_sha256": "17df88c216d96c170910b7baa957acf2eb9c24d0e11728fac8c9d570155916ed",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 1.0174769915494153e-09,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "hold"
+        ]
+      ],
+      "pad_contact_steps": 0,
+      "max_pad_contact_lift_m": 0.0,
+      "final": {
+        "object": "item0",
+        "support": "target",
+        "xy_error_m": 0.28765614535400785,
+        "z_error_m": 0.005367181842460163,
+        "xy_tolerance_m": 0.019,
+        "support_contact": false,
+        "released": true,
+        "angular_speed": 2.3838803374707865e-10,
+        "speed_mps": 2.306166424548691e-12,
+        "upright_cos": 0.9999999999999996,
+        "upright_required": false
+      },
+      "calls": 90,
+      "load_s": 1.2500095181167126e-07,
+      "policy_s": 0.0002394969342276454
+    },
+    {
+      "case": "peg_socket-60918",
+      "mode": "learned",
+      "initial_observation_sha256": "f1c6d6da10ff2654170e17f3d3c7173fa00c20167e886847826e7d7731e487a0",
+      "initial_physics_sha256": "0b9281656a5c8a9c5df67f5c7437402ac9206de1296c1e2f210c5037b4565ccc",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 0.9661065736952487,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "approach"
+        ],
+        [
+          52,
+          "descend"
+        ],
+        [
+          76,
+          "close"
+        ],
+        [
+          96,
+          "lift"
+        ],
+        [
+          128,
+          "transfer"
+        ],
+        [
+          164,
+          "lower"
+        ],
+        [
+          184,
+          "release"
+        ],
+        [
+          196,
+          "finished"
+        ]
+      ],
+      "pad_contact_steps": 90,
+      "max_pad_contact_lift_m": 0.1237078206844594,
+      "final": {
+        "object": "item0",
+        "support": "target",
+        "xy_error_m": 0.008630978283667037,
+        "z_error_m": 0.00010969136716379446,
+        "xy_tolerance_m": 0.007,
+        "support_contact": true,
+        "released": true,
+        "angular_speed": 0.021860263733727223,
+        "speed_mps": 0.0006552022692293777,
+        "upright_cos": 0.9999991527223383,
+        "upright_required": true
+      },
+      "calls": 90,
+      "load_s": 0.0003158329927828163,
+      "policy_s": 0.01891616906505078
+    },
+    {
+      "case": "peg_socket-60918",
+      "mode": "goal_shuffle",
+      "initial_observation_sha256": "f1c6d6da10ff2654170e17f3d3c7173fa00c20167e886847826e7d7731e487a0",
+      "initial_physics_sha256": "0b9281656a5c8a9c5df67f5c7437402ac9206de1296c1e2f210c5037b4565ccc",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 6.790743169193814e-05,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "approach"
+        ],
+        [
+          48,
+          "descend"
+        ],
+        [
+          72,
+          "close"
+        ],
+        [
+          92,
+          "lift"
+        ],
+        [
+          116,
+          "transfer"
+        ],
+        [
+          148,
+          "lower"
+        ],
+        [
+          168,
+          "release"
+        ],
+        [
+          180,
+          "finished"
+        ]
+      ],
+      "pad_contact_steps": 0,
+      "max_pad_contact_lift_m": 0.0,
+      "final": {
+        "object": "item0",
+        "support": "target",
+        "xy_error_m": 0.2546025339396814,
+        "z_error_m": 0.005108574813715756,
+        "xy_tolerance_m": 0.007,
+        "support_contact": false,
+        "released": true,
+        "angular_speed": 0.00436369528513487,
+        "speed_mps": 0.0001303392421869291,
+        "upright_cos": 0.9999997348231737,
+        "upright_required": true
+      },
+      "calls": 90,
+      "load_s": 0.0003700419911183417,
+      "policy_s": 0.018743374093901366,
+      "goal_donor": "peg_socket-60919"
+    },
+    {
+      "case": "peg_socket-60918",
+      "mode": "classical",
+      "initial_observation_sha256": "f1c6d6da10ff2654170e17f3d3c7173fa00c20167e886847826e7d7731e487a0",
+      "initial_physics_sha256": "0b9281656a5c8a9c5df67f5c7437402ac9206de1296c1e2f210c5037b4565ccc",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 0.9775852740448258,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "above_source"
+        ],
+        [
+          48,
+          "engage"
+        ],
+        [
+          76,
+          "close"
+        ],
+        [
+          104,
+          "raise"
+        ],
+        [
+          132,
+          "carry"
+        ],
+        [
+          168,
+          "lower"
+        ],
+        [
+          348,
+          "unresolved"
+        ]
+      ],
+      "pad_contact_steps": 268,
+      "max_pad_contact_lift_m": 0.12374218886802318,
+      "final": {
+        "object": "item0",
+        "support": "target",
+        "xy_error_m": 0.0057072034768578936,
+        "z_error_m": 0.00011600612322214265,
+        "xy_tolerance_m": 0.007,
+        "support_contact": true,
+        "released": false,
+        "angular_speed": 0.0027472295784680364,
+        "speed_mps": 0.000255946739874469,
+        "upright_cos": 0.9999765504149654,
+        "upright_required": true
+      },
+      "calls": 90,
+      "load_s": 6.659829523414373e-07,
+      "policy_s": 0.03418813197640702
+    },
+    {
+      "case": "peg_socket-60918",
+      "mode": "hold",
+      "initial_observation_sha256": "f1c6d6da10ff2654170e17f3d3c7173fa00c20167e886847826e7d7731e487a0",
+      "initial_physics_sha256": "0b9281656a5c8a9c5df67f5c7437402ac9206de1296c1e2f210c5037b4565ccc",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 6.790743169193814e-05,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "hold"
+        ]
+      ],
+      "pad_contact_steps": 0,
+      "max_pad_contact_lift_m": 0.0,
+      "final": {
+        "object": "item0",
+        "support": "target",
+        "xy_error_m": 0.2546025339396814,
+        "z_error_m": 0.005108574813715756,
+        "xy_tolerance_m": 0.007,
+        "support_contact": false,
+        "released": true,
+        "angular_speed": 0.00436369528513487,
+        "speed_mps": 0.0001303392421869291,
+        "upright_cos": 0.9999997348231737,
+        "upright_required": true
+      },
+      "calls": 90,
+      "load_s": 1.2500095181167126e-07,
+      "policy_s": 0.0002369590220041573
+    },
+    {
+      "case": "peg_socket-60919",
+      "mode": "learned",
+      "initial_observation_sha256": "14588500817982966b60dd879559eab8ff8eb3816ee2ac2104dd30af11733abf",
+      "initial_physics_sha256": "e184ea43cd138f0c6aa0a726219cb907e106f9203bd29c5eab7f7cc280a5be14",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 0.8414069535801457,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "approach"
+        ],
+        [
+          52,
+          "descend"
+        ],
+        [
+          76,
+          "close"
+        ],
+        [
+          96,
+          "lift"
+        ],
+        [
+          124,
+          "transfer"
+        ],
+        [
+          160,
+          "lower"
+        ],
+        [
+          180,
+          "release"
+        ],
+        [
+          192,
+          "finished"
+        ]
+      ],
+      "pad_contact_steps": 83,
+      "max_pad_contact_lift_m": 0.12372100812244725,
+      "final": {
+        "object": "item0",
+        "support": "target",
+        "xy_error_m": 0.022854036191182748,
+        "z_error_m": 0.029971593184869895,
+        "xy_tolerance_m": 0.007,
+        "support_contact": true,
+        "released": true,
+        "angular_speed": 2.1657829582801665e-09,
+        "speed_mps": 6.975443184736021e-11,
+        "upright_cos": 0.9999995596506527,
+        "upright_required": true
+      },
+      "calls": 90,
+      "load_s": 0.00034737499663606286,
+      "policy_s": 0.01982371203484945
+    },
+    {
+      "case": "peg_socket-60919",
+      "mode": "goal_shuffle",
+      "initial_observation_sha256": "14588500817982966b60dd879559eab8ff8eb3816ee2ac2104dd30af11733abf",
+      "initial_physics_sha256": "e184ea43cd138f0c6aa0a726219cb907e106f9203bd29c5eab7f7cc280a5be14",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 2.695083623627248e-05,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "unresolved"
+        ]
+      ],
+      "pad_contact_steps": 0,
+      "max_pad_contact_lift_m": 0.0,
+      "final": {
+        "object": "item0",
+        "support": "target",
+        "xy_error_m": 0.2375965938833547,
+        "z_error_m": 0.0051085850679159946,
+        "xy_tolerance_m": 0.007,
+        "support_contact": false,
+        "released": true,
+        "angular_speed": 0.006615187866117752,
+        "speed_mps": 0.00019729231735672126,
+        "upright_cos": 0.999999778228273,
+        "upright_required": true
+      },
+      "calls": 90,
+      "load_s": 0.00033045897725969553,
+      "policy_s": 0.01182270803838037,
+      "goal_donor": "peg_socket-60918"
+    },
+    {
+      "case": "peg_socket-60919",
+      "mode": "classical",
+      "initial_observation_sha256": "14588500817982966b60dd879559eab8ff8eb3816ee2ac2104dd30af11733abf",
+      "initial_physics_sha256": "e184ea43cd138f0c6aa0a726219cb907e106f9203bd29c5eab7f7cc280a5be14",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 0.8674029917403699,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "above_source"
+        ],
+        [
+          48,
+          "engage"
+        ],
+        [
+          76,
+          "close"
+        ],
+        [
+          104,
+          "raise"
+        ],
+        [
+          128,
+          "carry"
+        ],
+        [
+          164,
+          "lower"
+        ],
+        [
+          344,
+          "unresolved"
+        ]
+      ],
+      "pad_contact_steps": 269,
+      "max_pad_contact_lift_m": 0.1181168768293759,
+      "final": {
+        "object": "item0",
+        "support": "target",
+        "xy_error_m": 0.0078056441060151,
+        "z_error_m": 0.030530705189902814,
+        "xy_tolerance_m": 0.007,
+        "support_contact": false,
+        "released": false,
+        "angular_speed": 0.0028021035334667,
+        "speed_mps": 0.00013701786419696848,
+        "upright_cos": 0.9997156065552478,
+        "upright_required": true
+      },
+      "calls": 90,
+      "load_s": 1.6669800970703363e-06,
+      "policy_s": 0.03463308105710894
+    },
+    {
+      "case": "peg_socket-60919",
+      "mode": "hold",
+      "initial_observation_sha256": "14588500817982966b60dd879559eab8ff8eb3816ee2ac2104dd30af11733abf",
+      "initial_physics_sha256": "e184ea43cd138f0c6aa0a726219cb907e106f9203bd29c5eab7f7cc280a5be14",
+      "score": {
+        "success": false,
+        "placed": 0,
+        "total": 1,
+        "progress": 2.695083623627248e-05,
+        "steps": 360,
+        "done": false,
+        "hold_steps": 0,
+        "decoys_clear": true
+      },
+      "stages": [
+        [
+          0,
+          "hold"
+        ]
+      ],
+      "pad_contact_steps": 0,
+      "max_pad_contact_lift_m": 0.0,
+      "final": {
+        "object": "item0",
+        "support": "target",
+        "xy_error_m": 0.2375965938833547,
+        "z_error_m": 0.0051085850679159946,
+        "xy_tolerance_m": 0.007,
+        "support_contact": false,
+        "released": true,
+        "angular_speed": 0.006615187866117752,
+        "speed_mps": 0.00019729231735672126,
+        "upright_cos": 0.999999778228273,
+        "upright_required": true
+      },
+      "calls": 90,
+      "load_s": 2.9199873097240925e-07,
+      "policy_s": 0.00030525782494805753
+    }
+  ]
+}
