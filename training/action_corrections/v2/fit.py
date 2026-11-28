@@ -10,7 +10,7 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from .data import CONTEXTS,INDEX_SHA,load
+from .data import CONTEXTS,INDEX_SHA,load,features,context
 
 
 class Network(nn.Module):
@@ -28,11 +28,35 @@ def main():
     for name in ("index","cache","ledger","output"):p.add_argument(name,type=Path)
     p.add_argument("--epochs",type=int,default=45)
     p.add_argument("--device",default="cpu")
+    p.add_argument("--extra",type=Path)
     args=p.parse_args()
     torch.set_num_threads(4)
     torch.manual_seed(7219)
     start=perf_counter()
     x,y,parents,receipts=load(args.index,args.cache,args.ledger)
+    if args.extra:
+        additions=json.loads((args.extra/"index.json").read_text())
+        more_x,more_y,more_parents=[],[],[]
+        for row in additions:
+            seed=row['seed']
+            if seed in parents or not row['exact_reexecution']:raise ValueError("Invalid additional parent")
+            path=args.extra/f"{seed}.npz"
+            with np.load(path,allow_pickle=False) as z:
+                action=z['action']
+                frame=z['frame']
+                if len(frame)!=row['windows'] or action.shape!=(len(frame),6,7):raise ValueError("Additional window mismatch")
+                if len({int(t)+j for t in frame for j in range(6)})!=len(frame)*6:raise ValueError("Additional overlap")
+                task=context(str(z['instruction']))
+                if task not in CONTEXTS:raise ValueError("Additional context unavailable")
+                more_x.append(features(z['images'],z['state'],frame,np.full(len(frame),CONTEXTS.index(task))))
+                more_y.append(action)
+                more_parents.extend([seed]*len(frame))
+                receipts.append(dict(seed=seed,family='new-'+row['job'],context=task,windows=len(frame),
+                    action_rows=len(frame)*6,cache_sha256=sha256(path.read_bytes()).hexdigest(),
+                    trajectory_sha256=row['original_trace_sha256'],instruction=str(z['instruction']),new_teacher=True))
+        x=np.concatenate((x,*more_x))
+        y=np.concatenate((y,*more_y))
+        parents=np.r_[parents,more_parents]
     print("LOADED",json.dumps(dict(parents=len(set(parents)),windows=len(x),action_rows=len(y)*6,inputs=x.shape[1])),flush=True)
     args.output.mkdir(parents=True,exist_ok=False)
     inputs=torch.from_numpy(x).to(args.device)

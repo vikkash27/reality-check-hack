@@ -49,7 +49,7 @@ def load(index_path,cache,ledger):
         ep=json.loads((Path(ledger)/f"{seed}.json").read_text())
         if entry["split"]!="train" or not all(ep[k] for k in ("success","admitted","replayed","decoys_clear")) or ep["protective_stop"]:
             raise ValueError(f"Invalid successful training parent {seed}")
-        if ep["trajectory_sha256"]!=entry["trajectory_sha256"]:raise ValueError("Trajectory identity changed")
+        if any(ep[k]!=value for k,value in entry.items()):raise ValueError("Selected episode identity changed")
         path=Path(cache)/f"{seed}.npz"
         with np.load(path,allow_pickle=False) as z:
             cached_shard=str(z["shard"])
