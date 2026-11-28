@@ -46,6 +46,9 @@ def launch(artifact, native, dest, sim_python, loader, seconds):
                     raise ValueError(rel)
                 (source / rel).parent.mkdir(exist_ok=True, parents=True)
                 shutil.copyfile(src, source / rel)
+        (source / "data_pipeline").mkdir()
+        for name in ("__init__.py", "command_labels.py"):
+            shutil.copy2(ROOT / "data_pipeline" / name, source / "data_pipeline" / name)
         for folder in ("policy", "training"):
             shutil.copytree(
                 ROOT / folder,
