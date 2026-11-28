@@ -1,0 +1,60 @@
+{
+  "run": "grasp-evidence-1b7c00eaf47d",
+  "app": "ap-znIGW2Frs9f6pWoXapcV8C",
+  "sandbox": "sb-pxLetNZkkRlhheAx41frkZ",
+  "cap_s": 280,
+  "gpu": "RTX-PRO-6000",
+  "image": "im-Zv7bXueZNCVGu54cpYUrUG",
+  "policy_image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+  "code": "85f75dda1faa69c2aecf1c17a638024d5b31ab35",
+  "sources": {
+    "native.py": "bd92ee35b7ec8b144f496216a97d80a25f996d43c99f2cd67334dcd6f7811d03",
+    "guard.py": "f0a56241536d45819e17678128893905dfc5a047d1d1a7d54fc6cb1630308965",
+    "rollout.py": "0e0d16e192863d7197b3367a6ee30873a88145bd8d8f28b4f047ed022ae15ee1",
+    "protocol.json": "937b5a59d8a385657ed6ad39252fa0f7a258e48314dfcc315d1b8cef44c57c5d"
+  },
+  "exit": 0,
+  "usage": {
+    "sandbox": "sb-pxLetNZkkRlhheAx41frkZ",
+    "task": "ta-01M8HH0MT8QS44M0EGRWZ02V4S",
+    "started": 1795884604.388093,
+    "finished": 1795884774.996828,
+    "created": 1795884411.675476,
+    "gpu": "RTX-PRO-6000",
+    "gpu_s": 169.713815212,
+    "cpu_core_s": 678.855260848,
+    "mem_gib_s": 10861.684173583,
+    "estimated_usd": 0.242011900492412
+  },
+  "load_s": 49.302164942000005,
+  "historical_pairs": [
+    {
+      "seed": 10038,
+      "physics_and_rgb_match": true,
+      "unguarded_first_close": 12,
+      "unguarded_contact_lift_mm": 0.0,
+      "unguarded_success": false,
+      "unguarded_stop": null
+    },
+    {
+      "seed": 861214,
+      "physics_and_rgb_match": true,
+      "unguarded_first_close": 42,
+      "unguarded_contact_lift_mm": 0.0,
+      "unguarded_success": false,
+      "unguarded_stop": null
+    },
+    {
+      "seed": 861222,
+      "physics_and_rgb_match": true,
+      "unguarded_first_close": 0,
+      "unguarded_contact_lift_mm": 0.0,
+      "unguarded_success": false,
+      "unguarded_stop": {
+        "limit": "plane:left",
+        "value": 0.451,
+        "step": 228
+      }
+    }
+  ]
+}

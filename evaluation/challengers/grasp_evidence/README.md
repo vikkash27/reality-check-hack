@@ -1,6 +1,6 @@
 # DEX-10 grasp repair
 
-**Decision: retain the classical release.** The controller corrects a premature close on a known bolt layout, but the four-pose CPU holdout produced zero lifts or placements from the guarded learned ablation. The grey-kit classical candidate completed all four. The prospective poses remain evaluation data.
+**Reject the guard for release.** The live guarded FLUX policy lifted one previously missed diagnostic bolt and placed none. On four prospective poses it lifted and placed 0/4, the same as unguarded FLUX. The grey-kit classical candidate placed 4/4. These results support preserving the classical release path. The prospective poses remain evaluation data.
 
 ## Implementation and attribution
 
@@ -13,6 +13,29 @@ The geometric controller can struggle with a leaning part, occlusion, false neut
 ## Registered comparison
 
 The protocol was committed at `ff49ee0` before rendering the four fresh layouts. The guard, engine harness and focused tests were frozen at `6a9e9ad`. All variants use the public three-view `bolt_to_tray` scene with a 360-step diagnostic ceiling. The independent bank contains bolts 4906312 and 4906314 and washers 4906313 and 4906315. Known missed parents 10038, 861214 and 861222 are diagnostics. Each native paired panel checks both the initial physics hash and all six JPEGs. Separate platforms can render a different image for the same seed.
+
+## Live FLUX and matched classical controls
+
+The original native FLUX trunk and verified specialist overlay loaded once in the offline AMD64 v13 environment. Each of the 16 fresh rollouts fed newly rendered observations to the relevant controller after each action chunk. All four controller variants started from identical physics and six-image hashes on each parent. Three more runs tested the live guarded controller on the original misses. Their initial physics and RGB hashes matched the original archived unguarded runs exactly.
+
+| AMD64, four fresh parents | Actual pad contact | Contact lift ≥30 mm | Completed placement | Protective stops |
+|---|---:|---:|---:|---:|
+| Frozen native FLUX | 0/4 | 0/4 | 0/4 | 3/4 |
+| Frozen native FLUX plus guard | 2/4 | 0/4 | 0/4 | 0/4 |
+| Run 88 classical | 3/4 | 3/4 | 3/4 | 0/4 |
+| Grey-kit classical | 4/4 | 4/4 | 4/4 | 0/4 |
+
+The guarded controller abstained at reset on both bolts. On the washers it vetoed the learner's close at steps 0 and 18, issued its own close at 52 and 50, and made bilateral pad contact one step later in each run. On 4906313 the measured opening settled near 0.073 after the commanded close, the guard opened the jaws, and the part remained on the table. The classical controller settled near 0.446 before raising the same washer 194 mm. This shows why a contact event alone cannot establish a grasp. The four guarded rollouts issued 18 learner steps, 116 IK steps, and 1,306 stationary open steps. The lower stop count came largely from abstention. Neither FLUX variant earned fresh points or made any decoy contact. [Washer command, opening and contact plot](evidence/washer-contact.png) · [Native episode results](evidence/native.json) · [Native step journals](evidence/native-traces.zip)
+
+| Original diagnostic miss | Original FLUX first close | Guarded first close | Guarded physical outcome |
+|---|---:|---:|---|
+| 10038 | 12 | 84 | Pad contact at 88. IK lifted 67.4 mm. FLUX resumed at 108, bilateral-contact lift peaked at 72.4 mm, and the arm crossed the left safety plane at 153. |
+| 861214 | 42 | 182 | Geometry commanded close, registered no target contact, then reopened on empty-jaw evidence. |
+| 861222 | 0 | None | No matched source at reset. The guard held open throughout. |
+
+The original unguarded learner had zero target contacts and zero placements across these three parents, with one protective stop on 861222. The guard also had one diagnostic stop, on 10038. The new lift belongs to a hybrid trajectory whose acquisition was controlled by geometry. The unchanged head has shown no gain in independent placement. [Archived comparator results](../../../training/evidence/fastener-phase-ace7ebde2ec9/episodes.json) · [Verified historical pairing](evidence/native-run.json)
+
+The job exited normally after **169.7 metered GPU-seconds** on one RTX PRO 6000. It waited 192.7 seconds in queue and loaded the model in 49.3 seconds. Estimated compute cost was $0.24 using the team's recorded sandbox rates. Unguarded fresh class-call p95 ranged from 172 to 181 ms including the simulator-to-learner subprocess exchange. HTTP transport and peak memory were not measured. All 19 complete native step journals were retrieved and SHA-256 verified from the private volume under `runs/grasp-evidence-1b7c00eaf47d/`. [Launch, source hashes and usage](evidence/native-run.json)
 
 ## Local ARM64 physics
 
