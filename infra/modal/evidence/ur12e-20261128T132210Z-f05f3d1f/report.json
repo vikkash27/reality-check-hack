@@ -1,0 +1,203 @@
+{
+  "upstream_source_revision": "aea7863fbbbda1e282fa7bde2054e290bf09b3f8",
+  "expected_base_model_revision": "d540a6a8034004c43eb81758d2ca6ab645882126",
+  "expected_dataset_revision": "39a058fa0a71ab0ae60dbdc14a83bab9e4964551",
+  "window_sha256": "aa71f30c0ee67c0df379b9974e53e021f981887981b997b922e3b1e606e210f0",
+  "weight_inventory_sha256": "a21a55995a699671e96cdd18e42b31b182b767e06f1c114ce39ea3a2df78fdbc",
+  "seed": 42,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "torch": "2.14.1+cu130",
+  "cuda_runtime": "13.0",
+  "natten_backend": "flex-fna",
+  "optimizer": "SGD",
+  "learning_rate": 0.001,
+  "steps": 1,
+  "source_horizon": 16,
+  "trained_horizon": 1,
+  "source_action_index": 0,
+  "source_frame_indices": [
+    0,
+    1
+  ],
+  "instruction": "Move the object from the table into the tray.",
+  "label_provenance": "real_achieved_proxy_increments",
+  "policy_config": {
+    "action_dim": 7,
+    "action_modality": "action_prediction_ur12e",
+    "camera_layout": "grid",
+    "camera_keys": [
+      "images.wrist",
+      "images.left",
+      "images.right"
+    ],
+    "canvas_hw": [
+      160,
+      192
+    ],
+    "chunk_size": 1,
+    "n_action_steps": 1,
+    "fps": 20,
+    "action_scale": 2.0,
+    "gripper_flip_dims": [],
+    "action_parameterization": "absolute",
+    "absolute_action_dims": [],
+    "rtc_max_prefix": 0,
+    "rtc_overlap": 0,
+    "action_normalization": {
+      "q01": [
+        -0.015176322311162949,
+        -0.023777058348059654,
+        -0.013801301829516888,
+        -0.03505239263176918,
+        -0.026324879378080368,
+        -0.0410316064953804,
+        0.0
+      ],
+      "q99": [
+        0.01415429636836052,
+        0.026192499324679375,
+        0.009622788056731224,
+        0.03361308202147484,
+        0.027382411062717438,
+        0.0430060438811779,
+        0.800000011920929
+      ]
+    },
+    "state_normalization": {
+      "q01": [
+        -3.159191131591797,
+        -2.3536293506622314,
+        -2.3367037773132324,
+        -1.6943180561065674,
+        0.7145347595214844,
+        -0.6280319094657898,
+        0.19823788106441498
+      ],
+      "q99": [
+        -2.4490773677825928,
+        -1.2791498899459839,
+        -1.6782883405685425,
+        0.13661974668502808,
+        2.08077073097229,
+        2.3437345027923584,
+        0.8017621040344238
+      ]
+    },
+    "normalization_clip": 6.0,
+    "camera_dropout": {},
+    "trunk_weights": "/__modal/volumes/vo-F35RUVbDVp45fPuHOj1Y08/models/d540a6a8034004c43eb81758d2ca6ab645882126/flux-3-action-base.safetensors",
+    "video_vae_id": "/__modal/volumes/vo-F35RUVbDVp45fPuHOj1Y08/models/d540a6a8034004c43eb81758d2ca6ab645882126/video_vae.safetensors",
+    "text_encoder_id": "/__modal/volumes/vo-F35RUVbDVp45fPuHOj1Y08/models/d540a6a8034004c43eb81758d2ca6ab645882126/text_encoder",
+    "dit_config": {},
+    "content_streams": [
+      "video",
+      "video_cond"
+    ],
+    "head_init_seed": 42,
+    "torch_dtype": "bfloat16",
+    "quantization": null,
+    "attn_mode": "torch",
+    "compile_model": false,
+    "single_frame_encode": true,
+    "inference_profile": "history",
+    "n_obs_steps": 1,
+    "history_snapshots": 1,
+    "condition_on_past_actions": false,
+    "video_position_fps": 20,
+    "text_fixed_length": 80,
+    "sampler": "euler",
+    "num_inference_steps": 1,
+    "guidance_scale": 1.0,
+    "guidance_scale_action": null,
+    "sampler_shift": 1.0,
+    "inference_seed": 42,
+    "train_timestep_width": 0.75,
+    "train_timestep_shift": 42.0,
+    "separate_timesteps": false,
+    "video_logit_mean": 1.08,
+    "video_logit_std": 1.0,
+    "conditioning_noise_max": 0.0,
+    "loss_reduction": "modalities",
+    "action_channel_weights": null,
+    "action_loss_weight": 1.0,
+    "video_loss_weight": 0.0,
+    "caption_dropout": 0.0,
+    "augment": false,
+    "vae_batch_windows": 1,
+    "optimizer_lr": 0.000192,
+    "optimizer_lr_heads_multiplier": 5.0
+  },
+  "projection_file": "ur12e_projection.safetensors",
+  "projection_sha256": "f685f288250190ad4a8630fd814c1a1fd10c2c6dcbd7b84ed15f9253fc199b89",
+  "projection_reload_verified": true,
+  "prediction_after_reload": [
+    [
+      [
+        0.0018026754260063171,
+        0.008922839537262917,
+        -0.014488798566162586,
+        0.0383969210088253,
+        0.040349286049604416,
+        0.0014968141913414001,
+        0.024832606315612793
+      ]
+    ]
+  ],
+  "stage_seconds": {
+    "load": 47.622193989,
+    "encode": 17.569270911000004,
+    "forward": 0.11999945800000944,
+    "backward": 0.0017652209999994284,
+    "optimizer_step": 0.05998268499999426,
+    "inference_after_reload": 0.1479261980000075
+  },
+  "stage_memory": {
+    "load": {
+      "cuda_allocated_peak_bytes": 25368172544,
+      "cuda_reserved_peak_bytes": 25442648064,
+      "process_rss_high_water_bytes": 31522820096
+    },
+    "encode": {
+      "cuda_allocated_peak_bytes": 25608777216,
+      "cuda_reserved_peak_bytes": 25788678144,
+      "process_rss_high_water_bytes": 31522820096
+    },
+    "forward": {
+      "cuda_allocated_peak_bytes": 25444887552,
+      "cuda_reserved_peak_bytes": 25788678144,
+      "process_rss_high_water_bytes": 31522820096
+    },
+    "backward": {
+      "cuda_allocated_peak_bytes": 25439588864,
+      "cuda_reserved_peak_bytes": 25788678144,
+      "process_rss_high_water_bytes": 31522820096
+    },
+    "optimizer_step": {
+      "cuda_allocated_peak_bytes": 25439581696,
+      "cuda_reserved_peak_bytes": 25788678144,
+      "process_rss_high_water_bytes": 31522820096
+    },
+    "inference_after_reload": {
+      "cuda_allocated_peak_bytes": 25656236544,
+      "cuda_reserved_peak_bytes": 25851592704,
+      "process_rss_high_water_bytes": 31522820096
+    }
+  },
+  "vae_qk_norm_aligned_layers": 46,
+  "end_to_end_training_windows_per_second": 0.056334796376632065,
+  "video_mse": 0.8551047444343567,
+  "action_mse": 1.4927113056182861,
+  "n_valid_windows": 1.0,
+  "loss": 1.4927113056182861,
+  "gradient_l2": 51.16585922241211,
+  "parameter_change_l2": 0.051231514662504196,
+  "trainable_parameters": 21504,
+  "trainable_parameter_name": "dit.final_layer.action_prediction_ur12e.linear.weight",
+  "prepared_latent_shape": [
+    1,
+    96,
+    2,
+    5,
+    6
+  ]
+}

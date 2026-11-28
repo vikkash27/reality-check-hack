@@ -74,10 +74,15 @@ python -m infra.modal.flux_pilot --upstream /path/to/flux-action --window /path/
 
 The staging worker verifies each file against the pinned Hub revision on CPU. Only per-file download links reach the worker. The GPU run uses the official amd64 image, one RTX PRO 6000, offline local weights, a ten-minute timeout, and one transition from the 16-action source window. It trains the seven-channel output projection and records stage timings, memory and a reload test. The projection is an experimental overlay, and a deployable export requires the rest of the matching model configuration and components.
 
-## Awaiting actual weights and rollout evidence
+## Measured GPU pilot
 
-- Real FLUX.3 Action weight load, `flex-fna` VAE encoding, and forward/backward
-  peak CPU+GPU memory and latency on RTX-PRO-6000 in `rc-policy-v13`.
+The pinned 25.37 GB base snapshot loaded offline in 47.62 seconds. On one real three-camera transition the pilot updated the 21,504 weights of the UR12e output projection, saved and reloaded them, and returned seven finite action values. Peak GPU allocation across the run was 25.66 GB. The first encode took 17.57 seconds and inference immediately after reload took 0.148 seconds. This single warm inference excludes the policy server and transport. [Run report](../infra/modal/evidence/ur12e-20261128T132210Z-f05f3d1f/report.json) · [Launch and private volume location](../infra/modal/evidence/ur12e-20261128T132210Z-f05f3d1f/launch.json)
+
+The first attempt exposed a v13 precision mismatch in VAE attention. The pilot keeps the RMS normalization calculation in FP32 and casts its query/key outputs back to the packed attention input dtype. The successful run used this adjustment in 46 layers. Apply the same precision handling when exporting this standalone model for serving.
+
+## Remaining validation
+
+- Multi-window training, held-out measurements and a complete offline policy export.
 - End-to-end `make model-check` on a real exported UR12e checkpoint.
 - Closed-loop simulator replay comparing `real_achieved_proxy_increments` against
   simulator-commanded trajectories.

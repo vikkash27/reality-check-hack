@@ -148,6 +148,23 @@ def _write_and_reload_projection(policy, path):
         projection.copy_(restored[PROJECTION])
 
 
+def _align_attention_dtypes(video_vae):
+    from flux_action.models.video_vae import Natten3D
+
+    # In v13 autocast runs RMSNorm in FP32. Preserve its computation precision,
+    # then return the normalized queries/keys in the packed QKV input dtype.
+    def restore_input_dtype(module, inputs, normalized):
+        return normalized.to(inputs[0].dtype)
+
+    count = 0
+    for attention in video_vae.module.modules():
+        if isinstance(attention, Natten3D) and attention.qk_norm:
+            attention.q_norm.register_forward_hook(restore_input_dtype)
+            attention.k_norm.register_forward_hook(restore_input_dtype)
+            count += 1
+    return count
+
+
 def run_pilot_step(weights_dir: Path, window_path: Path, output_dir: Path, *, seed: int = 42) -> dict:
     import torch
 
@@ -184,6 +201,7 @@ def run_pilot_step(weights_dir: Path, window_path: Path, output_dir: Path, *, se
         return value
 
     policy = measure("load", lambda: FluxActionPolicy(config).to("cuda"))
+    aligned_layers = _align_attention_dtypes(policy.video_vae)
     result = _train_projection(policy, batch, measure)
     overlay = output_dir / "ur12e_projection.safetensors"
     _write_and_reload_projection(policy, overlay)
@@ -206,7 +224,7 @@ def run_pilot_step(weights_dir: Path, window_path: Path, output_dir: Path, *, se
         "label_provenance": "real_achieved_proxy_increments", "policy_config": config.to_dict(),
         "projection_file": overlay.name, "projection_sha256": _sha256(overlay),
         "projection_reload_verified": True, "prediction_after_reload": prediction.detach().cpu().tolist(),
-        "stage_seconds": timings, "stage_memory": memory,
+        "stage_seconds": timings, "stage_memory": memory, "vae_qk_norm_aligned_layers": aligned_layers,
         "end_to_end_training_windows_per_second": 1 / train_seconds, **result,
     }
     # Presence of the report is the completion marker; never expose partial JSON.

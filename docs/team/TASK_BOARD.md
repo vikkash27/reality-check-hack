@@ -32,6 +32,8 @@ The dashboard requires a **public GitHub code repo** and a **team-owned public, 
 
 ## Core work
 
+The learning owner completed the first actual FLUX GPU update on a real three-camera training transition. The output projection survived save/reload, and the model produced a seven-channel prediction on the pinned amd64 runtime. Multi-window adaptation, a complete export, and public rollouts are the next learning milestones. [Measured GPU run](../../infra/modal/evidence/ur12e-20261128T132210Z-f05f3d1f/report.json)
+
 The four humans and Codex/Cursor/Antigravity workers own these capabilities. Start the ready work, with one writer per owned scope; the thirteen rows do not require thirteen live threads. Core owners operate heavy jobs on Modal.
 
 | Task | Owner | Initial status | Deliverable | Acceptance / dependency |
@@ -102,7 +104,7 @@ Record actual candidates below as they appear. Keep data/model/code revisions se
 
 | Candidate | Code revision | Data revision | Weights revision | Cases | Completion / score | Request budget | Decision |
 |---|---|---|---|---|---|---|---|
-| No trained candidate recorded yet | — | — | — | — | Unmeasured | Unmeasured | Scaffold stage |
+| Kazy VisionIK v1 | [4437ceb](https://github.com/vikkash27/reality-check-hack/tree/runtime/visionik-v1) | Scripted | `ab823f4` calibration | Public bolt seeds 0, 2, 4 | 3/3, scores 99.34 / 99.67 / 101.82 | Seed 4 used 0.177 s total act time | Kazy owns first submission |
 
 ## Updating this board
 
