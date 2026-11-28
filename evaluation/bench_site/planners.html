@@ -8,8 +8,8 @@
 </head>
 <body>
 <main class="comparison">
-  <nav class="section-bar" aria-label="Benchmark"><a href="index.html">Practice console</a><a href="#rollouts">Robot trials</a><a href="isaac.html">Isaac Sim cameras</a><a id="local-fixture-film" href="http://127.0.0.1:8783/" hidden>Fixture recordings</a></nav>
-  <script>if (["127.0.0.1","localhost"].includes(location.hostname)) document.getElementById("local-fixture-film").hidden = false;</script>
+  <nav class="section-bar" aria-label="Benchmark"><a href="index.html">Practice console</a><a href="#rollouts">Robot trials</a><a href="isaac.html">Isaac Sim cameras</a><a id="local-fixture-film" href="recordings/review.html">Fixture recordings</a></nav>
+  <script>if (["127.0.0.1","localhost"].includes(location.hostname)) document.getElementById("local-fixture-film").href = "http://127.0.0.1:8783/";</script>
   <header class="page-head"><div><h1>Model comparison</h1><p>Test how planners interpret an instruction and check what a policy achieves on the arm.</p></div></header>
   <section class="experiment"><div class="section-bar"><h2>Instruction benchmark</h2><span class="caption" id="case-count"></span></div>
   <p>Each planner receives the same public instructions and team-authored cases. Three cases include written scene descriptions. This test scores the selected skills and their order.</p>

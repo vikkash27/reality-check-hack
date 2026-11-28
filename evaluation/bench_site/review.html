@@ -17,25 +17,28 @@ table{border-collapse:collapse;font-size:14px;margin:8px 0}th,td{text-align:left
 .error{color:#922e2e}code{font-size:.92em}nav{font-size:13px;margin-bottom:10px}
 @media(max-width:600px){main{padding:14px 10px}.toolbar{gap:7px}.toolbar label{flex:1}#timeline{flex-basis:75%}figcaption{align-items:flex-start}figcaption p{width:100%}video{border-radius:2px}}
 </style></head><body><main>
-<nav><a href="http://127.0.0.1:8772/planners.html">Model comparison</a></nav>
+<nav><a id="back" href="../planners.html">Model comparison</a></nav>
 <header><h1>Fixture recording review</h1><p>Compare each frozen fixture failure with a successful run at the same simulation time.</p></header>
 <section aria-label="Synchronized playback"><div class="toolbar"><label>Pair <select id="pair"><option value="3,2">Seed 3 vs 2 · decoy</option><option value="71,69">Seed 71 vs 69 · nut dislodged</option></select></label>
 <button type="button" id="play" disabled>Play pair</button><input id="timeline" type="range" min="0" max="1200" value="0" aria-label="Simulation step"><output id="clock">Step 0 · 0.00 s</output></div>
 <div id="jumps" class="buttons" aria-label="Jump to scoring event"></div>
 <div id="films"></div><p class="hint">Each strip shows wrist, left and right cameras. Photos update at actual policy calls and hold between calls. Scorer flags update every 50 ms. A finished companion stays on its last frame.</p>
 <p id="status" role="status" class="error"></p></section>
-<section><h2>Rerun recordings</h2>
+<section id="recordings"><h2>Rerun recordings</h2>
 <div class="links"><a id="open-frozen" href="#">Open four frozen runs in Rerun</a> <a href="fixture-review.rrd" download>Download .rrd</a></div>
 <div class="links" id="guarded" hidden><a id="open-guarded" href="#">Open guarded candidate 783 and 795 in Rerun</a> <a href="guarded-video-v1.rrd" download>Download .rrd</a></div>
 <p class="hint">The viewer runs locally in your browser. A downloaded recording also opens in the native Rerun app.</p></section>
 <details><summary>Scorer intervals and source videos</summary><div id="intervals"></div><a href="scoring.json">Download interval data</a></details>
 </main><script>
 const $=s=>document.querySelector(s);
+const localReview=['localhost','127.0.0.1'].includes(location.hostname) && location.port==='8783';
+if(localReview) $('#back').href='http://127.0.0.1:8772/planners.html';
+$('#recordings').hidden=!localReview;
 const sourceIds=['fixture-review.rrd','guarded-video-v1.rrd'];
 for(const [i,id] of ['#open-frozen','#open-guarded'].entries()){
  const data=new URL(sourceIds[i],location.href); $(id).href='http://127.0.0.1:8784/?url='+encodeURIComponent(data.href);
 }
-fetch('guarded-video-v1.rrd',{method:'HEAD'}).then(r=>{if(r.ok)$('#guarded').hidden=false;});
+if(localReview) fetch('guarded-video-v1.rrd',{method:'HEAD'}).then(r=>{if(r.ok)$('#guarded').hidden=false;});
 let catalog, active=[], running=false, tick, baseStep;
 const fps=20;
 function stop(){running=false;clearInterval(tick);$('#play').textContent='Play pair';for(const item of active)item.video.pause()}
