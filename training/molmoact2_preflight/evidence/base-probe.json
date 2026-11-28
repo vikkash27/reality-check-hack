@@ -1,0 +1,285 @@
+{
+  "events": [
+    {
+      "kind": "RUNTIME",
+      "torch": "2.14.1+cu130",
+      "transformers": "5.22.2",
+      "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "cuda": "13.0"
+    },
+    {
+      "kind": "LOADED",
+      "seconds": 22.131803937999997,
+      "parameters": 5442196208,
+      "dtype": "torch.bfloat16",
+      "weight_source": "/weights/experiments/molmoact2-preflight/e432d85f6e039edca44afb93c262f3084ab72a9c/snapshot",
+      "custom_ur_stats": {
+        "format": "molmoact2_norm_stats.v1",
+        "norm_mode": "q01_q99",
+        "metadata_by_tag": {
+          "ur12e_command_increment": {
+            "action_horizon": 4,
+            "n_action_steps": 4,
+            "setup_type": "single ur12e robotic arm with robotiq gripper",
+            "control_mode": "commanded joint target increments radians and absolute gripper opening",
+            "camera_keys": [
+              "current_wrist",
+              "current_left",
+              "current_right",
+              "goal_wrist",
+              "goal_left",
+              "goal_right"
+            ],
+            "action_stats": {
+              "min": [
+                -0.05,
+                -0.05,
+                -0.05,
+                -0.05,
+                -0.05,
+                -0.05,
+                0.0
+              ],
+              "max": [
+                0.05,
+                0.05,
+                0.05,
+                0.05,
+                0.05,
+                0.05,
+                1.0
+              ],
+              "q01": [
+                -0.05,
+                -0.05,
+                -0.05,
+                -0.05,
+                -0.05,
+                -0.05,
+                0.0
+              ],
+              "q99": [
+                0.05,
+                0.05,
+                0.05,
+                0.05,
+                0.05,
+                0.05,
+                1.0
+              ]
+            },
+            "state_stats": {
+              "min": [
+                -6.283185307179586,
+                -6.283185307179586,
+                -2.792526803190927,
+                -6.283185307179586,
+                -6.283185307179586,
+                -6.283185307179586,
+                0.0
+              ],
+              "max": [
+                6.283185307179586,
+                6.283185307179586,
+                2.792526803190927,
+                6.283185307179586,
+                6.283185307179586,
+                6.283185307179586,
+                1.0
+              ],
+              "q01": [
+                -6.283185307179586,
+                -6.283185307179586,
+                -2.792526803190927,
+                -6.283185307179586,
+                -6.283185307179586,
+                -6.283185307179586,
+                0.0
+              ],
+              "q99": [
+                6.283185307179586,
+                6.283185307179586,
+                2.792526803190927,
+                6.283185307179586,
+                6.283185307179586,
+                6.283185307179586,
+                1.0
+              ]
+            }
+          }
+        }
+      },
+      "compatibility_edits": [
+        "instance floating input cast to model dtype",
+        "explicit new UR12e stats object"
+      ]
+    },
+    {
+      "kind": "INFERRED",
+      "shape": [
+        1,
+        4,
+        7
+      ],
+      "cold_s": 16.936843802,
+      "warm_s": 0.3093470310000015,
+      "warm_repeat_s": 0.2991530919999974,
+      "goal_swap_s": 0.29039171099999805,
+      "repeat_max_abs": 0.0,
+      "goal_camera_swap_max_abs": 0.00048828125,
+      "actions": [
+        [
+          [
+            -0.01446533203125,
+            0.0003662109375,
+            -0.033935546875,
+            -0.00677490234375,
+            0.0113525390625,
+            0.0081787109375,
+            0.96484375
+          ],
+          [
+            -0.0189208984375,
+            -0.00439453125,
+            -0.027587890625,
+            -0.01104736328125,
+            0.0098876953125,
+            0.006683349609375,
+            0.96875
+          ],
+          [
+            -0.0194091796875,
+            -0.004974365234375,
+            -0.0263671875,
+            -0.0115966796875,
+            0.00848388671875,
+            0.008056640625,
+            0.96875
+          ],
+          [
+            -0.0191650390625,
+            -0.00494384765625,
+            -0.025390625,
+            -0.0125732421875,
+            0.00958251953125,
+            0.00750732421875,
+            0.96875
+          ]
+        ]
+      ],
+      "finite": true,
+      "joint_max": 0.033935546875,
+      "grip_min": 0.96484375,
+      "grip_max": 0.96875
+    },
+    {
+      "kind": "UPDATED",
+      "parameter_count": 24608,
+      "changed": true,
+      "before_sha256": "000bbf90d4db0f3cd5a68d3bb261209a83e362e557f54617b1c53c1fae6592ef",
+      "after_sha256": "42212bb811b9803d6ade637bb993acfacabe42002617d654ed0c4c8b9593a794",
+      "loss": [
+        0.46906688809394836,
+        0.4399608075618744,
+        0.41223666071891785
+      ],
+      "teacher_sample": {
+        "instruction": "Put the bolt in the tray.",
+        "proprio": {
+          "joint_pos": [
+            -2.9320279878138145,
+            -1.2789594204432009,
+            -2.0761594414730618,
+            -1.3655259247614349,
+            1.5704740055981032,
+            0.6151733069579489
+          ],
+          "joint_vel": [
+            4.5663346062648853e-07,
+            4.05467657749281e-06,
+            1.5701697281967633e-05,
+            6.805549742426559e-06,
+            1.1893476575208689e-07,
+            -3.045910064747028e-09
+          ],
+          "gripper": 0.9967845165201435,
+          "ee_pos": [
+            0.5253923983081917,
+            -0.06638272943044018,
+            0.3974465777057528
+          ],
+          "ee_quat": [
+            -0.003997409131984875,
+            0.006454014603195057,
+            0.9999706396870081,
+            -0.001042199447949905
+          ]
+        },
+        "source": "/Users/vikkash/.codex/worktrees/action-corrections/reality-check-hack/.local/action-corrections/data-v1/train/7791100",
+        "seed": 7791100,
+        "success": true,
+        "frame": 0,
+        "camera_order": [
+          "wrist",
+          "left",
+          "right"
+        ],
+        "action_semantics": "applied commanded-target differences in radians plus absolute gripper",
+        "actions": [
+          [
+            -0.024697107244434413,
+            -0.017525631257636842,
+            -0.011203049519840302,
+            0.028999999999999915,
+            -0.00019410851398249385,
+            -0.019169624732180535,
+            1.0
+          ],
+          [
+            -0.024697107244434413,
+            -0.017525631257636842,
+            -0.011203049519840746,
+            0.028999999999999915,
+            -0.00019410851398249385,
+            -0.019169624732180646,
+            1.0
+          ],
+          [
+            -0.024697107244434413,
+            -0.017525631257636842,
+            -0.011203049519840746,
+            0.028999999999999915,
+            -0.00019410851398249385,
+            -0.019169624732180646,
+            1.0
+          ],
+          [
+            -0.024697107244434413,
+            -0.017525631257636842,
+            -0.011203049519840746,
+            0.028999999999999915,
+            -0.00019410851398249385,
+            -0.019169624732180646,
+            1.0
+          ]
+        ],
+        "source_sha256": {
+          "first-success-window.json": "67bc7f0d663b82dbea6bb226d265ba4fe4e7aa5f12f3133d6eea9d74de3f9433",
+          "first-success-window.npz": "2fc867bccc23229d290fab22133dfab147808cc0a7248ffeb80b86f1617fdc1a",
+          "trajectory.npz": "c6ef232d7aa29dfc2abb52693510b567d13c098e31ac2082c1b8faad942a07c0",
+          "episode.json": "d3ae92b944074fed1113026f069e326aadafc951843c37325f59a1dffd5d6a18"
+        }
+      },
+      "trainable": "model.action_expert.final_layer.linear",
+      "steps": 3,
+      "frozen": "vision, language, action transformer, action input and modulation weights"
+    },
+    {
+      "kind": "DONE",
+      "peak_gpu_bytes": 11883267072,
+      "peak_reserved_bytes": 12650020864,
+      "host_rss_kib": 35722528,
+      "total_s": 40.576975983
+    }
+  ]
+}

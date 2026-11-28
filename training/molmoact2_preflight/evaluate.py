@@ -103,6 +103,7 @@ def rollout(policy, seed, room, task):
         peaks = dict.fromkeys(initial, 0.0)
         target = {g.part for g in env.task.goals}
         timing = []
+        journal = []
         first_contact = {}
         moves = False
         violations = set()
@@ -136,6 +137,17 @@ def rollout(policy, seed, room, task):
                         peaks[part], float(env.part_pose(part)[0][2] - start[2])
                     )
                 violations.update(env.last_eval.violations)
+                journal.append(
+                    dict(
+                        step=env.step_count,
+                        applied=np.r_[env.target - before, action.gripper].tolist(),
+                        joint_pos=env.data.qpos[:6].tolist(),
+                        ee_pos=(env.data.site_xpos[env.tip] - [0, 0, 0.187]).tolist(),
+                        contacts=list(env._contact_parts()),
+                        safety=dict(env.safety_peaks),
+                        part_xyz={p: env.part_pose(p)[0].tolist() for p in initial},
+                    )
+                )
                 if result.done:
                     break
             if result.done:
@@ -154,6 +166,15 @@ def rollout(policy, seed, room, task):
                 )
             }
             obs["episode_id"] = "matched-start"
+        if os.environ.get("MOLMO_SAVE_FRAME_DIR"):
+            import base64
+
+            frame_dir = Path(os.environ["MOLMO_SAVE_FRAME_DIR"])
+            frame_dir.mkdir(parents=True, exist_ok=True)
+            env.render = True
+            final_obs = schema.encode_obs(env.spec, env.step_count, env._obs(), 90)
+            for view, blob in final_obs["images"].items():
+                (frame_dir / f"{seed}-{view}.jpg").write_bytes(base64.b64decode(blob))
         return dict(
             reset=reset,
             seed=seed,
@@ -173,6 +194,7 @@ def rollout(policy, seed, room, task):
             safety_peaks=env.safety_peaks,
             violations=sorted(violations),
             motion_sha256=motion.hexdigest(),
+            journal=journal,
             final=[
                 dict(
                     part=g.goal.part,

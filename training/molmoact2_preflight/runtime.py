@@ -3,6 +3,7 @@
 import base64
 from io import BytesIO
 import importlib
+import os
 from pathlib import Path
 import time
 
@@ -23,6 +24,11 @@ class MolmoPolicy:
         self.expert_path = Path(expert_path)
         self.model = None
         self.calls = []
+        self.execute_prefix = int(os.environ.get("MOLMO_EXECUTE_PREFIX", HORIZON))
+        if not 1 <= self.execute_prefix <= HORIZON:
+            raise ValueError(
+                "Execution prefix must be between one and the model horizon"
+            )
 
     def load(self):
         started = time.monotonic()
@@ -98,6 +104,14 @@ class MolmoPolicy:
         torch.cuda.synchronize()
         self.load_s = time.monotonic() - started
 
+    def replace_expert(self, path):
+        state = load_file(path, device="cuda")
+        self.expert.load_state_dict(state, strict=True)
+        self.expert._modulation_cache_key = None
+        self.expert._modulation_cache_value = None
+        del state
+        torch.cuda.synchronize()
+
     @torch.inference_mode()
     def act(self, obs):
         started = time.monotonic()
@@ -138,9 +152,7 @@ class MolmoPolicy:
             raise ValueError("Action adapter violated UR12e boundaries")
         torch.cuda.synchronize()
         self.calls.append(time.monotonic() - started)
-        actions = actions[
-            : int(__import__("os").environ.get("MOLMO_EXECUTE_PREFIX", HORIZON))
-        ]
+        actions = actions[: self.execute_prefix]
         return dict(
             type="action_chunk",
             actions=[

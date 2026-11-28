@@ -1,0 +1,155 @@
+[
+  {
+    "seed": 7791125,
+    "job": "washer-tray",
+    "room": "workshop",
+    "spec": {
+      "task_id": "learned_motion",
+      "kind": "tabletop",
+      "visibility": "public",
+      "instructions": [
+        "Put the washer in the tray."
+      ],
+      "parts": [
+        {
+          "id": "part",
+          "part": "washer_m33",
+          "spawn": {
+            "xy": [
+              0.7345112786733976,
+              -0.26254804020977884
+            ],
+            "jitter": [
+              0.007,
+              0.007
+            ],
+            "yaw_deg": 14.284428911533354,
+            "yaw_jitter_deg": 12,
+            "pose": "lying"
+          }
+        }
+      ],
+      "goals": [
+        {
+          "part": "part",
+          "seat": "tray"
+        }
+      ],
+      "ordered": false
+    },
+    "teacher": {
+      "success": true,
+      "steps": 304,
+      "score": 94.80891177052295,
+      "safety": {
+        "tcp_force_n": 39.754741330697435,
+        "momentum_kg_m_s": 4.292531301361931,
+        "power_w": 23.726449569400895
+      },
+      "episode_sha256": "abce65b6c6fbea51b2867e68ed1acfcffef42934359aa0e4d8a86f0fd944cbdd",
+      "trajectory_sha256": "1786eef0ca6ebc6eee4ff6a2970a7dba8f5a9953f0afc2ef805f7a76d8d18c3f"
+    }
+  },
+  {
+    "seed": 7791128,
+    "job": "bolt-tray",
+    "room": "workshop",
+    "spec": {
+      "task_id": "learned_motion",
+      "kind": "tabletop",
+      "visibility": "public",
+      "instructions": [
+        "Put the bolt in the tray."
+      ],
+      "parts": [
+        {
+          "id": "part",
+          "part": "bolt_m30x100",
+          "spawn": {
+            "xy": [
+              0.6498994835702756,
+              -0.30283754917096917
+            ],
+            "jitter": [
+              0.007,
+              0.007
+            ],
+            "yaw_deg": 20.56899758396274,
+            "yaw_jitter_deg": 12,
+            "pose": "lying"
+          }
+        }
+      ],
+      "goals": [
+        {
+          "part": "part",
+          "seat": "tray"
+        }
+      ],
+      "ordered": false
+    },
+    "teacher": {
+      "success": true,
+      "steps": 201,
+      "score": 100.77766999316952,
+      "safety": {
+        "tcp_force_n": 37.2689854085468,
+        "momentum_kg_m_s": 4.179239053986196,
+        "power_w": 15.727610916977307
+      },
+      "episode_sha256": "41ba2b73cc1873f9b7f01a8419a6322acabf5f000a924658ade8cb2aef056cf7",
+      "trajectory_sha256": "1e6795123aaeaf93a442c0e109b49f56abdcdc4f1ebd6fdbc5f0bb1052492553"
+    }
+  },
+  {
+    "seed": 7791130,
+    "job": "nut-tray",
+    "room": "workshop",
+    "spec": {
+      "task_id": "learned_motion",
+      "kind": "tabletop",
+      "visibility": "public",
+      "instructions": [
+        "Place the M30 nut into the tray."
+      ],
+      "parts": [
+        {
+          "id": "part",
+          "part": "nut_m30",
+          "spawn": {
+            "xy": [
+              0.6658211871002432,
+              -0.24873668167268548
+            ],
+            "jitter": [
+              0.007,
+              0.007
+            ],
+            "yaw_deg": -29.20431862405946,
+            "yaw_jitter_deg": 12,
+            "pose": "lying"
+          }
+        }
+      ],
+      "goals": [
+        {
+          "part": "part",
+          "seat": "tray"
+        }
+      ],
+      "ordered": false
+    },
+    "teacher": {
+      "success": true,
+      "steps": 240,
+      "score": 98.21928094887363,
+      "safety": {
+        "tcp_force_n": 56.82897422694157,
+        "momentum_kg_m_s": 3.4665745773544017,
+        "power_w": 16.41164293857057
+      },
+      "episode_sha256": "5f0b7881838f6ace6235aabfde1aef7989e3fa21a7426b5565cd3d89dea93e8f",
+      "trajectory_sha256": "9f33eebe374d2c412cedc58dfa0e91f8d27143f169a2dbff7463b49ca4608c99"
+    }
+  }
+]

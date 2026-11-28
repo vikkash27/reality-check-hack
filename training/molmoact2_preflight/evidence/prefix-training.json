@@ -1,0 +1,115 @@
+{
+  "model": "e432d85f6e039edca44afb93c262f3084ab72a9c",
+  "events": [
+    {
+      "kind": "LOADED",
+      "requested": "B200 with H200 fallback",
+      "assigned": "NVIDIA B200",
+      "torch": "2.14.1+cu130",
+      "transformers": "5.22.2",
+      "load_s": 12.060627516,
+      "total_params": 5442196208,
+      "trainable_params": 577564448,
+      "precision": "BF16 frozen VLM, FP32 native action expert and AdamW states",
+      "batch": 1,
+      "gradient_accumulation": 2
+    },
+    {
+      "kind": "DATA",
+      "counts": {
+        "train": 12,
+        "dev": 3
+      },
+      "parents": {
+        "train": [
+          7791100,
+          7791101,
+          7791102,
+          7791104,
+          7791106,
+          7791108,
+          7791109,
+          7791112,
+          7791116,
+          7791117,
+          7791124,
+          7791126
+        ],
+        "dev": [
+          7791125,
+          7791128,
+          7791130
+        ]
+      },
+      "cache_s": 21.031457790999998,
+      "jobs": {
+        "train": [
+          "bolt-tray",
+          "nut-tray",
+          "washer-tray"
+        ],
+        "dev": [
+          "bolt-tray",
+          "nut-tray",
+          "washer-tray"
+        ]
+      }
+    },
+    {
+      "kind": "UPDATE",
+      "examples": 24,
+      "optimizer_updates": 12,
+      "last_loss": 0.0984562411904335,
+      "dev_loss": 0.11816897243261337,
+      "examples_per_s": 5.138142053399809,
+      "peak_gpu_bytes": 27440006144
+    },
+    {
+      "kind": "UPDATE",
+      "examples": 48,
+      "optimizer_updates": 24,
+      "last_loss": 0.012891780585050583,
+      "dev_loss": 0.03421080857515335,
+      "examples_per_s": 3.4131743023473757,
+      "peak_gpu_bytes": 27440006144
+    },
+    {
+      "kind": "UPDATE",
+      "examples": 72,
+      "optimizer_updates": 36,
+      "last_loss": 0.08150780200958252,
+      "dev_loss": 0.05224364623427391,
+      "examples_per_s": 3.074828087613973,
+      "peak_gpu_bytes": 27440006144
+    },
+    {
+      "kind": "UPDATE",
+      "examples": 96,
+      "optimizer_updates": 48,
+      "last_loss": 0.00798417441546917,
+      "dev_loss": 0.05030759423971176,
+      "examples_per_s": 3.4802159560310066,
+      "peak_gpu_bytes": 27440006144
+    },
+    {
+      "kind": "FINISHED",
+      "initial_train_loss": 0.36238008737564087,
+      "final_train_loss": 0.03808489441871643,
+      "initial_dev_loss": 0.3937259614467621,
+      "best_dev_loss": 0.03421080857515335,
+      "final_dev_loss": 0.05030759423971176,
+      "best_update": 24,
+      "optimizer_updates": 48,
+      "trainable_params": 577564448,
+      "output_projection_max_change": 0.00047942809760570526,
+      "file": "action-expert.safetensors",
+      "checkpoint_sha256": "2f10d5cb0bd90609cefdc69d528a3e066da420251dbab5e3b593b2a9d3a93209",
+      "checkpoint_bytes": 2310319184,
+      "fit_s": 31.046106613,
+      "total_s": 65.179501899,
+      "peak_gpu_bytes": 27440006144,
+      "host_rss_kib": 35721248,
+      "note": "Initial 16-step prefixes from successful episodes only. Closed-loop transfer remains unmeasured."
+    }
+  ]
+}

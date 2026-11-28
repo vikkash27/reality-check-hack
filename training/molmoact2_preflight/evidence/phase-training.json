@@ -1,0 +1,235 @@
+{
+  "model": "e432d85f6e039edca44afb93c262f3084ab72a9c",
+  "events": [
+    {
+      "kind": "LOADED",
+      "requested": "B200 with H200 fallback",
+      "assigned": "NVIDIA B200",
+      "torch": "2.14.1+cu130",
+      "transformers": "5.22.2",
+      "load_s": 24.610030127,
+      "total_params": 5442196208,
+      "trainable_params": 577564448,
+      "precision": "BF16 frozen VLM, FP32 native action expert and AdamW states",
+      "batch": 1,
+      "gradient_accumulation": 2
+    },
+    {
+      "kind": "DATA",
+      "counts": {
+        "train": 135,
+        "dev": 101
+      },
+      "parents": {
+        "train": [
+          7791100,
+          7791101,
+          7791102,
+          7791104,
+          7791106,
+          7791108,
+          7791109,
+          7791112,
+          7791116,
+          7791117,
+          7791124,
+          7791126,
+          23681254,
+          23731297,
+          23731301,
+          23781223
+        ],
+        "dev": [
+          7791125,
+          7791128,
+          7791130,
+          23731303,
+          31200184
+        ]
+      },
+      "cache_s": 48.002578352,
+      "jobs": {
+        "train": [
+          "bolt",
+          "bolt-tray",
+          "fixture",
+          "nut-tray",
+          "washer",
+          "washer-tray"
+        ],
+        "dev": [
+          "bolt-tray",
+          "fixture",
+          "nut-tray",
+          "washer",
+          "washer-tray"
+        ]
+      }
+    },
+    {
+      "kind": "UPDATE",
+      "examples": 24,
+      "optimizer_updates": 12,
+      "last_loss": 0.13699164986610413,
+      "dev_loss": 0.1599830985069275,
+      "examples_per_s": 3.820748592136408,
+      "peak_gpu_bytes": 115210310144
+    },
+    {
+      "kind": "UPDATE",
+      "examples": 48,
+      "optimizer_updates": 24,
+      "last_loss": 0.2272423803806305,
+      "dev_loss": 0.12844218313694,
+      "examples_per_s": 3.431879247835796,
+      "peak_gpu_bytes": 115210313216
+    },
+    {
+      "kind": "UPDATE",
+      "examples": 72,
+      "optimizer_updates": 36,
+      "last_loss": 0.04696277156472206,
+      "dev_loss": 0.1446218490600586,
+      "examples_per_s": 3.21558258702296,
+      "peak_gpu_bytes": 115210313216
+    },
+    {
+      "kind": "UPDATE",
+      "examples": 96,
+      "optimizer_updates": 48,
+      "last_loss": 0.05160372704267502,
+      "dev_loss": 0.13405399024486542,
+      "examples_per_s": 3.3850260225887103,
+      "peak_gpu_bytes": 115210313216
+    },
+    {
+      "kind": "UPDATE",
+      "examples": 120,
+      "optimizer_updates": 60,
+      "last_loss": 0.11597146093845367,
+      "dev_loss": 0.11375042051076889,
+      "examples_per_s": 3.525229262564621,
+      "peak_gpu_bytes": 115210313216
+    },
+    {
+      "kind": "UPDATE",
+      "examples": 144,
+      "optimizer_updates": 72,
+      "last_loss": 0.177317276597023,
+      "dev_loss": 0.14162087440490723,
+      "examples_per_s": 3.398172069448891,
+      "peak_gpu_bytes": 115210313216
+    },
+    {
+      "kind": "UPDATE",
+      "examples": 168,
+      "optimizer_updates": 84,
+      "last_loss": 0.1969655603170395,
+      "dev_loss": 0.12337449938058853,
+      "examples_per_s": 3.5052727767796528,
+      "peak_gpu_bytes": 115210313216
+    },
+    {
+      "kind": "UPDATE",
+      "examples": 192,
+      "optimizer_updates": 96,
+      "last_loss": 0.13343404233455658,
+      "dev_loss": 0.11314646899700165,
+      "examples_per_s": 3.5651845967197087,
+      "peak_gpu_bytes": 115210313216
+    },
+    {
+      "kind": "UPDATE",
+      "examples": 216,
+      "optimizer_updates": 108,
+      "last_loss": 0.08883686363697052,
+      "dev_loss": 0.1059570387005806,
+      "examples_per_s": 3.4418735220280183,
+      "peak_gpu_bytes": 115210313216
+    },
+    {
+      "kind": "UPDATE",
+      "examples": 240,
+      "optimizer_updates": 120,
+      "last_loss": 0.054065875709056854,
+      "dev_loss": 0.10821837931871414,
+      "examples_per_s": 3.372803195704495,
+      "peak_gpu_bytes": 115210313216
+    },
+    {
+      "kind": "UPDATE",
+      "examples": 264,
+      "optimizer_updates": 132,
+      "last_loss": 0.2885551154613495,
+      "dev_loss": 0.10002906620502472,
+      "examples_per_s": 3.439463110786547,
+      "peak_gpu_bytes": 115210313216
+    },
+    {
+      "kind": "UPDATE",
+      "examples": 288,
+      "optimizer_updates": 144,
+      "last_loss": 0.09582416713237762,
+      "dev_loss": 0.13361835479736328,
+      "examples_per_s": 3.3773917919522396,
+      "peak_gpu_bytes": 115210313216
+    },
+    {
+      "kind": "UPDATE",
+      "examples": 312,
+      "optimizer_updates": 156,
+      "last_loss": 0.36027297377586365,
+      "dev_loss": 0.12111988663673401,
+      "examples_per_s": 3.43893842468381,
+      "peak_gpu_bytes": 115210313216
+    },
+    {
+      "kind": "UPDATE",
+      "examples": 336,
+      "optimizer_updates": 168,
+      "last_loss": 0.007371906191110611,
+      "dev_loss": 0.11132501065731049,
+      "examples_per_s": 3.4872126186138903,
+      "peak_gpu_bytes": 115210313216
+    },
+    {
+      "kind": "UPDATE",
+      "examples": 360,
+      "optimizer_updates": 180,
+      "last_loss": 0.029077807441353798,
+      "dev_loss": 0.1162945106625557,
+      "examples_per_s": 3.546200607359281,
+      "peak_gpu_bytes": 115210313216
+    },
+    {
+      "kind": "UPDATE",
+      "examples": 384,
+      "optimizer_updates": 192,
+      "last_loss": 0.11799868941307068,
+      "dev_loss": 0.1320102959871292,
+      "examples_per_s": 3.587998166606715,
+      "peak_gpu_bytes": 115210313216
+    },
+    {
+      "kind": "FINISHED",
+      "initial_train_loss": 0.488103449344635,
+      "final_train_loss": 0.10543300211429596,
+      "initial_dev_loss": 0.4894222021102905,
+      "best_dev_loss": 0.10002906620502472,
+      "final_dev_loss": 0.1320102959871292,
+      "best_update": 132,
+      "optimizer_updates": 192,
+      "trainable_params": 577564448,
+      "output_projection_max_change": 0.001084873452782631,
+      "file": "action-expert.safetensors",
+      "checkpoint_sha256": "1f0a670a0685fbc79a5028cc99d2bb7489507d5f573fcd957d1f598a973bc378",
+      "checkpoint_bytes": 2310319192,
+      "fit_s": 115.29292105399999,
+      "total_s": 194.596917857,
+      "peak_gpu_bytes": 115210313216,
+      "host_rss_kib": 35720180,
+      "note": "16-step windows from successful training parents only. Phase coverage and consumed frames are recorded in the dataset manifest.",
+      "initialization": "/artifacts/runs/molmoact2-fit-5d8618e9949a/action-expert.safetensors"
+    }
+  ]
+}

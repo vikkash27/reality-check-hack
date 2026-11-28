@@ -1,0 +1,596 @@
+{
+  "model": "e432d85f6e039edca44afb93c262f3084ab72a9c",
+  "base_comparator": "c11228afb56e525935cc41873a57bb8172a947c1",
+  "expert_path": "/candidate/runs/molmoact2-fit-5d8618e9949a/action-expert.safetensors",
+  "expert_sha256": "2f10d5cb0bd90609cefdc69d528a3e066da420251dbab5e3b593b2a9d3a93209",
+  "load_s": 18.417869239,
+  "warmup_call_s": [
+    16.410770959000004,
+    0.2761059959999983,
+    0.2579649189999955
+  ],
+  "paired": [
+    {
+      "seed": 7797100,
+      "room": "industrial_bay",
+      "asset": "bolt_m24x70",
+      "seat": "tray",
+      "adaptive": {
+        "reset": {
+          "physics": "66aa37a107e00f70d0eff0b09b36428ad5542139819c6770b3dd3a150c769f6f",
+          "images": "5d1c18ac7a5b3b63b30ba857a012608e6bd37223c57d3ffa01fd9e0d3adfc67e",
+          "goal": "da0f0e50b8cf1404ddbebc1fcba42bf330f92f09232d8ec28fe5f5d3104f35fc",
+          "proprio": "0eebcea84104f848b54626f365bfcc38bca59dcdc65d39be46d6e2b042d3a4ed"
+        },
+        "seed": 7797100,
+        "room": "industrial_bay",
+        "instruction": "Place the bolt into the tray.",
+        "success": true,
+        "score": 102.53085259529483,
+        "initiated": true,
+        "pickup": true,
+        "peak_lift_mm": {
+          "part": 157.14952138081154
+        },
+        "first_contact": {
+          "part": 68
+        },
+        "steps": 178,
+        "act_s": 0.17001675999999577,
+        "act_p50_ms": 0.2162339999998153,
+        "act_p95_ms": 12.087662449999925,
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 38.17714648478034,
+          "momentum_kg_m_s": 4.578173821261766,
+          "power_w": 27.67721650763815
+        },
+        "violations": [],
+        "motion_sha256": "0bb514d1fde4e76a04f42695f23ce736650de08775d37b767a59a4051072ea29",
+        "final": [
+          {
+            "part": "part",
+            "seat": "tray",
+            "met": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null
+          }
+        ]
+      },
+      "learned": {
+        "reset": {
+          "physics": "66aa37a107e00f70d0eff0b09b36428ad5542139819c6770b3dd3a150c769f6f",
+          "images": "5d1c18ac7a5b3b63b30ba857a012608e6bd37223c57d3ffa01fd9e0d3adfc67e",
+          "goal": "da0f0e50b8cf1404ddbebc1fcba42bf330f92f09232d8ec28fe5f5d3104f35fc",
+          "proprio": "0eebcea84104f848b54626f365bfcc38bca59dcdc65d39be46d6e2b042d3a4ed"
+        },
+        "seed": 7797100,
+        "room": "industrial_bay",
+        "instruction": "Place the bolt into the tray.",
+        "success": false,
+        "score": 0.0,
+        "initiated": true,
+        "pickup": false,
+        "peak_lift_mm": {
+          "part": 0.0008929411678074844
+        },
+        "first_contact": {},
+        "steps": 44,
+        "act_s": 0.8320791179999958,
+        "act_p50_ms": 278.60865599999585,
+        "act_p95_ms": 289.60832999999934,
+        "stop": {
+          "limit": "tcp_force_n",
+          "value": 185.4,
+          "step": 44
+        },
+        "safety_peaks": {
+          "tcp_force_n": 185.42485221302476,
+          "momentum_kg_m_s": 4.938843195304196,
+          "power_w": 42.79775725510547
+        },
+        "violations": [],
+        "motion_sha256": "c95a6756033b7fdbbf1a161f84ad0fe1436994e3fd2021ff1af312b06872bf21",
+        "final": [
+          {
+            "part": "part",
+            "seat": "tray",
+            "met": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null
+          }
+        ]
+      }
+    },
+    {
+      "seed": 7797101,
+      "room": "real_cell",
+      "asset": "washer_m20",
+      "seat": "tray",
+      "adaptive": {
+        "reset": {
+          "physics": "9e3acfccbbcb4d3bc3c9ef3f84b13758dec5217c9871563da3eb851eca3656f8",
+          "images": "312ab921e1c0dce4b2cf8e4209f98679b10e5cd78f52679ea891977235efa657",
+          "goal": "ea6b0d1a37c7003d6eddfe6f303e3f0c00ad19df4c73c31fd276888b0b03055f",
+          "proprio": "0eebcea84104f848b54626f365bfcc38bca59dcdc65d39be46d6e2b042d3a4ed"
+        },
+        "seed": 7797101,
+        "room": "real_cell",
+        "instruction": "Put the washer in the tray.",
+        "success": false,
+        "score": 0.0,
+        "initiated": true,
+        "pickup": false,
+        "peak_lift_mm": {
+          "part": 0.0002498784052247689
+        },
+        "first_contact": {},
+        "steps": 1200,
+        "act_s": 0.2049067489999743,
+        "act_p50_ms": 0.03788600000120823,
+        "act_p95_ms": 18.747221800000347,
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 0.0,
+          "momentum_kg_m_s": 4.380008744763235,
+          "power_w": 18.51220857915016
+        },
+        "violations": [],
+        "motion_sha256": "5a2aeed16b0b170cea5f3952a1cf6f29ebec1117f91376174247b5e368b8aac6",
+        "final": [
+          {
+            "part": "part",
+            "seat": "tray",
+            "met": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null
+          }
+        ]
+      },
+      "learned": {
+        "reset": {
+          "physics": "9e3acfccbbcb4d3bc3c9ef3f84b13758dec5217c9871563da3eb851eca3656f8",
+          "images": "312ab921e1c0dce4b2cf8e4209f98679b10e5cd78f52679ea891977235efa657",
+          "goal": "ea6b0d1a37c7003d6eddfe6f303e3f0c00ad19df4c73c31fd276888b0b03055f",
+          "proprio": "0eebcea84104f848b54626f365bfcc38bca59dcdc65d39be46d6e2b042d3a4ed"
+        },
+        "seed": 7797101,
+        "room": "real_cell",
+        "instruction": "Put the washer in the tray.",
+        "success": false,
+        "score": 0.0,
+        "initiated": true,
+        "pickup": false,
+        "peak_lift_mm": {
+          "part": 0.00024987840489408726
+        },
+        "first_contact": {},
+        "steps": 42,
+        "act_s": 0.9287525290000076,
+        "act_p50_ms": 309.67575800000446,
+        "act_p95_ms": 313.8559430000008,
+        "stop": {
+          "limit": "tcp_force_n",
+          "value": 160.4,
+          "step": 42
+        },
+        "safety_peaks": {
+          "tcp_force_n": 160.42009461734986,
+          "momentum_kg_m_s": 4.8177863485991805,
+          "power_w": 39.84607991785201
+        },
+        "violations": [],
+        "motion_sha256": "0948f2ae280d02bf545c5d89f491b809cff7014c9481f556c0c2423c6fdea8f4",
+        "final": [
+          {
+            "part": "part",
+            "seat": "tray",
+            "met": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null
+          }
+        ]
+      }
+    },
+    {
+      "seed": 7797102,
+      "room": "industrial_bay",
+      "asset": "nut_m24",
+      "seat": "tray",
+      "adaptive": {
+        "reset": {
+          "physics": "7f300f045f547aa78403c0cf9d250c4500bf37e3ed87eee9b81a11077cb396b9",
+          "images": "e9b1b25979d1f73e6661ec5faa0eff17e45c0ebfdf8877b1ff84e601fa45b5ef",
+          "goal": "390607852cb0591a0a34d5c1c3a22ee2e252a72c9b20cc84a707b56139bbd324",
+          "proprio": "0eebcea84104f848b54626f365bfcc38bca59dcdc65d39be46d6e2b042d3a4ed"
+        },
+        "seed": 7797102,
+        "room": "industrial_bay",
+        "instruction": "Put the nut in the tray.",
+        "success": false,
+        "score": 0.0,
+        "initiated": false,
+        "pickup": false,
+        "peak_lift_mm": {
+          "part": 0.0
+        },
+        "first_contact": {},
+        "steps": 1200,
+        "act_s": 0.047035350999983905,
+        "act_p50_ms": 0.009865000002662327,
+        "act_p95_ms": 0.015965299997589,
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 0.0,
+          "momentum_kg_m_s": 0.0003489719111077074,
+          "power_w": 7.114433170691139e-06
+        },
+        "violations": [],
+        "motion_sha256": "f5b41820c5053aa3626a9cc266a93ac53b6b37d31cc9b31791ca44300a0c874d",
+        "final": [
+          {
+            "part": "part",
+            "seat": "tray",
+            "met": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null
+          }
+        ]
+      },
+      "learned": {
+        "reset": {
+          "physics": "7f300f045f547aa78403c0cf9d250c4500bf37e3ed87eee9b81a11077cb396b9",
+          "images": "e9b1b25979d1f73e6661ec5faa0eff17e45c0ebfdf8877b1ff84e601fa45b5ef",
+          "goal": "390607852cb0591a0a34d5c1c3a22ee2e252a72c9b20cc84a707b56139bbd324",
+          "proprio": "0eebcea84104f848b54626f365bfcc38bca59dcdc65d39be46d6e2b042d3a4ed"
+        },
+        "seed": 7797102,
+        "room": "industrial_bay",
+        "instruction": "Put the nut in the tray.",
+        "success": false,
+        "score": 0.0,
+        "initiated": true,
+        "pickup": false,
+        "peak_lift_mm": {
+          "part": 0.0
+        },
+        "first_contact": {},
+        "steps": 43,
+        "act_s": 0.9109755869999887,
+        "act_p50_ms": 304.1408149999967,
+        "act_p95_ms": 305.29575799999833,
+        "stop": {
+          "limit": "tcp_force_n",
+          "value": 183.4,
+          "step": 43
+        },
+        "safety_peaks": {
+          "tcp_force_n": 183.44408371363087,
+          "momentum_kg_m_s": 4.83145611972412,
+          "power_w": 45.89987856516656
+        },
+        "violations": [],
+        "motion_sha256": "cefc17159a3e5fbc001b4a0fa96d2ef5d857da217604efe1ca200a24baa3918b",
+        "final": [
+          {
+            "part": "part",
+            "seat": "tray",
+            "met": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null
+          }
+        ]
+      }
+    },
+    {
+      "seed": 7797103,
+      "room": "real_cell",
+      "asset": "nut_m30",
+      "seat": "hex_m30",
+      "adaptive": {
+        "reset": {
+          "physics": "877a59500d221022029098fa4ae39e049ae986b2a42f25e9e7d674306fb690df",
+          "images": "177cdf10a6dd1d560e3769655cc636d8eba30420a8237eb1740548df59cbca3a",
+          "goal": "22fb522014e461f330b451be590c29088f29f7841529da54d436781d523b38ff",
+          "proprio": "0eebcea84104f848b54626f365bfcc38bca59dcdc65d39be46d6e2b042d3a4ed"
+        },
+        "seed": 7797103,
+        "room": "real_cell",
+        "instruction": "Seat the nut in its matching hex pocket.",
+        "success": true,
+        "score": 81.97289579237562,
+        "initiated": true,
+        "pickup": true,
+        "peak_lift_mm": {
+          "part": 186.69270516702673
+        },
+        "first_contact": {
+          "part": 254
+        },
+        "steps": 400,
+        "act_s": 0.20392492499998838,
+        "act_p50_ms": 0.9105510000004813,
+        "act_p95_ms": 19.455890299998295,
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 42.403700112004124,
+          "momentum_kg_m_s": 3.857996503974667,
+          "power_w": 17.372806510146294
+        },
+        "violations": [],
+        "motion_sha256": "3414bd8b9b6225fb558f723a3594c5b5ea1d1b3adfdfc75bd6de4be87d8b32cb",
+        "final": [
+          {
+            "part": "part",
+            "seat": "hex_m30",
+            "met": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null
+          }
+        ]
+      },
+      "learned": {
+        "reset": {
+          "physics": "877a59500d221022029098fa4ae39e049ae986b2a42f25e9e7d674306fb690df",
+          "images": "177cdf10a6dd1d560e3769655cc636d8eba30420a8237eb1740548df59cbca3a",
+          "goal": "22fb522014e461f330b451be590c29088f29f7841529da54d436781d523b38ff",
+          "proprio": "0eebcea84104f848b54626f365bfcc38bca59dcdc65d39be46d6e2b042d3a4ed"
+        },
+        "seed": 7797103,
+        "room": "real_cell",
+        "instruction": "Seat the nut in its matching hex pocket.",
+        "success": false,
+        "score": 0.0,
+        "initiated": true,
+        "pickup": false,
+        "peak_lift_mm": {
+          "part": 0.00018614723918362885
+        },
+        "first_contact": {},
+        "steps": 43,
+        "act_s": 0.8581756269999943,
+        "act_p50_ms": 290.5975310000031,
+        "act_p95_ms": 290.7645628999944,
+        "stop": {
+          "limit": "tcp_force_n",
+          "value": 173.0,
+          "step": 43
+        },
+        "safety_peaks": {
+          "tcp_force_n": 173.01708686623985,
+          "momentum_kg_m_s": 4.881403789892579,
+          "power_w": 41.87145343439145
+        },
+        "violations": [],
+        "motion_sha256": "3ffa84b2946d3b7b8fa7b6da11a9c64f2e4e5e15c8d4eb56fd74ae7640f52453",
+        "final": [
+          {
+            "part": "part",
+            "seat": "hex_m30",
+            "met": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null
+          }
+        ]
+      }
+    },
+    {
+      "seed": 7797150,
+      "room": "office",
+      "asset": null,
+      "seat": null,
+      "adaptive": {
+        "reset": {
+          "physics": "9136cae004615e9933b247db5c8e67bf513a57f817fe80d7c6a102dabd00dd26",
+          "images": "dd076c6ec7d99245a6cd76d6892b0bf985d5e212ef8a4e7a35e0e6b8d2964314",
+          "goal": "de3176ad3026193db0fea912ea8260cfe3268ae8fd97b55bf090f4431efe31d5",
+          "proprio": "0eebcea84104f848b54626f365bfcc38bca59dcdc65d39be46d6e2b042d3a4ed"
+        },
+        "seed": 7797150,
+        "room": "office",
+        "instruction": "Pick up the bolt and put it in the tray.",
+        "success": false,
+        "score": 0.06658540197662867,
+        "initiated": true,
+        "pickup": false,
+        "peak_lift_mm": {
+          "bolt": 1.7703763764515683
+        },
+        "first_contact": {
+          "bolt": 107
+        },
+        "steps": 1200,
+        "act_s": 0.20897362200004466,
+        "act_p50_ms": 0.027430999999467076,
+        "act_p95_ms": 11.68536000000131,
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 52.789457621646974,
+          "momentum_kg_m_s": 4.015932622817639,
+          "power_w": 27.569620202361868
+        },
+        "violations": [],
+        "motion_sha256": "298a0be6dfe4198abb3ec7553d1a22f0b50c213c8d641519bbcba3e3fece0d2c",
+        "final": [
+          {
+            "part": "bolt",
+            "seat": "tray",
+            "met": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null
+          }
+        ]
+      },
+      "learned": {
+        "reset": {
+          "physics": "9136cae004615e9933b247db5c8e67bf513a57f817fe80d7c6a102dabd00dd26",
+          "images": "dd076c6ec7d99245a6cd76d6892b0bf985d5e212ef8a4e7a35e0e6b8d2964314",
+          "goal": "de3176ad3026193db0fea912ea8260cfe3268ae8fd97b55bf090f4431efe31d5",
+          "proprio": "0eebcea84104f848b54626f365bfcc38bca59dcdc65d39be46d6e2b042d3a4ed"
+        },
+        "seed": 7797150,
+        "room": "office",
+        "instruction": "Pick up the bolt and put it in the tray.",
+        "success": false,
+        "score": 0.0,
+        "initiated": true,
+        "pickup": false,
+        "peak_lift_mm": {
+          "bolt": 0.002048368865102679
+        },
+        "first_contact": {},
+        "steps": 44,
+        "act_s": 0.9191109769999883,
+        "act_p50_ms": 311.92077400000073,
+        "act_p95_ms": 312.6925446999948,
+        "stop": {
+          "limit": "tcp_force_n",
+          "value": 300.5,
+          "step": 44
+        },
+        "safety_peaks": {
+          "tcp_force_n": 300.47131765743643,
+          "momentum_kg_m_s": 4.851297029146273,
+          "power_w": 44.20550088755628
+        },
+        "violations": [],
+        "motion_sha256": "e0889d15a98cea7700cbf689f7b17c6967048f7b0108238483c2f95486b886c1",
+        "final": [
+          {
+            "part": "bolt",
+            "seat": "tray",
+            "met": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null
+          }
+        ]
+      }
+    },
+    {
+      "seed": 7797152,
+      "room": "real_cell",
+      "asset": null,
+      "seat": null,
+      "adaptive": {
+        "reset": {
+          "physics": "edd86ff45cd9350ab36a72cb7e1858da91dce3ebff31027c01daf82e5fecaffa",
+          "images": "282121540c8a8514d49bd2360c570093bd255b14a3823826f868c4ca1fdda02b",
+          "goal": "9ae0ced4e607be41f38cc6019b1a7ab2ef488ca24a973b0d080f2794446acb58",
+          "proprio": "0eebcea84104f848b54626f365bfcc38bca59dcdc65d39be46d6e2b042d3a4ed"
+        },
+        "seed": 7797152,
+        "room": "real_cell",
+        "instruction": "Insert the smaller bolt into its hole and seat the nut in its hex pocket.",
+        "success": true,
+        "score": 77.64298239543795,
+        "initiated": true,
+        "pickup": true,
+        "peak_lift_mm": {
+          "small_bolt": 287.6332732116967,
+          "large_bolt": 0.0008933765758833978,
+          "nut": 186.94558852238998
+        },
+        "first_contact": {
+          "small_bolt": 156,
+          "nut": 585
+        },
+        "steps": 708,
+        "act_s": 0.526593790000021,
+        "act_p50_ms": 0.3820130000065092,
+        "act_p95_ms": 18.01495179999932,
+        "stop": null,
+        "safety_peaks": {
+          "tcp_force_n": 37.64740042535726,
+          "momentum_kg_m_s": 3.987472501661049,
+          "power_w": 18.372782457439364
+        },
+        "violations": [],
+        "motion_sha256": "99bfafafe295dbd335848e49fd5eabad2e5c0ac541b0f154dbaee4dc28992b41",
+        "final": [
+          {
+            "part": "small_bolt",
+            "seat": "bore_m16",
+            "met": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null
+          },
+          {
+            "part": "nut",
+            "seat": "hex_m30",
+            "met": true,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null
+          }
+        ]
+      },
+      "learned": {
+        "reset": {
+          "physics": "edd86ff45cd9350ab36a72cb7e1858da91dce3ebff31027c01daf82e5fecaffa",
+          "images": "282121540c8a8514d49bd2360c570093bd255b14a3823826f868c4ca1fdda02b",
+          "goal": "9ae0ced4e607be41f38cc6019b1a7ab2ef488ca24a973b0d080f2794446acb58",
+          "proprio": "0eebcea84104f848b54626f365bfcc38bca59dcdc65d39be46d6e2b042d3a4ed"
+        },
+        "seed": 7797152,
+        "room": "real_cell",
+        "instruction": "Insert the smaller bolt into its hole and seat the nut in its hex pocket.",
+        "success": false,
+        "score": 0.0,
+        "initiated": true,
+        "pickup": false,
+        "peak_lift_mm": {
+          "small_bolt": 0.05967692609990492,
+          "large_bolt": 0.0008933765757793144,
+          "nut": 0.0001861472392027108
+        },
+        "first_contact": {},
+        "steps": 44,
+        "act_s": 0.8674455830000056,
+        "act_p50_ms": 289.5021150000048,
+        "act_p95_ms": 290.23249650000196,
+        "stop": {
+          "limit": "tcp_force_n",
+          "value": 256.7,
+          "step": 44
+        },
+        "safety_peaks": {
+          "tcp_force_n": 256.681268342554,
+          "momentum_kg_m_s": 4.7569809849929685,
+          "power_w": 48.37835195335052
+        },
+        "violations": [],
+        "motion_sha256": "be42060cc3b97493dc51346411a71ed8cc98029e163d6d032d7e2b5b4343e464",
+        "final": [
+          {
+            "part": "small_bolt",
+            "seat": "bore_m16",
+            "met": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null
+          },
+          {
+            "part": "nut",
+            "seat": "hex_m30",
+            "met": false,
+            "released": true,
+            "at_rest": true,
+            "wrong_seat": null
+          }
+        ]
+      }
+    }
+  ],
+  "peak_gpu_bytes": 14450991616
+}
