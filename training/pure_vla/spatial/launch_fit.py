@@ -11,6 +11,17 @@ import modal
 from training.pure_vla.launch import IMAGE, VOLUME
 
 
+def lines(stream):
+    pending=""
+    for chunk in stream:
+        complete=(pending+chunk).split("\n")
+        pending=complete.pop()
+        for item in complete:
+            yield item+"\n"
+    if pending:
+        yield pending
+
+
 def main(args):
     args.out.mkdir(parents=True,exist_ok=False)
     while not (args.audit/"membership.json").exists():
@@ -66,7 +77,7 @@ def main(args):
                           "--batch",str(args.batch),"--membership","/volume/"+remote_audit,
                           "--membership-sha256",membership_sha,timeout=3450)
             with (args.out/"stdout.log").open("w") as log:
-                for line in proc.stdout:
+                for line in lines(proc.stdout):
                     log.write(line)
                     log.flush()
                     print(line,end="",flush=True)

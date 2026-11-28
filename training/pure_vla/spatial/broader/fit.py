@@ -84,6 +84,34 @@ def sampling_plan(data,steps,batch):
     return plan
 
 
+def sample_report(data, records, plan):
+    indices=plan.flatten()
+    windows=np.bincount(indices,minlength=len(data.group))
+    totals=np.bincount(data.group,weights=windows,minlength=len(records)).astype(int)
+    groups={}
+    for record,count in zip(records,totals):
+        source=record["data_source"]
+        groups.setdefault(source,Counter())[record["scene_group"]]+=int(count)
+    family={}
+    by_phase={}
+    for source in sorted(groups):
+        allowed=np.array([r["data_source"]==source for r in records])[data.group]
+        selected=allowed[indices]
+        source_bins=data.category[indices[selected]]
+        by_phase[source]={n:int((source_bins==i).sum()) for i,n in enumerate(NAMES)}
+        family[source]=dict(Counter())
+        for r,n in zip(records,totals):
+            if r["data_source"]==source:
+                family[source][r["family"]]=family[source].get(r["family"],0)+int(n)
+    info={}
+    for source,counts in groups.items():
+        v=np.array(list(counts.values()))
+        info[source]=dict(draws=int(v.sum()),unique_groups=int((v>0).sum()),min=int(v.min()),
+                          median=float(np.median(v)),max=int(v.max()),draws_by_group=dict(sorted(counts.items())))
+    return dict(by_source=info,by_source_family=family,by_source_phase=by_phase,
+                definition="Half uniform over all windows, half uniform over the seven observed action/phase bins. No source or family quota.")
+
+
 def digest_weights(module):
     return sha256(b"".join(p.detach().cpu().numpy().tobytes() for p in module.parameters())).hexdigest()
 
@@ -127,6 +155,7 @@ def run(args):
                 gpu=torch.cuda.get_device_name(),torch=str(torch.__version__),train=train.summary(),validation=val.summary(),
                 original_membership_sha256=MEMBERSHIP,extra_manifest_sha256=args.extra_sha,
                 sampler_sha256=sha256(plan.astype("<i4").tobytes()).hexdigest(),sampled_sources=dict(Counter(sources[sampled].tolist())),
+                sample_counts=sample_report(train,train_rows,plan),
                 unique_windows=len(np.unique(sampled)),physical_groups=len(set(train.parents)),
                 policy_initial_sha256=digest_weights(model.policy),auxiliary_initial_sha256=digest_weights(model.auxiliary),
                 policy_params=sum(w.numel() for w in model.policy.parameters()),
