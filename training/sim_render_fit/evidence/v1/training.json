@@ -1,0 +1,33 @@
+{
+  "seed": 20261128,
+  "epochs": 8,
+  "batch_size": 512,
+  "samples_per_slot": 96,
+  "threshold": 0.5,
+  "threads": 2,
+  "models": {
+    "native": {
+      "sampled_pixels": 57024,
+      "positive_pixels": 14112,
+      "source_pixels": {
+        "native": 57024
+      },
+      "updates": 896,
+      "sha256": "4b968f280ae7b57f7f132dc285b82380bae6d656e3abdf453c2a3d009d580b5b",
+      "fit_including_features_s": 1.2209147079847753
+    },
+    "mixed": {
+      "sampled_pixels": 57024,
+      "positive_pixels": 14112,
+      "source_pixels": {
+        "native": 36288,
+        "warm": 10368,
+        "cool": 10368
+      },
+      "updates": 896,
+      "sha256": "f28ef73381c31152ca7f51308b4a9578c9ef0db41db5530dc4734dd313d9b3a0",
+      "fit_including_features_s": 1.4778466249990743
+    }
+  },
+  "baseline_sha256": "a61acce0d27a8704ae04cf9a72785c55414900f95d4e8bba239b61ce1b2086ee"
+}

@@ -1,0 +1,3184 @@
+{
+  "version": 1,
+  "roles": [
+    "wrist",
+    "left",
+    "right"
+  ],
+  "classes": [
+    "background",
+    "table",
+    "pedestal",
+    "arm",
+    "gripper",
+    "fixture",
+    "small_bolt",
+    "large_bolt",
+    "nut",
+    "washer",
+    "item0",
+    "item1",
+    "item2",
+    "item3"
+  ],
+  "positive": [
+    "small_bolt",
+    "large_bolt",
+    "nut",
+    "washer",
+    "item0",
+    "item1",
+    "item2",
+    "item3"
+  ],
+  "isaac_dataset_sha256": "a3a5687cfb9df14bbb941a40c768e93b024089fe9becc352ec2a88361facc926",
+  "native_engine": {
+    "engine_dir": "/Users/vikkash/Downloads/reality-check-practice/engine",
+    "bundle_published_from": "f864e36a1fd1d948222db176a43043a7e3b8db03",
+    "engine_image_id": "sha256:1d180a3cf031c755bc3b64f88d189ae85237a1baee856ac895958ffbbb96ae45",
+    "engine_uv_lock_sha256": "127c8fa9b70ff84d1aff4c0008c981c83edce80c09a38ee6774e608cbea01e2a",
+    "mujoco": "4.0.1",
+    "numpy": "2.4.6",
+    "python": "3.11.15",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "mujoco_gl": "cgl"
+  },
+  "parents": [
+    {
+      "parent": "bin_drop-60000",
+      "seed": 60000,
+      "family": "bin_drop",
+      "shape": "block",
+      "source": "team",
+      "catalog_split": "development",
+      "fold": "train",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "train/bin_drop-60000/wrist_rgb.png",
+              "file_sha256": "58bcdfe57a58a6038824dd30fc81640e864c3e69d50164264c16e55349365420"
+            },
+            "class": {
+              "path": "train/bin_drop-60000/wrist_class.png",
+              "file_sha256": "f7c78eb1f575a11c679381860df6acd07d184550dc10acb749a92a82be0718fd"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/bin_drop-60000/left_rgb.png",
+              "file_sha256": "0ba7454ccac13acfb297a1b73c823d117103e9bc340ffe106dfd13677249e9f1"
+            },
+            "class": {
+              "path": "train/bin_drop-60000/left_class.png",
+              "file_sha256": "b8871ebc36f2adcb85776d26c820a5b301d15cc60053ac753624ba863bf52ca7"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/bin_drop-60000/right_rgb.png",
+              "file_sha256": "efdb3f4f86b8a26fd6f38a159e9f3796adfc398f5dcc4ab47ccf4927be07b4c0"
+            },
+            "class": {
+              "path": "train/bin_drop-60000/right_class.png",
+              "file_sha256": "b582c28839ea006685ee915155a8b8ec7ea81f6ac99974d713a976cf6666add7"
+            }
+          }
+        },
+        "warm": {
+          "wrist": {
+            "rgb": {
+              "path": "train/bin_drop-60000/warm/wrist_rgb.png",
+              "file_sha256": "9eb81fe24691809c05243f1999b9344c463546ab0d8a68a534b676a00ba1646e"
+            },
+            "class": {
+              "path": "train/bin_drop-60000/warm/wrist_class.png",
+              "file_sha256": "0d54d200465f1117f0ad607cc722f0bf767aae3c30f7f0803e93b4fe23a70d50"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/bin_drop-60000/warm/left_rgb.png",
+              "file_sha256": "bf0bf2259770d3e724a0205462f9725a83717c83c5fc486df8936bf260077f07"
+            },
+            "class": {
+              "path": "train/bin_drop-60000/warm/left_class.png",
+              "file_sha256": "ff85158f5d8d3db881950308ebf2c294a4d34662abfdd92b7752a47e07392dc5"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/bin_drop-60000/warm/right_rgb.png",
+              "file_sha256": "28cfb3c32d70caa136dea935e282ab6b119ad32677aceff703fb8ab7bc8664b5"
+            },
+            "class": {
+              "path": "train/bin_drop-60000/warm/right_class.png",
+              "file_sha256": "ddfebb7f514e04a5e992e6d4e9fd02f3825332c22e62b303f5d9e744f57d3a73"
+            }
+          }
+        },
+        "cool": {
+          "wrist": {
+            "rgb": {
+              "path": "train/bin_drop-60000/cool/wrist_rgb.png",
+              "file_sha256": "5aea35319b6ce3dbecbc0e2f1fe5a3e8e40c4709d04b65927dd384cb4b1e004b"
+            },
+            "class": {
+              "path": "train/bin_drop-60000/cool/wrist_class.png",
+              "file_sha256": "0d54d200465f1117f0ad607cc722f0bf767aae3c30f7f0803e93b4fe23a70d50"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/bin_drop-60000/cool/left_rgb.png",
+              "file_sha256": "881c5aa63995b1e993b2fba403aa62ee12ca74c661332ac8b81f50b180925a10"
+            },
+            "class": {
+              "path": "train/bin_drop-60000/cool/left_class.png",
+              "file_sha256": "ff85158f5d8d3db881950308ebf2c294a4d34662abfdd92b7752a47e07392dc5"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/bin_drop-60000/cool/right_rgb.png",
+              "file_sha256": "4e9bd6b0cabb8de0d2acd396577dcd934d1ebe70ad48d352a7b4b0d46a678bba"
+            },
+            "class": {
+              "path": "train/bin_drop-60000/cool/right_class.png",
+              "file_sha256": "ddfebb7f514e04a5e992e6d4e9fd02f3825332c22e62b303f5d9e744f57d3a73"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "bin_drop-60001",
+      "seed": 60001,
+      "family": "bin_drop",
+      "shape": "brick",
+      "source": "team",
+      "catalog_split": "development",
+      "fold": "train",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "train/bin_drop-60001/wrist_rgb.png",
+              "file_sha256": "033576c2d230fc39260379cc129c797bcaa9ea276a32b80ee774c0dd02c8859f"
+            },
+            "class": {
+              "path": "train/bin_drop-60001/wrist_class.png",
+              "file_sha256": "0948e0fb4d779a560058afcb8730400e09e6c995bf375590b8774098edf0a175"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/bin_drop-60001/left_rgb.png",
+              "file_sha256": "b4956e6d3bea83ea6500976729555ef3499608345edb9f7e4988f782f050cbc1"
+            },
+            "class": {
+              "path": "train/bin_drop-60001/left_class.png",
+              "file_sha256": "9241a9e9dc58d85e7882ef436a69868d0ae01619aa10d1fff4f9a5b04696cab8"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/bin_drop-60001/right_rgb.png",
+              "file_sha256": "e21787d48494cd0f55fb49c4c79fb4ae4ec8c1442705493d1d250e01c7d8cf26"
+            },
+            "class": {
+              "path": "train/bin_drop-60001/right_class.png",
+              "file_sha256": "ff1850c1fe53a0362e5cdc252d4b1453cc678181fc2b873d9818ba31aea65361"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "bin_drop-60002",
+      "seed": 60002,
+      "family": "bin_drop",
+      "shape": "puck",
+      "source": "team",
+      "catalog_split": "development",
+      "fold": "train",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "train/bin_drop-60002/wrist_rgb.png",
+              "file_sha256": "e2066d07bdd3b063cb29226ff78df94e30d5df4991feced20448346ee81860ff"
+            },
+            "class": {
+              "path": "train/bin_drop-60002/wrist_class.png",
+              "file_sha256": "1bd35c1ccf12a6146dc0091a04a77660bdee729d2458e6a6b327a59c30823dad"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/bin_drop-60002/left_rgb.png",
+              "file_sha256": "340ab761d63b3afc5bb32f844ef30d519d99eee32b0f067da697784a91aed009"
+            },
+            "class": {
+              "path": "train/bin_drop-60002/left_class.png",
+              "file_sha256": "a1be760ef30dc90c1b20a72fd639a4062eb0a5bd91f7ce5c3b03ec82bd88b7f2"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/bin_drop-60002/right_rgb.png",
+              "file_sha256": "10fa7f3fe96a90505c90549ec6dd59e7656ab37010dacf01ebc4155955675fb9"
+            },
+            "class": {
+              "path": "train/bin_drop-60002/right_class.png",
+              "file_sha256": "9c246c2cc9a9b52d1e16f01e3fa6ee94e1b75f2c81da4af775e4b153eabb2aa9"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "platform_place-60100",
+      "seed": 60100,
+      "family": "platform_place",
+      "shape": "block",
+      "source": "team",
+      "catalog_split": "development",
+      "fold": "train",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "train/platform_place-60100/wrist_rgb.png",
+              "file_sha256": "758df85010a0fe73801e00e8466280267d49a12b01d4ac10a4ad6f64696ba353"
+            },
+            "class": {
+              "path": "train/platform_place-60100/wrist_class.png",
+              "file_sha256": "ad599ca7e246bcc267a9deafa712d5a9074305e39e9dfae72ee7d75ece71adc1"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/platform_place-60100/left_rgb.png",
+              "file_sha256": "fb3941e26ea162d48d9d2df47b01f0042ce6588951ebb408f8952377f1f73b02"
+            },
+            "class": {
+              "path": "train/platform_place-60100/left_class.png",
+              "file_sha256": "3844bd3bbe5bc52a771d73dd01f2a58818b21ac5241019ef1b74ea413d1e7d01"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/platform_place-60100/right_rgb.png",
+              "file_sha256": "1f91578530ab7d0cad4489b2717f6b6ea0b4aed5088427fd949b149f0e7e15eb"
+            },
+            "class": {
+              "path": "train/platform_place-60100/right_class.png",
+              "file_sha256": "46ed4ed339e2c2986660a74bf8daf9439d41b4c37aa32fa6a355117281b2a2f8"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "platform_place-60101",
+      "seed": 60101,
+      "family": "platform_place",
+      "shape": "brick",
+      "source": "team",
+      "catalog_split": "development",
+      "fold": "train",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "train/platform_place-60101/wrist_rgb.png",
+              "file_sha256": "9375b5874a45f0c09ea0971908a5d295cfd2e21325676bfd2d6193592dbc3cf0"
+            },
+            "class": {
+              "path": "train/platform_place-60101/wrist_class.png",
+              "file_sha256": "c0316fe2f800551ea8ce6b99303f1bda771a92702c26e48267ad3a71a2cda141"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/platform_place-60101/left_rgb.png",
+              "file_sha256": "699c2b80a78479c01ee0ba06d7c8515c9fd8954f829d9c15a7dc712e26595fa9"
+            },
+            "class": {
+              "path": "train/platform_place-60101/left_class.png",
+              "file_sha256": "151ad9524a22f65bf5c615f9305c150e4277e41820796ad11e13d3cc27e39453"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/platform_place-60101/right_rgb.png",
+              "file_sha256": "e6622ad2982109e47d5147cbb332997bafc3b294c5fc1c7a7ec6367f7a8005a4"
+            },
+            "class": {
+              "path": "train/platform_place-60101/right_class.png",
+              "file_sha256": "c5912f49dca93c4140cbed5fa2696f0268864e8605336af679e0af91f5f1b596"
+            }
+          }
+        },
+        "warm": {
+          "wrist": {
+            "rgb": {
+              "path": "train/platform_place-60101/warm/wrist_rgb.png",
+              "file_sha256": "0f5b4fb140d7a27724dda18f8eb06e2166dd5621affb313837966b562a69c557"
+            },
+            "class": {
+              "path": "train/platform_place-60101/warm/wrist_class.png",
+              "file_sha256": "bebf089e6cf72426ef81cecb5bd1bde0cf2371d56a096309f00ce7b6bb31e740"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/platform_place-60101/warm/left_rgb.png",
+              "file_sha256": "9be79151bbe176667cf26a509916e513779fcddd373574e577afa9bf96720db9"
+            },
+            "class": {
+              "path": "train/platform_place-60101/warm/left_class.png",
+              "file_sha256": "a546aa2959bdb0a3c0eed2d94a7f7616b65c1e7735edd8fcf52b34646c39c9b7"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/platform_place-60101/warm/right_rgb.png",
+              "file_sha256": "ec4f6f03ca4701b43077827be1daa15ee2b0c68cd0fde685bb606f30f479571d"
+            },
+            "class": {
+              "path": "train/platform_place-60101/warm/right_class.png",
+              "file_sha256": "da7df904d2deb1394792d252cfc1135dc6a881a064d81acf090dc9498b8287e3"
+            }
+          }
+        },
+        "cool": {
+          "wrist": {
+            "rgb": {
+              "path": "train/platform_place-60101/cool/wrist_rgb.png",
+              "file_sha256": "64ff720af45ffa848389e26ff831b8565c56886ae2a7af7b0148179e6d69b5a2"
+            },
+            "class": {
+              "path": "train/platform_place-60101/cool/wrist_class.png",
+              "file_sha256": "bebf089e6cf72426ef81cecb5bd1bde0cf2371d56a096309f00ce7b6bb31e740"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/platform_place-60101/cool/left_rgb.png",
+              "file_sha256": "01668192b48744b8c4c5cb7d93cd3aff4f57413256a3663f52f294aba3427c73"
+            },
+            "class": {
+              "path": "train/platform_place-60101/cool/left_class.png",
+              "file_sha256": "a546aa2959bdb0a3c0eed2d94a7f7616b65c1e7735edd8fcf52b34646c39c9b7"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/platform_place-60101/cool/right_rgb.png",
+              "file_sha256": "8aa9aeb51aa921eff6999ae4540c634773c7ba825f67e3a6acc34f156a3e38d3"
+            },
+            "class": {
+              "path": "train/platform_place-60101/cool/right_class.png",
+              "file_sha256": "da7df904d2deb1394792d252cfc1135dc6a881a064d81acf090dc9498b8287e3"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "platform_place-60102",
+      "seed": 60102,
+      "family": "platform_place",
+      "shape": "puck",
+      "source": "team",
+      "catalog_split": "development",
+      "fold": "train",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "train/platform_place-60102/wrist_rgb.png",
+              "file_sha256": "3bfb46b0cd0b49909ecab6e8b1d0334ad0a5112a2b296ff5ecb738a6d0c03629"
+            },
+            "class": {
+              "path": "train/platform_place-60102/wrist_class.png",
+              "file_sha256": "d2f6eef32c3d6a98cbe37921f8cf493b783ea7e1401f1333d866b2432bcfc3a1"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/platform_place-60102/left_rgb.png",
+              "file_sha256": "c0d2152d062dc784bb66df0c108ca08adc3114de5fb2934226e41ff428fad4a1"
+            },
+            "class": {
+              "path": "train/platform_place-60102/left_class.png",
+              "file_sha256": "49ff92c5bd150b29f0008e7e2fe2e43f42b4d1d8f06103af00970dc215b640e1"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/platform_place-60102/right_rgb.png",
+              "file_sha256": "822ba44e72d3cc38799e52be41698737ef1506190b33f7e78ba27930cf657f99"
+            },
+            "class": {
+              "path": "train/platform_place-60102/right_class.png",
+              "file_sha256": "14a48ee74578f6694cb3517f669fcbdbd46f2d125499f0029d9f5f1d10983b3b"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "wrong_bin_recovery-60200",
+      "seed": 60200,
+      "family": "wrong_bin_recovery",
+      "shape": "block",
+      "source": "team",
+      "catalog_split": "development",
+      "fold": "train",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "train/wrong_bin_recovery-60200/wrist_rgb.png",
+              "file_sha256": "7d89c953cbdb2fd5d82272071951b3ae44ab35a88728129cc0bcd966064f8f75"
+            },
+            "class": {
+              "path": "train/wrong_bin_recovery-60200/wrist_class.png",
+              "file_sha256": "007bc14f82e74b86c22d9bbb3a595ebca14967c7c84d3addddd339c373915ab6"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/wrong_bin_recovery-60200/left_rgb.png",
+              "file_sha256": "e2cd42ca3501c31637075f6e9fa51cba29f9450bc17d5403058f255f6a2ef60d"
+            },
+            "class": {
+              "path": "train/wrong_bin_recovery-60200/left_class.png",
+              "file_sha256": "af133d71ed5a05e41ee993a96e681b0dd691df97e30e4c20c0fc4f8841b68a1c"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/wrong_bin_recovery-60200/right_rgb.png",
+              "file_sha256": "45faed17ac65ed7967125ca8f60cc757a4d83ef44b81d48892850031548dcd10"
+            },
+            "class": {
+              "path": "train/wrong_bin_recovery-60200/right_class.png",
+              "file_sha256": "8ec82e7c89453834b27738f25a9d723a9f13b1c3638b9ab8fa3e1e40f110819b"
+            }
+          }
+        },
+        "warm": {
+          "wrist": {
+            "rgb": {
+              "path": "train/wrong_bin_recovery-60200/warm/wrist_rgb.png",
+              "file_sha256": "e20a41f1b59be45763c3453bc184a37a3699f883093e5def9f8166e1ca25d21c"
+            },
+            "class": {
+              "path": "train/wrong_bin_recovery-60200/warm/wrist_class.png",
+              "file_sha256": "cf7bf2e8e9f9d1e547d41d90ffcf5989e104f12f33c77c196d121cb9d176a3de"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/wrong_bin_recovery-60200/warm/left_rgb.png",
+              "file_sha256": "4d3e2dd349a8ad15fea7f07d4c620fe1286fcd0578f645178a229191730c1eac"
+            },
+            "class": {
+              "path": "train/wrong_bin_recovery-60200/warm/left_class.png",
+              "file_sha256": "5e691c14a80ce60e2c91a0a6e5813d85bc6eed80bf9afe97283c54971e2e44e2"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/wrong_bin_recovery-60200/warm/right_rgb.png",
+              "file_sha256": "a08f6ed6bdfc10ad9959bc243b36721f12557c0d7c94642d1b060be28344776d"
+            },
+            "class": {
+              "path": "train/wrong_bin_recovery-60200/warm/right_class.png",
+              "file_sha256": "a2ea42f8eaa45c895fed8638f8fa2a578c40596afd5f463145ef62acc7ee52cd"
+            }
+          }
+        },
+        "cool": {
+          "wrist": {
+            "rgb": {
+              "path": "train/wrong_bin_recovery-60200/cool/wrist_rgb.png",
+              "file_sha256": "93c67c57fa881f17b2b5b927d8b38bbc355328da14d866eee5488d6c780db658"
+            },
+            "class": {
+              "path": "train/wrong_bin_recovery-60200/cool/wrist_class.png",
+              "file_sha256": "cf7bf2e8e9f9d1e547d41d90ffcf5989e104f12f33c77c196d121cb9d176a3de"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/wrong_bin_recovery-60200/cool/left_rgb.png",
+              "file_sha256": "fc8af366cc48746d28d99b52eb9eb19ed8eb8d1755b98021ea339366c10ac5d3"
+            },
+            "class": {
+              "path": "train/wrong_bin_recovery-60200/cool/left_class.png",
+              "file_sha256": "5e691c14a80ce60e2c91a0a6e5813d85bc6eed80bf9afe97283c54971e2e44e2"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/wrong_bin_recovery-60200/cool/right_rgb.png",
+              "file_sha256": "44bc04946bc17c69b25165eebf8ec9bfef95ff0f148ba6a25a3d15f01a31cb95"
+            },
+            "class": {
+              "path": "train/wrong_bin_recovery-60200/cool/right_class.png",
+              "file_sha256": "a2ea42f8eaa45c895fed8638f8fa2a578c40596afd5f463145ef62acc7ee52cd"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "wrong_bin_recovery-60201",
+      "seed": 60201,
+      "family": "wrong_bin_recovery",
+      "shape": "puck",
+      "source": "team",
+      "catalog_split": "development",
+      "fold": "train",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "train/wrong_bin_recovery-60201/wrist_rgb.png",
+              "file_sha256": "cac41c0b61b1d405a5fe268750f062f933cdae00696836eb57e077288ac07dfb"
+            },
+            "class": {
+              "path": "train/wrong_bin_recovery-60201/wrist_class.png",
+              "file_sha256": "8b99541ae6ae564ee2f379609e0a508330bc18df52f3383c766b5d9642a4304e"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/wrong_bin_recovery-60201/left_rgb.png",
+              "file_sha256": "8e3d32b31cd9f335e666fc19e8c6f63d777b70c17b204107822828091a1fa638"
+            },
+            "class": {
+              "path": "train/wrong_bin_recovery-60201/left_class.png",
+              "file_sha256": "3af6bdbe4ec6a446f9981dc9666c045125d10d91763f19231fefe88e5fed6c91"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/wrong_bin_recovery-60201/right_rgb.png",
+              "file_sha256": "25f779aff1727e9da05801f11460997404d9d3b7ee38dfc310b70eb2ab4fc911"
+            },
+            "class": {
+              "path": "train/wrong_bin_recovery-60201/right_class.png",
+              "file_sha256": "dea7544982538e8d46e9a4a37909db320ceec22f5326b8448b626b6182dcfdb9"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "wrong_bin_recovery-60202",
+      "seed": 60202,
+      "family": "wrong_bin_recovery",
+      "shape": "block",
+      "source": "team",
+      "catalog_split": "development",
+      "fold": "train",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "train/wrong_bin_recovery-60202/wrist_rgb.png",
+              "file_sha256": "5c807be8693bce0a98dd49374889260b594e5afd34ce344f6e4f5785ac028f00"
+            },
+            "class": {
+              "path": "train/wrong_bin_recovery-60202/wrist_class.png",
+              "file_sha256": "9b43012655a0cb7144c4b2e7f26977c0060fc2efccb1358fbb938e5232b03126"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/wrong_bin_recovery-60202/left_rgb.png",
+              "file_sha256": "b0c9be0f0b78812c18ef9e04451b911c80594027cb001bb206551cbdc89ea54a"
+            },
+            "class": {
+              "path": "train/wrong_bin_recovery-60202/left_class.png",
+              "file_sha256": "b0ef79a3ec7c28aaf8440c110dd6492a6bfc1043b59d92e8a6a73f7a209f4ed1"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/wrong_bin_recovery-60202/right_rgb.png",
+              "file_sha256": "6a76cf80a024e221c84f7270a5ef0ad575f1ae11f05926e7f46905886dc22b9b"
+            },
+            "class": {
+              "path": "train/wrong_bin_recovery-60202/right_class.png",
+              "file_sha256": "c16e91534aa278f0a3834f892e118e4b1dfb9472659fd6468f14d793cfc256c5"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "color_sort-60300",
+      "seed": 60300,
+      "family": "color_sort",
+      "shape": "block",
+      "source": "team",
+      "catalog_split": "development",
+      "fold": "train",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "train/color_sort-60300/wrist_rgb.png",
+              "file_sha256": "a7f3822ba6b4db58c7d8d7e7b646bf70c244e33a8e98872e5e1494e71d5eabbe"
+            },
+            "class": {
+              "path": "train/color_sort-60300/wrist_class.png",
+              "file_sha256": "3bdec0948e8a8b4a8c841827e8d58352c680cb13e7b1e16b37bb352e97e4a353"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/color_sort-60300/left_rgb.png",
+              "file_sha256": "4881a9788161a382d92b7365a19e421d20013a6fbf2f0aa72f5b6b1e2d59810d"
+            },
+            "class": {
+              "path": "train/color_sort-60300/left_class.png",
+              "file_sha256": "a6f18815dc07144ca7c61eec779cf59edb78df52757236598c5d182479ffa4fb"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/color_sort-60300/right_rgb.png",
+              "file_sha256": "8ecea7a1c9537185b69813b367760c70921f1d38b4abb47cb426c9f97af6ba69"
+            },
+            "class": {
+              "path": "train/color_sort-60300/right_class.png",
+              "file_sha256": "593f278337ff498e3e0f5f0cac985932aa11f8ca1e6a3ac6b75dfde5b7cc7384"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "color_sort-60301",
+      "seed": 60301,
+      "family": "color_sort",
+      "shape": "puck",
+      "source": "team",
+      "catalog_split": "development",
+      "fold": "train",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "train/color_sort-60301/wrist_rgb.png",
+              "file_sha256": "2311611edf19b1544e195a0ac7f885fc6c6e83f8c96cd3c672249e00a5cfd563"
+            },
+            "class": {
+              "path": "train/color_sort-60301/wrist_class.png",
+              "file_sha256": "dc5f74afcdf41efaba93978189c266a1d27b28817d6fc6822295b99861831ea9"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/color_sort-60301/left_rgb.png",
+              "file_sha256": "50d5a22436e11c42f7bd612c9552bf10b8db34e6b1ff63340e166f284285d9fd"
+            },
+            "class": {
+              "path": "train/color_sort-60301/left_class.png",
+              "file_sha256": "ef6c767059cce586eca79f5fb764e0eb45bcc4a3b643b2bab23741cbff9fbed2"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/color_sort-60301/right_rgb.png",
+              "file_sha256": "b7264a63f05abfb632bb3f612dbd846b1a19b1bd8157e0bf00529b1fcbaaa92c"
+            },
+            "class": {
+              "path": "train/color_sort-60301/right_class.png",
+              "file_sha256": "10d698b529f0bd2815d5fda1b9bf6090769d1c9789dead13b436c4ab18055754"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "color_sort-60302",
+      "seed": 60302,
+      "family": "color_sort",
+      "shape": "block",
+      "source": "team",
+      "catalog_split": "development",
+      "fold": "train",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "train/color_sort-60302/wrist_rgb.png",
+              "file_sha256": "3fc5344a1389be12da7866bf915338d0b7cb98bf8a66727ee8439da878ee42b2"
+            },
+            "class": {
+              "path": "train/color_sort-60302/wrist_class.png",
+              "file_sha256": "7b2bf08d571f7f905fdbe40c4408803fcdfe8583166c69b9cc1569fc5e360fb4"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/color_sort-60302/left_rgb.png",
+              "file_sha256": "e961cd3e57a6cac928ac230e715f91b539c1cd47750212b50c1266b71fbc645d"
+            },
+            "class": {
+              "path": "train/color_sort-60302/left_class.png",
+              "file_sha256": "e90d9dcc131b59759603d96b50ebd31830d62f7e899478699f28332a493f0c42"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/color_sort-60302/right_rgb.png",
+              "file_sha256": "0cd3014a09b97ffa2ca3b2ad1983921bfefcbf68a7ef14a1a01f3d8a7656afb0"
+            },
+            "class": {
+              "path": "train/color_sort-60302/right_class.png",
+              "file_sha256": "40fc9dbdc51f3d851537f0d2537afeff5e80f426cf0522104911a86ac2d3d0b5"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "ordered_pair-60400",
+      "seed": 60400,
+      "family": "ordered_pair",
+      "shape": "block",
+      "source": "team",
+      "catalog_split": "development",
+      "fold": "train",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "train/ordered_pair-60400/wrist_rgb.png",
+              "file_sha256": "6a981aea6a9a4d94606dc7aa1ac992bb11e1a9d796f66695cb877fe4f7480f38"
+            },
+            "class": {
+              "path": "train/ordered_pair-60400/wrist_class.png",
+              "file_sha256": "f622828f634d562830c97f7d275d5dbe0a20a319e12efb0b1f8b43763efc397c"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/ordered_pair-60400/left_rgb.png",
+              "file_sha256": "aba085f1c4602b5fe5ce4d0d31f15010fab5d20c1b752a9e9663049c895f1e99"
+            },
+            "class": {
+              "path": "train/ordered_pair-60400/left_class.png",
+              "file_sha256": "b15d0404ecd36d642ad7b1db5f66d8f2d80f7cbcb8375fe83151b89b852a3f5c"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/ordered_pair-60400/right_rgb.png",
+              "file_sha256": "444a85f68eb3f4baf4e6752f0e3c8d91a4dd99a3bb4a5e80f431b87d1c5435f0"
+            },
+            "class": {
+              "path": "train/ordered_pair-60400/right_class.png",
+              "file_sha256": "f5ef722c5ee9d4ce6d832d52d1d4bc79e23c24c29f50344e09ce01006247e8a4"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "ordered_pair-60401",
+      "seed": 60401,
+      "family": "ordered_pair",
+      "shape": "brick",
+      "source": "team",
+      "catalog_split": "development",
+      "fold": "train",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "train/ordered_pair-60401/wrist_rgb.png",
+              "file_sha256": "1b72eeae2c892228af39e64f6ae7c4ffa60acc4a076b5352328d52a5dcc7cd25"
+            },
+            "class": {
+              "path": "train/ordered_pair-60401/wrist_class.png",
+              "file_sha256": "a079ded2516c9b0b7de3121223a148579e67692d8556812fd5aa2449f1dc0a05"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/ordered_pair-60401/left_rgb.png",
+              "file_sha256": "5508cf9aecfdcd786a5df5c3c1a2e03ce31960c7e78b6d2976aa2faaad540e65"
+            },
+            "class": {
+              "path": "train/ordered_pair-60401/left_class.png",
+              "file_sha256": "bb418233f154bceb2c690ac77c0c17e382d3e5f4b4f832e73f02f60efa20d6e4"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/ordered_pair-60401/right_rgb.png",
+              "file_sha256": "be06f0348900d3d133702fcd66364cd8644e7591b1eec01c8391880b341e1da9"
+            },
+            "class": {
+              "path": "train/ordered_pair-60401/right_class.png",
+              "file_sha256": "9c2b18933d426f9eb820323779f1ef588419ee730832e63b96726aae54c30b91"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "ordered_pair-60402",
+      "seed": 60402,
+      "family": "ordered_pair",
+      "shape": "block",
+      "source": "team",
+      "catalog_split": "development",
+      "fold": "train",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "train/ordered_pair-60402/wrist_rgb.png",
+              "file_sha256": "cd8ec5ddab555c09f1dd1482c3656bbfaf7eae09fd8108abecd3ed3f1d77fd7c"
+            },
+            "class": {
+              "path": "train/ordered_pair-60402/wrist_class.png",
+              "file_sha256": "0b42671ffefeb7180eff37ec3326416007eada22e73f8fd14ec8b437ae9aa113"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/ordered_pair-60402/left_rgb.png",
+              "file_sha256": "4ddc9cd76a7d9cbc970790f6f574d7ea074d2356a5937289e0159f02498723f2"
+            },
+            "class": {
+              "path": "train/ordered_pair-60402/left_class.png",
+              "file_sha256": "65728a6c922eb441a09155e7d254e4f2ddf2756fc93e3f903d4769788e13aaf0"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/ordered_pair-60402/right_rgb.png",
+              "file_sha256": "a274c586e7ddfb8d1ecdb3344cca4a17d98e8102d8f06802bc24b1dec063c9fd"
+            },
+            "class": {
+              "path": "train/ordered_pair-60402/right_class.png",
+              "file_sha256": "509bfa1d6802dd18ffc5c048ed0854563121e9d8483e3e84c851d7556f3d9945"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "size_selection-60500",
+      "seed": 60500,
+      "family": "size_selection",
+      "shape": "block",
+      "source": "team",
+      "catalog_split": "development",
+      "fold": "train",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "train/size_selection-60500/wrist_rgb.png",
+              "file_sha256": "125058d86a70ac9aead2c7b22b74e54a2c3779fecd8673feec3286020b703ae9"
+            },
+            "class": {
+              "path": "train/size_selection-60500/wrist_class.png",
+              "file_sha256": "52a6fe37d6435de778f1bc4b7d55519a6aaefe240ecc2e4c4a51eadec80abc5e"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/size_selection-60500/left_rgb.png",
+              "file_sha256": "05120496f11edd1eef7e37ebbd366c4e8a294328ff55e342ae45b26b4646a244"
+            },
+            "class": {
+              "path": "train/size_selection-60500/left_class.png",
+              "file_sha256": "a1fca2a346745374f3ab37f1a0797b928bf46aabe72b7dcfd86dfaa9950f951b"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/size_selection-60500/right_rgb.png",
+              "file_sha256": "22d76c215edfe1278205435128e112866bb40af4050082bf0d33e05d19eac173"
+            },
+            "class": {
+              "path": "train/size_selection-60500/right_class.png",
+              "file_sha256": "1d38954bb4075a56d94f66373750e52419c52938142c23b897719abf00e3e843"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "size_selection-60501",
+      "seed": 60501,
+      "family": "size_selection",
+      "shape": "puck",
+      "source": "team",
+      "catalog_split": "development",
+      "fold": "train",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "train/size_selection-60501/wrist_rgb.png",
+              "file_sha256": "6e975cda8ea2cf6894a248f9f40de1b1cab792c34eefe1da5709f3ccf8f3fa7d"
+            },
+            "class": {
+              "path": "train/size_selection-60501/wrist_class.png",
+              "file_sha256": "7debe99512394534cccccb565c150fe568c7afa8e22b8ade77c746f3aaae5814"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/size_selection-60501/left_rgb.png",
+              "file_sha256": "5e081a78d3d0c48c24727a78ec366c7dd0689d29e6faf301cf11c6cf0f6c183f"
+            },
+            "class": {
+              "path": "train/size_selection-60501/left_class.png",
+              "file_sha256": "af5656414858909a2a38da57b2ca1910b651c8cdf5ac140b98049a5485fa93f2"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/size_selection-60501/right_rgb.png",
+              "file_sha256": "cb2f3762815b2af722fb531b4a4a2afe7cc5f75b5b609f44411909dfc34652c4"
+            },
+            "class": {
+              "path": "train/size_selection-60501/right_class.png",
+              "file_sha256": "cc5078f4e2226b52f5dae00fb4934bc0e585a78e560284b610b4390b86c21f37"
+            }
+          }
+        },
+        "warm": {
+          "wrist": {
+            "rgb": {
+              "path": "train/size_selection-60501/warm/wrist_rgb.png",
+              "file_sha256": "5fb1784d649190eaed3923064830efe974b5fb1fb4edf35e0ede2acc60344dbe"
+            },
+            "class": {
+              "path": "train/size_selection-60501/warm/wrist_class.png",
+              "file_sha256": "66ef5c830f6593cc4b186a21616f12cc31b7273bce57db6f8cb8b0f6b2e676ca"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/size_selection-60501/warm/left_rgb.png",
+              "file_sha256": "b9c591a67947bb6cdbde18251a2a111cbdea0d05235905e6ecb5196d1458c9f6"
+            },
+            "class": {
+              "path": "train/size_selection-60501/warm/left_class.png",
+              "file_sha256": "f6eb94b819b7377c6e73cacea881a6cc1576cf53cac69168b36a9d83caf57cee"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/size_selection-60501/warm/right_rgb.png",
+              "file_sha256": "464a0d3e287f58f399f7a6ea45ce33a369afd7c3e40de74339a10208dd26bf0d"
+            },
+            "class": {
+              "path": "train/size_selection-60501/warm/right_class.png",
+              "file_sha256": "eeadd0d03679d47720333eb5aeea1120be5d2fa30b5da611efc2ec298b37f5e4"
+            }
+          }
+        },
+        "cool": {
+          "wrist": {
+            "rgb": {
+              "path": "train/size_selection-60501/cool/wrist_rgb.png",
+              "file_sha256": "045c46cc41efbd62d026419e08f214dd40667ff8fe3d5f2684fa9e91aec1b291"
+            },
+            "class": {
+              "path": "train/size_selection-60501/cool/wrist_class.png",
+              "file_sha256": "66ef5c830f6593cc4b186a21616f12cc31b7273bce57db6f8cb8b0f6b2e676ca"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/size_selection-60501/cool/left_rgb.png",
+              "file_sha256": "b9138eba5698696f5c1cf433f52e14b52df8b885e52a4a22114828eb772e8cc7"
+            },
+            "class": {
+              "path": "train/size_selection-60501/cool/left_class.png",
+              "file_sha256": "f6eb94b819b7377c6e73cacea881a6cc1576cf53cac69168b36a9d83caf57cee"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/size_selection-60501/cool/right_rgb.png",
+              "file_sha256": "4cc0b88ff7c71820982388ee44bc077aac65b377f6113ff7191c539da0cd0c18"
+            },
+            "class": {
+              "path": "train/size_selection-60501/cool/right_class.png",
+              "file_sha256": "eeadd0d03679d47720333eb5aeea1120be5d2fa30b5da611efc2ec298b37f5e4"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "size_selection-60502",
+      "seed": 60502,
+      "family": "size_selection",
+      "shape": "block",
+      "source": "team",
+      "catalog_split": "development",
+      "fold": "train",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "train/size_selection-60502/wrist_rgb.png",
+              "file_sha256": "fe12066b7293c8bbb448c06a0d9819a1b19b017f12a716fb78c8ce1d4e773961"
+            },
+            "class": {
+              "path": "train/size_selection-60502/wrist_class.png",
+              "file_sha256": "f1aa6944c20d11d3a6114e7e95b06775639591adffc9d72ba48c4d4f3840c7ed"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/size_selection-60502/left_rgb.png",
+              "file_sha256": "c88e9e8f70d14b47c055026d96203dc5b55e96d823d5238d3860109abc673551"
+            },
+            "class": {
+              "path": "train/size_selection-60502/left_class.png",
+              "file_sha256": "3eea884d37e12f74e6f39b20dfa712160cf4d8900489a5f0ad545c05921cd898"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/size_selection-60502/right_rgb.png",
+              "file_sha256": "21a45fa3b408dcb82c0663c2975b95735227f5897a5276dc119729febef20d76"
+            },
+            "class": {
+              "path": "train/size_selection-60502/right_class.png",
+              "file_sha256": "450da3a6eb9854f9ad21a151e678d906ffddb6803b6b1329bcda3d0b6886b5d7"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "rod_alignment-60600",
+      "seed": 60600,
+      "family": "rod_alignment",
+      "shape": "rod",
+      "source": "team",
+      "catalog_split": "development",
+      "fold": "train",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "train/rod_alignment-60600/wrist_rgb.png",
+              "file_sha256": "9a4c301c4c53d77ab612c7d2cb5102c38f971cea5667eb4064b3a4cde7eb51e2"
+            },
+            "class": {
+              "path": "train/rod_alignment-60600/wrist_class.png",
+              "file_sha256": "11dc4f6ed2c6e7e0e770c9bb6d03dfb0de8eeed4b32ef2783cda15f6c5e76406"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/rod_alignment-60600/left_rgb.png",
+              "file_sha256": "9c762ac46fc73cfcd519e202d4cfbce6bcfb3344b6ef55c28b8e5c883a7d78a5"
+            },
+            "class": {
+              "path": "train/rod_alignment-60600/left_class.png",
+              "file_sha256": "dc7c22b9667887cbc8a4dc933ea6fb2e0badb008ff251a61958e6675d2d01a49"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/rod_alignment-60600/right_rgb.png",
+              "file_sha256": "374334aa9a9b7c87fc163d5c8b541e8606ae7e981303ae1bb6dddcb3722828a3"
+            },
+            "class": {
+              "path": "train/rod_alignment-60600/right_class.png",
+              "file_sha256": "36b363b2ebe6d878373e683e5f74c7acb3704de54155af28148d372eb09e7435"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "rod_alignment-60601",
+      "seed": 60601,
+      "family": "rod_alignment",
+      "shape": "rod",
+      "source": "team",
+      "catalog_split": "development",
+      "fold": "train",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "train/rod_alignment-60601/wrist_rgb.png",
+              "file_sha256": "2597b8811495643dd416c8cda6d37c412a22fe90a1b4491f15361bebc53fcc58"
+            },
+            "class": {
+              "path": "train/rod_alignment-60601/wrist_class.png",
+              "file_sha256": "5c3cf7fadf7aedfbf557de9d0c22f9137ab85bbce64cd6b65443f15b959385f8"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/rod_alignment-60601/left_rgb.png",
+              "file_sha256": "24fc4d7b785217e5bbc7044ab8f897eae424c2f98fab462f52db0e14630659de"
+            },
+            "class": {
+              "path": "train/rod_alignment-60601/left_class.png",
+              "file_sha256": "705e0ce75075d49224a7117e80ef73e42514ef9c347a2d0fc45c44f6e2851476"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/rod_alignment-60601/right_rgb.png",
+              "file_sha256": "53b769cca9df3df9e6fc9f5979482d1e9680c2d78868029d8db58e64f0e12294"
+            },
+            "class": {
+              "path": "train/rod_alignment-60601/right_class.png",
+              "file_sha256": "d660dc5bf94b5974905ecf33d5ccc362ee9ea4bad9c9b21d4c7071a680481a5c"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "rod_alignment-60602",
+      "seed": 60602,
+      "family": "rod_alignment",
+      "shape": "rod",
+      "source": "team",
+      "catalog_split": "development",
+      "fold": "train",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "train/rod_alignment-60602/wrist_rgb.png",
+              "file_sha256": "55f90a87b3e620952ea8bb3f333fbd31709d2022dcb855c1b2415787781ca879"
+            },
+            "class": {
+              "path": "train/rod_alignment-60602/wrist_class.png",
+              "file_sha256": "c9d4262ea50e9cd727b0485037aec9794ebcf79ab194ee8752bc3ef883845764"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/rod_alignment-60602/left_rgb.png",
+              "file_sha256": "1489061ff121683970486558abff8bd69c04946f20f742460e50dc01914f6983"
+            },
+            "class": {
+              "path": "train/rod_alignment-60602/left_class.png",
+              "file_sha256": "68aba8f901b6195a837b05e884bdc8c768782eafe723617715e9f74dfb2c2f34"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/rod_alignment-60602/right_rgb.png",
+              "file_sha256": "e959d1f85233e548c5392d962c7348d5375c11c97b8731ed024297e4ef0beb71"
+            },
+            "class": {
+              "path": "train/rod_alignment-60602/right_class.png",
+              "file_sha256": "938bcada161c29cfba35e90e911802158eaa1c4700e5d126a9e5ea26595a65d1"
+            }
+          }
+        },
+        "warm": {
+          "wrist": {
+            "rgb": {
+              "path": "train/rod_alignment-60602/warm/wrist_rgb.png",
+              "file_sha256": "d6111c3a7f93078655a4a6ec30c348a3706d9158cfa605a0bcbd80a37affd8dc"
+            },
+            "class": {
+              "path": "train/rod_alignment-60602/warm/wrist_class.png",
+              "file_sha256": "7297d14cb14df2dd75a1e72f41fe167854cccb474acd2a444258f695768f4880"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/rod_alignment-60602/warm/left_rgb.png",
+              "file_sha256": "9a1489a8d390ea4e13c2cdd01d44f6a53d84cc13c5da867bd160fb21fcf4d0ca"
+            },
+            "class": {
+              "path": "train/rod_alignment-60602/warm/left_class.png",
+              "file_sha256": "21746281547b2deca8a42e265a87ccb45524ec7d16e394852fc1e611c6a81003"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/rod_alignment-60602/warm/right_rgb.png",
+              "file_sha256": "838bb3fcad3c36b7ba26c42ddb68f77836a960196ea149e3d62bf9d3b88bdc4d"
+            },
+            "class": {
+              "path": "train/rod_alignment-60602/warm/right_class.png",
+              "file_sha256": "d140e4d1fe0462aa1f1397ce429d716323669bab63b6377b219be84c25921346"
+            }
+          }
+        },
+        "cool": {
+          "wrist": {
+            "rgb": {
+              "path": "train/rod_alignment-60602/cool/wrist_rgb.png",
+              "file_sha256": "58a537da82b086af9af896505857e79606f45677d3d65523dda3bafc6d72d550"
+            },
+            "class": {
+              "path": "train/rod_alignment-60602/cool/wrist_class.png",
+              "file_sha256": "7297d14cb14df2dd75a1e72f41fe167854cccb474acd2a444258f695768f4880"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/rod_alignment-60602/cool/left_rgb.png",
+              "file_sha256": "103b3dcf9a0464d014999d37e3389980f669e72c0051a42c1f9444c1f2c76ab0"
+            },
+            "class": {
+              "path": "train/rod_alignment-60602/cool/left_class.png",
+              "file_sha256": "21746281547b2deca8a42e265a87ccb45524ec7d16e394852fc1e611c6a81003"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/rod_alignment-60602/cool/right_rgb.png",
+              "file_sha256": "a246d6159fe3a0e6fd0a69cdf1f24c39abd5d3ef3bd79950e14a169d12754cd1"
+            },
+            "class": {
+              "path": "train/rod_alignment-60602/cool/right_class.png",
+              "file_sha256": "d140e4d1fe0462aa1f1397ce429d716323669bab63b6377b219be84c25921346"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "occluded_retrieval-60700",
+      "seed": 60700,
+      "family": "occluded_retrieval",
+      "shape": "block",
+      "source": "team",
+      "catalog_split": "development",
+      "fold": "train",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "train/occluded_retrieval-60700/wrist_rgb.png",
+              "file_sha256": "aeb8c2ac53b1d448f4b5777ebe578d686e4d8eacdd3b684ebe36df351cbd04fc"
+            },
+            "class": {
+              "path": "train/occluded_retrieval-60700/wrist_class.png",
+              "file_sha256": "f246a4ad83deb9680644597d5f587cf319901a593c66b8efde57bc08ab01c849"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/occluded_retrieval-60700/left_rgb.png",
+              "file_sha256": "876336fa7bfd3ff8d46fb6fcd2ce454cd92bbde14ee4acedfebd5fc1b6ade884"
+            },
+            "class": {
+              "path": "train/occluded_retrieval-60700/left_class.png",
+              "file_sha256": "764b3456a8f5eda167290430948d733b555c84fcd26b319a158f618adfae6c28"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/occluded_retrieval-60700/right_rgb.png",
+              "file_sha256": "12d51d8904da07e252eb003c4fbe91717171b913ec02f30257199aa32547ab34"
+            },
+            "class": {
+              "path": "train/occluded_retrieval-60700/right_class.png",
+              "file_sha256": "f51ae5a1ab4f55f2afe43290ae7fe85d5246092698a35f0640b50ec6df5d7078"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "occluded_retrieval-60701",
+      "seed": 60701,
+      "family": "occluded_retrieval",
+      "shape": "brick",
+      "source": "team",
+      "catalog_split": "development",
+      "fold": "train",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "train/occluded_retrieval-60701/wrist_rgb.png",
+              "file_sha256": "2bc9bbf6fdb2a1f19fb6b83bfc6aab0b742d09a6025f7ba879855dfc8e3fcb1f"
+            },
+            "class": {
+              "path": "train/occluded_retrieval-60701/wrist_class.png",
+              "file_sha256": "ef6ed05e1f6cd872a0933757bf93c541d39857e1ac14fad8a57f0958cd57c0f3"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/occluded_retrieval-60701/left_rgb.png",
+              "file_sha256": "b730b929a382c52a55bbaf69ad635a962859e8fa4a5a67711e785f7567eba1a1"
+            },
+            "class": {
+              "path": "train/occluded_retrieval-60701/left_class.png",
+              "file_sha256": "5b962a419288e88e2a69cd1ad4a45bf29dc1dc17b4cd4f9999cdac0c2ef97cc9"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/occluded_retrieval-60701/right_rgb.png",
+              "file_sha256": "8769c69f484124ddbb5b7ead5df68873e4c6787fa05d34fcde44562a19710278"
+            },
+            "class": {
+              "path": "train/occluded_retrieval-60701/right_class.png",
+              "file_sha256": "f2bff15fce84553ce7a9ca251c9d72dc62192bd789a2a94512679c118c7fc4a8"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "occluded_retrieval-60702",
+      "seed": 60702,
+      "family": "occluded_retrieval",
+      "shape": "block",
+      "source": "team",
+      "catalog_split": "development",
+      "fold": "train",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "train/occluded_retrieval-60702/wrist_rgb.png",
+              "file_sha256": "41f6a3b1864caf112db9d2d70a0511d9f19edd018b5af4dcbe79b31a58b2aa89"
+            },
+            "class": {
+              "path": "train/occluded_retrieval-60702/wrist_class.png",
+              "file_sha256": "4eedeb2d5dd8f55a9005b83402a8845bd03bc2fdf250b16e14ffbad07e4b91e8"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/occluded_retrieval-60702/left_rgb.png",
+              "file_sha256": "1a4cad7f1266cb8bcdf6f03eb0212309c43fdb4f588008da1af9d4880da45a26"
+            },
+            "class": {
+              "path": "train/occluded_retrieval-60702/left_class.png",
+              "file_sha256": "da2b5a82f1e705fe25e9546bf9884649ebf085a1119d328a5bcedf6be1badec2"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/occluded_retrieval-60702/right_rgb.png",
+              "file_sha256": "08ff0392e53ae5544acfa057654dc8ae53a76c66909c2396f914908d47770ba3"
+            },
+            "class": {
+              "path": "train/occluded_retrieval-60702/right_class.png",
+              "file_sha256": "f2bff15fce84553ce7a9ca251c9d72dc62192bd789a2a94512679c118c7fc4a8"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "sphere_capture-60806",
+      "seed": 60806,
+      "family": "sphere_capture",
+      "shape": "sphere",
+      "source": "team",
+      "catalog_split": "validation",
+      "fold": "test",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "test/sphere_capture-60806/wrist_rgb.png",
+              "file_sha256": "70ac9f65e9a9f7551844e9407c427f6ba0404ad8431e13926a267e96b2bed931"
+            },
+            "class": {
+              "path": "test/sphere_capture-60806/wrist_class.png",
+              "file_sha256": "d9aa5994818f5f49ddfa3f9b5d58cbcb0f46400b2c43c51d3e02ad005443f5f2"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "test/sphere_capture-60806/left_rgb.png",
+              "file_sha256": "124c8eb8ebeb3df463d249b2a497bf8c4dd429d935ceaa3eadf4344d6ab32746"
+            },
+            "class": {
+              "path": "test/sphere_capture-60806/left_class.png",
+              "file_sha256": "e5b18d9ee4977b316c23aa720ca575ed320ce5a9e3f53fe216efe2ceaddee7c4"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "test/sphere_capture-60806/right_rgb.png",
+              "file_sha256": "36da9f63d1beca78ee91e3f240004e0fcb61eccf1d66867402476061f161cab2"
+            },
+            "class": {
+              "path": "test/sphere_capture-60806/right_class.png",
+              "file_sha256": "0f5e8ee8cd7a4074fe221ddb692049423c108db6e08e9da312c5e487650b6fc9"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "sphere_capture-60807",
+      "seed": 60807,
+      "family": "sphere_capture",
+      "shape": "sphere",
+      "source": "team",
+      "catalog_split": "validation",
+      "fold": "test",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "test/sphere_capture-60807/wrist_rgb.png",
+              "file_sha256": "220aa7dfdd8d6e36375a927b60f5aaef6db05547fb74e515f2cb86199f474e8e"
+            },
+            "class": {
+              "path": "test/sphere_capture-60807/wrist_class.png",
+              "file_sha256": "3c562e81e3e9f036a080ce8858231c957609c8b662fce41fded228c724b8397b"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "test/sphere_capture-60807/left_rgb.png",
+              "file_sha256": "82763864fcf19339b5d3ff4eef134b48949d5f47b6e02439a14de3a50fd37f86"
+            },
+            "class": {
+              "path": "test/sphere_capture-60807/left_class.png",
+              "file_sha256": "6537c209622297fdd0654e107f2928287cbeb70817e71880500588dfe1fd1558"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "test/sphere_capture-60807/right_rgb.png",
+              "file_sha256": "58de8db39417a4956c24f0f19f8b9d46313e40d5eee50b6e1121fa8d5f15544b"
+            },
+            "class": {
+              "path": "test/sphere_capture-60807/right_class.png",
+              "file_sha256": "224e1073af36719ac905ca1886ab8bca0d76fb39a7030b23b8f5947a4aa0abbe"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "sphere_capture-60808",
+      "seed": 60808,
+      "family": "sphere_capture",
+      "shape": "sphere",
+      "source": "team",
+      "catalog_split": "validation",
+      "fold": "test",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "test/sphere_capture-60808/wrist_rgb.png",
+              "file_sha256": "f35d5b140a31cb2f853070c2d7527763b10790611a8d973332be9575ea6e8c0c"
+            },
+            "class": {
+              "path": "test/sphere_capture-60808/wrist_class.png",
+              "file_sha256": "2fb9a955782911616122f0f63587a538443984fa2f4006516f93680d989ef475"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "test/sphere_capture-60808/left_rgb.png",
+              "file_sha256": "d27748b570c9b740558388ed6eb07e1601b3aa2a5475cdcf6d7fdd980ce6756c"
+            },
+            "class": {
+              "path": "test/sphere_capture-60808/left_class.png",
+              "file_sha256": "144a3e18619b970c53112a10dba7fa30015c5e8b33dd63d333ed7a12cd90d638"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "test/sphere_capture-60808/right_rgb.png",
+              "file_sha256": "2103047f198696e545dc0448a423f7560500c70d5b5159be5720aba53ff3a596"
+            },
+            "class": {
+              "path": "test/sphere_capture-60808/right_class.png",
+              "file_sha256": "a95a5a01ff701ef269e8836363ad0c8a3b6e88196cfa37e4fd754a5c9a380d0d"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "sphere_capture-60809",
+      "seed": 60809,
+      "family": "sphere_capture",
+      "shape": "sphere",
+      "source": "team",
+      "catalog_split": "validation",
+      "fold": "test",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "test/sphere_capture-60809/wrist_rgb.png",
+              "file_sha256": "c4f312d67602afbd3edb0ccdd37c809848c54d7a161472bf7fc8a99d38ca38db"
+            },
+            "class": {
+              "path": "test/sphere_capture-60809/wrist_class.png",
+              "file_sha256": "469c88e5014ce474f07dce406570306cc4f7273a89cd79618ded7684f7ce3d3b"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "test/sphere_capture-60809/left_rgb.png",
+              "file_sha256": "701fb52c7cac80cdabe9a09b17b82be6017507f397fcd947ce1e7c9f073dd538"
+            },
+            "class": {
+              "path": "test/sphere_capture-60809/left_class.png",
+              "file_sha256": "7aa9a5cc4dcd76a22279c6f846bd147b3c611d401f8408fc5d27e9473fc2ccc3"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "test/sphere_capture-60809/right_rgb.png",
+              "file_sha256": "e2b0270be3a4dd22fbb652e58deb80d364dfba01bd804827b3f6219976cf076e"
+            },
+            "class": {
+              "path": "test/sphere_capture-60809/right_class.png",
+              "file_sha256": "39d39eac98b978eb0edb347a55e7ed98e35c40a269a09844b186a25dc6fa424e"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "sphere_capture-60810",
+      "seed": 60810,
+      "family": "sphere_capture",
+      "shape": "sphere",
+      "source": "team",
+      "catalog_split": "validation",
+      "fold": "test",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "test/sphere_capture-60810/wrist_rgb.png",
+              "file_sha256": "5b42f81eae1777735c2e712844480a8127008a721a8a4545f655e991fe754c15"
+            },
+            "class": {
+              "path": "test/sphere_capture-60810/wrist_class.png",
+              "file_sha256": "36ea1ae12a320cfa486eb3cf02078b230a262da2b7ee85d140e24fa6f437cf35"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "test/sphere_capture-60810/left_rgb.png",
+              "file_sha256": "804353962ea790121b52a968ad763905e969592bd939c643b32a2e34f0189aeb"
+            },
+            "class": {
+              "path": "test/sphere_capture-60810/left_class.png",
+              "file_sha256": "59ee89361ca1eb2e6a20886adce78addbe6d44d693dcc7aba2a67db7d7a8ce90"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "test/sphere_capture-60810/right_rgb.png",
+              "file_sha256": "7e63740f0c3c04e9db2be83cf23e033655ddd4a63216b418ce58d59289fb0fd0"
+            },
+            "class": {
+              "path": "test/sphere_capture-60810/right_class.png",
+              "file_sha256": "9de1d4ce57ed045f8a424d0759eeb449df9f77a8160cb45f9ce409b705769db1"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "sphere_capture-60811",
+      "seed": 60811,
+      "family": "sphere_capture",
+      "shape": "sphere",
+      "source": "team",
+      "catalog_split": "validation",
+      "fold": "test",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "test/sphere_capture-60811/wrist_rgb.png",
+              "file_sha256": "f403dc1f65a48eb6c314d88a12917497594b2208ed37e228e4b6424a0ee9f9b9"
+            },
+            "class": {
+              "path": "test/sphere_capture-60811/wrist_class.png",
+              "file_sha256": "15f9eadf1507d37d41abec5376cec3d8ad561482a1c8c57500321bd800de8d32"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "test/sphere_capture-60811/left_rgb.png",
+              "file_sha256": "ef39a301d4aacc5bb74138f220c1cfc4cf7e050287485e1623c1ab762936aab1"
+            },
+            "class": {
+              "path": "test/sphere_capture-60811/left_class.png",
+              "file_sha256": "99a4da2177d428a19d834392d58aa9279508b63fcad086abe236783a0c131e83"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "test/sphere_capture-60811/right_rgb.png",
+              "file_sha256": "fc5c394b3ed12d1d220fd2853d189b6e54dc036397823f56508067a75ab09b38"
+            },
+            "class": {
+              "path": "test/sphere_capture-60811/right_class.png",
+              "file_sha256": "3d72c9ddab8535a58dc0a6eeb83ff6a6a7726c57fd7b61539966a8ea259baa03"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "sphere_capture-60812",
+      "seed": 60812,
+      "family": "sphere_capture",
+      "shape": "sphere",
+      "source": "team",
+      "catalog_split": "validation",
+      "fold": "test",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "test/sphere_capture-60812/wrist_rgb.png",
+              "file_sha256": "48f9aebb4d3c336bd960c9aa0b2b2f660cc66974300696c32158ea26ded6a15f"
+            },
+            "class": {
+              "path": "test/sphere_capture-60812/wrist_class.png",
+              "file_sha256": "476a1fc2a4c306d21bc4e19ee77c6fda6d0aaad70306d584649815835f0dd0ea"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "test/sphere_capture-60812/left_rgb.png",
+              "file_sha256": "2df6bcb327fc731709ed18e5bd9ea0a0504bf1df4457701c2a0567cf7be044b3"
+            },
+            "class": {
+              "path": "test/sphere_capture-60812/left_class.png",
+              "file_sha256": "b92553dc92481c642ae337a3509cc79415c69dc07fac4fdd12db16dffe2a2bbe"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "test/sphere_capture-60812/right_rgb.png",
+              "file_sha256": "6b6028dbba6a9dda8148bf2715789f754a09581c16c7cb917a049f57b1e55d00"
+            },
+            "class": {
+              "path": "test/sphere_capture-60812/right_class.png",
+              "file_sha256": "c99ed745df18116f635013fa33fc61d2fc5c3e43126211b46d8846c7924a815f"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "sphere_capture-60813",
+      "seed": 60813,
+      "family": "sphere_capture",
+      "shape": "sphere",
+      "source": "team",
+      "catalog_split": "validation",
+      "fold": "test",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "test/sphere_capture-60813/wrist_rgb.png",
+              "file_sha256": "068dc3108169fd9d8ebe92f5afcb094614ba0f9200071b5b4a937d5fc39cabb2"
+            },
+            "class": {
+              "path": "test/sphere_capture-60813/wrist_class.png",
+              "file_sha256": "df5164039774d7e9994075ae6e5fb4f27cdc61e706831520888226ea186933c5"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "test/sphere_capture-60813/left_rgb.png",
+              "file_sha256": "ba017262ca1b3312223e82c02075f7e59907c0f98ad21e91bcf6cec6fa0d0ef4"
+            },
+            "class": {
+              "path": "test/sphere_capture-60813/left_class.png",
+              "file_sha256": "cb9c15915aa856edad9822e9490edd3f6c3f4f5dd3201790b83ab3862ff248fe"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "test/sphere_capture-60813/right_rgb.png",
+              "file_sha256": "c8fa26dcf802882336cb1ae8148b655cbdb9af9a9bf60dd5d58f1e9782a472c7"
+            },
+            "class": {
+              "path": "test/sphere_capture-60813/right_class.png",
+              "file_sha256": "b00dd54b26d602f01fdbc52aebb08658029c74ffb8666bb34dac1a65ace243dc"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "peg_socket-60906",
+      "seed": 60906,
+      "family": "peg_socket",
+      "shape": "peg",
+      "source": "team",
+      "catalog_split": "validation",
+      "fold": "test",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "test/peg_socket-60906/wrist_rgb.png",
+              "file_sha256": "73cf458e1935eccecfc770c960009f6e1f2677299962bcd10501ebfa6cd16729"
+            },
+            "class": {
+              "path": "test/peg_socket-60906/wrist_class.png",
+              "file_sha256": "493db5cbf7c7427cd181cb5858ad2bd11a240f314d0cbc2c95aafdc849b4614f"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "test/peg_socket-60906/left_rgb.png",
+              "file_sha256": "f1c23aebc04e34a9715161bec3d92d1def6eb6ba161311b4b6b39eed94ebbf5d"
+            },
+            "class": {
+              "path": "test/peg_socket-60906/left_class.png",
+              "file_sha256": "47c8d8a1773c4679b087a74d70566a1fbcd1866d90718adc828e587929eceb2f"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "test/peg_socket-60906/right_rgb.png",
+              "file_sha256": "59e8fe340e7ccc10c736c36907f6ddc200c8e6c4a1a5d858133ca1fca98928ca"
+            },
+            "class": {
+              "path": "test/peg_socket-60906/right_class.png",
+              "file_sha256": "ecbeeb3a7828100634e384270c9cd0b765f70faa00a5933dddc8912f5913f871"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "peg_socket-60907",
+      "seed": 60907,
+      "family": "peg_socket",
+      "shape": "peg",
+      "source": "team",
+      "catalog_split": "validation",
+      "fold": "test",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "test/peg_socket-60907/wrist_rgb.png",
+              "file_sha256": "f7f633b32df350c298e246ff3bb99381f0acb78716243a5ae3cc8414c73481a4"
+            },
+            "class": {
+              "path": "test/peg_socket-60907/wrist_class.png",
+              "file_sha256": "eb739f3f4a905b3bcb40107f26570190ee88f619bf7e1fed27b454aaff892496"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "test/peg_socket-60907/left_rgb.png",
+              "file_sha256": "f0535e19d57aa4b3c3660526b46844d791c4560977e804992eeb9327b03c2015"
+            },
+            "class": {
+              "path": "test/peg_socket-60907/left_class.png",
+              "file_sha256": "4cb86b4dc296219f2a3b2dd6f90314ca717f2e784e6c17c39783f9a28f579a68"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "test/peg_socket-60907/right_rgb.png",
+              "file_sha256": "608381d1151b72b807eebfb2f252b84bc0211f9ea14009bc690378b38658ef91"
+            },
+            "class": {
+              "path": "test/peg_socket-60907/right_class.png",
+              "file_sha256": "f3b55e35365f2885d65cf12ee8f6cdb96a91615add184ce8d11c90c3facd38d4"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "peg_socket-60908",
+      "seed": 60908,
+      "family": "peg_socket",
+      "shape": "peg",
+      "source": "team",
+      "catalog_split": "validation",
+      "fold": "test",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "test/peg_socket-60908/wrist_rgb.png",
+              "file_sha256": "15b204154e213b1471f963947d5dc78e800ada099e8efcf2cdb5ba1ce80e3b22"
+            },
+            "class": {
+              "path": "test/peg_socket-60908/wrist_class.png",
+              "file_sha256": "d48bbc479b528defb6ec015783d72a1b0a473a75e9979b1b2a2bf32069c85ccc"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "test/peg_socket-60908/left_rgb.png",
+              "file_sha256": "ad9cfeb1905907c952146ea387b40f343267c39997cad7e72ea1fc7d6ee0b0c7"
+            },
+            "class": {
+              "path": "test/peg_socket-60908/left_class.png",
+              "file_sha256": "56e1563b9bc366334d92b632ba4bd70eba89705f6b05664279d0ce2ce9dfb5d4"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "test/peg_socket-60908/right_rgb.png",
+              "file_sha256": "ebb9b2a7aa25bc51e5afef59da3a9761119b4a70c2f8e07cd4b9b5c5d18661d6"
+            },
+            "class": {
+              "path": "test/peg_socket-60908/right_class.png",
+              "file_sha256": "6f554f20c771f012f6e45f5159b0eced2a4266699cce3ac9ac6e1c1c16cd1c4f"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "peg_socket-60909",
+      "seed": 60909,
+      "family": "peg_socket",
+      "shape": "peg",
+      "source": "team",
+      "catalog_split": "validation",
+      "fold": "test",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "test/peg_socket-60909/wrist_rgb.png",
+              "file_sha256": "1219378442eb14c78de5d39ff4855f7a3405dfff2a1d29cffe0a5adf5673153a"
+            },
+            "class": {
+              "path": "test/peg_socket-60909/wrist_class.png",
+              "file_sha256": "8416d348e3d0524df2af49fc5cb2f5bc78ea96acb113f22516fb02d5fc301397"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "test/peg_socket-60909/left_rgb.png",
+              "file_sha256": "8073e39ccfbd66bf8bf59369708fec3e0fa8d47f07e2b3ea7476cd0d1c928861"
+            },
+            "class": {
+              "path": "test/peg_socket-60909/left_class.png",
+              "file_sha256": "c905d67465054104f766e617533a192402d068d9b7b663c39b76f61c76e6be06"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "test/peg_socket-60909/right_rgb.png",
+              "file_sha256": "eec47f38acd15381243fe77bc96005734eeb32dd3bdacbd440f20de4761edbfe"
+            },
+            "class": {
+              "path": "test/peg_socket-60909/right_class.png",
+              "file_sha256": "3fcdc4c6111aedfd959f5de47b2de36fbddc704d16b805394fd93e6356a8c71f"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "peg_socket-60910",
+      "seed": 60910,
+      "family": "peg_socket",
+      "shape": "peg",
+      "source": "team",
+      "catalog_split": "validation",
+      "fold": "test",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "test/peg_socket-60910/wrist_rgb.png",
+              "file_sha256": "d66760d707f063b697f4fbeebd603d549cbc4dad84bba465ed74e6e4907658d1"
+            },
+            "class": {
+              "path": "test/peg_socket-60910/wrist_class.png",
+              "file_sha256": "20104820ab6b0acb0bdc6810934619872914815086d32b471cf05d7eac8d751d"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "test/peg_socket-60910/left_rgb.png",
+              "file_sha256": "ee1614fb99dbd823a82ac55bd451e6b5864f7ecb9e0cd19daba901febbce6759"
+            },
+            "class": {
+              "path": "test/peg_socket-60910/left_class.png",
+              "file_sha256": "3451040a38133443ebb3aa5223f2a973e8c7b3613646439e4ef1d777c5c63926"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "test/peg_socket-60910/right_rgb.png",
+              "file_sha256": "95fca3323f1dd09c0c9b1031f4110ff6c1d8183d9beca8c6b7267a12b7f95a5f"
+            },
+            "class": {
+              "path": "test/peg_socket-60910/right_class.png",
+              "file_sha256": "8d85d4f93c71f3a02a463e833375d06daedc8a396504070d635181b91976e114"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "peg_socket-60911",
+      "seed": 60911,
+      "family": "peg_socket",
+      "shape": "peg",
+      "source": "team",
+      "catalog_split": "validation",
+      "fold": "test",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "test/peg_socket-60911/wrist_rgb.png",
+              "file_sha256": "f314a0c78442e08f1024976692654e3e3b09765b455a7e503f91b47f6902bf11"
+            },
+            "class": {
+              "path": "test/peg_socket-60911/wrist_class.png",
+              "file_sha256": "c39dfe97ae745746e8a2751e92e42cb1023020715cfa53f25e097899e54ad860"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "test/peg_socket-60911/left_rgb.png",
+              "file_sha256": "d6d4f1bf572100204393e8eb0c68ef69070fdb27004a304460fccb95bcca98fa"
+            },
+            "class": {
+              "path": "test/peg_socket-60911/left_class.png",
+              "file_sha256": "268275c8d61ca9cd6b35db5eb5d85a1f651299fd1789316f8cfe14bc008898b1"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "test/peg_socket-60911/right_rgb.png",
+              "file_sha256": "4b28e1a5b1e69a804e41409e10efa2bb910ad07c64f76485564cfc64f98c1212"
+            },
+            "class": {
+              "path": "test/peg_socket-60911/right_class.png",
+              "file_sha256": "19eb36a8c19481622ce17b8916b51b7904426ed8713077d19626e33361a83c2f"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "peg_socket-60912",
+      "seed": 60912,
+      "family": "peg_socket",
+      "shape": "peg",
+      "source": "team",
+      "catalog_split": "validation",
+      "fold": "test",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "test/peg_socket-60912/wrist_rgb.png",
+              "file_sha256": "d269f75dafd018890af3d181e2c3a01b705a3fec72212697f8e2e67af996a8b4"
+            },
+            "class": {
+              "path": "test/peg_socket-60912/wrist_class.png",
+              "file_sha256": "151109272ca6af3d5d192231a56edd21e256d00c77c230e9f9cd664038286947"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "test/peg_socket-60912/left_rgb.png",
+              "file_sha256": "c6fb2d82f5f8101895e55dad8aaf8a05c57d78d5b2484a296133cfa316d9b7fb"
+            },
+            "class": {
+              "path": "test/peg_socket-60912/left_class.png",
+              "file_sha256": "cdbb008a5d0f14196d0ab670e75eb8a2c46d4e7e4a80d0784df1dc6f034f4774"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "test/peg_socket-60912/right_rgb.png",
+              "file_sha256": "2e4f21dbee24214117322d2f51139bc4837c8108da03eafd9415d0f79aabef30"
+            },
+            "class": {
+              "path": "test/peg_socket-60912/right_class.png",
+              "file_sha256": "0fb260bacce96576e8c1da6f17ecda86a25d8cd3cc83256cf0e9ddd931f0e068"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "peg_socket-60913",
+      "seed": 60913,
+      "family": "peg_socket",
+      "shape": "peg",
+      "source": "team",
+      "catalog_split": "validation",
+      "fold": "test",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "test/peg_socket-60913/wrist_rgb.png",
+              "file_sha256": "618b2783edd05bd3af760bb9256b49c84a9b4d1597a97a1d130969669454722d"
+            },
+            "class": {
+              "path": "test/peg_socket-60913/wrist_class.png",
+              "file_sha256": "6fc9f010b5df6727464037aaed82586140b4ad2e72e1c97f0bb6695aabeadfb4"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "test/peg_socket-60913/left_rgb.png",
+              "file_sha256": "b4262755390de165121133f7ee3ba1308538f64d9adf5a22437f35e6716de992"
+            },
+            "class": {
+              "path": "test/peg_socket-60913/left_class.png",
+              "file_sha256": "a6a229bb9d252a14ac3916e68adfdab5823b3a00a9329801a92c826a716ca1d5"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "test/peg_socket-60913/right_rgb.png",
+              "file_sha256": "77ed565b2da08361d53379cc677a01e798929099bc13f706258572a355e4c462"
+            },
+            "class": {
+              "path": "test/peg_socket-60913/right_class.png",
+              "file_sha256": "ec393cb4837b77775b826c73c5a57d51bcdb8c18f29ae909ffa48092ba5d5d02"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "bolt_to_tray-64000",
+      "seed": 64000,
+      "family": "bolt_to_tray",
+      "shape": "bolt_m30x100",
+      "source": "pack",
+      "catalog_split": "development",
+      "fold": "train",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "train/bolt_to_tray-64000/wrist_rgb.png",
+              "file_sha256": "7a46749ade98a1299ac4a98e58088d6ae6a93faec47f836bb4f030de70e0de7e"
+            },
+            "class": {
+              "path": "train/bolt_to_tray-64000/wrist_class.png",
+              "file_sha256": "d7cba78e43da0fc7a6a3c3b6c5f2a5c1856ebcf2404dc7d4c77fbd164dd293c6"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/bolt_to_tray-64000/left_rgb.png",
+              "file_sha256": "e9a59e2fead73c17db2e7921ded6b8f04ccd01643b7abd7608556d5bd6505f48"
+            },
+            "class": {
+              "path": "train/bolt_to_tray-64000/left_class.png",
+              "file_sha256": "717585b00fe702c99470b14850ccdd4e237076b3d65ec3b6022aeff4acad0057"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/bolt_to_tray-64000/right_rgb.png",
+              "file_sha256": "b0be023fd707308e2fecd6445f1e210957eef1237ec87e890c0988cdd72164dd"
+            },
+            "class": {
+              "path": "train/bolt_to_tray-64000/right_class.png",
+              "file_sha256": "14b0ba5526ef9f2e63740f05d5c126a38545ec3f68e46555f9eb24031c01327c"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "bolt_to_tray-64001",
+      "seed": 64001,
+      "family": "bolt_to_tray",
+      "shape": "washer_m33",
+      "source": "pack",
+      "catalog_split": "development",
+      "fold": "train",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "train/bolt_to_tray-64001/wrist_rgb.png",
+              "file_sha256": "84a8eb2b3002ac5695567e4123b00e883ab63e8d1c671a7d37a75fccea595569"
+            },
+            "class": {
+              "path": "train/bolt_to_tray-64001/wrist_class.png",
+              "file_sha256": "87795a8ae7a48cd939ee1edbaac221ae0c2a230221ecb7d9fc080cf22c059b60"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/bolt_to_tray-64001/left_rgb.png",
+              "file_sha256": "91d5cfc5127c424c3ab30c9ea367605b9588b8cb0a6bd6327eee0a537788715c"
+            },
+            "class": {
+              "path": "train/bolt_to_tray-64001/left_class.png",
+              "file_sha256": "40224ad0806a178f0c40a94f2a4c037a0d8e877dcca26ef7c9b8ee9e03cb962e"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/bolt_to_tray-64001/right_rgb.png",
+              "file_sha256": "4c526b33234f7ff760d696652230f0bbd4269f959a6035e3583cd22e95d6c893"
+            },
+            "class": {
+              "path": "train/bolt_to_tray-64001/right_class.png",
+              "file_sha256": "fccca84e153811777bb36184d134c031874fc312e499a3063371dd6cf02aa84b"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "bolt_to_tray-64002",
+      "seed": 64002,
+      "family": "bolt_to_tray",
+      "shape": "bolt_m30x100",
+      "source": "pack",
+      "catalog_split": "development",
+      "fold": "train",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "train/bolt_to_tray-64002/wrist_rgb.png",
+              "file_sha256": "6e96ae70ef20b8b2cc7ec90f929f57615ea129fff1b532e485414adc3eedd12a"
+            },
+            "class": {
+              "path": "train/bolt_to_tray-64002/wrist_class.png",
+              "file_sha256": "e1085ca74128300ed888ceca5aeab14c47b9fc14519987b95ce204f9aa3cb332"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/bolt_to_tray-64002/left_rgb.png",
+              "file_sha256": "58d3065308afb008787d7d89ffa800b2d20f136d4d82d60996bbb730b0488858"
+            },
+            "class": {
+              "path": "train/bolt_to_tray-64002/left_class.png",
+              "file_sha256": "36f665505472af426e0be36ddfe47f92669a3722731478797fc8ceaa02cce563"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/bolt_to_tray-64002/right_rgb.png",
+              "file_sha256": "0c898e51d5ab546d20d2f2fc474697dc526b576f02ce5bfa72d921fd93d24044"
+            },
+            "class": {
+              "path": "train/bolt_to_tray-64002/right_class.png",
+              "file_sha256": "c0b7dcd31973d3b9b225b145d3d233069fe538112a2d720fff234c11aa5dbb5f"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "bolt_to_tray-64003",
+      "seed": 64003,
+      "family": "bolt_to_tray",
+      "shape": "washer_m33",
+      "source": "pack",
+      "catalog_split": "development",
+      "fold": "train",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "train/bolt_to_tray-64003/wrist_rgb.png",
+              "file_sha256": "27d40909f96e258f75dad9aabaf6f31f78e51f8fb1d8ee9043ed7ad89caad5f9"
+            },
+            "class": {
+              "path": "train/bolt_to_tray-64003/wrist_class.png",
+              "file_sha256": "e1b34d828732b1e6f7c0d1d3199980c564299de527fb470b458c2d341c4f301c"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/bolt_to_tray-64003/left_rgb.png",
+              "file_sha256": "83d492e05d862074cda6e941dd6ca591275b4bef967574b45bfae0de9c898373"
+            },
+            "class": {
+              "path": "train/bolt_to_tray-64003/left_class.png",
+              "file_sha256": "3307fbc94765601170a7666892169db49003ebcffc5655adefeab3dcd6168eb8"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/bolt_to_tray-64003/right_rgb.png",
+              "file_sha256": "2823c34374916f1d44a0c829f8b6f35eef31689af0ca0ef0c849744218552b30"
+            },
+            "class": {
+              "path": "train/bolt_to_tray-64003/right_class.png",
+              "file_sha256": "8e4a2f4ce8b200b24b18a8adb9b34abd438bdc8b9bbd2a66537532478c38c4c5"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "bolt_to_tray-64004",
+      "seed": 64004,
+      "family": "bolt_to_tray",
+      "shape": "bolt_m30x100",
+      "source": "pack",
+      "catalog_split": "development",
+      "fold": "train",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "train/bolt_to_tray-64004/wrist_rgb.png",
+              "file_sha256": "c3cb13602e87c2a61afb11574bfc0778409898785a0c1074aea674adebfa05cd"
+            },
+            "class": {
+              "path": "train/bolt_to_tray-64004/wrist_class.png",
+              "file_sha256": "388ad4352b576a439298f656cb2d8fdc7d397bd5da26773ea34b4642c80860d1"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/bolt_to_tray-64004/left_rgb.png",
+              "file_sha256": "cdd76af92f7f060bd53ae0bbf17f0989bb09a11cc2b273b4b7f319a6f7c54f13"
+            },
+            "class": {
+              "path": "train/bolt_to_tray-64004/left_class.png",
+              "file_sha256": "09e9cdd351bb98779ff5a914cdc6a58853ec793eaeed0a19ee22bbf3447c4cd0"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/bolt_to_tray-64004/right_rgb.png",
+              "file_sha256": "e7a6c0856fa9ad76c64763009bff433da503d3a0c4cb2ca4c0489cbd43603c6c"
+            },
+            "class": {
+              "path": "train/bolt_to_tray-64004/right_class.png",
+              "file_sha256": "9784d381f0effbbb5c5b210d0f0b748e65712560a4d5fcd19d85a2b64ebacfc3"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "bolt_to_tray-64005",
+      "seed": 64005,
+      "family": "bolt_to_tray",
+      "shape": "washer_m33",
+      "source": "pack",
+      "catalog_split": "development",
+      "fold": "train",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "train/bolt_to_tray-64005/wrist_rgb.png",
+              "file_sha256": "9abbddb94a87dbecda988dbccb63bd15dd3abdbecd7d8c5acd2e235050086b73"
+            },
+            "class": {
+              "path": "train/bolt_to_tray-64005/wrist_class.png",
+              "file_sha256": "a777652a9d08b1543f92b970c210f73ba7a828acb31529157731b5d1ce090001"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/bolt_to_tray-64005/left_rgb.png",
+              "file_sha256": "3578ae961323ea1f99a7132e6fc8d694a8fe1bb4a0921c0f809659626a3f4812"
+            },
+            "class": {
+              "path": "train/bolt_to_tray-64005/left_class.png",
+              "file_sha256": "157af9f7694b12faa0e20bbec243d24cb452d2863f79d1f27d4900d73d85571c"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/bolt_to_tray-64005/right_rgb.png",
+              "file_sha256": "61ce5a140f254c02d8a74e8ae7e10c36af03379c5d8e4d90ff226092d97ab6bb"
+            },
+            "class": {
+              "path": "train/bolt_to_tray-64005/right_class.png",
+              "file_sha256": "8ff0e481340d05b36bc6d101d32ee0d3ba8fb6d57daab6359a19da466cedb1d2"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "bolt_to_tray-64006",
+      "seed": 64006,
+      "family": "bolt_to_tray",
+      "shape": "bolt_m30x100",
+      "source": "pack",
+      "catalog_split": "development",
+      "fold": "test",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "test/bolt_to_tray-64006/wrist_rgb.png",
+              "file_sha256": "96c22be0ffc1dbea79bb2ef86831fd1cadcb67b00230e128a22d45e5bedb5cca"
+            },
+            "class": {
+              "path": "test/bolt_to_tray-64006/wrist_class.png",
+              "file_sha256": "9608ab95ad80bf0923660a1a11e033d20633a8bbfa4e0c8eca86f10177c65a9b"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "test/bolt_to_tray-64006/left_rgb.png",
+              "file_sha256": "e4211398e51fb7fb3d454a27eab0ff3029e80d3aac72a490586ef066651a650d"
+            },
+            "class": {
+              "path": "test/bolt_to_tray-64006/left_class.png",
+              "file_sha256": "f2bff15fce84553ce7a9ca251c9d72dc62192bd789a2a94512679c118c7fc4a8"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "test/bolt_to_tray-64006/right_rgb.png",
+              "file_sha256": "9042ca0821e8ef9767b8694b53c66111d3cb71b7199cf5b800b9947bec670b0a"
+            },
+            "class": {
+              "path": "test/bolt_to_tray-64006/right_class.png",
+              "file_sha256": "ddd303ec2bf72ed123ed5514b341e4e50d8aa2aaf7c5ae63b55b8d57724baed3"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "bolt_to_tray-64007",
+      "seed": 64007,
+      "family": "bolt_to_tray",
+      "shape": "washer_m33",
+      "source": "pack",
+      "catalog_split": "development",
+      "fold": "test",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "test/bolt_to_tray-64007/wrist_rgb.png",
+              "file_sha256": "a8aadfe357ff10b80f7c00936841b77a16fa42ce3bdcdea7ff9c9ddffeaad319"
+            },
+            "class": {
+              "path": "test/bolt_to_tray-64007/wrist_class.png",
+              "file_sha256": "4914985bf963b9590626343d540d63c0f423ec3c716ba5a21a5af5931bb9458c"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "test/bolt_to_tray-64007/left_rgb.png",
+              "file_sha256": "bc785759a30f627439cc540cea2ec461a8d094122b9dd28b909cad9472169984"
+            },
+            "class": {
+              "path": "test/bolt_to_tray-64007/left_class.png",
+              "file_sha256": "fa6e4cbf7746b1647be9748a739c65a45194da6ba4d1263f51c3286cd89f5cb6"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "test/bolt_to_tray-64007/right_rgb.png",
+              "file_sha256": "6647d93ae37725f593480e284bb793e186367f11d2783a1ed93d59f998127d0d"
+            },
+            "class": {
+              "path": "test/bolt_to_tray-64007/right_class.png",
+              "file_sha256": "98b74524c3fc407ad4b1907569ec9f62a71a10e42d92aaa9b9385d6807422b37"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "bolt_to_tray-64008",
+      "seed": 64008,
+      "family": "bolt_to_tray",
+      "shape": "bolt_m30x100",
+      "source": "pack",
+      "catalog_split": "development",
+      "fold": "test",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "test/bolt_to_tray-64008/wrist_rgb.png",
+              "file_sha256": "47fa205b90d0c4c56615094e292c500e3053900f60119d7616b81561cbb4198f"
+            },
+            "class": {
+              "path": "test/bolt_to_tray-64008/wrist_class.png",
+              "file_sha256": "f2bff15fce84553ce7a9ca251c9d72dc62192bd789a2a94512679c118c7fc4a8"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "test/bolt_to_tray-64008/left_rgb.png",
+              "file_sha256": "21cadc6e83fba44b00f336edd5f682a7a7ac26d6acb67c0db94bfcf0cf8a70e7"
+            },
+            "class": {
+              "path": "test/bolt_to_tray-64008/left_class.png",
+              "file_sha256": "f2bff15fce84553ce7a9ca251c9d72dc62192bd789a2a94512679c118c7fc4a8"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "test/bolt_to_tray-64008/right_rgb.png",
+              "file_sha256": "9a8f1451b5566c414c01dba578bcdb45473f4c4cf013878acb35dea3d0e54145"
+            },
+            "class": {
+              "path": "test/bolt_to_tray-64008/right_class.png",
+              "file_sha256": "f2bff15fce84553ce7a9ca251c9d72dc62192bd789a2a94512679c118c7fc4a8"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "bolt_to_tray-64009",
+      "seed": 64009,
+      "family": "bolt_to_tray",
+      "shape": "washer_m33",
+      "source": "pack",
+      "catalog_split": "development",
+      "fold": "test",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "test/bolt_to_tray-64009/wrist_rgb.png",
+              "file_sha256": "8bc9fdba5a9c58b4a939d029a63195f140219a113a2797340e73b342fd6a4c2d"
+            },
+            "class": {
+              "path": "test/bolt_to_tray-64009/wrist_class.png",
+              "file_sha256": "5e1aabc3da5d14c51ddce26f524c31d81b568e029637877950c79834c0529be2"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "test/bolt_to_tray-64009/left_rgb.png",
+              "file_sha256": "2579b7572ab652e9a2f9540ec257cb2ca057f488842407ed91717dbcc926acc2"
+            },
+            "class": {
+              "path": "test/bolt_to_tray-64009/left_class.png",
+              "file_sha256": "55a8b9c466e3d4be75fa1e45f9f91a3a33b14008ef556bc22c859329185169fd"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "test/bolt_to_tray-64009/right_rgb.png",
+              "file_sha256": "3b9ace763fd369c108d7a362317dee8c41d9148e641f5b781d6a62eea8641eb6"
+            },
+            "class": {
+              "path": "test/bolt_to_tray-64009/right_class.png",
+              "file_sha256": "9790ec81d6e05b72c9a39fcf6492ce9d927e738c1b2fd03f2d097ca33cc17414"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "bolt_to_tray-64010",
+      "seed": 64010,
+      "family": "bolt_to_tray",
+      "shape": "bolt_m30x100",
+      "source": "pack",
+      "catalog_split": "development",
+      "fold": "test",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "test/bolt_to_tray-64010/wrist_rgb.png",
+              "file_sha256": "464d1b3cdbeffd8c4f068159051de2bbac71f02a7269371f9e43e04dbc6819b7"
+            },
+            "class": {
+              "path": "test/bolt_to_tray-64010/wrist_class.png",
+              "file_sha256": "8ac50ae4c14b094db370ef21b24eccfa09a0239326271083c2851c98b72ce914"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "test/bolt_to_tray-64010/left_rgb.png",
+              "file_sha256": "008888e98d4bf89634e75b18e67ae5981e8b0fabb9ec10a2092d9072f0292a82"
+            },
+            "class": {
+              "path": "test/bolt_to_tray-64010/left_class.png",
+              "file_sha256": "7ab0a6606698e152e18695db082e935d538e16dcc9ae3d282e3c76975360d6ce"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "test/bolt_to_tray-64010/right_rgb.png",
+              "file_sha256": "e3623f744d9af02db9d9526905c2dfe02fcedbf342c42071b8b3c03df26be2b0"
+            },
+            "class": {
+              "path": "test/bolt_to_tray-64010/right_class.png",
+              "file_sha256": "4bc2b0900b740f6e97467ba599a4edc5f7e666e2e4cb44bccb62d2308081b5ff"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "bolt_to_tray-64011",
+      "seed": 64011,
+      "family": "bolt_to_tray",
+      "shape": "washer_m33",
+      "source": "pack",
+      "catalog_split": "development",
+      "fold": "test",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "test/bolt_to_tray-64011/wrist_rgb.png",
+              "file_sha256": "ac67cf73a0f3730e0897f230c73b2b99a235f6a152fbb993bb503a87046b7112"
+            },
+            "class": {
+              "path": "test/bolt_to_tray-64011/wrist_class.png",
+              "file_sha256": "f75c72ef7462d0c68c23c6898d092d5d10c9d7293f1c51f86f665fb5aa20e201"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "test/bolt_to_tray-64011/left_rgb.png",
+              "file_sha256": "7f783014f80bb90ae7ee14372599227d767e92afb8bd0779674a39773d7de400"
+            },
+            "class": {
+              "path": "test/bolt_to_tray-64011/left_class.png",
+              "file_sha256": "3cb4d1c496fd65fde54795c6fe6d6994660bc690c39d9c9cdb744bd3a2d502f3"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "test/bolt_to_tray-64011/right_rgb.png",
+              "file_sha256": "c3b60cd097776a346881b158d44e07ee0ae0c9b598df957e530b58a721abf860"
+            },
+            "class": {
+              "path": "test/bolt_to_tray-64011/right_class.png",
+              "file_sha256": "9c9089cab06bf4f0a27b807d062cb7b89f806858bd0c3b98c5ebdc96439e01c3"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "bolt_and_nut_to_fixture-64100",
+      "seed": 64100,
+      "family": "bolt_and_nut_to_fixture",
+      "shape": "bolt_m16x50+nut_m30",
+      "source": "pack",
+      "catalog_split": "development",
+      "fold": "train",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "train/bolt_and_nut_to_fixture-64100/wrist_rgb.png",
+              "file_sha256": "dbed3c8033ae6fb68a7d045b3957b19f397809cb22195e244fcf22ebc0d75b97"
+            },
+            "class": {
+              "path": "train/bolt_and_nut_to_fixture-64100/wrist_class.png",
+              "file_sha256": "a9e6e667a2ca6f7df06066483d585395b6ad74e7eaea1c64e3989e086488a76a"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/bolt_and_nut_to_fixture-64100/left_rgb.png",
+              "file_sha256": "5b18b6c4fc70511785d95b5eee4e179673599230110f929e8506f933ee9bbd12"
+            },
+            "class": {
+              "path": "train/bolt_and_nut_to_fixture-64100/left_class.png",
+              "file_sha256": "f5477e3ede9f700cec7c2ca029820cd2f8c59e2a09ca344fccb9b6df02efe999"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/bolt_and_nut_to_fixture-64100/right_rgb.png",
+              "file_sha256": "5ad98f837d8373a81256806c9719d49bc5ea8284590d7a1e5eb69ea90584964b"
+            },
+            "class": {
+              "path": "train/bolt_and_nut_to_fixture-64100/right_class.png",
+              "file_sha256": "3512b8a46b4852d09aac730ef337564714e808fdefc9bd93c4f7819cce2751ab"
+            }
+          }
+        },
+        "warm": {
+          "wrist": {
+            "rgb": {
+              "path": "train/bolt_and_nut_to_fixture-64100/warm/wrist_rgb.png",
+              "file_sha256": "66a40c4e9bb40f40880f6867d28df84cfb72f64a8ada00506996ad88896ef6ff"
+            },
+            "class": {
+              "path": "train/bolt_and_nut_to_fixture-64100/warm/wrist_class.png",
+              "file_sha256": "f52160aae35159a85db803067567fb742878b7ac65b833d55616b9437c507c73"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/bolt_and_nut_to_fixture-64100/warm/left_rgb.png",
+              "file_sha256": "b334bc132283bbd1cdcb14f9ba56c3c8d5146652c1f5372c07f41710956c76bb"
+            },
+            "class": {
+              "path": "train/bolt_and_nut_to_fixture-64100/warm/left_class.png",
+              "file_sha256": "5cdabf1a90926bc4b87810928d16e02a7c9a65d251c9833fd912d8d98e9f93a5"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/bolt_and_nut_to_fixture-64100/warm/right_rgb.png",
+              "file_sha256": "6ee03db1c3341fb54a5db961416769b3cb1ca49cc647253fb35cd22760f6b151"
+            },
+            "class": {
+              "path": "train/bolt_and_nut_to_fixture-64100/warm/right_class.png",
+              "file_sha256": "bebb6f5ffb21e8075ad49314562ce50969a4078659c9b8dd6f5600706ed57ea4"
+            }
+          }
+        },
+        "cool": {
+          "wrist": {
+            "rgb": {
+              "path": "train/bolt_and_nut_to_fixture-64100/cool/wrist_rgb.png",
+              "file_sha256": "cbddd79489019aba4e15ce04fde7cec11528f15cd40120a31464dfe729c5cd18"
+            },
+            "class": {
+              "path": "train/bolt_and_nut_to_fixture-64100/cool/wrist_class.png",
+              "file_sha256": "f52160aae35159a85db803067567fb742878b7ac65b833d55616b9437c507c73"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/bolt_and_nut_to_fixture-64100/cool/left_rgb.png",
+              "file_sha256": "b4b98d820022b3f2d6bed26441d81c6444ef0992ef3ad01428d534f5378ea06a"
+            },
+            "class": {
+              "path": "train/bolt_and_nut_to_fixture-64100/cool/left_class.png",
+              "file_sha256": "5cdabf1a90926bc4b87810928d16e02a7c9a65d251c9833fd912d8d98e9f93a5"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/bolt_and_nut_to_fixture-64100/cool/right_rgb.png",
+              "file_sha256": "c0f3d4cae8533f5b11f2f1154f9b4b80715a4b7a9f294c07cf8da4910de4f33d"
+            },
+            "class": {
+              "path": "train/bolt_and_nut_to_fixture-64100/cool/right_class.png",
+              "file_sha256": "bebb6f5ffb21e8075ad49314562ce50969a4078659c9b8dd6f5600706ed57ea4"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "bolt_and_nut_to_fixture-64101",
+      "seed": 64101,
+      "family": "bolt_and_nut_to_fixture",
+      "shape": "bolt_m16x50+nut_m30",
+      "source": "pack",
+      "catalog_split": "development",
+      "fold": "train",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "train/bolt_and_nut_to_fixture-64101/wrist_rgb.png",
+              "file_sha256": "4b9106b8ebff087aec2a01ff7da0397e1fedec49c0bb6115ac465c606e291c91"
+            },
+            "class": {
+              "path": "train/bolt_and_nut_to_fixture-64101/wrist_class.png",
+              "file_sha256": "ea323ae1760ada2904c486a94148463d2d2e95ea4a60505a0c3e8e6d4dc19da8"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/bolt_and_nut_to_fixture-64101/left_rgb.png",
+              "file_sha256": "4706e7e50708f5771e907ec9fe94b142ab9e3159ad78d28fe98b7ca800943240"
+            },
+            "class": {
+              "path": "train/bolt_and_nut_to_fixture-64101/left_class.png",
+              "file_sha256": "18aaa4a5276a01481a1125decc4c4a44b3d01aa9685fa7fa47095fad7f470bba"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/bolt_and_nut_to_fixture-64101/right_rgb.png",
+              "file_sha256": "dd7b4752b647034305738cc28113a9a65046e6ecfb07f73272052fb564fdd318"
+            },
+            "class": {
+              "path": "train/bolt_and_nut_to_fixture-64101/right_class.png",
+              "file_sha256": "b2ca4c36f5a98f8739c412db2995f1d3c4ca1f95aa423171dd7d131162f47809"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "bolt_and_nut_to_fixture-64102",
+      "seed": 64102,
+      "family": "bolt_and_nut_to_fixture",
+      "shape": "bolt_m16x50+nut_m30",
+      "source": "pack",
+      "catalog_split": "development",
+      "fold": "train",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "train/bolt_and_nut_to_fixture-64102/wrist_rgb.png",
+              "file_sha256": "1da07ab15a6fa75cfa02b2a5e895c9aa7a942e318de0b0733ba2d5340618fe8d"
+            },
+            "class": {
+              "path": "train/bolt_and_nut_to_fixture-64102/wrist_class.png",
+              "file_sha256": "637e033c1e52da1ea4c17b2742e1514f1e73e82dcb5002eec3a2afddca393346"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/bolt_and_nut_to_fixture-64102/left_rgb.png",
+              "file_sha256": "2533e4624c8c92c477e35029576939612f4bcf4e6335381510063cb1c5fbd3ce"
+            },
+            "class": {
+              "path": "train/bolt_and_nut_to_fixture-64102/left_class.png",
+              "file_sha256": "3e1ba58bc91395d76b09f0286545274ad49d108b2e20a0a744b4f8f87f0c3609"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/bolt_and_nut_to_fixture-64102/right_rgb.png",
+              "file_sha256": "87557bea98216946a8e03cf6e9d953c9d0a2fde9384cba3ea7c9a00a76e11124"
+            },
+            "class": {
+              "path": "train/bolt_and_nut_to_fixture-64102/right_class.png",
+              "file_sha256": "7352476c0269383748b8d438cf044f005f91ab8aa0ffe1b23dfdf2f64e7bb8f7"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "bolt_and_nut_to_fixture-64103",
+      "seed": 64103,
+      "family": "bolt_and_nut_to_fixture",
+      "shape": "bolt_m16x50+nut_m30",
+      "source": "pack",
+      "catalog_split": "development",
+      "fold": "train",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "train/bolt_and_nut_to_fixture-64103/wrist_rgb.png",
+              "file_sha256": "e9d1a3853ec88955c6685709b725d128f6af7cc65816efd83b85b7599d78beb3"
+            },
+            "class": {
+              "path": "train/bolt_and_nut_to_fixture-64103/wrist_class.png",
+              "file_sha256": "136e77a7c1f08191899c6786f3013be7ce8677ba86b9f7ee1f88d699bb412726"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/bolt_and_nut_to_fixture-64103/left_rgb.png",
+              "file_sha256": "82003a277015c4e4ccbd900f32dbb09d906baa0307f38930b566d6b112564ed4"
+            },
+            "class": {
+              "path": "train/bolt_and_nut_to_fixture-64103/left_class.png",
+              "file_sha256": "fa5b85ddf721a7f1b97babd61692fde559bd57d729e4be7737bffcf8f3800e8b"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/bolt_and_nut_to_fixture-64103/right_rgb.png",
+              "file_sha256": "0a07ec4127eab10e2f009386938d1d6351243c7071f78565c4664b79f77c5f60"
+            },
+            "class": {
+              "path": "train/bolt_and_nut_to_fixture-64103/right_class.png",
+              "file_sha256": "c4925baa06e1ba7c8ca040b313530e7387622b803e10c512929612b82f41d088"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "bolt_and_nut_to_fixture-64104",
+      "seed": 64104,
+      "family": "bolt_and_nut_to_fixture",
+      "shape": "bolt_m16x50+nut_m30",
+      "source": "pack",
+      "catalog_split": "development",
+      "fold": "train",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "train/bolt_and_nut_to_fixture-64104/wrist_rgb.png",
+              "file_sha256": "fbe1aa4d5e81a747847c3ec2c7279a5963757b2c1e218a233c37d3e9302033c2"
+            },
+            "class": {
+              "path": "train/bolt_and_nut_to_fixture-64104/wrist_class.png",
+              "file_sha256": "c0e554572c263c3f5b8be0c261df56f32adaf86f7e3de45dc3f3d3c6d53a563e"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/bolt_and_nut_to_fixture-64104/left_rgb.png",
+              "file_sha256": "614ce0a6c2a6dd17eee2bee38cc53e13a7e37cf4ff32b638f079a6e8417fe523"
+            },
+            "class": {
+              "path": "train/bolt_and_nut_to_fixture-64104/left_class.png",
+              "file_sha256": "a829ff9fcb6ab568c75063b1e5acedcfdc0af6ed522cec7e4fadfc881962da03"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/bolt_and_nut_to_fixture-64104/right_rgb.png",
+              "file_sha256": "7982fa3f4a8e2931537591834d615ca4ad36821fe759d0e61343bc72d5790149"
+            },
+            "class": {
+              "path": "train/bolt_and_nut_to_fixture-64104/right_class.png",
+              "file_sha256": "aef2bbe23756a6070d42d44bf14438f57a850d22ef8f55e3b83b79ed863e4030"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "bolt_and_nut_to_fixture-64105",
+      "seed": 64105,
+      "family": "bolt_and_nut_to_fixture",
+      "shape": "bolt_m16x50+nut_m30",
+      "source": "pack",
+      "catalog_split": "development",
+      "fold": "train",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "train/bolt_and_nut_to_fixture-64105/wrist_rgb.png",
+              "file_sha256": "f2736b9845d9e5685a002c87ab11dc1e25303b5793dd294f51caa4db13de0511"
+            },
+            "class": {
+              "path": "train/bolt_and_nut_to_fixture-64105/wrist_class.png",
+              "file_sha256": "09b741198089a21e4a8cb6a1430a108b4d9a1288d99eade2beed9d5582ff0236"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "train/bolt_and_nut_to_fixture-64105/left_rgb.png",
+              "file_sha256": "8e25d50c39fb153b982ccd571a72c25e1f4e824c414220a855c0ecb0bd5f72c1"
+            },
+            "class": {
+              "path": "train/bolt_and_nut_to_fixture-64105/left_class.png",
+              "file_sha256": "04a870e0e424ddfe0eb38c78abe8feccf85825633756dedc6180ea565b1a2c70"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "train/bolt_and_nut_to_fixture-64105/right_rgb.png",
+              "file_sha256": "bfaefd397a35e28cca1590c016dabb44c4cec7c207a714882c51b8d5994b62f3"
+            },
+            "class": {
+              "path": "train/bolt_and_nut_to_fixture-64105/right_class.png",
+              "file_sha256": "99845094f87453bf46dbf04e5086f309fe856614d0c0ad3dec1908571ba0c11b"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "bolt_and_nut_to_fixture-64106",
+      "seed": 64106,
+      "family": "bolt_and_nut_to_fixture",
+      "shape": "bolt_m16x50+nut_m30",
+      "source": "pack",
+      "catalog_split": "development",
+      "fold": "test",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "test/bolt_and_nut_to_fixture-64106/wrist_rgb.png",
+              "file_sha256": "f06df85cc61731b6bac317763f6ca020a1b3bccf238ef77ced566bcf3c97ca5a"
+            },
+            "class": {
+              "path": "test/bolt_and_nut_to_fixture-64106/wrist_class.png",
+              "file_sha256": "b9a8e53fecc7504319c3f49327b290a335f1b3f3432f0ad6776933f4cc3abe60"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "test/bolt_and_nut_to_fixture-64106/left_rgb.png",
+              "file_sha256": "f942704ea45c268464320c6f12146f033948cfc33fc6a122949ca43f89924162"
+            },
+            "class": {
+              "path": "test/bolt_and_nut_to_fixture-64106/left_class.png",
+              "file_sha256": "60186a2cc74ba3aba10e01286fd136c8919498feedb9c29a5dbfc9a7857d19ae"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "test/bolt_and_nut_to_fixture-64106/right_rgb.png",
+              "file_sha256": "1dcf5a8a815c09e18e1f7de677dda25841fe63cbe501ad4112af71973603ba17"
+            },
+            "class": {
+              "path": "test/bolt_and_nut_to_fixture-64106/right_class.png",
+              "file_sha256": "77121cd2a8aca79908943f2b9505a8e8f4c5b6acb89ae57439f68fcf257cfe71"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "bolt_and_nut_to_fixture-64107",
+      "seed": 64107,
+      "family": "bolt_and_nut_to_fixture",
+      "shape": "bolt_m16x50+nut_m30",
+      "source": "pack",
+      "catalog_split": "development",
+      "fold": "test",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "test/bolt_and_nut_to_fixture-64107/wrist_rgb.png",
+              "file_sha256": "a2e78c709655b59693b6ab1914844d6116407e9c85e7380e83ac95941b4d872d"
+            },
+            "class": {
+              "path": "test/bolt_and_nut_to_fixture-64107/wrist_class.png",
+              "file_sha256": "ce1c985fba6cf0c191dd3f687fa94e467603bf4a2ed5c9ac3cf5a2daf76e7c03"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "test/bolt_and_nut_to_fixture-64107/left_rgb.png",
+              "file_sha256": "73e214db0c26c9c3ce691ddd5b552acc8a33cc69f5e11a4aca68297b6b7570ea"
+            },
+            "class": {
+              "path": "test/bolt_and_nut_to_fixture-64107/left_class.png",
+              "file_sha256": "84e4c02184085f3abc45c07466befd1fbcd5127d9c1b25204f738ed2dd3e3a7e"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "test/bolt_and_nut_to_fixture-64107/right_rgb.png",
+              "file_sha256": "ab625eac63b77003382a8c787708900cfebbd5631909ff2c8e35c042d29bf95a"
+            },
+            "class": {
+              "path": "test/bolt_and_nut_to_fixture-64107/right_class.png",
+              "file_sha256": "073db87a5099c1064fb8b0d7f612de79e58e3b9cc9fa1b534ced9e43a1976217"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "bolt_and_nut_to_fixture-64108",
+      "seed": 64108,
+      "family": "bolt_and_nut_to_fixture",
+      "shape": "bolt_m16x50+nut_m30",
+      "source": "pack",
+      "catalog_split": "development",
+      "fold": "test",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "test/bolt_and_nut_to_fixture-64108/wrist_rgb.png",
+              "file_sha256": "1ee75ac50b984027ffae911394f5829cbc04afa4cb80e0a28fe5af3b27f853d5"
+            },
+            "class": {
+              "path": "test/bolt_and_nut_to_fixture-64108/wrist_class.png",
+              "file_sha256": "28967d259a63abf99327a8113b0f8e464d9d7ab74010bff538477b4c756c066e"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "test/bolt_and_nut_to_fixture-64108/left_rgb.png",
+              "file_sha256": "365b30ff4779889199b3f3638a93390378fca7819f55b6f0307e334396b9d32a"
+            },
+            "class": {
+              "path": "test/bolt_and_nut_to_fixture-64108/left_class.png",
+              "file_sha256": "d3a2d6e2a5bd5dca2a68d1c00eda54be9d31be16422215f41bc11a0fdfb93aa1"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "test/bolt_and_nut_to_fixture-64108/right_rgb.png",
+              "file_sha256": "e5f066672ed6bf89f6509d9f209dbaf28f137b419a898731241c43cc71eb9b9a"
+            },
+            "class": {
+              "path": "test/bolt_and_nut_to_fixture-64108/right_class.png",
+              "file_sha256": "6cff263beecfd092e9c9b7d16b7cfd6365fda1e440ae89439c34bce7b3382f26"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "bolt_and_nut_to_fixture-64109",
+      "seed": 64109,
+      "family": "bolt_and_nut_to_fixture",
+      "shape": "bolt_m16x50+nut_m30",
+      "source": "pack",
+      "catalog_split": "development",
+      "fold": "test",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "test/bolt_and_nut_to_fixture-64109/wrist_rgb.png",
+              "file_sha256": "7780b7cbd6663c7e835d0ea32582a8007f7144f9499b357713e6bdab40715af9"
+            },
+            "class": {
+              "path": "test/bolt_and_nut_to_fixture-64109/wrist_class.png",
+              "file_sha256": "7721901ec4d33c4dc8a92b28e8c179e44d81b2825c2be859859dbfd065855b38"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "test/bolt_and_nut_to_fixture-64109/left_rgb.png",
+              "file_sha256": "c9fce68090296f790b43f84a1990754d2ec03a6c3b8303b73b1285799d934852"
+            },
+            "class": {
+              "path": "test/bolt_and_nut_to_fixture-64109/left_class.png",
+              "file_sha256": "46d350aac07974e3429e2b6723992ee47eb7198b5c9743a4247be30b53b1ba7c"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "test/bolt_and_nut_to_fixture-64109/right_rgb.png",
+              "file_sha256": "c1263d1de08fd4a7e6feef96b0ea2c0722057298ffe308ebfc6ea7076a021b73"
+            },
+            "class": {
+              "path": "test/bolt_and_nut_to_fixture-64109/right_class.png",
+              "file_sha256": "29c4ba23c8ced167b7945f82c98750904ceacc821ed1c8c283975dd6f36844cc"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "bolt_and_nut_to_fixture-64110",
+      "seed": 64110,
+      "family": "bolt_and_nut_to_fixture",
+      "shape": "bolt_m16x50+nut_m30",
+      "source": "pack",
+      "catalog_split": "development",
+      "fold": "test",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "test/bolt_and_nut_to_fixture-64110/wrist_rgb.png",
+              "file_sha256": "161135b829b46a76cbba938d7ddc866157a66e8ead49733d053247071e2c3566"
+            },
+            "class": {
+              "path": "test/bolt_and_nut_to_fixture-64110/wrist_class.png",
+              "file_sha256": "a6ec6866e3c8c1da8625f37baf663ead611e1789bd33c704b26967ea92fe5d57"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "test/bolt_and_nut_to_fixture-64110/left_rgb.png",
+              "file_sha256": "67703f3e4e3a2785ac31284f0424aa7993ac75a00c298e8385365bb55f5c160e"
+            },
+            "class": {
+              "path": "test/bolt_and_nut_to_fixture-64110/left_class.png",
+              "file_sha256": "75de54394346f410aafc8a1eab682f72999ce13d3cb718f6295149c46b6fe993"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "test/bolt_and_nut_to_fixture-64110/right_rgb.png",
+              "file_sha256": "df538d36f1b39741ac7d42d1d6f81fdfa8ac08f98f698d7beba870053da7d65f"
+            },
+            "class": {
+              "path": "test/bolt_and_nut_to_fixture-64110/right_class.png",
+              "file_sha256": "26b52620095e0d4a4c47d966159bccf98aaec778dc0431041507990b7edd3105"
+            }
+          }
+        }
+      }
+    },
+    {
+      "parent": "bolt_and_nut_to_fixture-64111",
+      "seed": 64111,
+      "family": "bolt_and_nut_to_fixture",
+      "shape": "bolt_m16x50+nut_m30",
+      "source": "pack",
+      "catalog_split": "development",
+      "fold": "test",
+      "views": {
+        "native": {
+          "wrist": {
+            "rgb": {
+              "path": "test/bolt_and_nut_to_fixture-64111/wrist_rgb.png",
+              "file_sha256": "33c8cb324f8e08c7a56b9f4a8dd248573d6981b6158bc538637bfcd631a10b3b"
+            },
+            "class": {
+              "path": "test/bolt_and_nut_to_fixture-64111/wrist_class.png",
+              "file_sha256": "8dedfd2cfefcd1fdf99a6d6bac994406d32feca8ab0140fd961d5179ef022329"
+            }
+          },
+          "left": {
+            "rgb": {
+              "path": "test/bolt_and_nut_to_fixture-64111/left_rgb.png",
+              "file_sha256": "bff188ea025e5681f4ffcbfa7c740c7d7dfe52c40a20bb2b920f7561a2f96a1d"
+            },
+            "class": {
+              "path": "test/bolt_and_nut_to_fixture-64111/left_class.png",
+              "file_sha256": "1f6ebe2e7bf6f1eac71baed517015f6b2dcd84d9ce471b0a30c076e51d646ba1"
+            }
+          },
+          "right": {
+            "rgb": {
+              "path": "test/bolt_and_nut_to_fixture-64111/right_rgb.png",
+              "file_sha256": "0dea9f3d85a261522fef3c5ca699d8c969f88f5f6b0498c6b873823666629bd2"
+            },
+            "class": {
+              "path": "test/bolt_and_nut_to_fixture-64111/right_class.png",
+              "file_sha256": "65614324470c601314453a7a4c236d4cdb214ab302ea76030dc8949458cfc786"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
