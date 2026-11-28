@@ -38,7 +38,7 @@ def pick_starts(usable, count):
     return valid[picks].tolist()
 
 
-def write_window(directory, meta, images, state, actions):
+def write_window(directory, meta, images, state, actions, *, image_count=HORIZON+1):
     import numpy as np
     state = np.asarray(state, dtype=np.float32)
     actions = np.asarray(actions, dtype=np.float32)
@@ -47,7 +47,7 @@ def write_window(directory, meta, images, state, actions):
             or np.abs(actions[:, :6]).max() > JOINT_STEP_LIMIT + 1e-6
             or actions[:, 6].min() < 0 or actions[:, 6].max() > 1):
         raise ValueError(f"Invalid state/action at {meta}")
-    if set(images) != set(CAMERAS) or any(view.shape != (HORIZON+1, 3, 108, 192)
+    if set(images) != set(CAMERAS) or any(view.shape != (image_count, 3, 108, 192)
                                          or view.dtype != np.uint8 for view in images.values()):
         raise ValueError("Expected a synchronized three-view RGB sequence")
     name = hashlib.sha256(json.dumps(meta, sort_keys=True).encode()).hexdigest()[:24] + ".npz"
@@ -77,7 +77,7 @@ def _video_frames(path, start, length, fps):
     raise ValueError(f"Incomplete window in {path}")
 
 
-def real_windows(root, audit, output):
+def real_windows(root, audit, output, *, plan=None):
     import numpy as np
     import pyarrow.parquet as pq
     from collections import Counter
@@ -104,13 +104,19 @@ def real_windows(root, audit, output):
             train = ep["split"] == "train"
             split = {"train": "train", "val": "validation"}[ep["split"]]
             key = ep["task_id"], split
-            if selected[key] >= (3 if train else 2):
-                continue
             idx = ep["episode_index"]
+            n_starts, image_count = (4 if train else 3), HORIZON+1
+            if plan is not None:
+                if idx not in plan:
+                    continue
+                split, n_starts = plan[idx]
+                image_count = 1
+            elif selected[key] >= (3 if train else 2):
+                continue
             rows = np.flatnonzero(ep_index == idx)
             if not np.array_equal(f_index[rows], np.arange(ep["frames"])) or not (split_code[rows] == int(not train)).all():
                 raise ValueError(f"Real metadata and labels disagree for {idx}")
-            starts = pick_starts(usable[rows], 4 if train else 3)
+            starts = pick_starts(usable[rows], n_starts)
             if starts:
                 selected[key] += 1
             for frame in starts:
@@ -125,13 +131,14 @@ def real_windows(root, audit, output):
                     path = root / info["video_path"].format(video_key=feature, chunk_index=table[prefix+"/chunk_index"],
                                                           file_index=table[prefix+"/file_index"])
                     start = table[prefix+"/from_timestamp"] + frame / 20
-                    images[key] = _video_frames(path, start, HORIZON+1, 20)
-                windows.append(write_window(output, meta, images, state[rows[frame]], action[rows[frame:frame+HORIZON]]))
+                    images[key] = _video_frames(path, start, image_count, 20)
+                windows.append(write_window(output, meta, images, state[rows[frame]], action[rows[frame:frame+HORIZON]],
+                                            image_count=image_count))
     return windows, {"dataset": dataset, "audits": {name: sha256(audit / name) for name in
                       ("labels.npz", "episode_manifest.json", "audit_report.json")}}
 
 
-def sim_windows(roots, output):
+def sim_windows(roots, output, *, selection=None):
     import numpy as np
     from PIL import Image
     windows, episodes = [], {}
@@ -140,6 +147,13 @@ def sim_windows(roots, output):
         if not (ep["outcome"]["success"] is True and ep["reproduced"] is True
                 and ep["replay"]["success"] is True and ep["replay"]["hashes_match"] is True):
             continue
+        split, n_starts, image_count = ep["split"], 6, HORIZON+1
+        if selection is not None:
+            chosen = selection(ep)
+            if chosen is None:
+                continue
+            split, n_starts = chosen
+            image_count = 1
         directory = path.parent
         rows = [json.loads(line) for line in (directory / "steps.jsonl").read_text().splitlines()]
         if [r["step"] for r in rows] != list(range(len(rows))):
@@ -149,22 +163,22 @@ def sim_windows(roots, output):
         episode_sha = sha256(path)
         episodes[episode_sha] = {"name": directory.name, "steps_sha256": sha256(directory / "steps.jsonl"),
                                  "generator_sha256": ep["generator_sha256"], "score": ep["outcome"]["score"]}
-        for frame in pick_starts(valid, 6):
+        for frame in pick_starts(valid, n_starts):
             images = {}
             for key in CAMERAS:
                 camera = key.split(".")[-1]
                 frames = []
-                for i in range(frame, frame + HORIZON + 1):
+                for i in range(frame, frame + image_count):
                     with Image.open(directory / "images" / camera / f"{i:04d}.jpg") as image:
                         frames.append(frame_array(image))
                 images[key] = np.stack(frames)
             row = rows[frame]
             meta = dict(source="sim_applied", parent="sim:" + ep["parent_id"], seed=ep["seed"], frame=frame,
-                        split=ep["split"], task=ep["task_id"], instruction=ep["instruction"], variant=ep["variant"],
+                        split=split, task=ep["task_id"], instruction=ep["instruction"], variant=ep["variant"],
                         segment=row["segment"], episode_sha256=episode_sha)
             state = [*row["proprio"]["joint_pos"], row["proprio"]["gripper"]]
             actions = [r["action"] for r in rows[frame:frame+HORIZON]]
-            windows.append(write_window(output, meta, images, state, actions))
+            windows.append(write_window(output, meta, images, state, actions, image_count=image_count))
     return windows, {"episodes": episodes}
 
 

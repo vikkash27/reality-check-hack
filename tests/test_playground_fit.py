@@ -43,7 +43,7 @@ class FitBoundaries(unittest.TestCase):
             path = root / "injected"
             path.mkdir()
             (path / "episode.json").write_text(json.dumps({
-                "outcome": {"success": True, "score": 12}, "reproduced": True,
+                "outcome": {"success": True, "score": 12}, "reproduced": True, "split": "train",
                 "replay": {"success": True, "hashes_match": True}, "generator_sha256": "fake"
             }))
             rows = [{"step": n, "imitation_ok": True, "injected": n % 2 == 0,
