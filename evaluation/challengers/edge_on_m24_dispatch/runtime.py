@@ -13,7 +13,7 @@ from infra.modal.pilot import find_pinned_archive, make_image, stage
 from .export import export, HERE
 
 
-def run(out):
+def run(out, panel):
     out.mkdir(parents=True, exist_ok=False)
     name = "dex16-dispatch-runtime-" + uuid.uuid4().hex[:8]
     with TemporaryDirectory() as tmp, modal.App(name).run(environment_name="main") as app:
@@ -33,7 +33,7 @@ def run(out):
             for rel in ("training/nut_perception/scenes.py", "data_pipeline/sim/engine.py"):
                 image = image.add_local_file(Path(rel), "/eval/"+rel)
             image.build(app)
-            env = dict(MUJOCO_GL="egl",PYOPENGL_PLATFORM="egl", NVIDIA_DRIVER_CAPABILITIES="all",
+            env = dict(RC_PROBE_PANEL=panel, MUJOCO_GL="egl",PYOPENGL_PLATFORM="egl", NVIDIA_DRIVER_CAPABILITIES="all",
                        __EGL_VENDOR_LIBRARY_FILENAMES="/scratch/nvidia-egl.json",
                        PYTHONDONTWRITEBYTECODE="1", OPENBLAS_NUM_THREADS="1")
             sandbox = modal.Sandbox.create("/opt/venv/bin/python","-u","/eval/probe.py",
@@ -41,7 +41,7 @@ def run(out):
                        timeout=600, block_network=True, env=env)
             try:
                 (out/(arm+".json")).write_text(json.dumps(dict(image=image.object_id, id=sandbox.object_id,
-                                               app=app.app_id, base=pack["v13_image"]), indent=2))
+                                               app=app.app_id, base=pack["v13_image"], panel=panel), indent=2))
                 with (out/(arm+".log")).open("w") as f:
                     for line in sandbox.stdout:
                         f.write(line)
@@ -59,4 +59,5 @@ def run(out):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("out", type=Path)
+    p.add_argument("--panel", choices=("known", "replicate"), default="known")
     run(**vars(p.parse_args()))

@@ -22,7 +22,10 @@ def exercise():
     import numpy as np
     from training.nut_perception.scenes import engine, environment, room
     eng = engine.load("/pilot/engine")
-    for seed, size in ((98173044, 24), (98173045, 24), (98173044, 36)):
+    panel = [(98173044, 24), (98173045, 24), (98173044, 36)]
+    if os.environ.get("RC_PROBE_PANEL") == "replicate":
+        panel = [(seed,size) for seed in range(98178000,98178016) for size in (24,36)]
+    for seed, size in panel:
         env = environment(eng, seed, size)
         try:
             env.configure_episode("three_view", 1200, None)
