@@ -86,7 +86,7 @@ def rollout(request, predict, reset_policy, seed, max_steps, variant, output):
     return {"variant": variant, "task": TASK, "seed": seed, "step_cap": max_steps, "success": payload["success"],
             "score": payload["score"], "doneness": payload["doneness"], "quality": payload["quality"],
             "end_reason": "success" if payload["success"] else "step_limit",
-            "max_palm_displacement_m": max_palm_travel, "max_doneness": max_doneness,
+            "max_chunk_end_palm_displacement_m": max_palm_travel, "max_chunk_end_doneness": max_doneness,
             "steps": payload["step"], "initial_observation_sha256": before, "state_hash": payload["info"]["state_hash"],
             "prediction_calls": len(timings), "prediction_seconds_total": sum(timings),
             "prediction_seconds_p50": ordered[(len(ordered) - 1) // 2],

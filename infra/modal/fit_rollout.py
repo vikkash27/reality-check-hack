@@ -62,7 +62,9 @@ def launch(args):
                 tar.extractall(root, filter="data")
             training = args.fit_source / "training"
             worker = Path(__file__).with_name("fit_rollout_worker.py")
-            record.update(worker_sha256=sha256(worker), fit_loader_sha256=sha256(training / "playground_fit.py"),
+            record.update(fit_source_commit=subprocess.check_output(["git", "rev-parse", "HEAD"],
+                                                                     cwd=args.fit_source, text=True).strip(),
+                          worker_sha256=sha256(worker), fit_loader_sha256=sha256(training / "playground_fit.py"),
                           camera_preprocessor_sha256=sha256(training / "playground_fit_data.py"),
                           rollout_source_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT,
                                                                        text=True).strip())
