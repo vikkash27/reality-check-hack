@@ -1,0 +1,149 @@
+{
+  "team_source_commit": "2637ee875d63eb2c7878e96d3536b3ec94a93b4d",
+  "kazy_code_commit": "4437ceb9dcab7be8e8e52ee15bed89dd37d857a3",
+  "kazy_model": "Kazybek/dexterous-visionik-v1",
+  "kazy_model_revision": "ab823f483316f619f091c7a2201249b8ef1f5127",
+  "weight_verification": "The frozen exporter checks exact filenames and SHA-256 digests against evaluation.kazy_release.HASHES before staging.",
+  "weight_files_sha256": {
+    ".gitattributes": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+    "ATTRIBUTION.md": "2666253b3a1e2eaf3e88f7041b89d29564fe8c363da04d7a9653010359bf1a6d",
+    "README.md": "1b7a11f955b906ccf60fc1a83440be4468b55c7b8288783da20a7f3076ae3159",
+    "calibration.npz": "a52fd0e9b106abe1fd365b623806644de684725c87555915fe491c435ce78060",
+    "config.json": "1b26003df8de81bf0759dc4ce33142e23464eaf5350ada084bf5274695da6ef5"
+  },
+  "calibration_npz_arrays": {
+    "stage_heights": {
+      "dtype": "float64",
+      "shape": [
+        9
+      ]
+    },
+    "goal_arm_q": {
+      "dtype": "float64",
+      "shape": [
+        6
+      ]
+    },
+    "control": {
+      "dtype": "float64",
+      "shape": [
+        8
+      ]
+    }
+  },
+  "export_command": "python -m evaluation.challengers.fixture.export DEST --guarded",
+  "export_commit": "32a3e5ce1e0fdbc3ffb63619f32ac93204b988cc",
+  "export_git_tree": "f2ed3b1c20c8facc6846a7723b0e47c54e6ed21a",
+  "selftest_matches_participant_script": true,
+  "manifest": {
+    "schema_version": 3,
+    "contract": "v0",
+    "entry_point": "fixture.guarded:GuardedFixturePolicy"
+  },
+  "mounted_submission_files_sha256": {
+    "ATTRIBUTION.md": "2666253b3a1e2eaf3e88f7041b89d29564fe8c363da04d7a9653010359bf1a6d",
+    "challenger.py": "06003d31a1ea0ae7b65b5827895a231f38bb34a9636d80df232fb20748b456e4",
+    "fixture/__init__.py": "41cf7a68dd805a5d0db3494c2e295423545867ed5e346138b36383ac466bb6f1",
+    "fixture/bolt.py": "e908e8e6bcf4dc91ee1a78a1d11173a977d1cd99ea9f41236bb5f5d0f32f7d16",
+    "fixture/bolt_identity.py": "34b2b52483f5302865021c5dbe97a547c4766d6a7820811fe453d0856a4e6fcc",
+    "fixture/clearance.py": "787534493da8f79c83cbe3d72a5d769e4c2043019f284820a2a512957a29a059",
+    "fixture/guarded.py": "a7eda9b25628414a320aef5cd9b44a850f46ab65ca5d188fe8ce405c5f8a707a",
+    "fixture/nut.py": "d3d6053c9be143896aec933c7c9ba2c46be3ac7448964a1e3ff0bd070183b1b8",
+    "fixture/perception.py": "e060bb51e4e281da579aa97e0e9b3299e20beb2f8a77377195ba86cd775352ed",
+    "fixture/policy.py": "88754a0811dd8aacc7f8ce430f3240f6dbbab1662149f5071ace9ed165c903ea",
+    "hybrid/__init__.py": "89b2d99dc40d9a007ba2ddd06ba212ede9a7e49bc1dd688d11018a64c93353c6",
+    "hybrid/planner.py": "b16826da0072edaed1b394e218b6eaf3bbe6598bbcf1cfc1c7500f12105a3b07",
+    "hybrid/policy.py": "9d9beb176a15edd165b515104dd024acc4a728f73303cc8c2258305f937c4cdb",
+    "kinematics.py": "50556d2e72ec56760f7d5f016e6f9d17c334085c04c4a39fd534b6284d94ded5",
+    "manifest.json": "585aeaefb6bc436acbf9e8ad4d4d8c404f954e00ebbadda0f047df170a052b7f",
+    "parameters.py": "46bcd900fb9959da8637933469694ee8992967ef90dcc205c4219c8f27c9636d",
+    "scripts/make_example_weights.py": "4e45a043fb78e6bb1302d71a9a1c7b26cdc467b8d9a45a5abc85a00182d7623d",
+    "scripts/sample_obs/goal-left.jpg": "c7d2f1cc8901850485118a52fcbfa646f30daa6eba915896c4d051c6d2dd6729",
+    "scripts/sample_obs/goal-right.jpg": "5614c888da0bcdbba654f455f5c1675f2a0dbefff9b62435b56661043b3ee316",
+    "scripts/sample_obs/goal-wrist.jpg": "c1f576964927283877fece2f186abd979816a88d9d2f668f4f079ca203f4f8f9",
+    "scripts/sample_obs/left.jpg": "01ce1527c5614c943ee4ecafe782c14ba3350689479f11f32a2d3896951cfba2",
+    "scripts/sample_obs/right.jpg": "fe0fda38b20502cc0191b6c18a47f5a2d5f72bbf72e9451ee8e4400fee143376",
+    "scripts/sample_obs/wrist.jpg": "5d3dc7a3d2d11a9e8c94e740dd59a99edcedfdb2a3b8200a22db6e343f9f5217",
+    "scripts/selftest.py": "e079a54c1a25707cb2e4fa2048993d96959e63f47fdc3393adc4ff280785a906",
+    "tray.py": "7478608f9b1b145a18e2a28e56072e0505fc06610db9dbfa3b9b2c7ebc28f00c",
+    "vision.py": "954b554113f5b4f4a5f153f0842f3e0ea68ccd171953a075c46ed45c2d9427f3",
+    "washer.py": "c1ab1c7b4383152690a62ca1d1fe1ea7e54a4565f230d8def3ccb0c53fa572da"
+  },
+  "participant_pack_published_from": "f864e36a1fd1d948222db176a43043a7e3b8db03",
+  "participant_archive_sha256_from_repo_pin": "c0273d7860575cea92398587577cbc1ff540fd40af9e31ec07301dc9effcdffe",
+  "release_manifest_file_sha256": "8769968e2581d0870ac0db0c5ed7cc15526cec0919071f1f060a08fe8c8942df",
+  "release_id": "rc-policy-v13",
+  "policy_image_repository": "ghcr.io/lucasucal/rc-policy",
+  "policy_image_manifest_digest": "sha256:2f1c2229eb45fd94bba7bdaf0bee623246d96f2664f24396ff41adc872842f99",
+  "policy_platform": "linux/arm64",
+  "policy_platform_digest_observed": "sha256:44c732f59be0be553e9ed6a1b2094f01d6065a0394280f4b6038f02816a40375",
+  "policy_platform_config_digest_from_release": "sha256:54a9a0b44531467b2fcae571762a07ab1c7c13e3de859196742623fe54a8fae0",
+  "engine_image_digest": "sha256:8a37728ec03fb665808232083e397a79e91b0c4d7f7ae9b1ac86ac9456cc3732",
+  "engine_image_revision_label": "f864e36a1fd1d948222db176a43043a7e3b8db03",
+  "engine_readyz": {
+    "ready": true,
+    "tasks": [
+      "bolt_to_tray",
+      "bolt_and_nut_to_fixture"
+    ],
+    "schema_version": 3,
+    "scorer": "engine-v2",
+    "build": {
+      "mujoco_gl": "osmesa",
+      "jpeg_quality": 90,
+      "render_offsamples": "0",
+      "safety_stop": "measure",
+      "mujoco": "4.0.1",
+      "pillow": "13.0.0"
+    }
+  },
+  "engine_published_ports": {},
+  "launcher_image_digest": "sha256:d23a15a138fd2bf33f03436b509a15ae17636d91a0a70e257dd6f7dc2f41b820",
+  "launcher_source_check": {
+    "files_matching_imported_pack": 35,
+    "scope": "All .py files under /pack/practice, /pack/checks/rc_checks and /pack/runner/rc_runner in the launcher image."
+  },
+  "host_cpu": "Apple M4 Pro",
+  "docker_desktop_version": "4.87.0 (236836)",
+  "docker_engine_version": "29.7.2",
+  "docker_vm": {
+    "cpu_count": 12,
+    "memory_bytes": 8319238144,
+    "architecture": "aarch64"
+  },
+  "policy_container": {
+    "user": "10001:10001",
+    "network": "rc-policy-internal",
+    "read_only_root": true,
+    "read_only_mounts": [
+      "/submission",
+      "/weights"
+    ],
+    "gpu_requests": null
+  },
+  "launcher_argv": [
+    "--repo",
+    "/Users/vikkash/.t3/worktrees/reality-check-hack/t3-38ebf0ec-a1670c735efc5bd2/.local/guarded-official-practice/candidate",
+    "--work-dir",
+    "/Users/vikkash/.t3/worktrees/reality-check-hack/t3-38ebf0ec-a1670c735efc5bd2/.local/guarded-official-practice/work",
+    "--weights-dir",
+    "/Users/vikkash/.t3/projects/reality-check-hack/.local/releases/kazy/4437ceb9dcab7be8e8e52ee15bed89dd37d857a3-ab823f483316f619f091c7a2201249b8ef1f5127/weights",
+    "--release",
+    "/pack/runtime/release.json",
+    "--gpus",
+    "none",
+    "--judged",
+    "--scenario-seconds",
+    "60",
+    "--seeds",
+    "0-3",
+    "--tasks",
+    "bolt_to_tray,bolt_and_nut_to_fixture",
+    "--engine",
+    "http://172.17.0.4:8090",
+    "--journal-dir",
+    "/Users/vikkash/.t3/worktrees/reality-check-hack/t3-38ebf0ec-a1670c735efc5bd2/.local/guarded-official-practice/journals"
+  ],
+  "selftest_started_utc": "2026-11-28T15:14:09Z",
+  "selftest_finished_utc": "2026-11-28T15:14:13Z"
+}
