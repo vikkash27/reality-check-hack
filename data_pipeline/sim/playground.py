@@ -42,7 +42,7 @@ def load_policy(release):
     verify(release)
     source = release / "code"
     # The published SHA alone doesn't detect edits to a local checkout.
-    if subprocess.check_output(["git", "-C", str(source), "status", "--porcelain"]):
+    if subprocess.check_output(["git", "-C", str(source), "status", "--porcelain", "--", ".", ":(exclude)__pycache__"]):
         raise ValueError("VisionIK source checkout has local changes")
     sys.path[:0] = [str(source), str(REPO / "rc_sdk")]
     os.environ["RC_WEIGHTS_DIR"] = str(release / "weights")
@@ -66,6 +66,10 @@ def force_open(variant, stage, offset, has_retried):
 
 def label(rows, variant, success):
     injected = [r["step"] for r in rows if r["injected"]]
+    # A retry begins a new grasp attempt. Exclude every action from any failed earlier attempt.
+    retry_starts = [r["step"] for i, r in enumerate(rows) if r["stage"] == "retry"
+                    and (i == 0 or rows[i - 1]["stage"] != "retry")]
+    last_retry = retry_starts[-1] if retry_starts else 0
     for row in rows:
         if variant == "clean":
             segment = "clean"
@@ -76,7 +80,7 @@ def label(rows, variant, success):
         else:
             segment = "prefix"
         row["segment"] = segment
-        row["imitation_ok"] = bool(success and segment in {"clean", "recovery"})
+        row["imitation_ok"] = bool(success and row["step"] >= last_retry and segment in {"clean", "recovery"})
 
 
 def write_json(path, value):
