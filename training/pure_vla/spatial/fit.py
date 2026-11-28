@@ -135,10 +135,26 @@ def main(args):
     start=time.monotonic()
     manifest_path=args.data/"manifest.json"
     manifest=json.loads(manifest_path.read_text())
-    train_rows=[r for r in manifest["records"] if r["split"]=="train"]
-    val_rows=[r for r in manifest["records"] if r["split"]=="validation"]
-    if len(train_rows)!=300 or len(val_rows)!=12 or {r["scene_group"] for r in train_rows}&{r["scene_group"] for r in val_rows}:
-        raise ValueError("Frozen parent split differs")
+    membership=args.membership.read_bytes()
+    if sha256(membership).hexdigest()!=args.membership_sha256:
+        raise ValueError("Certified membership identity changed")
+    audit=json.loads(membership)
+    if sha256(manifest_path.read_bytes()).hexdigest()!=audit["prepared_sha256"]:
+        raise ValueError("Data and target receipt disagree")
+    retained={r["seed"]:r for r in audit["records"] if r["role"]=="retained"}
+    by_split={"train":[],"validation":[]}
+    for raw in manifest["records"]:
+        if raw["seed"] not in retained:
+            continue
+        row=retained[raw["seed"]]
+        if (raw["sha256"]!=row["prepared_sha256"] or raw["trajectory_sha256"]!=row["trajectory_sha256"]
+                or raw["scene_group"]!=row["scene_group"] or raw["family"] not in ("bolt","fixture")
+                or raw["family"]!=row["family"] or raw["split"]!=row["split"]):
+            raise ValueError("Invalid retained training or validation layout")
+        by_split[raw["split"]].append(raw)
+    train_rows,val_rows=by_split["train"],by_split["validation"]
+    if len(train_rows)!=201 or len(val_rows)!=8 or {r["scene_group"] for r in train_rows}&{r["scene_group"] for r in val_rows}:
+        raise ValueError("Expected mutually exclusive sets of 201 and 8 retained physical layouts")
     train=Data(args.data,train_rows)
     val=Data(args.data,val_rows)
     args.out.mkdir(parents=True,exist_ok=False)
@@ -155,6 +171,7 @@ def main(args):
                 seed=SEED, params=sum(p.numel() for p in model.parameters()),batch=args.batch,
                 train=train.summary(),validation=val.summary(),training_index=manifest["index_sha256"],
                 prepared_manifest_sha256=sha256(manifest_path.read_bytes()).hexdigest(),
+                membership_sha256=args.membership_sha256, partitions=audit["partitions"],
                 report_only_state=["sampling phase","applied target transitions","terminal mask"],
                 validation_metric="equal parent-average and category-average masked imitation loss",
                 initial_sha256=sha256(b"".join(p.detach().cpu().numpy().tobytes() for p in model.parameters())).hexdigest(),
@@ -225,6 +242,8 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("data",type=Path)
     parser.add_argument("out",type=Path)
+    parser.add_argument("--membership",type=Path,required=True)
+    parser.add_argument("--membership-sha256",required=True)
     parser.add_argument("--steps",type=int,default=4000)
     parser.add_argument("--batch",type=int,default=96)
     main(parser.parse_args())
