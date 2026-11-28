@@ -1,11 +1,11 @@
 """Independent stock draws. Allocation and variation are fixed before seeing outcomes."""
 
-from pathlib import Path
-from functools import cache
-import json
 import importlib.util
+import json
 import os
 import sys
+from functools import cache
+from pathlib import Path
 
 STOCK = "03d8ec54292b89913c1c707f3738b4cf98b6d554"
 PACK = "60b22acaa2deda6b93b18d8af04e178f62a7c561"

@@ -1,17 +1,18 @@
 """Stream six-view training windows with aligned public state and 16 real applied commands."""
 
 import argparse
-from contextlib import contextmanager
 import hashlib
 import io
 import json
-from pathlib import Path
 import subprocess
 import tarfile
 import tempfile
+from contextlib import contextmanager
+from pathlib import Path
 
 import numpy as np
 from PIL import Image
+
 from training.playground_fit_data import frame_array
 from training.transfer_fit_data import validate
 
@@ -126,26 +127,28 @@ def windows(source, split="train", per_episode=None):
         members = {str(e["seed"]) + ".tar": e for e in shard["episodes"]}
         if not any(e["split"] == split for e in members.values()):
             continue
-        with get(shard["path"], shard["sha256"]) as path:
-            with subprocess.Popen(
+        with (
+            get(shard["path"], shard["sha256"]) as path,
+            subprocess.Popen(
                 ["zstd", "-dc", str(path)],
                 stdout=subprocess.PIPE,
                 stderr=subprocess.DEVNULL,
-            ) as z:
-                try:
-                    with tarfile.open(fileobj=z.stdout, mode="r|") as tar:
-                        for member in tar:
-                            ep = members.pop(member.name)
-                            if ep["split"] == split:
-                                yield from episode_windows(
-                                    tar.extractfile(member), ep, per_episode
-                                )
-                    # Drain any remaining tar padding before checking the decoder.
-                    z.stdout.read()
-                    if z.wait() or members:
-                        raise ValueError("Incomplete shard")
-                finally:
-                    z.stdout.close()
+            ) as z,
+        ):
+            try:
+                with tarfile.open(fileobj=z.stdout, mode="r|") as tar:
+                    for member in tar:
+                        ep = members.pop(member.name)
+                        if ep["split"] == split:
+                            yield from episode_windows(
+                                tar.extractfile(member), ep, per_episode
+                            )
+                # Drain any remaining tar padding before checking the decoder.
+                z.stdout.read()
+                if z.wait() or members:
+                    raise ValueError("Incomplete shard")
+            finally:
+                z.stdout.close()
 
 
 if __name__ == "__main__":
@@ -164,4 +167,4 @@ if __name__ == "__main__":
     ):
         seeds.add(row["seed"])
         count += 1
-    print(json.dumps(dict(episodes=len(seeds), windows=count, split=a.split)))
+    print(json.dumps({"episodes": len(seeds), "windows": count, "split": a.split}))

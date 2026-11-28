@@ -1,15 +1,15 @@
 """Publish a content-addressed prefix only after the bytes have returned from Modal."""
 
 import argparse
-from collections import Counter
 import fcntl
 import hashlib
 import json
 import os
-from pathlib import Path
 import subprocess
 import tarfile
 import time
+from collections import Counter
+from pathlib import Path
 
 import modal
 
@@ -58,14 +58,14 @@ def run(root):
     if index.exists():
         doc = json.loads(index.read_text())
     else:
-        doc = dict(
-            version=1,
-            volume=VOLUME,
-            environment="main",
-            stock=STOCK,
-            pack=PACK,
-            shards=[],
-        )
+        doc = {
+            "version": 1,
+            "volume": VOLUME,
+            "environment": "main",
+            "stock": STOCK,
+            "pack": PACK,
+            "shards": [],
+        }
     known = {ep["seed"] for s in doc["shards"] for ep in s["episodes"]}
     hashes = {ep["initial_hash"] for s in doc["shards"] for ep in s["episodes"]}
     while True:
@@ -134,9 +134,12 @@ def run(root):
         remote = f"{PREFIX}/shards/{sha}.tar.zst"
         upload(volume, archive, remote)
         doc["shards"].append(
-            dict(
-                path=remote, sha256=sha, bytes=archive.stat().st_size, episodes=episodes
-            )
+            {
+                "path": remote,
+                "sha256": sha,
+                "bytes": archive.stat().st_size,
+                "episodes": episodes,
+            }
         )
         checkpoint = root / "staging" / "index.json"
         doc["train_counts"] = dict(counts(doc["shards"]))
@@ -147,12 +150,12 @@ def run(root):
         os.replace(checkpoint, index)
         dump(
             root / "latest.json",
-            dict(
-                volume=VOLUME,
-                path=index_path,
-                sha256=index_sha,
-                train_counts=doc["train_counts"],
-            ),
+            {
+                "volume": VOLUME,
+                "path": index_path,
+                "sha256": index_sha,
+                "train_counts": doc["train_counts"],
+            },
         )
         for ep in episodes:
             known.add(ep["seed"])
