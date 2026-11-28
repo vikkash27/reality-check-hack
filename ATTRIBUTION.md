@@ -4,6 +4,10 @@ This package is the team's scripted camera/IK controller for Reality Check.
 Its baseline controller source is the team's revision
 `b875c3463ba0c9daad6aa56164bf22a02682d050`; release packaging adds explicit
 numeric calibration loading without changing the calibrated control sequence.
+The washer extension starts from team revision
+`a57584c72fa6714431e67f9361070750d7716c20` on `eval/washer-pickup`. It adds live-wrist
+washer localization and separate grasp/release calibration while retaining the
+existing bolt sequence. Team source: <https://github.com/vikkash27/reality-check-hack>.
 
 The official Reality Check contestant pack supplies the API, public robot and
 fixture geometry, camera calibration and fixed goal capture pose used here:

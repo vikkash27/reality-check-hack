@@ -17,6 +17,7 @@ class Parameters:
     heights: dict
     goal_arm_q: np.ndarray
     control: dict
+    washer: dict | None = None
 
 
 def load_parameters(directory=None):
@@ -26,16 +27,21 @@ def load_parameters(directory=None):
     try:
         config = json.loads((root / "config.json").read_text())
         if not isinstance(config, dict) or config.get("format") != "visionik-calibration" \
-                or type(config.get("schema_version")) is not int or config["schema_version"] != 1 \
+                or type(config.get("schema_version")) is not int or config["schema_version"] not in (1, 2) \
                 or config.get("calibration_file") != "calibration.npz" \
                 or config.get("goal_camera") != "public-practice-fixed-pose":
             raise ValueError("unsupported calibration config")
         with np.load(root / "calibration.npz", allow_pickle=False) as data:
             required = {"stage_heights", "goal_arm_q", "control"}
+            if config["schema_version"] == 2:
+                required.add("washer_control")
             if set(data.files) != required:
                 raise ValueError("calibration tensor names do not match schema")
             arrays = {name: data[name].copy() for name in required}
-        for name, shape in (("stage_heights", (9,)), ("goal_arm_q", (6,)), ("control", (8,))):
+        shapes = [("stage_heights", (9,)), ("goal_arm_q", (6,)), ("control", (8,))]
+        if "washer_control" in arrays:
+            shapes.append(("washer_control", (3,)))
+        for name, shape in shapes:
             array = arrays[name]
             if array.shape != shape or array.dtype.kind != "f" or not np.isfinite(array).all():
                 raise ValueError(f"invalid numeric calibration: {name}")
@@ -57,6 +63,13 @@ def load_parameters(directory=None):
             if control[index] != int(control[index]):
                 raise ValueError("step counts and retry counts must be integers")
         q.setflags(write=False)
-        return Parameters(dict(zip(STAGES, heights)), q, dict(zip(CONTROLS, control)))
+        washer = None
+        if "washer_control" in arrays:
+            grasp, release, tolerance = arrays["washer_control"]
+            if not (.11464 <= grasp <= .122 and .155 <= release <= .22
+                    and .0005 <= tolerance <= .005):
+                raise ValueError("washer calibration outside supported range")
+            washer = dict(grasp_m=grasp, release_m=release, near_m=tolerance)
+        return Parameters(dict(zip(STAGES, heights)), q, dict(zip(CONTROLS, control)), washer)
     except (OSError, ValueError, TypeError, KeyError) as exc:
         raise RuntimeError(f"VisionIK calibration could not load from {root}: {exc}") from exc

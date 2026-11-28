@@ -1,4 +1,4 @@
-"""Locate a moved bolt in side RGB and refine its tabletop pose in wrist RGB."""
+"""Localize bolts and washers from contestant side and wrist RGB views."""
 import base64
 
 import cv2
@@ -64,3 +64,24 @@ def wrist_target(image, proprio, prior):
     if candidates:
         return min(candidates, key=lambda candidate: candidate[0])[1:]
     return None
+
+
+def wrist_washer(image, proprio, prior):
+    """Locate the broad, nearly circular M33 washer from live wrist RGB."""
+    camera = wrist_camera(proprio)
+    rgb = image.astype(np.int16)
+    mask = (rgb.mean(2) > 116) & (np.ptp(rgb, axis=2) < 46)
+    candidates = []
+    for pixels in blobs(mask, 25):
+        xy = on_plane(pixels, camera, TABLE_Z + .005)[:, :2]
+        centre = xy.mean(axis=0)
+        distance = 0. if prior is None else np.linalg.norm(centre - prior)
+        if distance > .085 or not (.3 < centre[0] < .95 and -.6 < centre[1] < .3):
+            continue
+        values = np.linalg.eigvalsh(np.cov(xy.T))
+        length, width = np.sqrt(np.maximum(values[::-1], 0)) * 3.46
+        # The M33 washer's 60 mm outer diameter separates it from the smaller
+        # clutter nuts. Orientation around its normal is irrelevant to grasp.
+        if .047 < length < .080 and .043 < width < .075 and length < 1.3 * width:
+            candidates.append((distance + abs(length - .06) + abs(width - .06), centre))
+    return min(candidates, key=lambda item: item[0])[1] if candidates else None
