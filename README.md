@@ -15,6 +15,8 @@ Shared workspace for **Vikkash Sureshkumar and three teammates**: [github.com/vi
 
 **First submission.** Kazy owns the scripted baseline and its first pass through the submission pipeline. Vikkash coordinates the shared hourly slot. Record the exact code and model revisions, acceptance timestamp and result on the [task board](docs/team/TASK_BOARD.md#first-submission--kazy).
 
+**Benchmark console.** Run the Mac console with `make local-engine` and `make bench`. Open saved results in the hosted viewer or run the public and pressure suites locally. [Benchmark guide](docs/BENCHMARK_CONSOLE.md)
+
 ## Four owners
 
 | Owner | Owns | Primary paths |
