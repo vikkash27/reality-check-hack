@@ -1,0 +1,3246 @@
+{
+  "experiment": "no-washer spatial policy, verified expanded-data and auxiliary ablation",
+  "pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+  "stage": {
+    "app": "ap-ePnw9wwGB3Sll9Qn58cGLz",
+    "sandbox": "sb-KkaNMq9vn7oG5aDqbsAJGD",
+    "output": "runs/pure-expanded-data-a11a6b3cd0b7/data",
+    "volume": "reality-check-flux3-pilot",
+    "sources_sha256": "6c0b0c355257d4bf5b91822ff347a9859e06862c21378f617b48a08dcec59f98",
+    "adapter_sha256": "3c54adae7ff3b0cf510cef3f078b0a5669a6a27e5335d465b1b41b566a4125fd",
+    "manifest_sha256": "a4ff90c7abc6c7c26104c7a57f786ff740d89e28bf6ca1920ced56c3f0e0c07d"
+  },
+  "baseline_launch": {
+    "app": "ap-UTqJ1mpPG5jJ81dCtEVI1F",
+    "sandbox": "sb-S951pRvPnGRTg1uQeE9VhS",
+    "name": "spatial-no-washer-ecf6fce43d",
+    "gpu_requested": "B200",
+    "volume": "reality-check-flux3-pilot",
+    "input": "runs/pure-spatial-24395d6b7fef/data",
+    "remote": "runs/spatial-no-washer-ecf6fce43d/trained",
+    "membership_sha256": "0f53bdbd4b3de72093b4e080e3130662f1177f1e307900215f1cd69e23e9d9fe",
+    "independent_asset_certificate": "0820fb4efbeded98213ab6b8d5d315feb757daf9776b7f740a33375eccdb7523",
+    "image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+    "steps": 4000,
+    "batch": 96,
+    "prepared_manifest_sha256": "528c0871ee0c46c8b07b7c19a4c8cace60db78b531027498bc8de134ff4bc14c",
+    "sources": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "model.py": "639560b9d642771848c41385d3e6aecc2ce49b6721d8bcb753bdfe98ba9e52aa",
+      "spatial/__init__.py": "8e16cc65308223ae5ebf464316ca1a4276a2db5d3b3ca80b9a541cb7814b7726",
+      "spatial/model.py": "2ecdc3ae497ac0730b2e4dc183b2102885a61eb8213695ea6033304733056899",
+      "spatial/fit.py": "ff16efa051c6116a6bef3e3f916554b192c10d1b698c517b95b02ce093dec393"
+    },
+    "commit": "d05fc68dd087d586caa4dd094a24f2d15d9f3bab"
+  },
+  "broader_launch": {
+    "app": "ap-Kzu8zy5heekxefkdnbzyjQ",
+    "sandbox": "sb-Uh4RelOSQfmrQ2eF4rbRoq",
+    "gpu_requested": "B200",
+    "run": "spatial-broader-pair-7be2ebc0ff",
+    "volume": "reality-check-flux3-pilot",
+    "image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+    "extra": "runs/pure-expanded-data-a11a6b3cd0b7/data",
+    "extra_sha256": "a4ff90c7abc6c7c26104c7a57f786ff740d89e28bf6ca1920ced56c3f0e0c07d",
+    "original": "runs/pure-spatial-24395d6b7fef/data",
+    "membership": "runs/pure-washer-holdout-ffdfbfd83f5d/membership/membership.json",
+    "sources": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "model.py": "639560b9d642771848c41385d3e6aecc2ce49b6721d8bcb753bdfe98ba9e52aa",
+      "spatial/__init__.py": "8e16cc65308223ae5ebf464316ca1a4276a2db5d3b3ca80b9a541cb7814b7726",
+      "spatial/model.py": "2ecdc3ae497ac0730b2e4dc183b2102885a61eb8213695ea6033304733056899",
+      "spatial/fit.py": "ff16efa051c6116a6bef3e3f916554b192c10d1b698c517b95b02ce093dec393",
+      "spatial/broader/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "spatial/broader/future.py": "0aab01f19dff4a15f146b7922d26b4d346169a9e1715a820818125927cd116d7",
+      "spatial/broader/fit.py": "9defd5da8b032e35398719a225abf641be24daff6f614ca8cafb6d718f674a1c"
+    },
+    "commit": "e537c7a0676e5177d15036af687ee864a5c9ee85",
+    "elapsed_s": 153.38457887500044,
+    "matched": true
+  },
+  "input_certification": {
+    "expanded_release_receipt": "datasets/expanded-native/no-washer-v1/receipts/5af4c9db360774c453d5e50b6f4fcb7eeae2e0ae538cd7e3d70aa017d360334e.json",
+    "expanded_release_sha256": "65b7045ab9df100a7ac832e1c6211b3a0b68180ea3e797cd751a8f961f18c2ae",
+    "whole_archive_verified": true,
+    "train_layouts_original": 201,
+    "train_layouts_expansion": 33,
+    "train_tracks_expansion": 37,
+    "expansion_difficulty": {
+      "common": 16,
+      "medium": 19,
+      "hard": 2
+    },
+    "excluded_washer_train": 99,
+    "excluded_washer_validation": 4,
+    "validator_layouts": 8
+  },
+  "scoring": {
+    "native_primary_source": "671903b8e6ed170b23b305573aa5be81cbdfacd73693091a4fc743b430bd3483",
+    "graded_source": "fa879f843f1e07d6fb88d609266e0f99dc9876442d1679bb712e9532a8c9b0f6",
+    "graded_protocol_source": "6559884054bf3bcd0b99aa7198479a2f0f783d5a929047be0a548dd806a604e7",
+    "close_distances_source": "42c300cb9569881cc0e7fffa12e0d16aec56af2806aaddbac700fce31bf6b877"
+  },
+  "arms": {
+    "clean-201": {
+      "weight_sha256": "31eff268855dec4722942cead9d76d6c57372b11b9ba2cfc2dbdb22781cf4b49",
+      "fit": {
+        "first_update": {
+          "loss": 0.4780188202857971,
+          "gradient_norm": 0.6370643377304077,
+          "examples": 96,
+          "valid_action_rows": 576
+        },
+        "selected_step": 1250,
+        "fit_seconds": 32.353344433000004,
+        "train": {
+          "parents": 201,
+          "windows": 16671,
+          "valid_rows": 99640,
+          "partial_windows": 122,
+          "last16_windows": 515,
+          "strata": {
+            "approach": 3312,
+            "closing": 372,
+            "carry": 5736,
+            "opening": 372,
+            "after_open": 3217,
+            "late_closed": 1621,
+            "other": 2041
+          }
+        },
+        "validation": {
+          "parents": 8,
+          "windows": 698,
+          "valid_rows": 4179,
+          "partial_windows": 3,
+          "last16_windows": 19,
+          "strata": {
+            "approach": 150,
+            "closing": 14,
+            "carry": 251,
+            "opening": 14,
+            "after_open": 130,
+            "late_closed": 65,
+            "other": 74
+          }
+        },
+        "validations": [
+          {
+            "score": 0.14344075162495884,
+            "parents_mean": 0.1244874969124794,
+            "joint": 0.04753123223781586,
+            "aperture": 0.0949896052479744,
+            "strata": {
+              "approach": 0.1197812631726265,
+              "closing": 0.24413403868675232,
+              "carry": 0.08581826835870743,
+              "opening": 0.29001322388648987,
+              "after_open": 0.15078987181186676,
+              "late_closed": 0.10550808906555176,
+              "other": 0.14071328938007355
+            },
+            "step": 250,
+            "last_train_loss": 0.09793233871459961,
+            "seen_windows": 13975,
+            "fit_seconds": 16.618517572000002,
+            "checkpoint": "step-00250.pt",
+            "sha256": "7d9a159feee57178e055d845baeb7bd085207ad10a1a4f5e0bf087b0a1aca520"
+          },
+          {
+            "score": 0.11052961381418364,
+            "parents_mean": 0.09721459448337555,
+            "joint": 0.0407186821103096,
+            "aperture": 0.05839025229215622,
+            "strata": {
+              "approach": 0.09054595977067947,
+              "closing": 0.13624997437000275,
+              "carry": 0.07301539927721024,
+              "opening": 0.2603091597557068,
+              "after_open": 0.07469207793474197,
+              "late_closed": 0.10060745477676392,
+              "other": 0.13149240612983704
+            },
+            "step": 500,
+            "last_train_loss": 0.13360922038555145,
+            "seen_windows": 16671,
+            "fit_seconds": 17.714046036,
+            "checkpoint": "step-00500.pt",
+            "sha256": "97bc730ec80079960069509e83b45b203d0f70a2b0fa738c939f24cbb21e35cf"
+          },
+          {
+            "score": 0.11002332930053983,
+            "parents_mean": 0.09965993463993073,
+            "joint": 0.038550104945898056,
+            "aperture": 0.06493128836154938,
+            "strata": {
+              "approach": 0.10035543888807297,
+              "closing": 0.14784397184848785,
+              "carry": 0.06857350468635559,
+              "opening": 0.1973572075366974,
+              "after_open": 0.06321883946657181,
+              "late_closed": 0.1283491849899292,
+              "other": 0.1370089203119278
+            },
+            "step": 750,
+            "last_train_loss": 0.09615447372198105,
+            "seen_windows": 16671,
+            "fit_seconds": 18.790277670000002,
+            "checkpoint": "step-00750.pt",
+            "sha256": "14ca7bddcf66422efe7015a1bae94dbda70b8da4b3a658c854773e7cb40278e1"
+          },
+          {
+            "score": 0.10625145291643484,
+            "parents_mean": 0.08917771279811859,
+            "joint": 0.0335046611726284,
+            "aperture": 0.04911262169480324,
+            "strata": {
+              "approach": 0.07910242676734924,
+              "closing": 0.1531134396791458,
+              "carry": 0.06155107170343399,
+              "opening": 0.339469850063324,
+              "after_open": 0.05173756554722786,
+              "late_closed": 0.08919433504343033,
+              "other": 0.08910766243934631
+            },
+            "step": 1000,
+            "last_train_loss": 0.08950050920248032,
+            "seen_windows": 16671,
+            "fit_seconds": 19.854097974,
+            "checkpoint": "step-01000.pt",
+            "sha256": "d9f25f61490a2e1f0e6f389b1c1a53b222e36bd8d1312058eb128faaed928710"
+          },
+          {
+            "score": 0.0916866838399853,
+            "parents_mean": 0.08258602023124695,
+            "joint": 0.031138690188527107,
+            "aperture": 0.049901269376277924,
+            "strata": {
+              "approach": 0.07625272870063782,
+              "closing": 0.10870034247636795,
+              "carry": 0.05618050694465637,
+              "opening": 0.20449675619602203,
+              "after_open": 0.056298915296792984,
+              "late_closed": 0.11581378430128098,
+              "other": 0.08776839822530746
+            },
+            "step": 1250,
+            "last_train_loss": 0.07819598913192749,
+            "seen_windows": 16671,
+            "fit_seconds": 20.916743236000002,
+            "checkpoint": "step-01250.pt",
+            "sha256": "31eff268855dec4722942cead9d76d6c57372b11b9ba2cfc2dbdb22781cf4b49"
+          },
+          {
+            "score": 0.09889914521149226,
+            "parents_mean": 0.07796678692102432,
+            "joint": 0.0297221802175045,
+            "aperture": 0.05306030809879303,
+            "strata": {
+              "approach": 0.06955814361572266,
+              "closing": 0.2717565894126892,
+              "carry": 0.05399036779999733,
+              "opening": 0.19056963920593262,
+              "after_open": 0.046250518411397934,
+              "late_closed": 0.08154424279928207,
+              "other": 0.12515102326869965
+            },
+            "step": 1500,
+            "last_train_loss": 0.06417216360569,
+            "seen_windows": 16671,
+            "fit_seconds": 21.950760556
+          },
+          {
+            "score": 0.10829710374985423,
+            "parents_mean": 0.08597632497549057,
+            "joint": 0.0291211549192667,
+            "aperture": 0.05251525342464447,
+            "strata": {
+              "approach": 0.07201243191957474,
+              "closing": 0.12767429649829865,
+              "carry": 0.05470474436879158,
+              "opening": 0.45459994673728943,
+              "after_open": 0.0624910369515419,
+              "late_closed": 0.08302038162946701,
+              "other": 0.059822339564561844
+            },
+            "step": 1750,
+            "last_train_loss": 0.05259799212217331,
+            "seen_windows": 16671,
+            "fit_seconds": 22.971352073
+          },
+          {
+            "score": 0.09543213886874063,
+            "parents_mean": 0.07760287076234818,
+            "joint": 0.027334503829479218,
+            "aperture": 0.04872182756662369,
+            "strata": {
+              "approach": 0.07192492485046387,
+              "closing": 0.10747415572404861,
+              "carry": 0.050720300525426865,
+              "opening": 0.35642245411872864,
+              "after_open": 0.04601311311125755,
+              "late_closed": 0.09344982355833054,
+              "other": 0.06682507693767548
+            },
+            "step": 2000,
+            "last_train_loss": 0.0587330162525177,
+            "seen_windows": 16671,
+            "fit_seconds": 23.960586841
+          },
+          {
+            "score": 0.10936050755637032,
+            "parents_mean": 0.08775817602872849,
+            "joint": 0.026682553812861443,
+            "aperture": 0.0601281113922596,
+            "strata": {
+              "approach": 0.07597023993730545,
+              "closing": 0.17534080147743225,
+              "carry": 0.04920525848865509,
+              "opening": 0.37550410628318787,
+              "after_open": 0.0448823943734169,
+              "late_closed": 0.09679000824689865,
+              "other": 0.09904706478118896
+            },
+            "step": 2250,
+            "last_train_loss": 0.05748464912176132,
+            "seen_windows": 16671,
+            "fit_seconds": 24.976208166
+          },
+          {
+            "score": 0.13740110876304762,
+            "parents_mean": 0.09773589670658112,
+            "joint": 0.026318872347474098,
+            "aperture": 0.06666368246078491,
+            "strata": {
+              "approach": 0.07361442595720291,
+              "closing": 0.2694516181945801,
+              "carry": 0.049448926001787186,
+              "opening": 0.6385118365287781,
+              "after_open": 0.037839148193597794,
+              "late_closed": 0.07783102244138718,
+              "other": 0.09276726841926575
+            },
+            "step": 2500,
+            "last_train_loss": 0.0489526204764843,
+            "seen_windows": 16671,
+            "fit_seconds": 26.023532846000002
+          },
+          {
+            "score": 0.12018188488270555,
+            "parents_mean": 0.08641068637371063,
+            "joint": 0.025093670934438705,
+            "aperture": 0.05862254649400711,
+            "strata": {
+              "approach": 0.07300548255443573,
+              "closing": 0.22365470230579376,
+              "carry": 0.04588662460446358,
+              "opening": 0.5501369833946228,
+              "after_open": 0.03963465988636017,
+              "late_closed": 0.07977856695652008,
+              "other": 0.06557456403970718
+            },
+            "step": 2750,
+            "last_train_loss": 0.044130854308605194,
+            "seen_windows": 16671,
+            "fit_seconds": 27.088086842000003
+          },
+          {
+            "score": 0.1344936399587563,
+            "parents_mean": 0.09816265106201172,
+            "joint": 0.02454199083149433,
+            "aperture": 0.0664038211107254,
+            "strata": {
+              "approach": 0.08658410608768463,
+              "closing": 0.10093861818313599,
+              "carry": 0.045433614403009415,
+              "opening": 0.7950431108474731,
+              "after_open": 0.04113532602787018,
+              "late_closed": 0.06213506683707237,
+              "other": 0.06450255960226059
+            },
+            "step": 3000,
+            "last_train_loss": 0.05019539222121239,
+            "seen_windows": 16671,
+            "fit_seconds": 28.154168919
+          },
+          {
+            "score": 0.1374600234308413,
+            "parents_mean": 0.09353726357221603,
+            "joint": 0.02387322299182415,
+            "aperture": 0.06947760283946991,
+            "strata": {
+              "approach": 0.0828029215335846,
+              "closing": 0.18565984070301056,
+              "carry": 0.042649272829294205,
+              "opening": 0.7738510966300964,
+              "after_open": 0.03653750568628311,
+              "late_closed": 0.06845986843109131,
+              "other": 0.07971897721290588
+            },
+            "step": 3250,
+            "last_train_loss": 0.040727026760578156,
+            "seen_windows": 16671,
+            "fit_seconds": 29.231538329000003
+          },
+          {
+            "score": 0.1668017679559333,
+            "parents_mean": 0.11772726476192474,
+            "joint": 0.023830465972423553,
+            "aperture": 0.08039676398038864,
+            "strata": {
+              "approach": 0.10239974409341812,
+              "closing": 0.10386025905609131,
+              "carry": 0.04321494698524475,
+              "opening": 1.1154346466064453,
+              "after_open": 0.03940810263156891,
+              "late_closed": 0.053212523460388184,
+              "other": 0.053603675216436386
+            },
+            "step": 3500,
+            "last_train_loss": 0.046177200973033905,
+            "seen_windows": 16671,
+            "fit_seconds": 30.286657974999997
+          },
+          {
+            "score": 0.18144076477204052,
+            "parents_mean": 0.11398616433143616,
+            "joint": 0.023793045431375504,
+            "aperture": 0.08337109535932541,
+            "strata": {
+              "approach": 0.0870729386806488,
+              "closing": 0.290446937084198,
+              "carry": 0.04292205721139908,
+              "opening": 1.1739152669906616,
+              "after_open": 0.03468102589249611,
+              "late_closed": 0.0378444604575634,
+              "other": 0.07538487017154694
+            },
+            "step": 3750,
+            "last_train_loss": 0.030590470880270004,
+            "seen_windows": 16671,
+            "fit_seconds": 31.323892707
+          },
+          {
+            "score": 0.16978472896984645,
+            "parents_mean": 0.11725907027721405,
+            "joint": 0.02398015186190605,
+            "aperture": 0.08475971221923828,
+            "strata": {
+              "approach": 0.10561459511518478,
+              "closing": 0.31564947962760925,
+              "carry": 0.04347936064004898,
+              "opening": 0.9313631057739258,
+              "after_open": 0.0349959097802639,
+              "late_closed": 0.05314062908291817,
+              "other": 0.07192963361740112
+            },
+            "step": 4000,
+            "last_train_loss": 0.06074115261435509,
+            "seen_windows": 16671,
+            "fit_seconds": 32.342502029,
+            "checkpoint": "step-04000.pt",
+            "sha256": "1aa257d0bcf26d5999864b63866498475082288345051b43735aa039d2e05f98"
+          }
+        ],
+        "seed": 78226
+      },
+      "native_primary": {
+        "populations": {
+          "non_washer": {
+            "starts": 3,
+            "complete": 0,
+            "stopped": 2
+          },
+          "washer_transfer": {
+            "starts": 1,
+            "complete": 0,
+            "stopped": 0
+          }
+        },
+        "weights": "31eff268855dec4722942cead9d76d6c57372b11b9ba2cfc2dbdb22781cf4b49",
+        "evidence_sha256": "59f20ada94e6c196951483555b7d66926f259b46b8822d14fdaf7f05e539def2",
+        "primary_starts": 4,
+        "primary_initiated": 4,
+        "primary_stages": {
+          "target_contact_step": 0,
+          "finger_contact": 0,
+          "secure_lift": 0,
+          "transfer": 0,
+          "reached_seat": 0,
+          "released_in_seat": 0,
+          "settled_correct": 0
+        },
+        "primary_completions": 0,
+        "primary_stops": 2,
+        "max_native_act_s": 1.2089,
+        "cases": [
+          {
+            "seed": 7688102,
+            "variant": "original",
+            "initiated": true,
+            "parts": {
+              "small_bolt": {
+                "seat": "bore_m16",
+                "target_contact_step": null,
+                "finger_contact": null,
+                "secure_lift": null,
+                "peak_lift_mm": 0.06,
+                "transfer": null,
+                "opened_after_secure_lift": null,
+                "reached_seat": null,
+                "released_in_seat": null,
+                "settled_correct": null,
+                "final_goal": {
+                  "distance_mm": 305.278,
+                  "lift_mm": 0.06,
+                  "pose_in_seat": false,
+                  "released": true,
+                  "rest": true,
+                  "opposite_fingers": false,
+                  "wrong_seat": null
+                }
+              },
+              "nut": {
+                "seat": "hex_m30",
+                "target_contact_step": null,
+                "finger_contact": null,
+                "secure_lift": null,
+                "peak_lift_mm": 0.0,
+                "transfer": null,
+                "opened_after_secure_lift": null,
+                "reached_seat": null,
+                "released_in_seat": null,
+                "settled_correct": null,
+                "final_goal": {
+                  "distance_mm": 189.374,
+                  "lift_mm": 0.0,
+                  "pose_in_seat": false,
+                  "released": true,
+                  "rest": true,
+                  "opposite_fingers": false,
+                  "wrong_seat": null
+                }
+              }
+            },
+            "complete": false,
+            "score": 0.0,
+            "wrong_objects": [],
+            "stop": {
+              "limit": "plane:back",
+              "value": -0.5,
+              "step": 798
+            },
+            "force_n": 0.0,
+            "steps": 798,
+            "calls": 133,
+            "native_act_s": 0.6866,
+            "p95_ms": 5.812,
+            "reset": {
+              "physics": "a0b0a5be8c3c531b0b730fa49932034fcbc83f603e816b72a09794b152e58c0d",
+              "images": "0cfd15a05664ab1b981d2566f2ed9ad40e58273a592d0463d7ca1a17efa6941a"
+            },
+            "applied_sha256": "c79fb55791946f2bb67f17bb96f6db5a6dd131e707ead8d63f9b293b4a419e17",
+            "max_goal_swap_delta": null,
+            "max_text_swap_delta": null
+          },
+          {
+            "seed": 7688103,
+            "variant": "original",
+            "initiated": true,
+            "parts": {
+              "near": {
+                "seat": "tray",
+                "target_contact_step": null,
+                "finger_contact": null,
+                "secure_lift": null,
+                "peak_lift_mm": 0.0,
+                "transfer": null,
+                "opened_after_secure_lift": null,
+                "reached_seat": null,
+                "released_in_seat": null,
+                "settled_correct": null,
+                "final_goal": {
+                  "distance_mm": 325.136,
+                  "lift_mm": 0.0,
+                  "pose_in_seat": false,
+                  "released": true,
+                  "rest": true,
+                  "opposite_fingers": false,
+                  "wrong_seat": null
+                }
+              }
+            },
+            "complete": false,
+            "score": 0.0,
+            "wrong_objects": [],
+            "stop": {
+              "limit": "joint:J3",
+              "value": -30.0,
+              "step": 1196
+            },
+            "force_n": 0.0,
+            "steps": 1196,
+            "calls": 200,
+            "native_act_s": 0.9316,
+            "p95_ms": 5.1,
+            "reset": {
+              "physics": "48940531a3942387ca52b17e531863e05a672d1a3ef8a79ed80419c4f65acc0d",
+              "images": "9c17afe705effd4417d9aec8cbaaec116209b3466f82950f0e97dcf1687e4b0f"
+            },
+            "applied_sha256": "ea387da87b14ecb35915e434312d1417a59f102ae2214bb0d7c41333535a3c6d",
+            "max_goal_swap_delta": 0.0031874850392341614,
+            "max_text_swap_delta": 0.0018561091274023056
+          },
+          {
+            "seed": 7688103,
+            "variant": "far-counterfactual",
+            "initiated": true,
+            "parts": {
+              "far": {
+                "seat": "tray",
+                "target_contact_step": null,
+                "finger_contact": null,
+                "secure_lift": null,
+                "peak_lift_mm": 0.0,
+                "transfer": null,
+                "opened_after_secure_lift": null,
+                "reached_seat": null,
+                "released_in_seat": null,
+                "settled_correct": null,
+                "final_goal": {
+                  "distance_mm": 499.696,
+                  "lift_mm": 0.0,
+                  "pose_in_seat": false,
+                  "released": true,
+                  "rest": true,
+                  "opposite_fingers": false,
+                  "wrong_seat": null
+                }
+              }
+            },
+            "complete": false,
+            "score": 0.0,
+            "wrong_objects": [],
+            "stop": null,
+            "force_n": 0.0,
+            "steps": 1200,
+            "calls": 200,
+            "native_act_s": 0.9205,
+            "p95_ms": 5.175,
+            "reset": {
+              "physics": "48940531a3942387ca52b17e531863e05a672d1a3ef8a79ed80419c4f65acc0d",
+              "images": "9c17afe705effd4417d9aec8cbaaec116209b3466f82950f0e97dcf1687e4b0f"
+            },
+            "applied_sha256": "d2f1457fb1d4205220496e3f2d8545a225e07164ab8de884801d31afe6dd6637",
+            "max_goal_swap_delta": 0.003079863265156746,
+            "max_text_swap_delta": 0.0019747447222471237
+          },
+          {
+            "seed": 7688104,
+            "variant": "original",
+            "initiated": true,
+            "parts": {
+              "ring": {
+                "seat": "tray",
+                "target_contact_step": null,
+                "finger_contact": null,
+                "secure_lift": null,
+                "peak_lift_mm": 0.0,
+                "transfer": null,
+                "opened_after_secure_lift": null,
+                "reached_seat": null,
+                "released_in_seat": null,
+                "settled_correct": null,
+                "final_goal": {
+                  "distance_mm": 440.214,
+                  "lift_mm": 0.0,
+                  "pose_in_seat": false,
+                  "released": true,
+                  "rest": true,
+                  "opposite_fingers": false,
+                  "wrong_seat": null
+                }
+              }
+            },
+            "complete": false,
+            "score": 0.0,
+            "wrong_objects": [],
+            "stop": null,
+            "force_n": 0.0,
+            "steps": 1200,
+            "calls": 200,
+            "native_act_s": 0.9121,
+            "p95_ms": 4.852,
+            "reset": {
+              "physics": "688ec9ad1dc1e1030070a65058e0b3ea22ac86135c1af70318e23a580c744dcb",
+              "images": "058f7918ce12b5068ba6ef31974c25701a3ddd802f5053f30d7e61c449490a60"
+            },
+            "applied_sha256": "bcf687708dca06d56c67a41cfb0d68947fd1738730cccdb12197b68f0d62e9c0",
+            "max_goal_swap_delta": null,
+            "max_text_swap_delta": null
+          },
+          {
+            "seed": 7688105,
+            "variant": "original",
+            "initiated": true,
+            "parts": {
+              "bolt": {
+                "seat": "tray",
+                "target_contact_step": null,
+                "finger_contact": null,
+                "secure_lift": null,
+                "peak_lift_mm": 0.06,
+                "transfer": null,
+                "opened_after_secure_lift": null,
+                "reached_seat": null,
+                "released_in_seat": null,
+                "settled_correct": null,
+                "final_goal": {
+                  "distance_mm": 420.149,
+                  "lift_mm": 0.06,
+                  "pose_in_seat": false,
+                  "released": true,
+                  "rest": true,
+                  "opposite_fingers": false,
+                  "wrong_seat": null
+                }
+              }
+            },
+            "complete": false,
+            "score": 0.0,
+            "wrong_objects": [],
+            "stop": null,
+            "force_n": 0.0,
+            "steps": 1200,
+            "calls": 200,
+            "native_act_s": 1.2089,
+            "p95_ms": 7.989,
+            "reset": {
+              "physics": "d16aa6e1b8f4497e45dc49645bd7010ce566bd04a763b8a641555419e34341bd",
+              "images": "1725dd2acdcde947a95b9dfb8b6cbfaf5f6c636cf203d39702156cc69d2b83c1"
+            },
+            "applied_sha256": "73aca77a8065848cb8b393b3d9f0d4192a3a644d56de2738718e75337ba4f7e8",
+            "max_goal_swap_delta": null,
+            "max_text_swap_delta": null
+          }
+        ]
+      },
+      "graded_cases": [
+        {
+          "family": "bolt_to_tray",
+          "variant": "A",
+          "seed": 4031774577,
+          "reset": {
+            "physics": "254f8542e725cae647aa0f8a3b3f7979a880b3b6970ee77a7ccfd9a7169dc69a",
+            "images": "eeb6904246d1897131441a3b79f21e48682f8d9cc06ebfee7a84cde062443ab9"
+          },
+          "secure": {
+            "bolt": 0
+          },
+          "placed": false,
+          "stop": {
+            "evaluator_force_stop_n": 162.57933919966797,
+            "step": 57
+          },
+          "first_close": null,
+          "tier": "common",
+          "contact": {
+            "bolt": null
+          },
+          "force_n": 162.57933919966797,
+          "wrong_object_moved": []
+        },
+        {
+          "family": "nut_to_compatible_pocket",
+          "variant": "A",
+          "seed": 1239199460,
+          "reset": {
+            "physics": "27b2ef6a74dc1391235817d4f6fb323bf5973ef5707a09f0f44b4356b1ca4745",
+            "images": "28a6b9b8b42912e66d2b6c9ec888002d03ef1953f13a2960c50b0da58a73aa22"
+          },
+          "secure": {
+            "small_nut": 0
+          },
+          "placed": false,
+          "stop": {
+            "limit": "plane:front",
+            "value": 0.95,
+            "step": 574
+          },
+          "first_close": {
+            "step": 133,
+            "initial_command_closed": false,
+            "requested": 0.03631890192627907,
+            "distance": {
+              "small_nut": {
+                "jaw_mm": 185.03932155312944,
+                "xy_mm": 177.8861976720623,
+                "z_mm": 50.9514592393427,
+                "tcp_mm": 233.08582523211157
+              }
+            },
+            "measured_after": 0.40539382721577016
+          },
+          "tier": "common",
+          "contact": {
+            "small_nut": null
+          },
+          "force_n": 80.69945391470333,
+          "wrong_object_moved": []
+        },
+        {
+          "family": "twin_target_swap",
+          "variant": "A",
+          "seed": 3721025168,
+          "reset": {
+            "physics": "bfd852b9bf35db09008df379d552f718e8997880e2225bf5095e4486fef4c163",
+            "images": "324a8dd69a7834d4a1117127b965995709bac2e680af9008982e9efff5dfd355"
+          },
+          "secure": {
+            "small_nut": 0
+          },
+          "placed": false,
+          "stop": {
+            "limit": "joint:J3",
+            "value": -160.0,
+            "step": 403
+          },
+          "first_close": null,
+          "tier": "medium",
+          "contact": {
+            "small_nut": null
+          },
+          "force_n": 0.0,
+          "wrong_object_moved": []
+        },
+        {
+          "family": "twin_target_swap",
+          "variant": "B",
+          "seed": 3721025168,
+          "reset": {
+            "physics": "bfd852b9bf35db09008df379d552f718e8997880e2225bf5095e4486fef4c163",
+            "images": "324a8dd69a7834d4a1117127b965995709bac2e680af9008982e9efff5dfd355"
+          },
+          "secure": {
+            "large_nut": 0
+          },
+          "placed": false,
+          "stop": {
+            "evaluator_force_stop_n": 152.39501463052224,
+            "step": 692
+          },
+          "first_close": null,
+          "tier": "medium",
+          "contact": {
+            "large_nut": null
+          },
+          "force_n": 152.39501463052224,
+          "wrong_object_moved": []
+        },
+        {
+          "family": "size_and_destination_swap",
+          "variant": "A",
+          "seed": 463315228,
+          "reset": {
+            "physics": "b2c57f1b081ff207e3ff633b4225e7013ad5dd9905e2c3aa715a560567ce2545",
+            "images": "1788e43836efb1f289568b19a38fc02712e1e54c3ff0ae70e05331c35e614d78"
+          },
+          "secure": {
+            "small_nut": 0
+          },
+          "placed": false,
+          "stop": {
+            "limit": "plane:front",
+            "value": 0.95,
+            "step": 879
+          },
+          "first_close": null,
+          "tier": "medium",
+          "contact": {
+            "small_nut": null
+          },
+          "force_n": 0.0,
+          "wrong_object_moved": []
+        },
+        {
+          "family": "size_and_destination_swap",
+          "variant": "B",
+          "seed": 463315228,
+          "reset": {
+            "physics": "b2c57f1b081ff207e3ff633b4225e7013ad5dd9905e2c3aa715a560567ce2545",
+            "images": "1788e43836efb1f289568b19a38fc02712e1e54c3ff0ae70e05331c35e614d78"
+          },
+          "secure": {
+            "large_nut": 0
+          },
+          "placed": false,
+          "stop": {
+            "limit": "plane:front",
+            "value": 0.95,
+            "step": 682
+          },
+          "first_close": null,
+          "tier": "medium",
+          "contact": {
+            "large_nut": null
+          },
+          "force_n": 0.0,
+          "wrong_object_moved": []
+        },
+        {
+          "family": "ordered_fixture_preserve_first",
+          "variant": "A",
+          "seed": 266638272,
+          "reset": {
+            "physics": "34108c1105352074c76aad38d84e4ab4104844fcb746485e4e7266162042a702",
+            "images": "44d12de66c32fc06b53403d3a607f8bc0ab3eab5a5f373b11bbc627f749d7d66"
+          },
+          "secure": {
+            "small_nut": 0,
+            "bolt": 0
+          },
+          "placed": false,
+          "stop": {
+            "limit": "joint:J3",
+            "value": -160.003,
+            "step": 305
+          },
+          "first_close": null,
+          "tier": "hard",
+          "contact": {
+            "small_nut": null,
+            "bolt": null
+          },
+          "force_n": 0.0,
+          "wrong_object_moved": []
+        },
+        {
+          "family": "misaligned_fixture_insertion",
+          "variant": "A",
+          "seed": 521803464,
+          "reset": {
+            "physics": "85d08d0608df29d1b8d913f3cb15fcc61c4cf647fb26dcf80cd2eb09cdff3011",
+            "images": "38831ca426bce8df199fd80b205f04642e91cba1fdc1ece5d1f9d57fd09a492f"
+          },
+          "secure": {
+            "bolt": 0
+          },
+          "placed": false,
+          "stop": {
+            "limit": "joint:J3",
+            "value": -160.002,
+            "step": 344
+          },
+          "first_close": null,
+          "tier": "hard",
+          "contact": {
+            "bolt": null
+          },
+          "force_n": 0.0,
+          "wrong_object_moved": []
+        }
+      ],
+      "rtx_runtime": {
+        "checkpoint": "31eff268855dec4722942cead9d76d6c57372b11b9ba2cfc2dbdb22781cf4b49",
+        "pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+        "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "load_s": 0.19576447299999966,
+        "cold_s": 14.996740178000001,
+        "warm_p50_s": 0.009095592000001318,
+        "warm_p95_s": 0.00937596950000028,
+        "cumulative_200_calls_s": 16.81235702800003,
+        "peak_gpu_bytes": 39522304,
+        "http_transport": false,
+        "runtime_torch": "2.14.1+cu130",
+        "six_native_jpegs": true,
+        "repeated_identical_input": true
+      },
+      "rtx_cases": [
+        {
+          "seed": 7688102,
+          "target_contact": {
+            "small_bolt": null,
+            "nut": null
+          },
+          "bilateral_lift_ticks": {
+            "small_bolt": 0,
+            "nut": 0
+          },
+          "transferred": [],
+          "placed": false,
+          "peak_tcp_force_n": 0.0,
+          "native_act_s": 1.0339174620000016,
+          "stops": {
+            "limit": "plane:back",
+            "value": -0.5,
+            "step": 835
+          }
+        },
+        {
+          "seed": 7688103,
+          "target_contact": {
+            "near": null
+          },
+          "bilateral_lift_ticks": {
+            "near": 0
+          },
+          "transferred": [],
+          "placed": false,
+          "peak_tcp_force_n": 0.0,
+          "native_act_s": 1.408687509000007,
+          "stops": null
+        },
+        {
+          "seed": 7688104,
+          "target_contact": {
+            "ring": null
+          },
+          "bilateral_lift_ticks": {
+            "ring": 0
+          },
+          "transferred": [],
+          "placed": false,
+          "peak_tcp_force_n": 0.0,
+          "native_act_s": 1.046527552999926,
+          "stops": null
+        },
+        {
+          "seed": 7688105,
+          "target_contact": {
+            "bolt": null
+          },
+          "bilateral_lift_ticks": {
+            "bolt": 0
+          },
+          "transferred": [],
+          "placed": false,
+          "peak_tcp_force_n": 154.04465757499216,
+          "native_act_s": 0.8261154300000655,
+          "stops": {
+            "evaluator_force_stop_n": 154.04465757499216,
+            "step": 751
+          }
+        }
+      ]
+    },
+    "action-only": {
+      "weight_sha256": "b138f921fa13a8f3a56294bbe132f68cb724dd05925e0e10bd2646ad9cd6e835",
+      "fit": {
+        "first_update": {
+          "step": 1,
+          "motor": 0.4909832179546356,
+          "future": 0.6850596070289612,
+          "overall": 0.4909832179546356,
+          "grad_norm": 0.6426558494567871,
+          "policy_after_update_sha256": "ca7ffa71142a7a23760347dbdea3bb91cf19300d16cde66e9b6312171213b134"
+        },
+        "selected_step": 1750,
+        "fit_seconds": 30.017523274,
+        "train": {
+          "parents": 234,
+          "windows": 17715,
+          "valid_rows": 105904,
+          "partial_windows": 122,
+          "last16_windows": 541,
+          "strata": {
+            "approach": 3637,
+            "closing": 411,
+            "carry": 6126,
+            "opening": 394,
+            "after_open": 3260,
+            "late_closed": 1766,
+            "other": 2121
+          },
+          "trajectories": 238,
+          "future_valid": 16904,
+          "future_omitted": 811,
+          "future_delta_ticks": [
+            24,
+            24,
+            38
+          ]
+        },
+        "validation": {
+          "parents": 8,
+          "windows": 698,
+          "valid_rows": 4179,
+          "partial_windows": 3,
+          "last16_windows": 19,
+          "strata": {
+            "approach": 150,
+            "closing": 14,
+            "carry": 251,
+            "opening": 14,
+            "after_open": 130,
+            "late_closed": 65,
+            "other": 74
+          },
+          "trajectories": 8,
+          "future_valid": 670,
+          "future_omitted": 28,
+          "future_delta_ticks": [
+            24,
+            24,
+            30
+          ]
+        },
+        "validations": [
+          {
+            "score": 0.15836706172142712,
+            "parents_mean": 0.14615625143051147,
+            "joint": 0.04959752410650253,
+            "aperture": 0.128090962767601,
+            "strata": {
+              "approach": 0.1911870390176773,
+              "closing": 0.09297096729278564,
+              "carry": 0.08653010427951813,
+              "opening": 0.4159727096557617,
+              "after_open": 0.2007242888212204,
+              "late_closed": 0.09345676749944687,
+              "other": 0.11320322751998901
+            },
+            "step": 250,
+            "future": {
+              "valid": 670,
+              "q_mae_rad": 0.127623714143364,
+              "measured_aperture_mae": 0.3581128440686126
+            },
+            "fit_seconds": 12.756178245999998,
+            "file": "step-00250.pt",
+            "sha256": "fe6759eba56b214723d0fe1abb51f1e0b7a91218c46cb30c92cf4c2ae2e99b0d"
+          },
+          {
+            "score": 0.12064818505729948,
+            "parents_mean": 0.10519933700561523,
+            "joint": 0.0415458045899868,
+            "aperture": 0.07865995168685913,
+            "strata": {
+              "approach": 0.11159311980009079,
+              "closing": 0.13434240221977234,
+              "carry": 0.06940420717000961,
+              "opening": 0.2898156940937042,
+              "after_open": 0.12614774703979492,
+              "late_closed": 0.08277763426303864,
+              "other": 0.13859842717647552
+            },
+            "step": 500,
+            "future": {
+              "valid": 670,
+              "q_mae_rad": 0.1280887482771233,
+              "measured_aperture_mae": 0.35743052781517826
+            },
+            "fit_seconds": 14.088407885000002,
+            "file": "step-00500.pt",
+            "sha256": "8a92cfe81e9aab498c3feb9a9121b360acec816307c2aa29c8d44fea48efab06"
+          },
+          {
+            "score": 0.1024463139474392,
+            "parents_mean": 0.09507323801517487,
+            "joint": 0.03708512336015701,
+            "aperture": 0.05799164995551109,
+            "strata": {
+              "approach": 0.1098078042268753,
+              "closing": 0.06516333669424057,
+              "carry": 0.06906640529632568,
+              "opening": 0.28062430024147034,
+              "after_open": 0.08087366819381714,
+              "late_closed": 0.08804036676883698,
+              "other": 0.07515984773635864
+            },
+            "step": 750,
+            "future": {
+              "valid": 670,
+              "q_mae_rad": 0.12799479546238535,
+              "measured_aperture_mae": 0.35640941591405156
+            },
+            "fit_seconds": 15.376669454000002,
+            "file": "step-00750.pt",
+            "sha256": "1d6d47dc1624473d312258eaa2189ff879a6ece877df737c08dec006a276e896"
+          },
+          {
+            "score": 0.09756402165762015,
+            "parents_mean": 0.08806130290031433,
+            "joint": 0.03395703062415123,
+            "aperture": 0.057633910328149796,
+            "strata": {
+              "approach": 0.09597436338663101,
+              "closing": 0.09551160782575607,
+              "carry": 0.06393593549728394,
+              "opening": 0.2356267124414444,
+              "after_open": 0.06215730682015419,
+              "late_closed": 0.09913307428359985,
+              "other": 0.09712818264961243
+            },
+            "step": 1000,
+            "future": {
+              "valid": 670,
+              "q_mae_rad": 0.128135060077876,
+              "measured_aperture_mae": 0.3572943246186669
+            },
+            "fit_seconds": 16.54749392,
+            "file": "step-01000.pt",
+            "sha256": "faf2438a885b09f91eaaebf9a9fb52fb93d5d623c8de490e1693ca54224bdb56"
+          },
+          {
+            "score": 0.10439224541187286,
+            "parents_mean": 0.08400759100914001,
+            "joint": 0.03334096819162369,
+            "aperture": 0.04774598777294159,
+            "strata": {
+              "approach": 0.08558383584022522,
+              "closing": 0.07333921641111374,
+              "carry": 0.0638314038515091,
+              "opening": 0.4628015160560608,
+              "after_open": 0.0545739084482193,
+              "late_closed": 0.08271153271198273,
+              "other": 0.05059688538312912
+            },
+            "step": 1250,
+            "future": {
+              "valid": 670,
+              "q_mae_rad": 0.12837658308038663,
+              "measured_aperture_mae": 0.3561874076501647
+            },
+            "fit_seconds": 17.696300383
+          },
+          {
+            "score": 0.1095533977661814,
+            "parents_mean": 0.0861058458685875,
+            "joint": 0.02987992763519287,
+            "aperture": 0.058277677744627,
+            "strata": {
+              "approach": 0.09178895503282547,
+              "closing": 0.20315571129322052,
+              "carry": 0.055188894271850586,
+              "opening": 0.3830483555793762,
+              "after_open": 0.06487323343753815,
+              "late_closed": 0.0663716048002243,
+              "other": 0.0665798932313919
+            },
+            "step": 1500,
+            "future": {
+              "valid": 670,
+              "q_mae_rad": 0.12791684207631582,
+              "measured_aperture_mae": 0.35412447132281405
+            },
+            "fit_seconds": 18.817026440999996
+          },
+          {
+            "score": 0.09331444118704114,
+            "parents_mean": 0.0752866342663765,
+            "joint": 0.02997841127216816,
+            "aperture": 0.04036562889814377,
+            "strata": {
+              "approach": 0.06847518682479858,
+              "closing": 0.09647858142852783,
+              "carry": 0.05576750636100769,
+              "opening": 0.3818798065185547,
+              "after_open": 0.05192502215504646,
+              "late_closed": 0.06502550095319748,
+              "other": 0.059844132512807846
+            },
+            "step": 1750,
+            "future": {
+              "valid": 670,
+              "q_mae_rad": 0.12792146739675037,
+              "measured_aperture_mae": 0.3552565923377649
+            },
+            "fit_seconds": 19.963632232000002,
+            "file": "step-01750.pt",
+            "sha256": "b138f921fa13a8f3a56294bbe132f68cb724dd05925e0e10bd2646ad9cd6e835"
+          },
+          {
+            "score": 0.10529352378632341,
+            "parents_mean": 0.06773948669433594,
+            "joint": 0.028407536447048187,
+            "aperture": 0.046900589019060135,
+            "strata": {
+              "approach": 0.057143375277519226,
+              "closing": 0.342059463262558,
+              "carry": 0.05413990840315819,
+              "opening": 0.3685663044452667,
+              "after_open": 0.04861273616552353,
+              "late_closed": 0.06379628926515579,
+              "other": 0.06561484932899475
+            },
+            "step": 2000,
+            "future": {
+              "valid": 670,
+              "q_mae_rad": 0.12759657665271665,
+              "measured_aperture_mae": 0.3543218477448421
+            },
+            "fit_seconds": 21.094001672999994
+          },
+          {
+            "score": 0.11355580948293209,
+            "parents_mean": 0.07878725230693817,
+            "joint": 0.027662452310323715,
+            "aperture": 0.04952915385365486,
+            "strata": {
+              "approach": 0.06982233375310898,
+              "closing": 0.1210128590464592,
+              "carry": 0.05167946591973305,
+              "opening": 0.630950927734375,
+              "after_open": 0.04000972956418991,
+              "late_closed": 0.06858731806278229,
+              "other": 0.05620793253183365
+            },
+            "step": 2250,
+            "future": {
+              "valid": 670,
+              "q_mae_rad": 0.12736941641242944,
+              "measured_aperture_mae": 0.35423448548388126
+            },
+            "fit_seconds": 22.206799579000005
+          },
+          {
+            "score": 0.1496430616825819,
+            "parents_mean": 0.07645177841186523,
+            "joint": 0.02631220780313015,
+            "aperture": 0.0633293017745018,
+            "strata": {
+              "approach": 0.05976191908121109,
+              "closing": 0.741057813167572,
+              "carry": 0.0485696867108345,
+              "opening": 0.5653596520423889,
+              "after_open": 0.03783051297068596,
+              "late_closed": 0.05876666679978371,
+              "other": 0.048494163900613785
+            },
+            "step": 2500,
+            "future": {
+              "valid": 670,
+              "q_mae_rad": 0.12714372606419805,
+              "measured_aperture_mae": 0.35215969726220886
+            },
+            "fit_seconds": 23.318437388999996
+          },
+          {
+            "score": 0.14459251851907798,
+            "parents_mean": 0.08370929956436157,
+            "joint": 0.02632312662899494,
+            "aperture": 0.06205308064818382,
+            "strata": {
+              "approach": 0.07207071036100388,
+              "closing": 0.28710904717445374,
+              "carry": 0.049292903393507004,
+              "opening": 0.8946358561515808,
+              "after_open": 0.03709833696484566,
+              "late_closed": 0.05983743816614151,
+              "other": 0.03828587010502815
+            },
+            "step": 2750,
+            "future": {
+              "valid": 670,
+              "q_mae_rad": 0.12740571463285988,
+              "measured_aperture_mae": 0.35293642442617845
+            },
+            "fit_seconds": 24.428586623
+          },
+          {
+            "score": 0.1166812926530838,
+            "parents_mean": 0.07492575794458389,
+            "joint": 0.02533656917512417,
+            "aperture": 0.04930556192994118,
+            "strata": {
+              "approach": 0.06661446392536163,
+              "closing": 0.30738139152526855,
+              "carry": 0.04629902169108391,
+              "opening": 0.5504291653633118,
+              "after_open": 0.03700525686144829,
+              "late_closed": 0.05579725652933121,
+              "other": 0.04553123563528061
+            },
+            "step": 3000,
+            "future": {
+              "valid": 670,
+              "q_mae_rad": 0.12729518757530706,
+              "measured_aperture_mae": 0.3528004133879249
+            },
+            "fit_seconds": 25.544152131999994
+          },
+          {
+            "score": 0.1438903829881123,
+            "parents_mean": 0.08867143094539642,
+            "joint": 0.025163421407341957,
+            "aperture": 0.06520497798919678,
+            "strata": {
+              "approach": 0.07820557802915573,
+              "closing": 0.19426950812339783,
+              "carry": 0.04644016921520233,
+              "opening": 0.930040180683136,
+              "after_open": 0.036007266491651535,
+              "late_closed": 0.06193668767809868,
+              "other": 0.046865954995155334
+            },
+            "step": 3250,
+            "future": {
+              "valid": 670,
+              "q_mae_rad": 0.127058022532297,
+              "measured_aperture_mae": 0.35303298252732007
+            },
+            "fit_seconds": 26.696586557999993
+          },
+          {
+            "score": 0.17108356846230371,
+            "parents_mean": 0.09944716840982437,
+            "joint": 0.024707050994038582,
+            "aperture": 0.07187284529209137,
+            "strata": {
+              "approach": 0.07453975081443787,
+              "closing": 0.25598591566085815,
+              "carry": 0.045871879905462265,
+              "opening": 1.206809163093567,
+              "after_open": 0.0350012481212616,
+              "late_closed": 0.03842058405280113,
+              "other": 0.042411237955093384
+            },
+            "step": 3500,
+            "future": {
+              "valid": 670,
+              "q_mae_rad": 0.12728814011189474,
+              "measured_aperture_mae": 0.3541324273863835
+            },
+            "fit_seconds": 27.798692853000006
+          },
+          {
+            "score": 0.1589171745415245,
+            "parents_mean": 0.09494580328464508,
+            "joint": 0.02473873272538185,
+            "aperture": 0.06679847836494446,
+            "strata": {
+              "approach": 0.07696955651044846,
+              "closing": 0.13808630406856537,
+              "carry": 0.04600949585437775,
+              "opening": 1.188372254371643,
+              "after_open": 0.03654228523373604,
+              "late_closed": 0.039240624755620956,
+              "other": 0.0349992997944355
+            },
+            "step": 3750,
+            "future": {
+              "valid": 670,
+              "q_mae_rad": 0.1273282098532909,
+              "measured_aperture_mae": 0.3546031980372187
+            },
+            "fit_seconds": 28.902909484000006
+          },
+          {
+            "score": 0.16053445211478642,
+            "parents_mean": 0.09853415936231613,
+            "joint": 0.024478349834680557,
+            "aperture": 0.07032965868711472,
+            "strata": {
+              "approach": 0.07945140451192856,
+              "closing": 0.2086743265390396,
+              "carry": 0.045305121690034866,
+              "opening": 1.0942734479904175,
+              "after_open": 0.0352136604487896,
+              "late_closed": 0.05542796850204468,
+              "other": 0.039397284388542175
+            },
+            "step": 4000,
+            "future": {
+              "valid": 670,
+              "q_mae_rad": 0.12734202911604697,
+              "measured_aperture_mae": 0.35446673008932994
+            },
+            "fit_seconds": 30.007490829000005,
+            "file": "step-04000.pt",
+            "sha256": "36ad8b4aafaea5bd1613ef11942019472baa5635b426f5835a25fb5fb2eb19d4"
+          }
+        ],
+        "seed": 78226,
+        "policy_initial_sha256": "2988ea85c33cb91b89e49a23818d23784cde828adce8fc1eaffc8dd9c79c0e09",
+        "sampler_sha256": "5b375c442a93dfb0e2f7be91a6769384cb3c887cb97ef6633d4f21ab198850f8",
+        "sampled_sources": {
+          "original": 360565,
+          "expansion": 23435
+        },
+        "unique_windows": 17715,
+        "physical_groups": 234,
+        "train_only_auxiliary_params": 25351
+      },
+      "native_primary": {
+        "populations": {
+          "non_washer": {
+            "starts": 3,
+            "complete": 0,
+            "stopped": 3
+          },
+          "washer_transfer": {
+            "starts": 1,
+            "complete": 0,
+            "stopped": 1
+          }
+        },
+        "weights": "b138f921fa13a8f3a56294bbe132f68cb724dd05925e0e10bd2646ad9cd6e835",
+        "evidence_sha256": "baf9eae33603bc0c3a985c964770f0e423d75d0aeb1ed8577f9d54e2e4016959",
+        "primary_starts": 4,
+        "primary_initiated": 4,
+        "primary_stages": {
+          "target_contact_step": 0,
+          "finger_contact": 0,
+          "secure_lift": 0,
+          "transfer": 0,
+          "reached_seat": 0,
+          "released_in_seat": 0,
+          "settled_correct": 0
+        },
+        "primary_completions": 0,
+        "primary_stops": 4,
+        "max_native_act_s": 0.6164,
+        "cases": [
+          {
+            "seed": 7688102,
+            "variant": "original",
+            "initiated": true,
+            "parts": {
+              "small_bolt": {
+                "seat": "bore_m16",
+                "target_contact_step": null,
+                "finger_contact": null,
+                "secure_lift": null,
+                "peak_lift_mm": 0.06,
+                "transfer": null,
+                "opened_after_secure_lift": null,
+                "reached_seat": null,
+                "released_in_seat": null,
+                "settled_correct": null,
+                "final_goal": {
+                  "distance_mm": 305.249,
+                  "lift_mm": 0.06,
+                  "pose_in_seat": false,
+                  "released": true,
+                  "rest": true,
+                  "opposite_fingers": false,
+                  "wrong_seat": null
+                }
+              },
+              "nut": {
+                "seat": "hex_m30",
+                "target_contact_step": null,
+                "finger_contact": null,
+                "secure_lift": null,
+                "peak_lift_mm": 0.0,
+                "transfer": null,
+                "opened_after_secure_lift": null,
+                "reached_seat": null,
+                "released_in_seat": null,
+                "settled_correct": null,
+                "final_goal": {
+                  "distance_mm": 189.374,
+                  "lift_mm": 0.0,
+                  "pose_in_seat": false,
+                  "released": true,
+                  "rest": true,
+                  "opposite_fingers": false,
+                  "wrong_seat": null
+                }
+              }
+            },
+            "complete": false,
+            "score": 0.0,
+            "wrong_objects": [],
+            "stop": {
+              "evaluator_force_stop_n": 160.32719150614048,
+              "step": 175
+            },
+            "force_n": 160.327,
+            "steps": 175,
+            "calls": 30,
+            "native_act_s": 0.4796,
+            "p95_ms": 58.613,
+            "reset": {
+              "physics": "a0b0a5be8c3c531b0b730fa49932034fcbc83f603e816b72a09794b152e58c0d",
+              "images": "0cfd15a05664ab1b981d2566f2ed9ad40e58273a592d0463d7ca1a17efa6941a"
+            },
+            "applied_sha256": "89124d857d1719c2b8b700e1e73304c128620a3acedcf7b470321c97eceb962f",
+            "max_goal_swap_delta": null,
+            "max_text_swap_delta": null
+          },
+          {
+            "seed": 7688103,
+            "variant": "original",
+            "initiated": true,
+            "parts": {
+              "near": {
+                "seat": "tray",
+                "target_contact_step": null,
+                "finger_contact": null,
+                "secure_lift": null,
+                "peak_lift_mm": 0.0,
+                "transfer": null,
+                "opened_after_secure_lift": null,
+                "reached_seat": null,
+                "released_in_seat": null,
+                "settled_correct": null,
+                "final_goal": {
+                  "distance_mm": 325.136,
+                  "lift_mm": 0.0,
+                  "pose_in_seat": false,
+                  "released": true,
+                  "rest": true,
+                  "opposite_fingers": false,
+                  "wrong_seat": null
+                }
+              }
+            },
+            "complete": false,
+            "score": 0.0,
+            "wrong_objects": [],
+            "stop": {
+              "evaluator_force_stop_n": 154.29958707611826,
+              "step": 253
+            },
+            "force_n": 154.3,
+            "steps": 253,
+            "calls": 43,
+            "native_act_s": 0.3652,
+            "p95_ms": 13.412,
+            "reset": {
+              "physics": "48940531a3942387ca52b17e531863e05a672d1a3ef8a79ed80419c4f65acc0d",
+              "images": "9c17afe705effd4417d9aec8cbaaec116209b3466f82950f0e97dcf1687e4b0f"
+            },
+            "applied_sha256": "f4c0638fb72e5dd3926bd5700ddebdbed2bc075b66c898ca5c86e68f77cdb4ad",
+            "max_goal_swap_delta": 0.0016837576404213905,
+            "max_text_swap_delta": 0.004898766987025738
+          },
+          {
+            "seed": 7688103,
+            "variant": "far-counterfactual",
+            "initiated": true,
+            "parts": {
+              "far": {
+                "seat": "tray",
+                "target_contact_step": null,
+                "finger_contact": null,
+                "secure_lift": null,
+                "peak_lift_mm": 0.0,
+                "transfer": null,
+                "opened_after_secure_lift": null,
+                "reached_seat": null,
+                "released_in_seat": null,
+                "settled_correct": null,
+                "final_goal": {
+                  "distance_mm": 499.696,
+                  "lift_mm": 0.0,
+                  "pose_in_seat": false,
+                  "released": true,
+                  "rest": true,
+                  "opposite_fingers": false,
+                  "wrong_seat": null
+                }
+              }
+            },
+            "complete": false,
+            "score": 0.0,
+            "wrong_objects": [],
+            "stop": {
+              "evaluator_force_stop_n": 154.51301729822185,
+              "step": 237
+            },
+            "force_n": 154.513,
+            "steps": 237,
+            "calls": 40,
+            "native_act_s": 0.2436,
+            "p95_ms": 7.197,
+            "reset": {
+              "physics": "48940531a3942387ca52b17e531863e05a672d1a3ef8a79ed80419c4f65acc0d",
+              "images": "9c17afe705effd4417d9aec8cbaaec116209b3466f82950f0e97dcf1687e4b0f"
+            },
+            "applied_sha256": "8c4e19f8db2c5e70e0acc930547c11809e1ecf6d3d3c64888eef6508cee8a660",
+            "max_goal_swap_delta": 0.0016440358012914658,
+            "max_text_swap_delta": 0.004830392077565193
+          },
+          {
+            "seed": 7688104,
+            "variant": "original",
+            "initiated": true,
+            "parts": {
+              "ring": {
+                "seat": "tray",
+                "target_contact_step": null,
+                "finger_contact": null,
+                "secure_lift": null,
+                "peak_lift_mm": 0.0,
+                "transfer": null,
+                "opened_after_secure_lift": null,
+                "reached_seat": null,
+                "released_in_seat": null,
+                "settled_correct": null,
+                "final_goal": {
+                  "distance_mm": 440.214,
+                  "lift_mm": 0.0,
+                  "pose_in_seat": false,
+                  "released": true,
+                  "rest": true,
+                  "opposite_fingers": false,
+                  "wrong_seat": null
+                }
+              }
+            },
+            "complete": false,
+            "score": 0.0,
+            "wrong_objects": [],
+            "stop": {
+              "limit": "plane:right",
+              "value": -0.6,
+              "step": 635
+            },
+            "force_n": 1.588,
+            "steps": 635,
+            "calls": 106,
+            "native_act_s": 0.6164,
+            "p95_ms": 7.593,
+            "reset": {
+              "physics": "688ec9ad1dc1e1030070a65058e0b3ea22ac86135c1af70318e23a580c744dcb",
+              "images": "058f7918ce12b5068ba6ef31974c25701a3ddd802f5053f30d7e61c449490a60"
+            },
+            "applied_sha256": "f9c73e4ec8352a4cafe86481c5e2188f319b8a8a055237e7b196f2b557531a6c",
+            "max_goal_swap_delta": null,
+            "max_text_swap_delta": null
+          },
+          {
+            "seed": 7688105,
+            "variant": "original",
+            "initiated": true,
+            "parts": {
+              "bolt": {
+                "seat": "tray",
+                "target_contact_step": null,
+                "finger_contact": null,
+                "secure_lift": null,
+                "peak_lift_mm": 0.06,
+                "transfer": null,
+                "opened_after_secure_lift": null,
+                "reached_seat": null,
+                "released_in_seat": null,
+                "settled_correct": null,
+                "final_goal": {
+                  "distance_mm": 420.02,
+                  "lift_mm": 0.06,
+                  "pose_in_seat": false,
+                  "released": true,
+                  "rest": true,
+                  "opposite_fingers": false,
+                  "wrong_seat": null
+                }
+              }
+            },
+            "complete": false,
+            "score": 0.0,
+            "wrong_objects": [],
+            "stop": {
+              "evaluator_force_stop_n": 151.12267179977798,
+              "step": 306
+            },
+            "force_n": 151.123,
+            "steps": 306,
+            "calls": 51,
+            "native_act_s": 0.2773,
+            "p95_ms": 5.925,
+            "reset": {
+              "physics": "d16aa6e1b8f4497e45dc49645bd7010ce566bd04a763b8a641555419e34341bd",
+              "images": "1725dd2acdcde947a95b9dfb8b6cbfaf5f6c636cf203d39702156cc69d2b83c1"
+            },
+            "applied_sha256": "afea2f3126ba161807db717a13a7bc4a26126e462a8648652f506a9f641279b2",
+            "max_goal_swap_delta": null,
+            "max_text_swap_delta": null
+          }
+        ]
+      },
+      "graded_cases": [
+        {
+          "family": "bolt_to_tray",
+          "variant": "A",
+          "seed": 4031774577,
+          "reset": {
+            "physics": "254f8542e725cae647aa0f8a3b3f7979a880b3b6970ee77a7ccfd9a7169dc69a",
+            "images": "eeb6904246d1897131441a3b79f21e48682f8d9cc06ebfee7a84cde062443ab9"
+          },
+          "secure": {
+            "bolt": 0
+          },
+          "placed": false,
+          "stop": {
+            "evaluator_force_stop_n": 159.07563261670586,
+            "step": 619
+          },
+          "first_close": {
+            "step": 169,
+            "initial_command_closed": false,
+            "requested": 0.3610649108886719,
+            "distance": {
+              "bolt": {
+                "jaw_mm": 207.06750573024436,
+                "xy_mm": 202.94672858988335,
+                "z_mm": 41.10446793243999,
+                "tcp_mm": 240.9461761132041
+              }
+            },
+            "measured_after": 0.6727030443769416
+          },
+          "tier": "common",
+          "contact": {
+            "bolt": null
+          },
+          "force_n": 159.07563261670586,
+          "wrong_object_moved": []
+        },
+        {
+          "family": "nut_to_compatible_pocket",
+          "variant": "A",
+          "seed": 1239199460,
+          "reset": {
+            "physics": "27b2ef6a74dc1391235817d4f6fb323bf5973ef5707a09f0f44b4356b1ca4745",
+            "images": "28a6b9b8b42912e66d2b6c9ec888002d03ef1953f13a2960c50b0da58a73aa22"
+          },
+          "secure": {
+            "small_nut": 0
+          },
+          "placed": false,
+          "stop": {
+            "limit": "plane:front",
+            "value": 0.95,
+            "step": 479
+          },
+          "first_close": {
+            "step": 175,
+            "initial_command_closed": false,
+            "requested": 0.09159693866968155,
+            "distance": {
+              "small_nut": {
+                "jaw_mm": 114.99677569589477,
+                "xy_mm": 106.43495980001519,
+                "z_mm": 43.54144867618763,
+                "tcp_mm": 174.2529712940956
+              }
+            },
+            "measured_after": 0.6500577323240115
+          },
+          "tier": "common",
+          "contact": {
+            "small_nut": 300
+          },
+          "force_n": 14.283788960104172,
+          "wrong_object_moved": []
+        },
+        {
+          "family": "twin_target_swap",
+          "variant": "A",
+          "seed": 3721025168,
+          "reset": {
+            "physics": "bfd852b9bf35db09008df379d552f718e8997880e2225bf5095e4486fef4c163",
+            "images": "324a8dd69a7834d4a1117127b965995709bac2e680af9008982e9efff5dfd355"
+          },
+          "secure": {
+            "small_nut": 0
+          },
+          "placed": false,
+          "stop": {
+            "evaluator_force_stop_n": 151.75984974533708,
+            "step": 528
+          },
+          "first_close": {
+            "step": 433,
+            "initial_command_closed": false,
+            "requested": 0.035296451300382614,
+            "distance": {
+              "small_nut": {
+                "jaw_mm": 128.02644360319593,
+                "xy_mm": 114.13158396788958,
+                "z_mm": 58.00648069537472,
+                "tcp_mm": 178.56760981779567
+              }
+            },
+            "measured_after": 0.5932169107450349
+          },
+          "tier": "medium",
+          "contact": {
+            "small_nut": null
+          },
+          "force_n": 151.75984974533708,
+          "wrong_object_moved": []
+        },
+        {
+          "family": "twin_target_swap",
+          "variant": "B",
+          "seed": 3721025168,
+          "reset": {
+            "physics": "bfd852b9bf35db09008df379d552f718e8997880e2225bf5095e4486fef4c163",
+            "images": "324a8dd69a7834d4a1117127b965995709bac2e680af9008982e9efff5dfd355"
+          },
+          "secure": {
+            "large_nut": 0
+          },
+          "placed": false,
+          "stop": {
+            "evaluator_force_stop_n": 153.8331934669788,
+            "step": 464
+          },
+          "first_close": {
+            "step": 241,
+            "initial_command_closed": false,
+            "requested": 0.2614052891731262,
+            "distance": {
+              "large_nut": {
+                "jaw_mm": 305.91919185089233,
+                "xy_mm": 297.94849753751055,
+                "z_mm": 69.37755226183131,
+                "tcp_mm": 338.858354288872
+              }
+            },
+            "measured_after": 0.7341728327820402
+          },
+          "tier": "medium",
+          "contact": {
+            "large_nut": null
+          },
+          "force_n": 153.8331934669788,
+          "wrong_object_moved": []
+        },
+        {
+          "family": "size_and_destination_swap",
+          "variant": "A",
+          "seed": 463315228,
+          "reset": {
+            "physics": "b2c57f1b081ff207e3ff633b4225e7013ad5dd9905e2c3aa715a560567ce2545",
+            "images": "1788e43836efb1f289568b19a38fc02712e1e54c3ff0ae70e05331c35e614d78"
+          },
+          "secure": {
+            "small_nut": 0
+          },
+          "placed": false,
+          "stop": {
+            "evaluator_force_stop_n": 151.61195436585228,
+            "step": 179
+          },
+          "first_close": {
+            "step": 115,
+            "initial_command_closed": false,
+            "requested": 0.00733070308342576,
+            "distance": {
+              "small_nut": {
+                "jaw_mm": 64.40217809450229,
+                "xy_mm": 24.470099221354896,
+                "z_mm": 59.57226525332939,
+                "tcp_mm": 152.29079571314477
+              }
+            },
+            "measured_after": 0.6354060618719979
+          },
+          "tier": "medium",
+          "contact": {
+            "small_nut": 119
+          },
+          "force_n": 151.61195436585228,
+          "wrong_object_moved": []
+        },
+        {
+          "family": "size_and_destination_swap",
+          "variant": "B",
+          "seed": 463315228,
+          "reset": {
+            "physics": "b2c57f1b081ff207e3ff633b4225e7013ad5dd9905e2c3aa715a560567ce2545",
+            "images": "1788e43836efb1f289568b19a38fc02712e1e54c3ff0ae70e05331c35e614d78"
+          },
+          "secure": {
+            "large_nut": 0
+          },
+          "placed": false,
+          "stop": {
+            "evaluator_force_stop_n": 154.90349318714212,
+            "step": 230
+          },
+          "first_close": {
+            "step": 127,
+            "initial_command_closed": false,
+            "requested": 0.013761657290160656,
+            "distance": {
+              "large_nut": {
+                "jaw_mm": 202.73826718970187,
+                "xy_mm": 194.9017454379398,
+                "z_mm": 55.82216950573894,
+                "tcp_mm": 251.55237500436422
+              }
+            },
+            "measured_after": 0.4805831339462067
+          },
+          "tier": "medium",
+          "contact": {
+            "large_nut": null
+          },
+          "force_n": 154.90349318714212,
+          "wrong_object_moved": []
+        },
+        {
+          "family": "ordered_fixture_preserve_first",
+          "variant": "A",
+          "seed": 266638272,
+          "reset": {
+            "physics": "34108c1105352074c76aad38d84e4ab4104844fcb746485e4e7266162042a702",
+            "images": "44d12de66c32fc06b53403d3a607f8bc0ab3eab5a5f373b11bbc627f749d7d66"
+          },
+          "secure": {
+            "small_nut": 0,
+            "bolt": 0
+          },
+          "placed": false,
+          "stop": {
+            "evaluator_force_stop_n": 152.42091451770057,
+            "step": 296
+          },
+          "first_close": {
+            "step": 222,
+            "initial_command_closed": false,
+            "requested": 0.47245678305625916,
+            "distance": {
+              "small_nut": {
+                "jaw_mm": 65.52885403190498,
+                "xy_mm": 61.377434351130226,
+                "z_mm": 22.95302296446835,
+                "tcp_mm": 136.25678906726898
+              },
+              "bolt": {
+                "jaw_mm": 279.69564631922606,
+                "xy_mm": 278.7188327706298,
+                "z_mm": 23.355231296378,
+                "tcp_mm": 301.49158930435647
+              }
+            },
+            "measured_after": 0.4729544805257134
+          },
+          "tier": "hard",
+          "contact": {
+            "small_nut": null,
+            "bolt": null
+          },
+          "force_n": 152.42091451770057,
+          "wrong_object_moved": []
+        },
+        {
+          "family": "misaligned_fixture_insertion",
+          "variant": "A",
+          "seed": 521803464,
+          "reset": {
+            "physics": "85d08d0608df29d1b8d913f3cb15fcc61c4cf647fb26dcf80cd2eb09cdff3011",
+            "images": "38831ca426bce8df199fd80b205f04642e91cba1fdc1ece5d1f9d57fd09a492f"
+          },
+          "secure": {
+            "bolt": 0
+          },
+          "placed": false,
+          "stop": null,
+          "first_close": {
+            "step": 163,
+            "initial_command_closed": false,
+            "requested": 0.12725429236888885,
+            "distance": {
+              "bolt": {
+                "jaw_mm": 250.66637170879275,
+                "xy_mm": 249.65241876031004,
+                "z_mm": 22.523314870982514,
+                "tcp_mm": 278.86420445572577
+              }
+            },
+            "measured_after": 0.5178844741590458
+          },
+          "tier": "hard",
+          "contact": {
+            "bolt": null
+          },
+          "force_n": 68.35949067879392,
+          "wrong_object_moved": []
+        }
+      ],
+      "rtx_runtime": {
+        "checkpoint": "b138f921fa13a8f3a56294bbe132f68cb724dd05925e0e10bd2646ad9cd6e835",
+        "pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+        "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "load_s": 0.2531977489999999,
+        "cold_s": 14.673088366999998,
+        "warm_p50_s": 0.009006515999999465,
+        "warm_p95_s": 0.009192936399999851,
+        "cumulative_200_calls_s": 16.47223014699999,
+        "peak_gpu_bytes": 39522304,
+        "http_transport": false,
+        "runtime_torch": "2.14.1+cu130",
+        "six_native_jpegs": true,
+        "repeated_identical_input": true
+      },
+      "rtx_cases": [
+        {
+          "seed": 7688102,
+          "target_contact": {
+            "small_bolt": null,
+            "nut": null
+          },
+          "bilateral_lift_ticks": {
+            "small_bolt": 0,
+            "nut": 0
+          },
+          "transferred": [],
+          "placed": false,
+          "peak_tcp_force_n": 153.75389118355068,
+          "native_act_s": 0.2163931800000043,
+          "stops": {
+            "evaluator_force_stop_n": 153.75389118355068,
+            "step": 163
+          }
+        },
+        {
+          "seed": 7688103,
+          "target_contact": {
+            "near": null
+          },
+          "bilateral_lift_ticks": {
+            "near": 0
+          },
+          "transferred": [],
+          "placed": false,
+          "peak_tcp_force_n": 153.35725563925854,
+          "native_act_s": 0.4913494150000268,
+          "stops": {
+            "evaluator_force_stop_n": 153.35725563925854,
+            "step": 464
+          }
+        },
+        {
+          "seed": 7688104,
+          "target_contact": {
+            "ring": null
+          },
+          "bilateral_lift_ticks": {
+            "ring": 0
+          },
+          "transferred": [],
+          "placed": false,
+          "peak_tcp_force_n": 6.780756221379089,
+          "native_act_s": 1.1898831430000136,
+          "stops": null
+        },
+        {
+          "seed": 7688105,
+          "target_contact": {
+            "bolt": null
+          },
+          "bilateral_lift_ticks": {
+            "bolt": 0
+          },
+          "transferred": [],
+          "placed": false,
+          "peak_tcp_force_n": 96.24440004423376,
+          "native_act_s": 1.3116424820000816,
+          "stops": null
+        }
+      ]
+    },
+    "future-015": {
+      "weight_sha256": "ba9b92fb76690dfce33c2478a46ff6b97901f64d3daeb5fe0e2c86c819e703f1",
+      "fit": {
+        "first_update": {
+          "step": 1,
+          "motor": 0.4909832179546356,
+          "future": 0.6850596070289612,
+          "overall": 0.5937421321868896,
+          "grad_norm": 0.644080638885498,
+          "policy_after_update_sha256": "bed4ea536a7ee07b7a0283be8600b715b6b780afb41f5fb34dbc4ccb9c81b06e"
+        },
+        "selected_step": 1000,
+        "fit_seconds": 35.769713788999994,
+        "train": {
+          "parents": 234,
+          "windows": 17715,
+          "valid_rows": 105904,
+          "partial_windows": 122,
+          "last16_windows": 541,
+          "strata": {
+            "approach": 3637,
+            "closing": 411,
+            "carry": 6126,
+            "opening": 394,
+            "after_open": 3260,
+            "late_closed": 1766,
+            "other": 2121
+          },
+          "trajectories": 238,
+          "future_valid": 16904,
+          "future_omitted": 811,
+          "future_delta_ticks": [
+            24,
+            24,
+            38
+          ]
+        },
+        "validation": {
+          "parents": 8,
+          "windows": 698,
+          "valid_rows": 4179,
+          "partial_windows": 3,
+          "last16_windows": 19,
+          "strata": {
+            "approach": 150,
+            "closing": 14,
+            "carry": 251,
+            "opening": 14,
+            "after_open": 130,
+            "late_closed": 65,
+            "other": 74
+          },
+          "trajectories": 8,
+          "future_valid": 670,
+          "future_omitted": 28,
+          "future_delta_ticks": [
+            24,
+            24,
+            30
+          ]
+        },
+        "validations": [
+          {
+            "score": 0.14487533697060176,
+            "parents_mean": 0.1381497085094452,
+            "joint": 0.04714637249708176,
+            "aperture": 0.11669661849737167,
+            "strata": {
+              "approach": 0.17445825040340424,
+              "closing": 0.08969366550445557,
+              "carry": 0.0870835930109024,
+              "opening": 0.2975013852119446,
+              "after_open": 0.15480759739875793,
+              "late_closed": 0.10766860842704773,
+              "other": 0.1499936580657959
+            },
+            "step": 250,
+            "future": {
+              "valid": 670,
+              "q_mae_rad": 0.07144369462236243,
+              "measured_aperture_mae": 0.05751688409207472
+            },
+            "fit_seconds": 17.577957823000006,
+            "file": "step-00250.pt",
+            "sha256": "3107496f17c1df1cf9d9a3f6d3de7025135c853ce3c84b4dc6f74286070e14da"
+          },
+          {
+            "score": 0.11779825229729925,
+            "parents_mean": 0.10838828980922699,
+            "joint": 0.03924347832798958,
+            "aperture": 0.09037335962057114,
+            "strata": {
+              "approach": 0.1222558319568634,
+              "closing": 0.08072818070650101,
+              "carry": 0.06740303337574005,
+              "opening": 0.23569442331790924,
+              "after_open": 0.12361641228199005,
+              "late_closed": 0.08242447674274445,
+              "other": 0.17833514511585236
+            },
+            "step": 500,
+            "future": {
+              "valid": 670,
+              "q_mae_rad": 0.056017870689505964,
+              "measured_aperture_mae": 0.058637690188279794
+            },
+            "fit_seconds": 18.867277580999996,
+            "file": "step-00500.pt",
+            "sha256": "8ad7aac81a9fa76044c8608089c871505028917d8ad32ad6569a44f6f9e14b22"
+          },
+          {
+            "score": 0.0993958730250597,
+            "parents_mean": 0.09159733355045319,
+            "joint": 0.033564433455467224,
+            "aperture": 0.058457206934690475,
+            "strata": {
+              "approach": 0.10436950623989105,
+              "closing": 0.05181071534752846,
+              "carry": 0.06195768713951111,
+              "opening": 0.29760581254959106,
+              "after_open": 0.07628609240055084,
+              "late_closed": 0.08159472793340683,
+              "other": 0.07673634588718414
+            },
+            "step": 750,
+            "future": {
+              "valid": 670,
+              "q_mae_rad": 0.04476860008429532,
+              "measured_aperture_mae": 0.044332370829226364
+            },
+            "fit_seconds": 20.120813494999993,
+            "file": "step-00750.pt",
+            "sha256": "e78b1a7afdfc6f87ed55dd74fd875385d4da7a931c3b4b4ac022bb1b982284c4"
+          },
+          {
+            "score": 0.09525889823479311,
+            "parents_mean": 0.08613752573728561,
+            "joint": 0.03219924867153168,
+            "aperture": 0.05937226489186287,
+            "strata": {
+              "approach": 0.09101851284503937,
+              "closing": 0.10664699971675873,
+              "carry": 0.06108655408024788,
+              "opening": 0.19748301804065704,
+              "after_open": 0.05805645138025284,
+              "late_closed": 0.10368794202804565,
+              "other": 0.11268241703510284
+            },
+            "step": 1000,
+            "future": {
+              "valid": 670,
+              "q_mae_rad": 0.04520156063250641,
+              "measured_aperture_mae": 0.039436404384783845
+            },
+            "fit_seconds": 21.380490135000002,
+            "file": "step-01000.pt",
+            "sha256": "ba9b92fb76690dfce33c2478a46ff6b97901f64d3daeb5fe0e2c86c819e703f1"
+          },
+          {
+            "score": 0.10364939857806478,
+            "parents_mean": 0.07950672507286072,
+            "joint": 0.03048202209174633,
+            "aperture": 0.04650134593248367,
+            "strata": {
+              "approach": 0.07521019130945206,
+              "closing": 0.11527068167924881,
+              "carry": 0.05690241605043411,
+              "opening": 0.45474308729171753,
+              "after_open": 0.046056073158979416,
+              "late_closed": 0.0920892283320427,
+              "other": 0.05427282676100731
+            },
+            "step": 1250,
+            "future": {
+              "valid": 670,
+              "q_mae_rad": 0.04406422702827264,
+              "measured_aperture_mae": 0.036278724670410156
+            },
+            "fit_seconds": 22.684452049
+          },
+          {
+            "score": 0.09528578179223196,
+            "parents_mean": 0.07645636796951294,
+            "joint": 0.028525657951831818,
+            "aperture": 0.05129490792751312,
+            "strata": {
+              "approach": 0.07862044870853424,
+              "closing": 0.07872513681650162,
+              "carry": 0.05264613777399063,
+              "opening": 0.3870297372341156,
+              "after_open": 0.06392034143209457,
+              "late_closed": 0.06628243625164032,
+              "other": 0.07158213108778
+            },
+            "step": 1500,
+            "future": {
+              "valid": 670,
+              "q_mae_rad": 0.039667723190725146,
+              "measured_aperture_mae": 0.036073079571795105
+            },
+            "fit_seconds": 24.090750778
+          },
+          {
+            "score": 0.09568120219877788,
+            "parents_mean": 0.07727798819541931,
+            "joint": 0.02683207020163536,
+            "aperture": 0.04785403236746788,
+            "strata": {
+              "approach": 0.07097411900758743,
+              "closing": 0.1621450036764145,
+              "carry": 0.04911550134420395,
+              "opening": 0.3150893747806549,
+              "after_open": 0.043941959738731384,
+              "late_closed": 0.07775460928678513,
+              "other": 0.07957034558057785
+            },
+            "step": 1750,
+            "future": {
+              "valid": 670,
+              "q_mae_rad": 0.038613605736499995,
+              "measured_aperture_mae": 0.0386618400687602
+            },
+            "fit_seconds": 25.322807145
+          },
+          {
+            "score": 0.0990697235933372,
+            "parents_mean": 0.06611759960651398,
+            "joint": 0.02584679052233696,
+            "aperture": 0.04759053513407707,
+            "strata": {
+              "approach": 0.05595444515347481,
+              "closing": 0.3714636266231537,
+              "carry": 0.047202613204717636,
+              "opening": 0.2561335861682892,
+              "after_open": 0.04683403670787811,
+              "late_closed": 0.06462239474058151,
+              "other": 0.08194223046302795
+            },
+            "step": 2000,
+            "future": {
+              "valid": 670,
+              "q_mae_rad": 0.03817081664925191,
+              "measured_aperture_mae": 0.036638107406559275
+            },
+            "fit_seconds": 26.464636791000004
+          },
+          {
+            "score": 0.10043152820851121,
+            "parents_mean": 0.06834789365530014,
+            "joint": 0.02548140659928322,
+            "aperture": 0.04610944911837578,
+            "strata": {
+              "approach": 0.0581163726747036,
+              "closing": 0.2069043070077896,
+              "carry": 0.04702330380678177,
+              "opening": 0.43222537636756897,
+              "after_open": 0.03619746118783951,
+              "late_closed": 0.07881994545459747,
+              "other": 0.06831937283277512
+            },
+            "step": 2250,
+            "future": {
+              "valid": 670,
+              "q_mae_rad": 0.03808995360758767,
+              "measured_aperture_mae": 0.0349961505007388
+            },
+            "fit_seconds": 27.602414893000002
+          },
+          {
+            "score": 0.1172462592699698,
+            "parents_mean": 0.0632602870464325,
+            "joint": 0.02432839386165142,
+            "aperture": 0.0526728630065918,
+            "strata": {
+              "approach": 0.0493132583796978,
+              "closing": 0.4656347334384918,
+              "carry": 0.04500401392579079,
+              "opening": 0.467972993850708,
+              "after_open": 0.03518364205956459,
+              "late_closed": 0.07183216512203217,
+              "other": 0.06368481367826462
+            },
+            "step": 2500,
+            "future": {
+              "valid": 670,
+              "q_mae_rad": 0.03595822225162639,
+              "measured_aperture_mae": 0.03249081373214722
+            },
+            "fit_seconds": 28.807741695000004
+          },
+          {
+            "score": 0.09999713487923145,
+            "parents_mean": 0.06493175029754639,
+            "joint": 0.023716406896710396,
+            "aperture": 0.04526306316256523,
+            "strata": {
+              "approach": 0.05806547775864601,
+              "closing": 0.24661298096179962,
+              "carry": 0.04396898299455643,
+              "opening": 0.4442903995513916,
+              "after_open": 0.0366598516702652,
+              "late_closed": 0.06467248499393463,
+              "other": 0.051167458295822144
+            },
+            "step": 2750,
+            "future": {
+              "valid": 670,
+              "q_mae_rad": 0.03627464154466468,
+              "measured_aperture_mae": 0.03272366710563204
+            },
+            "fit_seconds": 30.077176667999993
+          },
+          {
+            "score": 0.12455103626208645,
+            "parents_mean": 0.06517505645751953,
+            "joint": 0.023370059207081795,
+            "aperture": 0.056135352700948715,
+            "strata": {
+              "approach": 0.04989112913608551,
+              "closing": 0.7224350571632385,
+              "carry": 0.04261529818177223,
+              "opening": 0.30677828192710876,
+              "after_open": 0.032359085977077484,
+              "late_closed": 0.06597134470939636,
+              "other": 0.06743891537189484
+            },
+            "step": 3000,
+            "future": {
+              "valid": 670,
+              "q_mae_rad": 0.035910157066079515,
+              "measured_aperture_mae": 0.03497887529543976
+            },
+            "fit_seconds": 31.268970557000003
+          },
+          {
+            "score": 0.15151801705360413,
+            "parents_mean": 0.07801367342472076,
+            "joint": 0.0233404990285635,
+            "aperture": 0.07105408608913422,
+            "strata": {
+              "approach": 0.05833243206143379,
+              "closing": 0.6661219000816345,
+              "carry": 0.04308072105050087,
+              "opening": 0.6353262662887573,
+              "after_open": 0.032925933599472046,
+              "late_closed": 0.07387903332710266,
+              "other": 0.0654902383685112
+            },
+            "step": 3250,
+            "future": {
+              "valid": 670,
+              "q_mae_rad": 0.03610176138616913,
+              "measured_aperture_mae": 0.032865189527397726
+            },
+            "fit_seconds": 32.38722129999999
+          },
+          {
+            "score": 0.1757382835660662,
+            "parents_mean": 0.08893857896327972,
+            "joint": 0.023342764005064964,
+            "aperture": 0.07460232079029083,
+            "strata": {
+              "approach": 0.05622778460383415,
+              "closing": 0.5824201703071594,
+              "carry": 0.043209757655858994,
+              "opening": 1.0254104137420654,
+              "after_open": 0.03609525039792061,
+              "late_closed": 0.04475851356983185,
+              "other": 0.04964402690529823
+            },
+            "step": 3500,
+            "future": {
+              "valid": 670,
+              "q_mae_rad": 0.035565090535291985,
+              "measured_aperture_mae": 0.03147732766706552
+            },
+            "fit_seconds": 33.494834917000006
+          },
+          {
+            "score": 0.1584009262067931,
+            "parents_mean": 0.08073113858699799,
+            "joint": 0.022827791050076485,
+            "aperture": 0.06882239878177643,
+            "strata": {
+              "approach": 0.05594848096370697,
+              "closing": 0.6057085394859314,
+              "carry": 0.04195626080036163,
+              "opening": 0.8148578405380249,
+              "after_open": 0.03755435347557068,
+              "late_closed": 0.05300695449113846,
+              "other": 0.043462567031383514
+            },
+            "step": 3750,
+            "future": {
+              "valid": 670,
+              "q_mae_rad": 0.034698622143683744,
+              "measured_aperture_mae": 0.03188707953068747
+            },
+            "fit_seconds": 34.609231910999995
+          },
+          {
+            "score": 0.16697554157248565,
+            "parents_mean": 0.08508285880088806,
+            "joint": 0.02288881503045559,
+            "aperture": 0.07409843057394028,
+            "strata": {
+              "approach": 0.057711683213710785,
+              "closing": 0.7435945272445679,
+              "carry": 0.04198919236660004,
+              "opening": 0.7504755854606628,
+              "after_open": 0.03361796587705612,
+              "late_closed": 0.06344220042228699,
+              "other": 0.051246415823698044
+            },
+            "step": 4000,
+            "future": {
+              "valid": 670,
+              "q_mae_rad": 0.034570352236429853,
+              "measured_aperture_mae": 0.0323942007413551
+            },
+            "fit_seconds": 35.758202705,
+            "file": "step-04000.pt",
+            "sha256": "30aca9f65acb914c9ec069d7766f98fefc7ef3af5cda155d082dde2d7e5c08d9"
+          }
+        ],
+        "seed": 78226,
+        "policy_initial_sha256": "2988ea85c33cb91b89e49a23818d23784cde828adce8fc1eaffc8dd9c79c0e09",
+        "sampler_sha256": "5b375c442a93dfb0e2f7be91a6769384cb3c887cb97ef6633d4f21ab198850f8",
+        "sampled_sources": {
+          "original": 360565,
+          "expansion": 23435
+        },
+        "unique_windows": 17715,
+        "physical_groups": 234,
+        "train_only_auxiliary_params": 25351
+      },
+      "native_primary": {
+        "populations": {
+          "non_washer": {
+            "starts": 3,
+            "complete": 0,
+            "stopped": 3
+          },
+          "washer_transfer": {
+            "starts": 1,
+            "complete": 0,
+            "stopped": 1
+          }
+        },
+        "weights": "ba9b92fb76690dfce33c2478a46ff6b97901f64d3daeb5fe0e2c86c819e703f1",
+        "evidence_sha256": "ade14a38a2cd3773ae5b8b7d0809555a78571655c2081b430e9a2254ef8dda5d",
+        "primary_starts": 4,
+        "primary_initiated": 4,
+        "primary_stages": {
+          "target_contact_step": 1,
+          "finger_contact": 1,
+          "secure_lift": 0,
+          "transfer": 0,
+          "reached_seat": 0,
+          "released_in_seat": 0,
+          "settled_correct": 0
+        },
+        "primary_completions": 0,
+        "primary_stops": 4,
+        "max_native_act_s": 0.6556,
+        "cases": [
+          {
+            "seed": 7688102,
+            "variant": "original",
+            "initiated": true,
+            "parts": {
+              "small_bolt": {
+                "seat": "bore_m16",
+                "target_contact_step": null,
+                "finger_contact": null,
+                "secure_lift": null,
+                "peak_lift_mm": 0.06,
+                "transfer": null,
+                "opened_after_secure_lift": null,
+                "reached_seat": null,
+                "released_in_seat": null,
+                "settled_correct": null,
+                "final_goal": {
+                  "distance_mm": 305.25,
+                  "lift_mm": 0.06,
+                  "pose_in_seat": false,
+                  "released": true,
+                  "rest": true,
+                  "opposite_fingers": false,
+                  "wrong_seat": null
+                }
+              },
+              "nut": {
+                "seat": "hex_m30",
+                "target_contact_step": null,
+                "finger_contact": null,
+                "secure_lift": null,
+                "peak_lift_mm": 0.0,
+                "transfer": null,
+                "opened_after_secure_lift": null,
+                "reached_seat": null,
+                "released_in_seat": null,
+                "settled_correct": null,
+                "final_goal": {
+                  "distance_mm": 189.374,
+                  "lift_mm": 0.0,
+                  "pose_in_seat": false,
+                  "released": true,
+                  "rest": true,
+                  "opposite_fingers": false,
+                  "wrong_seat": null
+                }
+              }
+            },
+            "complete": false,
+            "score": 0.0,
+            "wrong_objects": [],
+            "stop": {
+              "evaluator_force_stop_n": 150.76476993031036,
+              "step": 208
+            },
+            "force_n": 150.765,
+            "steps": 208,
+            "calls": 35,
+            "native_act_s": 0.1828,
+            "p95_ms": 5.54,
+            "reset": {
+              "physics": "a0b0a5be8c3c531b0b730fa49932034fcbc83f603e816b72a09794b152e58c0d",
+              "images": "0cfd15a05664ab1b981d2566f2ed9ad40e58273a592d0463d7ca1a17efa6941a"
+            },
+            "applied_sha256": "3cdb4804cb93154efba1c3f5b8f4126e349bf10e3dbfdb5e87b9d72ed6cd3b2e",
+            "max_goal_swap_delta": null,
+            "max_text_swap_delta": null
+          },
+          {
+            "seed": 7688103,
+            "variant": "original",
+            "initiated": true,
+            "parts": {
+              "near": {
+                "seat": "tray",
+                "target_contact_step": 789,
+                "finger_contact": 789,
+                "secure_lift": null,
+                "peak_lift_mm": 0.0,
+                "transfer": null,
+                "opened_after_secure_lift": null,
+                "reached_seat": null,
+                "released_in_seat": null,
+                "settled_correct": null,
+                "final_goal": {
+                  "distance_mm": 327.66,
+                  "lift_mm": -3.206,
+                  "pose_in_seat": false,
+                  "released": false,
+                  "rest": true,
+                  "opposite_fingers": false,
+                  "wrong_seat": null
+                }
+              }
+            },
+            "complete": false,
+            "score": 0.0,
+            "wrong_objects": [],
+            "stop": {
+              "evaluator_force_stop_n": 151.90417776016437,
+              "step": 818
+            },
+            "force_n": 151.904,
+            "steps": 818,
+            "calls": 137,
+            "native_act_s": 0.6556,
+            "p95_ms": 5.037,
+            "reset": {
+              "physics": "48940531a3942387ca52b17e531863e05a672d1a3ef8a79ed80419c4f65acc0d",
+              "images": "9c17afe705effd4417d9aec8cbaaec116209b3466f82950f0e97dcf1687e4b0f"
+            },
+            "applied_sha256": "3cbef3d6cb91e1c1f2655be1fde8a17cc26864e052ebee3af3e6751eb8dd74bb",
+            "max_goal_swap_delta": 0.002702559344470501,
+            "max_text_swap_delta": 0.005180273205041885
+          },
+          {
+            "seed": 7688103,
+            "variant": "far-counterfactual",
+            "initiated": true,
+            "parts": {
+              "far": {
+                "seat": "tray",
+                "target_contact_step": null,
+                "finger_contact": null,
+                "secure_lift": null,
+                "peak_lift_mm": 0.0,
+                "transfer": null,
+                "opened_after_secure_lift": null,
+                "reached_seat": null,
+                "released_in_seat": null,
+                "settled_correct": null,
+                "final_goal": {
+                  "distance_mm": 499.696,
+                  "lift_mm": 0.0,
+                  "pose_in_seat": false,
+                  "released": true,
+                  "rest": true,
+                  "opposite_fingers": false,
+                  "wrong_seat": null
+                }
+              }
+            },
+            "complete": false,
+            "score": 0.0,
+            "wrong_objects": [],
+            "stop": {
+              "evaluator_force_stop_n": 165.84441195623475,
+              "step": 286
+            },
+            "force_n": 165.844,
+            "steps": 286,
+            "calls": 48,
+            "native_act_s": 0.2353,
+            "p95_ms": 5.204,
+            "reset": {
+              "physics": "48940531a3942387ca52b17e531863e05a672d1a3ef8a79ed80419c4f65acc0d",
+              "images": "9c17afe705effd4417d9aec8cbaaec116209b3466f82950f0e97dcf1687e4b0f"
+            },
+            "applied_sha256": "4ee74f1952a62502c192991a3133447cc859eb9194f6cde420807d9a28ec037b",
+            "max_goal_swap_delta": 0.002649362199008465,
+            "max_text_swap_delta": 0.005127076059579849
+          },
+          {
+            "seed": 7688104,
+            "variant": "original",
+            "initiated": true,
+            "parts": {
+              "ring": {
+                "seat": "tray",
+                "target_contact_step": null,
+                "finger_contact": null,
+                "secure_lift": null,
+                "peak_lift_mm": 0.0,
+                "transfer": null,
+                "opened_after_secure_lift": null,
+                "reached_seat": null,
+                "released_in_seat": null,
+                "settled_correct": null,
+                "final_goal": {
+                  "distance_mm": 440.214,
+                  "lift_mm": 0.0,
+                  "pose_in_seat": false,
+                  "released": true,
+                  "rest": true,
+                  "opposite_fingers": false,
+                  "wrong_seat": null
+                }
+              }
+            },
+            "complete": false,
+            "score": 0.0,
+            "wrong_objects": [],
+            "stop": {
+              "evaluator_force_stop_n": 150.66098276875678,
+              "step": 213
+            },
+            "force_n": 150.661,
+            "steps": 213,
+            "calls": 36,
+            "native_act_s": 0.178,
+            "p95_ms": 5.129,
+            "reset": {
+              "physics": "688ec9ad1dc1e1030070a65058e0b3ea22ac86135c1af70318e23a580c744dcb",
+              "images": "058f7918ce12b5068ba6ef31974c25701a3ddd802f5053f30d7e61c449490a60"
+            },
+            "applied_sha256": "88279b587f0c50ed8569641bb9aece4d342715d46cbb8d2f042fd302823544ea",
+            "max_goal_swap_delta": null,
+            "max_text_swap_delta": null
+          },
+          {
+            "seed": 7688105,
+            "variant": "original",
+            "initiated": true,
+            "parts": {
+              "bolt": {
+                "seat": "tray",
+                "target_contact_step": null,
+                "finger_contact": null,
+                "secure_lift": null,
+                "peak_lift_mm": 0.06,
+                "transfer": null,
+                "opened_after_secure_lift": null,
+                "reached_seat": null,
+                "released_in_seat": null,
+                "settled_correct": null,
+                "final_goal": {
+                  "distance_mm": 420.008,
+                  "lift_mm": 0.06,
+                  "pose_in_seat": false,
+                  "released": true,
+                  "rest": true,
+                  "opposite_fingers": false,
+                  "wrong_seat": null
+                }
+              }
+            },
+            "complete": false,
+            "score": 0.0,
+            "wrong_objects": [],
+            "stop": {
+              "evaluator_force_stop_n": 153.78244007950732,
+              "step": 217
+            },
+            "force_n": 153.782,
+            "steps": 217,
+            "calls": 37,
+            "native_act_s": 0.1868,
+            "p95_ms": 5.216,
+            "reset": {
+              "physics": "d16aa6e1b8f4497e45dc49645bd7010ce566bd04a763b8a641555419e34341bd",
+              "images": "1725dd2acdcde947a95b9dfb8b6cbfaf5f6c636cf203d39702156cc69d2b83c1"
+            },
+            "applied_sha256": "e4881fb0d4e7164832b2f61c1f3aa8c571aa5ec2ed6bd17415d4e813324ae264",
+            "max_goal_swap_delta": null,
+            "max_text_swap_delta": null
+          }
+        ]
+      },
+      "graded_cases": [
+        {
+          "family": "bolt_to_tray",
+          "variant": "A",
+          "seed": 4031774577,
+          "reset": {
+            "physics": "254f8542e725cae647aa0f8a3b3f7979a880b3b6970ee77a7ccfd9a7169dc69a",
+            "images": "eeb6904246d1897131441a3b79f21e48682f8d9cc06ebfee7a84cde062443ab9"
+          },
+          "secure": {
+            "bolt": 0
+          },
+          "placed": false,
+          "stop": {
+            "evaluator_force_stop_n": 152.01541857941578,
+            "step": 1028
+          },
+          "first_close": null,
+          "tier": "common",
+          "contact": {
+            "bolt": null
+          },
+          "force_n": 152.01541857941578,
+          "wrong_object_moved": []
+        },
+        {
+          "family": "nut_to_compatible_pocket",
+          "variant": "A",
+          "seed": 1239199460,
+          "reset": {
+            "physics": "27b2ef6a74dc1391235817d4f6fb323bf5973ef5707a09f0f44b4356b1ca4745",
+            "images": "28a6b9b8b42912e66d2b6c9ec888002d03ef1953f13a2960c50b0da58a73aa22"
+          },
+          "secure": {
+            "small_nut": 0
+          },
+          "placed": false,
+          "stop": {
+            "evaluator_force_stop_n": 153.8847138425059,
+            "step": 173
+          },
+          "first_close": {
+            "step": 121,
+            "initial_command_closed": false,
+            "requested": 0.01682884991168976,
+            "distance": {
+              "small_nut": {
+                "jaw_mm": 170.0299971962742,
+                "xy_mm": 165.70007692342523,
+                "z_mm": 38.12721408831201,
+                "tcp_mm": 215.46788988729
+              }
+            },
+            "measured_after": 0.5718199331800342
+          },
+          "tier": "common",
+          "contact": {
+            "small_nut": null
+          },
+          "force_n": 153.8847138425059,
+          "wrong_object_moved": []
+        },
+        {
+          "family": "twin_target_swap",
+          "variant": "A",
+          "seed": 3721025168,
+          "reset": {
+            "physics": "bfd852b9bf35db09008df379d552f718e8997880e2225bf5095e4486fef4c163",
+            "images": "324a8dd69a7834d4a1117127b965995709bac2e680af9008982e9efff5dfd355"
+          },
+          "secure": {
+            "small_nut": 0
+          },
+          "placed": false,
+          "stop": {
+            "evaluator_force_stop_n": 152.89470684883227,
+            "step": 214
+          },
+          "first_close": {
+            "step": 127,
+            "initial_command_closed": false,
+            "requested": 0.0924074575304985,
+            "distance": {
+              "small_nut": {
+                "jaw_mm": 128.43389734814633,
+                "xy_mm": 121.80415482654456,
+                "z_mm": 40.73099378882561,
+                "tcp_mm": 176.53491053042987
+              }
+            },
+            "measured_after": 0.7571452120569635
+          },
+          "tier": "medium",
+          "contact": {
+            "small_nut": null
+          },
+          "force_n": 152.89470684883227,
+          "wrong_object_moved": []
+        },
+        {
+          "family": "twin_target_swap",
+          "variant": "B",
+          "seed": 3721025168,
+          "reset": {
+            "physics": "bfd852b9bf35db09008df379d552f718e8997880e2225bf5095e4486fef4c163",
+            "images": "324a8dd69a7834d4a1117127b965995709bac2e680af9008982e9efff5dfd355"
+          },
+          "secure": {
+            "large_nut": 0
+          },
+          "placed": false,
+          "stop": {
+            "evaluator_force_stop_n": 151.17503715421134,
+            "step": 212
+          },
+          "first_close": {
+            "step": 121,
+            "initial_command_closed": false,
+            "requested": 0.23607519268989563,
+            "distance": {
+              "large_nut": {
+                "jaw_mm": 237.65192192423623,
+                "xy_mm": 234.10781222793725,
+                "z_mm": 40.88970834002289,
+                "tcp_mm": 267.463793189386
+              }
+            },
+            "measured_after": 0.711657093094156
+          },
+          "tier": "medium",
+          "contact": {
+            "large_nut": null
+          },
+          "force_n": 151.17503715421134,
+          "wrong_object_moved": []
+        },
+        {
+          "family": "size_and_destination_swap",
+          "variant": "A",
+          "seed": 463315228,
+          "reset": {
+            "physics": "b2c57f1b081ff207e3ff633b4225e7013ad5dd9905e2c3aa715a560567ce2545",
+            "images": "1788e43836efb1f289568b19a38fc02712e1e54c3ff0ae70e05331c35e614d78"
+          },
+          "secure": {
+            "small_nut": 0
+          },
+          "placed": false,
+          "stop": {
+            "evaluator_force_stop_n": 151.3818751891792,
+            "step": 209
+          },
+          "first_close": {
+            "step": 128,
+            "initial_command_closed": false,
+            "requested": 0.48039138317108154,
+            "distance": {
+              "small_nut": {
+                "jaw_mm": 169.08288569241122,
+                "xy_mm": 157.22092303032053,
+                "z_mm": 62.21417519799666,
+                "tcp_mm": 217.8669382712514
+              }
+            },
+            "measured_after": 0.6972337027830378
+          },
+          "tier": "medium",
+          "contact": {
+            "small_nut": null
+          },
+          "force_n": 151.3818751891792,
+          "wrong_object_moved": []
+        },
+        {
+          "family": "size_and_destination_swap",
+          "variant": "B",
+          "seed": 463315228,
+          "reset": {
+            "physics": "b2c57f1b081ff207e3ff633b4225e7013ad5dd9905e2c3aa715a560567ce2545",
+            "images": "1788e43836efb1f289568b19a38fc02712e1e54c3ff0ae70e05331c35e614d78"
+          },
+          "secure": {
+            "large_nut": 0
+          },
+          "placed": false,
+          "stop": {
+            "evaluator_force_stop_n": 152.5162368445736,
+            "step": 213
+          },
+          "first_close": {
+            "step": 97,
+            "initial_command_closed": false,
+            "requested": 0.49647367000579834,
+            "distance": {
+              "large_nut": {
+                "jaw_mm": 162.97379100419138,
+                "xy_mm": 138.17694419932718,
+                "z_mm": 86.41521073291361,
+                "tcp_mm": 222.04754871407545
+              }
+            },
+            "measured_after": 0.7867952485197812
+          },
+          "tier": "medium",
+          "contact": {
+            "large_nut": null
+          },
+          "force_n": 152.5162368445736,
+          "wrong_object_moved": []
+        },
+        {
+          "family": "ordered_fixture_preserve_first",
+          "variant": "A",
+          "seed": 266638272,
+          "reset": {
+            "physics": "34108c1105352074c76aad38d84e4ab4104844fcb746485e4e7266162042a702",
+            "images": "44d12de66c32fc06b53403d3a607f8bc0ab3eab5a5f373b11bbc627f749d7d66"
+          },
+          "secure": {
+            "small_nut": 0,
+            "bolt": 0
+          },
+          "placed": false,
+          "stop": {
+            "evaluator_force_stop_n": 150.55763290820406,
+            "step": 240
+          },
+          "first_close": {
+            "step": 163,
+            "initial_command_closed": false,
+            "requested": 0.47563618421554565,
+            "distance": {
+              "small_nut": {
+                "jaw_mm": 134.6364463070981,
+                "xy_mm": 124.2769783044768,
+                "z_mm": 51.79001194933941,
+                "tcp_mm": 192.54356533542878
+              },
+              "bolt": {
+                "jaw_mm": 181.80035011591843,
+                "xy_mm": 174.14746465103673,
+                "z_mm": 52.19222028124917,
+                "tcp_mm": 217.5061222587895
+              }
+            },
+            "measured_after": 0.6623416909023531
+          },
+          "tier": "hard",
+          "contact": {
+            "small_nut": null,
+            "bolt": null
+          },
+          "force_n": 150.55763290820406,
+          "wrong_object_moved": []
+        },
+        {
+          "family": "misaligned_fixture_insertion",
+          "variant": "A",
+          "seed": 521803464,
+          "reset": {
+            "physics": "85d08d0608df29d1b8d913f3cb15fcc61c4cf647fb26dcf80cd2eb09cdff3011",
+            "images": "38831ca426bce8df199fd80b205f04642e91cba1fdc1ece5d1f9d57fd09a492f"
+          },
+          "secure": {
+            "bolt": 0
+          },
+          "placed": false,
+          "stop": {
+            "evaluator_force_stop_n": 150.39354053805644,
+            "step": 206
+          },
+          "first_close": {
+            "step": 139,
+            "initial_command_closed": false,
+            "requested": 0.07202231138944626,
+            "distance": {
+              "bolt": {
+                "jaw_mm": 111.76650154944443,
+                "xy_mm": 103.30057563167017,
+                "z_mm": 42.670152832718486,
+                "tcp_mm": 172.0152131464393
+              }
+            },
+            "measured_after": 0.5716132662110798
+          },
+          "tier": "hard",
+          "contact": {
+            "bolt": null
+          },
+          "force_n": 150.39354053805644,
+          "wrong_object_moved": []
+        }
+      ],
+      "rtx_runtime": {
+        "checkpoint": "ba9b92fb76690dfce33c2478a46ff6b97901f64d3daeb5fe0e2c86c819e703f1",
+        "pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+        "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "load_s": 0.20177325699999926,
+        "cold_s": 14.273101159999996,
+        "warm_p50_s": 0.009418877000001658,
+        "warm_p95_s": 0.010930942799996046,
+        "cumulative_200_calls_s": 16.183536479999958,
+        "peak_gpu_bytes": 39522304,
+        "http_transport": false,
+        "runtime_torch": "2.14.1+cu130",
+        "six_native_jpegs": true,
+        "repeated_identical_input": true
+      },
+      "rtx_cases": [
+        {
+          "seed": 7688102,
+          "target_contact": {
+            "small_bolt": null,
+            "nut": null
+          },
+          "bilateral_lift_ticks": {
+            "small_bolt": 0,
+            "nut": 0
+          },
+          "transferred": [],
+          "placed": false,
+          "peak_tcp_force_n": 152.80151902924038,
+          "native_act_s": 0.17911764899998417,
+          "stops": {
+            "evaluator_force_stop_n": 152.80151902924038,
+            "step": 175
+          }
+        },
+        {
+          "seed": 7688103,
+          "target_contact": {
+            "near": null
+          },
+          "bilateral_lift_ticks": {
+            "near": 0
+          },
+          "transferred": [],
+          "placed": false,
+          "peak_tcp_force_n": 93.59796808167994,
+          "native_act_s": 0.46310271299999073,
+          "stops": {
+            "limit": "plane:front",
+            "value": 0.95,
+            "step": 476
+          }
+        },
+        {
+          "seed": 7688104,
+          "target_contact": {
+            "ring": null
+          },
+          "bilateral_lift_ticks": {
+            "ring": 0
+          },
+          "transferred": [],
+          "placed": false,
+          "peak_tcp_force_n": 151.4008909574799,
+          "native_act_s": 0.22648438500001333,
+          "stops": {
+            "evaluator_force_stop_n": 151.4008909574799,
+            "step": 243
+          }
+        },
+        {
+          "seed": 7688105,
+          "target_contact": {
+            "bolt": null
+          },
+          "bilateral_lift_ticks": {
+            "bolt": 0
+          },
+          "transferred": [],
+          "placed": false,
+          "peak_tcp_force_n": 151.838394747565,
+          "native_act_s": 0.21335918900000195,
+          "stops": {
+            "evaluator_force_stop_n": 151.838394747565,
+            "step": 210
+          }
+        }
+      ]
+    }
+  }
+}

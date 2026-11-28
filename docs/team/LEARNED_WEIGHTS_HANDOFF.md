@@ -1,8 +1,8 @@
 # Reality Check learned-weights handoff
 
-Updated for the 23:10 London decision on 28 November 2026.
+The 23:10 London decision on 28 November was a no-go. Subsequent development results and the pretrained challenger are recorded below.
 
-**23:10 decision: no-go.** The only prospective release direction is a randomly initialised direct action model. The submitted adaptive policy and the other trained models below are historical evidence. Both new direct checkpoints failed the development placement and safety gates.
+**Current development decision.** Vikkash selected a robot-pretrained direct-action challenger after the scratch policies failed eight graded starts. The preceding scratch results remain the physical comparison. Vikkash owns the official decision.
 
 The comparison pins are adaptive code `c11228afb56e525935cc41873a57bb8172a947c1`, calibration `3aa6a607cc642162ffb4c6c0946070bb4abf1fed` and organiser pack `60b22acaa2deda6b93b18d8af04e178f62a7c561`. The live dashboard limits total HTTP `/act` time to 60 seconds per repetition. Native timings and an image-level smoke test cover separate parts of the release gate.
 
@@ -16,6 +16,12 @@ flowchart LR
   Diagnose --> Fit
   Test -->|8/8 public, safe transfer and time budget| Decision["Eligible for Vikkash's submission decision"]
 ```
+
+## Robot-pretrained direct action
+
+The team selected LeRobot SmolVLA. Its Apache-2.0 robot-action snapshot and matching Apache-2.0 vision-language processor are public and ungated. The staged motor checkpoint weighs 906,712,520 bytes. A CPU worker in the exact judged image loaded all 450,046,176 parameters from local files with networking disabled in 50.28 seconds including imports. The pretrained output projection has 32 rows and 720 input features. This is a load measurement. Native placements and cumulative HTTP action time are separate checks. [Robot checkpoint](https://huggingface.co/lerobot/smolvla_base/tree/5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6) · [Processor](https://huggingface.co/HuggingFaceTB/SmolVLM2-500M-Video-Instruct/tree/4cde9d208e19519c36917aa170fffc7e381aa0ad) · [Offline load receipt](../../training/pretrained_action/evidence/offline-load.json)
+
+The matching physical baseline for the adaptation is the expanded action-only policy. Its first close occurred 64–306 mm from the requested part on eight graded starts. The existing MolmoAct2 phase checkpoint offers an independent pretrained comparison. Its historical three-trial gate ended before pickup on every start. The matched Molmo trial results and the new SmolVLA training receipt will be recorded separately.
 
 ## From-scratch direct policy
 
@@ -55,6 +61,16 @@ The spatial model used 788,234 trainable parameters, 4,000 AdamW updates at batc
 On the Mac native primary panel it initiated four tasks but reached zero target contacts. The fixture hit the back plane, the near nut hit the J3 limit, and the held-out washer and M16 bolt reached the time limit. The same-seed far-nut sibling also made zero target contacts. On the judged-image RTX four-start run, the bolt hit 154.04 N, the fixture crossed the back plane, and the two other starts timed out. The exact RTX SDK took 14.997 s for its cold action, with a warm median of 9.096 ms. No run qualified for release. [RTX qualification job](https://modal.com/apps/vikkash27/main/ap-wR4LIdGgc6PmsJi3rkUwrb)
 
 At the 96 × 54 input resolution the visible fixture M16 bolt occupied about 0.9 × 1.9 pixels in the left view and 2.4 × 5.0 in the wrist view at reset. The near nut was absent from the reset wrist view and visible in both fixed views. These are measured projected bounding boxes; they alone do not establish which features the network used. [Input and feature-grid measurements](../../training/pure_carry/evidence/visual_resolution.json)
+
+## Expanded action-only and future-state comparison
+
+A verified release added 37 successful trajectories from 33 physical layouts and 1,044 windows to the 201-parent baseline. It includes 16 common, 19 medium and two hard regrasp trajectories. Four physical layouts contributed two variants each. All input windows and six applied commands were independently checked against the source. The paired fit used 17,715 distinct windows from 234 training layouts and selected checkpoints using the same eight original validation parents. Across 384,000 draws per arm, 360,565 came from the original set and 23,435 from the expansion. Initialization, draw order, normalization and optimizer were identical. [Dataset and training receipts](../../training/pure_carry/evidence/expanded_comparison.json)
+
+Both arms trained a direct visual action policy on an NVIDIA B200 for 4,000 updates at batch 96. With auxiliary loss enabled, a training-only head predicted the change in measured joint position and future measured gripper opening 24–40 ticks ahead when a genuine future observation existed. Both arms started with motor loss 0.490983. Their first gradient norms were 0.642656 and 0.644081. The validation-selected action-only snapshot is step 1,750, SHA-256 `b138f921fa13a8f3a56294bbe132f68cb724dd05925e0e10bd2646ad9cd6e835`. The future-state snapshot is step 1,000, SHA-256 `ba9b92fb76690dfce33c2478a46ff6b97901f64d3daeb5fe0e2c86c819e703f1`. Both use the same deployed architecture with six live/goal views, literal text and measured state. [Training code](https://github.com/vikkash27/reality-check-hack/tree/e537c7a0676e5177d15036af687ee864a5c9ee85/training/pure_vla/spatial/broader) · [B200 run](https://modal.com/apps/vikkash27/main/ap-Kzu8zy5heekxefkdnbzyjQ)
+
+On the four original Mac starts the action-only and future-state models reached zero and one correct part respectively. The single contact was unilateral on the near nut. Neither secured a lift or completed a placement. The future-state model closed 126.7 mm from the M16 bolt in 3D, measured from the midpoint of the finger pads to the part origin. The older compact checkpoint closed 25.4 mm away and carried that bolt. On the eight independent graded starts both expanded policies had zero secure lifts and zero placements across two common, four medium and two hard variants. Action-only contacted the requested part twice and crossed 150 N on six starts. The future-state arm contacted zero requested parts and crossed 150 N on all eight. At first closure, contact distance and polarity explain more of this failure than average training loss. [Per-start target distances, stops and scores](../../training/pure_carry/evidence/expanded_comparison.json)
+
+On the exact RTX PRO 6000 the two expanded arms each initiated four episodes and achieved zero contacts, lifts and placements. Their cold SDK calls took 14.67 and 14.27 s. The 200-call repeated-image probes took 16.47 and 16.18 s including cold time, excluding HTTP transport. The active bottleneck is reaching a safe, graspable pose at the requested part. The private model paths and immutable digests are in the linked evidence. [Exact RTX run](https://modal.com/apps/vikkash27/main/ap-tB574KAeHW7IfpeWR7PZJc)
 
 ## Historical standalone motion
 
