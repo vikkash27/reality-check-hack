@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "scope": "Native public bolt_to_tray washer variant; clean successful camera-only controller demonstrations. Training data, not policy generalization evidence. No GPU training launched.",
+  "input_code_revision": "b6e55cb",
+  "capture_source_sha256": "8877c62a4a66eb002a8bcb9d3dc84c59a52c5a5c0b5ac41dd9608af120cc6ea9",
+  "release_manifest_sha256": "7608ffacb99708704e675fba2181621fefb8d7cbf65c35432ba9abd60d315503",
+  "calibration_sha256": "565f018bcde88ca9b114ab06653fcccc8a85cb213b1cc3c41e47350bd65b442f",
+  "pack_published_from": "f864e36a1fd1d948222db176a43043a7e3b8db03",
+  "engine_image_id": "sha256:1d180a3cf031c755bc3b64f88d189ae85237a1baee856ac895958ffbbb96ae45",
+  "manifest_sha256": "ec68ccb88f248b93c427513707bbde03f64c27212ec069449ddf05eab95b0309",
+  "artifact_relative_path": "data/washer-v2/fit-inputs",
+  "window_count": 24,
+  "windows_per_split": {
+    "validation": 12,
+    "train": 12
+  },
+  "parents": {
+    "train": [
+      "sim:bolt_to_tray:12005",
+      "sim:bolt_to_tray:12007"
+    ],
+    "validation": [
+      "sim:bolt_to_tray:12001",
+      "sim:bolt_to_tray:12003"
+    ]
+  },
+  "state_shape": [
+    7
+  ],
+  "action_shape": [
+    16,
+    7
+  ],
+  "camera_shape": [
+    17,
+    3,
+    108,
+    192
+  ],
+  "state_action_alignment_verified": true,
+  "source_initial_three_view_hashes_unique": 4,
+  "source_action_sequences_unique": 4,
+  "normalization": {
+    "scope": "train-only; computed by existing training.playground_fit.train_bounds",
+    "values": {
+      "state_normalization": {
+        "q01": [
+          -3.418485267162323,
+          -2.1942279076576234,
+          -2.3591616010665892,
+          -1.3655259609222412,
+          1.5681557738780976,
+          -0.641588836312294,
+          0.44129869699478147
+        ],
+        "q99": [
+          -2.6461539578437803,
+          -1.2789593935012817,
+          -1.9610774624347687,
+          -0.4257348841428757,
+          1.570886046886444,
+          0.6151732802391052,
+          0.9967890393733978
+        ]
+      },
+      "action_normalization": {
+        "q01": [
+          -0.02316063828766346,
+          -0.028999999165534973,
+          -0.022055892273783684,
+          -0.002110283565707505,
+          -0.00020570051856338978,
+          -0.028999999165534973,
+          0.0
+        ],
+        "q99": [
+          0.0262297134846449,
+          0.01410815678536892,
+          0.003426065668463707,
+          0.028999999165534973,
+          2.3212643500301064e-05,
+          0.0006190812151180586,
+          1.0
+        ]
+      }
+    }
+  },
+  "exclusions": "Official eval1/3/5/7, teammate eval10005/10007/10009/10011 and teammate tuning10001/10003 absent. Interrupted10007 capture quarantined outside input root; no labels exported.",
+  "trials": [
+    {
+      "directory": "bolt_to_tray_s12001_clean",
+      "seed": 12001,
+      "split": "validation",
+      "variant": "clean",
+      "success": true,
+      "score": 99.21463768438277,
+      "steps": 224,
+      "quality": 1.0,
+      "injected_steps": 0,
+      "imitation_rows": 224,
+      "assisted_retry_at": null,
+      "replayed_all_state_hashes": true,
+      "policy_calls": 38,
+      "native_policy_seconds": 0.08204620599281043,
+      "journal_plus_jpegs_sha256": "65bd341260c25cbdf71919459ed7e440e6988a5fc4fd8c8f874aac531c3adb20"
+    },
+    {
+      "directory": "bolt_to_tray_s12003_clean",
+      "seed": 12003,
+      "split": "validation",
+      "variant": "clean",
+      "success": true,
+      "score": 101.74229838818243,
+      "steps": 188,
+      "quality": 1.0,
+      "injected_steps": 0,
+      "imitation_rows": 188,
+      "assisted_retry_at": null,
+      "replayed_all_state_hashes": true,
+      "policy_calls": 32,
+      "native_policy_seconds": 0.09284133004257455,
+      "journal_plus_jpegs_sha256": "513a8fa3b0d5c3136635edeb717fa0ae89c33d71fff21fe423b8c4f1d24d0a03"
+    },
+    {
+      "directory": "bolt_to_tray_s12005_clean",
+      "seed": 12005,
+      "split": "train",
+      "variant": "clean",
+      "success": true,
+      "score": 101.74229838818243,
+      "steps": 188,
+      "quality": 1.0,
+      "injected_steps": 0,
+      "imitation_rows": 188,
+      "assisted_retry_at": null,
+      "replayed_all_state_hashes": true,
+      "policy_calls": 32,
+      "native_policy_seconds": 0.08327075187116861,
+      "journal_plus_jpegs_sha256": "33566fcaf7e8739eeb32c850799ea384657e96d73031a036f84ac7753075240d"
+    },
+    {
+      "directory": "bolt_to_tray_s12007_clean",
+      "seed": 12007,
+      "split": "train",
+      "variant": "clean",
+      "success": true,
+      "score": 101.74229838818243,
+      "steps": 188,
+      "quality": 1.0,
+      "injected_steps": 0,
+      "imitation_rows": 188,
+      "assisted_retry_at": null,
+      "replayed_all_state_hashes": true,
+      "policy_calls": 32,
+      "native_policy_seconds": 0.08486179221654311,
+      "journal_plus_jpegs_sha256": "5fef9d86e11c155c503a1dab52b4b1d603d4cbc16bae64743a2b65a690c0826e"
+    }
+  ],
+  "total_source_transitions": 788,
+  "total_npz_bytes": 49264006,
+  "verification": "Existing trainer read_manifest, train_bounds, exact source row/state alignment, shapes/dtypes/hash validation, full JPEG+journal audit and source full-state replay all passed. Seven existing fit/alignment tests and three local release integrity tests passed."
+}

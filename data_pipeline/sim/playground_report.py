@@ -8,7 +8,8 @@ import hashlib
 import json
 from pathlib import Path
 
-from .playground import CAMERAS, check_seed, parent
+from .playground import check_seed, parent
+from .replay import CAMERAS
 
 
 def audit(root):
@@ -72,10 +73,9 @@ def audit(root):
         if trigger > min(len(control), len(assisted)) or control[:trigger] != assisted[:trigger]:
             raise ValueError(f"State histories differ before the assisted retry: {group}")
         paired.append({"parent_id": group, "identical_physics_transitions_before_retry": trigger})
-    return {"schema_version": 1, "data_path": ".local/playground/data-v1", **identifiers,
-            "scope": "Native macOS MuJoCo public practice. Diagnostic 420-step cap; local engine scores. "
-                     "Even bolt-to-tray development seeds. Clean-success scouting selected extra parents with "
-                     "trainable targets; results are not a representative success-rate estimate.",
+    return {"schema_version": 1, "data_path": str(root), **identifiers,
+            "scope": "Native macOS MuJoCo public practice on recorded seed-selected task variants; "
+                     "local engine scores. Training captures are not a representative success-rate estimate.",
             "protocol": {"clean": "Unmodified released policy.",
                          "delayed_close": "Force gripper open for the first 12 close-stage steps, then resume.",
                          "missed_grasp": "Force gripper open through first close and first 12 lift steps, then resume.",

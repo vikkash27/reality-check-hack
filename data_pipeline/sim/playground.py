@@ -50,6 +50,28 @@ def load_policy(release):
     return policy
 
 
+def load_local_export(release):
+    """Load a frozen, hash-manifested local challenger without claiming a public pin."""
+    manifest = json.loads((release / "release.json").read_text())
+    if manifest["entry_point"] != "challenger:VisionIK":
+        raise ValueError("Local capture currently supports challenger:VisionIK exports")
+    for name, checksum in manifest["files_sha256"].items():
+        path = (release / name).resolve()
+        if not path.is_relative_to(release.resolve()) or not path.is_file():
+            raise ValueError(f"Invalid local release path: {name}")
+        if hashlib.sha256(path.read_bytes()).hexdigest() != checksum:
+            raise ValueError(f"Local release file changed: {name}")
+    for name in ("code/challenger.py", "code/manifest.json", "weights/config.json", "weights/calibration.npz"):
+        if name not in manifest["files_sha256"]:
+            raise ValueError(f"Missing local release identity: {name}")
+    sys.path[:0] = [str(release / "code"), str(REPO / "rc_sdk")]
+    os.environ["RC_WEIGHTS_DIR"] = str(release / "weights")
+    from challenger import VisionIK
+    policy = VisionIK()
+    policy.load()
+    return policy
+
+
 def force_open(variant, stage, offset, has_retried):
     if variant == "blocked_grasp":
         return stage in {"close", "lift"}
@@ -85,13 +107,14 @@ def write_json(path, value):
     path.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n")
 
 
-def record(eng, release, seed, variant, out_root, max_steps):
+def record(eng, release, seed, variant, out_root, max_steps, *, local_export=False):
     import numpy as np
     from .record import _write_images
     from .replay import CAMERAS, replay_fast
     import cv2
     check_seed(seed)
-    policy = load_policy(release)
+    policy = load_local_export(release) if local_export else load_policy(release)
+    release_manifest = json.loads((release / "release.json").read_text()) if local_export else None
     group, split = parent(seed)
     out = out_root / f"{TASK}_s{seed}_{variant}"
     out.mkdir(parents=True, exist_ok=False)
@@ -165,7 +188,10 @@ def record(eng, release, seed, variant, out_root, max_steps):
               "final_proprio": payload["observation"]["proprio"], "replay": replay,
               "reproduced": consistent, "segment_counts": dict(Counter(r["segment"] for r in rows)),
               "imitation_rows": sum(r["imitation_ok"] for r in rows), "stage_first_step": stage_start,
-              "retries": getattr(policy, "retries", 0), "assisted_retry_at": assisted_retry_at, "release_code": CODE, "release_model": MODEL,
+              "retries": getattr(policy, "retries", 0), "assisted_retry_at": assisted_retry_at,
+              "release_code": ("local-manifest-sha256:" + hashlib.sha256((release / "release.json").read_bytes()).hexdigest()) if local_export else CODE,
+              "release_model": release_manifest["files_sha256"]["weights/calibration.npz"] if local_export else MODEL,
+              "release_manifest": release_manifest,
               "engine": engine.provenance(eng), "opencv": cv2.__version__,
               "generator_sha256": SOURCE_SHA256,
               "elapsed_seconds": time.monotonic() - started, "policy_s": sum(calls), "policy_calls": len(calls)}
@@ -179,6 +205,7 @@ def main():
     parser.add_argument("--seeds", type=int, nargs="+", required=True)
     parser.add_argument("--variants", choices=VARIANTS, nargs="+", default=list(VARIANTS))
     parser.add_argument("--release", type=Path, default=REPO / ".local/releases/kazy" / f"{CODE}-{MODEL}")
+    parser.add_argument("--local-export", action="store_true", help="Verify release.json hashes for a frozen local challenger")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--engine-dir")
     parser.add_argument("--max-steps", type=int, default=420)
@@ -188,7 +215,8 @@ def main():
     eng = engine.load(args.engine_dir)
     for seed in args.seeds:
         for variant in args.variants:
-            result = record(eng, args.release.resolve(), seed, variant, args.out, args.max_steps)
+            result = record(eng, args.release.resolve(), seed, variant, args.out, args.max_steps,
+                            local_export=args.local_export)
             print(json.dumps({k: result[k] for k in ("parent_id", "split", "variant", "outcome", "imitation_rows",
                                                      "reproduced")}), flush=True)
 
