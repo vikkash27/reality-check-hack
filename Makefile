@@ -34,7 +34,7 @@ serve:
 	$(PYTHON) tools/serve_policy.py --weights "$(WEIGHTS)" --port "$(PORT)"
 
 practice:
-	$(PYTHON) tools/practice.py --weights "$(WEIGHTS)" $(PRACTICE_ARGS)
+	@$(PYTHON) tools/practice.py --weights "$(WEIGHTS)" $(PRACTICE_ARGS)
 
 preflight:
 	$(PYTHON) tools/preflight.py

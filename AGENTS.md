@@ -15,7 +15,7 @@ This repository is the shared submission scaffold. The explicit `hold` backend i
 3. `docs/team/TASK_BOARD.md` for ready work and dependencies.
 4. `docs/ARCHITECTURE.md` and `docs/DATA_CONTRACT.md` for shared interfaces.
 5. `docs/competition/docs/api.md` in full and the limits in `docs/competition/contestants/RULES.md` before changing control code.
-6. `docs/competition/contestants/SUBMIT.md` and `KNOWN-ISSUES.md` before changing packaging.
+6. `docs/competition/contestants/SUBMIT.md` and `docs/competition/contestants/KNOWN-ISSUES.md` before changing packaging.
 7. `docs/team/OVERNIGHT_PLAN.md` for milestones and promotion gates.
 
 The uploaded participant pack in `docs/competition/` is the current source of competition facts. `configs/participant_pack.json` records its identity. Earlier research in `planning/` provides hypotheses; current team documents and the uploaded pack override superseded research assumptions. Record new organiser changes with their source and affected checks.

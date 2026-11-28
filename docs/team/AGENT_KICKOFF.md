@@ -6,6 +6,8 @@ Use the existing `vikkash27/reality-check-hack` repository as shared context. Gi
 
 Use the repository-root [`START_LEAD_PROMPT.md`](../../START_LEAD_PROMPT.md) for the current lead kickoff. It is the single entry prompt for T3; the role, task and interface documents remain the shared source of detail.
 
+Use [the provider model settings](../../configs/agent_routing.json) when launching workers. Cursor Auto is named `default` in T3. Select Grok 4.7 with its 500k window when a task needs an explicit context size. Record the actual provider route and any exposed context setting with the handoff.
+
 ## Core specialist agent — Codex/Cursor/Antigravity
 
 ```text

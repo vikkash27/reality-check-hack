@@ -205,6 +205,11 @@ class PolicyTests(unittest.TestCase):
 
 
 class SmokeConfigTests(unittest.TestCase):
+    def test_container_user_can_read_smoke_configuration(self):
+        with tempfile.TemporaryDirectory() as directory:
+            config = write_smoke_config(Path(directory))
+            self.assertTrue(config.stat().st_mode & 0o004)
+
     def test_existing_non_smoke_or_non_object_files_are_preserved(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory)

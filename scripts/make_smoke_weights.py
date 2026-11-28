@@ -35,6 +35,8 @@ def write_smoke_config(output: Path, chunk_size: int = 16) -> Path:
         with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=output, delete=False) as stream:
             temporary = Path(stream.name)
             stream.write(json.dumps(config, indent=2) + "\n")
+        # The runtime mounts this non-secret fixture read-only as uid 10001.
+        temporary.chmod(0o644)
         os.replace(temporary, path)
     finally:
         if temporary is not None:

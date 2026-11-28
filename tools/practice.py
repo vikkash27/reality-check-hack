@@ -52,8 +52,9 @@ def main() -> int:
         command += ["--max-steps", str(args.max_steps)]
     if args.journal_dir:
         command += ["--journal-dir", str(args.journal_dir.expanduser().resolve())]
-    print(f"Working directory: {pack}")
-    print(shlex.join(command), flush=True)
+    stream = sys.stdout if args.dry_run else sys.stderr
+    print(f"Working directory: {pack}", file=stream)
+    print(shlex.join(command), file=stream, flush=True)
     if args.dry_run:
         return 0
     if not pack.is_dir():
