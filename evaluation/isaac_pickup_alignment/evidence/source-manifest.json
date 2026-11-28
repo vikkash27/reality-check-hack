@@ -1,0 +1,2514 @@
+{
+  "seeds": [
+    98175000,
+    98175001,
+    98175002,
+    98175003
+  ],
+  "split": "transfer_only",
+  "task": "bolt_to_tray",
+  "engine": {
+    "engine_dir": "/Users/vikkash/.t3/projects/reality-check-hack/.local/contestant-pack/engine",
+    "bundle_published_from": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+    "engine_image_id": "sha256:099424b5ca365e5f197f37301ebe0935b0f8a232a02c7ec01eb13351a9b43d17",
+    "engine_uv_lock_sha256": "127c8fa9b70ff84d1aff4c0008c981c83edce80c09a38ee6774e608cbea01e2a",
+    "mujoco": "4.0.1",
+    "numpy": "2.4.6",
+    "python": "3.11.15",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "mujoco_gl": "cgl"
+  },
+  "classes": [
+    "background",
+    "table",
+    "pedestal",
+    "arm",
+    "gripper",
+    "fixture",
+    "bolt",
+    "washer",
+    "nut"
+  ],
+  "roles": [
+    "wrist",
+    "left",
+    "right"
+  ],
+  "size": [
+    640,
+    360
+  ],
+  "usd": [
+    0,
+    25,
+    11
+  ],
+  "cases": [
+    {
+      "seed": 98175000,
+      "target": "bolt",
+      "asset": "bolt_m30x100",
+      "target_visual_meshes": [
+        "mesh_bolt"
+      ],
+      "nq": 49,
+      "nv": 44,
+      "nu": 7,
+      "joints": [
+        {
+          "name": "shoulder_pan_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "shoulder_lift_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "elbow_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "wrist_1_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "wrist_2_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "wrist_3_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "gripper/right_driver_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "gripper/right_coupler_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "gripper/right_spring_link_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "gripper/right_follower_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "gripper/left_driver_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "gripper/left_coupler_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "gripper/left_spring_link_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "gripper/left_follower_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "part_bolt_free",
+          "type": "mjJNT_FREE"
+        },
+        {
+          "name": "part_clutter0_free",
+          "type": "mjJNT_FREE"
+        },
+        {
+          "name": "part_clutter1_free",
+          "type": "mjJNT_FREE"
+        },
+        {
+          "name": "part_clutter2_free",
+          "type": "mjJNT_FREE"
+        },
+        {
+          "name": "part_clutter3_free",
+          "type": "mjJNT_FREE"
+        }
+      ],
+      "poses": {
+        "current": {
+          "cameras": {
+            "wrist": {
+              "usd_path": "/base_link/base_link_inertia/shoulder_link/upper_arm_link/forearm_link/wrist_1_link/wrist_2_link/wrist_3_link/flange/tool0/cam_wrist",
+              "position": [
+                0.6363928092041419,
+                -0.05367338187961931,
+                0.6500340861640155
+              ],
+              "rotation": [
+                [
+                  -0.012899318027431439,
+                  0.9207098033449239,
+                  0.39003469796798695
+                ],
+                [
+                  -0.999914519031625,
+                  -0.012710717611426503,
+                  -0.003064683924464129
+                ],
+                [
+                  0.0021359363711213886,
+                  -0.3900408897569,
+                  0.9207950597681682
+                ]
+              ],
+              "fovy": 61.1
+            },
+            "left": {
+              "usd_path": "/cam_left",
+              "position": [
+                1.0279643314737323,
+                0.30701900005441696,
+                0.2043055518409712
+              ],
+              "rotation": [
+                [
+                  -0.5697424538121207,
+                  -0.09529166593699895,
+                  0.8162799977502173
+                ],
+                [
+                  0.8218232655880928,
+                  -0.06634968910035927,
+                  0.565865919537843
+                ],
+                [
+                  0.00023761789983600679,
+                  0.9932357309114674,
+                  0.11611514276138407
+                ]
+              ],
+              "fovy": 54.9
+            },
+            "right": {
+              "usd_path": "/cam_right",
+              "position": [
+                1.1129058657745114,
+                -0.18653966719705686,
+                0.5539356008156472
+              ],
+              "rotation": [
+                [
+                  0.442937071056624,
+                  -0.5745584745304512,
+                  0.6882509065951312
+                ],
+                [
+                  0.8945529872415724,
+                  0.33446805557613485,
+                  -0.29648958298108674
+                ],
+                [
+                  -0.059847339965602764,
+                  0.7470031319508375,
+                  0.6621213006350734
+                ]
+              ],
+              "fovy": 54.9
+            }
+          },
+          "xyz": [
+            0.6238871747871011,
+            -0.37465992525846065,
+            0.05928281070748348
+          ],
+          "rotation": [
+            [
+              0.0006130664822498189,
+              0.8809217551580273,
+              -0.47326154020666944
+            ],
+            [
+              0.0005204980254751024,
+              -0.473261846139013,
+              -0.8809216503588153
+            ],
+            [
+              -0.9999996766155946,
+              0.00029373184011233233,
+              -0.000748659009353253
+            ]
+          ],
+          "fk": {
+            "seed": "98175000_current",
+            "reset_arm_rad": [
+              -2.9320279878138145,
+              -1.2789594204432009,
+              -2.0761594414730618,
+              -1.3655259247614349,
+              1.5704740055981032,
+              0.6151733069579489
+            ],
+            "clutter": [
+              "clutter1"
+            ],
+            "tcp_xyz_m": [
+              0.5253923983081917,
+              -0.06638272943044018,
+              0.5844465777057528
+            ],
+            "fk": {
+              "world": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 0.0
+              },
+              "base_link": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 0.0
+              },
+              "base_link_inertia": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 0.0
+              },
+              "shoulder_link": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 0.0
+              },
+              "upper_arm_link": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 2.220446049250313e-16
+              },
+              "forearm_link": {
+                "position_error_m": 1.3329179921125024e-16,
+                "max_rotation_element_error": 4.440892098500626e-16
+              },
+              "wrist_1_link": {
+                "position_error_m": 1.6711069443220838e-16,
+                "max_rotation_element_error": 6.245004513516506e-16
+              },
+              "wrist_2_link": {
+                "position_error_m": 1.7772239894833365e-16,
+                "max_rotation_element_error": 6.977925182116707e-16
+              },
+              "wrist_3_link": {
+                "position_error_m": 1.2412670766236366e-16,
+                "max_rotation_element_error": 5.247538514829841e-16
+              },
+              "flange": {
+                "position_error_m": 1.2412670766236366e-16,
+                "max_rotation_element_error": 4.844215306665234e-16
+              },
+              "tool0": {
+                "position_error_m": 1.2412670766236366e-16,
+                "max_rotation_element_error": 4.952635523913784e-16
+              },
+              "gripper/base_mount": {
+                "position_error_m": 1.1857187100668868e-16,
+                "max_rotation_element_error": 4.956972332603726e-16
+              },
+              "gripper/base": {
+                "position_error_m": 1.1443916996305594e-16,
+                "max_rotation_element_error": 5.603156827405087e-16
+              },
+              "gripper/right_driver": {
+                "position_error_m": 1.576213700060856e-16,
+                "max_rotation_element_error": 5.620504062164855e-16
+              },
+              "gripper/right_coupler": {
+                "position_error_m": 1.576213700060856e-16,
+                "max_rotation_element_error": 5.620504062164855e-16
+              },
+              "gripper/right_spring_link": {
+                "position_error_m": 1.1123893155135927e-16,
+                "max_rotation_element_error": 5.620504062164855e-16
+              },
+              "gripper/right_follower": {
+                "position_error_m": 2.280617143682994e-16,
+                "max_rotation_element_error": 5.585809592645319e-16
+              },
+              "gripper/right_pad": {
+                "position_error_m": 2.5172027167143304e-16,
+                "max_rotation_element_error": 5.620504062164855e-16
+              },
+              "gripper/left_driver": {
+                "position_error_m": 1.1188630228279524e-16,
+                "max_rotation_element_error": 8.881784197001252e-16
+              },
+              "gripper/left_coupler": {
+                "position_error_m": 1.1102230246251565e-16,
+                "max_rotation_element_error": 7.771561172376096e-16
+              },
+              "gripper/left_spring_link": {
+                "position_error_m": 1.576213700060856e-16,
+                "max_rotation_element_error": 7.771561172376096e-16
+              },
+              "gripper/left_follower": {
+                "position_error_m": 1.1443916996305594e-16,
+                "max_rotation_element_error": 7.216449660063518e-16
+              },
+              "gripper/left_pad": {
+                "position_error_m": 2.237726045655905e-16,
+                "max_rotation_element_error": 9.291612618200773e-16
+              },
+              "fixture": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 2.220446049250313e-16
+              },
+              "part_bolt": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 8.326672684688674e-17
+              },
+              "part_clutter0": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 5.551115123125783e-16
+              },
+              "part_clutter1": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 1.4432899320127035e-15
+              },
+              "part_clutter2": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 2.220446049250313e-16
+              },
+              "part_clutter3": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 5.551115123125783e-16
+              },
+              "gripperframe": {
+                "position_error_m": 1.1102230246251565e-16,
+                "max_rotation_element_error": 4.961309141293668e-16
+              },
+              "camera_wrist": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 4.969982758673552e-16
+              },
+              "camera_left": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 2.220446049250313e-16
+              },
+              "camera_right": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 5.551115123125783e-17
+              }
+            }
+          },
+          "qpos_sha256": "dafad76455d5595d34fc1d7a81b69a58af796b694740b886007aa32bfc12e49a"
+        },
+        "goal": {
+          "cameras": {
+            "wrist": {
+              "usd_path": "/base_link/base_link_inertia/shoulder_link/upper_arm_link/forearm_link/wrist_1_link/wrist_2_link/wrist_3_link/flange/tool0/cam_wrist",
+              "position": [
+                0.6363928106308882,
+                -0.05367339023549085,
+                0.6500346737093614
+              ],
+              "rotation": [
+                [
+                  -0.012899331854365259,
+                  0.920710103767437,
+                  0.3900339883372553
+                ],
+                [
+                  -0.999914519212334,
+                  -0.01271066713091723,
+                  -0.0030648343272695333
+                ],
+                [
+                  0.002135768264008575,
+                  -0.3900401822397819,
+                  0.920795359855967
+                ]
+              ],
+              "fovy": 61.1
+            },
+            "left": {
+              "usd_path": "/cam_left",
+              "position": [
+                1.0279643314737323,
+                0.30701900005441696,
+                0.2043055518409712
+              ],
+              "rotation": [
+                [
+                  -0.5697424538121207,
+                  -0.09529166593699895,
+                  0.8162799977502173
+                ],
+                [
+                  0.8218232655880928,
+                  -0.06634968910035927,
+                  0.565865919537843
+                ],
+                [
+                  0.00023761789983600679,
+                  0.9932357309114674,
+                  0.11611514276138407
+                ]
+              ],
+              "fovy": 54.9
+            },
+            "right": {
+              "usd_path": "/cam_right",
+              "position": [
+                1.1129058657745114,
+                -0.18653966719705686,
+                0.5539356008156472
+              ],
+              "rotation": [
+                [
+                  0.442937071056624,
+                  -0.5745584745304512,
+                  0.6882509065951312
+                ],
+                [
+                  0.8945529872415724,
+                  0.33446805557613485,
+                  -0.29648958298108674
+                ],
+                [
+                  -0.059847339965602764,
+                  0.7470031319508375,
+                  0.6621213006350734
+                ]
+              ],
+              "fovy": 54.9
+            }
+          },
+          "xyz": [
+            0.5654113469703306,
+            0.0831750261340628,
+            0.023649142890899102
+          ],
+          "rotation": [
+            [
+              0.9919408573951091,
+              -0.09881570467887965,
+              -0.07930190375439743
+            ],
+            [
+              0.09850121979073906,
+              0.9951057514165172,
+              -0.007877385194611588
+            ],
+            [
+              0.07969218989331252,
+              2.5659724386195917e-06,
+              0.9968195197042559
+            ]
+          ],
+          "fk": {
+            "seed": "98175000_goal",
+            "reset_arm_rad": [
+              -2.932028,
+              -1.278959,
+              -2.076159,
+              -1.365526,
+              1.570474,
+              0.615173307
+            ],
+            "clutter": [
+              "clutter1"
+            ],
+            "tcp_xyz_m": [
+              0.5253924501239181,
+              -0.06638272605946277,
+              0.584447077700389
+            ],
+            "fk": {
+              "world": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 0.0
+              },
+              "base_link": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 0.0
+              },
+              "base_link_inertia": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 0.0
+              },
+              "shoulder_link": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 2.220446049250313e-16
+              },
+              "upper_arm_link": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 4.440892098500626e-16
+              },
+              "forearm_link": {
+                "position_error_m": 3.6301757043522923e-16,
+                "max_rotation_element_error": 4.440892098500626e-16
+              },
+              "wrist_1_link": {
+                "position_error_m": 3.1676639673831405e-16,
+                "max_rotation_element_error": 4.440892098500626e-16
+              },
+              "wrist_2_link": {
+                "position_error_m": 4.335559509131367e-16,
+                "max_rotation_element_error": 4.440892098500626e-16
+              },
+              "wrist_3_link": {
+                "position_error_m": 4.1932970789410407e-16,
+                "max_rotation_element_error": 3.400058012914542e-16
+              },
+              "flange": {
+                "position_error_m": 4.1932970789410407e-16,
+                "max_rotation_element_error": 3.3523531173251797e-16
+              },
+              "tool0": {
+                "position_error_m": 4.1932970789410407e-16,
+                "max_rotation_element_error": 3.426078865054194e-16
+              },
+              "gripper/base_mount": {
+                "position_error_m": 4.1540741810552243e-16,
+                "max_rotation_element_error": 3.5344990823027445e-16
+              },
+              "gripper/base": {
+                "position_error_m": 4.1540741810552243e-16,
+                "max_rotation_element_error": 3.5518463170625125e-16
+              },
+              "gripper/right_driver": {
+                "position_error_m": 4.08865160135725e-16,
+                "max_rotation_element_error": 2.688821387764051e-16
+              },
+              "gripper/right_coupler": {
+                "position_error_m": 4.08865160135725e-16,
+                "max_rotation_element_error": 3.3306690738754696e-16
+              },
+              "gripper/right_spring_link": {
+                "position_error_m": 4.08865160135725e-16,
+                "max_rotation_element_error": 3.3306690738754696e-16
+              },
+              "gripper/right_follower": {
+                "position_error_m": 4.1191555942998253e-16,
+                "max_rotation_element_error": 5.551115123125783e-16
+              },
+              "gripper/right_pad": {
+                "position_error_m": 4.103345286324977e-16,
+                "max_rotation_element_error": 3.3306690738754696e-16
+              },
+              "gripper/left_driver": {
+                "position_error_m": 3.2487068343022356e-16,
+                "max_rotation_element_error": 6.661338147750939e-16
+              },
+              "gripper/left_coupler": {
+                "position_error_m": 3.2487068343022356e-16,
+                "max_rotation_element_error": 5.551115123125783e-16
+              },
+              "gripper/left_spring_link": {
+                "position_error_m": 4.1191555942998253e-16,
+                "max_rotation_element_error": 5.551115123125783e-16
+              },
+              "gripper/left_follower": {
+                "position_error_m": 3.188872858294072e-16,
+                "max_rotation_element_error": 5.551115123125783e-16
+              },
+              "gripper/left_pad": {
+                "position_error_m": 3.152427400121712e-16,
+                "max_rotation_element_error": 6.661338147750939e-16
+              },
+              "fixture": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 2.220446049250313e-16
+              },
+              "part_bolt": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 4.440892098500626e-16
+              },
+              "part_clutter0": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 5.551115123125783e-16
+              },
+              "part_clutter1": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 4.440892098500626e-16
+              },
+              "part_clutter2": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 1.887379141862766e-15
+              },
+              "part_clutter3": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 8.881784197001252e-16
+              },
+              "gripperframe": {
+                "position_error_m": 4.783309287441108e-16,
+                "max_rotation_element_error": 4.440892098500626e-16
+              },
+              "camera_wrist": {
+                "position_error_m": 4.795875140247561e-16,
+                "max_rotation_element_error": 3.5388358909926865e-16
+              },
+              "camera_left": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 2.220446049250313e-16
+              },
+              "camera_right": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 5.551115123125783e-17
+              }
+            }
+          },
+          "qpos_sha256": "d5bdd9973ae48c28aeae1e269236aac44010ab51ea7ac8b1e9dee919a970ff9d"
+        }
+      }
+    },
+    {
+      "seed": 98175001,
+      "target": "washer",
+      "asset": "washer_m33",
+      "target_visual_meshes": [
+        "mesh_washer"
+      ],
+      "nq": 49,
+      "nv": 44,
+      "nu": 7,
+      "joints": [
+        {
+          "name": "shoulder_pan_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "shoulder_lift_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "elbow_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "wrist_1_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "wrist_2_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "wrist_3_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "gripper/right_driver_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "gripper/right_coupler_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "gripper/right_spring_link_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "gripper/right_follower_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "gripper/left_driver_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "gripper/left_coupler_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "gripper/left_spring_link_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "gripper/left_follower_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "part_washer_free",
+          "type": "mjJNT_FREE"
+        },
+        {
+          "name": "part_clutter0_free",
+          "type": "mjJNT_FREE"
+        },
+        {
+          "name": "part_clutter1_free",
+          "type": "mjJNT_FREE"
+        },
+        {
+          "name": "part_clutter2_free",
+          "type": "mjJNT_FREE"
+        },
+        {
+          "name": "part_clutter3_free",
+          "type": "mjJNT_FREE"
+        }
+      ],
+      "poses": {
+        "current": {
+          "cameras": {
+            "wrist": {
+              "usd_path": "/base_link/base_link_inertia/shoulder_link/upper_arm_link/forearm_link/wrist_1_link/wrist_2_link/wrist_3_link/flange/tool0/cam_wrist",
+              "position": [
+                0.6363928092041419,
+                -0.05367338187961931,
+                0.6500340861640155
+              ],
+              "rotation": [
+                [
+                  -0.012899318027431439,
+                  0.9207098033449239,
+                  0.39003469796798695
+                ],
+                [
+                  -0.999914519031625,
+                  -0.012710717611426503,
+                  -0.003064683924464129
+                ],
+                [
+                  0.0021359363711213886,
+                  -0.3900408897569,
+                  0.9207950597681682
+                ]
+              ],
+              "fovy": 61.1
+            },
+            "left": {
+              "usd_path": "/cam_left",
+              "position": [
+                1.015955098008606,
+                0.29860194149182645,
+                0.17963601870343665
+              ],
+              "rotation": [
+                [
+                  -0.5900356170784056,
+                  -0.07825121607691987,
+                  0.8035762053230473
+                ],
+                [
+                  0.8073282377198348,
+                  -0.04621999983620517,
+                  0.5882897485043636
+                ],
+                [
+                  -0.008893096147642165,
+                  0.99586166649672,
+                  0.09044586249953279
+                ]
+              ],
+              "fovy": 54.9
+            },
+            "right": {
+              "usd_path": "/cam_right",
+              "position": [
+                1.1203072452802156,
+                -0.1947645125087467,
+                0.5699055299095234
+              ],
+              "rotation": [
+                [
+                  0.4293017744438199,
+                  -0.6132902154254293,
+                  0.6630045988700366
+                ],
+                [
+                  0.9022864866096519,
+                  0.3235333879685417,
+                  -0.2849653364028816
+                ],
+                [
+                  -0.03973767155984381,
+                  0.7205562146932242,
+                  0.6922569312950029
+                ]
+              ],
+              "fovy": 54.9
+            }
+          },
+          "xyz": [
+            0.6196742304255992,
+            -0.4164357826217424,
+            0.002495904770509206
+          ],
+          "rotation": [
+            [
+              0.9534012531921638,
+              -0.3017052376270777,
+              -1.8949402842757388e-10
+            ],
+            [
+              0.3017052376270777,
+              0.9534012531921638,
+              1.1360351012453447e-10
+            ],
+            [
+              1.4638907015788765e-10,
+              -1.6548106979541323e-10,
+              1.0
+            ]
+          ],
+          "fk": {
+            "seed": "98175001_current",
+            "reset_arm_rad": [
+              -2.9320279878138145,
+              -1.2789594204432009,
+              -2.0761594414730618,
+              -1.3655259247614349,
+              1.5704740055981032,
+              0.6151733069579489
+            ],
+            "clutter": [
+              "clutter0",
+              "clutter3"
+            ],
+            "tcp_xyz_m": [
+              0.5253923983081917,
+              -0.06638272943044018,
+              0.5844465777057528
+            ],
+            "fk": {
+              "world": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 0.0
+              },
+              "base_link": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 0.0
+              },
+              "base_link_inertia": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 0.0
+              },
+              "shoulder_link": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 0.0
+              },
+              "upper_arm_link": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 2.220446049250313e-16
+              },
+              "forearm_link": {
+                "position_error_m": 1.3329179921125024e-16,
+                "max_rotation_element_error": 4.440892098500626e-16
+              },
+              "wrist_1_link": {
+                "position_error_m": 1.6711069443220838e-16,
+                "max_rotation_element_error": 6.245004513516506e-16
+              },
+              "wrist_2_link": {
+                "position_error_m": 1.7772239894833365e-16,
+                "max_rotation_element_error": 6.977925182116707e-16
+              },
+              "wrist_3_link": {
+                "position_error_m": 1.2412670766236366e-16,
+                "max_rotation_element_error": 5.247538514829841e-16
+              },
+              "flange": {
+                "position_error_m": 1.2412670766236366e-16,
+                "max_rotation_element_error": 4.844215306665234e-16
+              },
+              "tool0": {
+                "position_error_m": 1.2412670766236366e-16,
+                "max_rotation_element_error": 4.952635523913784e-16
+              },
+              "gripper/base_mount": {
+                "position_error_m": 1.1857187100668868e-16,
+                "max_rotation_element_error": 4.956972332603726e-16
+              },
+              "gripper/base": {
+                "position_error_m": 1.1443916996305594e-16,
+                "max_rotation_element_error": 5.603156827405087e-16
+              },
+              "gripper/right_driver": {
+                "position_error_m": 1.576213700060856e-16,
+                "max_rotation_element_error": 5.620504062164855e-16
+              },
+              "gripper/right_coupler": {
+                "position_error_m": 1.576213700060856e-16,
+                "max_rotation_element_error": 5.620504062164855e-16
+              },
+              "gripper/right_spring_link": {
+                "position_error_m": 1.1123893155135927e-16,
+                "max_rotation_element_error": 5.620504062164855e-16
+              },
+              "gripper/right_follower": {
+                "position_error_m": 2.280617143682994e-16,
+                "max_rotation_element_error": 5.585809592645319e-16
+              },
+              "gripper/right_pad": {
+                "position_error_m": 2.5172027167143304e-16,
+                "max_rotation_element_error": 5.620504062164855e-16
+              },
+              "gripper/left_driver": {
+                "position_error_m": 1.1188630228279524e-16,
+                "max_rotation_element_error": 8.881784197001252e-16
+              },
+              "gripper/left_coupler": {
+                "position_error_m": 1.1102230246251565e-16,
+                "max_rotation_element_error": 7.771561172376096e-16
+              },
+              "gripper/left_spring_link": {
+                "position_error_m": 1.576213700060856e-16,
+                "max_rotation_element_error": 7.771561172376096e-16
+              },
+              "gripper/left_follower": {
+                "position_error_m": 1.1443916996305594e-16,
+                "max_rotation_element_error": 7.216449660063518e-16
+              },
+              "gripper/left_pad": {
+                "position_error_m": 2.237726045655905e-16,
+                "max_rotation_element_error": 9.291612618200773e-16
+              },
+              "fixture": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 5.551115123125783e-17
+              },
+              "part_washer": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 0.0
+              },
+              "part_clutter0": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 2.220446049250313e-16
+              },
+              "part_clutter1": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 2.220446049250313e-16
+              },
+              "part_clutter2": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 2.220446049250313e-16
+              },
+              "part_clutter3": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 5.551115123125783e-16
+              },
+              "gripperframe": {
+                "position_error_m": 1.1102230246251565e-16,
+                "max_rotation_element_error": 4.961309141293668e-16
+              },
+              "camera_wrist": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 4.969982758673552e-16
+              },
+              "camera_left": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 0.0
+              },
+              "camera_right": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 1.1102230246251565e-16
+              }
+            }
+          },
+          "qpos_sha256": "be7c6e833b48a36728fd637f0d529f4203ae26ea5588cbba341a57f1acb8d8e8"
+        },
+        "goal": {
+          "cameras": {
+            "wrist": {
+              "usd_path": "/base_link/base_link_inertia/shoulder_link/upper_arm_link/forearm_link/wrist_1_link/wrist_2_link/wrist_3_link/flange/tool0/cam_wrist",
+              "position": [
+                0.6363928106308882,
+                -0.05367339023549085,
+                0.6500346737093614
+              ],
+              "rotation": [
+                [
+                  -0.012899331854365259,
+                  0.920710103767437,
+                  0.3900339883372553
+                ],
+                [
+                  -0.999914519212334,
+                  -0.01271066713091723,
+                  -0.0030648343272695333
+                ],
+                [
+                  0.002135768264008575,
+                  -0.3900401822397819,
+                  0.920795359855967
+                ]
+              ],
+              "fovy": 61.1
+            },
+            "left": {
+              "usd_path": "/cam_left",
+              "position": [
+                1.015955098008606,
+                0.29860194149182645,
+                0.17963601870343665
+              ],
+              "rotation": [
+                [
+                  -0.5900356170784056,
+                  -0.07825121607691987,
+                  0.8035762053230473
+                ],
+                [
+                  0.8073282377198348,
+                  -0.04621999983620517,
+                  0.5882897485043636
+                ],
+                [
+                  -0.008893096147642165,
+                  0.99586166649672,
+                  0.09044586249953279
+                ]
+              ],
+              "fovy": 54.9
+            },
+            "right": {
+              "usd_path": "/cam_right",
+              "position": [
+                1.1203072452802156,
+                -0.1947645125087467,
+                0.5699055299095234
+              ],
+              "rotation": [
+                [
+                  0.4293017744438199,
+                  -0.6132902154254293,
+                  0.6630045988700366
+                ],
+                [
+                  0.9022864866096519,
+                  0.3235333879685417,
+                  -0.2849653364028816
+                ],
+                [
+                  -0.03973767155984381,
+                  0.7205562146932242,
+                  0.6922569312950029
+                ]
+              ],
+              "fovy": 54.9
+            }
+          },
+          "xyz": [
+            0.5752698260043412,
+            0.08921076877351201,
+            0.00649829215001787
+          ],
+          "rotation": [
+            [
+              -0.085136180358865,
+              0.9963693244946389,
+              -3.403638784005124e-16
+            ],
+            [
+              -0.9963693244946389,
+              -0.085136180358865,
+              4.4887197306011375e-17
+            ],
+            [
+              1.574694591909932e-17,
+              3.4294965212994244e-16,
+              1.0
+            ]
+          ],
+          "fk": {
+            "seed": "98175001_goal",
+            "reset_arm_rad": [
+              -2.932028,
+              -1.278959,
+              -2.076159,
+              -1.365526,
+              1.570474,
+              0.615173307
+            ],
+            "clutter": [
+              "clutter0",
+              "clutter3"
+            ],
+            "tcp_xyz_m": [
+              0.5253924501239181,
+              -0.06638272605946277,
+              0.584447077700389
+            ],
+            "fk": {
+              "world": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 0.0
+              },
+              "base_link": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 0.0
+              },
+              "base_link_inertia": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 0.0
+              },
+              "shoulder_link": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 2.220446049250313e-16
+              },
+              "upper_arm_link": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 4.440892098500626e-16
+              },
+              "forearm_link": {
+                "position_error_m": 3.6301757043522923e-16,
+                "max_rotation_element_error": 4.440892098500626e-16
+              },
+              "wrist_1_link": {
+                "position_error_m": 3.1676639673831405e-16,
+                "max_rotation_element_error": 4.440892098500626e-16
+              },
+              "wrist_2_link": {
+                "position_error_m": 4.335559509131367e-16,
+                "max_rotation_element_error": 4.440892098500626e-16
+              },
+              "wrist_3_link": {
+                "position_error_m": 4.1932970789410407e-16,
+                "max_rotation_element_error": 3.400058012914542e-16
+              },
+              "flange": {
+                "position_error_m": 4.1932970789410407e-16,
+                "max_rotation_element_error": 3.3523531173251797e-16
+              },
+              "tool0": {
+                "position_error_m": 4.1932970789410407e-16,
+                "max_rotation_element_error": 3.426078865054194e-16
+              },
+              "gripper/base_mount": {
+                "position_error_m": 4.1540741810552243e-16,
+                "max_rotation_element_error": 3.5344990823027445e-16
+              },
+              "gripper/base": {
+                "position_error_m": 4.1540741810552243e-16,
+                "max_rotation_element_error": 3.5518463170625125e-16
+              },
+              "gripper/right_driver": {
+                "position_error_m": 4.08865160135725e-16,
+                "max_rotation_element_error": 2.688821387764051e-16
+              },
+              "gripper/right_coupler": {
+                "position_error_m": 4.08865160135725e-16,
+                "max_rotation_element_error": 3.3306690738754696e-16
+              },
+              "gripper/right_spring_link": {
+                "position_error_m": 4.08865160135725e-16,
+                "max_rotation_element_error": 3.3306690738754696e-16
+              },
+              "gripper/right_follower": {
+                "position_error_m": 4.1191555942998253e-16,
+                "max_rotation_element_error": 5.551115123125783e-16
+              },
+              "gripper/right_pad": {
+                "position_error_m": 4.103345286324977e-16,
+                "max_rotation_element_error": 3.3306690738754696e-16
+              },
+              "gripper/left_driver": {
+                "position_error_m": 3.2487068343022356e-16,
+                "max_rotation_element_error": 6.661338147750939e-16
+              },
+              "gripper/left_coupler": {
+                "position_error_m": 3.2487068343022356e-16,
+                "max_rotation_element_error": 5.551115123125783e-16
+              },
+              "gripper/left_spring_link": {
+                "position_error_m": 4.1191555942998253e-16,
+                "max_rotation_element_error": 5.551115123125783e-16
+              },
+              "gripper/left_follower": {
+                "position_error_m": 3.188872858294072e-16,
+                "max_rotation_element_error": 5.551115123125783e-16
+              },
+              "gripper/left_pad": {
+                "position_error_m": 3.152427400121712e-16,
+                "max_rotation_element_error": 6.661338147750939e-16
+              },
+              "fixture": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 5.551115123125783e-17
+              },
+              "part_washer": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 5.551115123125783e-17
+              },
+              "part_clutter0": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 4.440892098500626e-16
+              },
+              "part_clutter1": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 6.661338147750939e-16
+              },
+              "part_clutter2": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 1.887379141862766e-15
+              },
+              "part_clutter3": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 1.2212453270876722e-15
+              },
+              "gripperframe": {
+                "position_error_m": 4.783309287441108e-16,
+                "max_rotation_element_error": 4.440892098500626e-16
+              },
+              "camera_wrist": {
+                "position_error_m": 4.795875140247561e-16,
+                "max_rotation_element_error": 3.5388358909926865e-16
+              },
+              "camera_left": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 0.0
+              },
+              "camera_right": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 1.1102230246251565e-16
+              }
+            }
+          },
+          "qpos_sha256": "b025263d12b560cbf53a0bc760de14e769fc4f9a9bdf61064cbe63dc0a462614"
+        }
+      }
+    },
+    {
+      "seed": 98175002,
+      "target": "bolt",
+      "asset": "bolt_m30x100",
+      "target_visual_meshes": [
+        "mesh_bolt"
+      ],
+      "nq": 49,
+      "nv": 44,
+      "nu": 7,
+      "joints": [
+        {
+          "name": "shoulder_pan_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "shoulder_lift_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "elbow_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "wrist_1_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "wrist_2_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "wrist_3_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "gripper/right_driver_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "gripper/right_coupler_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "gripper/right_spring_link_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "gripper/right_follower_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "gripper/left_driver_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "gripper/left_coupler_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "gripper/left_spring_link_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "gripper/left_follower_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "part_bolt_free",
+          "type": "mjJNT_FREE"
+        },
+        {
+          "name": "part_clutter0_free",
+          "type": "mjJNT_FREE"
+        },
+        {
+          "name": "part_clutter1_free",
+          "type": "mjJNT_FREE"
+        },
+        {
+          "name": "part_clutter2_free",
+          "type": "mjJNT_FREE"
+        },
+        {
+          "name": "part_clutter3_free",
+          "type": "mjJNT_FREE"
+        }
+      ],
+      "poses": {
+        "current": {
+          "cameras": {
+            "wrist": {
+              "usd_path": "/base_link/base_link_inertia/shoulder_link/upper_arm_link/forearm_link/wrist_1_link/wrist_2_link/wrist_3_link/flange/tool0/cam_wrist",
+              "position": [
+                0.6363928092041419,
+                -0.05367338187961931,
+                0.6500340861640155
+              ],
+              "rotation": [
+                [
+                  -0.012899318027431439,
+                  0.9207098033449239,
+                  0.39003469796798695
+                ],
+                [
+                  -0.999914519031625,
+                  -0.012710717611426503,
+                  -0.003064683924464129
+                ],
+                [
+                  0.0021359363711213886,
+                  -0.3900408897569,
+                  0.9207950597681682
+                ]
+              ],
+              "fovy": 61.1
+            },
+            "left": {
+              "usd_path": "/cam_left",
+              "position": [
+                1.023240578360702,
+                0.2934912303673882,
+                0.17987884986347452
+              ],
+              "rotation": [
+                [
+                  -0.553181103439179,
+                  -0.08712932296631543,
+                  0.8284920928272299
+                ],
+                [
+                  0.8328864894805423,
+                  -0.07820127518703296,
+                  0.5478910988507661
+                ],
+                [
+                  0.01705175763932526,
+                  0.9931228733840305,
+                  0.11582830363454466
+                ]
+              ],
+              "fovy": 54.9
+            },
+            "right": {
+              "usd_path": "/cam_right",
+              "position": [
+                1.1159325598515415,
+                -0.18423399159801684,
+                0.5733992682266933
+              ],
+              "rotation": [
+                [
+                  0.4600681601461896,
+                  -0.5919363344704704,
+                  0.6617768989269446
+                ],
+                [
+                  0.8867899275432685,
+                  0.3433245489098895,
+                  -0.30940568599110374
+                ],
+                [
+                  -0.04405578767318341,
+                  0.7292047929419309,
+                  0.6828758727052897
+                ]
+              ],
+              "fovy": 54.9
+            }
+          },
+          "xyz": [
+            0.6612172454236427,
+            -0.3655116895291496,
+            0.05928405063417109
+          ],
+          "rotation": [
+            [
+              0.0004728882646181723,
+              -0.37009726352243044,
+              -0.9289928912052552
+            ],
+            [
+              -0.00045334591005125047,
+              -0.9289929789551861,
+              0.3700970677125883
+            ],
+            [
+              -0.999999785427065,
+              0.00024614056760371983,
+              -0.0006070919583996345
+            ]
+          ],
+          "fk": {
+            "seed": "98175002_current",
+            "reset_arm_rad": [
+              -2.9320279878138145,
+              -1.2789594204432009,
+              -2.0761594414730618,
+              -1.3655259247614349,
+              1.5704740055981032,
+              0.6151733069579489
+            ],
+            "clutter": [],
+            "tcp_xyz_m": [
+              0.5253923983081917,
+              -0.06638272943044018,
+              0.5844465777057528
+            ],
+            "fk": {
+              "world": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 0.0
+              },
+              "base_link": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 0.0
+              },
+              "base_link_inertia": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 0.0
+              },
+              "shoulder_link": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 0.0
+              },
+              "upper_arm_link": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 2.220446049250313e-16
+              },
+              "forearm_link": {
+                "position_error_m": 1.3329179921125024e-16,
+                "max_rotation_element_error": 4.440892098500626e-16
+              },
+              "wrist_1_link": {
+                "position_error_m": 1.6711069443220838e-16,
+                "max_rotation_element_error": 6.245004513516506e-16
+              },
+              "wrist_2_link": {
+                "position_error_m": 1.7772239894833365e-16,
+                "max_rotation_element_error": 6.977925182116707e-16
+              },
+              "wrist_3_link": {
+                "position_error_m": 1.2412670766236366e-16,
+                "max_rotation_element_error": 5.247538514829841e-16
+              },
+              "flange": {
+                "position_error_m": 1.2412670766236366e-16,
+                "max_rotation_element_error": 4.844215306665234e-16
+              },
+              "tool0": {
+                "position_error_m": 1.2412670766236366e-16,
+                "max_rotation_element_error": 4.952635523913784e-16
+              },
+              "gripper/base_mount": {
+                "position_error_m": 1.1857187100668868e-16,
+                "max_rotation_element_error": 4.956972332603726e-16
+              },
+              "gripper/base": {
+                "position_error_m": 1.1443916996305594e-16,
+                "max_rotation_element_error": 5.603156827405087e-16
+              },
+              "gripper/right_driver": {
+                "position_error_m": 1.576213700060856e-16,
+                "max_rotation_element_error": 5.620504062164855e-16
+              },
+              "gripper/right_coupler": {
+                "position_error_m": 1.576213700060856e-16,
+                "max_rotation_element_error": 5.620504062164855e-16
+              },
+              "gripper/right_spring_link": {
+                "position_error_m": 1.1123893155135927e-16,
+                "max_rotation_element_error": 5.620504062164855e-16
+              },
+              "gripper/right_follower": {
+                "position_error_m": 2.280617143682994e-16,
+                "max_rotation_element_error": 5.585809592645319e-16
+              },
+              "gripper/right_pad": {
+                "position_error_m": 2.5172027167143304e-16,
+                "max_rotation_element_error": 5.620504062164855e-16
+              },
+              "gripper/left_driver": {
+                "position_error_m": 1.1188630228279524e-16,
+                "max_rotation_element_error": 8.881784197001252e-16
+              },
+              "gripper/left_coupler": {
+                "position_error_m": 1.1102230246251565e-16,
+                "max_rotation_element_error": 7.771561172376096e-16
+              },
+              "gripper/left_spring_link": {
+                "position_error_m": 1.576213700060856e-16,
+                "max_rotation_element_error": 7.771561172376096e-16
+              },
+              "gripper/left_follower": {
+                "position_error_m": 1.1443916996305594e-16,
+                "max_rotation_element_error": 7.216449660063518e-16
+              },
+              "gripper/left_pad": {
+                "position_error_m": 2.237726045655905e-16,
+                "max_rotation_element_error": 9.291612618200773e-16
+              },
+              "fixture": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 0.0
+              },
+              "part_bolt": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 6.661338147750939e-16
+              },
+              "part_clutter0": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 5.551115123125783e-16
+              },
+              "part_clutter1": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 2.220446049250313e-16
+              },
+              "part_clutter2": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 2.220446049250313e-16
+              },
+              "part_clutter3": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 5.551115123125783e-16
+              },
+              "gripperframe": {
+                "position_error_m": 1.1102230246251565e-16,
+                "max_rotation_element_error": 4.961309141293668e-16
+              },
+              "camera_wrist": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 4.969982758673552e-16
+              },
+              "camera_left": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 2.7755575615628914e-16
+              },
+              "camera_right": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 5.551115123125783e-17
+              }
+            }
+          },
+          "qpos_sha256": "ed3848d4056ff621589bdcf76ecb407905d112d5645a2a36c71a44cb3aea97f8"
+        },
+        "goal": {
+          "cameras": {
+            "wrist": {
+              "usd_path": "/base_link/base_link_inertia/shoulder_link/upper_arm_link/forearm_link/wrist_1_link/wrist_2_link/wrist_3_link/flange/tool0/cam_wrist",
+              "position": [
+                0.6363928106308882,
+                -0.05367339023549085,
+                0.6500346737093614
+              ],
+              "rotation": [
+                [
+                  -0.012899331854365259,
+                  0.920710103767437,
+                  0.3900339883372553
+                ],
+                [
+                  -0.999914519212334,
+                  -0.01271066713091723,
+                  -0.0030648343272695333
+                ],
+                [
+                  0.002135768264008575,
+                  -0.3900401822397819,
+                  0.920795359855967
+                ]
+              ],
+              "fovy": 61.1
+            },
+            "left": {
+              "usd_path": "/cam_left",
+              "position": [
+                1.023240578360702,
+                0.2934912303673882,
+                0.17987884986347452
+              ],
+              "rotation": [
+                [
+                  -0.553181103439179,
+                  -0.08712932296631543,
+                  0.8284920928272299
+                ],
+                [
+                  0.8328864894805423,
+                  -0.07820127518703296,
+                  0.5478910988507661
+                ],
+                [
+                  0.01705175763932526,
+                  0.9931228733840305,
+                  0.11582830363454466
+                ]
+              ],
+              "fovy": 54.9
+            },
+            "right": {
+              "usd_path": "/cam_right",
+              "position": [
+                1.1159325598515415,
+                -0.18423399159801684,
+                0.5733992682266933
+              ],
+              "rotation": [
+                [
+                  0.4600681601461896,
+                  -0.5919363344704704,
+                  0.6617768989269446
+                ],
+                [
+                  0.8867899275432685,
+                  0.3433245489098895,
+                  -0.30940568599110374
+                ],
+                [
+                  -0.04405578767318341,
+                  0.7292047929419309,
+                  0.6828758727052897
+                ]
+              ],
+              "fovy": 54.9
+            }
+          },
+          "xyz": [
+            0.5640296624383253,
+            0.08657886451245951,
+            0.02364914289089911
+          ],
+          "rotation": [
+            [
+              0.995118419479956,
+              -0.05839663767916463,
+              -0.07955604263336974
+            ],
+            [
+              0.05821070418507564,
+              0.9982934602115674,
+              -0.004656309385496493
+            ],
+            [
+              0.07969218989331259,
+              2.565972438604413e-06,
+              0.9968195197042562
+            ]
+          ],
+          "fk": {
+            "seed": "98175002_goal",
+            "reset_arm_rad": [
+              -2.932028,
+              -1.278959,
+              -2.076159,
+              -1.365526,
+              1.570474,
+              0.615173307
+            ],
+            "clutter": [],
+            "tcp_xyz_m": [
+              0.5253924501239181,
+              -0.06638272605946277,
+              0.584447077700389
+            ],
+            "fk": {
+              "world": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 0.0
+              },
+              "base_link": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 0.0
+              },
+              "base_link_inertia": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 0.0
+              },
+              "shoulder_link": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 2.220446049250313e-16
+              },
+              "upper_arm_link": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 4.440892098500626e-16
+              },
+              "forearm_link": {
+                "position_error_m": 3.6301757043522923e-16,
+                "max_rotation_element_error": 4.440892098500626e-16
+              },
+              "wrist_1_link": {
+                "position_error_m": 3.1676639673831405e-16,
+                "max_rotation_element_error": 4.440892098500626e-16
+              },
+              "wrist_2_link": {
+                "position_error_m": 4.335559509131367e-16,
+                "max_rotation_element_error": 4.440892098500626e-16
+              },
+              "wrist_3_link": {
+                "position_error_m": 4.1932970789410407e-16,
+                "max_rotation_element_error": 3.400058012914542e-16
+              },
+              "flange": {
+                "position_error_m": 4.1932970789410407e-16,
+                "max_rotation_element_error": 3.3523531173251797e-16
+              },
+              "tool0": {
+                "position_error_m": 4.1932970789410407e-16,
+                "max_rotation_element_error": 3.426078865054194e-16
+              },
+              "gripper/base_mount": {
+                "position_error_m": 4.1540741810552243e-16,
+                "max_rotation_element_error": 3.5344990823027445e-16
+              },
+              "gripper/base": {
+                "position_error_m": 4.1540741810552243e-16,
+                "max_rotation_element_error": 3.5518463170625125e-16
+              },
+              "gripper/right_driver": {
+                "position_error_m": 4.08865160135725e-16,
+                "max_rotation_element_error": 2.688821387764051e-16
+              },
+              "gripper/right_coupler": {
+                "position_error_m": 4.08865160135725e-16,
+                "max_rotation_element_error": 3.3306690738754696e-16
+              },
+              "gripper/right_spring_link": {
+                "position_error_m": 4.08865160135725e-16,
+                "max_rotation_element_error": 3.3306690738754696e-16
+              },
+              "gripper/right_follower": {
+                "position_error_m": 4.1191555942998253e-16,
+                "max_rotation_element_error": 5.551115123125783e-16
+              },
+              "gripper/right_pad": {
+                "position_error_m": 4.103345286324977e-16,
+                "max_rotation_element_error": 3.3306690738754696e-16
+              },
+              "gripper/left_driver": {
+                "position_error_m": 3.2487068343022356e-16,
+                "max_rotation_element_error": 6.661338147750939e-16
+              },
+              "gripper/left_coupler": {
+                "position_error_m": 3.2487068343022356e-16,
+                "max_rotation_element_error": 5.551115123125783e-16
+              },
+              "gripper/left_spring_link": {
+                "position_error_m": 4.1191555942998253e-16,
+                "max_rotation_element_error": 5.551115123125783e-16
+              },
+              "gripper/left_follower": {
+                "position_error_m": 3.188872858294072e-16,
+                "max_rotation_element_error": 5.551115123125783e-16
+              },
+              "gripper/left_pad": {
+                "position_error_m": 3.152427400121712e-16,
+                "max_rotation_element_error": 6.661338147750939e-16
+              },
+              "fixture": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 0.0
+              },
+              "part_bolt": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 1.1102230246251565e-16
+              },
+              "part_clutter0": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 5.551115123125783e-16
+              },
+              "part_clutter1": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 6.661338147750939e-16
+              },
+              "part_clutter2": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 1.887379141862766e-15
+              },
+              "part_clutter3": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 8.881784197001252e-16
+              },
+              "gripperframe": {
+                "position_error_m": 4.783309287441108e-16,
+                "max_rotation_element_error": 4.440892098500626e-16
+              },
+              "camera_wrist": {
+                "position_error_m": 4.795875140247561e-16,
+                "max_rotation_element_error": 3.5388358909926865e-16
+              },
+              "camera_left": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 2.7755575615628914e-16
+              },
+              "camera_right": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 5.551115123125783e-17
+              }
+            }
+          },
+          "qpos_sha256": "5d897eb642997cc072e4e5111d98f3d49f18d678fa9c2f399f3dae350e10f536"
+        }
+      }
+    },
+    {
+      "seed": 98175003,
+      "target": "washer",
+      "asset": "washer_m33",
+      "target_visual_meshes": [
+        "mesh_washer"
+      ],
+      "nq": 49,
+      "nv": 44,
+      "nu": 7,
+      "joints": [
+        {
+          "name": "shoulder_pan_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "shoulder_lift_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "elbow_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "wrist_1_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "wrist_2_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "wrist_3_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "gripper/right_driver_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "gripper/right_coupler_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "gripper/right_spring_link_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "gripper/right_follower_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "gripper/left_driver_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "gripper/left_coupler_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "gripper/left_spring_link_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "gripper/left_follower_joint",
+          "type": "mjJNT_HINGE"
+        },
+        {
+          "name": "part_washer_free",
+          "type": "mjJNT_FREE"
+        },
+        {
+          "name": "part_clutter0_free",
+          "type": "mjJNT_FREE"
+        },
+        {
+          "name": "part_clutter1_free",
+          "type": "mjJNT_FREE"
+        },
+        {
+          "name": "part_clutter2_free",
+          "type": "mjJNT_FREE"
+        },
+        {
+          "name": "part_clutter3_free",
+          "type": "mjJNT_FREE"
+        }
+      ],
+      "poses": {
+        "current": {
+          "cameras": {
+            "wrist": {
+              "usd_path": "/base_link/base_link_inertia/shoulder_link/upper_arm_link/forearm_link/wrist_1_link/wrist_2_link/wrist_3_link/flange/tool0/cam_wrist",
+              "position": [
+                0.6363928092041419,
+                -0.05367338187961931,
+                0.6500340861640155
+              ],
+              "rotation": [
+                [
+                  -0.012899318027431439,
+                  0.9207098033449239,
+                  0.39003469796798695
+                ],
+                [
+                  -0.999914519031625,
+                  -0.012710717611426503,
+                  -0.003064683924464129
+                ],
+                [
+                  0.0021359363711213886,
+                  -0.3900408897569,
+                  0.9207950597681682
+                ]
+              ],
+              "fovy": 61.1
+            },
+            "left": {
+              "usd_path": "/cam_left",
+              "position": [
+                1.0166198060811298,
+                0.2940671358147905,
+                0.1989104726728297
+              ],
+              "rotation": [
+                [
+                  -0.574247957208196,
+                  -0.07889737203262404,
+                  0.8148708415010073
+                ],
+                [
+                  0.8186675142874402,
+                  -0.04953669329203614,
+                  0.5721272734873899
+                ],
+                [
+                  -0.004773331398286673,
+                  0.9956512043401728,
+                  0.09303706037556042
+                ]
+              ],
+              "fovy": 54.9
+            },
+            "right": {
+              "usd_path": "/cam_right",
+              "position": [
+                1.109433792363881,
+                -0.2010336711236781,
+                0.5536644988983491
+              ],
+              "rotation": [
+                [
+                  0.4352067838729702,
+                  -0.5914056427188169,
+                  0.6788478629496368
+                ],
+                [
+                  0.900317190381639,
+                  0.2899764837724109,
+                  -0.32456524084119065
+                ],
+                [
+                  -0.00490020145067932,
+                  0.7524313952908476,
+                  0.6586523995298362
+                ]
+              ],
+              "fovy": 54.9
+            }
+          },
+          "xyz": [
+            0.599777144926148,
+            -0.3202405642169363,
+            0.002495904770509278
+          ],
+          "rotation": [
+            [
+              0.977576663703383,
+              -0.210579834225791,
+              -2.3004420266837997e-08
+            ],
+            [
+              0.21057983422579227,
+              0.977576663703377,
+              1.0776148786148696e-07
+            ],
+            [
+              -2.03811834910669e-10,
+              -1.1018938278559626e-07,
+              0.9999999999999937
+            ]
+          ],
+          "fk": {
+            "seed": "98175003_current",
+            "reset_arm_rad": [
+              -2.9320279878138145,
+              -1.2789594204432009,
+              -2.0761594414730618,
+              -1.3655259247614349,
+              1.5704740055981032,
+              0.6151733069579489
+            ],
+            "clutter": [],
+            "tcp_xyz_m": [
+              0.5253923983081917,
+              -0.06638272943044018,
+              0.5844465777057528
+            ],
+            "fk": {
+              "world": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 0.0
+              },
+              "base_link": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 0.0
+              },
+              "base_link_inertia": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 0.0
+              },
+              "shoulder_link": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 0.0
+              },
+              "upper_arm_link": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 2.220446049250313e-16
+              },
+              "forearm_link": {
+                "position_error_m": 1.3329179921125024e-16,
+                "max_rotation_element_error": 4.440892098500626e-16
+              },
+              "wrist_1_link": {
+                "position_error_m": 1.6711069443220838e-16,
+                "max_rotation_element_error": 6.245004513516506e-16
+              },
+              "wrist_2_link": {
+                "position_error_m": 1.7772239894833365e-16,
+                "max_rotation_element_error": 6.977925182116707e-16
+              },
+              "wrist_3_link": {
+                "position_error_m": 1.2412670766236366e-16,
+                "max_rotation_element_error": 5.247538514829841e-16
+              },
+              "flange": {
+                "position_error_m": 1.2412670766236366e-16,
+                "max_rotation_element_error": 4.844215306665234e-16
+              },
+              "tool0": {
+                "position_error_m": 1.2412670766236366e-16,
+                "max_rotation_element_error": 4.952635523913784e-16
+              },
+              "gripper/base_mount": {
+                "position_error_m": 1.1857187100668868e-16,
+                "max_rotation_element_error": 4.956972332603726e-16
+              },
+              "gripper/base": {
+                "position_error_m": 1.1443916996305594e-16,
+                "max_rotation_element_error": 5.603156827405087e-16
+              },
+              "gripper/right_driver": {
+                "position_error_m": 1.576213700060856e-16,
+                "max_rotation_element_error": 5.620504062164855e-16
+              },
+              "gripper/right_coupler": {
+                "position_error_m": 1.576213700060856e-16,
+                "max_rotation_element_error": 5.620504062164855e-16
+              },
+              "gripper/right_spring_link": {
+                "position_error_m": 1.1123893155135927e-16,
+                "max_rotation_element_error": 5.620504062164855e-16
+              },
+              "gripper/right_follower": {
+                "position_error_m": 2.280617143682994e-16,
+                "max_rotation_element_error": 5.585809592645319e-16
+              },
+              "gripper/right_pad": {
+                "position_error_m": 2.5172027167143304e-16,
+                "max_rotation_element_error": 5.620504062164855e-16
+              },
+              "gripper/left_driver": {
+                "position_error_m": 1.1188630228279524e-16,
+                "max_rotation_element_error": 8.881784197001252e-16
+              },
+              "gripper/left_coupler": {
+                "position_error_m": 1.1102230246251565e-16,
+                "max_rotation_element_error": 7.771561172376096e-16
+              },
+              "gripper/left_spring_link": {
+                "position_error_m": 1.576213700060856e-16,
+                "max_rotation_element_error": 7.771561172376096e-16
+              },
+              "gripper/left_follower": {
+                "position_error_m": 1.1443916996305594e-16,
+                "max_rotation_element_error": 7.216449660063518e-16
+              },
+              "gripper/left_pad": {
+                "position_error_m": 2.237726045655905e-16,
+                "max_rotation_element_error": 9.291612618200773e-16
+              },
+              "fixture": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 1.1102230246251565e-16
+              },
+              "part_washer": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 3.3306690738754696e-16
+              },
+              "part_clutter0": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 5.551115123125783e-16
+              },
+              "part_clutter1": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 2.220446049250313e-16
+              },
+              "part_clutter2": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 2.220446049250313e-16
+              },
+              "part_clutter3": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 5.551115123125783e-16
+              },
+              "gripperframe": {
+                "position_error_m": 1.1102230246251565e-16,
+                "max_rotation_element_error": 4.961309141293668e-16
+              },
+              "camera_wrist": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 4.969982758673552e-16
+              },
+              "camera_left": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 1.1102230246251565e-16
+              },
+              "camera_right": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 1.1102230246251565e-16
+              }
+            }
+          },
+          "qpos_sha256": "7c9b1617a772f7772c0b8b02347ca213b3012f8a65c8703cfe633f51324c1241"
+        },
+        "goal": {
+          "cameras": {
+            "wrist": {
+              "usd_path": "/base_link/base_link_inertia/shoulder_link/upper_arm_link/forearm_link/wrist_1_link/wrist_2_link/wrist_3_link/flange/tool0/cam_wrist",
+              "position": [
+                0.6363928106308882,
+                -0.05367339023549085,
+                0.6500346737093614
+              ],
+              "rotation": [
+                [
+                  -0.012899331854365259,
+                  0.920710103767437,
+                  0.3900339883372553
+                ],
+                [
+                  -0.999914519212334,
+                  -0.01271066713091723,
+                  -0.0030648343272695333
+                ],
+                [
+                  0.002135768264008575,
+                  -0.3900401822397819,
+                  0.920795359855967
+                ]
+              ],
+              "fovy": 61.1
+            },
+            "left": {
+              "usd_path": "/cam_left",
+              "position": [
+                1.0166198060811298,
+                0.2940671358147905,
+                0.1989104726728297
+              ],
+              "rotation": [
+                [
+                  -0.574247957208196,
+                  -0.07889737203262404,
+                  0.8148708415010073
+                ],
+                [
+                  0.8186675142874402,
+                  -0.04953669329203614,
+                  0.5721272734873899
+                ],
+                [
+                  -0.004773331398286673,
+                  0.9956512043401728,
+                  0.09303706037556042
+                ]
+              ],
+              "fovy": 54.9
+            },
+            "right": {
+              "usd_path": "/cam_right",
+              "position": [
+                1.109433792363881,
+                -0.2010336711236781,
+                0.5536644988983491
+              ],
+              "rotation": [
+                [
+                  0.4352067838729702,
+                  -0.5914056427188169,
+                  0.6788478629496368
+                ],
+                [
+                  0.900317190381639,
+                  0.2899764837724109,
+                  -0.32456524084119065
+                ],
+                [
+                  -0.00490020145067932,
+                  0.7524313952908476,
+                  0.6586523995298362
+                ]
+              ],
+              "fovy": 54.9
+            }
+          },
+          "xyz": [
+            0.5796952647426592,
+            0.05194506292162356,
+            0.00649829215001787
+          ],
+          "rotation": [
+            [
+              0.11396408467426766,
+              0.9934848702443115,
+              -3.97341160089969e-16
+            ],
+            [
+              -0.9934848702443115,
+              0.11396408467426766,
+              -6.727477437342613e-17
+            ],
+            [
+              -2.1553848876033617e-17,
+              4.0241933895784243e-16,
+              1.0
+            ]
+          ],
+          "fk": {
+            "seed": "98175003_goal",
+            "reset_arm_rad": [
+              -2.932028,
+              -1.278959,
+              -2.076159,
+              -1.365526,
+              1.570474,
+              0.615173307
+            ],
+            "clutter": [],
+            "tcp_xyz_m": [
+              0.5253924501239181,
+              -0.06638272605946277,
+              0.584447077700389
+            ],
+            "fk": {
+              "world": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 0.0
+              },
+              "base_link": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 0.0
+              },
+              "base_link_inertia": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 0.0
+              },
+              "shoulder_link": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 2.220446049250313e-16
+              },
+              "upper_arm_link": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 4.440892098500626e-16
+              },
+              "forearm_link": {
+                "position_error_m": 3.6301757043522923e-16,
+                "max_rotation_element_error": 4.440892098500626e-16
+              },
+              "wrist_1_link": {
+                "position_error_m": 3.1676639673831405e-16,
+                "max_rotation_element_error": 4.440892098500626e-16
+              },
+              "wrist_2_link": {
+                "position_error_m": 4.335559509131367e-16,
+                "max_rotation_element_error": 4.440892098500626e-16
+              },
+              "wrist_3_link": {
+                "position_error_m": 4.1932970789410407e-16,
+                "max_rotation_element_error": 3.400058012914542e-16
+              },
+              "flange": {
+                "position_error_m": 4.1932970789410407e-16,
+                "max_rotation_element_error": 3.3523531173251797e-16
+              },
+              "tool0": {
+                "position_error_m": 4.1932970789410407e-16,
+                "max_rotation_element_error": 3.426078865054194e-16
+              },
+              "gripper/base_mount": {
+                "position_error_m": 4.1540741810552243e-16,
+                "max_rotation_element_error": 3.5344990823027445e-16
+              },
+              "gripper/base": {
+                "position_error_m": 4.1540741810552243e-16,
+                "max_rotation_element_error": 3.5518463170625125e-16
+              },
+              "gripper/right_driver": {
+                "position_error_m": 4.08865160135725e-16,
+                "max_rotation_element_error": 2.688821387764051e-16
+              },
+              "gripper/right_coupler": {
+                "position_error_m": 4.08865160135725e-16,
+                "max_rotation_element_error": 3.3306690738754696e-16
+              },
+              "gripper/right_spring_link": {
+                "position_error_m": 4.08865160135725e-16,
+                "max_rotation_element_error": 3.3306690738754696e-16
+              },
+              "gripper/right_follower": {
+                "position_error_m": 4.1191555942998253e-16,
+                "max_rotation_element_error": 5.551115123125783e-16
+              },
+              "gripper/right_pad": {
+                "position_error_m": 4.103345286324977e-16,
+                "max_rotation_element_error": 3.3306690738754696e-16
+              },
+              "gripper/left_driver": {
+                "position_error_m": 3.2487068343022356e-16,
+                "max_rotation_element_error": 6.661338147750939e-16
+              },
+              "gripper/left_coupler": {
+                "position_error_m": 3.2487068343022356e-16,
+                "max_rotation_element_error": 5.551115123125783e-16
+              },
+              "gripper/left_spring_link": {
+                "position_error_m": 4.1191555942998253e-16,
+                "max_rotation_element_error": 5.551115123125783e-16
+              },
+              "gripper/left_follower": {
+                "position_error_m": 3.188872858294072e-16,
+                "max_rotation_element_error": 5.551115123125783e-16
+              },
+              "gripper/left_pad": {
+                "position_error_m": 3.152427400121712e-16,
+                "max_rotation_element_error": 6.661338147750939e-16
+              },
+              "fixture": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 1.1102230246251565e-16
+              },
+              "part_washer": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 1.1102230246251565e-16
+              },
+              "part_clutter0": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 5.551115123125783e-16
+              },
+              "part_clutter1": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 6.661338147750939e-16
+              },
+              "part_clutter2": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 1.887379141862766e-15
+              },
+              "part_clutter3": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 8.881784197001252e-16
+              },
+              "gripperframe": {
+                "position_error_m": 4.783309287441108e-16,
+                "max_rotation_element_error": 4.440892098500626e-16
+              },
+              "camera_wrist": {
+                "position_error_m": 4.795875140247561e-16,
+                "max_rotation_element_error": 3.5388358909926865e-16
+              },
+              "camera_left": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 1.1102230246251565e-16
+              },
+              "camera_right": {
+                "position_error_m": 0.0,
+                "max_rotation_element_error": 1.1102230246251565e-16
+              }
+            }
+          },
+          "qpos_sha256": "f73801b5096b2107997ce8874995023873207c7c5900bed725ea6ae63a910f44"
+        }
+      }
+    }
+  ],
+  "asset_sha256": {
+    "tasks/bolt_to_tray.json": "af801371214d176e4479d105e781e424f59ba02dabdc89e7099e2d9977fc5e35",
+    "fasteners/bolt_m30x100.obj": "7723fedd1508eb29d0489e84d60469e4f1193773fa8c3d068de60e2d81edec59",
+    "fasteners/washer_m33.obj": "14609b70108d134854dd2a807d614d9e1f36e351c2fae0c103e81701323777c8"
+  },
+  "files": {
+    "base_render.py": "3bedee9543eef0d4e2d8f372db6a37a115419336e4c5d5af221c95d08c3abbb3",
+    "prototype_98175000.usdc": "18042d21aca7ea4a504dfb59aa63a96295dbb18028c7d4a7cd230754b6ac6a43",
+    "prototype_98175001.usdc": "6c9d0532fd4f0fafd734aca75e23a0a24549dce2495cf8c3d9399742275eb306",
+    "prototype_98175002.usdc": "e0c243ecfac5f9cd64214ab61bfdb852e188d2fefb1178f3c6664a09c3787bee",
+    "prototype_98175003.usdc": "a5df858fe98fb90bb6e67a9bb735974a6e20590e2cc0d3eb4004c63c386a9b61",
+    "reference_98175000_current_left.png": "63817f07e810b9c72343d1faffe67f6aaf278a867db947cbb753799af20f112b",
+    "reference_98175000_current_right.png": "9b6c74b40938ff4e354e5680720afbd178f366e4bc193f46615aee87f6bc831b",
+    "reference_98175000_current_wrist.png": "ce3c5021d73c236ad7f36bf29f51c33ea3f88dbf971e6bc05e768877b04c3cb8",
+    "reference_98175000_goal_left.png": "9bdf7bcaafc69e7120537a148a38df7a768a7cd1c22d45c94f2375288679545f",
+    "reference_98175000_goal_right.png": "23763a878db82a738e82dd9c0cad82d6b411efcea552543d8e38318100771838",
+    "reference_98175000_goal_wrist.png": "8e8ff5e31b3bcb8d100ad3da35895ebe0e3bb1d2739e57dfb7e035acbe13ed77",
+    "reference_98175001_current_left.png": "636b92d101fb317581e6eff9535b86d51de3684061058ce635962807ba01050b",
+    "reference_98175001_current_right.png": "c3c4bea3056488d498e3a9a77ebe4bcf381678816ad06726fb9000ae54aabc62",
+    "reference_98175001_current_wrist.png": "fff1c79c071094d89b1d7f2ee84f624713fc8efbffdb7ec4f1aca868d5b03702",
+    "reference_98175001_goal_left.png": "f55fcb01fd3cd4b173d1497bc1e18f81e173afd73e6f1b24a6561796e5830c2d",
+    "reference_98175001_goal_right.png": "08434f738b121505364fb4eac43bf0d3f4b1c2bd227fa1c365c1af431b93af33",
+    "reference_98175001_goal_wrist.png": "0717f02e07a56a81ad70816c6e64d1b3ed442be275d8dadb9b6a0a9288419720",
+    "reference_98175002_current_left.png": "c8b6660a2cff82bb31e3df23dbdf82b89905ccdb0d20a6c4deb62f6ac7cf016a",
+    "reference_98175002_current_right.png": "7d81c8178a9ab3e1f2bbefa2ae1a0c59ab8d4446724e0e5a52fb6a107b809897",
+    "reference_98175002_current_wrist.png": "473845edb75110e488cf93c470e31c0ef100c478bfee95b69970f62ce7148107",
+    "reference_98175002_goal_left.png": "475686f1674af286b9986296637a3d2e1a445f03d7262739451cc7d56fc83beb",
+    "reference_98175002_goal_right.png": "627854d6d756775e7ee04e267195c29aeda0b2c7e893ca8d2df4dc034193c493",
+    "reference_98175002_goal_wrist.png": "835c503709412cc417f3a6f053b6d996578d88d7957c1894f92497302ca396c7",
+    "reference_98175003_current_left.png": "da6c5aad4b86a82769206d9daa7ba81e01f467b134b5489c05a371f5b2617f6a",
+    "reference_98175003_current_right.png": "6522b6d00fe156045689550378ea2952cb7812e42ec993b473469f68960ed252",
+    "reference_98175003_current_wrist.png": "d09c0dfa836a4d9d010ece3c63aec85f9e81ba8e76bc9a6187eeccccfeb340a2",
+    "reference_98175003_goal_left.png": "d052614bc61108d8f25908c4bb50b4f590497b843050a860c3ebd80323ebbc49",
+    "reference_98175003_goal_right.png": "b0fc40a6d65f48b4082fee4f87a98b15d0143cc180df725737c47f0157b7e492",
+    "reference_98175003_goal_wrist.png": "97e9f7583b55d1d41fd631291511c6f4f3ae0adac6c7f7cad86a8802b029d5a5",
+    "seed_98175000_current.usdc": "7e9880f645bd546635b7c2712740052ac3e1ad012f8a6752ee657eca6ab429cd",
+    "seed_98175000_goal.usdc": "2f8ad0a62653c84cb6051edae92284a981d8f27c2f8d1fd96a8d8220165095d8",
+    "seed_98175001_current.usdc": "b41e34871bf6c4fd68ee581b2eab64a9fd7fb1c79c8f31365903b1599689057b",
+    "seed_98175001_goal.usdc": "15e473accbd440694ba3ccc665cfa08d3a56375725b5db9cbc7416919f149ac1",
+    "seed_98175002_current.usdc": "a1cda07f5cd100cd54ba58a37c4a74e9c652cb493e1639eb569088ff80d69397",
+    "seed_98175002_goal.usdc": "171c6bb336b76bd03920ce7660654df44502d7e49f1353afad43e00f99c7263b",
+    "seed_98175003_current.usdc": "b3cb56569fcebe868e3e2669c7fd0dae291269894b0cd6e105a5423dcd2b37c7",
+    "seed_98175003_goal.usdc": "8eafb866c120603fd1f393afde4a7950a248175b964ae1da7b2b391780e2523b"
+  }
+}
