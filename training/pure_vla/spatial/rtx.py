@@ -26,7 +26,10 @@ from PIL import Image
 import torch
 import benchmark
 from training.pure_vla.rtx_check import observation
-from .participant import SpatialParticipant
+if os.environ.get("RC_EVALUATION_POLICY") == "grounded":
+    from .grounded.participant import GroundedParticipant as Participant
+else:
+    from .participant import SpatialParticipant as Participant
 
 torch.set_num_threads(2)
 volume=Path("/existing")
@@ -42,7 +45,7 @@ shutil.copyfile(checkpoint,weights/"model.pt")
 os.environ["RC_WEIGHTS_DIR"]=str(weights)
 obs=observation(volume)
 start=time.monotonic()
-participant=SpatialParticipant()
+participant=Participant()
 participant.load()
 torch.cuda.synchronize()
 report=dict(checkpoint=expected,pack=benchmark.PACK,gpu=torch.cuda.get_device_name(),load_s=time.monotonic()-start)

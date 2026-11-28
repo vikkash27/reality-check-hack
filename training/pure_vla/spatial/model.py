@@ -37,7 +37,7 @@ class SpatialPolicy(nn.Module):
         y, x = torch.meshgrid(torch.linspace(-1, 1, 7), torch.linspace(-1, 1, 12), indexing="ij")
         self.register_buffer("grid", torch.stack([x, y], -1).reshape(84, 2))
 
-    def forward(self, current, goal, tokens, state):
+    def encode(self, current, goal, tokens, state):
         b = len(state)
         six = torch.cat([current, goal], dim=1)
         images = six.reshape(-1, 54, 96, 3).permute(0, 3, 1, 2).float().div(127.5).sub(1)
@@ -57,7 +57,11 @@ class SpatialPolicy(nn.Module):
         local = attention @ self.appearance(feat).flatten(2).transpose(1, 2).float()
         coarse = F.adaptive_avg_pool2d(self.coarse(feat), (3, 6))
         visual = torch.cat([xy.reshape(b,-1), local.reshape(b,-1), coarse.reshape(b,-1)], dim=1)
-        fused = self.fuse(torch.cat([visual, context], dim=1))
+        return self.fuse(torch.cat([visual, context], dim=1))
+
+    def forward(self, current, goal, tokens, state):
+        b = len(state)
+        fused = self.encode(current, goal, tokens, state)
         return torch.cat([.05 * self.joints(fused).float().tanh().reshape(b,6,6),
                           self.gripper(fused).float().sigmoid().reshape(b,6,1)], dim=-1)
 

@@ -7,7 +7,10 @@ import time
 import modal
 from training.pure_vla.launch import IMAGE,VOLUME
 
-fit,pack,bench,out=map(Path,sys.argv[1:])
+fit,pack,bench,out=map(Path,sys.argv[1:5])
+grounded=sys.argv[5:]==["grounded"]
+if sys.argv[5:] and not grounded:
+    raise ValueError("Unknown policy")
 out.mkdir(parents=True,exist_ok=False)
 while not (fit/"report.json").exists():
     time.sleep(2)
@@ -22,8 +25,11 @@ image=image.add_local_dir(pack/"engine","/engine",ignore=["**/__pycache__","**/.
 image=image.add_local_file(pack/"PUBLISHED_FROM","/pack/PUBLISHED_FROM")
 image=image.add_local_file(bench,"/team/benchmark.py")
 sources={}
-for f in ("model.py","__init__.py","rtx_check.py","participant.py","spatial/model.py","spatial/__init__.py",
-          "spatial/participant.py","spatial/rtx.py"):
+files=("model.py","__init__.py","rtx_check.py","participant.py","spatial/model.py","spatial/__init__.py",
+          "spatial/participant.py","spatial/rtx.py")
+if grounded:
+    files+=("spatial/grounded/__init__.py","spatial/grounded/model.py","spatial/grounded/participant.py")
+for f in files:
     image=image.add_local_file(source/f,"/team/training/pure_vla/"+f)
     sources[f]=sha256((source/f).read_bytes()).hexdigest()
 volume=modal.Volume.from_name(VOLUME,environment_name="main").read_only()
@@ -33,7 +39,7 @@ with modal.enable_output(),app.run(environment_name="main"):
     box=modal.Sandbox.create("sleep","900",app=app,image=image,cpu=4,memory=12288,gpu="RTX-PRO-6000",
                              timeout=900,block_network=True,volumes={"/existing":volume},
                              env={"PYTHONPATH":"/team:/engine","NVIDIA_DRIVER_CAPABILITIES":"all",
-                                  "PYTHONDONTWRITEBYTECODE":"1"})
+                                  "PYTHONDONTWRITEBYTECODE":"1","RC_EVALUATION_POLICY":"grounded" if grounded else "spatial"})
     rec=dict(app=app.app_id,sandbox=box.object_id,model=selected,sha256=model["selected_sha256"],image=IMAGE,
              benchmark_sha256=sha256(bench.read_bytes()).hexdigest(),sources=sources)
     (out/"launch.json").write_text(json.dumps(rec,indent=2))
