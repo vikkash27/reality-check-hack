@@ -50,10 +50,15 @@ def run(lease, rows):
         for name in ("ledger", "pending", "staging"):
             (root / name).mkdir()
         for row in rows:
+            row = dict(row)
+            expected = row.pop("recover_trajectory", None)
             m = one(row, root)
+            if expected and m.get("trajectory_sha256") != expected:
+                raise ValueError(f"Cloud reproduction mismatch for {m['seed']}")
             m["collector_platform"] = "linux-amd64-osmesa"
-            meta.append(m)
-            if m["admitted"]:
+            if not expected:
+                meta.append(m)
+            if m["admitted"] and not expected:
                 episodes.append(
                     {
                         k: m[k]
@@ -96,7 +101,24 @@ def run(lease, rows):
                 "bytes": archive.stat().st_size,
                 "episodes": episodes,
             }
+        event_shard = None
+        files = sorted((root / "events").glob("*.tar"))
+        if files:
+            event_tar = root / "critique.tar"
+            with tarfile.open(event_tar, "w") as tar:
+                for file in files:
+                    tar.add(file, arcname=file.name)
+            event_sha = digest(event_tar)
+            event_remote = f"{PREFIX}/critique/shards/{event_sha}.tar"
+            upload(volume, event_tar, event_remote)
+            event_shard = {
+                "path": event_remote,
+                "sha256": event_sha,
+                "bytes": event_tar.stat().st_size,
+                "keys": [p.stem for p in files],
+            }
         result = {
+            "critique": event_shard,
             "lease": lease,
             "shard": shard,
             "attempts": meta,

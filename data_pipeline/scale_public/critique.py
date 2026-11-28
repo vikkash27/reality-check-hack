@@ -18,7 +18,31 @@ def publish(root):
     index = root / "critique-index.json"
     shards = json.loads(index.read_text())["shards"] if index.exists() else []
     known = {p for shard in shards for p in shard["keys"]}
+    processed = set()
+
+    def update():
+        tmp = root / "staging/critique-index.json"
+        dump(tmp, {"role": "critique", "shards": shards})
+        ident = digest(tmp)
+        upload(volume, tmp, f"{PREFIX}/critique/indexes/{ident}.json")
+        os.replace(tmp, index)
+        print("CRITIQUE", len(known), ident, flush=True)
+
     while True:
+        added = False
+        for receipt in sorted((root / "cloud").glob("*/*.ready.json")):
+            if receipt.name in processed:
+                continue
+            remote = json.loads(receipt.read_text())["receipt"].get("critique")
+            if remote and not known.issuperset(remote["keys"]):
+                if known.intersection(remote["keys"]):
+                    raise ValueError("Partially overlapping cloud critique shard")
+                shards.append(remote)
+                known.update(remote["keys"])
+                added = True
+            processed.add(receipt.name)
+        if added:
+            update()
         paths = sorted((root / "events").glob("*.tar"))
         for p in paths:
             if p.stem in known:
@@ -49,14 +73,9 @@ def publish(root):
                 "keys": keys,
             }
         )
-        tmp = root / "staging/critique-index.json"
-        dump(tmp, {"role": "critique", "shards": shards})
-        ident = digest(tmp)
-        upload(volume, tmp, f"{PREFIX}/critique/indexes/{ident}.json")
-        os.replace(tmp, index)
         known.update(keys)
+        update()
         archive.unlink()
-        print("CRITIQUE", len(known), ident, flush=True)
 
 
 def pairs(source, split="train"):
@@ -114,6 +133,8 @@ def pairs(source, split="train"):
                         supervision = dict(
                             **event, outcome=meta["outcome"], parent=meta["parent"]
                         )
+                        if "intervention" in meta:
+                            supervision["intervention"] = meta["intervention"]
                         yield public, supervision
 
 

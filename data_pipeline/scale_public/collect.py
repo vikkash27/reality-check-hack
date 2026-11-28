@@ -36,15 +36,19 @@ def collect(root, workers):
         for f in FAMILIES
     }
     flights = {}
-    external = {
-        p.name
-        for p in (root / "cloud").glob("*/*.ready.json")
-        if all(
-            (root / "ledger" / (str(m["seed"]) + ".json")).exists()
-            for m in json.loads(p.read_text())["receipt"]["attempts"]
-        )
-    }
-    with ProcessPoolExecutor(workers) as pool:
+    external = set()
+    reservation = root / "cloud/pilot05/leases.json"
+    leases = (
+        [
+            r
+            for _, items in json.loads(reservation.read_text())["jobs"]
+            for r in items
+            if "recover_trajectory" not in r
+        ]
+        if reservation.exists()
+        else []
+    )
+    with ProcessPoolExecutor(workers, max_tasks_per_child=12) as pool:
         while True:
             for path in (root / "cloud").glob("*/*.ready.json"):
                 if path.name in external:
@@ -55,9 +59,16 @@ def collect(root, workers):
                         assigned[group].add(m["ordinal"])
                         accepted[group] += m["admitted"]
                 external.add(path.name)
+            remaining = Counter()
+            if not (reservation.parent / "closed.json").exists():
+                remaining.update(
+                    (r["split"], r["family"])
+                    for r in leases
+                    if r["ordinal"] not in assigned[r["split"], r["family"]]
+                )
             while len(flights) < workers and pending_bytes(root) < 430 * 1024**2:
                 offered = accepted + Counter(flights.values())
-                eligible = [g for g in plan if offered[g] < plan[g]]
+                eligible = [g for g in plan if offered[g] + remaining[g] < plan[g]]
                 if not eligible:
                     break
                 group = min(eligible, key=lambda g: (offered[g], g))
