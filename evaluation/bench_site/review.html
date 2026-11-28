@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fixture recordings · Reality Check</title>
+<style>
+:root{font:15px/1.45 system-ui,sans-serif;color:#183329;background:#f4f5ef}*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0}main{width:min(1120px,100%);margin:auto;padding:24px clamp(12px,3vw,36px) 46px}
+h1,h2,p,figure{margin:0}h1{font-size:clamp(24px,3vw,34px)}h2{font-size:17px}a{color:#20563c}header p{margin-top:4px}
+section{margin-top:16px}.toolbar,.buttons,figcaption,.links{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.toolbar{background:#fff;border:1px solid #c6d2c7;border-radius:7px;padding:9px 12px;position:relative}
+button,select{font:inherit;border-radius:5px;border:1px solid #b6c6b8;background:#fff;color:inherit;padding:5px 9px;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #5b9a68}
+#play{min-width:91px;background:#245741;color:white}#timeline{flex:1;min-width:120px;accent-color:#245741}
+output{font-variant-numeric:tabular-nums;min-width:113px}figure{margin:12px 0}figcaption{justify-content:space-between;gap:4px}
+figcaption p,.hint{font-size:13px;color:#43564b}video{display:block;width:100%;aspect-ratio:1920/386;background:#1e2720;border-radius:5px;margin-top:4px}
+.buttons{margin-top:9px;gap:6px}.buttons button{font-size:13px}.links{margin:8px 0 3px}
+details{border-top:1px solid #c6d2c7;margin-top:16px;padding-top:10px}summary{cursor:pointer;font-weight:650}
+table{border-collapse:collapse;font-size:14px;margin:8px 0}th,td{text-align:left;padding:5px 13px 5px 0;border-bottom:1px solid #d9e0d7}
+.error{color:#922e2e}code{font-size:.92em}nav{font-size:13px;margin-bottom:10px}
+@media(max-width:600px){main{padding:14px 10px}.toolbar{gap:7px}.toolbar label{flex:1}#timeline{flex-basis:75%}figcaption{align-items:flex-start}figcaption p{width:100%}video{border-radius:2px}}
+</style></head><body><main>
+<nav><a href="http://127.0.0.1:8772/planners.html">Model comparison</a></nav>
+<header><h1>Fixture recording review</h1><p>Compare each frozen fixture failure with a successful run at the same simulation time.</p></header>
+<section aria-label="Synchronized playback"><div class="toolbar"><label>Pair <select id="pair"><option value="3,2">Seed 3 vs 2 · decoy</option><option value="71,69">Seed 71 vs 69 · nut dislodged</option></select></label>
+<button type="button" id="play" disabled>Play pair</button><input id="timeline" type="range" min="0" max="1200" value="0" aria-label="Simulation step"><output id="clock">Step 0 · 0.00 s</output></div>
+<div id="jumps" class="buttons" aria-label="Jump to scoring event"></div>
+<div id="films"></div><p class="hint">Each strip shows wrist, left and right cameras. Photos update at actual policy calls and hold between calls. Scorer flags update every 50 ms. A finished companion stays on its last frame.</p>
+<p id="status" role="status" class="error"></p></section>
+<section><h2>Rerun recordings</h2>
+<div class="links"><a id="open-frozen" href="#">Open four frozen runs in Rerun</a> <a href="fixture-review.rrd" download>Download .rrd</a></div>
+<div class="links" id="guarded" hidden><a id="open-guarded" href="#">Open guarded candidate 783 and 795 in Rerun</a> <a href="guarded-video-v1.rrd" download>Download .rrd</a></div>
+<p class="hint">The viewer runs locally in your browser. A downloaded recording also opens in the native Rerun app.</p></section>
+<details><summary>Scorer intervals and source videos</summary><div id="intervals"></div><a href="scoring.json">Download interval data</a></details>
+</main><script>
+const $=s=>document.querySelector(s);
+const sourceIds=['fixture-review.rrd','guarded-video-v1.rrd'];
+for(const [i,id] of ['#open-frozen','#open-guarded'].entries()){
+ const data=new URL(sourceIds[i],location.href); $(id).href='http://127.0.0.1:8784/?url='+encodeURIComponent(data.href);
+}
+fetch('guarded-video-v1.rrd',{method:'HEAD'}).then(r=>{if(r.ok)$('#guarded').hidden=false;});
+let catalog, active=[], running=false, tick, baseStep;
+const fps=20;
+function stop(){running=false;clearInterval(tick);$('#play').textContent='Play pair';for(const item of active)item.video.pause()}
+function mark(step,seek=true){
+ const limit=Math.max(...active.map(a=>a.run.steps));step=Math.max(0,Math.min(limit,step));
+ $('#timeline').value=step;$('#clock').value='Step '+step+' · '+(step/fps).toFixed(2)+' s';
+ for(const {run,video,note} of active){
+  const effective=Math.min(run.steps,step),target=Math.max(0,Math.min(run.steps-1,step))/fps;
+  if(seek && video.readyState>=1 && Math.abs(video.currentTime-target)>.025)video.currentTime=target;
+  const flags=run.intervals.filter(e=>e.first<=effective && effective<=e.last).map(x=>x.label);
+  note.textContent=(step>=run.steps?'Finished · ':'')+(flags.join(' · ')||'No goal met');
+ }
+ return step;
+}
+function jump(step){stop();mark(step)}
+function choose(){
+ stop();active=[];$('#films').replaceChildren();$('#jumps').replaceChildren();$('#intervals').replaceChildren();
+ const ids=$('#pair').value.split(',').map(Number);
+ for(const seed of ids){
+  const run=catalog.find(x=>x.seed===seed);const figure=document.createElement('figure'),cap=document.createElement('figcaption');
+  const title=document.createElement('h2');title.textContent='Seed '+seed+' · '+run.score.toFixed(2)+' points · '+(run.success?'complete':'incomplete');
+  const note=document.createElement('p');cap.append(title,note);const video=document.createElement('video');video.preload='auto';video.playsInline=true;video.muted=true;video.src=run.video;
+  figure.append(cap,video);$('#films').append(figure);active.push({run,video,note});
+  video.addEventListener('loadedmetadata',()=>mark(Number($('#timeline').value)));
+  video.addEventListener('error',()=>{$('#status').textContent='The local video could not be loaded.';});
+  const head=document.createElement('h3');head.textContent='Seed '+seed;const info=document.createElement('p');
+  const link=document.createElement('a');link.href=run.video;link.textContent='Open the MP4';const map=document.createElement('a');map.href=run.frame_map;map.textContent='Observation-to-frame map';info.append(link,' · ',map);
+  const tab=document.createElement('table');tab.innerHTML='<thead><tr><th>Scorer condition</th><th>First step</th><th>Last step (inclusive)</th></tr></thead>';
+  for(const event of [...run.intervals].sort((a,b)=>a.first-b.first)){
+   const row=tab.insertRow();for(const val of [event.label,event.first,event.last])row.insertCell().textContent=val;
+   if(seed===ids[0]){const transitions=[[event.first,event.label]];if(event.last<run.steps)transitions.push([event.last+1,event.label+' ends']);
+    for(const [step,label] of transitions){const btn=document.createElement('button');btn.dataset.step=step;btn.textContent=label+' · '+step;btn.onclick=()=>jump(step);$('#jumps').append(btn);}}
+  }
+  $('#intervals').append(head,info,tab);
+ }
+ const jumps=$('#jumps');Array.from(jumps.children).sort((a,b)=>Number(a.dataset.step)-Number(b.dataset.step)).forEach(btn=>jumps.append(btn));
+ $('#timeline').max=Math.max(...active.map(a=>a.run.steps));$('#play').disabled=false;jump(0);
+}
+$('#timeline').oninput=e=>jump(Number(e.target.value));
+$('#play').onclick=async()=>{
+ if(running){stop();return}
+ if(+$('#timeline').value>=+$('#timeline').max)mark(0);
+ baseStep=+$('#timeline').value; const live=active.filter(x=>x.run.steps>baseStep);
+ try{await Promise.all(live.map(x=>x.video.play()));}catch(e){stop();$('#status').textContent='Press Play again once both videos have loaded.';return}
+ running=true;$('#play').textContent='Pause pair';
+ const master=live.reduce((a,b)=>a.run.steps>b.run.steps?a:b);
+ tick=setInterval(()=>{const step=master.video.ended?master.run.steps:Math.round(master.video.currentTime*fps);
+   mark(step,false);for(const v of live){if(v!==master && step<v.run.steps && Math.abs(v.video.currentTime-master.video.currentTime)>.12)v.video.currentTime=master.video.currentTime;}
+   if(step>=Number($('#timeline').max))stop();
+ },50);
+};
+$('#pair').onchange=choose;document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+fetch('scoring.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(r=>{catalog=r;const q=new URLSearchParams(location.search);if(q.get('seed')==='71')$('#pair').value='71,69';choose();const t=Number(q.get('step'));if(Number.isInteger(t)&&t>0)jump(t);}).catch(()=>{$('#status').textContent='Open this review on the local capture server at http://127.0.0.1:8783/.';});
+</script></body></html>
