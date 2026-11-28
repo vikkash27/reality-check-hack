@@ -302,7 +302,7 @@ def load_row(project, item, *, require_existing=False):
         )
     if require_existing and not row.label_hash:
         raise ValueError("There is no persisted label row to read")
-    row.initialise_labels(include_reviews=True, include_archived=True)
+    row.initialise_labels(include_reviews=False, include_archived=True)
     return row
 
 
