@@ -1,0 +1,25 @@
+# Run 33 and the FLUX challenger
+
+## Why the official score was 6.40
+
+The submitted code was Kazy’s scripted camera/IK controller at `4437ceb9`. Its two successful tray repetitions scored 100.15 and 100.92 with full precision. The other two tray trials and all four fixture trials ran to 1,200 steps and scored zero. The portal reports normal termination, 3 ms median action latency and 4 ms p95. The screenshot does not identify the parts or poses in the missed repetitions. [Official run](https://aiengine.exchange/sessions/045d4495-f69a-4c4a-bd6c-91b3394e84c3/policy/33)
+
+The two public task means have weight 1 each, and the four hidden means have weight 1.5 each. Using the rounded dashboard values gives `(50.27 + 0 + 1.5 × 0.62) / 8 = 6.40`. The tray task contributed about 6.28 overall points. The team’s reported leaderboard reference is about 31. Even if both public means reached 100 with hidden performance unchanged, the overall would be about 25.12. At full precision, halving the time of just the two existing wins would add 0.63 overall. Expanding the set of tasks completed is worth more than speeding up those wins.
+
+## What the submitted controller sees and does
+
+1. The instruction gate accepts the standalone word “bolt” together with “tray”. Other instructions produce 16 steps of zero joint motion with an open gripper. That explains its behaviour on public washer and fixture instructions. It does not reveal which instructions were sampled on hidden cases. [Submitted policy](https://github.com/vikkash27/reality-check-hack/blob/4437ceb9dcab7be8e8e52ee15bed89dd37d857a3/challenger.py)
+2. The controller differences the current and goal right-camera views to propose a bolt, then refines position and heading from the wrist view. Its wrist detector looks for an elongated bright object. The tray detector uses fixture colour and geometry plus a calibrated public goal-camera pose. These assumptions suit some bolt placements and do not provide a general object/seat correspondence. [Vision](https://github.com/vikkash27/reality-check-hack/blob/4437ceb9dcab7be8e8e52ee15bed89dd37d857a3/vision.py) · [Tray localisation](https://github.com/vikkash27/reality-check-hack/blob/4437ceb9dcab7be8e8e52ee15bed89dd37d857a3/tray.py)
+3. A waypoint controller approaches, descends, closes, lifts, transfers, lowers, releases and retreats. A measured opening threshold selects transfer or retry. Local controlled failures showed a missed pickup can still exceed that threshold, and local hard public poses gave zero completions across four full cases. [Grasp recheck](../../evaluation/challengers/grasp_retry/README.md) · [Hard public cases](../../evaluation/evidence/playground/kazy_pressure_screen.json)
+
+## FLUX implementation and evidence
+
+V1 runs the real FLUX.3 Action base on an RTX PRO 6000, with a seeded UR12e action head, six joint increments and an absolute gripper output. Conditioning uses the current wrist, left and right images, seven-element measured arm/gripper state and the instruction. The 16-action prediction is passed through the team action formatter. V1 has no goal-photo conditioning. Its small output projection was the only trainable parameter group.
+
+The four-epoch fit used 90 windows across 14 training parents, covering three real task labels, simulator bolt recovery and nut seating. Validation used 42 windows across eight separate parents. Joint error fell from 0.01131 to 0.01039 rad. Gripper error remained about 0.367. Holding the joints and repeating the current opening reached 0.00364 rad and 0.166 on those labels. In one paired, full 1,200-step bolt episode, both the fresh and fitted heads scored zero and recorded zero task progress. Fitted inference used about 10.83 seconds cumulatively across 75 calls. Keep this checkpoint as a reproducible learning baseline. [Training data and validation](../../training/evidence/playground-20261128T134511Z-3485b12f/README.md) · [Closed-loop evidence](../../evaluation/evidence/flux_playground/README.md)
+
+## Next model decision
+
+Teammate 2 is testing an update matched to the deterministic one-step inference sampler. Evaluate gripper and joint errors separately on moving and stationary sections, six fresh human demonstration parents, and a separate nut-seating panel. A lower label error earns another paired rollout. Task completion, precision, clamps and regressions on matched full episodes determine whether a policy merits a submission.
+
+Teammate 3 should preserve accurate command increments and successful corrections, with an explicit failure or rejection reason for the rest. Teammate 4 should test object selection and seat choice as well as grasping. Goal-photo conditioning is the next architectural experiment if a better action head still fails closed-loop: simulator demonstrations have verified goal cameras; real demonstrations need separately validated goal construction. Kazy retains the first submission and the scripted baseline. Vikkash owns the offline FLUX package and official runtime check.
