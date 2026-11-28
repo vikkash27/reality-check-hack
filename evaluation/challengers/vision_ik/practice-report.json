@@ -1,0 +1,87 @@
+{
+    "scorer": "engine-v2",
+    "total": 0.0,
+    "breakdown": {
+        "bolt_to_tray": 0.0
+    },
+    "episodes": [
+        {
+            "task": "bolt_to_tray",
+            "seed": 0,
+            "success": false,
+            "score": 0.0,
+            "steps": 180,
+            "quality": 0.0,
+            "quality_limit": null,
+            "end_reason": null,
+            "failure_code": null,
+            "clamps": {},
+            "held": {},
+            "act": {
+                "calls": 24,
+                "total_s": 0.124,
+                "p50_ms": 2.2,
+                "p95_ms": 11.3
+            },
+            "safety_peaks": {
+                "tcp_force_n": 88.56064175593721,
+                "momentum_kg_m_s": 3.0206694609150633,
+                "power_w": 17.85271509520391
+            }
+        },
+        {
+            "task": "bolt_to_tray",
+            "seed": 1,
+            "success": false,
+            "score": 0.0,
+            "steps": 180,
+            "quality": 0.0,
+            "quality_limit": null,
+            "end_reason": null,
+            "failure_code": null,
+            "clamps": {},
+            "held": {},
+            "act": {
+                "calls": 12,
+                "total_s": 0.021,
+                "p50_ms": 1.8,
+                "p95_ms": 2.0
+            },
+            "safety_peaks": {
+                "tcp_force_n": 0.0,
+                "momentum_kg_m_s": 7.052786898973157e-05,
+                "power_w": 1.0442338610896838e-08
+            }
+        },
+        {
+            "task": "bolt_to_tray",
+            "seed": 2,
+            "success": false,
+            "score": 0.0,
+            "steps": 180,
+            "quality": 0.0,
+            "quality_limit": null,
+            "end_reason": null,
+            "failure_code": null,
+            "clamps": {},
+            "held": {},
+            "act": {
+                "calls": 30,
+                "total_s": 0.165,
+                "p50_ms": 2.1,
+                "p95_ms": 11.5
+            },
+            "safety_peaks": {
+                "tcp_force_n": 124.5635876019306,
+                "momentum_kg_m_s": 4.004089286311032,
+                "power_w": 17.831992517691557
+            }
+        }
+    ],
+    "startup": {
+        "readyz_s": 0.0,
+        "warmup_s": 0.21,
+        "warmup_acts": 3
+    },
+    "act_budget_s": 90.0
+}
