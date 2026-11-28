@@ -16,8 +16,23 @@ def main():
     p.add_argument("candidate", type=Path)
     p.add_argument("cases", type=Path)
     p.add_argument("out", type=Path)
+    p.add_argument("--old-sha", required=True)
+    p.add_argument("--new-sha", required=True)
     args = p.parse_args()
     args.out.mkdir(parents=True, exist_ok=False)
+    hashes = {}
+    for label, path, expected in [
+        ("previous", args.old, args.old_sha),
+        ("phase_aware", args.candidate, args.new_sha),
+    ]:
+        with path.open("rb") as checkpoint:
+            actual = __import__("hashlib").file_digest(checkpoint, "sha256").hexdigest()
+        hashes[label] = dict(
+            expected=expected, actual=actual, bytes=path.stat().st_size
+        )
+        if actual != expected:
+            raise ValueError(f"Checkpoint checksum mismatch for {label}: {actual}")
+    print("CHECKPOINTS_VERIFIED", json.dumps(hashes), flush=True)
     os.environ["MOLMO_EXECUTE_PREFIX"] = "8"
     cases = json.loads(args.cases.read_text())
     policy = MolmoPolicy(args.old)
@@ -37,6 +52,7 @@ def main():
     for _ in range(3):
         policy.act(obs)
     record = dict(
+        checkpoint_hashes=hashes,
         old=str(args.old),
         candidate=str(args.candidate),
         load_s=policy.load_s,

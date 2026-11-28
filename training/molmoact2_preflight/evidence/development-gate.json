@@ -1,0 +1,138 @@
+{
+  "events": [
+    {
+      "kind": "CHECKPOINTS_VERIFIED",
+      "previous": {
+        "expected": "2f10d5cb0bd90609cefdc69d528a3e066da420251dbab5e3b593b2a9d3a93209",
+        "actual": "2f10d5cb0bd90609cefdc69d528a3e066da420251dbab5e3b593b2a9d3a93209",
+        "bytes": 2310319184
+      },
+      "phase_aware": {
+        "expected": "1f0a670a0685fbc79a5028cc99d2bb7489507d5f573fcd957d1f598a973bc378",
+        "actual": "1f0a670a0685fbc79a5028cc99d2bb7489507d5f573fcd957d1f598a973bc378",
+        "bytes": 2310319192
+      }
+    },
+    {
+      "kind": "DEV_TRIAL",
+      "seed": 7791125,
+      "job": "washer-tray",
+      "results": {
+        "previous": {
+          "initiated": true,
+          "pickup": false,
+          "success": false,
+          "steps": 40,
+          "stop": {
+            "limit": "tcp_force_n",
+            "value": 169.9,
+            "step": 40
+          },
+          "act_s": 1.5349551819999974
+        },
+        "phase_aware": {
+          "initiated": true,
+          "pickup": false,
+          "success": false,
+          "steps": 95,
+          "stop": {
+            "limit": "plane:right",
+            "value": -0.6,
+            "step": 95
+          },
+          "act_s": 3.6180644240000035
+        }
+      }
+    },
+    {
+      "kind": "DEV_TRIAL",
+      "seed": 7791128,
+      "job": "bolt-tray",
+      "results": {
+        "previous": {
+          "initiated": true,
+          "pickup": false,
+          "success": false,
+          "steps": 44,
+          "stop": {
+            "limit": "tcp_force_n",
+            "value": 197.0,
+            "step": 44
+          },
+          "act_s": 1.8180396460000097
+        },
+        "phase_aware": {
+          "initiated": true,
+          "pickup": false,
+          "success": false,
+          "steps": 109,
+          "stop": {
+            "limit": "plane:right",
+            "value": -0.601,
+            "step": 109
+          },
+          "act_s": 4.2236459160000095
+        }
+      }
+    },
+    {
+      "kind": "DEV_TRIAL",
+      "seed": 7791130,
+      "job": "nut-tray",
+      "results": {
+        "previous": {
+          "initiated": true,
+          "pickup": false,
+          "success": false,
+          "steps": 40,
+          "stop": {
+            "limit": "tcp_force_n",
+            "value": 309.1,
+            "step": 40
+          },
+          "act_s": 1.4912404230000078
+        },
+        "phase_aware": {
+          "initiated": true,
+          "pickup": false,
+          "success": false,
+          "steps": 110,
+          "stop": {
+            "limit": "plane:right",
+            "value": -0.601,
+            "step": 110
+          },
+          "act_s": 4.19265740500002
+        }
+      }
+    },
+    {
+      "kind": "DEV_GATE",
+      "passed": false,
+      "successful_task_types": [],
+      "required_task_types": 2,
+      "next": "Fresh confirmation and public regression only after this gate passes"
+    }
+  ],
+  "job": {
+    "app": "ap-V1VDgWjx8qN9MHiLOVuhmb",
+    "sandbox": "sb-unGBBwQ8nT2W1SUNbCu7sa",
+    "old": "molmoact2-fit-5d8618e9949a",
+    "new": "molmoact2-fit-0278c88497c9",
+    "run": "molmoact2-dev-99b16625afba",
+    "image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+    "network_blocked": true,
+    "code": 0,
+    "elapsed_s": 74.85193183299998
+  },
+  "qualification": "No-go. Matched developer gate failed before any pickup. No further inference or fitting authorized.",
+  "artifact_limit": "Compact stdout evidence retained. Full per-step journal and failure frames were not retrieved because directory copy requires per-file calls. The corrected evidence rerun was cancelled on the coordinator instruction to stop compute.",
+  "sha_audit": {
+    "app": "ap-M1aQjM67yc3ViBhYhChowL",
+    "sandbox": "sb-qZPr0RHDwh543bnR4LIePI",
+    "independent_remote_sha256": "1f0a670a0685fbc79a5028cc99d2bb7489507d5f573fcd957d1f598a973bc378",
+    "invalid_local_cli_sha256": "43e89a1135edc01482c852322003a133f4cb1fbfe12690624c73690a89453923",
+    "remote_bytes": 2310319192,
+    "safetensors_update": 132
+  }
+}

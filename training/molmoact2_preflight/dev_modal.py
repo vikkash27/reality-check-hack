@@ -16,6 +16,8 @@ p.add_argument("cases", type=Path)
 p.add_argument("out", type=Path)
 p.add_argument("--old-run", required=True)
 p.add_argument("--new-run", required=True)
+p.add_argument("--old-sha", required=True)
+p.add_argument("--new-sha", required=True)
 args = p.parse_args()
 for run in (args.old_run, args.new_run):
     if not run.startswith("molmoact2-fit-") or "/" in run:
@@ -80,6 +82,10 @@ with modal.enable_output(), app.run(environment_name="main"):
             "/candidate/runs/" + args.new_run + "/action-expert.safetensors",
             "/inputs/cases.json",
             "/scratch/dev-output",
+            "--old-sha",
+            args.old_sha,
+            "--new-sha",
+            args.new_sha,
             timeout=840,
         )
         with (args.out / "stdout.log").open("w") as log:
@@ -91,12 +97,22 @@ with modal.enable_output(), app.run(environment_name="main"):
         (args.out / "stderr.log").write_text(command.stderr.read())
         record.update(code=status, elapsed_s=time.monotonic() - t)
         (args.out / "launch.json").write_text(json.dumps(record, indent=2) + "\n")
-        try:
-            box.filesystem.copy_to_local(
-                "/scratch/dev-output", str(args.out / "artifacts")
-            )
-        except Exception as exc:
-            print("READBACK", type(exc).__name__, str(exc), flush=True)
+        artifacts = args.out / "artifacts"
+        artifacts.mkdir()
+        report_path = artifacts / "report.json"
+        report_path.write_bytes(
+            box.filesystem.read_bytes("/scratch/dev-output/report.json")
+        )
+        report = json.loads(report_path.read_text())
+        for row in report["paired"]:
+            for arm in ("previous", "phase_aware"):
+                destination = artifacts / "frames" / arm
+                destination.mkdir(parents=True, exist_ok=True)
+                for view in ("wrist", "left", "right"):
+                    name = f"{row['seed']}-{view}.jpg"
+                    remote = "/scratch/dev-output/frames/" + arm + "/" + name
+                    box.filesystem.copy_to_local(remote, str(destination / name))
+        print("ARTIFACTS_RETRIEVED", str(report_path), flush=True)
         if status:
             raise SystemExit((args.out / "stderr.log").read_text())
     finally:

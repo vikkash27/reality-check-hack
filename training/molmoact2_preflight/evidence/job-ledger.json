@@ -1,0 +1,169 @@
+{
+  "b200-fit-v1": {
+    "run": "molmoact2-fit-5d8618e9949a",
+    "model": "e432d85f6e039edca44afb93c262f3084ab72a9c",
+    "image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+    "request_order": [
+      "B200",
+      "H200"
+    ],
+    "queue_limit_s": 120,
+    "output_volume": "reality-check-vla-candidates",
+    "remote": "runs/molmoact2-fit-5d8618e9949a",
+    "network_blocked": true,
+    "app": "ap-l8ufGTC5YvcQg8nG28XQNv",
+    "requests": [
+      {
+        "requested": "B200",
+        "sandbox": "sb-I4kL7ZHBL2YPMSyQnQ3hYx",
+        "created_utc": "2026-11-28T22:37:59Z",
+        "task": "ta-01M8J4XS5KA9CJD9STN9K83QVS",
+        "queue_s": 3.0435049170009734
+      }
+    ],
+    "assigned_request": "B200",
+    "code": 0
+  },
+  "b200-phase-fit-v2": {
+    "run": "molmoact2-fit-25eb7d1409a0",
+    "model": "e432d85f6e039edca44afb93c262f3084ab72a9c",
+    "image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+    "request_order": [
+      "B200",
+      "H200"
+    ],
+    "queue_limit_s": 120,
+    "output_volume": "reality-check-vla-candidates",
+    "remote": "runs/molmoact2-fit-25eb7d1409a0",
+    "network_blocked": true,
+    "app": "ap-jCrNe3G3dKWKy3wQGs6CXY",
+    "requests": [
+      {
+        "requested": "B200",
+        "sandbox": "sb-Tk93yXsjSlfsEbDgFsNKvr",
+        "created_utc": "2026-11-28T22:46:50Z",
+        "fallback_reason": "No assigned task after 120s"
+      },
+      {
+        "requested": "H200",
+        "sandbox": "sb-Rhubs1CFuzHOrHJVZCCf1I",
+        "created_utc": "2026-11-28T22:48:44Z",
+        "task": "ta-01M8J5JB989CAHV5CA4FBSX87S",
+        "queue_s": 30.346761749999132
+      }
+    ],
+    "assigned_request": "H200",
+    "code": 1
+  },
+  "b200-phase-fit-v3": {
+    "run": "molmoact2-fit-0278c88497c9",
+    "model": "e432d85f6e039edca44afb93c262f3084ab72a9c",
+    "image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+    "request_order": [
+      "B200",
+      "H200"
+    ],
+    "queue_limit_s": 120,
+    "output_volume": "reality-check-vla-candidates",
+    "remote": "runs/molmoact2-fit-0278c88497c9",
+    "network_blocked": true,
+    "app": "ap-k3ZXbjg8UWuK4XsdAjeR5C",
+    "requests": [
+      {
+        "requested": "B200",
+        "sandbox": "sb-BWJScHHuJrzAyIJr0ACpiv",
+        "created_utc": "2026-11-28T22:47:18Z",
+        "task": "ta-01M8J5ETD8BZTS5F0W9BJM39SS",
+        "queue_s": 6.099103916001695
+      }
+    ],
+    "assigned_request": "B200",
+    "code": 0
+  },
+  "dev-evidence-v5": {
+    "app": "ap-zBe99IgBcSLbqxKCG314wb",
+    "sandbox": "sb-thPQkfOLPF0SquamsRmKXd",
+    "old": "molmoact2-fit-5d8618e9949a",
+    "new": "molmoact2-fit-0278c88497c9",
+    "run": "molmoact2-dev-8418f3cc04e2",
+    "image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+    "network_blocked": true
+  },
+  "dev-evidence-v6": {
+    "app": "ap-ZnTcCztJZeYo3KNGP4T4gN",
+    "sandbox": "sb-rqn1Y7abnqVfoprha60nTP",
+    "old": "molmoact2-fit-5d8618e9949a",
+    "new": "molmoact2-fit-0278c88497c9",
+    "run": "molmoact2-dev-f14638ecbecf",
+    "image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+    "network_blocked": true
+  },
+  "dev-gate-v3": {
+    "app": "ap-e3rOTmJxmuqygPzCn1rgzS",
+    "sandbox": "sb-fOTYUhgl3Wxb6cQLh12pFs",
+    "old": "molmoact2-fit-5d8618e9949a",
+    "new": "molmoact2-fit-0278c88497c9",
+    "run": "molmoact2-dev-c3d0f6ffab01",
+    "image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+    "network_blocked": true
+  },
+  "dev-gate-v4": {
+    "app": "ap-V1VDgWjx8qN9MHiLOVuhmb",
+    "sandbox": "sb-unGBBwQ8nT2W1SUNbCu7sa",
+    "old": "molmoact2-fit-5d8618e9949a",
+    "new": "molmoact2-fit-0278c88497c9",
+    "run": "molmoact2-dev-99b16625afba",
+    "image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+    "network_blocked": true,
+    "code": 0,
+    "elapsed_s": 74.85193183299998
+  },
+  "probe-v1": {
+    "run": "molmoact2-probe-024d8ef19a4f",
+    "app": "ap-NslCz5hhukWMUeoXsBUJfv",
+    "sandbox": "sb-xwBiP3GrUeaSBXdjdzi5Ln",
+    "image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+    "model": "e432d85f6e039edca44afb93c262f3084ab72a9c",
+    "network_blocked": true,
+    "code": 137,
+    "elapsed_s": 222.28118891699978
+  },
+  "probe-v2": {
+    "run": "molmoact2-probe-aab8ee666176",
+    "app": "ap-3ZrOqi7D40Q9RUPqdorcAE",
+    "sandbox": "sb-g4fOS1HoYwkunBzkD9Q6qk",
+    "image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+    "model": "e432d85f6e039edca44afb93c262f3084ab72a9c",
+    "network_blocked": true,
+    "code": 0,
+    "elapsed_s": 56.948468917000355
+  },
+  "stage": {
+    "app": "ap-1CsJkrRD2ibEzXy1wVtt33",
+    "sandbox": "sb-LhLEk151KEkte1i3cWoyLz"
+  },
+  "stage-v2": {
+    "app": "ap-o11EUijcVjPpe7eIyWEIAW",
+    "sandbox": "sb-UAyLvALUXVCJJzmQLT2kbh"
+  },
+  "terminal-v1": {
+    "app": "ap-eTGXPuK6Xz8z1aVRY2cVlA",
+    "sandbox": "sb-ADGRId276cjx70erCXdpES",
+    "run": "molmoact2-terminal-a6dd95f92729",
+    "image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+    "model": "e432d85f6e039edca44afb93c262f3084ab72a9c",
+    "fit_run": "molmoact2-fit-5d8618e9949a",
+    "network_blocked": true,
+    "code": 0,
+    "elapsed_s": 129.51239433299997
+  },
+  "independent_sha_audit": {
+    "app": "ap-M1aQjM67yc3ViBhYhChowL",
+    "sandbox": "sb-qZPr0RHDwh543bnR4LIePI",
+    "independent_remote_sha256": "1f0a670a0685fbc79a5028cc99d2bb7489507d5f573fcd957d1f598a973bc378",
+    "invalid_local_cli_sha256": "43e89a1135edc01482c852322003a133f4cb1fbfe12690624c73690a89453923",
+    "remote_bytes": 2310319192,
+    "safetensors_update": 132
+  },
+  "stop_order": "Coordinator stopped all Molmo compute at 22:59 London. New queued evidence job and CPU delivery task cancelled. No public promotion."
+}

@@ -18,3 +18,5 @@ The user prefers deliberate parallel compute within available Modal credits. Eac
 python -m training.molmoact2_preflight.stage_modal
 python -m training.molmoact2_preflight.launch /absolute/sample /absolute/result
 ```
+
+[Completed experiments and no-go handoff](HANDOFF.md)
