@@ -116,6 +116,10 @@ def trial(target, ordinal, args):
         from evaluation.bespoke_pairs.endpoint_trace import make_observed_policy
 
         policy = make_observed_policy(args.source, args.weights)
+    elif args.actor == "torch-direct":
+        from evaluation.bespoke_pairs.pure_vla_trace import make_observed_policy
+
+        policy = make_observed_policy(args.source, args.weights, args.checkpoint_sha)
     else:
         policy = direct_policy()
 
@@ -190,7 +194,7 @@ def trial(target, ordinal, args):
             captured.add(0)
             while env.step_count < 1200:
                 begin = env.step_count
-                if begin - max(captured) >= 16:
+                if begin // 16 > max(captured) // 16:
                     line(
                         journal,
                         {
@@ -380,7 +384,12 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("pack", "source", "weights", "out"):
         p.add_argument("--" + k, type=Path, required=True)
-    p.add_argument("--actor", choices=("direct", "endpoint"), default="direct")
+    p.add_argument(
+        "--actor", choices=("direct", "endpoint", "torch-direct"), default="direct"
+    )
+    p.add_argument(
+        "--checkpoint-sha", help="Expected full model.pt SHA256 for torch-direct"
+    )
     p.add_argument("--seed", type=int, default=18493012)
     p.add_argument("--room", default="industrial_bay")
     args = p.parse_args()
@@ -399,6 +408,10 @@ def main():
         from evaluation.bespoke_pairs.endpoint_trace import validate_pins
 
         provenance = validate_pins(args.source, args.weights)
+    elif args.actor == "torch-direct":
+        from evaluation.bespoke_pairs.pure_vla_trace import validate_pins
+
+        provenance = validate_pins(args.source, args.weights, args.checkpoint_sha)
     else:
         assert (
             sha256((args.source / "pure_policy.py").read_bytes()).hexdigest() == SOURCE
