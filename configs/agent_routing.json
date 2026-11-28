@@ -51,6 +51,10 @@
         "options": {
           "thought_level": "high"
         }
+      },
+      "Devin / Opus": {
+        "preferred": "claude-opus-5-5-medium",
+        "scope": "Explicitly assigned implementation and QA tasks with a named human owner. GPU provisioning, merging and official submissions stay with the core human owners."
       }
     },
     "context_window": "Use the largest supported context for the selected model when the provider exposes a setting. Auto and provider-managed windows have no explicit override.",
@@ -92,7 +96,8 @@
       "minimal evidence"
     ],
     "launch_rule": "Assign distinct ready artifacts/cases; scale only when core owners can act on findings.",
-    "model": "adaptive"
+    "model": "adaptive",
+    "implementation_exception": "The lead may route bounded builds to Claude Opus 5.5 via Devin. The default lightweight QA lane below remains available for other Devin assignments."
   },
   "verification_gates": {
     "scaffold": "make check; may use explicit hold backend",

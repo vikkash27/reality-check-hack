@@ -4,7 +4,7 @@
 
 We are four humans building a competitive FLUX.3 Action policy for Reality Check on 28–29 November 2026. Work continues overnight. The shared repository is [vikkash27/reality-check-hack](https://github.com/vikkash27/reality-check-hack). Use `main` as the shared integration branch. Start isolated worker tasks from its current commit and push verified milestones regularly. Kazy owns the first scripted-baseline submission pipeline run; Vikkash coordinates the shared hourly slot.
 
-Core humans and Codex/Cursor/Antigravity agents own implementation, architecture, training, data generation and evaluation. **Devin is for 2–50 optional lightweight QA sessions only.** Heavy jobs run on Modal under core ownership.
+Core humans and Codex/Cursor/Antigravity agents own implementation, architecture, training, data generation and evaluation. **Devin normally handles lightweight QA. Vikkash also authorizes Claude Opus 5.5 via Devin for bounded implementation with a named owner and owned files.** Heavy jobs run on Modal under core ownership.
 
 This repository is the shared submission scaffold. The explicit `hold` backend is a contract smoke test. The `flux` backend must fail clearly until its real implementation is complete. Passing the scaffold checks does not establish manipulation performance. Never replace a failed FLUX load with a hold policy silently.
 
@@ -39,7 +39,7 @@ Replace teammate labels with names once agreed. Keep responsibilities stable whe
 - Investigate answerable questions using source and experiments. Report an inaccessible dependency precisely, choose a reversible working assumption where appropriate, and continue independent work.
 - Use Codex/Cursor/Antigravity for core development. Launch parallel core workers when ready tasks have independent scopes. Each job must produce evidence or an artifact.
 - Use Devin only for cheap contract/unit regressions, file/manifest/metadata audits, existing log/result checks, documentation links, dependency compatibility inspection and reproduction of existing cheap checks. Follow `docs/team/QA_PLAYBOOK.md`; ordinary QA jobs are CPU-only and bounded to twenty minutes.
-- Devin returns findings with severity, affected files, exact reproduction and observed output. Core owners implement fixes. Devin does not own architecture, train policies, provision GPUs, generate datasets, perform heavy implementation, deploy, submit or merge.
+- Devin returns findings with severity, affected files, exact reproduction and observed output. Core owners implement fixes. The QA lane does not own architecture, training, provisioning, datasets, implementation, deployment, submissions or merges. Opus building tasks use the core code-review and testing gates.
 - Core workers run Modal GPU jobs within the workstream's allocated resource envelope. Give each job a unique ID and output location. The lead maintains the shared allocation so jobs do not overwrite artifacts or compete unexpectedly. Routine core jobs within that allocation do not need repeated permission.
 - Save checkpoints and data as immutable revisions. Keep large files, caches, credentials and weights out of Git. Log code/data/model/runtime revisions with every measured result.
 - End with the handoff in `docs/team/HANDOFF_TEMPLATE.md`. Clearly distinguish implemented, tested, proposed and blocked work.

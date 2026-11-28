@@ -1,0 +1,51 @@
+{
+  "method": "Client time from GPU sandbox create through cleanup, including scheduling and transport, multiplied by requested resources and workspace sandbox rates. Estimate excludes CPU image preparation, possible CPU or memory bursting and taxes. No invoice or provider-metered resource duration was available.",
+  "rates": {
+    "l40s_hour_usd": 1.95,
+    "cpu_core_hour_usd": 0.1419,
+    "memory_gib_hour_usd": 0.024
+  },
+  "source": "modal billing rates --json, 2026-11-28",
+  "cpu_preparation_elapsed_seconds": 178.8808,
+  "image_compressed_bytes": 10651004357,
+  "runs": [
+    {
+      "outcome": "graphics prerequisite",
+      "app": "ap-6ASXNP8nDxOI8VH48fivNy",
+      "sandbox": "sb-29kVRhQujhlzBe94yZ4Rrr",
+      "client_create_to_cleanup_seconds": 18.30615733299055,
+      "requested_cpu_cores": 2,
+      "requested_memory_gib": 4.0,
+      "estimated_usd": 0.011847
+    },
+    {
+      "outcome": "legacy file upload failed before Kit",
+      "app": "ap-mebRfeNgxNNpg05vDYYoj6",
+      "sandbox": "sb-eUMZ6mMUb3S4wz9h6amH1l",
+      "client_create_to_cleanup_seconds": 7.581792083015898,
+      "requested_cpu_cores": 6,
+      "requested_memory_gib": 32.0,
+      "estimated_usd": 0.007517
+    },
+    {
+      "outcome": "single camera, collector failed on fragmented PNG",
+      "app": "ap-6SYYCfbWmShBo9pN0FOYuQ",
+      "sandbox": "sb-cFmj0RjFaNGrYlN8o5OuRL",
+      "client_create_to_cleanup_seconds": 117.8445301669999,
+      "requested_cpu_cores": 6,
+      "requested_memory_gib": 32.0,
+      "estimated_usd": 0.116843
+    },
+    {
+      "outcome": "completed one and four cameras",
+      "app": "ap-raZ6B9p1azazQM72ZSt4z6",
+      "sandbox": "sb-qXlEMjduifuViFOspIhiZe",
+      "client_create_to_cleanup_seconds": 121.05727529100841,
+      "requested_cpu_cores": 6,
+      "requested_memory_gib": 32.0,
+      "estimated_usd": 0.120028
+    }
+  ],
+  "total_create_through_cleanup_seconds": 264.78975487401476,
+  "estimated_sandbox_usd": 0.256235
+}

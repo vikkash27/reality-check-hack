@@ -1,6 +1,6 @@
 # Devin lightweight QA playbook
 
-**Devin is a cheap verification pool.** Core humans and Codex/Cursor/Antigravity workers own architecture, implementation and all substantive training, generation and evaluation. Heavy jobs run on Modal under core ownership.
+**This playbook covers Devin QA assignments.** Vikkash separately authorizes bounded Claude Opus 5.5 implementation tasks via Devin, with core-owner review. Core humans and Codex/Cursor/Antigravity workers own architecture, implementation and all substantive training, generation and evaluation. Heavy jobs run on Modal under core ownership.
 
 Start with two independent QA jobs. Expand to 2–50 sessions only when distinct inexpensive checks are ready. One good report is more useful than many duplicate reports.
 

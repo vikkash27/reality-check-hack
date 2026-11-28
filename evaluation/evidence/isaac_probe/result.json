@@ -1,0 +1,72 @@
+{
+  "name": "rc-isaac-sim-7778f8d03e",
+  "image": "nvcr.io/nvidia/isaac-sim@sha256:bcb96e0b87c28ad446a2a6a2f0fdb7d82b9867f18b96a94c796912c61f07337f",
+  "gpu": "L40S",
+  "timeout_s": 260,
+  "cpu": 6,
+  "memory_mib": 32768,
+  "worker_sha256": "20d83fd4e514bb2b46e2030a7aaf2d2200fc1b127aa49cc742f7747d601858a3",
+  "bolt_sha256": "7723fedd1508eb29d0489e84d60469e4f1193773fa8c3d068de60e2d81edec59",
+  "events": [
+    {
+      "event": "gpu_before",
+      "identity": "NVIDIA L40S, 620.70.06, 46068, 4"
+    },
+    {
+      "event": "kit_ready",
+      "startup_s": 40.494109523
+    },
+    {
+      "event": "scene",
+      "vertices": 3002,
+      "faces": 6000
+    },
+    {
+      "event": "capture_start",
+      "environments": 1
+    },
+    {
+      "event": "measurement",
+      "environments": 1,
+      "rendered_steps": 30,
+      "captures": 30,
+      "elapsed_s": 1.7075819230000064,
+      "aggregate_camera_fps": 17.568703203002862,
+      "distinct_frame_hashes": 29,
+      "rgb_std": 36.1538965700039,
+      "final_bolt_z_m": [
+        0.01965729147195816
+      ],
+      "sampled_gpu_used_mib": 2451
+    },
+    {
+      "event": "capture_start",
+      "environments": 4
+    },
+    {
+      "event": "measurement",
+      "environments": 4,
+      "rendered_steps": 30,
+      "captures": 120,
+      "elapsed_s": 1.9026710349999973,
+      "aggregate_camera_fps": 63.06923151326586,
+      "distinct_frame_hashes": 30,
+      "rgb_std": 36.137945133435444,
+      "final_bolt_z_m": [
+        0.019657282158732414,
+        0.01965729333460331,
+        0.01965729333460331,
+        0.01965729519724846
+      ],
+      "sampled_gpu_used_mib": 2777
+    },
+    {
+      "event": "completed"
+    }
+  ],
+  "app_id": "ap-raZ6B9p1azazQM72ZSt4z6",
+  "modal_image": "im-b2ArWwdPhMXkI7N6Sigicy",
+  "sandbox_id": "sb-qXlEMjduifuViFOspIhiZe",
+  "exit_code": 0,
+  "client_create_to_cleanup_s": 121.05727529100841
+}

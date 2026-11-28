@@ -1,6 +1,6 @@
 # Who owns what
 
-The four humans own outcomes. Core implementation agents use Codex, Cursor or Antigravity. Devin provides lightweight QA reports only. The initial names below are placeholders for the three teammates; assign names at kickoff without changing the scope.
+The four humans own outcomes. Core implementation agents use Codex, Cursor or Antigravity. Devin normally provides lightweight QA reports. Claude Opus 5.5 via Devin can also take a specifically assigned build with a human owner. The initial names below are placeholders for the three teammates; assign names at kickoff without changing the scope.
 
 ## Human ownership
 
@@ -44,7 +44,7 @@ Assign each worker one writable scope. Test files belong to their implementation
 | Four humans | Workstream decisions, integration and interpretation of evidence | Each person remains accountable for their area |
 | Codex/Cursor/Antigravity | Architecture, FLUX/training/data/eval implementation, debugging and substantive review | Own bounded code paths and return verified artifacts |
 | Modal | Core-operated training, generation, model inference and benchmark jobs | Unique run IDs, immutable inputs, allocated GPU limits |
-| Devin, 2–50 optional sessions | CPU contract/unit regressions, metadata/manifests, file audits, doc links, existing logs/results and reproduction of cheap checks | Reports only; no architecture, training, GPU provisioning, generation, heavy implementation, deployment, submission or merge |
+| Devin QA, 2–50 optional sessions | CPU contract/unit regressions, metadata/manifests, file audits, doc links, existing logs/results and reproduction of cheap checks | Reports only; no architecture, training, GPU provisioning, generation, heavy implementation, deployment, submission or merge |
 
 Start Devin with two useful independent checks and expand when there are more distinct inexpensive checks. The maximum is available capacity, not a target to keep busy. See [QA_PLAYBOOK.md](QA_PLAYBOOK.md).
 
