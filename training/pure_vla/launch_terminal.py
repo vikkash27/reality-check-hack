@@ -11,6 +11,8 @@ p = argparse.ArgumentParser()
 p.add_argument("pack", type=Path)
 p.add_argument("benchmark", type=Path)
 p.add_argument("output", type=Path)
+p.add_argument("--cpu", type=int, choices=(2, 4, 8), default=4)
+p.add_argument("--gpu", choices=("RTX-PRO-6000", "B200"), default="RTX-PRO-6000")
 args = p.parse_args()
 args.output.mkdir(parents=True, exist_ok=False)
 source = Path(__file__).resolve().parent
@@ -26,11 +28,11 @@ vol = modal.Volume.from_name(VOLUME, environment_name="main").read_only()
 app = modal.App("pure-vla-four-dev-terminal")
 start = time.monotonic()
 with modal.enable_output(), app.run(environment_name="main"):
-    box = modal.Sandbox.create("sleep", "420", app=app, image=image, cpu=8, memory=12288, gpu="RTX-PRO-6000",
+    box = modal.Sandbox.create("sleep", "420", app=app, image=image, cpu=args.cpu, memory=8192, gpu=args.gpu,
                                timeout=420, block_network=True, volumes={"/weights":vol},
                                env={"PYTHONPATH":"/team:/engine", "NVIDIA_DRIVER_CAPABILITIES":"all",
                                     "PYTHONDONTWRITEBYTECODE":"1"})
-    rec = dict(app=app.app_id, sandbox=box.object_id, image=IMAGE, pack=pack,
+    rec = dict(app=app.app_id, sandbox=box.object_id, image=IMAGE, pack=pack, cpu=args.cpu, gpu=args.gpu,
                benchmark_sha256=sha256(args.benchmark.read_bytes()).hexdigest())
     (args.output/"launch.json").write_text(json.dumps(rec,indent=2))
     try:
