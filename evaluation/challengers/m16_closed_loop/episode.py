@@ -66,6 +66,9 @@ def environment(engine, route, yaw):
     )
     spec["task_id"] = "authored_m16_order"
     spec["ordered"] = True
+    if route in ("leaning_bolt", "leaning_nut"):
+        spec["parts"][0]["spawn"]["pose"] = "leaning"
+        route = "bolt_first" if route == "leaning_bolt" else "nut_first"
     bolt = "insert the smaller bolt into its matching hole"
     nut = "seat the nut in its matching hex pocket"
     order = [bolt, nut] if route == "bolt_first" else [nut, bolt]
@@ -273,7 +276,16 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("source", type=Path)
     cli.add_argument(
-        "route", choices=["public", "bolt_first", "nut_first", "tray", "m36"]
+        "route",
+        choices=[
+            "public",
+            "bolt_first",
+            "nut_first",
+            "tray",
+            "m36",
+            "leaning_bolt",
+            "leaning_nut",
+        ],
     )
     cli.add_argument("seed", type=int)
     cli.add_argument("room", choices=ROOMS)

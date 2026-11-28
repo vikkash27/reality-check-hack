@@ -9,6 +9,16 @@ def cases(panel):
             ("public", k, "office", 0)
             for k in (0, 1, 2, 3, 22, 27, 35, 41, 64, 71, 10105, 10107)
         ]
+    if panel == "leaning":
+        return [
+            (
+                "leaning_bolt" if (i // 4 + i) % 2 == 0 else "leaning_nut",
+                98172040 + i,
+                ROOMS[i % 4],
+                0,
+            )
+            for i in range(24)
+        ]
     rows = []
     for i in range(16):
         for order in ("bolt_first", "nut_first"):

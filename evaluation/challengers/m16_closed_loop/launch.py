@@ -5,6 +5,8 @@ import hashlib
 import json
 import subprocess
 import tempfile
+import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -72,7 +74,15 @@ def main(args):
         }
         (args.out / "launch.json").write_text(json.dumps(meta, indent=2) + "\n")
 
+        # Stagger actual creation calls, including workers reused for later cases.
+        dispatch_lock = threading.Lock()
+        previous_create = 0.0
+
         def work(case):
+            nonlocal previous_create
+            with dispatch_lock:
+                time.sleep(max(0.0, 0.55 - (time.monotonic() - previous_create)))
+                previous_create = time.monotonic()
             route, seed, room, yaw = case
             command = ["-u", "/episode.py", "/base", route, str(seed), room, str(yaw)]
             sb = modal.Sandbox.create(
@@ -114,13 +124,15 @@ def main(args):
             finally:
                 sb.terminate()
 
-        with ThreadPoolExecutor(max_workers=24) as pool:
+        with ThreadPoolExecutor(
+            max_workers=12 if args.panel == "leaning" else 24
+        ) as pool:
             list(pool.map(work, cases(args.panel)))
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
-    cli.add_argument("panel", choices=("development", "fresh"))
+    cli.add_argument("panel", choices=("development", "fresh", "leaning"))
     for name in ("pack", "weights", "out"):
         cli.add_argument(name, type=Path)
     main(cli.parse_args())
