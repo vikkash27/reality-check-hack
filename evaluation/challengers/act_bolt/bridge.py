@@ -15,6 +15,7 @@ class LocalParticipant:
         env = dict(
             os.environ,
             RC_WEIGHTS_DIR=os.environ["ACT_SNAPSHOT"],
+            PYTHONDONTWRITEBYTECODE="1",
             PYTHONPATH=os.pathsep.join(
                 [os.environ["ACT_SOURCE"], os.environ["RC_SDK_DIR"]]
             ),

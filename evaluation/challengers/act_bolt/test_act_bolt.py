@@ -142,7 +142,9 @@ class HandoffTests(unittest.TestCase):
         )
 
     def test_recorded_control_transports_after_bilateral_lift(self):
-        for p in (HERE / "evidence/recorded").glob("*.json"):
+        paths = list((HERE / "evidence/recorded").glob("*.json"))
+        self.assertEqual(len(paths), 3)
+        for p in paths:
             r = json.loads(p.read_text())
             e = r["events"]
             self.assertLessEqual(e["two_pad_lift_10mm"], e["handoff"])

@@ -253,5 +253,28 @@ if __name__ == "__main__":
         parser.error("Recorded prefix is restricted to public smoke fixtures")
     if args.dest.exists() and any(args.dest.glob(f"*-{args.arm}.*")):
         raise FileExistsError("Use a fresh output directory")
+    if args.arm == "act":
+        snapshot = Path(os.environ["ACT_SNAPSHOT"]).resolve()
+        identity_file = snapshot.parent / "identity.json"
+        identity = json.loads(identity_file.read_bytes())
+        if Path(os.environ["ACT_SOURCE"]).resolve() != snapshot.parent / "source":
+            raise ValueError("Use paired staged source and snapshot")
+        for name, expected in identity["files"].items():
+            if digest((snapshot.parent / name).read_bytes()) != expected:
+                raise ValueError(f"Staged artifact changed: {name}")
+        freeze = {
+            "identity": identity,
+            "panel_sha256": digest((HERE / "panel.json").read_bytes()),
+            "cases": cases,
+            "recorded_prefix_control": False,
+            "runtime": {
+                "engine_python": sys.version,
+                "policy_python": os.environ["ACT_PYTHON"],
+                "safety": os.environ["RC_SAFETY_STOP"],
+            },
+        }
+        args.dest.mkdir(parents=True, exist_ok=True)
+        with (args.dest / "act-freeze.json").open("x") as output:
+            json.dump(freeze, output, indent=2)
     with ProcessPoolExecutor(args.workers) as pool:
         list(pool.map(trial, [(c, args.arm, args.dest) for c in cases]))

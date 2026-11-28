@@ -1,0 +1,56 @@
+{
+  "case": {
+    "room": "office",
+    "seed": 7942100,
+    "task": "bolt_to_tray",
+    "dx_m": 0
+  },
+  "arm": "act",
+  "posture": "lying",
+  "initial_hash": "979714926de4e906e6dd4e170faf44f4c64a92a14db7d92ec41365ab17bdf6c6",
+  "reset_camera_sha256": {
+    "images": {
+      "wrist": "511250b3c69057e75e5fb0cd58c2771b47e89dff64a3371ee013d479752388c8",
+      "left": "fe2b6ef5f5211788c12591bf1def0b3d54b2fba5c9c061d6aa8dc62f4facd920",
+      "right": "2d82f928bd72903426692b86edb16189ff7c9791672f1187b4124abbec9c1024"
+    },
+    "goal": {
+      "wrist": "3fc05c5ead43b2dfcfa7332fa62e1067f385f2189a06c4848bc92d139a6f3604",
+      "left": "958d177142e09bf775ea6669c4fe5227359b3cf79d2da6af2dc13aca2300e688",
+      "right": "2de5c81a86645ca7989b89b227897404e999193610f35afe2dba172263bf4d01"
+    }
+  },
+  "applied_sha256": "eb9ef0dc1224f5a73b420df9afa83ab1cf539224bd9e197c1a93269fbb10b0b9",
+  "terminal_hash": "cb9070653d1168b1656be210845ec62eceb50c7350f12fc8b7c07d810f16a5c9",
+  "steps": 136,
+  "success": false,
+  "score": 0.0,
+  "stop": {
+    "limit": "tcp_force_n",
+    "value": 151.4,
+    "step": 136
+  },
+  "events": {
+    "approach": 1,
+    "close": null,
+    "pad": null,
+    "two_pad": null,
+    "two_pad_lift_10mm": null,
+    "two_pad_lift_55mm": null,
+    "rest_placement": null,
+    "handoff": null,
+    "stop": 136
+  },
+  "call_count": 34,
+  "policy_seconds": 0.8828071230091155,
+  "warmup_seconds": 0.09840766701381654,
+  "startup_seconds": 1.8737747500126716,
+  "call_p95_ms": 29.14391689264448,
+  "peak_safety": {
+    "tcp_force_n": 151.41112956736802,
+    "momentum_kg_m_s": 2.3944665188697867,
+    "power_w": 10.621109569757525
+  },
+  "max_controller_target_error_rad": 0.0,
+  "trace_sha256": "4bc42bdbd44461dcaea9c0ee9b535fd997ba2482aee3519fd19cd0fb40918ebc"
+}
