@@ -106,6 +106,13 @@ def pairs(source, split="train"):
                         allow_pickle=False,
                     ) as npz:
                         labels = dict(npz)
+                    issued = labels["requested"]
+                    if "intervention" in meta:
+                        with np.load(
+                            io.BytesIO(inner.extractfile("intervention.npz").read()),
+                            allow_pickle=False,
+                        ) as perturbation:
+                            issued = perturbation["planned"]
                     indices = {int(t): i for i, t in enumerate(labels["frames"])}
 
                     def rgb(prefix, roles=meta["view_order"]):
@@ -127,12 +134,13 @@ def pairs(source, split="train"):
                             "after": rgb(post),
                             "before_state": labels["state"][indices[pre]],
                             "after_state": labels["state"][indices[post]],
-                            "applied_history": labels["action"][pre:post],
+                            "command_history": issued[pre:post],
                             "step": post,
                         }
                         supervision = dict(
                             **event, outcome=meta["outcome"], parent=meta["parent"]
                         )
+                        supervision["applied_history"] = labels["action"][pre:post]
                         if "intervention" in meta:
                             supervision["intervention"] = meta["intervention"]
                         yield public, supervision

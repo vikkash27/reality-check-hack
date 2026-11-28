@@ -23,14 +23,15 @@ Rollout length and the frequency of teacher calls vary. Supply `per_episode` to 
 
 ## Learning when to retry
 
-The independent critique index at `critique-index.json` contains paired public observations before and after teacher decisions. Its immutable private index lives at `datasets/scale-public/v1/critique/indexes/SHA.json`. Both outcomes are retained under the same parent partition. The student can consume each pair's two RGB/proprio samples, goal, instruction and recent applied command history. Preceding intention, branch choice, eventual success, score, safety and decoy outcome are supervision. A terminal score labels the later episode outcome. It does not establish that a particular branch caused that outcome.
+The independent critique index at `critique-index.json` contains paired public observations before and after teacher decisions. Its immutable private index lives at `datasets/scale-public/v1/critique/indexes/SHA.json`. Both outcomes are retained under the same parent partition. The student can consume each pair's two RGB/proprio samples, goal, instruction and its own issued command history. Actual simulator-applied commands, preceding intention, branch choice, eventual success, score, safety and decoy outcome are supervision. A terminal score labels the later episode outcome. It does not establish that a particular branch caused that outcome.
 
 ```python
 from data_pipeline.scale_public.critique import pairs
 
 for observations, labels in pairs(critique_index_sha, split="train"):
     before, after = observations["before"], observations["after"]
-    history = observations["applied_history"]
+    history = observations["command_history"]
+    applied = labels["applied_history"]
     decision, eventual_success = labels["branch_choice"], labels["outcome"]["success"]
 ```
 
