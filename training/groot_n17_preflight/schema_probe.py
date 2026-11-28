@@ -49,7 +49,7 @@ checkpoint = {}
 for shard in sorted((root / "checkpoint").glob("model-*.safetensors")):
     with safe_open(shard, framework="pt", device="cpu") as archive:
         checkpoint.update(
-            {key: tuple(archive.get_slice(key).get_shape()) for key in archive}
+            {key: tuple(archive.get_slice(key).get_shape()) for key in archive.keys()}  # noqa: SIM118 - safetensors is not iterable.
         )
 missing = sorted(expected.keys() - checkpoint.keys())
 extra = sorted(checkpoint.keys() - expected.keys())
