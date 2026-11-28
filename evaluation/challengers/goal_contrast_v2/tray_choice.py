@@ -1,11 +1,13 @@
 """Ground one size-selected nut in the tray using the public photographs."""
 import re
 
+import cv2
 import numpy as np
 
 from fastener_goals import grounding
 from fixture import perception
-from kinematics import TABLE_Z
+from kinematics import HOME, TABLE_Z
+from registration import _silhouette_fit
 from kit_choice import choose, kit_models, tray_from_registration
 from tray import goal_wrist_camera
 from vision import decode
@@ -19,11 +21,21 @@ def tray_selector(instruction):
     return match.group(1) if match else None
 
 
-def occupied_tray(wrist, centre):
+def occupied_tray(wrist, tray):
     # The public goal picture is taken at the published wrist pose. Check the
     # tray floor for a compact neutral part surrounded by the cyan fixture.
     image = decode(wrist).astype(float)
-    u, v = np.rint(perception._project(np.r_[centre, TABLE_Z + .025], goal_wrist_camera())).astype(int)
+    mask = grounding.fixture(image).astype("uint8")
+    contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    if not contours:
+        return False
+    contour = max(contours, key=cv2.contourArea)
+    cameras = [goal_wrist_camera(q) for q in (HOME, None)]
+    fits = [_silhouette_fit(contour, mask.shape, tray, camera) for camera in cameras]
+    if max(fits) < .65 or abs(fits[0] - fits[1]) < .05:
+        return False
+    camera = cameras[int(np.argmax(fits))]
+    u, v = np.rint(perception._project(np.r_[tray[0], TABLE_Z + .025], camera)).astype(int)
     if not (14 <= u < image.shape[1]-14 and 14 <= v < image.shape[0]-14):
         return False
     roi = image[v-14:v+15, u-14:u+15]
@@ -34,7 +46,7 @@ def occupied_tray(wrist, centre):
 def placement(obs, selector):
     wrist = obs["goal"]["wrist"]
     tray = tray_from_registration(wrist)
-    if tray is None or not occupied_tray(wrist, tray[0]):
+    if tray is None or not occupied_tray(wrist, tray):
         return [], [], "tray occupancy unconfirmed"
     inventory, camera = grounding.inventory(obs, outlines=kit_models())
     source = choose(selector, inventory, tray[0])

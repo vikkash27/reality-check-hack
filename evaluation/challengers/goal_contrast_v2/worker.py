@@ -14,13 +14,12 @@ import numpy as np
 from rc_engine import schema
 
 from identity import digest, tree
-from panel import environment, RESERVED, ROOMS
+from panel import environment, ROOMS
 
 HERE = Path(__file__).resolve().parent
 
 
-def simulate(env, policy, layout):
-    seed = RESERVED[0] + 10 + layout
+def simulate(env, policy, layout, seed):
     room = ROOMS[layout]
     env.configure_episode("three_view", 1200, None)
     env.render = True
@@ -99,7 +98,7 @@ def run(arm, source, layout, variant):
     load = perf_counter() - start
     env = environment(layout, variant)
     try:
-        row = simulate(env, policy, layout)
+        row = simulate(env, policy, layout, freeze["parents"][layout]["seed"])
     finally:
         env.close()
     return dict(arm=arm, layout=layout, variant=variant, load_s=load, elapsed_s=perf_counter()-start,
