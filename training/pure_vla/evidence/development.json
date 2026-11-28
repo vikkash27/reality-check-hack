@@ -1,0 +1,825 @@
+{
+  "local-paired": {
+    "source_sha256": "c81c08c54cf958b775d0f1673bdf9ac52e81a17f1faf08f85925c83ba02aab07",
+    "pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+    "results": {
+      "local-treatment-600": {
+        "sha256": "ec0da3dca9da5be27cb29e3dec2add2216b7e6a4b6a563746d382f169b2ab56a",
+        "cases": [
+          {
+            "seed": 7688101,
+            "room": "industrial_bay",
+            "instruction": "Lift the threaded fastener and leave it resting inside the shallow receptacle.",
+            "goals": {
+              "washer": "tray"
+            },
+            "reset": {
+              "physics": "0d2304a8be11e65f6086bb1c5b604d51d6f1ce9caca02760422a29c5021e056f",
+              "images": "e7fcb7bbaf3845e0b4bf9794fc8c07886fa1c89a8b786bcbd4540e4626d5cf11"
+            },
+            "initiated": true,
+            "target_contact": {
+              "washer": null
+            },
+            "bilateral_lift_ticks": {
+              "washer": 0
+            },
+            "peak_lift_mm": {
+              "washer": 0.000252623057936472
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "stops": {
+              "evaluator_force_stop_n": 173.16604732272336,
+              "step": 357
+            },
+            "peak_tcp_force_n": 173.16604732272336,
+            "steps": 357,
+            "calls": 60,
+            "native_act_s": 0.291201545005606,
+            "act_p95_ms": 4.857316699508374,
+            "applied_sha256": "935b47da62437123cefe8c89a6174a1b40321dd044a29fba3e267a43fe640a57"
+          },
+          {
+            "seed": 7688102,
+            "room": "real_cell",
+            "instruction": "Mate the small threaded piece with its round opening, then lower the hexagonal piece into the recess.",
+            "goals": {
+              "small_bolt": "bore_m16",
+              "nut": "hex_m30"
+            },
+            "reset": {
+              "physics": "a0b0a5be8c3c531b0b730fa49932034fcbc83f603e816b72a09794b152e58c0d",
+              "images": "0cfd15a05664ab1b981d2566f2ed9ad40e58273a592d0463d7ca1a17efa6941a"
+            },
+            "initiated": true,
+            "target_contact": {
+              "small_bolt": null,
+              "nut": null
+            },
+            "bilateral_lift_ticks": {
+              "small_bolt": 0,
+              "nut": 0
+            },
+            "peak_lift_mm": {
+              "small_bolt": 0.05967692609991186,
+              "nut": 0.0001861472391870983
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "stops": {
+              "evaluator_force_stop_n": 157.98974494511438,
+              "step": 486
+            },
+            "peak_tcp_force_n": 157.98974494511438,
+            "steps": 486,
+            "calls": 81,
+            "native_act_s": 0.3765541650009254,
+            "act_p95_ms": 4.944624999552616,
+            "applied_sha256": "870c113e95841f57e73bd14094a69f61a63d5a5c3ff7fdc3ab065116b126a183"
+          },
+          {
+            "seed": 7688103,
+            "room": "workshop",
+            "instruction": "Carry the hexagonal ring closest to the receptacle into it.",
+            "goals": {
+              "near": "tray"
+            },
+            "reset": {
+              "physics": "48940531a3942387ca52b17e531863e05a672d1a3ef8a79ed80419c4f65acc0d",
+              "images": "9c17afe705effd4417d9aec8cbaaec116209b3466f82950f0e97dcf1687e4b0f"
+            },
+            "initiated": true,
+            "target_contact": {
+              "near": null
+            },
+            "bilateral_lift_ticks": {
+              "near": 0
+            },
+            "peak_lift_mm": {
+              "near": 0.00018614723919056775
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "stops": {
+              "evaluator_force_stop_n": 153.67922590544012,
+              "step": 925
+            },
+            "peak_tcp_force_n": 153.67922590544012,
+            "steps": 925,
+            "calls": 155,
+            "native_act_s": 0.6842652059985994,
+            "act_p95_ms": 4.628878600487951,
+            "applied_sha256": "913e5de85f1f190e124b5be8cf59e91cdd3b4c3d493724abc90ad94f23e9b0a7",
+            "contrast": {
+              "reset_equal": true,
+              "different_goal_jpegs": 3,
+              "goal_only_max_delta": 0.0007643625140190125,
+              "text_only_max_delta": 0.0006446242332458496
+            }
+          },
+          {
+            "seed": 7688104,
+            "room": "office",
+            "instruction": "Leave the thin disc with a hole inside the shallow container.",
+            "goals": {
+              "ring": "tray"
+            },
+            "reset": {
+              "physics": "688ec9ad1dc1e1030070a65058e0b3ea22ac86135c1af70318e23a580c744dcb",
+              "images": "058f7918ce12b5068ba6ef31974c25701a3ddd802f5053f30d7e61c449490a60"
+            },
+            "initiated": true,
+            "target_contact": {
+              "ring": null
+            },
+            "bilateral_lift_ticks": {
+              "ring": 0
+            },
+            "peak_lift_mm": {
+              "ring": 0.00025262305792216055
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "stops": {
+              "evaluator_force_stop_n": 150.04551655837994,
+              "step": 159
+            },
+            "peak_tcp_force_n": 150.04551655837994,
+            "steps": 159,
+            "calls": 27,
+            "native_act_s": 0.12120474900439149,
+            "act_p95_ms": 5.123279200415708,
+            "applied_sha256": "b1f73898927e4ab44e3912df918354ba55949d2dbd632c837593feb24d23757c"
+          }
+        ]
+      },
+      "local-control-600": {
+        "sha256": "458c373de283b412a0a250574e421ea1b5193a8586ed1c21d8051590199775b7",
+        "cases": [
+          {
+            "seed": 7688101,
+            "room": "industrial_bay",
+            "instruction": "Lift the threaded fastener and leave it resting inside the shallow receptacle.",
+            "goals": {
+              "washer": "tray"
+            },
+            "reset": {
+              "physics": "0d2304a8be11e65f6086bb1c5b604d51d6f1ce9caca02760422a29c5021e056f",
+              "images": "e7fcb7bbaf3845e0b4bf9794fc8c07886fa1c89a8b786bcbd4540e4626d5cf11"
+            },
+            "initiated": true,
+            "target_contact": {
+              "washer": null
+            },
+            "bilateral_lift_ticks": {
+              "washer": 0
+            },
+            "peak_lift_mm": {
+              "washer": 0.000252623057864481
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "stops": {
+              "evaluator_force_stop_n": 155.1582395898131,
+              "step": 207
+            },
+            "peak_tcp_force_n": 155.1582395898131,
+            "steps": 207,
+            "calls": 35,
+            "native_act_s": 0.16229437399670132,
+            "act_p95_ms": 5.168437500105937,
+            "applied_sha256": "64b8ebacf411617e3c5d5a67264629bfaddd2dff16197eeefeac9c8a55843b8e"
+          },
+          {
+            "seed": 7688102,
+            "room": "real_cell",
+            "instruction": "Mate the small threaded piece with its round opening, then lower the hexagonal piece into the recess.",
+            "goals": {
+              "small_bolt": "bore_m16",
+              "nut": "hex_m30"
+            },
+            "reset": {
+              "physics": "a0b0a5be8c3c531b0b730fa49932034fcbc83f603e816b72a09794b152e58c0d",
+              "images": "0cfd15a05664ab1b981d2566f2ed9ad40e58273a592d0463d7ca1a17efa6941a"
+            },
+            "initiated": true,
+            "target_contact": {
+              "small_bolt": null,
+              "nut": null
+            },
+            "bilateral_lift_ticks": {
+              "small_bolt": 0,
+              "nut": 0
+            },
+            "peak_lift_mm": {
+              "small_bolt": 0.05967692609991186,
+              "nut": 0.0001861472391732205
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "stops": {
+              "evaluator_force_stop_n": 162.56692045523022,
+              "step": 281
+            },
+            "peak_tcp_force_n": 162.56692045523022,
+            "steps": 281,
+            "calls": 47,
+            "native_act_s": 0.2268722090011579,
+            "act_p95_ms": 5.916267099564716,
+            "applied_sha256": "e6ac563dd6ded3208b0fffb64d805a0169a250e2943a8fd0a7b528ccc15376d8"
+          },
+          {
+            "seed": 7688103,
+            "room": "workshop",
+            "instruction": "Carry the hexagonal ring closest to the receptacle into it.",
+            "goals": {
+              "near": "tray"
+            },
+            "reset": {
+              "physics": "48940531a3942387ca52b17e531863e05a672d1a3ef8a79ed80419c4f65acc0d",
+              "images": "9c17afe705effd4417d9aec8cbaaec116209b3466f82950f0e97dcf1687e4b0f"
+            },
+            "initiated": true,
+            "target_contact": {
+              "near": null
+            },
+            "bilateral_lift_ticks": {
+              "near": 0
+            },
+            "peak_lift_mm": {
+              "near": 0.00018614723919056775
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "stops": {
+              "evaluator_force_stop_n": 156.0044630851773,
+              "step": 367
+            },
+            "peak_tcp_force_n": 156.0044630851773,
+            "steps": 367,
+            "calls": 62,
+            "native_act_s": 0.27040583699817944,
+            "act_p95_ms": 4.852129451410291,
+            "applied_sha256": "67131972f9531e031fc38439f5a59cf50113c136729c7cd54d951f6b37811cdd",
+            "contrast": {
+              "reset_equal": true,
+              "different_goal_jpegs": 3,
+              "goal_only_max_delta": 0.001153523102402687,
+              "text_only_max_delta": 0.0011682398617267609
+            }
+          },
+          {
+            "seed": 7688104,
+            "room": "office",
+            "instruction": "Leave the thin disc with a hole inside the shallow container.",
+            "goals": {
+              "ring": "tray"
+            },
+            "reset": {
+              "physics": "688ec9ad1dc1e1030070a65058e0b3ea22ac86135c1af70318e23a580c744dcb",
+              "images": "058f7918ce12b5068ba6ef31974c25701a3ddd802f5053f30d7e61c449490a60"
+            },
+            "initiated": true,
+            "target_contact": {
+              "ring": 115
+            },
+            "bilateral_lift_ticks": {
+              "ring": 0
+            },
+            "peak_lift_mm": {
+              "ring": 8.400153383429586
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.13051426919005865,
+            "stops": {
+              "evaluator_force_stop_n": 155.32638449240793,
+              "step": 370
+            },
+            "peak_tcp_force_n": 155.32638449240793,
+            "steps": 370,
+            "calls": 62,
+            "native_act_s": 0.27205603599031747,
+            "act_p95_ms": 4.605309749604203,
+            "applied_sha256": "8fb07aed0d0bdc0b17cff5407d3c917eeeb98848a2bc8a661e14559feea109e9"
+          }
+        ]
+      }
+    }
+  },
+  "wording-pair": {
+    "source_sha256": "21aef2a6a8c4fafd460c023cfa9976d1968f4f7825adfe65588c7aac5b1b48de",
+    "pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+    "results": {
+      "local-treatment-600": {
+        "sha256": "ec0da3dca9da5be27cb29e3dec2add2216b7e6a4b6a563746d382f169b2ab56a",
+        "cases": [
+          {
+            "seed": 7688105,
+            "room": "industrial_bay",
+            "instruction": "Lift the threaded fastener and leave it resting inside the shallow receptacle.",
+            "goals": {
+              "bolt": "tray"
+            },
+            "reset": {
+              "physics": "d16aa6e1b8f4497e45dc49645bd7010ce566bd04a763b8a641555419e34341bd",
+              "images": "1725dd2acdcde947a95b9dfb8b6cbfaf5f6c636cf203d39702156cc69d2b83c1"
+            },
+            "initiated": true,
+            "target_contact": {
+              "bolt": 97
+            },
+            "bilateral_lift_ticks": {
+              "bolt": 0
+            },
+            "peak_lift_mm": {
+              "bolt": 0.9019909608336315
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.13956783001774473,
+            "stops": {
+              "evaluator_force_stop_n": 170.41512892303749,
+              "step": 541
+            },
+            "peak_tcp_force_n": 170.41512892303749,
+            "steps": 541,
+            "calls": 91,
+            "native_act_s": 0.43776267100838595,
+            "act_p95_ms": 5.492770499586186,
+            "applied_sha256": "1a503ba88b1be69adff7001a2a8160f453bc58dbd90c0dcfc7d6dae5db3078a7"
+          }
+        ]
+      },
+      "local-control-600": {
+        "sha256": "458c373de283b412a0a250574e421ea1b5193a8586ed1c21d8051590199775b7",
+        "cases": [
+          {
+            "seed": 7688105,
+            "room": "industrial_bay",
+            "instruction": "Lift the threaded fastener and leave it resting inside the shallow receptacle.",
+            "goals": {
+              "bolt": "tray"
+            },
+            "reset": {
+              "physics": "d16aa6e1b8f4497e45dc49645bd7010ce566bd04a763b8a641555419e34341bd",
+              "images": "1725dd2acdcde947a95b9dfb8b6cbfaf5f6c636cf203d39702156cc69d2b83c1"
+            },
+            "initiated": true,
+            "target_contact": {
+              "bolt": 110
+            },
+            "bilateral_lift_ticks": {
+              "bolt": 202
+            },
+            "peak_lift_mm": {
+              "bolt": 163.24865163601226
+            },
+            "transferred": [
+              "bolt"
+            ],
+            "placed": false,
+            "score": 3.1596392424337783,
+            "stops": {
+              "evaluator_force_stop_n": 155.49741920728428,
+              "step": 330
+            },
+            "peak_tcp_force_n": 155.49741920728428,
+            "steps": 330,
+            "calls": 55,
+            "native_act_s": 0.2609171269941726,
+            "act_p95_ms": 5.325562500547675,
+            "applied_sha256": "4f1503846a5933cc59322f546fd61e51b594ebbe881b2d7edb9e49b7b268245d"
+          }
+        ]
+      }
+    }
+  },
+  "longer-fit": {
+    "source_sha256": "3a23be9e0270a0456d294c32b7db18b6269c19e99c0326c38233287734560a0b",
+    "pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+    "results": {
+      "local-treatment-2400": {
+        "sha256": "bd54debbf0b4557d8ea66f55070f2b9b281b8e88b6e83cc2ee290aa588b0b697",
+        "cases": [
+          {
+            "seed": 7688102,
+            "room": "real_cell",
+            "instruction": "Mate the small threaded piece with its round opening, then lower the hexagonal piece into the recess.",
+            "goals": {
+              "small_bolt": "bore_m16",
+              "nut": "hex_m30"
+            },
+            "reset": {
+              "physics": "a0b0a5be8c3c531b0b730fa49932034fcbc83f603e816b72a09794b152e58c0d",
+              "images": "0cfd15a05664ab1b981d2566f2ed9ad40e58273a592d0463d7ca1a17efa6941a"
+            },
+            "initiated": true,
+            "target_contact": {
+              "small_bolt": null,
+              "nut": null
+            },
+            "bilateral_lift_ticks": {
+              "small_bolt": 0,
+              "nut": 0
+            },
+            "peak_lift_mm": {
+              "small_bolt": 0.05967692609991186,
+              "nut": 0.0001861472391870983
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "stops": {
+              "evaluator_force_stop_n": 165.72182158492927,
+              "step": 388
+            },
+            "peak_tcp_force_n": 165.72182158492927,
+            "steps": 388,
+            "calls": 65,
+            "native_act_s": 0.30155433300024015,
+            "act_p95_ms": 4.799250000360189,
+            "applied_sha256": "182a4a229341f53ff49500a2a377dc811609374d0076159ddcc35f0764099328"
+          },
+          {
+            "seed": 7688103,
+            "room": "workshop",
+            "instruction": "Carry the hexagonal ring closest to the receptacle into it.",
+            "goals": {
+              "near": "tray"
+            },
+            "reset": {
+              "physics": "48940531a3942387ca52b17e531863e05a672d1a3ef8a79ed80419c4f65acc0d",
+              "images": "9c17afe705effd4417d9aec8cbaaec116209b3466f82950f0e97dcf1687e4b0f"
+            },
+            "initiated": true,
+            "target_contact": {
+              "near": null
+            },
+            "bilateral_lift_ticks": {
+              "near": 0
+            },
+            "peak_lift_mm": {
+              "near": 0.00018614723918536358
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "stops": {
+              "evaluator_force_stop_n": 151.50306474060682,
+              "step": 133
+            },
+            "peak_tcp_force_n": 151.50306474060682,
+            "steps": 133,
+            "calls": 23,
+            "native_act_s": 0.099355085996649,
+            "act_p95_ms": 4.680263100271986,
+            "applied_sha256": "a3967e996edd6e03348e92f5279cbc8fa50836d0dc4e6173186ddf9bb28ef90b",
+            "contrast": {
+              "reset_equal": true,
+              "different_goal_jpegs": 3,
+              "goal_only_max_delta": 0.00184634979814291,
+              "text_only_max_delta": 0.0009319279342889786
+            }
+          },
+          {
+            "seed": 7688104,
+            "room": "office",
+            "instruction": "Leave the thin disc with a hole inside the shallow container.",
+            "goals": {
+              "ring": "tray"
+            },
+            "reset": {
+              "physics": "688ec9ad1dc1e1030070a65058e0b3ea22ac86135c1af70318e23a580c744dcb",
+              "images": "058f7918ce12b5068ba6ef31974c25701a3ddd802f5053f30d7e61c449490a60"
+            },
+            "initiated": true,
+            "target_contact": {
+              "ring": 113
+            },
+            "bilateral_lift_ticks": {
+              "ring": 0
+            },
+            "peak_lift_mm": {
+              "ring": 0.00025262305810777597
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "stops": {
+              "evaluator_force_stop_n": 152.79452698638994,
+              "step": 1076
+            },
+            "peak_tcp_force_n": 152.79452698638994,
+            "steps": 1076,
+            "calls": 180,
+            "native_act_s": 0.7726492910041998,
+            "act_p95_ms": 4.6545395995053696,
+            "applied_sha256": "f1b047780d476e40fe770a4a43dcc839bcc17badef8a4b061caee3047d04736e"
+          },
+          {
+            "seed": 7688105,
+            "room": "industrial_bay",
+            "instruction": "Lift the threaded fastener and leave it resting inside the shallow receptacle.",
+            "goals": {
+              "bolt": "tray"
+            },
+            "reset": {
+              "physics": "d16aa6e1b8f4497e45dc49645bd7010ce566bd04a763b8a641555419e34341bd",
+              "images": "1725dd2acdcde947a95b9dfb8b6cbfaf5f6c636cf203d39702156cc69d2b83c1"
+            },
+            "initiated": true,
+            "target_contact": {
+              "bolt": null
+            },
+            "bilateral_lift_ticks": {
+              "bolt": 0
+            },
+            "peak_lift_mm": {
+              "bolt": 0.05967692609991186
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "stops": {
+              "evaluator_force_stop_n": 151.50514126160064,
+              "step": 85
+            },
+            "peak_tcp_force_n": 151.50514126160064,
+            "steps": 85,
+            "calls": 15,
+            "native_act_s": 0.07040666799912287,
+            "act_p95_ms": 5.805974899158169,
+            "applied_sha256": "782d6382b3d4a33649307e615359bf691e7cb2c58e93e6d5400dc015049b93d5"
+          }
+        ]
+      }
+    }
+  },
+  "b200-original": {
+    "source_sha256": "7185a7b4d20c3359055ee069598e10a5e889411d7c8e130c0484e55ac1d78a28",
+    "pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+    "results": {
+      "cloud-original-1200": {
+        "sha256": "093539de0c5633194670ddb1399b03bbd2d8956c574f8a2d0995d84199b58cfb",
+        "cases": [
+          {
+            "seed": 7688102,
+            "room": "real_cell",
+            "instruction": "Mate the small threaded piece with its round opening, then lower the hexagonal piece into the recess.",
+            "goals": {
+              "small_bolt": "bore_m16",
+              "nut": "hex_m30"
+            },
+            "reset": {
+              "physics": "a0b0a5be8c3c531b0b730fa49932034fcbc83f603e816b72a09794b152e58c0d",
+              "images": "0cfd15a05664ab1b981d2566f2ed9ad40e58273a592d0463d7ca1a17efa6941a"
+            },
+            "initiated": true,
+            "target_contact": {
+              "small_bolt": null,
+              "nut": null
+            },
+            "bilateral_lift_ticks": {
+              "small_bolt": 0,
+              "nut": 0
+            },
+            "peak_lift_mm": {
+              "small_bolt": 0.05967692609991186,
+              "nut": 0.0001861472391732205
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "stops": {
+              "evaluator_force_stop_n": 162.2846857285448,
+              "step": 95
+            },
+            "peak_tcp_force_n": 162.2846857285448,
+            "steps": 95,
+            "calls": 16,
+            "native_act_s": 0.0800844590048655,
+            "act_p95_ms": 6.096198001159792,
+            "applied_sha256": "04374d3b399b737612725a506bbcf11a609b967f3cd415dd4059f63a12a89414"
+          },
+          {
+            "seed": 7688103,
+            "room": "workshop",
+            "instruction": "Carry the hexagonal ring closest to the receptacle into it.",
+            "goals": {
+              "near": "tray"
+            },
+            "reset": {
+              "physics": "48940531a3942387ca52b17e531863e05a672d1a3ef8a79ed80419c4f65acc0d",
+              "images": "9c17afe705effd4417d9aec8cbaaec116209b3466f82950f0e97dcf1687e4b0f"
+            },
+            "initiated": true,
+            "target_contact": {
+              "near": null
+            },
+            "bilateral_lift_ticks": {
+              "near": 0
+            },
+            "peak_lift_mm": {
+              "near": 0.00018614723919056775
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "stops": {
+              "limit": "plane:right",
+              "value": -0.6,
+              "step": 785
+            },
+            "peak_tcp_force_n": 111.09047610279215,
+            "steps": 785,
+            "calls": 131,
+            "native_act_s": 0.5885125379900273,
+            "act_p95_ms": 5.008750000342843,
+            "applied_sha256": "eb631be11aea1c44752bbce9229150389a0d7fad1560ef840be3f7793a1eaa4b",
+            "contrast": {
+              "reset_equal": true,
+              "different_goal_jpegs": 3,
+              "goal_only_max_delta": 0.0007454827427864075,
+              "text_only_max_delta": 0.0003581177443265915
+            }
+          },
+          {
+            "seed": 7688104,
+            "room": "office",
+            "instruction": "Leave the thin disc with a hole inside the shallow container.",
+            "goals": {
+              "ring": "tray"
+            },
+            "reset": {
+              "physics": "688ec9ad1dc1e1030070a65058e0b3ea22ac86135c1af70318e23a580c744dcb",
+              "images": "058f7918ce12b5068ba6ef31974c25701a3ddd802f5053f30d7e61c449490a60"
+            },
+            "initiated": true,
+            "target_contact": {
+              "ring": null
+            },
+            "bilateral_lift_ticks": {
+              "ring": 0
+            },
+            "peak_lift_mm": {
+              "ring": 0.00025262305792216055
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.0,
+            "stops": {
+              "evaluator_force_stop_n": 151.20263538953074,
+              "step": 85
+            },
+            "peak_tcp_force_n": 151.20263538953074,
+            "steps": 85,
+            "calls": 15,
+            "native_act_s": 0.0671256249952421,
+            "act_p95_ms": 5.377066699111307,
+            "applied_sha256": "67176a97b0135bece9556b97d30c465359687ea7769f238677214843b281b38d"
+          },
+          {
+            "seed": 7688105,
+            "room": "industrial_bay",
+            "instruction": "Lift the threaded fastener and leave it resting inside the shallow receptacle.",
+            "goals": {
+              "bolt": "tray"
+            },
+            "reset": {
+              "physics": "d16aa6e1b8f4497e45dc49645bd7010ce566bd04a763b8a641555419e34341bd",
+              "images": "1725dd2acdcde947a95b9dfb8b6cbfaf5f6c636cf203d39702156cc69d2b83c1"
+            },
+            "initiated": true,
+            "target_contact": {
+              "bolt": 79
+            },
+            "bilateral_lift_ticks": {
+              "bolt": 0
+            },
+            "peak_lift_mm": {
+              "bolt": 0.27799909468570994
+            },
+            "transferred": [],
+            "placed": false,
+            "score": 0.1964478056714081,
+            "stops": {
+              "evaluator_force_stop_n": 152.81639313613073,
+              "step": 85
+            },
+            "peak_tcp_force_n": 152.81639313613073,
+            "steps": 85,
+            "calls": 15,
+            "native_act_s": 0.07043012699978135,
+            "act_p95_ms": 5.743796299975654,
+            "applied_sha256": "69e03dd2c4bad081b0179f4659c5325d44544e92a9ff77aee52e2f5974b66643"
+          }
+        ]
+      }
+    }
+  },
+  "six-row-bolt-diagnostic": {
+    "source_sha256": "9856332bf3274e0c68d3db6f9650e3334f17d46cb30035fd986bd81fae73d967",
+    "pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+    "results": {
+      "local-control-600": {
+        "sha256": "458c373de283b412a0a250574e421ea1b5193a8586ed1c21d8051590199775b7",
+        "cases": [
+          {
+            "seed": 7688105,
+            "room": "industrial_bay",
+            "instruction": "Lift the threaded fastener and leave it resting inside the shallow receptacle.",
+            "goals": {
+              "bolt": "tray"
+            },
+            "reset": {
+              "physics": "d16aa6e1b8f4497e45dc49645bd7010ce566bd04a763b8a641555419e34341bd",
+              "images": "1725dd2acdcde947a95b9dfb8b6cbfaf5f6c636cf203d39702156cc69d2b83c1"
+            },
+            "initiated": true,
+            "target_contact": {
+              "bolt": 110
+            },
+            "bilateral_lift_ticks": {
+              "bolt": 202
+            },
+            "peak_lift_mm": {
+              "bolt": 163.24865163601226
+            },
+            "transferred": [
+              "bolt"
+            ],
+            "placed": false,
+            "score": 3.1596392424337783,
+            "stops": {
+              "evaluator_force_stop_n": 155.49741920728428,
+              "step": 330
+            },
+            "peak_tcp_force_n": 155.49741920728428,
+            "steps": 330,
+            "calls": 55,
+            "native_act_s": 0.25187504100540536,
+            "act_p95_ms": 4.772796500401455,
+            "applied_sha256": "4f1503846a5933cc59322f546fd61e51b594ebbe881b2d7edb9e49b7b268245d"
+          }
+        ]
+      }
+    }
+  },
+  "two-row-bolt": {
+    "source_sha256": "6ee3bc1ded1d42fc47faf159c9973c7157a038f293b5f2852ba18ea5345bcba4",
+    "pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+    "results": {
+      "local-control-600": {
+        "sha256": "458c373de283b412a0a250574e421ea1b5193a8586ed1c21d8051590199775b7",
+        "cases": [
+          {
+            "seed": 7688105,
+            "room": "industrial_bay",
+            "instruction": "Lift the threaded fastener and leave it resting inside the shallow receptacle.",
+            "goals": {
+              "bolt": "tray"
+            },
+            "reset": {
+              "physics": "d16aa6e1b8f4497e45dc49645bd7010ce566bd04a763b8a641555419e34341bd",
+              "images": "1725dd2acdcde947a95b9dfb8b6cbfaf5f6c636cf203d39702156cc69d2b83c1"
+            },
+            "initiated": true,
+            "target_contact": {
+              "bolt": 106
+            },
+            "bilateral_lift_ticks": {
+              "bolt": 184
+            },
+            "peak_lift_mm": {
+              "bolt": 150.8456411400214
+            },
+            "transferred": [
+              "bolt"
+            ],
+            "placed": false,
+            "score": 3.137546143735618,
+            "stops": {
+              "evaluator_force_stop_n": 163.98460322811874,
+              "step": 317
+            },
+            "peak_tcp_force_n": 163.98460322811874,
+            "steps": 317,
+            "calls": 159,
+            "native_act_s": 0.7395058310066815,
+            "act_p95_ms": 4.887291701379581,
+            "applied_sha256": "537827a0bb357284fbeaba0e98c10f25ef95be31927c094e5574bfbe4166e36a"
+          }
+        ]
+      }
+    }
+  }
+}

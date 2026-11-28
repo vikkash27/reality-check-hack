@@ -43,3 +43,18 @@ The four coherent, preregistered development starts used seeds 7688102–7688105
 The local organiser self-test ran the actual 320-parent weights through the separate SDK adapter and returned ALL PASS, including a valid six-row action on real step-zero JPEGs. The optional FastAPI example was skipped. `make check` also passed (261 tests, 40 skips) on the unchanged shared scaffold. [Organiser self-test](evidence/organiser-control-selftest.txt)
 
 **Decision path.** Verify the action contract, check independent target contact, then require secure lift, transfer and released placement in two distinct development families before spending sealed or official evaluation starts. The local candidates failed at contact or release and triggered force limits. The official and pretrained comparators supply historical evidence. The prospective release remains restricted to ground-up trained action weights.
+
+## Completed cloud and closed-loop checks
+
+| Model | Initiated | Correct contact | Bilateral lift and transfer | Settled placement | Stops |
+|---|---:|---:|---:|---:|---|
+| 320-parent control, 600 updates | 4/4 | 2/4 | 1/4 | 0/4 | Four force crossings |
+| 334-parent reviewed, 600 updates | 4/4 | 1/4 | 0/4 | 0/4 | Four force crossings |
+| 334-parent reviewed, 2,400 updates | 4/4 | 1/4 | 0/4 | 0/4 | Four force crossings |
+| 300-parent original, B200, 1,200 updates | 4/4 | 1/4 | 0/4 | 0/4 | Three force crossings and one right workspace-plane stop |
+
+The B200 fit ran in a different Torch version and used its own random initialisation. Its training data and update count also differ. It is a separate baseline. A development-only two-row feedback check on the 320-parent control again transferred the bolt and crossed 163.98 N before release. Six rows per call on the identical start crossed 155.50 N. The shorter prefix took 0.740 s of local native act time versus 0.252 s. Sealed transfer and eight-public release checks were held back. No checkpoint was promoted or submitted. [Per-case development scorecard and source digests](evidence/development.json)
+
+The cloud model ran on the exact v13 CUDA image on an NVIDIA RTX PRO 6000 Blackwell Server Edition, with external networking blocked and existing volume materials read-only. Load took 0.420 s. The first full six-JPEG act took 11.965 s. Over the next 199 calls, warm median/p95 was 10.64/10.95 ms. Two hundred identical observations, equivalent to six actions per call for the full 1,200-step horizon, took 14.089 s in total including cold call, camera decoding and output JSON serialisation. Full HTTP transport, engine dispatch and changing image content were outside this timing measurement. Peak Torch GPU allocation was 35,563,520 bytes. The dashboard live limit is cumulative 60 s per repetition under rules v8. The participant pack's 90 s is historical. [Measured RTX report](evidence/rtx-latency.json) · [RTX run](https://modal.com/apps/vikkash27/main/ap-8Z7QS3H1Ka1nfceWMmKy0P)
+
+The team requested deliberate parallel compute. The two matched local fits, longer local diagnostic, in-place CPU data verification and separate cloud training/evaluation ran as their inputs became ready. H200 remained available as a fallback. The B200 allocation completed without a duplicate training reservation.
