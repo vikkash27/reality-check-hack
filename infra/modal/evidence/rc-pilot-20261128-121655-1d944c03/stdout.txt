@@ -1,0 +1,24 @@
+GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 620.70.06, 97887
+EGL {'vendor': 'NVIDIA Corporation', 'renderer': 'NVIDIA RTX PRO 6000 Blackwell Server Edition/PCIe/SSE2'}
+POLICY LOG
+[rc_runtime] serving HTTP contract v0, schema 3, on port 8080
+[rc_runtime] startup FAILED (load_failed); full diagnostic follows:
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/rc_runtime/loader.py", line 727, in run_load
+    policy.load()
+  File "/submission/policy/entrypoint.py", line 48, in load
+    config = json.loads(config_path.read_text(encoding="utf-8"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/weights/policy_config.json'
+[rc_runtime] 127.0.0.1 "GET /readyz HTTP/1.1" 200 -
+
+ENGINE LOG
+[rc_engine] serving 1 tasks on 127.0.0.1:8090
+
+RESULT {"status": "engine_probe_complete", "task": "bolt_to_tray", "seed": 0, "arch": "x86_64", "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]", "mode": "practice", "gpu_name_driver_total_mib": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 620.70.06, 97887", "egl_libraries": "host", "sampled_peaks": {"summed_rss_kib": 1692448, "device_used_mib": 417}, "policy_status": "failed", "policy_error": "Traceback (most recent call last):\n  File \"/pilot/worker.py\", line 160, in run\n    result[\"policy_ready\"], result[\"policy_start_to_ready_s\"] = wait_ready(8080, policy)\n                                                                ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/pilot/worker.py\", line 47, in wait_ready\n    raise RuntimeError(str(ready[\"error\"]))\nRuntimeError: policy failed to load\n", "engine_ready": {"ready": true, "tasks": ["bolt_to_tray"], "schema_version": 3, "scorer": "engine-v2", "build": {"mujoco_gl": "egl", "jpeg_quality": 90, "render_offsamples": "0", "safety_stop": "measure", "mujoco": "4.0.1", "pillow": "13.0.0"}}, "engine_start_to_ready_s": 2.005, "egl": {"vendor": "NVIDIA Corporation", "renderer": "NVIDIA RTX PRO 6000 Blackwell Server Edition/PCIe/SSE2"}, "render_probe": {"images": {"images": {"wrist": {"bytes": 61277, "sha256": "430b7fe2068521f63d6f8f5905b4155884bbc4be35eb23dcbd2225eb7f04ddce"}, "left": {"bytes": 50210, "sha256": "302c7fae3e60b4a206a611206a6c521b38e4450ee396648d3c944e6fc76f388c"}, "right": {"bytes": 52740, "sha256": "18ae3e09efeaeb42d7705fe36faac94dd359f1433644dae01a0b4257a2bbcc55"}}, "goal": {"wrist": {"bytes": 70006, "sha256": "53465a00223763a9574217673d813b1a9b11b89938c170fa77cffcea40d5a147"}, "left": {"bytes": 51636, "sha256": "399628df9da4c6c8ecc2324721d874c1f801e24fed47c5d6eaa16dfb13097d82"}, "right": {"bytes": 51576, "sha256": "82582666abb1b53d50d2156e2c6baadff5973feb7fef8680ab91a0f5e2abe83a"}}}, "seconds": 0.082}, "worker_wall_s": 3.82}

@@ -1,0 +1,71 @@
+{
+  "arch": "x86_64",
+  "egl": {
+    "renderer": "NVIDIA RTX PRO 6000 Blackwell Server Edition/PCIe/SSE2",
+    "vendor": "NVIDIA Corporation"
+  },
+  "egl_libraries": "host",
+  "engine_ready": {
+    "build": {
+      "jpeg_quality": 90,
+      "mujoco": "4.0.1",
+      "mujoco_gl": "egl",
+      "pillow": "13.0.0",
+      "render_offsamples": "0",
+      "safety_stop": "measure"
+    },
+    "ready": true,
+    "schema_version": 3,
+    "scorer": "engine-v2",
+    "tasks": [
+      "bolt_to_tray"
+    ]
+  },
+  "engine_start_to_ready_s": 2.005,
+  "gpu_name_driver_total_mib": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 620.70.06, 97887",
+  "mode": "practice",
+  "policy_error": "Traceback (most recent call last):\n  File \"/pilot/worker.py\", line 160, in run\n    result[\"policy_ready\"], result[\"policy_start_to_ready_s\"] = wait_ready(8080, policy)\n                                                                ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/pilot/worker.py\", line 47, in wait_ready\n    raise RuntimeError(str(ready[\"error\"]))\nRuntimeError: policy failed to load\n",
+  "policy_status": "failed",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "render_probe": {
+    "images": {
+      "goal": {
+        "left": {
+          "bytes": 51636,
+          "sha256": "399628df9da4c6c8ecc2324721d874c1f801e24fed47c5d6eaa16dfb13097d82"
+        },
+        "right": {
+          "bytes": 51576,
+          "sha256": "82582666abb1b53d50d2156e2c6baadff5973feb7fef8680ab91a0f5e2abe83a"
+        },
+        "wrist": {
+          "bytes": 70006,
+          "sha256": "53465a00223763a9574217673d813b1a9b11b89938c170fa77cffcea40d5a147"
+        }
+      },
+      "images": {
+        "left": {
+          "bytes": 50210,
+          "sha256": "302c7fae3e60b4a206a611206a6c521b38e4450ee396648d3c944e6fc76f388c"
+        },
+        "right": {
+          "bytes": 52740,
+          "sha256": "18ae3e09efeaeb42d7705fe36faac94dd359f1433644dae01a0b4257a2bbcc55"
+        },
+        "wrist": {
+          "bytes": 61277,
+          "sha256": "430b7fe2068521f63d6f8f5905b4155884bbc4be35eb23dcbd2225eb7f04ddce"
+        }
+      }
+    },
+    "seconds": 0.082
+  },
+  "sampled_peaks": {
+    "device_used_mib": 417,
+    "summed_rss_kib": 1692448
+  },
+  "seed": 0,
+  "status": "engine_probe_complete",
+  "task": "bolt_to_tray",
+  "worker_wall_s": 3.82
+}
