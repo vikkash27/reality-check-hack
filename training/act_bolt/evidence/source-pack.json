@@ -1,0 +1,29 @@
+{
+  "image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+  "code": "2dd26b239ee9e7d9c9651623a97a83ad77bc3b05",
+  "runtime_lock": "docs/competition/runtime/locks/requirements.amd64.txt",
+  "runtime_lock_sha256": "02697ba053c0208eb6c275c713e14390dc14da1e6b4971affaf70d5951d0f436",
+  "runtime_supplies": [
+    "torch",
+    "torchvision",
+    "lerobot",
+    "safetensors",
+    "numpy",
+    "pillow",
+    "rc_sdk"
+  ],
+  "required_weight_files": [
+    "config.json",
+    "export.json",
+    "model.safetensors"
+  ],
+  "sources": {
+    "training/act_bolt/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "training/act_bolt/model.py": "be55891f65f49a6f1121cd322dbe81db52b8b2a08dfe4f475b98a48696c8efff",
+    "training/act_bolt/participant.py": "0c69e72640a0d8c2e0920a3af55544bda1b895ed4960e51dc9ce57fd45a043d2",
+    "training/act_bolt/spec.py": "4e193bd7400100c90634c3e88457bd9bd7ea8d105e86c6b54361d96ed3a5615e",
+    "training/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "manifest.json": "6ae11757feb17b5417757b054f702fa06a1109a79e041868c83f13f47590967d"
+  },
+  "source_pack_sha256": "605b9e1eec014fcc16e6f4cf02930d1ae3fc05892ff057ab2054060d026e3508"
+}
