@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import io
 import json
+import os
 import subprocess
 import tarfile
 import tempfile
@@ -24,6 +25,17 @@ VOLUME = "reality-check-flux3-pilot"
 
 @contextmanager
 def get(remote, sha):
+    mount = os.environ.get("SCALE_VOLUME_MOUNT")
+    if mount:
+        root = Path(mount).resolve(strict=True)
+        artifact = (root / remote).resolve(strict=True)
+        if not artifact.is_relative_to(root):
+            raise ValueError("Volume path escaped the mount")
+        with artifact.open("rb") as f:
+            if hashlib.file_digest(f, "sha256").hexdigest() != sha:
+                raise ValueError("Mounted artifact digest mismatch")
+        yield artifact
+        return
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "archive"
         subprocess.run(
