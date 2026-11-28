@@ -1,0 +1,56 @@
+{
+  "case": {
+    "seed": 93618214,
+    "room": "real_cell",
+    "task": "bolt_to_tray",
+    "dx_m": 0
+  },
+  "arm": "champion",
+  "posture": "lying",
+  "initial_hash": "0063359e40b05df0f484216bbc288180037b3a20759ddf54132eecff70e66523",
+  "reset_camera_sha256": {
+    "images": {
+      "wrist": "4b21901304372ccda962d6d71c7a1c917d8d507dd20a0a106e41dab1b5bdaa74",
+      "left": "72a72d9b2e52bd45c9b526276e643ace134394faa0418301003d3b5351903be7",
+      "right": "54ce390c0e6e8c2a36390e9fe5dc055312a99e01530acdc5c346cfb0386a6cca"
+    },
+    "goal": {
+      "wrist": "89363a60e84180ce4d06969782d0401d6799c7ad7a1a25947fd94c5c5131d78a",
+      "left": "03fa64a6cfc755e45114d8aea2850ee00544653ab285b1c8c07f1ee6f7cc753d",
+      "right": "1d1664afbfde215aee40bbfe07b3544de527e550770251c6a136d6f6fe5991ac"
+    }
+  },
+  "applied_sha256": "ca18f92385c0296d740dee91128950db26d8452d8ceb7fba3deef91efbbf0bc5",
+  "terminal_hash": "8b5428fff4db8ea024cc2750144c7d9076f078964b83c80156d401995ce4a5b1",
+  "steps": 197,
+  "success": false,
+  "score": 3.1129845115012262,
+  "stop": {
+    "limit": "tcp_force_n",
+    "value": 256.5,
+    "step": 197
+  },
+  "events": {
+    "approach": 1,
+    "close": 79,
+    "pad": 84,
+    "two_pad": 86,
+    "two_pad_lift_10mm": 104,
+    "two_pad_lift_55mm": 107,
+    "rest_placement": null,
+    "handoff": null,
+    "stop": 197
+  },
+  "call_count": 33,
+  "policy_seconds": 0.09333624804276042,
+  "warmup_seconds": 0.035037416993873194,
+  "startup_seconds": 0.0007068330014590174,
+  "call_p95_ms": 8.361691603204227,
+  "peak_safety": {
+    "tcp_force_n": 256.539638962662,
+    "momentum_kg_m_s": 3.8846631725945358,
+    "power_w": 14.714880540744579
+  },
+  "max_controller_target_error_rad": null,
+  "trace_sha256": "d61d24e7ca77ddc11b4623380e8b648490abeeea4a8d3c431d6f66b5bd1ad93c"
+}

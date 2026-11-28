@@ -1,0 +1,144 @@
+"""Paired stock-engine trials. Only participant packets cross the policy boundary."""
+import argparse
+import base64
+from concurrent.futures import ProcessPoolExecutor
+import gzip
+import hashlib
+import json
+import os
+from pathlib import Path
+import sys
+import time
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+PANEL = json.loads((HERE / "panel.json").read_text())
+LOADER = Path(os.environ.get("SCALE_ROOT", "." )).parents[1] / "scale-fit-v1/src/data_pipeline" if "SCALE_ROOT" in os.environ else None
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def boot():
+    sys.path.insert(0, str(LOADER))
+    from scale_public.protocol import stock
+    mod = stock()
+    mod.verify_inputs()
+    engine, champion = mod.runtime()
+    return mod, engine, champion
+
+
+def trial(job):
+    case, arm, dest = job
+    mod, engine, champion = boot()
+    case = dict(case, task=PANEL["task"], dx_m=PANEL["dx_m"])
+    start = time.monotonic()
+    if arm == "champion":
+        policy = champion()
+        policy.load()
+    else:
+        from .participant import load_trial_policy
+        policy = load_trial_policy()
+    startup = time.monotonic() - start
+    env = mod.make_env(engine, case)
+    events = dict.fromkeys(("approach", "close", "pad", "two_pad", "two_pad_lift_10mm",
+                            "two_pad_lift_55mm", "rest_placement", "handoff", "stop"))
+    fingerprint = hashlib.sha256()
+    calls, rows, elapsed, max_error = [], [], [], 0.
+    target = None
+    try:
+        env.render = True
+        raw = mod.reset(env, case)
+        initial = env.state_hash()
+        name = env.task.goals[0].part
+        layout = mod.layout(env)["parts"][name]
+        initial_z = layout["xyz"][2]
+        pads = {i for i in range(env.model.ngeom) if (env.model.geom(i).name or "").endswith(("left_pad1", "right_pad1"))}
+        if len(pads) != 2:
+            raise ValueError("Unexpected pad geometry")
+        while True:
+            step = int(env.step_count)
+            packet = engine.schema.encode_obs(env.spec, step, raw, 90)
+            packet.pop("task_id")
+            packet["episode_id"] = "episode"
+            if step == 0:
+                cameras = {g: {k: digest(base64.b64decode(v)) for k, v in packet[g].items()} for g in ("images", "goal")}
+                # Exercise the exact loaded participant; real reset uses a separate episode ID.
+                start = time.monotonic()
+                policy.act(dict(packet, episode_id="warmup"))
+                warmup = time.monotonic() - start
+            start = time.monotonic()
+            action = policy.act(packet)
+            elapsed.append(time.monotonic() - start)
+            commands = engine.schema.parse_action(action)
+            phase = policy.diagnostics().get("stage", "unknown")
+            if phase.startswith("transport") and events["handoff"] is None:
+                events["handoff"] = step
+            calls.append(dict(step=step, stage=phase, seconds=elapsed[-1], count=len(commands)))
+            for j, command in enumerate(commands):
+                before = env.target.copy()
+                env.render = j == len(commands) - 1
+                result = env.step(command)
+                raw = result.obs
+                applied = np.r_[env.target - before, command.gripper].astype("<f8")
+                fingerprint.update(applied.tobytes())
+                contact = set()
+                for c in env.data.contact[:env.data.ncon]:
+                    if c.dist <= 0:
+                        for a,b in ((c.geom1,c.geom2),(c.geom2,c.geom1)):
+                            if a in pads and env._geom_part.get(b) == name:
+                                contact.add(a)
+                lift = float(env.part_pose(name)[0][2] - initial_z)
+                goal = env.last_eval.goals[0]
+                predicates = dict(approach=command.gripper >= .5 and np.max(abs(applied[:6])) > .0001,
+                                  close=command.gripper < .5, pad=bool(contact), two_pad=len(contact)==2,
+                                  two_pad_lift_10mm=len(contact)==2 and lift>=.010,
+                                  two_pad_lift_55mm=len(contact)==2 and lift>=.055,
+                                  rest_placement=goal.met and goal.at_rest and goal.released,
+                                  stop=bool(env.protective_stop))
+                for event, occurs in predicates.items():
+                    if occurs and events[event] is None:
+                        events[event] = int(env.step_count)
+                rows.append([int(env.step_count), applied.tolist(), len(contact), lift,
+                             bool(goal.met), bool(goal.at_rest), bool(goal.released)])
+                if result.done:
+                    break
+            if arm != "champion" and not result.done:
+                max_error = max(max_error,float(np.max(abs(policy.target - env.target))))
+                if max_error > 1e-8:
+                    raise RuntimeError(f"Controller target drift: {max_error} rad")
+            if result.done:
+                break
+        report = dict(case=case, arm=arm, posture=layout["posture"], initial_hash=initial,
+                      reset_camera_sha256=cameras, applied_sha256=fingerprint.hexdigest(),
+                      terminal_hash=env.state_hash(), steps=int(env.step_count), success=bool(result.success),
+                      score=float(result.score), stop=env.protective_stop, events=events,
+                      call_count=len(calls), policy_seconds=sum(elapsed), warmup_seconds=warmup,
+                      startup_seconds=startup, call_p95_ms=float(np.percentile(elapsed,95)*1000),
+                      peak_safety=env.safety_peaks, max_controller_target_error_rad=max_error if arm!="champion" else None)
+        dest.mkdir(parents=True,exist_ok=True)
+        prefix = dest / f"{case['seed']}-{arm}"
+        trace = gzip.compress(json.dumps(dict(calls=calls, rows=rows),separators=(",",":"),allow_nan=False).encode(),mtime=0)
+        prefix.with_suffix(".json.gz").write_bytes(trace)
+        report["trace_sha256"] = digest(trace)
+        prefix.with_suffix(".json").write_text(json.dumps(report,indent=2,allow_nan=False)+"\n")
+        print(case["seed"], arm, report["posture"], report["steps"], report["score"], flush=True)
+    finally:
+        env.close()
+        if hasattr(policy, "close"):
+            policy.close()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("arm",choices=("champion","act"))
+    parser.add_argument("dest",type=Path)
+    parser.add_argument("--workers", type=int, default=2)
+    args = parser.parse_args()
+    cases = PANEL["cases"]
+    if args.dest.exists() and any(args.dest.glob(f"*-{args.arm}.*")):
+        raise FileExistsError("Use a fresh output directory")
+    with ProcessPoolExecutor(args.workers) as pool:
+        list(pool.map(trial, [(c,args.arm,args.dest) for c in cases]))
