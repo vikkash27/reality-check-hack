@@ -1,0 +1,1050 @@
+{
+  "baseline": {
+    "image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+    "pack": "8b4b75864a04e86225890f50a399d7ab43a73d20ade871b97818464fd34efeb0",
+    "sandbox_id": "sb-T6ZfcfmIUKRpfmwIjlQdvd",
+    "app_id": "ap-cWOiwzNswJwzn2fQJULYAA",
+    "runtime": {
+      "ready": {
+        "capabilities": {
+          "caching": false,
+          "chunking": true
+        },
+        "contract": "v0",
+        "ready": true,
+        "schema_version": 3
+      },
+      "start_to_ready_s": 0.434,
+      "uid": 10001
+    },
+    "selftest": {
+      "argv": [
+        "/opt/venv/bin/python",
+        "-I",
+        "scripts/selftest.py",
+        "--weights",
+        "/weights"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout": "\n[1/4] manifest.json\nPASS manifest.json is valid (model link is supplied in the dashboard; weights not downloaded)\n\n[2/4] your entry point (combined.policy:CombinedPolicy)\nPASS entry point resolved by rc_runtime.loader (path appended last, shadow checks, Policy resolved)\nPASS load() in 0.0 s, act() in 87 ms on a step-0 observation: valid action_chunk (6 actions)\n\n[3/4] example servers in examples/\n\n[4/4] SDK server HTTP contract\nPASS /healthz 200 {} immediately (after 15 ms, pre-weights)\nPASS /readyz not-ready before load, contract v0, schema_version 3, capabilities\nPASS /readyz flips ready after load() completes\nPASS /act echoes episode_id/step verbatim (body + X-RC-* headers) + action\nPASS malformed /act (missing step) -> 400 with readable message\nPASS /act rejects schema v2 and incomplete goal views\nPASS a failed load() stays not-ready and exposes only a bounded error\n\n10 passed \u00b7 0 skipped \u00b7 0 notes\nALL PASS\n"
+    },
+    "identity": {
+      "arch": "x86_64",
+      "gpu_driver_mib": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 620.70.06, 97887",
+      "manifest": {
+        "contract": "v0",
+        "entry_point": "combined.policy:CombinedPolicy",
+        "schema_version": 3
+      },
+      "os": "Linux",
+      "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+      "submission": "e795998212f7024918f1ca918c84eac8495aa3fffa80f678aab148f7e45584c8",
+      "weights": "85e21066286a3c1c6a48f8fffec07c144d89fa162c1d1a4134a7e614fefb2a77"
+    },
+    "peaks": {
+      "device_used_mib": 954,
+      "summed_rss_kib": 2389260
+    },
+    "start": 1795883317.418586,
+    "finished": 1795883422.5806751,
+    "role": "baseline",
+    "journals": [
+      {
+        "task": "bolt_to_tray",
+        "seed": 872410,
+        "physics": "0ea8b63bd35a90dfa112d5ea96a49ad95644f7882fd613884c18498c30bb1ea4",
+        "camera_digests": [
+          {
+            "left": {
+              "bytes": 57047,
+              "sha256": "835468a98b1f6cb162400e99afea208748507d3467c79751d44130779e4a25d5"
+            },
+            "right": {
+              "bytes": 61544,
+              "sha256": "a869e0f2ef1b796d03077728eadbbafaac4037373d7918f4265941b9e05be3f4"
+            },
+            "wrist": {
+              "bytes": 61709,
+              "sha256": "b4402064892b2490a6c67301f3178d48ff1f84005c74ea59e1fa2f176b46e053"
+            }
+          },
+          {
+            "left": {
+              "bytes": 57617,
+              "sha256": "4c807ac39362f3be47e75e0b94d3c6d3315351cbc229172f436c21de7fa75ce1"
+            },
+            "right": {
+              "bytes": 61559,
+              "sha256": "8be0d179d2931c8604b6b52d380e7111a7e0fef5d2dff20cf624f1414f957d0d"
+            },
+            "wrist": {
+              "bytes": 62772,
+              "sha256": "a799a19021937845e33e505d674a1adc59acbb4642b4b0554cf9f6a62a19c330"
+            }
+          }
+        ],
+        "action_sha256": "a886531cdf2361b3f4be188a1bcf5fc1b08f5c19b03f417fb3794970cef02bc5",
+        "journal": "4ac866d28429738c0c77f2e198a4db17efbc629cf2e62dfdf7f9d4c3005eb6a8"
+      },
+      {
+        "task": "bolt_to_tray",
+        "seed": 872411,
+        "physics": "95f385df0e60092a9c9ae13378687ecc9d926e0ce1a16d13201ee37e5b7196dc",
+        "camera_digests": [
+          {
+            "left": {
+              "bytes": 47992,
+              "sha256": "64147bae63fa9d4c1ca31bb70ea8a6257eec02637a6940987cc247a2fc0d7b3d"
+            },
+            "right": {
+              "bytes": 55249,
+              "sha256": "c393eff89f3e78bb812a977a94c74f7491d80c5cc0d94327a8a09e7c657769a7"
+            },
+            "wrist": {
+              "bytes": 60350,
+              "sha256": "f5a85b4adca84898e0369333c2b607cf707d973ae1f89868a44758a845bd3020"
+            }
+          },
+          {
+            "left": {
+              "bytes": 48253,
+              "sha256": "11e06a49dfc08cc2fcbb8aca0f0e8592227ed38154fd8f0c44aae5a28f24da47"
+            },
+            "right": {
+              "bytes": 54947,
+              "sha256": "4cd561450006cfa6938c9d57ea18772ed61139571eb11305ed9b17a299e69df2"
+            },
+            "wrist": {
+              "bytes": 60497,
+              "sha256": "378a2e2377cab18d536d929a84a559cf107fe71b6a5382ffe7b0f1f08a71e185"
+            }
+          }
+        ],
+        "action_sha256": "41f06178b92ac8f5746401739249cb56160c4eb1ba24f6dd13dc51ebe5f77ba5",
+        "journal": "383912931f19324be052b39a6c8b19598c89f4758082d98fc6ff7dc681ba2bcc"
+      },
+      {
+        "task": "bolt_to_tray",
+        "seed": 872412,
+        "physics": "67cdaee922e2b1e160b6d9de3b88dec78db6488e0a93b305f447d4f33ca980c8",
+        "camera_digests": [
+          {
+            "left": {
+              "bytes": 59866,
+              "sha256": "7aa1b703f67474ceb92215748b83a88e7fd63856fe8e806e942db4c9e2b42dae"
+            },
+            "right": {
+              "bytes": 66320,
+              "sha256": "ec77707aba222cdfb38c25eaa7100b862ad3874d7aa9fab6255034567cbf9782"
+            },
+            "wrist": {
+              "bytes": 69177,
+              "sha256": "8df49a3e513b5a299df1ac8a4a46eeb2be14845b202fc7e1a5e7bdcb81f8336a"
+            }
+          },
+          {
+            "left": {
+              "bytes": 59739,
+              "sha256": "84919ea7247a5ff3e1ae2086bd7a427388575f5278bb59c8ecf21d50708f758f"
+            },
+            "right": {
+              "bytes": 65517,
+              "sha256": "74040f3d0cc30d6118d716e53fed0e750872bb08037d671ba6374da6cad3a2b8"
+            },
+            "wrist": {
+              "bytes": 69676,
+              "sha256": "c7206e9c313678d574910aa85a76817085a5398e7dccc8b3575d6a9c9a6ef58c"
+            }
+          }
+        ],
+        "action_sha256": "b2c117aaecb946bc31df297d2347e9c3ec8f32643978c248c29ef55ab331b2b0",
+        "journal": "4cff41fb45e31b98a5978e799754e4d41b7daf6409484bfa37dc930ff77ff058"
+      },
+      {
+        "task": "bolt_to_tray",
+        "seed": 872413,
+        "physics": "229b99497339d590cc0631268cf68bfc42caa6a9521390c1d1b0d772dae688b5",
+        "camera_digests": [
+          {
+            "left": {
+              "bytes": 63423,
+              "sha256": "67354cb4a834777da588dd88403c75aa7738a4dc05325a31b407a4a185ef8638"
+            },
+            "right": {
+              "bytes": 63814,
+              "sha256": "d7503ec2ea789f0957d8b5138829cb5626fcdb3387ca3eca6b9ff740b7db1bc2"
+            },
+            "wrist": {
+              "bytes": 64141,
+              "sha256": "47c5334f17607fa41afc56ad33c8e2049e5782ff849211442302a790bbf320d2"
+            }
+          },
+          {
+            "left": {
+              "bytes": 63889,
+              "sha256": "8ef032869056c376b655289a045e8abe6aee2daf22f5a12629113cd3dd6dff0d"
+            },
+            "right": {
+              "bytes": 63470,
+              "sha256": "6da4bbcff7e40e31e1283b103284934d7f411ae6be3885da1db24e27050269d4"
+            },
+            "wrist": {
+              "bytes": 64512,
+              "sha256": "a5b0684f31f047c91348fb46474d3443d832ee0ead1bb3751e93b33c12aff67d"
+            }
+          }
+        ],
+        "action_sha256": "4c7a7d81a136e5dbc678f9a94bdac8f9faca0f6e8c9ba8a2fcdfaa57e7b8bec0",
+        "journal": "000e7f5d7b974b5b6452cf44694893ba78f7b1683dbfb091842e046770bb56ab"
+      },
+      {
+        "task": "bolt_and_nut_to_fixture",
+        "seed": 872410,
+        "physics": "b89b5ab02a2153259161be3206aabd013f599a4c6ae6df814a963099f69d8e6e",
+        "camera_digests": [
+          {
+            "left": {
+              "bytes": 58362,
+              "sha256": "92b38b9e589927413abe8eccc2c023fe382d380bcd20c2b6bb02a4a7cea78e25"
+            },
+            "right": {
+              "bytes": 62057,
+              "sha256": "54bd66b1055b51b7f085788d408e111959c25695540f45ac47a77081af44dfe1"
+            },
+            "wrist": {
+              "bytes": 62197,
+              "sha256": "75af6fa530474e5063dc8ec75cb76a63d4c86c82d8cbdb0309ff2354a8856129"
+            }
+          },
+          {
+            "left": {
+              "bytes": 57557,
+              "sha256": "e5268a28e9c29ae0cdb6fe5bf74c118b336fcc918c3cb8cc4b2e809b39a3d371"
+            },
+            "right": {
+              "bytes": 61949,
+              "sha256": "f7de50db62a185d503ddc833f55de665afdcc85d64e4208bb1bdab6a37405301"
+            },
+            "wrist": {
+              "bytes": 62880,
+              "sha256": "95d73b60824d1c65e2e647ad70eebe97ce6541d0774869bba8408996f13f8a51"
+            }
+          }
+        ],
+        "action_sha256": "6fd6a7c4f094ad4f508e608d0eb9feceaca32929e0619d526b6e140084155f9b",
+        "journal": "249832674be375edba142624b7b644dd0b8261134aff3539639279a7445c31ec"
+      },
+      {
+        "task": "bolt_and_nut_to_fixture",
+        "seed": 872411,
+        "physics": "4c3c965debb2e3294e3621735b7225a4e6f9f693afc4d7e53730299961cddb49",
+        "camera_digests": [
+          {
+            "left": {
+              "bytes": 48971,
+              "sha256": "e47c339af7ebad6a8135f633fd15be39c302451e98664dd00efbe2de6a74c7f4"
+            },
+            "right": {
+              "bytes": 55906,
+              "sha256": "4eec9de6eb5d201cb3f5e4c87350fcce6f88891b15a53ff4e1deddd1620a3099"
+            },
+            "wrist": {
+              "bytes": 60444,
+              "sha256": "d8008e9f29099491cdd908bf9e0fd843235e59e934222f9464e9e9fad47e385a"
+            }
+          },
+          {
+            "left": {
+              "bytes": 48398,
+              "sha256": "55656644f8b4abaebd925f0ed1fe68d72b8ae8ddff8836ee5e58362f06e7922c"
+            },
+            "right": {
+              "bytes": 55742,
+              "sha256": "d15d95bfec35cca92f56fb711eb6ca7124dae3cf1f871fe3f98fd26f30ce6cd2"
+            },
+            "wrist": {
+              "bytes": 61200,
+              "sha256": "0f941a96b792428a3c42c81ed77c0ae031826c8c4db8f356a0ff947684b29a81"
+            }
+          }
+        ],
+        "action_sha256": "6c2b2b2273565be44ce40371054b02ca09eb74b7d8b8d86fdcde0128abb1303c",
+        "journal": "d6e2e0cd533d18d5ec8746c651c1df53d970aff021f0b7ec8bccfd095e2ae53f"
+      },
+      {
+        "task": "bolt_and_nut_to_fixture",
+        "seed": 872412,
+        "physics": "170911da7cdf93f69c33a38c91b8293d8deb07325a3bce21adaf051106ae85f0",
+        "camera_digests": [
+          {
+            "left": {
+              "bytes": 60626,
+              "sha256": "a537824e00b666901bfe18b852dc38c5c902869dbf9ea4003d9dc759aef126cf"
+            },
+            "right": {
+              "bytes": 66678,
+              "sha256": "30a4d50bed3527a35ec113a1b22c513b944b72e6f986709ff68dc92104a09be5"
+            },
+            "wrist": {
+              "bytes": 69409,
+              "sha256": "eca5a6882e4e0e67c77e5869ddc1a883637b5f17110a8f03d1f0f4fab2c80595"
+            }
+          },
+          {
+            "left": {
+              "bytes": 59847,
+              "sha256": "8ac442e78337175df4218c7bcc21b14cfab61cc9321db2a5c5d5afa3f0f25da8"
+            },
+            "right": {
+              "bytes": 66160,
+              "sha256": "ab27333751dddcb883ef20d4c9708f83c9b396a37edd5cc7d58bbdd005702fe2"
+            },
+            "wrist": {
+              "bytes": 70023,
+              "sha256": "5e8df8f6e29d78e717bc3c484373a84e270436f91280d00902a18ca50475dc85"
+            }
+          }
+        ],
+        "action_sha256": "8dc12f9db16d88ebf52903172a4ed06d9e0f7826f0b94b3a10e4fe3f5b215726",
+        "journal": "690e7f474989a8be2838e6b5e2aae830e3fb719e3c289bdf1e9b4209ce9c6352"
+      },
+      {
+        "task": "bolt_and_nut_to_fixture",
+        "seed": 872413,
+        "physics": "d91d92055c3be795a3bc9a2170340abdf4a54430d3284c372c05ba8908fbc01b",
+        "camera_digests": [
+          {
+            "left": {
+              "bytes": 64247,
+              "sha256": "45d39b71d2e683e222ba5bf018bf08efa6df0dec92b0a0e349748b0a004c2f4b"
+            },
+            "right": {
+              "bytes": 64617,
+              "sha256": "959c5f7145c4a43e5cccb104da5c687371ab5cd8e276000e9e49f18c1b1b26d6"
+            },
+            "wrist": {
+              "bytes": 64341,
+              "sha256": "61315eb72d1b9beeca1194e86938bdd708f31dd607806d4ea30422219e198be5"
+            }
+          },
+          {
+            "left": {
+              "bytes": 63848,
+              "sha256": "eb27f3baef0bd6b8bece0b2d7b467a303e503063479a1c642db7c07234242afa"
+            },
+            "right": {
+              "bytes": 64426,
+              "sha256": "34c3e1fc4ce8db0f1f8bd392dd1e5a3bd58d59525ac3ab7ccdded2eb9edfafc9"
+            },
+            "wrist": {
+              "bytes": 64937,
+              "sha256": "f93089667ff1d8f387d69f7f1cb052a18cc6c2f85e9bae4340fdff13d400d77e"
+            }
+          }
+        ],
+        "action_sha256": "7891bb9422eaff976a02dffa0947070045129c290da9e29cf1cff03a4de45b6d",
+        "journal": "4f055dcf34e4320d251861518c88cfe8fdaa4e370993f83f496a950f9d14ea67"
+      }
+    ]
+  },
+  "handoff": {
+    "image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+    "pack": "8b4b75864a04e86225890f50a399d7ab43a73d20ade871b97818464fd34efeb0",
+    "sandbox_id": "sb-krjgUqKQU91v1CRZRnuMyQ",
+    "app_id": "ap-cWOiwzNswJwzn2fQJULYAA",
+    "runtime": {
+      "ready": {
+        "capabilities": {
+          "caching": false,
+          "chunking": true
+        },
+        "contract": "v0",
+        "ready": true,
+        "schema_version": 3
+      },
+      "start_to_ready_s": 0.437,
+      "uid": 10001
+    },
+    "selftest": {
+      "argv": [
+        "/opt/venv/bin/python",
+        "-I",
+        "scripts/selftest.py",
+        "--weights",
+        "/weights"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout": "\n[1/4] manifest.json\nPASS manifest.json is valid (model link is supplied in the dashboard; weights not downloaded)\n\n[2/4] your entry point (transfer_dispatch.policy:TransferDispatchPolicy)\nPASS entry point resolved by rc_runtime.loader (path appended last, shadow checks, Policy resolved)\nPASS load() in 0.0 s, act() in 81 ms on a step-0 observation: valid action_chunk (6 actions)\n\n[3/4] example servers in examples/\n\n[4/4] SDK server HTTP contract\nPASS /healthz 200 {} immediately (after 15 ms, pre-weights)\nPASS /readyz not-ready before load, contract v0, schema_version 3, capabilities\nPASS /readyz flips ready after load() completes\nPASS /act echoes episode_id/step verbatim (body + X-RC-* headers) + action\nPASS malformed /act (missing step) -> 400 with readable message\nPASS /act rejects schema v2 and incomplete goal views\nPASS a failed load() stays not-ready and exposes only a bounded error\n\n10 passed \u00b7 0 skipped \u00b7 0 notes\nALL PASS\n"
+    },
+    "identity": {
+      "arch": "x86_64",
+      "gpu_driver_mib": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 620.70.06, 97887",
+      "manifest": {
+        "contract": "v0",
+        "entry_point": "transfer_dispatch.policy:TransferDispatchPolicy",
+        "schema_version": 3
+      },
+      "os": "Linux",
+      "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+      "submission": "307bbf4a3cd4935db65ed144666960bca9816c87ba11e20e3b7d8250752eb521",
+      "weights": "85e21066286a3c1c6a48f8fffec07c144d89fa162c1d1a4134a7e614fefb2a77"
+    },
+    "peaks": {
+      "device_used_mib": 954,
+      "summed_rss_kib": 2325536
+    },
+    "start": 1795883206.7718642,
+    "finished": 1795883314.910746,
+    "role": "candidate",
+    "journals": [
+      {
+        "task": "bolt_to_tray",
+        "seed": 872410,
+        "physics": "0ea8b63bd35a90dfa112d5ea96a49ad95644f7882fd613884c18498c30bb1ea4",
+        "camera_digests": [
+          {
+            "left": {
+              "bytes": 57047,
+              "sha256": "835468a98b1f6cb162400e99afea208748507d3467c79751d44130779e4a25d5"
+            },
+            "right": {
+              "bytes": 61544,
+              "sha256": "a869e0f2ef1b796d03077728eadbbafaac4037373d7918f4265941b9e05be3f4"
+            },
+            "wrist": {
+              "bytes": 61709,
+              "sha256": "b4402064892b2490a6c67301f3178d48ff1f84005c74ea59e1fa2f176b46e053"
+            }
+          },
+          {
+            "left": {
+              "bytes": 57617,
+              "sha256": "4c807ac39362f3be47e75e0b94d3c6d3315351cbc229172f436c21de7fa75ce1"
+            },
+            "right": {
+              "bytes": 61559,
+              "sha256": "8be0d179d2931c8604b6b52d380e7111a7e0fef5d2dff20cf624f1414f957d0d"
+            },
+            "wrist": {
+              "bytes": 62772,
+              "sha256": "a799a19021937845e33e505d674a1adc59acbb4642b4b0554cf9f6a62a19c330"
+            }
+          }
+        ],
+        "action_sha256": "a886531cdf2361b3f4be188a1bcf5fc1b08f5c19b03f417fb3794970cef02bc5",
+        "journal": "0f54c73607ed0240e5e98fcd6fe6db6da43b863ad6a3a5a890ea649e5e3f0d02"
+      },
+      {
+        "task": "bolt_to_tray",
+        "seed": 872411,
+        "physics": "95f385df0e60092a9c9ae13378687ecc9d926e0ce1a16d13201ee37e5b7196dc",
+        "camera_digests": [
+          {
+            "left": {
+              "bytes": 47992,
+              "sha256": "64147bae63fa9d4c1ca31bb70ea8a6257eec02637a6940987cc247a2fc0d7b3d"
+            },
+            "right": {
+              "bytes": 55249,
+              "sha256": "c393eff89f3e78bb812a977a94c74f7491d80c5cc0d94327a8a09e7c657769a7"
+            },
+            "wrist": {
+              "bytes": 60350,
+              "sha256": "f5a85b4adca84898e0369333c2b607cf707d973ae1f89868a44758a845bd3020"
+            }
+          },
+          {
+            "left": {
+              "bytes": 48253,
+              "sha256": "11e06a49dfc08cc2fcbb8aca0f0e8592227ed38154fd8f0c44aae5a28f24da47"
+            },
+            "right": {
+              "bytes": 54947,
+              "sha256": "4cd561450006cfa6938c9d57ea18772ed61139571eb11305ed9b17a299e69df2"
+            },
+            "wrist": {
+              "bytes": 60497,
+              "sha256": "378a2e2377cab18d536d929a84a559cf107fe71b6a5382ffe7b0f1f08a71e185"
+            }
+          }
+        ],
+        "action_sha256": "41f06178b92ac8f5746401739249cb56160c4eb1ba24f6dd13dc51ebe5f77ba5",
+        "journal": "2645061727c4ac6bb401d2bfe44a07a902ac82aeedd35c0d8803042163c52b18"
+      },
+      {
+        "task": "bolt_to_tray",
+        "seed": 872412,
+        "physics": "67cdaee922e2b1e160b6d9de3b88dec78db6488e0a93b305f447d4f33ca980c8",
+        "camera_digests": [
+          {
+            "left": {
+              "bytes": 59866,
+              "sha256": "7aa1b703f67474ceb92215748b83a88e7fd63856fe8e806e942db4c9e2b42dae"
+            },
+            "right": {
+              "bytes": 66320,
+              "sha256": "ec77707aba222cdfb38c25eaa7100b862ad3874d7aa9fab6255034567cbf9782"
+            },
+            "wrist": {
+              "bytes": 69177,
+              "sha256": "8df49a3e513b5a299df1ac8a4a46eeb2be14845b202fc7e1a5e7bdcb81f8336a"
+            }
+          },
+          {
+            "left": {
+              "bytes": 59739,
+              "sha256": "84919ea7247a5ff3e1ae2086bd7a427388575f5278bb59c8ecf21d50708f758f"
+            },
+            "right": {
+              "bytes": 65517,
+              "sha256": "74040f3d0cc30d6118d716e53fed0e750872bb08037d671ba6374da6cad3a2b8"
+            },
+            "wrist": {
+              "bytes": 69676,
+              "sha256": "c7206e9c313678d574910aa85a76817085a5398e7dccc8b3575d6a9c9a6ef58c"
+            }
+          }
+        ],
+        "action_sha256": "b2c117aaecb946bc31df297d2347e9c3ec8f32643978c248c29ef55ab331b2b0",
+        "journal": "bd966a24992caddf8f31f92dd20713037b243460af6f78b2059717e6b4d4f269"
+      },
+      {
+        "task": "bolt_to_tray",
+        "seed": 872413,
+        "physics": "229b99497339d590cc0631268cf68bfc42caa6a9521390c1d1b0d772dae688b5",
+        "camera_digests": [
+          {
+            "left": {
+              "bytes": 63423,
+              "sha256": "67354cb4a834777da588dd88403c75aa7738a4dc05325a31b407a4a185ef8638"
+            },
+            "right": {
+              "bytes": 63814,
+              "sha256": "d7503ec2ea789f0957d8b5138829cb5626fcdb3387ca3eca6b9ff740b7db1bc2"
+            },
+            "wrist": {
+              "bytes": 64141,
+              "sha256": "47c5334f17607fa41afc56ad33c8e2049e5782ff849211442302a790bbf320d2"
+            }
+          },
+          {
+            "left": {
+              "bytes": 63889,
+              "sha256": "8ef032869056c376b655289a045e8abe6aee2daf22f5a12629113cd3dd6dff0d"
+            },
+            "right": {
+              "bytes": 63470,
+              "sha256": "6da4bbcff7e40e31e1283b103284934d7f411ae6be3885da1db24e27050269d4"
+            },
+            "wrist": {
+              "bytes": 64512,
+              "sha256": "a5b0684f31f047c91348fb46474d3443d832ee0ead1bb3751e93b33c12aff67d"
+            }
+          }
+        ],
+        "action_sha256": "ba16eeb51f285a5d9f26a580ff54980603531c4af3054ae88de7e5ef72cf98ee",
+        "journal": "a668d391a26917d0d5768ec71a6151765652efa0c17778a675468e64a7f346ba"
+      },
+      {
+        "task": "bolt_and_nut_to_fixture",
+        "seed": 872410,
+        "physics": "b89b5ab02a2153259161be3206aabd013f599a4c6ae6df814a963099f69d8e6e",
+        "camera_digests": [
+          {
+            "left": {
+              "bytes": 58362,
+              "sha256": "92b38b9e589927413abe8eccc2c023fe382d380bcd20c2b6bb02a4a7cea78e25"
+            },
+            "right": {
+              "bytes": 62057,
+              "sha256": "54bd66b1055b51b7f085788d408e111959c25695540f45ac47a77081af44dfe1"
+            },
+            "wrist": {
+              "bytes": 62197,
+              "sha256": "75af6fa530474e5063dc8ec75cb76a63d4c86c82d8cbdb0309ff2354a8856129"
+            }
+          },
+          {
+            "left": {
+              "bytes": 57557,
+              "sha256": "e5268a28e9c29ae0cdb6fe5bf74c118b336fcc918c3cb8cc4b2e809b39a3d371"
+            },
+            "right": {
+              "bytes": 61949,
+              "sha256": "f7de50db62a185d503ddc833f55de665afdcc85d64e4208bb1bdab6a37405301"
+            },
+            "wrist": {
+              "bytes": 62880,
+              "sha256": "95d73b60824d1c65e2e647ad70eebe97ce6541d0774869bba8408996f13f8a51"
+            }
+          }
+        ],
+        "action_sha256": "6fd6a7c4f094ad4f508e608d0eb9feceaca32929e0619d526b6e140084155f9b",
+        "journal": "72aa6b59e2c27e32c31a2d357d6d3f00d352790197aeea16b1a8374b7b6b1a61"
+      },
+      {
+        "task": "bolt_and_nut_to_fixture",
+        "seed": 872411,
+        "physics": "4c3c965debb2e3294e3621735b7225a4e6f9f693afc4d7e53730299961cddb49",
+        "camera_digests": [
+          {
+            "left": {
+              "bytes": 48971,
+              "sha256": "e47c339af7ebad6a8135f633fd15be39c302451e98664dd00efbe2de6a74c7f4"
+            },
+            "right": {
+              "bytes": 55906,
+              "sha256": "4eec9de6eb5d201cb3f5e4c87350fcce6f88891b15a53ff4e1deddd1620a3099"
+            },
+            "wrist": {
+              "bytes": 60444,
+              "sha256": "d8008e9f29099491cdd908bf9e0fd843235e59e934222f9464e9e9fad47e385a"
+            }
+          },
+          {
+            "left": {
+              "bytes": 48398,
+              "sha256": "55656644f8b4abaebd925f0ed1fe68d72b8ae8ddff8836ee5e58362f06e7922c"
+            },
+            "right": {
+              "bytes": 55742,
+              "sha256": "d15d95bfec35cca92f56fb711eb6ca7124dae3cf1f871fe3f98fd26f30ce6cd2"
+            },
+            "wrist": {
+              "bytes": 61200,
+              "sha256": "0f941a96b792428a3c42c81ed77c0ae031826c8c4db8f356a0ff947684b29a81"
+            }
+          }
+        ],
+        "action_sha256": "6c2b2b2273565be44ce40371054b02ca09eb74b7d8b8d86fdcde0128abb1303c",
+        "journal": "364399db37d364f6fa03f0c65e80ef1387a3662184ded094eb17e1161dbace7e"
+      },
+      {
+        "task": "bolt_and_nut_to_fixture",
+        "seed": 872412,
+        "physics": "170911da7cdf93f69c33a38c91b8293d8deb07325a3bce21adaf051106ae85f0",
+        "camera_digests": [
+          {
+            "left": {
+              "bytes": 60626,
+              "sha256": "a537824e00b666901bfe18b852dc38c5c902869dbf9ea4003d9dc759aef126cf"
+            },
+            "right": {
+              "bytes": 66678,
+              "sha256": "30a4d50bed3527a35ec113a1b22c513b944b72e6f986709ff68dc92104a09be5"
+            },
+            "wrist": {
+              "bytes": 69409,
+              "sha256": "eca5a6882e4e0e67c77e5869ddc1a883637b5f17110a8f03d1f0f4fab2c80595"
+            }
+          },
+          {
+            "left": {
+              "bytes": 59847,
+              "sha256": "8ac442e78337175df4218c7bcc21b14cfab61cc9321db2a5c5d5afa3f0f25da8"
+            },
+            "right": {
+              "bytes": 66160,
+              "sha256": "ab27333751dddcb883ef20d4c9708f83c9b396a37edd5cc7d58bbdd005702fe2"
+            },
+            "wrist": {
+              "bytes": 70023,
+              "sha256": "5e8df8f6e29d78e717bc3c484373a84e270436f91280d00902a18ca50475dc85"
+            }
+          }
+        ],
+        "action_sha256": "8dc12f9db16d88ebf52903172a4ed06d9e0f7826f0b94b3a10e4fe3f5b215726",
+        "journal": "bf8e01416d402629adf4db5892affda985acd1f1dc574f637523ccdc56e91836"
+      },
+      {
+        "task": "bolt_and_nut_to_fixture",
+        "seed": 872413,
+        "physics": "d91d92055c3be795a3bc9a2170340abdf4a54430d3284c372c05ba8908fbc01b",
+        "camera_digests": [
+          {
+            "left": {
+              "bytes": 64247,
+              "sha256": "45d39b71d2e683e222ba5bf018bf08efa6df0dec92b0a0e349748b0a004c2f4b"
+            },
+            "right": {
+              "bytes": 64617,
+              "sha256": "959c5f7145c4a43e5cccb104da5c687371ab5cd8e276000e9e49f18c1b1b26d6"
+            },
+            "wrist": {
+              "bytes": 64341,
+              "sha256": "61315eb72d1b9beeca1194e86938bdd708f31dd607806d4ea30422219e198be5"
+            }
+          },
+          {
+            "left": {
+              "bytes": 63848,
+              "sha256": "eb27f3baef0bd6b8bece0b2d7b467a303e503063479a1c642db7c07234242afa"
+            },
+            "right": {
+              "bytes": 64426,
+              "sha256": "34c3e1fc4ce8db0f1f8bd392dd1e5a3bd58d59525ac3ab7ccdded2eb9edfafc9"
+            },
+            "wrist": {
+              "bytes": 64937,
+              "sha256": "f93089667ff1d8f387d69f7f1cb052a18cc6c2f85e9bae4340fdff13d400d77e"
+            }
+          }
+        ],
+        "action_sha256": "a8907e219bf892f3018bcfd52f046d3e1f25659db357bf2a201944f1627c83e7",
+        "journal": "98e9db9e5abad0ca3ef6e9197c4285462ad8c96542162abec444ad6bf932ee33"
+      }
+    ]
+  },
+  "kit": {
+    "image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+    "pack": "8b4b75864a04e86225890f50a399d7ab43a73d20ade871b97818464fd34efeb0",
+    "sandbox_id": "sb-q3BjDOpVxPOAQfh0C5UaI7",
+    "app_id": "ap-isOYdRF7di6qHBSj2xiT6o",
+    "runtime": {
+      "ready": {
+        "capabilities": {
+          "caching": false,
+          "chunking": true
+        },
+        "contract": "v0",
+        "ready": true,
+        "schema_version": 3
+      },
+      "start_to_ready_s": 0.426,
+      "uid": 10001
+    },
+    "selftest": {
+      "argv": [
+        "/opt/venv/bin/python",
+        "-I",
+        "scripts/selftest.py",
+        "--weights",
+        "/weights"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout": "\n[1/4] manifest.json\nPASS manifest.json is valid (model link is supplied in the dashboard; weights not downloaded)\n\n[2/4] your entry point (transfer_dispatch.policy:TransferDispatchPolicy)\nPASS entry point resolved by rc_runtime.loader (path appended last, shadow checks, Policy resolved)\nPASS load() in 0.0 s, act() in 71 ms on a step-0 observation: valid action_chunk (6 actions)\n\n[3/4] example servers in examples/\n\n[4/4] SDK server HTTP contract\nPASS /healthz 200 {} immediately (after 17 ms, pre-weights)\nPASS /readyz not-ready before load, contract v0, schema_version 3, capabilities\nPASS /readyz flips ready after load() completes\nPASS /act echoes episode_id/step verbatim (body + X-RC-* headers) + action\nPASS malformed /act (missing step) -> 400 with readable message\nPASS /act rejects schema v2 and incomplete goal views\nPASS a failed load() stays not-ready and exposes only a bounded error\n\n10 passed \u00b7 0 skipped \u00b7 0 notes\nALL PASS\n"
+    },
+    "identity": {
+      "arch": "x86_64",
+      "gpu_driver_mib": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 620.70.06, 97887",
+      "manifest": {
+        "contract": "v0",
+        "entry_point": "transfer_dispatch.policy:TransferDispatchPolicy",
+        "schema_version": 3
+      },
+      "os": "Linux",
+      "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+      "submission": "89af0a077bef7774df19ccc9b65c1721236b2fda49b2a0c2b17ca6ed2edd18f6",
+      "weights": "85e21066286a3c1c6a48f8fffec07c144d89fa162c1d1a4134a7e614fefb2a77"
+    },
+    "peaks": {
+      "device_used_mib": 951,
+      "summed_rss_kib": 2283348
+    },
+    "start": 1795883759.13964,
+    "finished": 1795883886.6195579,
+    "role": "candidate",
+    "code": "7dc723c6ce81fac35d72a179f6be42bc5663d0c3",
+    "journals": [
+      {
+        "task": "bolt_to_tray",
+        "seed": 872410,
+        "physics": "0ea8b63bd35a90dfa112d5ea96a49ad95644f7882fd613884c18498c30bb1ea4",
+        "camera_digests": [
+          {
+            "left": {
+              "bytes": 57047,
+              "sha256": "835468a98b1f6cb162400e99afea208748507d3467c79751d44130779e4a25d5"
+            },
+            "right": {
+              "bytes": 61544,
+              "sha256": "a869e0f2ef1b796d03077728eadbbafaac4037373d7918f4265941b9e05be3f4"
+            },
+            "wrist": {
+              "bytes": 61709,
+              "sha256": "b4402064892b2490a6c67301f3178d48ff1f84005c74ea59e1fa2f176b46e053"
+            }
+          },
+          {
+            "left": {
+              "bytes": 57617,
+              "sha256": "4c807ac39362f3be47e75e0b94d3c6d3315351cbc229172f436c21de7fa75ce1"
+            },
+            "right": {
+              "bytes": 61559,
+              "sha256": "8be0d179d2931c8604b6b52d380e7111a7e0fef5d2dff20cf624f1414f957d0d"
+            },
+            "wrist": {
+              "bytes": 62772,
+              "sha256": "a799a19021937845e33e505d674a1adc59acbb4642b4b0554cf9f6a62a19c330"
+            }
+          }
+        ],
+        "action_sha256": "a886531cdf2361b3f4be188a1bcf5fc1b08f5c19b03f417fb3794970cef02bc5",
+        "journal": "4a52fd1ebcfb43ac4a1a70fd6bfe6b68bbcff6b313c11c3772f29eefbae90d9e"
+      },
+      {
+        "task": "bolt_to_tray",
+        "seed": 872411,
+        "physics": "95f385df0e60092a9c9ae13378687ecc9d926e0ce1a16d13201ee37e5b7196dc",
+        "camera_digests": [
+          {
+            "left": {
+              "bytes": 47992,
+              "sha256": "64147bae63fa9d4c1ca31bb70ea8a6257eec02637a6940987cc247a2fc0d7b3d"
+            },
+            "right": {
+              "bytes": 55249,
+              "sha256": "c393eff89f3e78bb812a977a94c74f7491d80c5cc0d94327a8a09e7c657769a7"
+            },
+            "wrist": {
+              "bytes": 60350,
+              "sha256": "f5a85b4adca84898e0369333c2b607cf707d973ae1f89868a44758a845bd3020"
+            }
+          },
+          {
+            "left": {
+              "bytes": 48253,
+              "sha256": "11e06a49dfc08cc2fcbb8aca0f0e8592227ed38154fd8f0c44aae5a28f24da47"
+            },
+            "right": {
+              "bytes": 54947,
+              "sha256": "4cd561450006cfa6938c9d57ea18772ed61139571eb11305ed9b17a299e69df2"
+            },
+            "wrist": {
+              "bytes": 60497,
+              "sha256": "378a2e2377cab18d536d929a84a559cf107fe71b6a5382ffe7b0f1f08a71e185"
+            }
+          }
+        ],
+        "action_sha256": "41f06178b92ac8f5746401739249cb56160c4eb1ba24f6dd13dc51ebe5f77ba5",
+        "journal": "69c36176e43035340c9e3d4a98b207602ce78b2b54217bf4656181b5d06ce502"
+      },
+      {
+        "task": "bolt_to_tray",
+        "seed": 872412,
+        "physics": "67cdaee922e2b1e160b6d9de3b88dec78db6488e0a93b305f447d4f33ca980c8",
+        "camera_digests": [
+          {
+            "left": {
+              "bytes": 59866,
+              "sha256": "7aa1b703f67474ceb92215748b83a88e7fd63856fe8e806e942db4c9e2b42dae"
+            },
+            "right": {
+              "bytes": 66320,
+              "sha256": "ec77707aba222cdfb38c25eaa7100b862ad3874d7aa9fab6255034567cbf9782"
+            },
+            "wrist": {
+              "bytes": 69177,
+              "sha256": "8df49a3e513b5a299df1ac8a4a46eeb2be14845b202fc7e1a5e7bdcb81f8336a"
+            }
+          },
+          {
+            "left": {
+              "bytes": 59739,
+              "sha256": "84919ea7247a5ff3e1ae2086bd7a427388575f5278bb59c8ecf21d50708f758f"
+            },
+            "right": {
+              "bytes": 65517,
+              "sha256": "74040f3d0cc30d6118d716e53fed0e750872bb08037d671ba6374da6cad3a2b8"
+            },
+            "wrist": {
+              "bytes": 69676,
+              "sha256": "c7206e9c313678d574910aa85a76817085a5398e7dccc8b3575d6a9c9a6ef58c"
+            }
+          }
+        ],
+        "action_sha256": "b2c117aaecb946bc31df297d2347e9c3ec8f32643978c248c29ef55ab331b2b0",
+        "journal": "cc2d0b5d713e7afc26ce981f694b3280dc403da664ea2e9f746910ea23fe181d"
+      },
+      {
+        "task": "bolt_to_tray",
+        "seed": 872413,
+        "physics": "229b99497339d590cc0631268cf68bfc42caa6a9521390c1d1b0d772dae688b5",
+        "camera_digests": [
+          {
+            "left": {
+              "bytes": 63423,
+              "sha256": "67354cb4a834777da588dd88403c75aa7738a4dc05325a31b407a4a185ef8638"
+            },
+            "right": {
+              "bytes": 63814,
+              "sha256": "d7503ec2ea789f0957d8b5138829cb5626fcdb3387ca3eca6b9ff740b7db1bc2"
+            },
+            "wrist": {
+              "bytes": 64141,
+              "sha256": "47c5334f17607fa41afc56ad33c8e2049e5782ff849211442302a790bbf320d2"
+            }
+          },
+          {
+            "left": {
+              "bytes": 63889,
+              "sha256": "8ef032869056c376b655289a045e8abe6aee2daf22f5a12629113cd3dd6dff0d"
+            },
+            "right": {
+              "bytes": 63470,
+              "sha256": "6da4bbcff7e40e31e1283b103284934d7f411ae6be3885da1db24e27050269d4"
+            },
+            "wrist": {
+              "bytes": 64512,
+              "sha256": "a5b0684f31f047c91348fb46474d3443d832ee0ead1bb3751e93b33c12aff67d"
+            }
+          }
+        ],
+        "action_sha256": "ba16eeb51f285a5d9f26a580ff54980603531c4af3054ae88de7e5ef72cf98ee",
+        "journal": "e9608988891c1c4d4e78717a9dc0871a1e1cdc96f177a5458f1f9802f8b4ab07"
+      },
+      {
+        "task": "bolt_and_nut_to_fixture",
+        "seed": 872410,
+        "physics": "b89b5ab02a2153259161be3206aabd013f599a4c6ae6df814a963099f69d8e6e",
+        "camera_digests": [
+          {
+            "left": {
+              "bytes": 58362,
+              "sha256": "92b38b9e589927413abe8eccc2c023fe382d380bcd20c2b6bb02a4a7cea78e25"
+            },
+            "right": {
+              "bytes": 62057,
+              "sha256": "54bd66b1055b51b7f085788d408e111959c25695540f45ac47a77081af44dfe1"
+            },
+            "wrist": {
+              "bytes": 62197,
+              "sha256": "75af6fa530474e5063dc8ec75cb76a63d4c86c82d8cbdb0309ff2354a8856129"
+            }
+          },
+          {
+            "left": {
+              "bytes": 57557,
+              "sha256": "e5268a28e9c29ae0cdb6fe5bf74c118b336fcc918c3cb8cc4b2e809b39a3d371"
+            },
+            "right": {
+              "bytes": 61949,
+              "sha256": "f7de50db62a185d503ddc833f55de665afdcc85d64e4208bb1bdab6a37405301"
+            },
+            "wrist": {
+              "bytes": 62880,
+              "sha256": "95d73b60824d1c65e2e647ad70eebe97ce6541d0774869bba8408996f13f8a51"
+            }
+          }
+        ],
+        "action_sha256": "6fd6a7c4f094ad4f508e608d0eb9feceaca32929e0619d526b6e140084155f9b",
+        "journal": "2ee7d6a5165d83a28ad2e2cf45c3575916c6b702bed811158576e43051b6e709"
+      },
+      {
+        "task": "bolt_and_nut_to_fixture",
+        "seed": 872411,
+        "physics": "4c3c965debb2e3294e3621735b7225a4e6f9f693afc4d7e53730299961cddb49",
+        "camera_digests": [
+          {
+            "left": {
+              "bytes": 48971,
+              "sha256": "e47c339af7ebad6a8135f633fd15be39c302451e98664dd00efbe2de6a74c7f4"
+            },
+            "right": {
+              "bytes": 55906,
+              "sha256": "4eec9de6eb5d201cb3f5e4c87350fcce6f88891b15a53ff4e1deddd1620a3099"
+            },
+            "wrist": {
+              "bytes": 60444,
+              "sha256": "d8008e9f29099491cdd908bf9e0fd843235e59e934222f9464e9e9fad47e385a"
+            }
+          },
+          {
+            "left": {
+              "bytes": 48398,
+              "sha256": "55656644f8b4abaebd925f0ed1fe68d72b8ae8ddff8836ee5e58362f06e7922c"
+            },
+            "right": {
+              "bytes": 55742,
+              "sha256": "d15d95bfec35cca92f56fb711eb6ca7124dae3cf1f871fe3f98fd26f30ce6cd2"
+            },
+            "wrist": {
+              "bytes": 61200,
+              "sha256": "0f941a96b792428a3c42c81ed77c0ae031826c8c4db8f356a0ff947684b29a81"
+            }
+          }
+        ],
+        "action_sha256": "6c2b2b2273565be44ce40371054b02ca09eb74b7d8b8d86fdcde0128abb1303c",
+        "journal": "8e423dfabf36577cc30b3429c035dbf58954274a27874582bf30171325591faa"
+      },
+      {
+        "task": "bolt_and_nut_to_fixture",
+        "seed": 872412,
+        "physics": "170911da7cdf93f69c33a38c91b8293d8deb07325a3bce21adaf051106ae85f0",
+        "camera_digests": [
+          {
+            "left": {
+              "bytes": 60626,
+              "sha256": "a537824e00b666901bfe18b852dc38c5c902869dbf9ea4003d9dc759aef126cf"
+            },
+            "right": {
+              "bytes": 66678,
+              "sha256": "30a4d50bed3527a35ec113a1b22c513b944b72e6f986709ff68dc92104a09be5"
+            },
+            "wrist": {
+              "bytes": 69409,
+              "sha256": "eca5a6882e4e0e67c77e5869ddc1a883637b5f17110a8f03d1f0f4fab2c80595"
+            }
+          },
+          {
+            "left": {
+              "bytes": 59847,
+              "sha256": "8ac442e78337175df4218c7bcc21b14cfab61cc9321db2a5c5d5afa3f0f25da8"
+            },
+            "right": {
+              "bytes": 66160,
+              "sha256": "ab27333751dddcb883ef20d4c9708f83c9b396a37edd5cc7d58bbdd005702fe2"
+            },
+            "wrist": {
+              "bytes": 70023,
+              "sha256": "5e8df8f6e29d78e717bc3c484373a84e270436f91280d00902a18ca50475dc85"
+            }
+          }
+        ],
+        "action_sha256": "8dc12f9db16d88ebf52903172a4ed06d9e0f7826f0b94b3a10e4fe3f5b215726",
+        "journal": "82fb9246c621b053a39c263ceea8ea69281539b13f32ac634c6ae3f78f753475"
+      },
+      {
+        "task": "bolt_and_nut_to_fixture",
+        "seed": 872413,
+        "physics": "d91d92055c3be795a3bc9a2170340abdf4a54430d3284c372c05ba8908fbc01b",
+        "camera_digests": [
+          {
+            "left": {
+              "bytes": 64247,
+              "sha256": "45d39b71d2e683e222ba5bf018bf08efa6df0dec92b0a0e349748b0a004c2f4b"
+            },
+            "right": {
+              "bytes": 64617,
+              "sha256": "959c5f7145c4a43e5cccb104da5c687371ab5cd8e276000e9e49f18c1b1b26d6"
+            },
+            "wrist": {
+              "bytes": 64341,
+              "sha256": "61315eb72d1b9beeca1194e86938bdd708f31dd607806d4ea30422219e198be5"
+            }
+          },
+          {
+            "left": {
+              "bytes": 63848,
+              "sha256": "eb27f3baef0bd6b8bece0b2d7b467a303e503063479a1c642db7c07234242afa"
+            },
+            "right": {
+              "bytes": 64426,
+              "sha256": "34c3e1fc4ce8db0f1f8bd392dd1e5a3bd58d59525ac3ab7ccdded2eb9edfafc9"
+            },
+            "wrist": {
+              "bytes": 64937,
+              "sha256": "f93089667ff1d8f387d69f7f1cb052a18cc6c2f85e9bae4340fdff13d400d77e"
+            }
+          }
+        ],
+        "action_sha256": "a8907e219bf892f3018bcfd52f046d3e1f25659db357bf2a201944f1627c83e7",
+        "journal": "c67c9787b8821a0994d701ab88ed7ec8289bd6c9562a3239781f529aa303bc6d"
+      }
+    ]
+  }
+}

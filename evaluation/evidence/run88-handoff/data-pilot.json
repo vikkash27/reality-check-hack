@@ -1,0 +1,165 @@
+{
+  "coverage": {
+    "independent_parents": 100,
+    "unique_physics_hashes": 100,
+    "by_task": {
+      "bolt_to_tray": 52,
+      "bolt_and_nut_to_fixture": 28,
+      "lab_nut_sort": 10,
+      "lab_ordered_fixture": 10
+    },
+    "by_room": {
+      "industrial_bay": 26,
+      "real_cell": 29,
+      "workshop": 24,
+      "office": 21
+    },
+    "by_split": {
+      "train": 75,
+      "validation": 25
+    },
+    "success_by_task": {
+      "bolt_and_nut_to_fixture": {
+        "attempted": 28,
+        "succeeded": 18
+      },
+      "bolt_to_tray": {
+        "attempted": 52,
+        "succeeded": 21
+      },
+      "lab_nut_sort": {
+        "attempted": 10,
+        "succeeded": 7
+      },
+      "lab_ordered_fixture": {
+        "attempted": 10,
+        "succeeded": 4
+      }
+    },
+    "part_instances": {
+      "bolt_m30x100": 26,
+      "washer_m33": 36,
+      "bolt_m16x50": 38,
+      "bolt_m24x70": 38,
+      "nut_m30": 48
+    },
+    "posture_instances": {
+      "bolt/lying": 76,
+      "washer/flat": 36,
+      "bolt/standing": 6,
+      "bolt/leaning": 20,
+      "nut/on_edge_or_tilted": 14,
+      "nut/flat": 34
+    },
+    "clutter_count": {
+      "2": 26,
+      "1": 30,
+      "0": 44
+    },
+    "ordered_parents": 10,
+    "protected_failures": 4,
+    "success_by_room": {
+      "office": {
+        "attempted": 21,
+        "succeeded": 9
+      },
+      "workshop": {
+        "attempted": 24,
+        "succeeded": 10
+      },
+      "industrial_bay": {
+        "attempted": 26,
+        "succeeded": 15
+      },
+      "real_cell": {
+        "attempted": 29,
+        "succeeded": 16
+      }
+    },
+    "gaps": [
+      "M12/M20/M24/M36 nuts and alternative bolt lengths lack targeted balanced action supervision",
+      "Explicit left-vs-right and near-vs-far instructions lack successful counterfactual pairs",
+      "No isolated language-only or goal-only successful pair",
+      "Occlusion/clipping are inherited public variations, without dedicated controlled strata",
+      "No disputed rim-seating example sent to Encord",
+      "Isaac rerendering of this shard remains outstanding",
+      "True recovery uses one explicitly assisted existing camera-controller retry; autonomous recovery is unmeasured",
+      "The first40 parents used narrower privileged teachers; last60 use a frozen camera/IK candidate, so combined success rates compare coverage rather than controller skill"
+    ]
+  },
+  "new_episode_attempts": 83,
+  "total_episode_attempts_including_original": 123,
+  "new_successful_trajectories": 53,
+  "new_successes_by_variant": {
+    "clean": 43,
+    "assisted_recovery": 1,
+    "missed_grasp": 8,
+    "alternative_washer_simple": 1
+  },
+  "new_window_counts_by_split": {
+    "validation": 966,
+    "train": 2583
+  },
+  "new_window_counts_by_variant": {
+    "clean": 3344,
+    "assisted_recovery": 26,
+    "missed_grasp": 131,
+    "alternative_washer_simple": 48
+  },
+  "positive_parent_count_including_original": 50,
+  "all_new_episode_replay_steps": 60989,
+  "successful_max_force_n": 92.09369028263548,
+  "successful_protective_stops": 0,
+  "force_mode": "measure; mandatory workspace, J1/J3 and flange-speed protections active",
+  "counterfactual": {
+    "parent": "lab_nut_sort:861601",
+    "split": "validation",
+    "same_current_images": true,
+    "same_initial_physics_and_proprio": true,
+    "all_goal_views_differ": true,
+    "instructions": [
+      "Pick up the nut and put it in the tray without moving the washer into it.",
+      "Put the washer in the tray."
+    ],
+    "success": [
+      true,
+      true
+    ],
+    "scores": [
+      98.70837695368309,
+      94.8564470702293
+    ],
+    "next16_max_joint_difference_rad": 0.016935318168844304,
+    "isolates_modality": false
+  },
+  "assisted_recovery": {
+    "parent": "bolt_to_tray:861400",
+    "split": "train",
+    "perturbed_rows": 36,
+    "retry_step": 114,
+    "steps": 280,
+    "score": 95.99535673550915,
+    "pad_contact_steps": {
+      "bolt": 102
+    },
+    "contact_lift_m": {
+      "bolt": 0.15543558111440386
+    },
+    "accepted_recovery_windows": 26,
+    "autonomous": false
+  },
+  "combined_windows": 3811,
+  "combined_splits": {
+    "train": 2775,
+    "validation": 1036
+  },
+  "manifest_sha256": "f895910e0de4ddba823f44e386f54636f150f8990271e810f84712f3b2a8a197",
+  "prior_manifest_sha256": "5c584775b3f86fa89c08b573f720ffadbe9c2823fedae1fc0cfc086f7fb3087a",
+  "paid_gpu_jobs": 0,
+  "new_shard_source": "hashed integrated camera/IK source, frozen copy from /tmp/rc-hidden-proxy-q65i7I/integrated",
+  "label_scope": "Successful physical replay only; default-gravity native stock package parts. Original teacher and current camera/IK data are identified separately.",
+  "volume": "reality-check-flux3-pilot",
+  "volume_directory": "datasets/grey-kit/f895910e0de4ddba823f44e386f54636f150f8990271e810f84712f3b2a8a197",
+  "training_tar_sha256": "3185eaf3e29013054ed08b07dc497010542763ba52b4748dbde0108f42f9d915",
+  "reproduction_tar_sha256": "a83dcf73183d9983897f2cd28d26b9c43c7b3034108a8e58de859d4cf7b79660"
+}
