@@ -113,6 +113,8 @@ def encode(volume, output):
             start = time.monotonic()
             maps[f"{parent.name}_{t}"] = encoder.batch(jpeg)
             timings.append(time.monotonic() - start)
+            if len(maps) % 50 == 0:
+                print(f"{len(maps)} aligned decisions encoded", flush=True)
     with (output / "native.npz").open("xb") as f:
         np.savez_compressed(f, **maps)
     return {
