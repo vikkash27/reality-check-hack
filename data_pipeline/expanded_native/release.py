@@ -67,6 +67,7 @@ def assemble(output, shards, validation, frozen_index, held_out=()):
             [],
             [],
         )
+        seen_seeds, reset_groups = set(), {}
         for shard in shards:
             manifest_path = shard / "manifest.json"
             report = json.loads((shard / "report.json").read_text())
@@ -81,6 +82,7 @@ def assemble(output, shards, validation, frozen_index, held_out=()):
             new_hashes = {r["initial_hash"] for r in report["episodes"]}
             if (
                 groups.intersection(new_groups)
+                or seen_seeds.intersection(report["seeds"])
                 or excluded_seeds.intersection(report["seeds"])
                 or excluded_hashes.intersection(new_hashes)
             ):
@@ -88,6 +90,13 @@ def assemble(output, shards, validation, frozen_index, held_out=()):
                     f"Overlapping scene lease, excluded seed or reset in {shard}"
                 )
             groups.update(new_groups)
+            seen_seeds.update(report["seeds"])
+            for episode in report["episodes"]:
+                group = episode["scene_group"]
+                if reset_groups.setdefault(episode["initial_hash"], group) != group:
+                    raise ValueError(
+                        f"Identical reset assigned to separate groups in {shard}"
+                    )
             source_episodes = manifest["source"]["episodes"]
             for row in manifest["windows"]:
                 ep = source_episodes[row["parent"]]
@@ -118,7 +127,18 @@ def assemble(output, shards, validation, frozen_index, held_out=()):
             episodes.update(source_episodes)
             pairs.extend(report.get("pairs", []))
             remote_receipt_path = shard.parent.parent / "receipt.json"
-            source = {"shard": shard.name, "manifest_sha256": manifest_sha}
+            provenance = manifest["source"]
+            source = {
+                "shard": shard.name,
+                "manifest_sha256": manifest_sha,
+                "code_revision": provenance.get("code_revision"),
+                "source_sha256": provenance.get("source_sha256", {}),
+                "runtime": {
+                    key: value
+                    for key, value in provenance.get("runtime", {}).items()
+                    if key != "engine_dir"
+                },
+            }
             if remote_receipt_path.is_file():
                 receipt = json.loads(remote_receipt_path.read_text())
                 if (
@@ -175,6 +195,9 @@ def assemble(output, shards, validation, frozen_index, held_out=()):
                 "input_shards": sources,
                 "exclusions": exclusions,
                 "loader": check,
+                "window_start_phases": dict(
+                    Counter(row.get("phase", "unlabelled") for row in windows)
+                ),
                 "pairs": pairs,
                 "attempts": attempts,
                 "coverage": [

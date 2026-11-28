@@ -20,7 +20,7 @@ for four executions. The goals request the M30 nut in its matching pocket,
 the M16 bolt in its bore, the M33 washer in the tray, or the M33 washer over
 the M24 bore. All four completed. The two washer instructions share the pickup
 and first differ at step 266. The other pairings change the initial motion.
-The full trajectories record the applied rather than proposed joint increments.
+The full trajectories record proposed and applied commands. Training labels use the applied increments.
 
 The mixed collector admits each successful attempt after a bilateral pinch
 and at least 25 mm of measured lift, settled released scoring for the required
