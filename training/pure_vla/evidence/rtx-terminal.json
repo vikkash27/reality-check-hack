@@ -1,0 +1,693 @@
+{
+  "pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+  "checkpoint": "093539de0c5633194670ddb1399b03bbd2d8956c574f8a2d0995d84199b58cfb",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "model_load_s": 0.2185953920000001,
+  "render_backend": "egl",
+  "protective_stop": "enforce",
+  "cases": [
+    {
+      "seed": 7688102,
+      "room": "real_cell",
+      "instruction": "Mate the small threaded piece with its round opening, then lower the hexagonal piece into the recess.",
+      "goals": {
+        "small_bolt": "bore_m16",
+        "nut": "hex_m30"
+      },
+      "reset": {
+        "physics": "001aa1c029141641b7d8619c84042b83b91d3959c188c671e3322ba00c27c7f0",
+        "images": "03e1d2178f4e5589c473d4f2698303cda4fac1f8fbb984c5d511806fcd34b506"
+      },
+      "initiated": true,
+      "target_contact": {
+        "small_bolt": null,
+        "nut": null
+      },
+      "target_contact_steps": {
+        "small_bolt": 0,
+        "nut": 0
+      },
+      "first_contact": {},
+      "peak_lift_mm": {
+        "small_bolt": 0.05967692609990492,
+        "nut": 0.00018614723918189413
+      },
+      "bilateral_lift_ticks": {
+        "small_bolt": 0,
+        "nut": 0
+      },
+      "transferred": [],
+      "placed": false,
+      "goal_status": [
+        {
+          "part": "small_bolt",
+          "seat": "bore_m16",
+          "met": false,
+          "released": true,
+          "at_rest": true
+        },
+        {
+          "part": "nut",
+          "seat": "hex_m30",
+          "met": false,
+          "released": true,
+          "at_rest": true
+        }
+      ],
+      "score": 0.0,
+      "stops": {
+        "evaluator_force_stop_n": 163.8919052976466,
+        "step": 94
+      },
+      "peak_tcp_force_n": 163.8919052976466,
+      "contact_at_stop": [
+        {
+          "normal_n": 73.47851676982648,
+          "geom": [
+            "table",
+            "gripper/left_pad1"
+          ],
+          "body": [
+            "world",
+            "gripper/left_follower"
+          ],
+          "part": [
+            null,
+            null
+          ]
+        },
+        {
+          "normal_n": 43.74864011420807,
+          "geom": [
+            "table",
+            "gripper/left_pad1"
+          ],
+          "body": [
+            "world",
+            "gripper/left_follower"
+          ],
+          "part": [
+            null,
+            null
+          ]
+        },
+        {
+          "normal_n": 20.29859756653475,
+          "geom": [
+            "table",
+            "gripper/right_pad1"
+          ],
+          "body": [
+            "world",
+            "gripper/right_follower"
+          ],
+          "part": [
+            null,
+            null
+          ]
+        },
+        {
+          "normal_n": 16.830195141015448,
+          "geom": [
+            "table",
+            "gripper/right_pad1"
+          ],
+          "body": [
+            "world",
+            "gripper/right_follower"
+          ],
+          "part": [
+            null,
+            null
+          ]
+        },
+        {
+          "normal_n": 0.10417438481013944,
+          "geom": [
+            "table",
+            "part_large_bolt_hit_0"
+          ],
+          "body": [
+            "world",
+            "part_large_bolt"
+          ],
+          "part": [
+            null,
+            "large_bolt"
+          ]
+        },
+        {
+          "normal_n": 0.10399833034503661,
+          "geom": [
+            "table",
+            "part_large_bolt_hit_0"
+          ],
+          "body": [
+            "world",
+            "part_large_bolt"
+          ],
+          "part": [
+            null,
+            "large_bolt"
+          ]
+        },
+        {
+          "normal_n": 0.08309645270124927,
+          "geom": [
+            "part_large_bolt_hit_1",
+            "table"
+          ],
+          "body": [
+            "part_large_bolt",
+            "world"
+          ],
+          "part": [
+            "large_bolt",
+            null
+          ]
+        },
+        {
+          "normal_n": 0.05160796788770907,
+          "geom": [
+            "table",
+            "part_nut_hit_0"
+          ],
+          "body": [
+            "world",
+            "part_nut"
+          ],
+          "part": [
+            null,
+            "nut"
+          ]
+        }
+      ],
+      "wrong_object": [],
+      "steps": 94,
+      "calls": 16,
+      "native_act_s": 11.77116008,
+      "act_p95_ms": 2925.2885959999976,
+      "elapsed_s": 12.078405031,
+      "contrast": null,
+      "applied_sha256": "a490ac6dadd242f3e67886f825de634279e32a42db96a4a0544a0729c46d9427"
+    },
+    {
+      "seed": 7688103,
+      "room": "workshop",
+      "instruction": "Carry the hexagonal ring closest to the receptacle into it.",
+      "goals": {
+        "near": "tray"
+      },
+      "reset": {
+        "physics": "34ec8128395f95db9027d293f605cd4fed19a9edb5bdf97471f883bfae20d4e3",
+        "images": "fec85e3f48b8c9cf2b78d33a2fcb2c49cb2f175ab287030c6ac5a32f2776800c"
+      },
+      "initiated": true,
+      "target_contact": {
+        "near": null
+      },
+      "target_contact_steps": {
+        "near": 0
+      },
+      "first_contact": {},
+      "peak_lift_mm": {
+        "near": 0.0001861472391801594
+      },
+      "bilateral_lift_ticks": {
+        "near": 0
+      },
+      "transferred": [],
+      "placed": false,
+      "goal_status": [
+        {
+          "part": "near",
+          "seat": "tray",
+          "met": false,
+          "released": true,
+          "at_rest": true
+        }
+      ],
+      "score": 0.0,
+      "stops": {
+        "evaluator_force_stop_n": 153.48731780206887,
+        "step": 125
+      },
+      "peak_tcp_force_n": 153.48731780206887,
+      "contact_at_stop": [
+        {
+          "normal_n": 107.74677447638766,
+          "geom": [
+            "table",
+            "gripper/left_pad1"
+          ],
+          "body": [
+            "world",
+            "gripper/left_follower"
+          ],
+          "part": [
+            null,
+            null
+          ]
+        },
+        {
+          "normal_n": 23.910722690790802,
+          "geom": [
+            "gripper/right_pad1",
+            "gripper/left_pad1"
+          ],
+          "body": [
+            "gripper/right_follower",
+            "gripper/left_follower"
+          ],
+          "part": [
+            null,
+            null
+          ]
+        },
+        {
+          "normal_n": 23.910722690790795,
+          "geom": [
+            "gripper/right_pad1",
+            "gripper/left_pad1"
+          ],
+          "body": [
+            "gripper/right_follower",
+            "gripper/left_follower"
+          ],
+          "part": [
+            null,
+            null
+          ]
+        },
+        {
+          "normal_n": 16.52395083113969,
+          "geom": [
+            "table",
+            "gripper/right_pad1"
+          ],
+          "body": [
+            "world",
+            "gripper/right_follower"
+          ],
+          "part": [
+            null,
+            null
+          ]
+        },
+        {
+          "normal_n": 12.002853870560601,
+          "geom": [
+            "gripper/right_pad1",
+            "gripper/left_pad1"
+          ],
+          "body": [
+            "gripper/right_follower",
+            "gripper/left_follower"
+          ],
+          "part": [
+            null,
+            null
+          ]
+        },
+        {
+          "normal_n": 12.002853870560592,
+          "geom": [
+            "gripper/right_pad1",
+            "gripper/left_pad1"
+          ],
+          "body": [
+            "gripper/right_follower",
+            "gripper/left_follower"
+          ],
+          "part": [
+            null,
+            null
+          ]
+        },
+        {
+          "normal_n": 7.117553551896168,
+          "geom": [
+            "table",
+            "gripper/left_pad1"
+          ],
+          "body": [
+            "world",
+            "gripper/left_follower"
+          ],
+          "part": [
+            null,
+            null
+          ]
+        },
+        {
+          "normal_n": 0.051607967891535864,
+          "geom": [
+            "table",
+            "part_far_hit_0"
+          ],
+          "body": [
+            "world",
+            "part_far"
+          ],
+          "part": [
+            null,
+            "far"
+          ]
+        }
+      ],
+      "wrong_object": [],
+      "steps": 125,
+      "calls": 21,
+      "native_act_s": 0.113244507000001,
+      "act_p95_ms": 6.363771000000185,
+      "elapsed_s": 0.49461646299999984,
+      "contrast": {
+        "reset_equal": true,
+        "different_goal_jpegs": 3,
+        "goal_only_max_delta": 0.0006994251161813736,
+        "text_only_max_delta": 0.0003632809966802597
+      },
+      "applied_sha256": "3fbd09d60544692ecacaa7eff6111cecaf3b118f917416356e4de879152f92f2"
+    },
+    {
+      "seed": 7688104,
+      "room": "office",
+      "instruction": "Leave the thin disc with a hole inside the shallow container.",
+      "goals": {
+        "ring": "tray"
+      },
+      "reset": {
+        "physics": "3ce31fdbdccb025365397771f50944f238ff8bc7a0906d3e1956bed177766f6d",
+        "images": "802dfa2cdb52dd0818211234f5875be2fc1356f7634c4cd9fbfa3d8b0ea0817c"
+      },
+      "initiated": true,
+      "target_contact": {
+        "ring": null
+      },
+      "target_contact_steps": {
+        "ring": 0
+      },
+      "first_contact": {},
+      "peak_lift_mm": {
+        "ring": 0.00025262306877198853
+      },
+      "bilateral_lift_ticks": {
+        "ring": 0
+      },
+      "transferred": [],
+      "placed": false,
+      "goal_status": [
+        {
+          "part": "ring",
+          "seat": "tray",
+          "met": false,
+          "released": true,
+          "at_rest": true
+        }
+      ],
+      "score": 0.0,
+      "stops": {
+        "evaluator_force_stop_n": 151.68236457379982,
+        "step": 88
+      },
+      "peak_tcp_force_n": 151.68236457379982,
+      "contact_at_stop": [
+        {
+          "normal_n": 54.33746338712684,
+          "geom": [
+            "table",
+            "gripper/right_pad1"
+          ],
+          "body": [
+            "world",
+            "gripper/right_follower"
+          ],
+          "part": [
+            null,
+            null
+          ]
+        },
+        {
+          "normal_n": 38.17232904006811,
+          "geom": [
+            "table",
+            "gripper/right_pad1"
+          ],
+          "body": [
+            "world",
+            "gripper/right_follower"
+          ],
+          "part": [
+            null,
+            null
+          ]
+        },
+        {
+          "normal_n": 24.555769599642563,
+          "geom": [
+            "table",
+            "gripper/left_pad1"
+          ],
+          "body": [
+            "world",
+            "gripper/left_follower"
+          ],
+          "part": [
+            null,
+            null
+          ]
+        },
+        {
+          "normal_n": 18.400022712924414,
+          "geom": [
+            "table",
+            "gripper/left_pad1"
+          ],
+          "body": [
+            "world",
+            "gripper/left_follower"
+          ],
+          "part": [
+            null,
+            null
+          ]
+        },
+        {
+          "normal_n": 10.549772297221294,
+          "geom": [
+            "gripper/right_pad1",
+            "gripper/left_pad1"
+          ],
+          "body": [
+            "gripper/right_follower",
+            "gripper/left_follower"
+          ],
+          "part": [
+            null,
+            null
+          ]
+        },
+        {
+          "normal_n": 10.549772297221164,
+          "geom": [
+            "gripper/right_pad1",
+            "gripper/left_pad1"
+          ],
+          "body": [
+            "gripper/right_follower",
+            "gripper/left_follower"
+          ],
+          "part": [
+            null,
+            null
+          ]
+        },
+        {
+          "normal_n": 7.277908162326503,
+          "geom": [
+            "gripper/right_pad1",
+            "gripper/left_pad1"
+          ],
+          "body": [
+            "gripper/right_follower",
+            "gripper/left_follower"
+          ],
+          "part": [
+            null,
+            null
+          ]
+        },
+        {
+          "normal_n": 7.277908162326371,
+          "geom": [
+            "gripper/right_pad1",
+            "gripper/left_pad1"
+          ],
+          "body": [
+            "gripper/right_follower",
+            "gripper/left_follower"
+          ],
+          "part": [
+            null,
+            null
+          ]
+        }
+      ],
+      "wrong_object": [],
+      "steps": 88,
+      "calls": 15,
+      "native_act_s": 0.09086025400000608,
+      "act_p95_ms": 8.079006500000924,
+      "elapsed_s": 0.2810265120000004,
+      "contrast": null,
+      "applied_sha256": "3a18c91c09174884af556502e9715ee560e9d42a70cea3733f51d092ee5bd34b"
+    },
+    {
+      "seed": 7688105,
+      "room": "industrial_bay",
+      "instruction": "Lift the threaded fastener and leave it resting inside the shallow receptacle.",
+      "goals": {
+        "bolt": "tray"
+      },
+      "reset": {
+        "physics": "3b6a21d2a9b6cd424b966609a851e7447b49020ef0be535cbc47e7eff78ab26e",
+        "images": "9b64edfe86ef640adb7be2afd502885e21a802d64c1999f8f6e07ea6fcefc731"
+      },
+      "initiated": true,
+      "target_contact": {
+        "bolt": 75
+      },
+      "target_contact_steps": {
+        "bolt": 5
+      },
+      "first_contact": {
+        "bolt": 75
+      },
+      "peak_lift_mm": {
+        "bolt": 1.4970518518606333
+      },
+      "bilateral_lift_ticks": {
+        "bolt": 0
+      },
+      "transferred": [],
+      "placed": false,
+      "goal_status": [
+        {
+          "part": "bolt",
+          "seat": "tray",
+          "met": false,
+          "released": false,
+          "at_rest": true
+        }
+      ],
+      "score": 0.14992248941649414,
+      "stops": {
+        "evaluator_force_stop_n": 152.78221668693888,
+        "step": 83
+      },
+      "peak_tcp_force_n": 152.78221668693888,
+      "contact_at_stop": [
+        {
+          "normal_n": 92.58709361043519,
+          "geom": [
+            "table",
+            "gripper/right_pad1"
+          ],
+          "body": [
+            "world",
+            "gripper/right_follower"
+          ],
+          "part": [
+            null,
+            null
+          ]
+        },
+        {
+          "normal_n": 25.67639760013259,
+          "geom": [
+            "table",
+            "gripper/right_pad1"
+          ],
+          "body": [
+            "world",
+            "gripper/right_follower"
+          ],
+          "part": [
+            null,
+            null
+          ]
+        },
+        {
+          "normal_n": 17.50074093967902,
+          "geom": [
+            "table",
+            "gripper/right_pad1"
+          ],
+          "body": [
+            "world",
+            "gripper/right_follower"
+          ],
+          "part": [
+            null,
+            null
+          ]
+        },
+        {
+          "normal_n": 0.28103762029031043,
+          "geom": [
+            "gripper/left_pad1",
+            "part_bolt_hit_0"
+          ],
+          "body": [
+            "gripper/left_follower",
+            "part_bolt"
+          ],
+          "part": [
+            null,
+            "bolt"
+          ]
+        },
+        {
+          "normal_n": 0.21320734643020003,
+          "geom": [
+            "table",
+            "part_bolt_hit_0"
+          ],
+          "body": [
+            "world",
+            "part_bolt"
+          ],
+          "part": [
+            null,
+            "bolt"
+          ]
+        },
+        {
+          "normal_n": 0.043913709264155124,
+          "geom": [
+            "part_bolt_hit_1",
+            "table"
+          ],
+          "body": [
+            "part_bolt",
+            "world"
+          ],
+          "part": [
+            "bolt",
+            null
+          ]
+        }
+      ],
+      "wrong_object": [],
+      "steps": 83,
+      "calls": 14,
+      "native_act_s": 0.09475116699999475,
+      "act_p95_ms": 9.205427650000784,
+      "elapsed_s": 0.2793789069999981,
+      "contrast": null,
+      "applied_sha256": "6096e9bce55243fdd88238498c9acebffbcaee6fd7af2e6ff15c08e2eb5b6c14"
+    }
+  ],
+  "full_report_sha256": "8cc36a07acba6895cd5eb1cc497b6cba60099dbc8218372f0c4d7dcf50f9ea6a",
+  "task": "ta-01M8J7CMWPMTB1QM1HK2150VFS"
+}

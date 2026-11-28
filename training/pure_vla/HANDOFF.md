@@ -58,3 +58,16 @@ The B200 fit ran in a different Torch version and used its own random initialisa
 The cloud model ran on the exact v13 CUDA image on an NVIDIA RTX PRO 6000 Blackwell Server Edition, with external networking blocked and existing volume materials read-only. Load took 0.420 s. The first full six-JPEG act took 11.965 s. Over the next 199 calls, warm median/p95 was 10.64/10.95 ms. Two hundred identical observations, equivalent to six actions per call for the full 1,200-step horizon, took 14.089 s in total including cold call, camera decoding and output JSON serialisation. Full HTTP transport, engine dispatch and changing image content were outside this timing measurement. Peak Torch GPU allocation was 35,563,520 bytes. The dashboard live limit is cumulative 60 s per repetition under rules v8. The participant pack's 90 s is historical. [Measured RTX report](evidence/rtx-latency.json) · [RTX run](https://modal.com/apps/vikkash27/main/ap-8Z7QS3H1Ka1nfceWMmKy0P)
 
 The team requested deliberate parallel compute. The two matched local fits, longer local diagnostic, in-place CPU data verification and separate cloud training/evaluation ran as their inputs became ready. H200 remained available as a fallback. The B200 allocation completed without a duplicate training reservation.
+
+## Physical replay on the judged GPU
+
+The independent B200 fit completed four terminal trials on the judged RTX PRO 6000 Blackwell Server Edition with v13 CUDA inference and MuJoCo EGL rendering. The simulator pack was `60b22acaa2deda6b93b18d8af04e178f62a7c561`. Its frozen four-case evaluator SHA-256 was `a3f400396882ae4cc04850b0a0173b432f6908edea89dec3e26b5df72ba6680a`. The sandbox had no external network. The four starts used the same configured rooms, seeds and task descriptions as the Mac trials. All four initial physics and JPEG hashes differed across platforms. Comparisons within each runtime use the recorded reset hashes. [GPU terminal report](evidence/rtx-terminal.json) · [Provider receipt](evidence/rtx-terminal-launch.json) · [Modal run](https://modal.com/apps/vikkash27/main/ap-JWmY6n9mIrcTXtIgadX9HW)
+
+| Development seed | Initiated | Correct contact | Secure pickup / transfer / placement | Stop step | Peak TCP force | Cumulative native policy time |
+|---|---|---|---|---:|---:|---:|
+| 7688102 fixture | Yes | None | 0 / 0 / 0 | 94 | 163.89 N | 11.771 s with cold first call |
+| 7688103 nearer nut | Yes | None | 0 / 0 / 0 | 125 | 153.49 N | 0.113 s |
+| 7688104 washer | Yes | None | 0 / 0 / 0 | 88 | 151.68 N | 0.091 s |
+| 7688105 bolt | Yes | Step 75 | 0 / 0 / 0 | 83 | 152.78 N | 0.095 s |
+
+At each stop the largest measured contact normal was between a gripper pad and the table. The cloud worker acquired a single GPU and loaded the saved checkpoint in 0.219 s. Queue plus execution took 355.42 s. **No-go** for release. None of the four physical trials reached a safe lift. The pure-model lane has no official score.
