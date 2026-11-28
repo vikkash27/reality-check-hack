@@ -1,0 +1,10 @@
+{
+  "pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+  "scene_source": "7088410",
+  "parents": [998102, 998103, 998104, 998105],
+  "requests": [24,36],
+  "input": "Right RGB from reset and goal, with pixel grid and instruction, fixed across all decisions. No depth, contacts, labels or scene configuration.",
+  "output": "One pixel on the requested source in the current image, plus flat, edge or uncertain. Abstention is allowed.",
+  "accept": "Pixel touches visible target or lies within 5 pixels. Score target selection and posture independently. Report whether both requests in each parent were selected correctly.",
+  "scope": "Zero-shot development teacher diagnostic only. Exclude these layouts from teacher or student training. No manipulation outcome is inferred."
+}
