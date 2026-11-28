@@ -22,7 +22,7 @@ CONCURRENCY = 6
 
 def main(pack, weights, custody, output):
     freeze = json.loads((HERE / "pins.json").read_text())
-    configured = json.loads((HERE.parents[2] / "configs/participant_pack.json").read_text())
+    configured = json.loads((HERE.parents[1] / "configs/participant_pack.json").read_text())
     assert (pack / "PUBLISHED_FROM").read_text().strip() == freeze["pack"] == configured["published_from"]
     assert tree(pack / "engine") == freeze["engine"] and tree(weights) == freeze["weights"]
     output.mkdir(parents=True, exist_ok=False)
