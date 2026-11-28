@@ -1,4 +1,5 @@
 """Extract the spatial patch projection of the pinned KinoVAE on a CPU volume mount."""
+
 import argparse
 import base64
 import hashlib
@@ -22,7 +23,9 @@ def extract():
             if "encoder.patch_embed." in key:
                 start, end = spec["data_offsets"]
                 f.seek(8 + size + start)
-                tensors[key] = dict(spec, data=base64.b64encode(f.read(end-start)).decode())
+                tensors[key] = dict(
+                    spec, data=base64.b64encode(f.read(end - start)).decode()
+                )
         if not tensors:
             raise ValueError(list(header)[:20])
     return dict(base=BASE, vae_sha256=SHA, tensors=tensors)
@@ -30,11 +33,16 @@ def extract():
 
 if __name__ == "__main__":
     import modal
+
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("output", type=Path)
     args = cli.parse_args()
     app = modal.App("scale-public-pretrained-stem")
-    volume = modal.Volume.from_name("reality-check-flux3-pilot", environment_name="main")
-    fn = app.function(volumes={"/flux": volume}, cpu=1, memory=512, timeout=180)(extract)
+    volume = modal.Volume.from_name(
+        "reality-check-flux3-pilot", environment_name="main"
+    )
+    fn = app.function(volumes={"/flux": volume}, cpu=1, memory=512, timeout=180)(
+        extract
+    )
     with app.run(environment_name="main"):
         args.output.write_text(json.dumps(fn.remote(), sort_keys=True))

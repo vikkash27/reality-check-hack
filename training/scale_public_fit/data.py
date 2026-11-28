@@ -1,4 +1,5 @@
 """Cache compact policy inputs only from verified, immutable shard manifests."""
+
 import argparse
 import hashlib
 import json
@@ -20,10 +21,16 @@ PER_PARENT = 36
 
 
 def tiny(arrays):
-    return np.stack([
-        np.asarray(Image.fromarray(arrays[k][0].transpose(1, 2, 0)).resize(
-            (40, 24), Image.Resampling.BILINEAR)) for k in STREAMS
-    ])
+    return np.stack(
+        [
+            np.asarray(
+                Image.fromarray(arrays[k][0].transpose(1, 2, 0)).resize(
+                    (40, 24), Image.Resampling.BILINEAR
+                )
+            )
+            for k in STREAMS
+        ]
+    )
 
 
 def pack(windows):
@@ -33,25 +40,41 @@ def pack(windows):
         state.append(a["state"])
         action.append(a["action"][:6])
         frame.append(row["frame"])
-    return dict(images=np.stack(images), state=np.stack(state), action=np.stack(action),
-                frame=np.array(frame, dtype=np.int32))
+    return dict(
+        images=np.stack(images),
+        state=np.stack(state),
+        action=np.stack(action),
+        frame=np.array(frame, dtype=np.int32),
+    )
 
 
 def stock(source, out):
     doc = json.loads((source / "manifest.json").read_bytes())
-    assert hashlib.sha256((source / "manifest.json").read_bytes()).hexdigest() == json.loads(
-        (source / "READY.json").read_bytes())["manifest_sha256"]
+    assert (
+        hashlib.sha256((source / "manifest.json").read_bytes()).hexdigest()
+        == json.loads((source / "READY.json").read_bytes())["manifest_sha256"]
+    )
     groups = defaultdict(list)
     for row in doc["windows"]:
         ep = doc["source"]["episodes"][row["parent"] + "/" + row["variant"]]
-        if row["variant"] == "clean" and ep["success"] and ep["replayed"] and not ep["protective_stop"]:
+        if (
+            row["variant"] == "clean"
+            and ep["success"]
+            and ep["replayed"]
+            and not ep["protective_stop"]
+        ):
             groups[row["parent"]].append(row)
     # The stock reader validates an independent validation split in the same read.
     # Only train arrays are written to the smoke cache.
     with tempfile.TemporaryDirectory() as temp:
         root = Path(temp)
-        subset = [rows[i] for rows in groups.values() for i in
-                  np.linspace(0, len(rows)-1, min(5, len(rows))).round().astype(int)]
+        subset = [
+            rows[i]
+            for rows in groups.values()
+            for i in np.linspace(0, len(rows) - 1, min(5, len(rows)))
+            .round()
+            .astype(int)
+        ]
         for row in subset:
             os.link(source / row["file"], root / row["file"])
         (root / "manifest.json").write_text(json.dumps(dict(doc, windows=subset)))
@@ -63,7 +86,11 @@ def stock(source, out):
         out.mkdir(parents=True, exist_ok=True)
         for seed, group in by_seed.items():
             row = group[0][0]
-            family = "fixture" if row["task"] != "bolt_to_tray" else ("washer" if seed%2 else "bolt")
+            family = (
+                "fixture"
+                if row["task"] != "bolt_to_tray"
+                else ("washer" if seed % 2 else "bolt")
+            )
             np.savez_compressed(out / f"{seed}.npz", **pack(group), family=family)
         print("Stock smoke training parents", len(by_seed), flush=True)
 
@@ -71,6 +98,7 @@ def stock(source, out):
 def cache(index, out, loader):
     sys.path.insert(0, str(loader))
     from scale_public import load
+
     doc = load.index(str(index))
     out.mkdir(parents=True, exist_ok=True)
     for shard in doc["shards"]:
@@ -78,25 +106,40 @@ def cache(index, out, loader):
         if receipt.is_file():
             continue
         eps = [e for e in shard["episodes"] if e["split"] == "train"]
-        if any(e["family"] not in FAMILIES or e["parent"].split(":")[-1] != str(e["seed"])
-               or 7942500 <= e["seed"] < 7942532 for e in eps):
+        if any(
+            e["family"] not in FAMILIES
+            or e["parent"].split(":")[-1] != str(e["seed"])
+            or 7942500 <= e["seed"] < 7942532
+            for e in eps
+        ):
             raise ValueError("unexpected training identity")
         with tempfile.TemporaryDirectory() as temp:
             one = dict(doc, shards=[shard])
             single = Path(temp) / "index.json"
             single.write_text(json.dumps(one))
             import itertools
+
             seen = []
-            for seed, group in itertools.groupby(load.windows(str(single), split="train", per_episode=PER_PARENT),
-                                                  lambda item: item[0]["seed"]):
+            for seed, group in itertools.groupby(
+                load.windows(str(single), split="train", per_episode=PER_PARENT),
+                lambda item: item[0]["seed"],
+            ):
                 ep = next(e for e in eps if e["seed"] == seed)
+
                 def checked():
                     for row, arrays in group:
-                        if row["split"] != "train" or row["variant"] != "clean" or row["parent"] != ep["parent"]:
+                        if (
+                            row["split"] != "train"
+                            or row["variant"] != "clean"
+                            or row["parent"] != ep["parent"]
+                        ):
                             raise ValueError("unexpected train row")
                         yield row, arrays
+
                 with (out / "partial.npz").open("wb") as f:
-                    np.savez_compressed(f, **pack(checked()), family=ep["family"], shard=shard["sha256"])
+                    np.savez_compressed(
+                        f, **pack(checked()), family=ep["family"], shard=shard["sha256"]
+                    )
                 os.replace(out / "partial.npz", out / f"{seed}.npz")
                 seen.append(seed)
             if sorted(seen) != sorted(e["seed"] for e in eps):
