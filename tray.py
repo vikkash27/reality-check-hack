@@ -9,6 +9,7 @@ import numpy as np
 
 from kinematics import TABLE_Z, arm, on_plane, right_camera, rz
 from vision import blobs, fixture
+from registration import registered_target
 
 
 def goal_wrist_camera(goal_arm_q=None):
@@ -69,7 +70,7 @@ def detect_tray(current, goal, camera=None, *, goal_wrist=None, goal_arm_q=None)
     The side fallback uses approximate nominal calibration and object height.
     """
     if goal_wrist is not None:
-        result = _from_goal_wrist(goal_wrist, goal_arm_q)
+        result = registered_target(goal_wrist, goal_arm_q, _from_goal_wrist, goal_wrist_camera)
         if result is not None:
             return result
     if current is None or goal is None:
