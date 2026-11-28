@@ -82,7 +82,12 @@ async function load() {
   makeViews("goal", "goal");
   $("timeline").max = steps.length - 1;
   $("play").disabled = steps.length < 2;
-  show(0);
+  const requestedStep = Number(query.get("step"));
+  const firstMatch = steps.findIndex((step) => step >= requestedStep);
+  const start = Number.isFinite(requestedStep) && requestedStep > 0
+    ? (firstMatch < 0 ? steps.length - 1 : firstMatch)
+    : 0;
+  show(start);
   $("status").hidden = true;
   $("evidence").hidden = false;
 }
