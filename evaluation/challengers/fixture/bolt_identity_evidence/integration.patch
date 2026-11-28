@@ -1,0 +1,14 @@
+--- a/evaluation/challengers/fixture/policy.py
++++ b/evaluation/challengers/fixture/policy.py
+@@ -57,3 +57,3 @@
+         else:
+-            from .bolt import BoltSkill
++            from .bolt_identity import IdentityBoltSkill as BoltSkill
+             self.active = BoltSkill()
+--- a/evaluation/challengers/fixture/export.py
++++ b/evaluation/challengers/fixture/export.py
+@@ -19,3 +19,3 @@
+         package.mkdir(parents=True)
+-        for module in ("__init__", "policy", "nut", "bolt", "perception"):
++        for module in ("__init__", "policy", "nut", "bolt", "bolt_identity", "perception"):
+             path = Path(__file__).with_name(module + ".py")
