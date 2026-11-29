@@ -1,0 +1,82 @@
+{
+  "schema": "physical-support-pose-release-v1",
+  "status": "VALIDATED",
+  "run_id": "support-pose-v1-20261129a",
+  "call_id": "fc-01M8JFZQEQ63AR99B5PEHER1J3",
+  "volume": "rc-pose-support-v1",
+  "mount": "/pose-data",
+  "dataset": "/pose-data/datasets/support-pose-v1-20261129a/data.yaml",
+  "batch_result": "/pose-data/frames/support-pose-v1-20261129a/batch-result.json",
+  "batch_result_sha256": "5835439b97abc4eb43c72126c782d92b7a710f08ea67f59f2278842d8ec79d20",
+  "images": {
+    "train": 54,
+    "val": 66
+  },
+  "parents": {
+    "train": 9,
+    "val": 11
+  },
+  "kpt_shape": [
+    18,
+    3
+  ],
+  "classes": [
+    "fixture",
+    "bolt_post",
+    "nut_support",
+    "washer_support"
+  ],
+  "visible_anchors": {
+    "train/bolt_tip": 17,
+    "train/bolt_under_head": 11,
+    "train/nut_top_center": 75,
+    "train/washer_top_center": 54,
+    "val/bolt_tip": 22,
+    "val/bolt_under_head": 20,
+    "val/nut_top_center": 66,
+    "val/washer_top_center": 44
+  },
+  "split_manifest_sha256": "562425888889dda8fe05c43efe29d0d993a473ac02b19f54cb1a9299649c801f",
+  "generation_seconds": 146.5363175868988,
+  "source_geometry_tolerance_m": 1e-07,
+  "source_rgb_check": "Fresh independent Volume readback verified all4manifest+lineage hashes,120/120RGB byte-identical to certified source.",
+  "limitations": [
+    "Small120-image relabel batch; no model training/evaluation metric.",
+    "M24 washer-on-bolt task has validation parents only because its task combination is held out.",
+    "Nut/washer centres label the surrounding physical annulus; visibility requires host surface probes.",
+    "18-point4-class model and decoder required; size/identity uses matching host segmentation and sidecar."
+  ],
+  "support_keypoint_names": [
+    "block_top_0",
+    "block_top_1",
+    "block_top_2",
+    "block_top_3",
+    "bore_m16",
+    "bore_m24",
+    "bore_m30",
+    "hex_m24",
+    "hex_m30",
+    "hex_m36",
+    "tray_inner_0",
+    "tray_inner_1",
+    "tray_inner_2",
+    "tray_inner_3",
+    "bolt_tip",
+    "bolt_under_head",
+    "nut_top_center",
+    "washer_top_center"
+  ],
+  "label_source_sha256": "2ff3269d98a60448cf4ce318f16396b28b5f56ce2fa025fcedf6bf043372b321",
+  "support_module_sha256": "ad6edaf409c4a2740a9d787e8b0fa2521c13625f40efabcb8ed498cf0513eddf",
+  "dataset_files_sha256": {
+    "train.txt": "b6c04399cf4cfe182a6322b85bbdeedff93b5190bcab77580084b296233d09e7",
+    "data.yaml": "4ddf69dd9dff6b04e3a2415e0bf4e5f5bfd06d7d362e7da6024235e5d08cc90a",
+    "val.txt": "563a7ac406eeb1469548bd679964dec4a3d0e33f6be3f714b4c6ecbb63b7677a"
+  },
+  "verification": {
+    "focused_tests": "11PASS",
+    "cloud_physical_validation": "all4PASS",
+    "visual_review": "B30visible-cases.png reviewed by data worker and integration coordinator",
+    "local_make_check": "Scaffold ALLPASS; systemPython test suite has5OpenCV dynamic-library import errors; alternate existing Python3.12 lacks NumPy. This environment result does not affect cloud batch checks."
+  }
+}
