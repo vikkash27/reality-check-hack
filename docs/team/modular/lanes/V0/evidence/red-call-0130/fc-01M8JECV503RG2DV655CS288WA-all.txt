@@ -1,0 +1,68 @@
+2026-11-29 01:26:23+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR [modal-client] 2026-11-29T01:26:23+0000 Received a cancellation signal while processing input ('in-01M8JECV59DKP1P66H78M16500:1795915410619-0',)
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR [modal-client] 2026-11-29T01:26:25+0000 Successfully canceled input ('in-01M8JECV59DKP1P66H78M16500:1795915410619-0',)
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR unhandled exception during asyncio.run() shutdown
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR task: <Task finished name='Task-39' coro=<_FunctionCall.get() done, defined at /pkg/synchronicity/synchronizer.py:339> exception=ClientClosed(47955026456464)>
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR Traceback (most recent call last):
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR   File "/pkg/synchronicity/synchronizer.py", line 447, in wrapper_coro
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR     return await inner_task
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR            ^^^^^^^^^^^^^^^^
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR   File "/pkg/synchronicity/synchronizer.py", line 341, in coro_wrapped
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR     value = await coro
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR             ^^^^^^^^^^
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR   File "/pkg/synchronicity/exceptions.py", line 33, in coro_wrapped
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR     return await coro
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR            ^^^^^^^^^^
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR   File "/pkg/modal/_object.py", line 46, in wrapped
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR     return await method(self, *args, **kwargs)
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR   File "/pkg/modal/_functions.py", line 2199, in get
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR     return await self._invocation().poll_function(timeout=timeout, index=index)
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR   File "/pkg/modal/_functions.py", line 325, in poll_function
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR     response: api_pb2.FunctionGetOutputsResponse = await self.pop_function_call_outputs(
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR   File "/pkg/modal/_functions.py", line 251, in pop_function_call_outputs
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR     response: api_pb2.FunctionGetOutputsResponse = await self.stub.FunctionGetOutputs(
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR   File "/pkg/modal/_grpc_client.py", line 159, in direct
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR     return await self.client._call_unary(self.wrapped_method, req, timeout=timeout, metadata=metadata)
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR   File "/pkg/modal/client.py", line 505, in _call_unary
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR     return await self._call_safely(coro, grpclib_method.name)
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR   File "/pkg/modal/client.py", line 465, in _call_safely
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR     raise ClientClosed(id(self)) from None
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR modal.exception.ClientClosed: 47955026456464
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR unhandled exception during asyncio.run() shutdown
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR task: <Task finished name='Task-38' coro=<Synchronizer._run_function_sync.<locals>.wrapper_coro() done, defined at /pkg/synchronicity/synchronizer.py:443> exception=ClientClosed(47955026456464)>
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR Traceback (most recent call last):
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR   File "/pkg/synchronicity/synchronizer.py", line 447, in wrapper_coro
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR     return await inner_task
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR            ^^^^^^^^^^^^^^^^
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR   File "/pkg/synchronicity/synchronizer.py", line 341, in coro_wrapped
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR     value = await coro
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR             ^^^^^^^^^^
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR   File "/pkg/synchronicity/exceptions.py", line 33, in coro_wrapped
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR     return await coro
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR            ^^^^^^^^^^
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR   File "/pkg/modal/_object.py", line 46, in wrapped
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR     return await method(self, *args, **kwargs)
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR   File "/pkg/modal/_functions.py", line 2199, in get
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR     return await self._invocation().poll_function(timeout=timeout, index=index)
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR   File "/pkg/modal/_functions.py", line 325, in poll_function
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR     response: api_pb2.FunctionGetOutputsResponse = await self.pop_function_call_outputs(
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR   File "/pkg/modal/_functions.py", line 251, in pop_function_call_outputs
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR     response: api_pb2.FunctionGetOutputsResponse = await self.stub.FunctionGetOutputs(
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR   File "/pkg/modal/_grpc_client.py", line 159, in direct
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR     return await self.client._call_unary(self.wrapped_method, req, timeout=timeout, metadata=metadata)
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR   File "/pkg/modal/client.py", line 505, in _call_unary
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR     return await self._call_safely(coro, grpclib_method.name)
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR   File "/pkg/modal/client.py", line 465, in _call_safely
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR     raise ClientClosed(id(self)) from None
+2026-11-29 01:26:25+00:00 fu-iGaMuA6UcWBegB5fKPt8YO ta-01M8JECVD4R7YGRKVKS5AD1DVR modal.exception.ClientClosed: 47955026456464

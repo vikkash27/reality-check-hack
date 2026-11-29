@@ -1,0 +1,31 @@
+2026-11-29 01:31:31+00:00 fu-V3bCSKoIiaNcnN3HvHVDVB ta-01M8JENK41289ZHXEK8JJMSSQR 
+2026-11-29 01:31:31+00:00 fu-V3bCSKoIiaNcnN3HvHVDVB ta-01M8JENK41289ZHXEK8JJMSSQR [1A2026-11-29 01:31:31+00:00 fu-V3bCSKoIiaNcnN3HvHVDVB ta-01M8JENK41289ZHXEK8JJMSSQR [K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95)     Pose(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 2/2 2.2s/it 4.5s
+2026-11-29 01:31:31+00:00 fu-V3bCSKoIiaNcnN3HvHVDVB ta-01M8JENK41289ZHXEK8JJMSSQR                    all         78         78    0.00995      0.141    0.00158   0.000268          0          0          0          0
+2026-11-29 01:31:31+00:00 fu-V3bCSKoIiaNcnN3HvHVDVB ta-01M8JENK41289ZHXEK8JJMSSQR Speed: 0.0ms preprocess, 55.9ms inference, 0.0ms loss, 0.3ms postprocess per image
+2026-11-29 01:31:32+00:00 fu-V3bCSKoIiaNcnN3HvHVDVB ta-01M8JENK41289ZHXEK8JJMSSQR Traceback (most recent call last):
+2026-11-29 01:31:32+00:00 fu-V3bCSKoIiaNcnN3HvHVDVB ta-01M8JENK41289ZHXEK8JJMSSQR   File "<frozen runpy>", line 198, in _run_module_as_main
+2026-11-29 01:31:32+00:00 fu-V3bCSKoIiaNcnN3HvHVDVB ta-01M8JENK41289ZHXEK8JJMSSQR   File "<frozen runpy>", line 88, in _run_code
+2026-11-29 01:31:32+00:00 fu-V3bCSKoIiaNcnN3HvHVDVB ta-01M8JENK41289ZHXEK8JJMSSQR   File "/app/training/modular_perception/train.py", line 241, in <module>
+2026-11-29 01:31:32+00:00 fu-V3bCSKoIiaNcnN3HvHVDVB ta-01M8JENK41289ZHXEK8JJMSSQR     main()
+2026-11-29 01:31:32+00:00 fu-V3bCSKoIiaNcnN3HvHVDVB ta-01M8JENK41289ZHXEK8JJMSSQR   File "/app/training/modular_perception/train.py", line 237, in main
+2026-11-29 01:31:32+00:00 fu-V3bCSKoIiaNcnN3HvHVDVB ta-01M8JENK41289ZHXEK8JJMSSQR     train(**vars(args))
+2026-11-29 01:31:32+00:00 fu-V3bCSKoIiaNcnN3HvHVDVB ta-01M8JENK41289ZHXEK8JJMSSQR   File "/app/training/modular_perception/train.py", line 210, in train
+2026-11-29 01:31:32+00:00 fu-V3bCSKoIiaNcnN3HvHVDVB ta-01M8JENK41289ZHXEK8JJMSSQR     raise RuntimeError(f"No actual forward/backward/update evidence for ranks {missing}")
+2026-11-29 01:31:32+00:00 fu-V3bCSKoIiaNcnN3HvHVDVB ta-01M8JENK41289ZHXEK8JJMSSQR RuntimeError: No actual forward/backward/update evidence for ranks [0]
+2026-11-29 01:31:56+00:00 fu-V3bCSKoIiaNcnN3HvHVDVB ta-01M8JENK41289ZHXEK8JJMSSQR Traceback (most recent call last):
+2026-11-29 01:31:56+00:00 fu-V3bCSKoIiaNcnN3HvHVDVB ta-01M8JENK41289ZHXEK8JJMSSQR   File "/pkg/modal/_runtime/container_io_manager.py", line 987, in handle_input_exception
+2026-11-29 01:31:56+00:00 fu-V3bCSKoIiaNcnN3HvHVDVB ta-01M8JENK41289ZHXEK8JJMSSQR     yield
+2026-11-29 01:31:56+00:00 fu-V3bCSKoIiaNcnN3HvHVDVB ta-01M8JENK41289ZHXEK8JJMSSQR   File "/pkg/modal/_container_entrypoint.py", line 189, in run_input_sync
+2026-11-29 01:31:56+00:00 fu-V3bCSKoIiaNcnN3HvHVDVB ta-01M8JENK41289ZHXEK8JJMSSQR     values = io_context.call_function_sync()
+2026-11-29 01:31:56+00:00 fu-V3bCSKoIiaNcnN3HvHVDVB ta-01M8JENK41289ZHXEK8JJMSSQR              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 01:31:56+00:00 fu-V3bCSKoIiaNcnN3HvHVDVB ta-01M8JENK41289ZHXEK8JJMSSQR   File "/pkg/modal/_runtime/container_io_manager.py", line 266, in call_function_sync
+2026-11-29 01:31:56+00:00 fu-V3bCSKoIiaNcnN3HvHVDVB ta-01M8JENK41289ZHXEK8JJMSSQR     expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+2026-11-29 01:31:56+00:00 fu-V3bCSKoIiaNcnN3HvHVDVB ta-01M8JENK41289ZHXEK8JJMSSQR                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 01:31:56+00:00 fu-V3bCSKoIiaNcnN3HvHVDVB ta-01M8JENK41289ZHXEK8JJMSSQR   File "/root/rc_v0_training.py", line 266, in pose_smoke
+2026-11-29 01:31:56+00:00 fu-V3bCSKoIiaNcnN3HvHVDVB ta-01M8JENK41289ZHXEK8JJMSSQR     return run_training('pose', dataset, job_id, True, '', '', deadline_utc)
+2026-11-29 01:31:56+00:00 fu-V3bCSKoIiaNcnN3HvHVDVB ta-01M8JENK41289ZHXEK8JJMSSQR            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 01:31:56+00:00 fu-V3bCSKoIiaNcnN3HvHVDVB ta-01M8JENK41289ZHXEK8JJMSSQR   File "/root/rc_v0_training.py", line 214, in run_training
+2026-11-29 01:31:56+00:00 fu-V3bCSKoIiaNcnN3HvHVDVB ta-01M8JENK41289ZHXEK8JJMSSQR     bounded_command(command, configuration['timeout'] - 120)
+2026-11-29 01:31:56+00:00 fu-V3bCSKoIiaNcnN3HvHVDVB ta-01M8JENK41289ZHXEK8JJMSSQR   File "/root/rc_v0_training.py", line 158, in bounded_command
+2026-11-29 01:31:56+00:00 fu-V3bCSKoIiaNcnN3HvHVDVB ta-01M8JENK41289ZHXEK8JJMSSQR     raise subprocess.CalledProcessError(returncode, command)
+2026-11-29 01:31:56+00:00 fu-V3bCSKoIiaNcnN3HvHVDVB ta-01M8JENK41289ZHXEK8JJMSSQR subprocess.CalledProcessError: Command '['/usr/local/bin/python', '-m', 'training.modular_perception.train', '--dataset', '/data/datasets/labels-corrected-wave-20261129a-v0-smoke300a', '--output', '/data/training/v0-20261129a-pose-smoke', '--kind', 'pose', '--weights', '/opt/weights/yolo11s-pose.pt', '--epochs', '1', '--batch', '32', '--imgsz', '640', '--device', '0', '--workers', '16', '--volume-name', 'rc-data', '--slow-epoch-seconds', '1000000000']' returned non-zero exit status 1.

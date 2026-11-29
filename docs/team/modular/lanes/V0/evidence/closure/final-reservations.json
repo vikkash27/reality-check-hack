@@ -1,0 +1,134 @@
+{
+  "schema": "modular-training-budget-v1",
+  "allocation_usd": 65.0,
+  "build_storage_reserve_usd": 5.0,
+  "jobs": [
+    {
+      "job_id": "v0-20261129a",
+      "profile": "watch",
+      "reservation_usd": 0.2592,
+      "created_at": "2026-11-29T01:23:30.421053+00:00",
+      "deadline_utc": "2026-11-29T05:00:00+00:00"
+    },
+    {
+      "job_id": "v0-20261129a-freeze",
+      "profile": "freeze",
+      "reservation_usd": 0.2176,
+      "created_at": "2026-11-29T01:23:30.421759+00:00",
+      "deadline_utc": "2026-11-29T05:00:00+00:00"
+    },
+    {
+      "job_id": "v0-20261129a-smoke-freeze",
+      "profile": "freeze",
+      "reservation_usd": 0.2176,
+      "created_at": "2026-11-29T01:23:30.422249+00:00",
+      "deadline_utc": "2026-11-29T05:00:00+00:00"
+    },
+    {
+      "job_id": "v0-20261129a-segment-smoke",
+      "profile": "segment-smoke",
+      "reservation_usd": 2.9336,
+      "created_at": "2026-11-29T01:23:30.422688+00:00",
+      "deadline_utc": "2026-11-29T05:00:00+00:00"
+    },
+    {
+      "job_id": "v0-20261129a-pose-smoke",
+      "profile": "pose-smoke",
+      "reservation_usd": 2.9336,
+      "created_at": "2026-11-29T01:23:30.423053+00:00",
+      "deadline_utc": "2026-11-29T05:00:00+00:00"
+    },
+    {
+      "job_id": "v0-20261129a-segment",
+      "profile": "segment",
+      "reservation_usd": 11.6257,
+      "created_at": "2026-11-29T01:23:30.423430+00:00",
+      "deadline_utc": "2026-11-29T05:00:00+00:00"
+    },
+    {
+      "job_id": "v0-20261129a-pose",
+      "profile": "pose",
+      "reservation_usd": 11.6257,
+      "created_at": "2026-11-29T01:23:30.423748+00:00",
+      "deadline_utc": "2026-11-29T05:00:00+00:00"
+    },
+    {
+      "job_id": "v0-20261129a-segment-early",
+      "profile": "export",
+      "reservation_usd": 0.1421,
+      "created_at": "2026-11-29T01:23:30.424066+00:00",
+      "deadline_utc": "2026-11-29T05:00:00+00:00"
+    },
+    {
+      "job_id": "v0-20261129a-pose-early",
+      "profile": "export",
+      "reservation_usd": 0.1421,
+      "created_at": "2026-11-29T01:23:30.424348+00:00",
+      "deadline_utc": "2026-11-29T05:00:00+00:00"
+    },
+    {
+      "job_id": "v0-20261129a-segment-final",
+      "profile": "export",
+      "reservation_usd": 0.1421,
+      "created_at": "2026-11-29T01:23:30.424628+00:00",
+      "deadline_utc": "2026-11-29T05:00:00+00:00"
+    },
+    {
+      "job_id": "v0-20261129a-pose-final",
+      "profile": "export",
+      "reservation_usd": 0.1421,
+      "created_at": "2026-11-29T01:23:30.425045+00:00",
+      "deadline_utc": "2026-11-29T05:00:00+00:00"
+    },
+    {
+      "job_id": "v0-20261129b",
+      "profile": "watch",
+      "reservation_usd": 0.2592,
+      "created_at": "2026-11-29T01:26:29.350522+00:00",
+      "deadline_utc": "2026-11-29T05:00:00+00:00"
+    },
+    {
+      "job_id": "v0-parent-independent-evaluation",
+      "profile": "parent-independent-evaluation",
+      "reservation_usd": 3.0,
+      "created_at": "2026-11-29T01:26:39.277342+00:00",
+      "bounds": "max2 calls; each1L4,8CPU,16GiB,1200s plus300sstartup"
+    },
+    {
+      "job_id": "v0-full-two-retry-coldstart-overhead",
+      "profile": "two-additional-coldstarts-per-head",
+      "reservation_usd": 7.389,
+      "created_at": "2026-11-29T01:33:54.649852+00:00",
+      "bounds": "twoH100heads; cumulative5280slogicaltraining/head; twoadditional(900startup+120drain)s/head;25percentreserve"
+    },
+    {
+      "job_id": "v0-pose-recovery-20261129c",
+      "profile": "watch",
+      "reservation_usd": 0.2592,
+      "created_at": "2026-11-29T01:35:31.737657+00:00",
+      "deadline_utc": "2026-11-29T05:00:00+00:00"
+    },
+    {
+      "job_id": "v0-pose-recovery-20261129c-smoke",
+      "profile": "pose-smoke",
+      "reservation_usd": 2.9336,
+      "created_at": "2026-11-29T01:35:31.738461+00:00",
+      "deadline_utc": "2026-11-29T05:00:00+00:00"
+    },
+    {
+      "job_id": "v0-segment-recovery-20261129c",
+      "profile": "watch",
+      "reservation_usd": 0.2592,
+      "created_at": "2026-11-29T01:37:16.382664+00:00",
+      "deadline_utc": "2026-11-29T05:00:00+00:00"
+    },
+    {
+      "job_id": "v0-segment-recovery-20261129c-smoke",
+      "profile": "segment-smoke",
+      "reservation_usd": 2.9336,
+      "created_at": "2026-11-29T01:37:16.384328+00:00",
+      "deadline_utc": "2026-11-29T05:00:00+00:00"
+    }
+  ],
+  "reserved_total_usd": 52.4152
+}

@@ -1,0 +1,65 @@
+{
+  "status": "PASS",
+  "kind": "pose",
+  "smoke": true,
+  "job_id": "v0-pose-recovery-20261129c-smoke",
+  "approval_sha256": "cac77545e8f3e954c68613a8cecf5ec26afe076c3b3bf85adc442d7e8b41f6e0",
+  "training_source_sha256": "e9c03f83a5a824e5ed1e6cf1e164ab498fb377f242582b15267dcba0b7ab18e0",
+  "pilot_smoke_only": false,
+  "output": "/data/training/v0-pose-recovery-20261129c-smoke",
+  "snapshot_sha256": "39b84b9f6fcecb3efc3702090913fb973ec6f97901939433424aeb7145f06033",
+  "elapsed_seconds": 311.56614035,
+  "rank_proofs": [
+    {
+      "backward_observed": true,
+      "device": "cuda:0",
+      "elapsed_seconds": 17.112368002,
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "gradient_abs_max": 11704.0,
+      "local_rank": 0,
+      "loss": 757.5401611328125,
+      "optimizer_updates": 1,
+      "parameter_delta_abs_max": 0.00200045108795166,
+      "rank": 0,
+      "scaled_gradient_overflows": 0,
+      "world_size": 1
+    }
+  ],
+  "metrics": {
+    "checkpoint_sha256": "785a12228f3a4ac40d6a1c2d2f39f5b21a82b2a2ff9b63680a0829c893db9959",
+    "dataset_sha256": "39b84b9f6fcecb3efc3702090913fb973ec6f97901939433424aeb7145f06033",
+    "elapsed_seconds": 30.458492461000002,
+    "epoch": 1,
+    "epoch_seconds": 22.109770463,
+    "eta_seconds": 0.0,
+    "global_batch": 32,
+    "imgsz": 640,
+    "last": "/__modal/volumes/vo-qFLAt16eq1A3MaReNmm66K/training/v0-pose-recovery-20261129c-smoke/weights/last.pt",
+    "metrics": {
+      "metrics/mAP50(B)": 0.0,
+      "metrics/mAP50(P)": 0.0,
+      "metrics/mAP50-95(B)": 0.0,
+      "metrics/mAP50-95(P)": 0.0,
+      "metrics/precision(B)": 0.0,
+      "metrics/precision(P)": 0.0,
+      "metrics/recall(B)": 0.0,
+      "metrics/recall(P)": 0.0,
+      "val/box_loss": null,
+      "val/cls_loss": null,
+      "val/dfl_loss": null,
+      "val/kobj_loss": null,
+      "val/pose_loss": null
+    },
+    "nonfinite_metrics": {
+      "val/box_loss": "nan",
+      "val/cls_loss": "nan",
+      "val/dfl_loss": "nan",
+      "val/kobj_loss": "nan",
+      "val/pose_loss": "nan"
+    },
+    "peak_gpu_allocated_gib": 7.359724044799805,
+    "per_rank_batch": 32,
+    "workers_per_rank": 16,
+    "world_size": 1
+  }
+}
