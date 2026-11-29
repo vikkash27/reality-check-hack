@@ -34,3 +34,16 @@ The shared starting code is f9b931eecc4407231d894b8780c8025e2bca1522. The import
 The user clarified that old context means the old ACT/FLUX experiment tracks. Those tracks are superseded. The new data-first plan remains active, including a fresh ACT fallback only as specified above.
 
 Execution reached the chat goal token limit before scaling or training. Read HANDOFF_20261129.md for exact artifacts, completed pilots, known defects and the next runnable check. No new GPU jobs are running.
+
+## Coordination on 29 November
+
+The handoff source is checkpointed at `a5d812c` on `runtime/modular-integration` for four isolated worktrees. This checkpoint includes the corrected local split. The previous cloud pilot `ap-rJmcd88vJ1YUYLBo9x9AYy` and prefix `label-pilot-20261129b` remain excluded from every training input.
+
+| Lane | Owner and expected evidence | Acceptance |
+| --- | --- | --- |
+| A | Label rendering and certification in `mod-label-wave` | New 25-scene pilot, office only in val, hash-verified production shards and valid image counts |
+| B | Snapshot and detached trainers in `mod-training-launch` | Eligible 10k snapshot, two real two-minute smokes, job IDs, epoch metrics and checkpoints for each trainer |
+| C | Fallback expert and recorder in `mod-expert-recorder` | Measured physics successes, failed-attempt rejection and a LeRobot v3 roundtrip |
+| D | Local coverage evaluation in `mod-coverage-harness` | 71 tasks by eight paired seeds, success, precision, steps and failures per task and revision |
+
+Each owner writes `docs/team/modular/lanes/<letter>/CONTEXT.md` in their worktree. A, B and C have the first three worker slots. D's worktree is ready. The coordinator reviews revisions before integrating. Baseline workspace billing was $21.8629 metered, $0 after credits. The Modal inventory showed no active containers. Incremental allocations are $90 for labels and $350 for both training jobs together, including retries. These allocations are upper limits. Check live billing and outstanding reservations against $800 before increasing either. C and D start on local CPUs. Closed-loop scores are pending.
