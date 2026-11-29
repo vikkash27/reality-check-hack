@@ -47,3 +47,19 @@ The handoff source is checkpointed at `a5d812c` on `runtime/modular-integration`
 | D | Local coverage evaluation in `mod-coverage-harness` | 71 tasks by eight paired seeds, success, precision, steps and failures per task and revision |
 
 Each owner writes `docs/team/modular/lanes/<letter>/CONTEXT.md` in their worktree. A, B and C have the first three worker slots. D's worktree is ready. The coordinator reviews revisions before integrating. Baseline workspace billing was $21.8629 metered, $0 after credits. The Modal inventory showed no active containers. Incremental allocations are $90 for labels and $350 for both training jobs together, including retries. These allocations are upper limits. Check live billing and outstanding reservations against $800 before increasing either. C and D start on local CPUs. Closed-loop scores are pending.
+
+## 01:04 GMT checkpoint
+
+Corrected pilot `ap-zkpbh4gsFNuhSDgFHTNgdM` passed. All 754 file hashes matched. Seven office scenes produced 42 validation frames. The other 18 scenes produced 108 training frames. Production app `ap-AnAGh7Q3pLG8Z2ItIQDxIc` is rendering 497 shards (12,425 scenes). Its committed watermark was 2,850 images in 19 shards, 1,788 train and 1,062 val, zero failures. An ETA for the remaining shards needs sustained committed throughput. The coordinator closed the failed pre-render pilot `ap-lS5oG9l34gJbvcFbRQmihG`. Only the corrected 108/42 pilot is authorised for the two-minute trainer smokes. The first production snapshot must still exceed 10,000 verified images. B owns retrying the pilot smoke mount-path error and publishing the resulting training IDs. Workspace billing at 01:04 was $25.596 metered, $0 after credits. A's forward reservation is below $41; B's initial envelope including both full trainers was below $92. Recheck reservations after retries and stop at $800 projected.
+
+D is running on GPT-6.2 Sol. The preliminary *simulator-truth teacher* baseline gave 26/568 successes (4.58%), with 61 protective stops, 481 unsupported cases and zero runtime errors. This does not score the observation-only submission. D is collecting per-task precision and steps plus both public tasks x four seeds. C is diagnosing the historical public rows and prioritising the deployable scripted policy. The existing recorder produced a native 256-step tray success at full precision and reloaded six pixel-identical views from the v3 dataset on sampled frames. The new submission gates are both public tasks at 4/4, precision at least 90%, fewer than 400 steps, and a paired harness improvement over the previous best. Target 03:00 GMT for a baseline package. The next timed checkpoint is due 01:34 GMT or earlier on a material change.
+
+### CLI checks
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Modal profile and secrets | Partial | `modal profile current` returned `vikkash27`; secret listing succeeded. Created `huggingface` with `HF_TOKEN`. A named `bfl` secret is missing and the project has no supplied `BFL_API_KEY`; requested secure entry in Modal. |
+| Hugging Face login and upload | Pass | Logged in as `vikkash27`. Created an isolated branch in public `vikkash27/reality-check-adaptive-policy`, uploaded a test file, and verified anonymous readback at `8529e7b2f4473c6770f0d7d91e2b63ffe225b9d1`. This commit is an upload test, not a model candidate. |
+| GitHub authentication and push | Pass | `gh auth status` succeeded as `vikkash27`; policy repo role ADMIN; actual push to `runtime/modular-integration` succeeded. |
+| uv and practice install | Pass | uv 0.12.1, pinned pack 60b22aca, `cd runner && uv sync --group practice` exit 0, `python -m rc_runner.practice --help` exit 0 inside that runner. |
+| Docker | Pass | `docker info` returned Docker Desktop server 29.7.2 with 12 CPUs. |
