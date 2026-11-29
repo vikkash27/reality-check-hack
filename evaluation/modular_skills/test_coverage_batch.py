@@ -8,6 +8,7 @@ from evaluation.modular_skills.coverage import ROOT, case_row
 from evaluation.modular_skills.coverage_batch import (
     LEGACY_HARNESS, case_bank, case_path, import_rows, paired, save, select, summarize_directory,
 )
+from evaluation.modular_skills.coverage_policy import read_phase_trace
 
 
 class CoverageBatchTests(unittest.TestCase):
@@ -39,13 +40,23 @@ class CoverageBatchTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "mismatch in controller"):
                 import_rows(dict(spec, controller={"fingerprint": "candidate-b"}), [directory])
 
+    def test_parses_policy_watchdog_separately_from_physics_end(self):
+        trace = read_phase_trace(
+            'extra log\nRC_PHASE {"step":0,"phase":"observe"}\n'
+            'RC_PHASE invalid\nRC_PHASE {"step":760,"phase":"observe","stop":"episode_watchdog"}\n'
+            'RC_PHASE {"step":10,"phase":"out_of_order"}'
+        )
+        self.assertEqual([event["step"] for event in trace], [0, 760])
+        self.assertEqual(trace[-1]["stop"], "episode_watchdog")
+
     def test_reports_partial_results_and_rejects_render_mismatches(self):
         cases, splits = case_bank(ROOT / "configs/modular_coverage")
         case = select(cases, splits, "priority")[8]
         row = case_row(case[1], case[2], "eval")
         row.update(status="failed", end_reason="protective_stop", failure_code=None,
                    steps=185, protective_stop={"limit": "tcp_force_n", "step": 185, "value": 155},
-                   clamps={"joint": 3}, initial_state_sha256="state", room="office",
+                   clamps={"joint": 3}, safety_peaks={"tcp_force_n": 155},
+                   initial_state_sha256="state", room="office",
                    instruction="assemble", target_parts=["nut"], reset_view_sha256={"wrist": "view-a"})
         with tempfile.TemporaryDirectory() as temporary:
             directory = Path(temporary)
@@ -57,6 +68,7 @@ class CoverageBatchTests(unittest.TestCase):
             self.assertEqual(results["priority_held_out"]["steps_over_applied_rollouts"], {"n": 1, "mean": 185})
             self.assertEqual(results["held_out"]["precision_over_successes"]["n"], 0)
             self.assertEqual(results["held_out"]["clamp_counts"], {"joint": 3})
+            self.assertEqual(results["held_out"]["tcp_force_above_120n"], {"numerator": 1, "denominator": 1})
             self.assertEqual(results["held_out"]["protective_stop_reasons"], {"tcp_force_n": 1})
             candidate = {case: {"row": dict(row, reset_view_sha256={"wrist": "view-b"}), "group": "held_out"}}
             report = paired(records, candidate)["held_out"]

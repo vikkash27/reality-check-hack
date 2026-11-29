@@ -23,9 +23,10 @@ BUNDLE = "configs/modular_coverage"
 VOLUME = "rc-data"
 PREFIX = "evaluation/modular-skills"
 TIMEOUT = 300
+CASE_RETRIES = 2
 CPU = 2
 MEMORY_MB = 4096
-CASE_RESERVATION = (CPU * .04730 + MEMORY_MB / 1024 * .008) * TIMEOUT / 3600
+CASE_RESERVATION = (CPU * .04730 + MEMORY_MB / 1024 * .008) * TIMEOUT / 3600 * (1 + CASE_RETRIES)
 DRIVER_RESERVATION = (.25 * .04730 + .5 * .008) * 2700 / 3600
 app = modal.App("rc-coverage-e")
 volume = modal.Volume.from_name(VOLUME)
@@ -101,7 +102,7 @@ def initialize(panel, revision):
 
 
 @app.function(image=image, volumes={"/data": volume}, cpu=CPU, memory=MEMORY_MB,
-              timeout=TIMEOUT, max_containers=64, scaledown_window=2, retries=0,
+              timeout=TIMEOUT, max_containers=64, scaledown_window=2, retries=CASE_RETRIES,
               block_network=True)
 def evaluate_case(case, output, controller_sha, revision, expected_engine):
     panel, task, seed = case

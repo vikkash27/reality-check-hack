@@ -15,6 +15,11 @@ LEGACY_HARNESS = {
     "coverage_policy.py": "79aee9db0ab5f3c2aef373c34a9fc466ee36a11dd726bb5de4dfbc6a8f499953",
 }
 
+CPU_BASELINE_HARNESS = dict(
+    LEGACY_HARNESS,
+    **{"coverage.py": "2267d4004fbfe966bc987343844c9be819b7aff8aaa00585be21d28be4265b30"},
+)
+
 PRIORITY_HELD_OUT = (
     "ours_washer_on_b24", "ours_pocket_n24", "ours_n24_n36",
     "ours_tray_n36_hole_b24", "ours_b16_n24_ord_n",
@@ -235,9 +240,11 @@ def main():
     report = {"controller": spec["controller"], "panels": results}
     if args.compare:
         before_spec, before, _ = summarize_directory(args.compare)
-        for key in ("manifest_sha256", "coverage_pack_sha256", "engine_identity", "harness_sha256"):
+        for key in ("protocol", "manifest_sha256", "coverage_pack_sha256", "engine_identity"):
             if before_spec[key] != spec[key]:
                 raise ValueError(f"Cannot pair runs with mismatched {key}")
+        if before_spec["harness_sha256"] not in (spec["harness_sha256"], CPU_BASELINE_HARNESS):
+            raise ValueError("Cannot pair runs with different observation/action protocol source")
         report["strict_pairs"] = paired(
             before, {case: dict(record, group=spec["splits"].get(case[1], "public"))
                      for case, record in records.items()},

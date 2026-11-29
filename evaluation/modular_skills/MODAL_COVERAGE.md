@@ -9,11 +9,11 @@ export RC_E_WEIGHTS=/absolute/path/to/frozen/weights
 modal run --detach --profile vikkash27 --env main \
   -m evaluation.modular_skills.coverage_modal::launch \
   --run-id frozen-build-unique-id --revision EXACT_SOURCE_SHA \
-  --stage full --max-spend-usd 6.20 \
+  --stage full --max-spend-usd 19.00 \
   --receipt /absolute/path/to/job-receipt.json
 ```
 
-Record the printed app ID, function call ID and Volume prefix. The detached coordinator schedules at most 64 concurrent two-vCPU cases. It reserves 300 seconds and 4 GiB per case for compute budgeting. Check the current shared spend plus outstanding reservations before launching. The local cap checks the configured lane allowance and batch reservation. It does not query live account billing. The complete 576-case reservation is about $6.09 at the recorded rates before image-building and storage costs.
+Record the printed app ID, function call ID and Volume prefix. The detached coordinator schedules at most 64 concurrent two-vCPU cases. Each attempt reserves 300 seconds and 4 GiB. Each case can retry twice and returns an existing committed row unchanged. Check the current shared spend plus outstanding reservations before launching. The local cap checks the configured lane allowance and batch reservation. It does not query live account billing. The complete 576-case reservation is about $18.25 at the recorded rates before image-building and storage costs.
 
 `full` queues public 2×4 and the five priority held-out combinations ×4 before the rest of the 20 held-out ×8. The 51 training combinations ×8 follow. Use `priority` or `held-out` for a staged launch if needed. Resume with the same run ID and immutable inputs after the previous call has ended. The coordinator skips committed cases. Optional `--imports` accepts comma-separated local harness result directories. It validates controller, exact weight files, pack, protocol, cap, and case selection. Imported rows retain their native provenance.
 
