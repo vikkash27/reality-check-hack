@@ -14,7 +14,7 @@ WASHER_TOP = TABLE_Z + .005
 # Heights from tabletop to palm. At contact the pads extend ~133 mm from the palm.
 # The carried ring must pass over the 115 mm fixture block before lowering into the tray.
 HEIGHTS = {"approach": .219, "descend": .134, "close": .134, "lift": .32,
-           "retry": .225, "transfer": .32, "release": .181, "open": .181, "retreat": .245}
+           "retry": .225, "transfer": .32, "release": .220, "open": .220, "retreat": .245}
 GRIPPER = {"approach": 1., "descend": .72, "retry": 1., "open": 1., "retreat": 1.}
 
 
