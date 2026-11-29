@@ -7,5 +7,5 @@ from .optical_perception import OpticalPerception
 class OpticalGenericPolicy(TrainedGenericPolicy):
     """Compose the shared manipulation loop with only the optical provider."""
 
-    def _load_perception(self, weights):
-        return OpticalPerception(weights)
+    def _load_perception(self, _weights):
+        return OpticalPerception()

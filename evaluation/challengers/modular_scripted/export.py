@@ -38,6 +38,24 @@ TRAINED_FILES = (
 TRAINED_ENTRY = "modular_scripted.generic_policy:TrainedGenericPolicy"
 OPTICAL_ENTRY = "modular_scripted.optical_policy:OpticalGenericPolicy"
 OPTICAL_FILES = (*TRAINED_FILES, "optical_perception.py", "optical_policy.py")
+OPTICAL_SUPPORT_FILES = (
+    "challenger.py",
+    "clipped_tray.py",
+    "fastener_goals/__init__.py",
+    "fastener_goals/grounding.py",
+    "fixture/__init__.py",
+    "fixture/bolt.py",
+    "fixture/bolt_identity.py",
+    "fixture/intent.py",
+    "fixture/perception.py",
+    "hybrid/__init__.py",
+    "hybrid/planner.py",
+    "kit_choice.py",
+    "parameters.py",
+    "registration.py",
+    "tray.py",
+    "vision.py",
+)
 
 
 def _json(path, payload):
@@ -59,7 +77,7 @@ def _source_revision(repo, revision):
     ).strip()
 
 
-def _stage_participant(participant, repo, commit, files, entry_point):
+def _stage_participant(participant, repo, commit, files, entry_point, support_files=()):
     support = subprocess.check_output(
         [
             "git",
@@ -70,6 +88,7 @@ def _stage_participant(participant, repo, commit, files, entry_point):
             "kinematics.py",
             "ATTRIBUTION.md",
             "scripts",
+            *support_files,
         ],
     )
     with tarfile.open(fileobj=io.BytesIO(support)) as archive:
@@ -321,19 +340,16 @@ def export_trained(
     return receipt
 
 
-def export_optical(output, *, optical_weights, repo=ROOT, revision="HEAD"):
+def export_optical(output, *, optical_weights=None, repo=ROOT, revision="HEAD"):
     """Freeze a separate optical entrant and its explicit geometry assets."""
     output = Path(output).resolve()
     if output.exists():
         raise FileExistsError(output)
-    assets = Path(optical_weights).resolve()
-    asset_paths = sorted(assets.rglob("*"))
-    asset_files = [p for p in asset_paths if p.is_file()]
-    if not assets.is_dir() or not asset_files:
-        raise ValueError(
-            "Optical export requires the provider's explicit offline assets"
-        )
-    if any(p.is_symlink() for p in asset_paths):
+    assets = Path(optical_weights).resolve() if optical_weights is not None else None
+    if assets is not None and not assets.is_dir():
+        raise ValueError("Optical asset directory was not found")
+    asset_paths = sorted(assets.rglob("*")) if assets is not None else ()
+    if any(asset.is_symlink() for asset in asset_paths):
         raise ValueError("Optical snapshot assets must be ordinary files")
     commit = _source_revision(repo, revision)
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -341,8 +357,16 @@ def export_optical(output, *, optical_weights, repo=ROOT, revision="HEAD"):
         stage = Path(temporary) / "candidate"
         participant = stage / "participant"
         participant.mkdir(parents=True)
-        _stage_participant(participant, repo, commit, OPTICAL_FILES, OPTICAL_ENTRY)
-        for asset in asset_files:
+        (stage / "weights").mkdir()
+        _stage_participant(
+            participant,
+            repo,
+            commit,
+            OPTICAL_FILES,
+            OPTICAL_ENTRY,
+            OPTICAL_SUPPORT_FILES,
+        )
+        for asset in (p for p in asset_paths if p.is_file()):
             destination = stage / "weights" / asset.relative_to(assets)
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(asset, destination)
@@ -408,6 +432,9 @@ def main():
     p = argparse.ArgumentParser(__doc__)
     p.add_argument("output", type=Path)
     p.add_argument(
+        "--optical", action="store_true", help="explicit optical provider mode"
+    )
+    p.add_argument(
         "--optical-weights", type=Path, help="explicit optical provider asset directory"
     )
     p.add_argument(
@@ -432,9 +459,7 @@ def main():
         type=Path,
         help="pinned production snapshot and certificate metadata",
     )
-    p.add_argument(
-        "--revision", default="HEAD", help="exact trained entrant source commit"
-    )
+    p.add_argument("--revision", default="HEAD", help="exact entrant source commit")
     p.add_argument(
         "--allow-mixed-production",
         action="store_true",
@@ -449,7 +474,7 @@ def main():
         a.pose_validation,
         a.validation_dataset,
     )
-    if a.optical_weights:
+    if a.optical or a.optical_weights:
         if any(trained_inputs) or a.allow_mixed_production:
             p.error("choose one optical or trained mode for each immutable export")
         result = export_optical(
