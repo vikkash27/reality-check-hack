@@ -1,0 +1,106 @@
+{
+  "status": "PASS",
+  "panel_path": "/Users/vikkash/.codex/worktrees/mod-seat-labels/reality-check-hack/docs/team/modular/lanes/POSE_V1/expansion/panel-plan.json",
+  "panel_sha256": "c57ea287c968f2c1da1865a26bcdfc7bf17c874f8cb768ff27420f5143104228",
+  "frozen_parent_map_sha256": "562425888889dda8fe05c43efe29d0d993a473ac02b19f54cb1a9299649c801f",
+  "source_approval_sha256": "9fbdeafd07f2a88e18de41bae24dcdf1ab910a7e922ce6f539c06f00c673c4bd",
+  "assigned_parent_counts": {
+    "train": 600,
+    "val": 200
+  },
+  "all_fixed_strata_preserved": true,
+  "fixed_reserve_parents_selected": 0,
+  "new_unmapped_497_wave_parents_selected": 0,
+  "summary": {
+    "train": {
+      "parents": 600,
+      "images": 3600,
+      "tasks": 51,
+      "task_room_strata": 153,
+      "rooms": {
+        "industrial_bay": 201,
+        "real_cell": 199,
+        "workshop": 200
+      },
+      "source_visible_class_parent_counts": {
+        "bolt_m16x50": 228,
+        "bolt_m30x100": 252,
+        "fixture": 600,
+        "washer_m12": 231,
+        "bolt_m24x70": 183,
+        "washer_m20": 223,
+        "nut_m30": 168,
+        "washer_m16": 240,
+        "nut_m12": 38,
+        "nut_m16": 42,
+        "nut_m20": 46,
+        "washer_m33": 105,
+        "nut_m24": 60,
+        "nut_m36": 99
+      },
+      "support_host_proxy_parent_counts": {
+        "bolt_post": 519,
+        "fixture": 600,
+        "washer_support": 470,
+        "nut_support": 363
+      },
+      "standing_bolt_proxy_parents": 162,
+      "contact_goal_parent_counts": {
+        "bolt_on_washer": 27,
+        "washer_on_bolt": 33
+      },
+      "contact_task_counts": {
+        "ours_washer_then_m30": 27,
+        "ours_washer_on_b30": 33
+      }
+    },
+    "val": {
+      "parents": 200,
+      "images": 1200,
+      "tasks": 71,
+      "task_room_strata": 131,
+      "rooms": {
+        "real_cell": 32,
+        "office": 102,
+        "workshop": 32,
+        "industrial_bay": 34
+      },
+      "source_visible_class_parent_counts": {
+        "bolt_m24x70": 76,
+        "fixture": 200,
+        "nut_m24": 88,
+        "bolt_m16x50": 56,
+        "washer_m16": 98,
+        "bolt_m30x100": 63,
+        "washer_m12": 90,
+        "nut_m36": 58,
+        "washer_m20": 102,
+        "nut_m30": 31,
+        "nut_m16": 9,
+        "nut_m20": 7,
+        "washer_m33": 14,
+        "nut_m12": 4
+      },
+      "support_host_proxy_parent_counts": {
+        "bolt_post": 180,
+        "fixture": 200,
+        "nut_support": 173,
+        "washer_support": 153
+      },
+      "standing_bolt_proxy_parents": 40,
+      "contact_goal_parent_counts": {
+        "washer_on_bolt": 6,
+        "bolt_on_washer": 3
+      },
+      "contact_task_counts": {
+        "ours_washer_on_b24": 4,
+        "ours_washer_then_m30": 3,
+        "ours_washer_on_b30": 2
+      }
+    }
+  },
+  "limitations": [
+    "Source-mask visibility and upright orientation are candidate proxies. Exact physical-anchor visibility is measured by the Seat generator and validator."
+  ],
+  "approved_at": "2026-11-29T02:10:38.816030+00:00"
+}
