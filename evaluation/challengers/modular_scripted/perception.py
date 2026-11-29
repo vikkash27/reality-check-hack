@@ -28,6 +28,23 @@ CLASSES = (
     "fixture",
 )
 
+KEYPOINT_NAMES = (
+    "block_top_0",
+    "block_top_1",
+    "block_top_2",
+    "block_top_3",
+    "bore_m16",
+    "bore_m24",
+    "bore_m30",
+    "hex_m24",
+    "hex_m30",
+    "hex_m36",
+    "tray_inner_0",
+    "tray_inner_1",
+    "tray_inner_2",
+    "tray_inner_3",
+)
+
 
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -84,7 +101,11 @@ def decode_segment(outputs, confidence=0.35, iou=0.5):
     if len(outputs) != 2:
         raise ValueError("SegmentONNX must expose prediction and prototypes")
     prototype = np.asarray(outputs[1])
-    if prototype.ndim != 4 or prototype.shape[0] != 1:
+    if (
+        prototype.ndim != 4
+        or prototype.shape[0] != 1
+        or not np.isfinite(prototype).all()
+    ):
         raise ValueError("Expected mask prototypes batch1")
     channels = prototype.shape[1]
     predictions = rows(outputs[0], 4 + len(CLASSES) + channels)
@@ -248,9 +269,11 @@ class Perception:
             or tuple(manifest["classes"]) != CLASSES
         ):
             raise ValueError("Unsupported modelmanifest or changedclassorder")
-        if len(manifest["keypoint_names"]) != 14:
+        if tuple(manifest["keypoint_names"]) != KEYPOINT_NAMES:
             raise ValueError("Expected14ordered keypointnames")
         self.anchors = np.asarray(manifest["fixture_anchors_m"], dtype=float)
+        if self.anchors.shape != (14, 3) or not np.isfinite(self.anchors).all():
+            raise ValueError("Invalid canonical fixture anchors")
         self.names = tuple(manifest["keypoint_names"])
         self.manifest = manifest
         self.sessions = {}
@@ -282,6 +305,8 @@ class Perception:
         self.revision = sha(root / "modular_perception.json")
 
     def predict(self, bgr, role, *, pose=True):
+        if role not in ("wrist", "left", "right"):
+            raise ValueError("Unknown camera role")
         tensor = preprocess(bgr)
         session = self.sessions["segment"]
         detections = decode_segment(

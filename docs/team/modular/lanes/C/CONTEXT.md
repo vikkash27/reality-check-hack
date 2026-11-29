@@ -1,3 +1,37 @@
+# C interim handoff — ready for goal worker slot
+
+Task MOD-EXPERT / PRIMARY-SCRIPTED; ownerVikkash;CORE;StatusVERIFY. Inputa5d812c. Branchdata/mod-expert-recorder. Latesttestedpolicycbea03b; componentmilestone22f7f29. NoGPUjoblaunched. Earlierrecorder/J6auditmergedbycoordinator.
+
+## Runnable candidate and measured changes
+
+`python -m evaluation.challengers.modular_scripted.export NEW_DIR` freezes submittedc11228af withCpackage;entry `modular_scripted.policy:ModularScriptedPolicy`,originalpinnedcalibrationrequired. This is OBSERVATION-ONLYCLASSICAL,not trainedprimary. Export/private/tmp/c-scripted-candidate-v2 corresponds cbea03b.
+
+Baselinewasher220:6/8public,seeds900000–900003,newpack+safetyenforce;zero stops/crashes. Candidatef6fd853(260mmrelease+guard):6/8,zero stops/crashes,no gainonwasher900003,slowedwasher900001203->244;260mmchangeabandoned. Guardraisedfixture900001Q.9173->.9982 at826steps; othermeasuredfixturesretained. cbea03brestores220mm andgroupedlocalhead/shaftreacquire: formerlyfailedfixture900000nowSUCCESS996steps,Q.86105,score76.61991,zerostop. Full8casereacquirefollow-upnotrun. Allper-changerows+runtimeproofsunder evaluation/challengers/modular_scripted/evidence/; interim-candidate-checks.json linksimmutablehashesandexact/tmpartifacts. No8/8,.90precisionor<400fixtureclaim.
+
+## Strict learned adapter and servo interface
+
+`perception.Perception(weights).predict(bgr_uint8_360x640,role)->ViewPrediction`. Requiredweightsfile `modular_perception.json`:schema `modular-perception-onnx-v1`,classesexactCLASSES14,keypoint_namesexactKEYPOINT_NAMES14,fixture_anchors_m14x3,segment/pose `{file,sha256}`,optionalconfidence/iou. Staticbatch1RGBletterbox640,FP32,preNMSoutputs. Bexports model.onnx/model.pt/export.json; coordinator mustcompose thismanifest fromcertifiedexports. No modeldownload/substitution. Requires shippedonnxruntime only; Ultralyticsnotneededatjudging.
+
+ViewPredictiondict: detections `[{class_name,class_id,confidence,box_xyxy,mask(bool360x640)}]`,fixture_keypoints14x3xy/conf,camera_from_fixture `{rotation,translation,focal,reprojection_rmse_px,inliers}`. Helpers `register_fixture`, `pixel_to_fixture`. PnPneeds>=6inliers,<=3pxRMSE,positive depths. `servo.fixture_to_base(view,proprio)` givesfixtureR/tinbaseusingcurrentwristgeometry. Downs goal_assignment.py andinfer_assignments(instruction,currentviews,goalviews);no duplicateCgoalreasoning.
+
+`servo.WristServo.correction(prediction,proprio,class_name,target_xy,object_height_base,distance_to_contact)` activateslast30mm,limitscorrectionto2mm/call,blocksafter6missing-evidencecalls. `PlacementEvidence.update(step,prediction,proprio,class_name,target_xyz_base)` requiresreleasedopeningand3stablefixture-relativeobservations,neverorganisersuccess. `RetryBudget.request(step,act_seconds)` max2retries,reserve150steps,enforce60sactbudgetmargin. Componentsnumericallytested; NOTyetconnectedtoend-to-endtrainedprimary. CurrentdependencyisrealBcheckpoints+Dgoalassignments.
+
+## Verification and exact remaining work
+
+17focusedCPUtestsPASS(recorder12+adapter5),plusstandaloneactualexportgeometrychecksPASSforservo2mmcap,last30mmactivation,missingviewdeadman,3observationreleaseproof,duplicatesteprejection,retryepisode/60sbudget,physicaltargetguard. NoactuallearnedONNXcheckpointforwardorclosedloopprimaryrunclaimed. Stopshipuntilprimaryload+goalassignments+wristservo+retryarewiredandpaired8publicpass. Bexportinterface rc-data:/exports/perception/b-production-watch-20261129a-{segment,pose}-onnx;onlycertifiedexporthashesadmissible.
+
+## Official result evidence
+
+Directauthenticatedportalretrievedall3actualruns;structuredsource+per-casefailurelimitsin evidence/official-run-{33,88,166}-portal.json. Latest16617.03hastray3/4Q1,fixture3/4Q.958/.656/.664,oneforceaggregate1/8,hiddenall0. Exactend_reason/failure_code/clampbreakdownnotexposedinportal;knownAPIURL405. Noactualcrashclaim. Run33header/bodyinconsistent(6.40vs.52);explicitwarningretained.
+
+## For F/E
+
+DAggerexpert `data_pipeline.modular_coverage.expert.SimulatorTruthExpert(env,mujoco).act(step)->(finite7,phase)` at9e82621;truthonly,notentrant. Acceptedepisodepaths /private/tmp/c-expert-record-truth-v1/modular-13a47271f48d565ca060523a/episode.json (washerbore358stepsQ1) and /private/tmp/c-expert-record-native-v1/*/episode.json (M16tray256stepsQ1;actualLeRobotv3roundtripverified). Humanofficialv3.0revision39a058fa0a71ab0ae60dbdc14a83bab9e4964551,59JSON/31MCAP,22410frames,noactualJ6jumps>pi;actionsareNEXTMEASUREDpositionsnotverifiedcommands. No+2piorreal-datarewriteperformed.
+
+Nextreadytask: freeCslotforgoalworker;resumeCtointegratecertifiedBexportsandDgoalassignments,thenactualpairedprimaryphysics.
+
+---
+
 ## Primary implementation and D interface
 
 Latestusersteering: PRIMARY is trainedYOLO perception +scripted skills; wristvisualservo forlast3cm ofeveryinsertion; boundedimage-basedsuccess/retry. Dnowowns goal_assignment.py (in itsworktree under evaluation/challengers/modular_scripted), Cowns perception.py/servo.py/primary.py andexistingcandidatepolicy. Interface sent toD: `infer_assignments(instruction,current:dict[role,ViewPrediction],goal:dict[role,ViewPrediction])->list[Assignment]`. ViewPrediction detections list `{class_name,confidence,box_xyxy,mask bool360x640}`,fixture_keypoints14x3, camera_from_fixture `{rotation3x3,translation3}` fromPnP. Assignment:source_class,source_index/source_xy_fixture,seat_name,target_xyz_fixture,pose,confidence,order. No task_id/seed or privilegedstate.

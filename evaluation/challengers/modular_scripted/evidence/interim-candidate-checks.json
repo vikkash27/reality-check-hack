@@ -1,0 +1,147 @@
+{
+  "input_revision": "a5d812c247e9dd159aba339d7578d69693b02e86",
+  "native_pack": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+  "status": "VERIFY",
+  "scope": "Observation-only classical control plus learned-perception/servo components; no end-to-end learned primary yet",
+  "runs": {
+    "baseline_washer220": {
+      "path": "/private/tmp/c-entrant-baseline-public-v1",
+      "run_sha256": "6f5d9250b553a662499cc47e869e8bba3b775065bbb027d73781e42ed33a882a",
+      "episodes_sha256": "e631739cf5cd447fca6881c740a0e1eba36ba40f0069e6d23062624a5513b3df",
+      "summary": {
+        "attempted": 8,
+        "status_counts": {
+          "success": 6,
+          "failed": 2,
+          "unsupported": 0,
+          "runtime_error": 0
+        },
+        "supported": 8,
+        "success_over_attempted": {
+          "numerator": 6,
+          "denominator": 8
+        },
+        "success_over_supported": {
+          "numerator": 6,
+          "denominator": 8
+        },
+        "precision_over_successes": {
+          "n": 6,
+          "mean": 0.831974
+        },
+        "steps_over_applied_rollouts": {
+          "n": 8,
+          "mean": 703.0
+        },
+        "steps_over_successes": {
+          "n": 6,
+          "mean": 537.333333
+        },
+        "score_over_scored": {
+          "n": 8,
+          "mean": 67.424279
+        },
+        "protective_stops": 0
+      }
+    },
+    "candidate_f6fd853": {
+      "path": "/private/tmp/c-entrant-candidate-public-v1",
+      "run_sha256": "100e4c8c73a13d5e527efdeba16297949f2d0d003dd49eeddc4a3b982daaf508",
+      "episodes_sha256": "80e76b033e5de334018ed501119c1ad55b30e3874b2b0f5eecdaf9bdaa6a2aca",
+      "summary": {
+        "attempted": 8,
+        "status_counts": {
+          "success": 6,
+          "failed": 2,
+          "unsupported": 0,
+          "runtime_error": 0
+        },
+        "supported": 8,
+        "success_over_attempted": {
+          "numerator": 6,
+          "denominator": 8
+        },
+        "success_over_supported": {
+          "numerator": 6,
+          "denominator": 8
+        },
+        "precision_over_successes": {
+          "n": 6,
+          "mean": 0.845448
+        },
+        "steps_over_applied_rollouts": {
+          "n": 8,
+          "mean": 710.375
+        },
+        "steps_over_successes": {
+          "n": 6,
+          "mean": 547.166667
+        },
+        "score_over_scored": {
+          "n": 8,
+          "mean": 67.196764
+        },
+        "protective_stops": 0
+      }
+    },
+    "reacquire_cbea03b": {
+      "path": "/private/tmp/c-entrant-reacquire-v2",
+      "run_sha256": "1568e12a410fd2fe02ba1a90f8a4922beb6c1e28ce14fdd13d0f940eca966e71",
+      "episodes_sha256": "5fa24e8ad46c67309ee20bcf28c360992af63a3ad0ddccba3107c7c137db509d",
+      "summary": {
+        "attempted": 1,
+        "status_counts": {
+          "success": 1,
+          "failed": 0,
+          "unsupported": 0,
+          "runtime_error": 0
+        },
+        "supported": 1,
+        "success_over_attempted": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "success_over_supported": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "precision_over_successes": {
+          "n": 1,
+          "mean": 0.861052
+        },
+        "steps_over_applied_rollouts": {
+          "n": 1,
+          "mean": 996.0
+        },
+        "steps_over_successes": {
+          "n": 1,
+          "mean": 996.0
+        },
+        "score_over_scored": {
+          "n": 1,
+          "mean": 76.61991
+        },
+        "protective_stops": 0
+      }
+    }
+  },
+  "reacquire_result": "Exact formerly failed fixture900000 succeeds996steps,Q0.8610517242221304,no stop; full8case follow-up pending",
+  "learned_adapter_checks": {
+    "tests": 5,
+    "passed": 5,
+    "actual_checkpoint": false,
+    "raw_outputs": "batch1 static640 preNMS segment14classes+prototypes; pose14triplets",
+    "fixture_registration": "PnPRANSAC6inliers minimum,RMSE<=3px,positive depths"
+  },
+  "servo_checks": {
+    "wrist_servo_last30mm": true,
+    "maximum_correction_m": 0.002,
+    "missing_evidence_blocks_after": 6,
+    "released_stability_requires_observations": 3,
+    "retry_attempts_bounded": 2,
+    "episode_and60s_act_guard": true,
+    "physical_command_guard": true,
+    "models_or_physics_used": false
+  },
+  "remaining": "Goal-assignment module and certified segment/pose ONNX checkpoints; integration/paired primary physics; fullpublic4/4>=.9<400 gate unmet"
+}
