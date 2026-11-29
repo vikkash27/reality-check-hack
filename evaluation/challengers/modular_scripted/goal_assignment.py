@@ -7,7 +7,7 @@ are from the published fixture_v3.json. No scene calibration or poses are read.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import cv2
 import numpy as np
@@ -38,6 +38,8 @@ class Assignment:
     confidence: float
     order: int
     support_class: str | None = None
+    evidence: str = "goal_images"
+    instruction_clause: str = ""
 
 
 @dataclass
@@ -277,17 +279,241 @@ def _assignment(name, start, goal, dest, order):
     )
 
 
-def infer_assignments(instruction, current_views, goal_views) -> list[Assignment]:
+# Published fastener dimensions (metres). Used for observed standing supports.
+HEAD_HEIGHT = {16: 0.010, 24: 0.015, 30: 0.0187}
+HEAD_WIDTH = {16: 0.024, 24: 0.036, 30: 0.046}
+THICKNESS = {
+    "nut_m12": 0.0108,
+    "nut_m16": 0.0148,
+    "nut_m20": 0.018,
+    "nut_m24": 0.0215,
+    "nut_m30": 0.0256,
+    "nut_m36": 0.031,
+    "washer_m12": 0.0025,
+    "washer_m16": 0.003,
+    "washer_m20": 0.003,
+    "washer_m33": 0.005,
+}
+TRAY_CORNERS = [
+    (-0.121, -0.111, 0.022),
+    (-0.026, -0.111, 0.022),
+    (-0.026, 0.111, 0.022),
+    (-0.121, 0.111, 0.022),
+]
+METRIC = re.compile(r"\bm\s*(\d+)(?:\s*[x×]\s*(\d+))?\b")
+TARGET_NOUN = (
+    r"(?:hex\s+)?(?P<noun>bolt|washer|nut|bore|hole|pocket|recess|post|peg|stud|shank)"
+)
+
+
+def _selectors_match(clause, name, dest):
+    """Bind *every* metric token to its noun. Unknown or unbound sizes veto."""
+    seat, _, _, support = dest
+    comparative = re.search(
+        r"\b(smaller|smallest|larger|largest|biggest) (?:hex )?(hole|bore|pocket|recess)",
+        clause,
+    )
+    if comparative:
+        kind = "hex" if comparative[2] in ("pocket", "recess") else "bore"
+        diameter = (
+            {"hex": 24, "bore": 16}
+            if comparative[1] in ("smaller", "smallest")
+            else {"hex": 36, "bore": 30}
+        )[kind]
+        if seat != f"{kind}_m{diameter}":
+            return False
+    for match in METRIC.finditer(clause):
+        after = re.match(r"\s+" + TARGET_NOUN + r"\b", clause[match.end() :])
+        before = re.search(r"\b" + TARGET_NOUN + r"\s*$", clause[: match.start()])
+        bound = after or before
+        if not bound:
+            return False
+        noun = bound["noun"]
+        family = name.split("_")[0]
+        if noun == family:
+            identifier = name
+        elif noun in ("bolt", "washer", "shank", "post", "peg", "stud"):
+            identifier = support or ""
+        else:
+            identifier = seat
+        expected = re.search(r"_m(\d+)(?:x(\d+))?$", identifier)
+        if expected is None or int(expected[1]) != int(match[1]):
+            return False
+        if match[2] and expected[2] != match[2]:
+            return False
+    return True
+
+
+def _landmarks_visible(views, seat):
+    if seat == "tray":
+        features = list(zip(range(10, 14), TRAY_CORNERS, strict=True))
+    else:
+        features = [(4 + list(SEATS).index(seat), SEATS[seat])]
+    for view in views.values():
+        cam, points = view.get("camera_from_fixture"), view.get("fixture_keypoints")
+        if cam is None or points is None or np.shape(points) != (14, 3):
+            continue
+        count = 0
+        for index, xyz in features:
+            uv, score = np.asarray(points[index])[:2], points[index][2]
+            ray = cam["rotation"] @ xyz + cam["translation"]
+            if score < 0.5 or ray[2] <= 0:
+                continue
+            projected = cam["focal"] * ray[:2] / ray[2] + [319.5, 179.5]
+            if np.linalg.norm(projected - uv) <= 6:
+                count += 1
+        if count >= (3 if seat == "tray" else 1):
+            return True
+    return False
+
+
+def _text_destination(name, clause, current, views, prior):
+    """Return an action target only if the named source and destination are visible."""
+    family = name.split("_")[0]
+    if re.search(
+        r"\b(leftmost|rightmost|second|third|left|right|middle|red|green|blue)\b",
+        clause,
+    ):
+        return None
+    if len(current[name].views) < 2 or current[name].confidence < 0.60:
+        return None
+    clause = re.sub(r"\b(?:nearer|nearest|closest) (?:to )?(?:the )?tray\b", "", clause)
+    if "tray" in clause and re.search(
+        r"\b(bore|hole|pocket|recess|shank|post|stud|peg)\b", clause
+    ):
+        return None
+    if re.search(
+        r"\b(shank|post|peg|stud)\b|\b(?:on|onto|over|around) (?:the |a )?(?:standing |upright )?(?:m\d+ )?bolt",
+        clause,
+    ):
+        if family not in ("washer", "nut"):
+            return None
+        targets = []
+        for bolt, part in current.items():
+            if not bolt.startswith("bolt_") or part.confidence < 0.60:
+                continue
+            diameter = SIZE[bolt]
+            if not _standing_supported(part, int(bolt.split("x")[1]) / 1000):
+                continue
+            if family == "nut" and SIZE[name] != diameter:
+                continue
+            if (
+                family == "washer"
+                and not diameter <= SIZE[name] + 1 < 1000 * HEAD_WIDTH[diameter]
+            ):
+                continue
+            # This bound supports table or tray floor. Never assume a raised pedestal.
+            if -0.026 < part.xyz[0] < 0.125 and abs(part.xyz[1]) < 0.115:
+                continue
+            floor = (
+                0.004
+                if -0.121 < part.xyz[0] < -0.026 and abs(part.xyz[1]) < 0.111
+                else 0.0
+            )
+            xyz = (*part.xyz[:2], floor + HEAD_HEIGHT[diameter] + THICKNESS[name] / 2)
+            dest = ("on:" + bolt, xyz, "over_shank", bolt)
+            if _selectors_match(clause, name, dest):
+                targets.append(dest)
+        return targets[0] if len(targets) == 1 else None
+    if re.search(r"\btray\b", clause):
+        if not _landmarks_visible(views, "tray"):
+            return None
+        pose = (
+            "standing_on_head"
+            if re.search(r"\b(standing|upright)\b", clause)
+            else "any"
+        )
+        if pose == "standing_on_head" and family != "bolt":
+            return None
+        # Without a goal coordinate, use only an observed clear central area.
+        if any(
+            n != name
+            and np.linalg.norm(part.xyz[:2] - TRAY_CENTER) < 0.06
+            and part.xyz[2] < 0.09
+            for n, part in current.items()
+        ):
+            return None
+        return "tray", (*TRAY_CENTER, 0.004), pose, None
+    match = re.search(r"\b(hole|bore|pocket|recess)\b", clause)
+    if not match:
+        return None
+    kind = "hex" if match[1] in ("pocket", "recess") else "bore"
+    if (kind == "hex") != (family == "nut"):
+        return None
+    if re.search(
+        r"\b(largest|biggest|smallest) (?:hex )?(?:hole|bore|pocket|recess)", clause
+    ):
+        diameter = (
+            {"hex": 24, "bore": 16} if "smallest" in clause else {"hex": 36, "bore": 30}
+        )[kind]
+    elif family == "washer":
+        specified = re.search(r"m(\d+)\s+(?:hole|bore)|(?:hole|bore)\s+m(\d+)", clause)
+        if not specified:
+            return None
+        diameter = int(specified[1] or specified[2])
+    else:
+        diameter = SIZE[name]
+    seat = f"{kind}_m{diameter}"
+    if seat not in SEATS:
+        return None
+    support = None
+    if re.search(r"(through|on top of|on) (?:the |a )?washer", clause):
+        available = {
+            a.source_class
+            for a in prior
+            if a.source_class.startswith("washer_") and a.seat_name == seat
+        }
+        available.update(
+            n
+            for n, part in current.items()
+            if n.startswith("washer_")
+            and _destination(n, part, current, "hole") is not None
+            and _destination(n, part, current, "hole")[0] == seat
+        )
+        if family != "bolt" or len(available) != 1:
+            return None
+        support = available.pop()
+    if not _landmarks_visible(views, seat):
+        return None
+    if any(
+        n not in (name, support)
+        and np.linalg.norm(part.xyz[:2] - SEATS[seat][:2]) < 0.024
+        and abs(part.xyz[2] - 0.115) < 0.035
+        for n, part in current.items()
+    ):
+        return None
+    return (
+        seat,
+        SEATS[seat],
+        "flat_over_bore" if family == "washer" else "inserted",
+        support,
+    )
+
+
+def infer_assignments(
+    instruction, current_views, goal_views, *, completed=()
+) -> list[Assignment]:
     """Return a complete ordered plan; [] means abstain and reobserve.
 
     source_xyz is the triangulated visible centre, not a grasp TCP. order is
     zero-based instruction order, also a valid ordering for independent goals.
+    Pass only prior Assignment objects visually verified complete in this episode
+    as completed. Returned assignments omit completed operations. Text fallback
+    is labelled evidence="instruction" and capped at 0.69 confidence.
     Confidence measures geometric agreement and detector confidence, not a
     calibrated success probability. Duplicate same-class instances abstain.
     """
     if not isinstance(instruction, str) or not instruction.strip():
         return []
     if re.search(r"\b(not|never|avoid|except)\b", instruction.lower()):
+        return []
+    instruction = METRIC.sub(
+        lambda m: "m" + m[1] + ("x" + m[2] if m[2] else ""), instruction.lower()
+    )
+    if re.search(
+        r"\b(leftmost|rightmost|second|third|left|right|middle|red|green|blue)\b",
+        instruction,
+    ):
         return []
     current, goals = _localize(current_views), _localize(goal_views)
     observed = {
@@ -301,10 +527,17 @@ def infer_assignments(instruction, current_views, goal_views) -> list[Assignment
         for n in current.keys() & goals.keys()
         if np.linalg.norm(current[n].xyz - goals[n].xyz) >= 0.014
     }
+    completed = tuple(completed)
+    observed.update(a.source_class for a in completed)
+    done = {
+        (a.source_class, a.seat_name, a.target_pose, a.support_class) for a in completed
+    }
     assignments = []
     used = set()
     if not PART_PATTERN.search(instruction.lower()):
-        if not re.search(r"\b(match|shown|pictured|recreate)\b", instruction.lower()):
+        if METRIC.search(instruction.lower()) or not re.search(
+            r"\b(match|shown|pictured|recreate)\b", instruction.lower()
+        ):
             return []
         # The instruction gives no order. A shared support without explicit
         # sequencing cannot be dispatched safely, so abstain on shared seats.
@@ -320,19 +553,42 @@ def infer_assignments(instruction, current_views, goal_views) -> list[Assignment
             assignments.append(
                 _assignment(name, current[name], goals[name], dest, len(assignments))
             )
-        return assignments
+        return [
+            a
+            for a in assignments
+            if (a.source_class, a.seat_name, a.target_pose, a.support_class) not in done
+        ]
     text = re.sub(
         r"\b(?:pick up|grasp|take) (?:the |a )?((?:(?:smaller|larger) )?(?:bolt|washer|nut)) and (?:put|place|drop|set) it\b",
         r"place the \1",
         instruction.lower(),
     )
     clauses = re.split(r"\s*,?\s*\b(?:and then|then|and)\b\s*", text)
-    for clause in clauses:
+    for order, clause in enumerate(clauses):
+        # Qualifying the supporting bolt requires a relative ranking of support
+        # instances. This matcher only ranks the movable subject.
+        if re.search(
+            r"\b(?:post|shank|on|onto|over|around)\b.*\b(?:smaller|smallest|larger|largest|nearer|nearest) bolt",
+            clause,
+        ):
+            return []
         match = PART_PATTERN.search(clause)
         if not match:
             return []
+        receipt = next(
+            (
+                a
+                for a in completed
+                if a.order == order and a.instruction_clause == clause
+            ),
+            None,
+        )
+        if receipt is not None:
+            used.add(receipt.source_class)
+            continue
         candidates = []
-        for name in _candidates(match[1], clause, current, observed):
+        names = _candidates(match[1], clause, current, observed)
+        for name in names:
             if name in used or name not in moved:
                 continue
             start, goal = current[name], goals[name]
@@ -345,10 +601,55 @@ def infer_assignments(instruction, current_views, goal_views) -> list[Assignment
             if destination is None and generic_goal and not named_seat:
                 destination = _visual_destination(name, goal, goals)
             confidence = min(start.confidence, goal.confidence)
-            if destination and confidence >= 0.4:
-                candidates.append(
-                    _assignment(name, start, goal, destination, len(assignments))
+            if (
+                destination
+                and confidence >= 0.4
+                and _selectors_match(clause, name, destination)
+            ):
+                candidates.append(_assignment(name, start, goal, destination, order))
+        if not candidates and len(names) == 1 and names[0] not in used:
+            name = names[0]
+            if name in current:
+                dest = _text_destination(
+                    name, clause, current, current_views, (*completed, *assignments)
                 )
+                if dest and _selectors_match(clause, name, dest):
+                    # Do not override a different same-family part visibly moving
+                    # to this exact target while the requested source vanishes.
+                    if any(
+                        other != name
+                        and other.startswith(match[1] + "_")
+                        and goals[other].confidence >= 0.60
+                        and (
+                            relation := _destination(other, goals[other], goals, clause)
+                        )
+                        and relation[0] == dest[0]
+                        for other in moved
+                    ):
+                        return []
+                    visible_goal = goals.get(name)
+                    # Reliable, contradictory image evidence vetoes text fallback.
+                    if visible_goal is not None and visible_goal.confidence >= 0.6:
+                        return []
+                    already_there = _destination(name, current[name], current, clause)
+                    if already_there and already_there[0] == dest[0]:
+                        # A centroid alone cannot certify a precision insertion;
+                        # reobserve instead of issuing the same manipulation.
+                        return []
+                    seat, xyz, pose, support = dest
+                    candidates.append(
+                        Assignment(
+                            name,
+                            tuple(current[name].xyz),
+                            seat,
+                            xyz,
+                            pose,
+                            min(0.69, 0.8 * current[name].confidence),
+                            order,
+                            support,
+                            "instruction",
+                        )
+                    )
         if len(candidates) != 1:
             return []
         support = candidates[0].support_class
@@ -356,6 +657,13 @@ def infer_assignments(instruction, current_views, goal_views) -> list[Assignment
             support not in current or (support in moved and support not in used)
         ):
             return []
-        assignments.extend(candidates)
-        used.add(candidates[0].source_class)
+        chosen = replace(candidates[0], instruction_clause=clause)
+        if (
+            chosen.source_class,
+            chosen.seat_name,
+            chosen.target_pose,
+            chosen.support_class,
+        ) not in done:
+            assignments.append(chosen)
+        used.add(chosen.source_class)
     return assignments

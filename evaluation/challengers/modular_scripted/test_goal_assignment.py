@@ -48,7 +48,7 @@ def label_prediction(root, frame):
     }
 
 
-def score_shard(root, model=None):
+def score_shard(root, model=None, damage="none"):
     task = json.loads((root / "task.json").read_text())
     rows = []
     for row in json.loads((root / "records.json").read_text()):
@@ -80,7 +80,36 @@ def score_shard(root, model=None):
                 else label_prediction(root, f)
             )
             views[f["role"]][f["view"]] = prediction
-        plan = infer_assignments(row["instruction"], views["current"], views["goal"])
+        instruction = row["instruction"]
+        if damage == "missing_current":
+            views["current"] = {"wrist": views["current"]["wrist"]}
+            views["goal"] = {}
+        elif damage == "unknown_size":
+            import re
+
+            instruction = re.sub(
+                r"\b(nut|washer|bolt)\b", r"M42 \1", instruction, count=1
+            )
+        elif damage == "missing_goal":
+            views["goal"] = {}
+        elif damage == "one_goal_view":
+            views["goal"] = {"wrist": views["goal"]["wrist"]}
+        elif damage in ("weak_contradiction", "strong_contradiction"):
+            views["goal"] = (
+                {
+                    k: dict(
+                        v,
+                        detections=[
+                            dict(d, confidence=min(0.38, d["confidence"]))
+                            for d in v["detections"]
+                        ],
+                    )
+                    for k, v in views["current"].items()
+                }
+                if damage == "weak_contradiction"
+                else views["current"]
+            )
+        plan = infer_assignments(instruction, views["current"], views["goal"])
         got = [
             (a.source_class, a.seat_name, a.target_pose, a.support_class) for a in plan
         ]
@@ -94,6 +123,7 @@ def score_shard(root, model=None):
                 "split": row["split"],
                 "task": row["task_id"],
                 "instruction": row["instruction"],
+                "evidence": [a.evidence for a in plan],
                 "correct": correct,
                 "status": "correct" if correct else "incorrect" if got else "abstain",
                 "min_confidence": min((a.confidence for a in plan), default=None),
@@ -210,6 +240,85 @@ class AssignmentTests(unittest.TestCase):
             [("on:bolt_m16x50", "bolt_m16x50")],
         )
 
+    def test_fallback_needs_live_seat_landmark_and_exact_metric(self):
+        from .goal_assignment import TRAY_CORNERS
+
+        for view in self.start.values():
+            camera = view["camera_from_fixture"]
+            landmarks = np.zeros((14, 3))
+            for i, xyz in enumerate([*SEATS.values(), *TRAY_CORNERS], 4):
+                ray = camera["rotation"] @ xyz + camera["translation"]
+                landmarks[i, :2] = camera["focal"] * ray[:2] / ray[2] + [319.5, 179.5]
+                landmarks[i, 2] = 0.96
+            view["fixture_keypoints"] = landmarks
+        for txt, target in [
+            ("Put the M24 nut in its matching hex pocket.", "hex_m24"),
+            ("Put the M24 nut in the tray.", "tray"),
+        ]:
+            plan = infer_assignments(txt, self.start, {})
+            self.assertEqual(
+                [(a.seat_name, a.evidence) for a in plan], [(target, "instruction")]
+            )
+            self.assertEqual(infer_assignments(txt, self.start, {}, completed=plan), [])
+            self.assertLessEqual(plan[0].confidence, 0.69)
+        for txt in [
+            "Put the M42 nut in the tray.",
+            "Put the nut in the M42 hex pocket.",
+            "Put the nut in the leftmost pocket.",
+            "Put the nut in the tray over the hole.",
+        ]:
+            self.assertEqual(infer_assignments(txt, self.start, {}), [])
+        for view in self.start.values():
+            view["fixture_keypoints"][7, 2] = 0
+        self.assertEqual(infer_assignments(self.text, self.start, {}), [])
+
+    def test_nut_fallback_to_observed_compatible_post(self):
+        goal = scene("nut_m24", (0.25, -0.12, 0.02))
+        support = scene("bolt_m24x70", (0.1, -0.2, 0.042))
+        top = scene("bolt_m24x70", (0.1, -0.2, 0.074))
+        for role, view in goal.items():
+            det = support[role]["detections"][0]
+            det["mask"] |= top[role]["detections"][0]["mask"]
+            view["detections"].append(det)
+        plan = infer_assignments("Put the M24 nut over the M24 post.", goal, {})
+        self.assertEqual(
+            [(a.seat_name, a.evidence) for a in plan],
+            [("on:bolt_m24x70", "instruction")],
+        )
+        self.assertEqual(
+            infer_assignments("Put the M24 nut over the M42 post.", goal, {}), []
+        )
+
+    def test_m42_seat_and_wrong_bolt_length_also_veto_goal_images(self):
+        for text in [
+            "Put the nut into the hex pocket M42.",
+            "Put the M42 nut in the pocket.",
+        ]:
+            self.assertEqual(infer_assignments(text, self.start, self.goal), [])
+        b = scene("bolt_m16x50", (0.24, -0.1, 0.02))
+        g = scene("bolt_m16x50", SEATS["bore_m16"])
+        self.assertEqual(
+            infer_assignments("Put the M16x99 bolt in the hole.", b, g), []
+        )
+
+    def test_verified_prefix_keeps_only_the_pending_step(self):
+        bolt_start = scene("bolt_m16x50", (0.15, -0.14, 0.03))
+        bolt_goal = scene("bolt_m16x50", SEATS["bore_m16"])
+        for role in self.goal:
+            self.start[role]["detections"].extend(bolt_start[role]["detections"])
+            self.goal[role]["detections"].extend(bolt_goal[role]["detections"])
+        text = "Seat the nut in its matching pocket, then put the bolt into its hole."
+        plan = infer_assignments(text, self.start, self.goal)
+        self.assertEqual(len(plan), 2)
+        for role in self.goal:
+            self.start[role]["detections"] = [
+                d
+                for d in self.start[role]["detections"]
+                if d["class_name"] != "nut_m24"
+            ]
+        remaining = infer_assignments(text, self.start, self.goal, completed=plan[:1])
+        self.assertEqual([(a.order, a.seat_name) for a in remaining], [(1, "bore_m16")])
+
     def test_single_view_registered_is_insufficient(self):
         self.assertFalse(_localize({"left": self.start["left"]}))
 
@@ -218,12 +327,26 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--shard", nargs="+", type=Path, required=True)
     p.add_argument("--weights", type=Path)
+    p.add_argument(
+        "--damage",
+        choices=(
+            "none",
+            "missing_goal",
+            "one_goal_view",
+            "missing_current",
+            "unknown_size",
+            "weak_contradiction",
+            "strong_contradiction",
+        ),
+        default="none",
+    )
     p.add_argument("--out", type=Path)
     args = p.parse_args()
     model = Perception(args.weights) if args.weights else None
-    results = [r for root in args.shard for r in score_shard(root, model)]
+    results = [r for root in args.shard for r in score_shard(root, model, args.damage)]
     summary = {
         "rows": len(results),
+        "damage": args.damage,
         "outcomes": dict(Counter(r["status"] for r in results)),
         "mode": "checkpoint" if model else "label-conditioned",
         "model_revision": model.revision if model else None,
