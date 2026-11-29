@@ -1,0 +1,2700 @@
+{
+  "protocol": "modular-coverage-comparison-v1",
+  "baseline_fingerprint": "83cfed9497e6bad0e63da282763c523a7d1d393af4885bd855dfbad810268cc0",
+  "candidate_fingerprint": "a1464302407c9edea980936a65f8839dd93d1e7b5eef3dfcf4ef6e8b83075010",
+  "summary": {
+    "expected": 56,
+    "matched": 56,
+    "transitions": {
+      "unsupported->failed": 20,
+      "unsupported->success": 21,
+      "unsupported->unsupported": 15
+    },
+    "baseline": {
+      "attempted": 56,
+      "status_counts": {
+        "success": 0,
+        "failed": 0,
+        "unsupported": 56,
+        "runtime_error": 0
+      },
+      "supported": 0,
+      "success_over_attempted": {
+        "numerator": 0,
+        "denominator": 56
+      },
+      "success_over_supported": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "precision_over_successes": {
+        "n": 0,
+        "mean": null
+      },
+      "steps_over_applied_rollouts": {
+        "n": 0,
+        "mean": null
+      },
+      "steps_over_successes": {
+        "n": 0,
+        "mean": null
+      },
+      "score_over_scored": {
+        "n": 0,
+        "mean": null
+      },
+      "protective_stops": 0
+    },
+    "candidate": {
+      "attempted": 56,
+      "status_counts": {
+        "success": 21,
+        "failed": 20,
+        "unsupported": 15,
+        "runtime_error": 0
+      },
+      "supported": 41,
+      "success_over_attempted": {
+        "numerator": 21,
+        "denominator": 56
+      },
+      "success_over_supported": {
+        "numerator": 21,
+        "denominator": 41
+      },
+      "precision_over_successes": {
+        "n": 21,
+        "mean": 0.953214
+      },
+      "steps_over_applied_rollouts": {
+        "n": 41,
+        "mean": 469.585366
+      },
+      "steps_over_successes": {
+        "n": 21,
+        "mean": 420.857143
+      },
+      "score_over_scored": {
+        "n": 41,
+        "mean": 47.082851
+      },
+      "protective_stops": 16
+    },
+    "precision_delta_both_success": {
+      "n": 0,
+      "mean": null
+    },
+    "steps_delta_both_success": {
+      "n": 0,
+      "mean": null
+    },
+    "steps_delta_both_rolled": {
+      "n": 0,
+      "mean": null
+    }
+  },
+  "per_task": {
+    "ours_tray_n24": {
+      "expected": 8,
+      "matched": 8,
+      "transitions": {
+        "unsupported->failed": 2,
+        "unsupported->success": 3,
+        "unsupported->unsupported": 3
+      },
+      "baseline": {
+        "attempted": 8,
+        "status_counts": {
+          "success": 0,
+          "failed": 0,
+          "unsupported": 8,
+          "runtime_error": 0
+        },
+        "supported": 0,
+        "success_over_attempted": {
+          "numerator": 0,
+          "denominator": 8
+        },
+        "success_over_supported": {
+          "numerator": 0,
+          "denominator": 0
+        },
+        "precision_over_successes": {
+          "n": 0,
+          "mean": null
+        },
+        "steps_over_applied_rollouts": {
+          "n": 0,
+          "mean": null
+        },
+        "steps_over_successes": {
+          "n": 0,
+          "mean": null
+        },
+        "score_over_scored": {
+          "n": 0,
+          "mean": null
+        },
+        "protective_stops": 0
+      },
+      "candidate": {
+        "attempted": 8,
+        "status_counts": {
+          "success": 3,
+          "failed": 2,
+          "unsupported": 3,
+          "runtime_error": 0
+        },
+        "supported": 5,
+        "success_over_attempted": {
+          "numerator": 3,
+          "denominator": 8
+        },
+        "success_over_supported": {
+          "numerator": 3,
+          "denominator": 5
+        },
+        "precision_over_successes": {
+          "n": 3,
+          "mean": 1.0
+        },
+        "steps_over_applied_rollouts": {
+          "n": 5,
+          "mean": 718.6
+        },
+        "steps_over_successes": {
+          "n": 3,
+          "mean": 397.666667
+        },
+        "score_over_scored": {
+          "n": 5,
+          "mean": 54.941223
+        },
+        "protective_stops": 0
+      },
+      "precision_delta_both_success": {
+        "n": 0,
+        "mean": null
+      },
+      "steps_delta_both_success": {
+        "n": 0,
+        "mean": null
+      },
+      "steps_delta_both_rolled": {
+        "n": 0,
+        "mean": null
+      }
+    },
+    "ours_tray_n30": {
+      "expected": 8,
+      "matched": 8,
+      "transitions": {
+        "unsupported->success": 5,
+        "unsupported->unsupported": 3
+      },
+      "baseline": {
+        "attempted": 8,
+        "status_counts": {
+          "success": 0,
+          "failed": 0,
+          "unsupported": 8,
+          "runtime_error": 0
+        },
+        "supported": 0,
+        "success_over_attempted": {
+          "numerator": 0,
+          "denominator": 8
+        },
+        "success_over_supported": {
+          "numerator": 0,
+          "denominator": 0
+        },
+        "precision_over_successes": {
+          "n": 0,
+          "mean": null
+        },
+        "steps_over_applied_rollouts": {
+          "n": 0,
+          "mean": null
+        },
+        "steps_over_successes": {
+          "n": 0,
+          "mean": null
+        },
+        "score_over_scored": {
+          "n": 0,
+          "mean": null
+        },
+        "protective_stops": 0
+      },
+      "candidate": {
+        "attempted": 8,
+        "status_counts": {
+          "success": 5,
+          "failed": 0,
+          "unsupported": 3,
+          "runtime_error": 0
+        },
+        "supported": 5,
+        "success_over_attempted": {
+          "numerator": 5,
+          "denominator": 8
+        },
+        "success_over_supported": {
+          "numerator": 5,
+          "denominator": 5
+        },
+        "precision_over_successes": {
+          "n": 5,
+          "mean": 1.0
+        },
+        "steps_over_applied_rollouts": {
+          "n": 5,
+          "mean": 424.4
+        },
+        "steps_over_successes": {
+          "n": 5,
+          "mean": 424.4
+        },
+        "score_over_scored": {
+          "n": 5,
+          "mean": 89.997824
+        },
+        "protective_stops": 0
+      },
+      "precision_delta_both_success": {
+        "n": 0,
+        "mean": null
+      },
+      "steps_delta_both_success": {
+        "n": 0,
+        "mean": null
+      },
+      "steps_delta_both_rolled": {
+        "n": 0,
+        "mean": null
+      }
+    },
+    "ours_tray_n36": {
+      "expected": 8,
+      "matched": 8,
+      "transitions": {
+        "unsupported->failed": 1,
+        "unsupported->success": 4,
+        "unsupported->unsupported": 3
+      },
+      "baseline": {
+        "attempted": 8,
+        "status_counts": {
+          "success": 0,
+          "failed": 0,
+          "unsupported": 8,
+          "runtime_error": 0
+        },
+        "supported": 0,
+        "success_over_attempted": {
+          "numerator": 0,
+          "denominator": 8
+        },
+        "success_over_supported": {
+          "numerator": 0,
+          "denominator": 0
+        },
+        "precision_over_successes": {
+          "n": 0,
+          "mean": null
+        },
+        "steps_over_applied_rollouts": {
+          "n": 0,
+          "mean": null
+        },
+        "steps_over_successes": {
+          "n": 0,
+          "mean": null
+        },
+        "score_over_scored": {
+          "n": 0,
+          "mean": null
+        },
+        "protective_stops": 0
+      },
+      "candidate": {
+        "attempted": 8,
+        "status_counts": {
+          "success": 4,
+          "failed": 1,
+          "unsupported": 3,
+          "runtime_error": 0
+        },
+        "supported": 5,
+        "success_over_attempted": {
+          "numerator": 4,
+          "denominator": 8
+        },
+        "success_over_supported": {
+          "numerator": 4,
+          "denominator": 5
+        },
+        "precision_over_successes": {
+          "n": 4,
+          "mean": 1.0
+        },
+        "steps_over_applied_rollouts": {
+          "n": 5,
+          "mean": 411.2
+        },
+        "steps_over_successes": {
+          "n": 4,
+          "mean": 433.25
+        },
+        "score_over_scored": {
+          "n": 5,
+          "mean": 72.37901
+        },
+        "protective_stops": 1
+      },
+      "precision_delta_both_success": {
+        "n": 0,
+        "mean": null
+      },
+      "steps_delta_both_success": {
+        "n": 0,
+        "mean": null
+      },
+      "steps_delta_both_rolled": {
+        "n": 0,
+        "mean": null
+      }
+    },
+    "ours_tray_w33": {
+      "expected": 8,
+      "matched": 8,
+      "transitions": {
+        "unsupported->failed": 2,
+        "unsupported->success": 6
+      },
+      "baseline": {
+        "attempted": 8,
+        "status_counts": {
+          "success": 0,
+          "failed": 0,
+          "unsupported": 8,
+          "runtime_error": 0
+        },
+        "supported": 0,
+        "success_over_attempted": {
+          "numerator": 0,
+          "denominator": 8
+        },
+        "success_over_supported": {
+          "numerator": 0,
+          "denominator": 0
+        },
+        "precision_over_successes": {
+          "n": 0,
+          "mean": null
+        },
+        "steps_over_applied_rollouts": {
+          "n": 0,
+          "mean": null
+        },
+        "steps_over_successes": {
+          "n": 0,
+          "mean": null
+        },
+        "score_over_scored": {
+          "n": 0,
+          "mean": null
+        },
+        "protective_stops": 0
+      },
+      "candidate": {
+        "attempted": 8,
+        "status_counts": {
+          "success": 6,
+          "failed": 2,
+          "unsupported": 0,
+          "runtime_error": 0
+        },
+        "supported": 8,
+        "success_over_attempted": {
+          "numerator": 6,
+          "denominator": 8
+        },
+        "success_over_supported": {
+          "numerator": 6,
+          "denominator": 8
+        },
+        "precision_over_successes": {
+          "n": 6,
+          "mean": 1.0
+        },
+        "steps_over_applied_rollouts": {
+          "n": 8,
+          "mean": 392.5
+        },
+        "steps_over_successes": {
+          "n": 6,
+          "mean": 407.666667
+        },
+        "score_over_scored": {
+          "n": 8,
+          "mean": 69.016056
+        },
+        "protective_stops": 2
+      },
+      "precision_delta_both_success": {
+        "n": 0,
+        "mean": null
+      },
+      "steps_delta_both_success": {
+        "n": 0,
+        "mean": null
+      },
+      "steps_delta_both_rolled": {
+        "n": 0,
+        "mean": null
+      }
+    },
+    "ours_hole_b24": {
+      "expected": 8,
+      "matched": 8,
+      "transitions": {
+        "unsupported->failed": 2,
+        "unsupported->success": 3,
+        "unsupported->unsupported": 3
+      },
+      "baseline": {
+        "attempted": 8,
+        "status_counts": {
+          "success": 0,
+          "failed": 0,
+          "unsupported": 8,
+          "runtime_error": 0
+        },
+        "supported": 0,
+        "success_over_attempted": {
+          "numerator": 0,
+          "denominator": 8
+        },
+        "success_over_supported": {
+          "numerator": 0,
+          "denominator": 0
+        },
+        "precision_over_successes": {
+          "n": 0,
+          "mean": null
+        },
+        "steps_over_applied_rollouts": {
+          "n": 0,
+          "mean": null
+        },
+        "steps_over_successes": {
+          "n": 0,
+          "mean": null
+        },
+        "score_over_scored": {
+          "n": 0,
+          "mean": null
+        },
+        "protective_stops": 0
+      },
+      "candidate": {
+        "attempted": 8,
+        "status_counts": {
+          "success": 3,
+          "failed": 2,
+          "unsupported": 3,
+          "runtime_error": 0
+        },
+        "supported": 5,
+        "success_over_attempted": {
+          "numerator": 3,
+          "denominator": 8
+        },
+        "success_over_supported": {
+          "numerator": 3,
+          "denominator": 5
+        },
+        "precision_over_successes": {
+          "n": 3,
+          "mean": 0.672496
+        },
+        "steps_over_applied_rollouts": {
+          "n": 5,
+          "mean": 403.2
+        },
+        "steps_over_successes": {
+          "n": 3,
+          "mean": 448.0
+        },
+        "score_over_scored": {
+          "n": 5,
+          "mean": 50.171238
+        },
+        "protective_stops": 2
+      },
+      "precision_delta_both_success": {
+        "n": 0,
+        "mean": null
+      },
+      "steps_delta_both_success": {
+        "n": 0,
+        "mean": null
+      },
+      "steps_delta_both_rolled": {
+        "n": 0,
+        "mean": null
+      }
+    },
+    "ours_hole_b30": {
+      "expected": 8,
+      "matched": 8,
+      "transitions": {
+        "unsupported->failed": 5,
+        "unsupported->unsupported": 3
+      },
+      "baseline": {
+        "attempted": 8,
+        "status_counts": {
+          "success": 0,
+          "failed": 0,
+          "unsupported": 8,
+          "runtime_error": 0
+        },
+        "supported": 0,
+        "success_over_attempted": {
+          "numerator": 0,
+          "denominator": 8
+        },
+        "success_over_supported": {
+          "numerator": 0,
+          "denominator": 0
+        },
+        "precision_over_successes": {
+          "n": 0,
+          "mean": null
+        },
+        "steps_over_applied_rollouts": {
+          "n": 0,
+          "mean": null
+        },
+        "steps_over_successes": {
+          "n": 0,
+          "mean": null
+        },
+        "score_over_scored": {
+          "n": 0,
+          "mean": null
+        },
+        "protective_stops": 0
+      },
+      "candidate": {
+        "attempted": 8,
+        "status_counts": {
+          "success": 0,
+          "failed": 5,
+          "unsupported": 3,
+          "runtime_error": 0
+        },
+        "supported": 5,
+        "success_over_attempted": {
+          "numerator": 0,
+          "denominator": 8
+        },
+        "success_over_supported": {
+          "numerator": 0,
+          "denominator": 5
+        },
+        "precision_over_successes": {
+          "n": 0,
+          "mean": null
+        },
+        "steps_over_applied_rollouts": {
+          "n": 5,
+          "mean": 363.6
+        },
+        "steps_over_successes": {
+          "n": 0,
+          "mean": null
+        },
+        "score_over_scored": {
+          "n": 5,
+          "mean": 1.530341
+        },
+        "protective_stops": 5
+      },
+      "precision_delta_both_success": {
+        "n": 0,
+        "mean": null
+      },
+      "steps_delta_both_success": {
+        "n": 0,
+        "mean": null
+      },
+      "steps_delta_both_rolled": {
+        "n": 0,
+        "mean": null
+      }
+    },
+    "ours_washer_hole": {
+      "expected": 8,
+      "matched": 8,
+      "transitions": {
+        "unsupported->failed": 8
+      },
+      "baseline": {
+        "attempted": 8,
+        "status_counts": {
+          "success": 0,
+          "failed": 0,
+          "unsupported": 8,
+          "runtime_error": 0
+        },
+        "supported": 0,
+        "success_over_attempted": {
+          "numerator": 0,
+          "denominator": 8
+        },
+        "success_over_supported": {
+          "numerator": 0,
+          "denominator": 0
+        },
+        "precision_over_successes": {
+          "n": 0,
+          "mean": null
+        },
+        "steps_over_applied_rollouts": {
+          "n": 0,
+          "mean": null
+        },
+        "steps_over_successes": {
+          "n": 0,
+          "mean": null
+        },
+        "score_over_scored": {
+          "n": 0,
+          "mean": null
+        },
+        "protective_stops": 0
+      },
+      "candidate": {
+        "attempted": 8,
+        "status_counts": {
+          "success": 0,
+          "failed": 8,
+          "unsupported": 0,
+          "runtime_error": 0
+        },
+        "supported": 8,
+        "success_over_attempted": {
+          "numerator": 0,
+          "denominator": 8
+        },
+        "success_over_supported": {
+          "numerator": 0,
+          "denominator": 8
+        },
+        "precision_over_successes": {
+          "n": 0,
+          "mean": null
+        },
+        "steps_over_applied_rollouts": {
+          "n": 8,
+          "mean": 563.5
+        },
+        "steps_over_successes": {
+          "n": 0,
+          "mean": null
+        },
+        "score_over_scored": {
+          "n": 8,
+          "mean": 4.146283
+        },
+        "protective_stops": 6
+      },
+      "precision_delta_both_success": {
+        "n": 0,
+        "mean": null
+      },
+      "steps_delta_both_success": {
+        "n": 0,
+        "mean": null
+      },
+      "steps_delta_both_rolled": {
+        "n": 0,
+        "mean": null
+      }
+    }
+  },
+  "pairs": [
+    {
+      "task": "ours_hole_b24",
+      "seed": 900000,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "failed",
+        "supported": true,
+        "end_reason": "protective_stop",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 339,
+        "score": 0.0,
+        "last_phase": "p0_bolt_m24x70.orient",
+        "protective_stop": {
+          "limit": "joint:J3",
+          "step": 339,
+          "value": -160.018
+        }
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_hole_b24",
+      "seed": 900001,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_hole_b24",
+      "seed": 900002,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "success",
+        "supported": true,
+        "end_reason": "done",
+        "failure_code": null,
+        "precision": 0.6617900748736988,
+        "quality_limit": "bolt_m24x70 position",
+        "steps": 447,
+        "score": 82.73739196782846,
+        "last_phase": "p0_bolt_m24x70.release",
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_hole_b24",
+      "seed": 900003,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_hole_b24",
+      "seed": 900004,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "success",
+        "supported": true,
+        "end_reason": "done",
+        "failure_code": null,
+        "precision": 0.9196943548591543,
+        "quality_limit": "bolt_m24x70 position",
+        "steps": 450,
+        "score": 87.61249177430344,
+        "last_phase": "p0_bolt_m24x70.release",
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_hole_b24",
+      "seed": 900005,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "success",
+        "supported": true,
+        "end_reason": "done",
+        "failure_code": null,
+        "precision": 0.4360049507454428,
+        "quality_limit": "bolt_m24x70 position",
+        "steps": 447,
+        "score": 78.39173352458985,
+        "last_phase": "p0_bolt_m24x70.release",
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_hole_b24",
+      "seed": 900006,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_hole_b24",
+      "seed": 900007,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "failed",
+        "supported": true,
+        "end_reason": "protective_stop",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 333,
+        "score": 2.1145722733608032,
+        "last_phase": "p0_bolt_m24x70.orient",
+        "protective_stop": {
+          "limit": "tcp_force_n",
+          "step": 333,
+          "value": 153.9
+        }
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_hole_b30",
+      "seed": 900000,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "failed",
+        "supported": true,
+        "end_reason": "protective_stop",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 351,
+        "score": 0.0,
+        "last_phase": "p0_bolt_m30x100.orient",
+        "protective_stop": {
+          "limit": "joint:J3",
+          "step": 351,
+          "value": -160.077
+        }
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_hole_b30",
+      "seed": 900001,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_hole_b30",
+      "seed": 900002,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "failed",
+        "supported": true,
+        "end_reason": "protective_stop",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 355,
+        "score": 1.8037735229029135,
+        "last_phase": "p0_bolt_m30x100.orient",
+        "protective_stop": {
+          "limit": "plane:left",
+          "step": 355,
+          "value": 0.45
+        }
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_hole_b30",
+      "seed": 900003,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_hole_b30",
+      "seed": 900004,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "failed",
+        "supported": true,
+        "end_reason": "protective_stop",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 377,
+        "score": 2.0131559396655097,
+        "last_phase": "p0_bolt_m30x100.orient",
+        "protective_stop": {
+          "limit": "plane:left",
+          "step": 377,
+          "value": 0.452
+        }
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_hole_b30",
+      "seed": 900005,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "failed",
+        "supported": true,
+        "end_reason": "protective_stop",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 367,
+        "score": 2.5589534807806276,
+        "last_phase": "p0_bolt_m30x100.orient",
+        "protective_stop": {
+          "limit": "joint:J3",
+          "step": 367,
+          "value": -160.001
+        }
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_hole_b30",
+      "seed": 900006,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_hole_b30",
+      "seed": 900007,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "failed",
+        "supported": true,
+        "end_reason": "protective_stop",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 368,
+        "score": 1.2758206352172536,
+        "last_phase": "p0_bolt_m30x100.orient",
+        "protective_stop": {
+          "limit": "joint:J3",
+          "step": 368,
+          "value": -160.026
+        }
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_tray_n24",
+      "seed": 900000,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_tray_n24",
+      "seed": 900001,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "success",
+        "supported": true,
+        "end_reason": "done",
+        "failure_code": null,
+        "precision": 1.0,
+        "quality_limit": null,
+        "steps": 401,
+        "score": 90.81360264040961,
+        "last_phase": "p0_nut_m24.release",
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_tray_n24",
+      "seed": 900002,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "success",
+        "supported": true,
+        "end_reason": "done",
+        "failure_code": null,
+        "precision": 1.0,
+        "quality_limit": null,
+        "steps": 387,
+        "score": 91.3262893435147,
+        "last_phase": "p0_nut_m24.release",
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_tray_n24",
+      "seed": 900003,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_tray_n24",
+      "seed": 900004,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "success",
+        "supported": true,
+        "end_reason": "done",
+        "failure_code": null,
+        "precision": 1.0,
+        "quality_limit": null,
+        "steps": 405,
+        "score": 90.67040592723893,
+        "last_phase": "p0_nut_m24.release",
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_tray_n24",
+      "seed": 900005,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_tray_n24",
+      "seed": 900006,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "failed",
+        "supported": true,
+        "end_reason": "step_limit",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 1200,
+        "score": 0.8941147873603481,
+        "last_phase": "p0_nut_m24.hold",
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_tray_n24",
+      "seed": 900007,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "failed",
+        "supported": true,
+        "end_reason": "step_limit",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 1200,
+        "score": 1.001700154042608,
+        "last_phase": "p0_nut_m24.hold",
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_tray_n30",
+      "seed": 900000,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_tray_n30",
+      "seed": 900001,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "success",
+        "supported": true,
+        "end_reason": "done",
+        "failure_code": null,
+        "precision": 1.0,
+        "quality_limit": null,
+        "steps": 439,
+        "score": 89.50741560960523,
+        "last_phase": "p0_nut_m30.retreat",
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_tray_n30",
+      "seed": 900002,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "success",
+        "supported": true,
+        "end_reason": "done",
+        "failure_code": null,
+        "precision": 1.0,
+        "quality_limit": null,
+        "steps": 426,
+        "score": 89.94109070270042,
+        "last_phase": "p0_nut_m30.retreat",
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_tray_n30",
+      "seed": 900003,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_tray_n30",
+      "seed": 900004,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "success",
+        "supported": true,
+        "end_reason": "done",
+        "failure_code": null,
+        "precision": 1.0,
+        "quality_limit": null,
+        "steps": 418,
+        "score": 90.21459558414998,
+        "last_phase": "p0_nut_m30.release",
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_tray_n30",
+      "seed": 900005,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_tray_n30",
+      "seed": 900006,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "success",
+        "supported": true,
+        "end_reason": "done",
+        "failure_code": null,
+        "precision": 1.0,
+        "quality_limit": null,
+        "steps": 421,
+        "score": 90.11142267429486,
+        "last_phase": "p0_nut_m30.retreat",
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_tray_n30",
+      "seed": 900007,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "success",
+        "supported": true,
+        "end_reason": "done",
+        "failure_code": null,
+        "precision": 1.0,
+        "quality_limit": null,
+        "steps": 418,
+        "score": 90.21459558414998,
+        "last_phase": "p0_nut_m30.retreat",
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_tray_n36",
+      "seed": 900000,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_tray_n36",
+      "seed": 900001,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "success",
+        "supported": true,
+        "end_reason": "done",
+        "failure_code": null,
+        "precision": 1.0,
+        "quality_limit": null,
+        "steps": 442,
+        "score": 89.4091613110445,
+        "last_phase": "p0_nut_m36.retreat",
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_tray_n36",
+      "seed": 900002,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "failed",
+        "supported": true,
+        "end_reason": "protective_stop",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 323,
+        "score": 3.093340125617523,
+        "last_phase": "p0_nut_m36.lower",
+        "protective_stop": {
+          "limit": "tcp_force_n",
+          "step": 323,
+          "value": 158.2
+        }
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_tray_n36",
+      "seed": 900003,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_tray_n36",
+      "seed": 900004,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "success",
+        "supported": true,
+        "end_reason": "done",
+        "failure_code": null,
+        "precision": 1.0,
+        "quality_limit": null,
+        "steps": 441,
+        "score": 89.4418384493836,
+        "last_phase": "p0_nut_m36.retreat",
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_tray_n36",
+      "seed": 900005,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_tray_n36",
+      "seed": 900006,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "success",
+        "supported": true,
+        "end_reason": "done",
+        "failure_code": null,
+        "precision": 1.0,
+        "quality_limit": null,
+        "steps": 422,
+        "score": 90.07719501788696,
+        "last_phase": "p0_nut_m36.retreat",
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_tray_n36",
+      "seed": 900007,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "success",
+        "supported": true,
+        "end_reason": "done",
+        "failure_code": null,
+        "precision": 1.0,
+        "quality_limit": null,
+        "steps": 428,
+        "score": 89.87351704094735,
+        "last_phase": "p0_nut_m36.retreat",
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_tray_w33",
+      "seed": 900000,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "success",
+        "supported": true,
+        "end_reason": "done",
+        "failure_code": null,
+        "precision": 1.0,
+        "quality_limit": null,
+        "steps": 433,
+        "score": 89.70595475769156,
+        "last_phase": "p0_washer_m33.retreat",
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_tray_w33",
+      "seed": 900001,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "success",
+        "supported": true,
+        "end_reason": "done",
+        "failure_code": null,
+        "precision": 1.0,
+        "quality_limit": null,
+        "steps": 401,
+        "score": 90.81360264040961,
+        "last_phase": "p0_washer_m33.release",
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_tray_w33",
+      "seed": 900002,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "failed",
+        "supported": true,
+        "end_reason": "protective_stop",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 344,
+        "score": 4.2857142857142865,
+        "last_phase": "p0_washer_m33.lower",
+        "protective_stop": {
+          "limit": "tcp_force_n",
+          "step": 344,
+          "value": 152.7
+        }
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_tray_w33",
+      "seed": 900003,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "success",
+        "supported": true,
+        "end_reason": "done",
+        "failure_code": null,
+        "precision": 1.0,
+        "quality_limit": null,
+        "steps": 402,
+        "score": 90.77766999316952,
+        "last_phase": "p0_washer_m33.release",
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_tray_w33",
+      "seed": 900004,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "success",
+        "supported": true,
+        "end_reason": "done",
+        "failure_code": null,
+        "precision": 1.0,
+        "quality_limit": null,
+        "steps": 436,
+        "score": 89.60634365718954,
+        "last_phase": "p0_washer_m33.retreat",
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_tray_w33",
+      "seed": 900005,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "failed",
+        "supported": true,
+        "end_reason": "protective_stop",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 350,
+        "score": 4.2857142857142865,
+        "last_phase": "p0_washer_m33.lower",
+        "protective_stop": {
+          "limit": "tcp_force_n",
+          "step": 350,
+          "value": 153.7
+        }
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_tray_w33",
+      "seed": 900006,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "success",
+        "supported": true,
+        "end_reason": "done",
+        "failure_code": null,
+        "precision": 1.0,
+        "quality_limit": null,
+        "steps": 384,
+        "score": 91.43856189774725,
+        "last_phase": "p0_washer_m33.release",
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_tray_w33",
+      "seed": 900007,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "success",
+        "supported": true,
+        "end_reason": "done",
+        "failure_code": null,
+        "precision": 1.0,
+        "quality_limit": null,
+        "steps": 390,
+        "score": 91.21488376746271,
+        "last_phase": "p0_washer_m33.release",
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_washer_hole",
+      "seed": 900000,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "failed",
+        "supported": true,
+        "end_reason": "protective_stop",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 337,
+        "score": 4.13598354698784,
+        "last_phase": "p0_washer_m33.lower",
+        "protective_stop": {
+          "limit": "tcp_force_n",
+          "step": 337,
+          "value": 155.8
+        }
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_washer_hole",
+      "seed": 900001,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "failed",
+        "supported": true,
+        "end_reason": "protective_stop",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 357,
+        "score": 4.176857205472466,
+        "last_phase": "p0_washer_m33.lower",
+        "protective_stop": {
+          "limit": "tcp_force_n",
+          "step": 357,
+          "value": 151.4
+        }
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_washer_hole",
+      "seed": 900002,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "failed",
+        "supported": true,
+        "end_reason": "protective_stop",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 339,
+        "score": 4.112851381491869,
+        "last_phase": "p0_washer_m33.lower",
+        "protective_stop": {
+          "limit": "tcp_force_n",
+          "step": 339,
+          "value": 151.0
+        }
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_washer_hole",
+      "seed": 900003,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "failed",
+        "supported": true,
+        "end_reason": "protective_stop",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 364,
+        "score": 4.143510507484127,
+        "last_phase": "p0_washer_m33.lower",
+        "protective_stop": {
+          "limit": "tcp_force_n",
+          "step": 364,
+          "value": 151.5
+        }
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_washer_hole",
+      "seed": 900004,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "failed",
+        "supported": true,
+        "end_reason": "protective_stop",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 364,
+        "score": 4.189968905713947,
+        "last_phase": "p0_washer_m33.lower",
+        "protective_stop": {
+          "limit": "tcp_force_n",
+          "step": 364,
+          "value": 153.2
+        }
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_washer_hole",
+      "seed": 900005,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "failed",
+        "supported": true,
+        "end_reason": "step_limit",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 1200,
+        "score": 4.131678196726144,
+        "last_phase": "p0_washer_m33.hold",
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_washer_hole",
+      "seed": 900006,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "failed",
+        "supported": true,
+        "end_reason": "step_limit",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 1200,
+        "score": 4.12601988596615,
+        "last_phase": "p0_washer_m33.hold",
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    },
+    {
+      "task": "ours_washer_hole",
+      "seed": 900007,
+      "baseline": {
+        "status": "unsupported",
+        "supported": false,
+        "end_reason": "unsupported",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 0,
+        "score": null,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "failed",
+        "supported": true,
+        "end_reason": "protective_stop",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 347,
+        "score": 4.153392400579546,
+        "last_phase": "p0_washer_m33.lower",
+        "protective_stop": {
+          "limit": "tcp_force_n",
+          "step": 347,
+          "value": 151.9
+        }
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": null
+    }
+  ]
+}
