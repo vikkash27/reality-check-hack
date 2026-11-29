@@ -1,0 +1,42 @@
+{
+  "spawned_at": "2026-11-29T01:51:35.110190+00:00",
+  "app": "rc-modular-perception-training-b",
+  "jobs": {
+    "fast_segment": "active2520-fast-yolo11n-seg-after-main-8ep",
+    "shared_pose": "active2520-shared-yolo11s-pose-16ep",
+    "main_segment": "active2520-main-yolo11s-seg-16ep"
+  },
+  "handles": {
+    "fast_segment": "fc-01M8JG1EFC1PZGFY9KSRMH13HA",
+    "shared_pose": "fc-01M8JG07ZC0QPNWBNXSPB2PBPA",
+    "main_segment": "fc-01M8JG083R2SD599CEB02BA9R5"
+  },
+  "output_volume": "rc-perception-models",
+  "input_volume": "rc-data (read-only)",
+  "max_simultaneous_H100": 2,
+  "main_train_images": 36060,
+  "fast_train_images": 6000,
+  "validation_images": 2520,
+  "validation_parents": 420,
+  "protected_reserve_images": 29820,
+  "source_cut_images": 68400,
+  "val_every": 2,
+  "runtime_seconds": 21600,
+  "reserved_total_usd": 260.9895,
+  "allocation_usd": 285,
+  "reuse": "Shared11s pose epoch8 exports early then same optimizer continues16; mainseg queues behind fastseg",
+  "released_superseded_reservations": [
+    {
+      "job_id": "all-certified456-20261129T0139-yolo11s-seg",
+      "prior": 44.9787,
+      "startup_reserve_retained": 2
+    },
+    {
+      "job_id": "all-certified456-20261129T0139-yolo11s-pose",
+      "prior": 44.9787,
+      "startup_reserve_retained": 2
+    }
+  ],
+  "superseded_fast_call": "fc-01M8JG07V8S4R2GFGVQRGC2XES",
+  "priority": "Existing main16 pose and main16 segment first; fast8 requeued afterward; max2workers until main allocation confirmed"
+}

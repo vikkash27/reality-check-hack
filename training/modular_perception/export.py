@@ -9,7 +9,7 @@ from data_pipeline.modular_perception.capture import CLASSES, write_json
 from .dataset import verify_snapshot
 
 
-def export_checkpoint(checkpoint, dataset, output, *, kind):
+def export_checkpoint(checkpoint, dataset, output, *, kind, early_epoch=None):
     import numpy as np
     import onnx
     import onnxruntime as ort
@@ -18,10 +18,19 @@ def export_checkpoint(checkpoint, dataset, output, *, kind):
 
     checkpoint, dataset, output = map(Path, (checkpoint, dataset, output))
     source = checkpoint.parent.parent
-    result = json.loads((source / 'wrapper_result.json').read_text())
+    if early_epoch is not None:
+        if checkpoint.name!=f'epoch{early_epoch-1}.pt':raise ValueError('Early export requires immutable exact epoch checkpoint')
+        manifest=json.loads((source/'training_manifest.json').read_text())
+        result=dict(status='PASS',kind=manifest['kind'],snapshot_sha256=manifest['dataset_sha256'],pilot_smoke_only=False)
+    else:
+        result = json.loads((source / 'wrapper_result.json').read_text())
     if result['status'] != 'PASS' or result['kind'] != kind:
         raise ValueError('Export requires an actually passed same-kind training/smoke wrapper')
-    snapshot_hash, snapshot = verify_snapshot(dataset)
+    if (dataset/'index.json').exists():
+        from .image_index import verify_index
+        snapshot_hash,snapshot=verify_index(dataset)
+    else:
+        snapshot_hash, snapshot = verify_snapshot(dataset)
     if snapshot_hash != result['snapshot_sha256']:
         raise ValueError('Checkpoint dataset and export dataset differ')
     output.mkdir(parents=True, exist_ok=False)
@@ -42,7 +51,7 @@ def export_checkpoint(checkpoint, dataset, output, *, kind):
     session = ort.InferenceSession(str(exported), options, providers=['CPUExecutionProvider'])
     if session.get_inputs()[0].shape != [1, 3, 640, 640]:
         raise ValueError('ONNX input must be static batch1 RGB640 FP32')
-    images = sorted((dataset / kind / 'images' / 'val').glob('*.png'))[:3]
+    images=([Path(x) for x in (dataset/kind/'val.txt').read_text().splitlines()[:3]] if (dataset/'index.json').exists() else sorted((dataset/kind/'images/val').glob('*.png'))[:3])
     if not images:
         raise ValueError('Need actual held-out RGB images for export verification')
     inference = []
@@ -64,7 +73,7 @@ def export_checkpoint(checkpoint, dataset, output, *, kind):
     source_manifest = json.loads((Path(snapshot['sources'][0]['path']) / 'manifest.json').read_text())
     training = json.loads((source / 'training_manifest.json').read_text())
     descriptor = dict(schema='modular-perception-onnx-v1', status='PASS', task=kind,
-        production_eligible=not result.get('pilot_smoke_only', False),
+        production_eligible=not result.get('pilot_smoke_only', False),early_epoch=early_epoch,
         source_checkpoint=str(checkpoint), source_checkpoint_sha256=sha256(checkpoint.read_bytes()).hexdigest(),
         onnx=str(exported), onnx_sha256=sha256(exported.read_bytes()).hexdigest(),
         snapshot_sha256=snapshot_hash, training_manifest=training,

@@ -1,0 +1,42 @@
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR concurrent.futures._base.CancelledError
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR 
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR During handling of the above exception, another exception occurred:
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR 
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR Traceback (most recent call last):
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR   File "/root/rc_training.py", line 300, in durable_watch
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR     volume.reload()
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR   File "/usr/local/lib/python3.11/threading.py", line 327, in wait
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR     waiter.acquire()
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR KeyboardInterrupt
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR 
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR During handling of the above exception, another exception occurred:
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR 
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR Traceback (most recent call last):
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR   File "/usr/local/lib/python3.11/pathlib.py", line 1116, in mkdir
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR     os.mkdir(self, mode)
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR FileNotFoundError: [Errno 2] No such file or directory: '/data/training-watchers/b-production-watch-20261129b'
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR 
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR During handling of the above exception, another exception occurred:
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR 
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR Traceback (most recent call last):
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR   File "/pkg/modal/_runtime/container_io_manager.py", line 987, in handle_input_exception
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR     yield
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR   File "/pkg/modal/_container_entrypoint.py", line 189, in run_input_sync
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR     values = io_context.call_function_sync()
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR   File "/pkg/modal/_runtime/container_io_manager.py", line 266, in call_function_sync
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR     expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR   File "/root/rc_training.py", line 362, in durable_watch
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR     report();raise
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR     ^^^^^^^^
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR   File "/root/rc_training.py", line 296, in report
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR     save(state_path,state);volume.commit()
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR     ^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR   File "/root/rc_training.py", line 52, in save
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR     path.parent.mkdir(parents=True, exist_ok=True)
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR   File "/usr/local/lib/python3.11/pathlib.py", line 1120, in mkdir
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR     self.parent.mkdir(parents=True, exist_ok=True)
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR   File "/usr/local/lib/python3.11/pathlib.py", line 1116, in mkdir
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR     os.mkdir(self, mode)
+2026-11-29 01:31:52+00:00 fu-tP1MhVNBs5Aj7w6nBD8Llc ta-01M8JE1MQCA7YCP80MC1VR79JR PermissionError: [Errno 1] Operation not permitted: '/data/training-watchers'
