@@ -107,7 +107,9 @@ def main(args):
     counts=sample_report(train,train_rows,plan)
     counts["definition"]="One full permutation of all windows plus equal-probability phase-category draws, globally shuffled."
     report=dict(format="smolvla-ur-v1",gpu=torch.cuda.get_device_name(),torch=str(torch.__version__),
-                precision="FP32 parameters; BF16 CUDA autocast",steps=STEPS,batch=BATCH,
+                precision="BF16 CUDA autocast with mixed parameter storage",
+                trainable_dtype_elements={str(dtype):sum(p.numel() for p in params.values() if p.dtype==dtype)
+                                          for dtype in {p.dtype for p in params.values()}},steps=STEPS,batch=BATCH,
                 train=train.summary(),validation=val.summary(),physical_train_parents=len(set(train.parents)),
                 physical_validation_parents=len(set(val.parents)),train_tracks=len(train.parents),
                 state_mean=model.state_mean.tolist(),state_std=model.state_std.tolist(),camera_size=model.image_size,
