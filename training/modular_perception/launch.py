@@ -13,7 +13,7 @@ PROFILES = {
     'watch': dict(gpus=0, cpus=1, gib=2, timeout=10800),
     'export': dict(gpus=0, cpus=4, gib=8, timeout=600),
     'prepare': dict(gpus=0, cpus=2, gib=4, timeout=600),
-    'freeze': dict(gpus=0, cpus=16, gib=16, timeout=1800),
+    'freeze': dict(gpus=0, cpus=16, gib=16, timeout=1800, retries=2),
     'segment-smoke': dict(gpus=4, cpus=16, gib=128, timeout=900),
     'pose-smoke': dict(gpus=1, cpus=16, gib=64, timeout=900),
     'segment': dict(gpus=4, cpus=16, gib=128, timeout=5400),
@@ -24,7 +24,7 @@ PROFILES = {
 def reservation(profile):
     row = PROFILES[profile]
     # Include maximum 900s container startup plus120s drain beyond function timeout.
-    return round((row['timeout'] + 1020) * (row['gpus'] * H100_SECOND +
+    return round((1+row.get('retries',0)) * (row['timeout'] + 1020) * (row['gpus'] * H100_SECOND +
                  row['cpus'] * CPU_SECOND + row['gib'] * GIB_SECOND) * 1.25, 4)
 
 

@@ -10,6 +10,7 @@ from hashlib import sha256
 import json
 import os
 import signal
+import threading
 from pathlib import Path
 import subprocess
 import sys
@@ -60,11 +61,13 @@ def safe_data(path):
 
 
 @app.function(image=cpu_image, cpu=(16, 16), memory=(16384, 16384),
-              volumes={'/data': volume}, timeout=1800, retries=0, max_containers=1,
+              volumes={'/data': volume}, timeout=1800, retries=2, max_containers=1,
               scaledown_window=2)
 def freeze_snapshot(approval: str, dataset: str):
     os.environ['OPENBLAS_NUM_THREADS']='1'
-    from training.modular_perception.certify import freeze
+    from training.modular_perception.certify import freeze,verify_certificate
+    if (safe_data(dataset)/'production_certificate.json').exists():
+        return dict(certificate=verify_certificate(safe_data(dataset)),reused=True)
     started = time.monotonic()
     last_commit = [0.]
     def progress(row):
@@ -260,6 +263,20 @@ def run_training(kind, dataset, job_id, smoke, smoke_output, resume, deadline_ut
         raise
 
 
+def guarded_training(kind,dataset,job_id,smoke_output,resume,deadline_utc):
+    # Independent of child timeouts and the six-hour Modal ceiling.
+    done=threading.Event()
+    def enforce():
+        if not done.wait(5400):
+            os._exit(124)  # terminate this container and every GPU process it owns
+    thread=threading.Thread(target=enforce,name='budget-wall-stop',daemon=True)
+    thread.start()
+    try:
+        return run_training(kind,dataset,job_id,False,smoke_output,resume,deadline_utc)
+    finally:
+        done.set()
+
+
 @app.function(image=gpu_image, gpu='H100:4', cpu=(16, 16), memory=(131072, 131072),
               volumes={'/data': volume}, timeout=900, startup_timeout=900,
               retries=0, max_containers=1, scaledown_window=2)
@@ -275,17 +292,17 @@ def pose_smoke(dataset: str, job_id: str, deadline_utc: str):
 
 
 @app.function(image=gpu_image, gpu='H100:4', cpu=(16, 16), memory=(131072, 131072),
-              volumes={'/data': volume}, timeout=5400, startup_timeout=900,
+              volumes={'/data': volume}, timeout=21600, startup_timeout=900,
               retries=0, max_containers=1, scaledown_window=2)
 def segment(dataset: str, job_id: str, smoke_output: str, resume: str, deadline_utc: str):
-    return run_training('segment', dataset, job_id, False, smoke_output, resume, deadline_utc)
+    return guarded_training('segment',dataset,job_id,smoke_output,resume,deadline_utc)
 
 
 @app.function(image=gpu_image, gpu='H100', cpu=(16, 16), memory=(65536, 65536),
-              volumes={'/data': volume}, timeout=5400, startup_timeout=900,
+              volumes={'/data': volume}, timeout=21600, startup_timeout=900,
               retries=0, max_containers=1, scaledown_window=2)
 def pose(dataset: str, job_id: str, smoke_output: str, resume: str, deadline_utc: str):
-    return run_training('pose', dataset, job_id, False, smoke_output, resume, deadline_utc)
+    return guarded_training('pose',dataset,job_id,smoke_output,resume,deadline_utc)
 
 
 @app.function(image=cpu_image, cpu=(1,1), memory=(2048,2048),
@@ -298,6 +315,7 @@ def durable_watch(plan: dict, budget: dict):
                kinds={kind:'WAITING' for kind in ('segment','pose')},completed={},
                started_at=datetime.now(timezone.utc).isoformat())
     calls={}
+    dispatched={}
     started=time.monotonic()
     def report():
         state['updated_at']=datetime.now(timezone.utc).isoformat()
@@ -331,6 +349,7 @@ def durable_watch(plan: dict, budget: dict):
                     state['kinds'][kind]='BLOCKED_DEADLINE';continue
                 call=function.spawn(plan['dataset'],plan[kind+'_job'],str(root),'',plan['deadline_utc'])
                 calls[kind]=call
+                dispatched[kind]=time.monotonic()
                 state['handles'][kind]=call.object_id
                 state['kinds'][kind]='TRAINING'
                 report()
@@ -338,6 +357,10 @@ def durable_watch(plan: dict, budget: dict):
                 try:
                     result=call.get(timeout=0)
                 except TimeoutError:
+                    if name in dispatched and time.monotonic()-dispatched[name]>5520:
+                        call.cancel();del calls[name]
+                        state['kinds'][name]='CANCELLED_LOCAL_WALL_BUDGET'
+                        report()
                     continue
                 except BaseException as error:
                     del calls[name]
