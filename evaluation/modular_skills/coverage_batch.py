@@ -153,6 +153,21 @@ def import_rows(spec, imports):
     return imported
 
 
+def verify_resume(original, proposed):
+    """Keep an immutable run identity across retry and queue-only launcher changes."""
+    if original.keys() != proposed.keys():
+        raise ValueError("Run ID already exists with different frozen inputs")
+    for key in original:
+        if key in {"launcher_sha256", "cases"}:
+            continue
+        if original[key] != proposed[key]:
+            raise ValueError(f"Run ID already exists with different frozen inputs: {key}")
+    original_cases = {tuple(case) for case in original["cases"]}
+    proposed_cases = {tuple(case) for case in proposed["cases"]}
+    if original_cases != proposed_cases or len(original["cases"]) != len(proposed["cases"]):
+        raise ValueError("Run ID already exists with a different case bank")
+
+
 def case_path(output, case):
     panel, task, seed = case
     return output / "episodes" / panel / task / f"{seed}.json"

@@ -7,7 +7,7 @@ import unittest
 from evaluation.modular_skills.coverage import ROOT, case_row
 from evaluation.modular_skills.coverage_batch import (
     LEGACY_HARNESS, case_bank, case_path, import_rows, paired, save, select, summarize_directory,
-    trained_release,
+    trained_release, verify_resume,
 )
 from evaluation.modular_skills.coverage_policy import read_phase_trace
 
@@ -40,6 +40,15 @@ class CoverageBatchTests(unittest.TestCase):
             self.assertEqual(len(import_rows(spec, [directory, directory])), 1)
             with self.assertRaisesRegex(ValueError, "mismatch in controller"):
                 import_rows(dict(spec, controller={"fingerprint": "candidate-b"}), [directory])
+
+    def test_retry_metadata_does_not_change_run_identity(self):
+        spec = {"launcher_sha256": {"launcher": "original"}, "harness_sha256": {"physics": "pinned"},
+                "cases": [("public", "first", 900000), ("coverage", "second", 900001)]}
+        verify_resume(spec, dict(spec, launcher_sha256={"launcher": "retry"}, cases=list(reversed(spec["cases"]))))
+        with self.assertRaisesRegex(ValueError, "harness_sha256"):
+            verify_resume(spec, dict(spec, harness_sha256={"physics": "changed"}))
+        with self.assertRaisesRegex(ValueError, "different case bank"):
+            verify_resume(spec, dict(spec, cases=spec["cases"][:1]))
 
     def test_trained_receipt_requires_both_production_artifacts(self):
         descriptor = {"production_eligible": True, "onnx_sha256": "onnx", "source_checkpoint_sha256": "pt"}

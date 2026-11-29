@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import re
+import resource
 import runpy
 import sys
 import time
@@ -16,6 +17,7 @@ import modal
 from evaluation.modular_skills import coverage as physics
 from evaluation.modular_skills.coverage_batch import (
     case_bank, case_path, controller_identity, import_rows, read, save, select, trained_release,
+    verify_resume,
 )
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -104,11 +106,16 @@ def initialize(panel, revision):
 @app.function(image=image, volumes={"/data": volume}, cpu=CPU, memory=MEMORY_MB,
               timeout=TIMEOUT, max_containers=64, scaledown_window=2, retries=CASE_RETRIES,
               block_network=True)
-def evaluate_case(case, output, controller_sha, revision, expected_engine):
+def evaluate_case(case, output, controller_sha, revision, expected_engine, attempt_id):
+    started = time.monotonic()
+    cpu_started = time.process_time()
+    children = resource.getrusage(resource.RUSAGE_CHILDREN)
+    child_cpu_started = children.ru_utime + children.ru_stime
     panel, task, seed = case
     path = case_path(Path(output), case)
     if path.is_file():
-        return case
+        return {"case": case, "cached": True}
+    print(json.dumps({"coverage_case": case, "stage": "setup"}), flush=True)
     options, identity, provenance = initialize(panel, revision)
     actual_engine = {key: provenance[key] for key in expected_engine}
     if identity["fingerprint_sha256"] != controller_sha or actual_engine != expected_engine:
@@ -116,12 +123,23 @@ def evaluate_case(case, output, controller_sha, revision, expected_engine):
     if panel == "public" and task not in physics.PUBLIC_TASKS:
         raise ValueError("Non-public task in public panel")
     physics.init_worker(options)
+    setup = time.monotonic() - started
+    print(json.dumps({"coverage_case": case, "stage": "rollout", "setup_s": round(setup, 3)}), flush=True)
     row = physics.run_case((task, seed))
-    record = {"row": row, "runtime": provenance, "source": "modal",
-              "call_id": modal.current_function_call_id()}
+    children = resource.getrusage(resource.RUSAGE_CHILDREN)
+    timings = {
+        "setup_seconds": round(setup, 6),
+        "process_cpu_seconds": round(time.process_time() - cpu_started, 6),
+        "child_cpu_seconds": round(children.ru_utime + children.ru_stime - child_cpu_started, 6),
+        "affinity_cpus": len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else None,
+    }
+    record = {"row": row, "runtime": provenance, "source": "modal", "timings": timings,
+              "call_id": modal.current_function_call_id(), "attempt_id": attempt_id}
     save(path, record)
+    print(json.dumps({"coverage_case": case, "stage": "commit", "rollout_s": row["wall_seconds"]}), flush=True)
+    commit_started = time.monotonic()
     volume.commit()
-    return case
+    return {"case": case, "commit_seconds": round(time.monotonic() - commit_started, 6)}
 
 
 @app.function(image=image, volumes={"/data": volume}, cpu=.25, memory=512,
@@ -132,9 +150,10 @@ def evaluate(spec, requested, imported):
     call_id = modal.current_function_call_id()
     receipt = output / "launches" / f"{call_id}.json"
     run_path = output / "run.json"
-    if run_path.is_file() and read(run_path) != spec:
-        raise ValueError("Run ID already exists with different frozen inputs")
-    save(run_path, spec)
+    if run_path.is_file():
+        verify_resume(read(run_path), spec)
+    else:
+        save(run_path, spec)
     for case, record in imported:
         path = case_path(output, case)
         if not path.is_file():
@@ -142,22 +161,26 @@ def evaluate(spec, requested, imported):
     missing = [case for case in requested if not case_path(output, case).is_file()]
     launch = {"call_id": call_id, "requested": len(requested), "queued": len(missing),
               "previously_completed": len(requested) - len(missing),
+              "launcher_sha256": spec["launcher_sha256"], "case_retries": CASE_RETRIES,
               "reservation_usd": round(len(missing) * CASE_RESERVATION + DRIVER_RESERVATION, 2)}
     save(receipt, launch)
     volume.commit()
     print(json.dumps(launch), flush=True)
     args = [(case, str(output), spec["controller"]["fingerprint_sha256"],
-             spec["controller"]["revision"], spec["engine_identity"]) for case in missing]
+             spec["controller"]["revision"], spec["engine_identity"], call_id) for case in missing]
     errors = []
     completed = 0
+    commit_seconds = {}
     results = evaluate_case.starmap(args, return_exceptions=True) if args else ()
     for case, result in zip(missing, results, strict=True):
         if isinstance(result, Exception):
             errors.append({"case": case, "error": repr(result)})
         else:
             completed += 1
+            if "commit_seconds" in result:
+                commit_seconds["/".join(map(str, case))] = result["commit_seconds"]
     volume.reload()
-    launch.update(completed=completed, infrastructure_errors=errors,
+    launch.update(completed=completed, infrastructure_errors=errors, commit_seconds=commit_seconds,
                   wall_seconds=round(time.monotonic() - started, 2))
     save(receipt, launch)
     volume.commit()
