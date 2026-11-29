@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 from dataclasses import replace
 from time import monotonic
@@ -13,7 +14,7 @@ from hybrid.planner import plan_instruction
 from kinematics import HOME, TABLE_Z, arm, servo
 from transfer_dispatch.policy import TransferDispatchPolicy
 
-from .bounded_motion import guard_chunk
+from .bounded_motion import guard_chunk, jaws_above_block, limit_archived_contact, limit_carry_speed
 from .generic_policy import TrainedGenericPolicy, hold, placement_state
 from .generic_skills import GenericSkill, _pose_command, _rotation
 from .goal_assignment import _localize
@@ -134,6 +135,9 @@ class BoundedPolicy(TrainedGenericPolicy):
         self.target_recoveries = 0
         self.search_waypoints = 0
         self.last_recovery_reason = None
+        self.archived_recovery_assignment = None
+        self.archived_recovery_prior = None
+        self.nut_refinement = None
         self.tracking_seconds = 0.0
         self.tracking_step = None
         self.tracking_side_step = None
@@ -141,6 +145,12 @@ class BoundedPolicy(TrainedGenericPolicy):
         self.placement_observations = 0
         self.last_placement_event = None
         self.grasp_contradictions = 0
+        self.archive_allowances = {}
+        self.archive_served_parts = set()
+        self.archive_manual_step = False
+        self.part_release_horizons = {}
+        self.opened_parts = set()
+        self.part_transitions = []
 
     def _remaining_localization(self):
         live = (
@@ -185,6 +195,20 @@ class BoundedPolicy(TrainedGenericPolicy):
                     self.current[role]["bgr"] = self.current_bgr[role]
 
     def _observe(self, obs, *, all_views):
+        if (
+            isinstance(self.skill, GenericSkill)
+            and self.skill.stage == "descend"
+            and self.skill.name.startswith(("nut_", "washer_"))
+            and self.skill.pose is not None
+            and self.skill.pose.mode == "flat"
+        ):
+            # The descending hand can hide the wrist mask. Refresh both side
+            # views before the supported pickup fit's 40-step expiry.
+            side_step = min(
+                self.current.get(role, {}).get("observation_step", -24)
+                for role in ("left", "right")
+            )
+            all_views = all_views or int(obs["step"]) - side_step >= 24
         if isinstance(self.skill, GenericSkill) and self.skill.force_fresh_views:
             # A single synchronized triplet per recovery cycle. This is the
             # same vision stack used for servoing, at a different wrist pose.
@@ -223,6 +247,7 @@ class BoundedPolicy(TrainedGenericPolicy):
                 "recover",
             }
             or getattr(self.skill, "final_placement_active", False)
+            or (self.part_transitions and self.skill.stage == "localize")
             or (self.step_recovery is not None and self.step_recovery["carried"])
         )
         if tracking_stage and self._remaining_localization() <= max(
@@ -417,6 +442,10 @@ class BoundedPolicy(TrainedGenericPolicy):
         if self.step_recovery is None:
             skill = self.skill if skill is None else skill
             assignment = self.active if assignment is None else assignment
+            if assignment is None:
+                assignment = (
+                    self.archived_recovery_assignment or self._archived_laydown_assignment()
+                )
             carried = self.grip < 0.8 or (
                 skill is not None
                 and getattr(skill, "held", None) is not None
@@ -545,6 +574,35 @@ class BoundedPolicy(TrainedGenericPolicy):
         if int(obs["step"]) >= 1200:
             return hold(state["grip"], 1)
         ee = np.asarray(obs["proprio"]["ee_pos"], dtype=float)
+        if state["mode"] == "release":
+            # Confirm the commanded opening before another part can approach.
+            age = obs["step"] - state["release_start"]
+            if age < 12 or (age < 32 and obs["proprio"]["gripper"] < 0.8):
+                self.last_phase = "recovery_release"
+                return hold(1.0, 4)
+            if self._handoff_released_recovery(obs, state):
+                return self._execute(obs)
+            state.update(
+                mode="backoff",
+                start=int(obs["step"]),
+                origin=ee.copy(),
+                goal=ee + [0.0, 0.0, 0.025],
+                carried=False,
+                grip=1.0,
+                skill=None,
+                assignment=None,
+                search_index=0,
+                backoff_complete=False,
+                reobserve_attempts=0,
+                last_reobserve_step=None,
+            )
+            if not reachable(state["goal"]):
+                state["goal"] = ee.copy()
+            self.skill = self.active = None
+        if obs["step"] - state["start"] >= 160:
+            state.update(mode="release", release_start=int(obs["step"]))
+            self.last_phase = "recovery_release"
+            return hold(1.0, 4)
         if state["mode"] == "backoff":
             self.last_phase = "backoff"
             if (
@@ -552,6 +610,7 @@ class BoundedPolicy(TrainedGenericPolicy):
                 and obs["step"] - state["start"] < 40
             ):
                 return self._recovery_motion(obs, state["goal"], state["grip"])
+            state["backoff_complete"] = np.linalg.norm(ee - state["goal"]) <= 0.008
             state["mode"] = "observe"
         if state["mode"] == "guarded_approach":
             self.last_phase = "guarded_previous_approach"
@@ -571,7 +630,30 @@ class BoundedPolicy(TrainedGenericPolicy):
         self.last_phase = "reestimate_target"
         try:
             self._observe(obs, all_views=True)
+            step = int(obs["step"])
+            if (
+                state.get("backoff_complete", False)
+                and state.get("last_reobserve_step") != step
+                and all(
+                    self.current.get(role, {}).get("observation_step") == step
+                    for role in ("wrist", "left", "right")
+                )
+            ):
+                state["reobserve_attempts"] = state.get("reobserve_attempts", 0) + 1
+                state["last_reobserve_step"] = step
             estimates = self._infer(obs) if self.transform is not None else ()
+            if (
+                not state["carried"]
+                and state["requested"] is None
+                and self.transform is not None
+            ):
+                # The optical factories can abstain at the first viewpoint.
+                # Retry them on this newly observed triplet after the lift.
+                self.step_recovery = None
+                grounded = self._grounded_recovery(obs)
+                if grounded is not None:
+                    return grounded
+                self.step_recovery = state
             requested = state["requested"]
             compatible = [
                 a
@@ -584,7 +666,9 @@ class BoundedPolicy(TrainedGenericPolicy):
                 and self._assignment_goal(a, False) is not None
             ]
             if compatible:
-                state["assignment"] = max(compatible, key=lambda a: a.confidence)
+                state["assignment"] = min(
+                    compatible, key=lambda a: (a.order, -a.confidence)
+                )
                 self._remember_assignment(state["assignment"])
         except LocalizationBudgetExhausted:
             self.budget_fallbacks += 1
@@ -595,6 +679,13 @@ class BoundedPolicy(TrainedGenericPolicy):
             obs, state, assignment
         ):
             return self._execute(obs, already_fresh=True)
+        if state.get("reobserve_attempts", 0) >= 2:
+            # The best usable estimate is the measured reachable pose reached
+            # after backoff and one real observation/retry cycle. Do not descend
+            # again without new target evidence or consume the remaining part's time.
+            state.update(mode="release", release_start=int(obs["step"]))
+            self.last_phase = "recovery_release"
+            return hold(1.0, 4)
         if state["mode"] == "guarded_approach":
             return self._recovery_motion(obs, state["goal"], state["grip"])
         # No target estimate: keep the grasp and visit bounded, known reachable
@@ -609,6 +700,10 @@ class BoundedPolicy(TrainedGenericPolicy):
             offset = offsets[state["search_index"] % len(offsets)]
             state["search_index"] += 1
             candidate = state["origin"] + offset
+            # A previous source standoff may already have lifted the hand far
+            # above this incident's origin. A lateral camera move must not take
+            # the open fingers back down through the clutter they just cleared.
+            candidate[2] = max(candidate[2], ee[2])
             if reachable(candidate):
                 state["goal"] = candidate
                 break
@@ -617,6 +712,79 @@ class BoundedPolicy(TrainedGenericPolicy):
         self.search_waypoints += 1
         self.last_phase = "active_observation"
         return self._recovery_motion(obs, state["goal"], state["grip"])
+
+    def _set_part_horizon(self, skill, assignment, step):
+        key = self._assignment_identity(assignment)
+        if key not in self.part_release_horizons:
+            remaining = {self._assignment_identity(a) for a in self.plan}
+            remaining.difference_update(self.opened_parts)
+            # Each remaining part receives its share of the actual unused
+            # steps. The final part retains a finite release/retract reserve.
+            deadline = step + max(0, 1200 - step) // max(1, len(remaining))
+            self.part_release_horizons[key] = deadline
+        skill.part_release_step = self.part_release_horizons[key]
+
+    def _handoff_released_recovery(self, obs, state):
+        """Spend the remaining budget on another eligible part after a failed retry."""
+        if self.grip < 0.8 or float(obs["proprio"]["gripper"]) < 0.8:
+            return False
+        assignment = state["requested"] or state["assignment"]
+        if assignment is None:
+            return False
+        if not self._next_part(
+            obs, state["skill"], assignment, released_unresolved=True
+        ):
+            return False
+        self.opened_parts.add(self._assignment_identity(assignment))
+        self.step_recovery = None
+        self.route = "learned"
+        self.reason = "released_unresolved_part_handoff"
+        self.part_transitions[-1]["recovery_handoff"] = True
+        return True
+
+    def _next_part(self, obs, finished, assignment, *, released_unresolved=False):
+        """Resume the existing observed plan after an open and retract."""
+        if self.grip < 0.8 or float(obs["proprio"]["gripper"]) < 0.8:
+            return False
+        if not released_unresolved and (
+            not finished.done
+            and finished.reason != "final_released_placement_unverified"
+        ):
+            return False
+        for other in sorted(self.plan, key=lambda a: (a.order, -a.confidence)):
+            key = self._assignment_identity(other)
+            if (
+                other.source_class == assignment.source_class
+                or key in self.opened_parts
+            ):
+                continue
+            if (
+                other.support_class is not None
+                or self._assignment_goal(other, False) is None
+            ):
+                # Stacked placements require a new measurement of their support.
+                return False
+            # Reuse only the prior for the remaining part. GenericSkill starts
+            # in localize and requires a fresh identity/pose fit before contact.
+            self.active = other
+            self.skill = GenericSkill(other, obs["step"], self.command.copy())
+            self.skill.retry = self.retry
+            self.followup = self.stopped = self.pending = self.incident = None
+            self.followup_misses = 0
+            self.localizing_since = None
+            self.part_transitions.append(
+                {
+                    "step": int(obs["step"]),
+                    "from": assignment.source_class,
+                    "to": other.source_class,
+                    "verified_visually": bool(
+                        not released_unresolved and finished is not None and finished.done
+                    ),
+                }
+            )
+            self._remember_assignment(other)
+            return True
+        return False
 
     def _execute(self, obs, *, already_fresh=False):
         saved, assignment = self.skill, self.active
@@ -633,6 +801,8 @@ class BoundedPolicy(TrainedGenericPolicy):
                 resume_stage=stage,
             )
         self._remember_assignment(assignment)
+        if isinstance(saved, GenericSkill) and assignment is not None:
+            self._set_part_horizon(saved, assignment, int(obs["step"]))
         # The grasp waypoint is fixed during descent. Each action still reads
         # measured joints and palm pose. A guard-shortened chunk can be one
         # step long; refresh its visual target at a physical-step cadence.
@@ -680,6 +850,14 @@ class BoundedPolicy(TrainedGenericPolicy):
                 )
             if after.get("starts"):
                 self.last_placement_event = after
+            if (
+                assignment is not None
+                and saved.grip >= 0.8
+                and (after.get("releases") or saved.done)
+            ):
+                self.opened_parts.add(self._assignment_identity(assignment))
+                if self._next_part(obs, saved, assignment):
+                    return self._execute(obs)
             if after.get("releases") and saved.failed and saved.grip >= 0.8:
                 # A failed verification is a new planning decision. The old
                 # held-object transform is invalid after opening the fingers.
@@ -760,6 +938,302 @@ class BoundedPolicy(TrainedGenericPolicy):
                         0,
                     )
 
+    def _remember_archived_laydown(self, obs):
+        """Preserve a known M16 laydown prior and observed bore across abstention."""
+        from .generic_skills import BOLTS
+
+        policy = self.archived.original
+        leaf = self._archive_leaf()
+        if (
+            not getattr(policy, "fixture", False)
+            or getattr(policy, "active_name", None) != "smaller_bolt_to_hole"
+            or leaf is None
+            or getattr(leaf, "reason", None) != "unable_to_reacquire_after_regrasp"
+        ):
+            return
+        xy = np.asarray(getattr(leaf, "target", ()), dtype=float)
+        hole = np.asarray(getattr(leaf, "hole", ()), dtype=float)
+        if xy.shape != (2,) or hole.shape != (2,):
+            return
+        if type(leaf).__name__ == "ClearanceBoltSkill" and not leaf.regrasped:
+            # The clearance wrapper restores its old target after abstention.
+            # Recover the commanded landing prior, never treat it as a new fit.
+            offset = getattr(leaf, "offset", None)
+            xy = xy + (np.zeros(2) if offset is None else offset)
+            xy = xy + 0.105 * np.array([np.cos(leaf.heading), np.sin(leaf.heading)])
+        self.archived_recovery_prior = {
+            "source": np.r_[xy, TABLE_Z + BOLTS["bolt_m16x50"][3]],
+            "target": np.r_[hole, leaf.top],
+        }
+        self._archived_laydown_assignment()
+
+    def _archived_laydown_assignment(self):
+        from .goal_assignment import Assignment
+
+        if self.archived_recovery_prior is None or self.transform is None:
+            return None
+        rotation, translation = self.transform
+        source = rotation.T @ (self.archived_recovery_prior["source"] - translation)
+        target = rotation.T @ (self.archived_recovery_prior["target"] - translation)
+        if not np.isfinite(source).all() or not np.isfinite(target).all():
+            return
+        assignment = Assignment(
+            "bolt_m16x50", tuple(source), "bore_m16", tuple(target),
+            "inserted", 0.55, 0, evidence="locked_rgb",
+        )
+        if (
+            self._assignment_goal(assignment, True) is not None
+            and self._assignment_goal(assignment, False) is not None
+        ):
+            self.archived_recovery_assignment = assignment
+            self._remember_assignment(assignment)
+            return assignment
+        return None
+
+    def _ring_grip_proposal(self, obs, leaf, phase, proposal):
+        """Maintain a measured pinch around a thin ring through transport."""
+        if phase == "close" and (self.legacy_tick - leaf.stage_step >= 12):
+            measured = float(obs["proprio"]["gripper"])
+            if 0.19 < measured < 0.75 and not hasattr(leaf, "carry_opening"):
+                # A fully closed setpoint presses on the thin edge of the ring.
+                # Use its measured width with a small squeeze once seated.
+                leaf.carry_opening = max(0.0, measured - 0.015)
+                leaf.carry_episode = self.episode
+        if phase not in {"close", "lift", "transfer", "release"}:
+            leaf.__dict__.pop("carry_opening", None)
+            return proposal
+        opening = getattr(leaf, "carry_opening", None)
+        if opening is None or getattr(leaf, "carry_episode", None) != self.episode:
+            return proposal
+        rows = proposal.get("actions", [proposal])
+        updated = [dict(row, gripper=opening) if row["gripper"] == 0.0 else row for row in rows]
+        if proposal.get("type") == "action_chunk":
+            return dict(proposal, actions=updated)
+        return updated[0]
+
+    def _reacquire_loose_ring(self, obs):
+        """Reacquire a slipped ring from current images while the hand is clear."""
+        leaf = self._archive_leaf()
+        if leaf is None or not hasattr(leaf, "use_chromatic_rim"):
+            return
+        phase = leaf.stage
+        step = int(obs["step"])
+        pose = obs["proprio"]
+        # After a successful transfer the environment stops sending requests.
+        # Observe only after a settling interval, or a closed, empty grasp.
+        completed = phase == "finished" and self.legacy_tick - leaf.stage_step >= 12
+        lost_grip = phase == "transfer" and float(pose["gripper"]) < 0.18
+        if not (completed or lost_grip) or self.act_seconds > 80.0:
+            return
+        if getattr(leaf, "ring_retry_episode", None) != self.episode:
+            leaf.ring_retry_episode = self.episode
+            leaf.ring_retry_after = 0
+        if step < leaf.ring_retry_after:
+            return
+        leaf.ring_retry_after = step + 40
+        try:
+            self._observe(obs, all_views=True)
+        except LocalizationBudgetExhausted:
+            return
+        if any(self.current.get(role, {}).get("observation_step") != step
+               for role in ("wrist", "left", "right")):
+            return
+        part = _localize(self.current).get("washer_m33")
+        if self.transform is None or part is None or len(part.views) < 2:
+            return
+        rotation, shift = self.transform
+        point = rotation @ np.asarray(part.xyz) + shift
+        if (not np.isfinite(point).all() or not -0.020 < point[2] - TABLE_Z < 0.030
+                or np.linalg.norm(point[:2] - leaf.tray) < 0.045):
+            return
+        point[2] = TABLE_Z + 0.0025
+        overhead = point + [0, 0, 0.219]
+        if not reachable(point) or not reachable(overhead):
+            return
+        # The archived wrist rim fit must independently confirm the pickup
+        # before its next descent. Reinitialize the time in the leaf's clock.
+        leaf.target = point[:2].copy()
+        leaf.refined = False
+        leaf.stage = "approach"
+        leaf.stage_step = self.legacy_tick
+        self.selected_evidence = "fresh_multiview_ring_after_release"
+        self.targets.pop(("archived", type(leaf).__name__, "pickup"), None)
+
+    def _held_nut_wrist_error(self, leaf, state, obs, probe, expected):
+        from .generic_skills import _camera
+        from .nut_rim import SEATED_NUTS, flat_nut_rim
+
+        proprio = obs["proprio"]
+        actual = _rotation(proprio)
+        if (
+            getattr(leaf, "pose", None) != "lying"
+            or actual[2, 2] > -0.98
+            or not 0.08 < float(proprio["gripper"]) < 0.75
+        ):
+            self.nut_refinement["reason"] = "held_flat_pose_not_confirmed"
+            return None
+        camera = _camera("wrist", self.current["wrist"], probe.registration, proprio)
+        fit = flat_nut_rim(
+            self.current_bgr.get("wrist"), camera, expected, "nut_m30",
+            support_z=expected[2] - SEATED_NUTS["nut_m30"][0] / 2,
+        )
+        if fit is None or fit.residual_m > 0.0015:
+            self.nut_refinement["reason"] = "held_wrist_rim_occluded_or_inconsistent"
+            return None
+        local_error = actual.T @ (fit.center - expected)
+        if np.linalg.norm(local_error) > 0.012:
+            self.nut_refinement["reason"] = "rim_outside_known_jaw_vicinity"
+            return None
+        previous = state.get("wrist_rim")
+        palm = np.asarray(proprio["ee_pos"])
+        state["wrist_rim"] = {
+            "step": int(obs["step"]), "error": local_error.copy(), "palm": palm.copy()
+        }
+        self.nut_refinement["wrist_rim_residual_m"] = float(fit.residual_m)
+        self.nut_refinement["wrist_held_error_m"] = local_error.tolist()
+        if (
+            previous is None
+            or not 0 < obs["step"] - previous["step"] <= 24
+            or np.linalg.norm(palm - previous["palm"]) < 0.001
+            or np.linalg.norm(local_error - previous["error"]) > 0.0015
+        ):
+            self.nut_refinement["reason"] = "waiting_for_independent_wrist_rim_confirmation"
+            return None
+        self.nut_refinement["held_support"] = "two_current_calibrated_wrist_rims"
+        return actual @ ((local_error + previous["error"]) / 2)
+
+    def _refine_archived_nut(self, obs):
+        """Correct a still-held M30 nut using two current independent side views."""
+        from .goal_assignment import Assignment
+
+        leaf = self._archive_leaf()
+        if (
+            leaf is None
+            or type(leaf).__name__ != "NutSkill"
+            or leaf.stage != "lower"
+            or self.grip >= 0.8
+            or self.act_seconds >= 75.0
+        ):
+            return
+        release_z = leaf.top_z + leaf.held[2] + 0.0128 + 0.005
+        ee = np.asarray(obs["proprio"]["ee_pos"], dtype=float)
+        if (
+            abs(ee[2] - release_z) > 0.040
+            or np.linalg.norm(ee[:2] - leaf.place_xy) > 0.025
+        ):
+            return
+        step = int(obs["step"])
+        state = getattr(leaf, "placement_refinement", None)
+        if state is None:
+            state = leaf.placement_refinement = {
+                "start": step,
+                "last_step": step - 16,
+                "original_xy": np.asarray(leaf.place_xy).copy(),
+                "observations": 0,
+                "corrections": 0,
+            }
+        if (
+            step - state["start"] > 32
+            or step - state["last_step"] < 16
+            or state["observations"] >= 3
+        ):
+            return
+        state["last_step"] = step
+        state["observations"] += 1
+        self.nut_refinement = {
+            "step": step,
+            "observations": state["observations"],
+            "corrections": state["corrections"],
+            "total_shift_m": (leaf.place_xy - state["original_xy"]).tolist(),
+        }
+        try:
+            self._observe(obs, all_views=True)
+        except LocalizationBudgetExhausted:
+            return
+        if not all(
+            self.current.get(role, {}).get("observation_step") == step
+            for role in ("wrist", "left", "right")
+        ):
+            self.nut_refinement["reason"] = "triplet_not_current"
+            return
+        registration = self.transform
+        if registration is None:
+            from fixture.perception import fixture_targets
+            from kinematics import rz
+            from .goal_assignment import SEATS
+
+            seats = fixture_targets(obs)
+            if seats is None:
+                self.nut_refinement["reason"] = "fixture_not_registered"
+                return
+            rotation = rz(seats["fixture_yaw"])
+            translation = np.r_[seats["hole_xy"], seats["top_z"]] - rotation @ np.asarray(
+                SEATS["bore_m16"]
+            )
+            registration = rotation, translation
+            self.nut_refinement["registration"] = "calibrated_optical_goal_fixture"
+        else:
+            self.nut_refinement["registration"] = "learned_fixture"
+        rotation, translation = registration
+        mouth = np.r_[leaf.pocket, leaf.top_z]
+        target = rotation.T @ (mouth - translation)
+        assignment = Assignment(
+            "nut_m30", tuple(target), "hex_m30", tuple(target),
+            "inserted", 1.0, 0,
+        )
+        probe = GenericSkill(assignment, step, self.command)
+        probe.registration = registration
+        probe.resumed_alignment = True
+        probe.stage = "align"
+        probe.observation_step = step
+        probe.held = np.asarray(leaf.held).copy()
+        expected = np.asarray(obs["proprio"]["ee_pos"]) + _rotation(
+            obs["proprio"]
+        ) @ probe.held
+        rows = [
+            probe._held_error(role, self.current[role], obs["proprio"], expected, side=True)
+            for role in ("left", "right")
+        ]
+        if any(row is None for row in rows):
+            held_error = self._held_nut_wrist_error(leaf, state, obs, probe, expected)
+            if held_error is None:
+                return
+        else:
+            if (
+                np.linalg.norm(rows[0][1] - rows[1][1]) < 0.05
+                or np.linalg.norm((rows[0][0] - rows[1][0])[:2]) > 0.004
+            ):
+                self.nut_refinement["reason"] = "independent_views_disagree"
+                return
+            held_error = (rows[0][0] + rows[1][0]) / 2
+            self.nut_refinement["held_support"] = "two_current_registered_sides"
+        seat_bias = probe._side_destination_bias(self.current, obs["proprio"])
+        if seat_bias is None:
+            self.nut_refinement["reason"] = "pocket_not_confirmed_from_both_sides"
+            return
+        self.nut_refinement["pocket_support"] = ["left", "right"]
+        self.nut_refinement["pocket_bias_m"] = seat_bias.tolist()
+        self.nut_refinement["held_error_m"] = held_error.tolist()
+        error = seat_bias - held_error[:2]
+        if not np.isfinite(error).all() or np.linalg.norm(error) > 0.012:
+            self.nut_refinement["reason"] = "correction_outside_bound"
+            return
+        desired = state["original_xy"] + error
+        error = desired - np.asarray(leaf.place_xy)
+        error *= min(1.0, 0.002 / max(1e-9, np.linalg.norm(error)))
+        proposed = np.asarray(leaf.place_xy) + error
+        if np.linalg.norm(proposed - state["original_xy"]) > 0.006:
+            return
+        leaf.place_xy = proposed
+        state["corrections"] += 1
+        state["last_correction_m"] = error.tolist()
+        self.nut_refinement.update(
+            reason="calibrated_multiview_correction",
+            corrections=state["corrections"],
+            last_correction_m=error.tolist(),
+            total_shift_m=(leaf.place_xy - state["original_xy"]).tolist(),
+        )
+
     def _sync_archive(self):
         policy = self.archived.original
         if self.archived.goal is None:
@@ -769,9 +1243,136 @@ class BoundedPolicy(TrainedGenericPolicy):
             if leaf is not None and hasattr(leaf, "command"):
                 leaf.command = self.command.copy()
 
+    def _archive_part_budget(self, obs):
+        """Reserve equal physical-step shares for the native fixture sequence."""
+        policy = self.archived.original
+        if not getattr(policy, "fixture", False):
+            return None
+        for record in policy.finished:
+            name = record.get("skill")
+            if name is not None:
+                self.archive_served_parts.add(name)
+        leaf = getattr(policy, "active", None)
+        if leaf is None:
+            return None
+        if leaf.done or leaf.failed:
+            self.archive_served_parts.add(policy.active_name)
+            return None
+        step = int(obs["step"])
+        key = (len(policy.finished), policy.active_name)
+        if key not in self.archive_allowances:
+            start = self.legacy_origin if not policy.finished else step
+            self.archive_allowances[key] = {
+                "end": start + (1200 - start) // (len(policy.pending) + 1)
+            }
+        state = self.archive_allowances[key]
+        if ("opening" in state and state.get("released_leaf") is not leaf
+                and not state.get("extra_attempt") and 1200 - step >= 64
+                and all(isinstance(name, str) and name in self.archive_served_parts
+                        for name in policy.pending)):
+            # All other requested parts have had their turn. A freshly activated
+            # primitive can now spend the unused episode time on this deferred
+            # part, once. Its first attempt's elapsed deadline does not apply.
+            state = self.archive_allowances[key] = {"end": 1200, "extra_attempt": True}
+        remaining = state["end"] - step
+        if "start" not in state:
+            # A primitive already opening or retracting can complete its native
+            # handoff. The latest deadline still applies if it stalls there.
+            finishing = leaf.stage in {"open", "release", "retreat", "finished", "done"}
+            if remaining > (12 if finishing else 64):
+                return None
+            ee = np.asarray(obs["proprio"]["ee_pos"], dtype=float)
+            clearance = min(max(ee[2] + 0.030, TABLE_Z + 0.290), 0.32)
+            state.update(start=step, backoff=np.r_[ee[:2], clearance], observed=False)
+        ee = np.asarray(obs["proprio"]["ee_pos"], dtype=float)
+        self.archive_manual_step = True
+        self.last_phase = "part_budget_backoff"
+        self.reason = None
+        if step - state["start"] < 20 and remaining > 20 and ee[2] < state["backoff"][2] - 0.008:
+            return self._recovery_motion(obs, state["backoff"], self.grip)
+        if not state["observed"]:
+            try:
+                self._observe(obs, all_views=True)
+            except LocalizationBudgetExhausted:
+                pass
+            state["observed"] = True
+        target_xy = getattr(leaf, "place_xy", None)
+        if target_xy is None:
+            target_xy = getattr(leaf, "hole", None)
+        if self.grip < 0.8 and target_xy is not None and remaining > 14:
+            target = np.r_[target_xy, max(ee[2], state["backoff"][2])]
+            if reachable(target) and np.linalg.norm(ee[:2] - target[:2]) > 0.008:
+                self.last_phase = "part_budget_best_approach"
+                return self._recovery_motion(obs, target, self.grip)
+        self.last_phase = "part_budget_release"
+        opened_at = state.setdefault("opening", step)
+        if step - opened_at >= 6 or remaining <= 5:
+            leaf.failed, leaf.reason, leaf.stage = True, "budget_release_unverified", "finished"
+            state["released_leaf"] = leaf
+            self.archive_served_parts.add(policy.active_name)
+        return hold(1.0, min(4, max(1, remaining)))
+
+    def _guard_archived_fixture(self, obs):
+        from fixture.perception import _fixture
+        from kinematics import rz
+
+        leaf = self._archive_leaf()
+        if leaf is None:
+            return None
+        stage = getattr(leaf, "stage", None)
+        if stage == "release" and getattr(leaf, "clear_release_key", None) == (
+            self.episode, getattr(leaf, "stage_step", None)
+        ):
+            return "clear_release"
+        tray_bolt = hasattr(leaf, "lean") and hasattr(leaf, "tray")
+        fixture_bolt = getattr(leaf, "hole", None) is not None
+        if not ((tray_bolt and stage in {"lower", "release"}) or
+                (fixture_bolt and stage in {"approach", "descend", "retry"})):
+            leaf.fixture_contact_risk = False
+            return None
+        registration = _fixture(obs["goal"]["wrist"])
+        if registration is None:
+            return None
+        origin, yaw = registration
+        pose = obs["proprio"]
+        ee = np.asarray(pose["ee_pos"])
+        rot = _rotation(pose)
+        leaf.fixture_contact_risk = jaws_above_block(
+            ee[:2], rot[:, 1], origin, rz(yaw)[:2, :2], float(pose["gripper"])
+        )
+        if not leaf.fixture_contact_risk:
+            return None
+        if fixture_bolt and stage == "descend":
+            # The open jaws cannot reach a tabletop fastener through the deck.
+            # Abstention feeds the finite lift, three-view fit and retry route.
+            if ee[2] <= TABLE_Z + 0.115 + 0.133 + 0.015:
+                return leaf.stop("fixture_blocks_open_jaws")
+        if tray_bolt and np.linalg.norm(ee[:2] - leaf.tray) <= 0.020:
+            # Once aligned over the tray, release above the adjacent raised
+            # face if either follower overlaps it. Keep the release waypoint at
+            # the same clearance while the jaws open.
+            if stage == "lower" and ee[2] <= TABLE_Z + 0.115 + 0.133 + 0.025:
+                leaf.stage, leaf.stage_step = "release", self.legacy_tick
+            if leaf.stage == "release":
+                leaf.clear_release_key = (self.episode, leaf.stage_step)
+                return "clear_release"
+        return None
+
     def _archive_action(self, obs):
         if self.legacy_origin is None:
             self._start_archive(obs)
+        fixture_action = None
+        self.archive_manual_step = False
+        if self.legacy_tick > 0 and self.archived.goal is None:
+            budget_action = self._archive_part_budget(obs)
+            if budget_action is not None:
+                return budget_action
+            fixture_action = self._guard_archived_fixture(obs)
+            if isinstance(fixture_action, dict):
+                self.last_phase, self.reason = "failed", "fixture_blocks_open_jaws"
+                return fixture_action
+            self._reacquire_loose_ring(obs)
+            self._refine_archived_nut(obs)
         packet = dict(obs, step=self.legacy_tick)
         if self.last_phase in PICKUP_PHASES | {
             "start",
@@ -784,9 +1385,16 @@ class BoundedPolicy(TrainedGenericPolicy):
             result = self._localization_call("archive", self.archived.act, packet)
         else:
             result = self.archived.act(packet)
+        if fixture_action == "clear_release":
+            # Preserve the archive's release/retreat clock; cancel only its
+            # stale downward joint target while opening above the raised face.
+            result = hold(1.0, len(result.get("actions", [result])))
+            self._sync_archive()
         diag = self.archived.diagnostics()
         self.last_phase = str(diag.get("stage") or "archive").split("/")[-1]
         self.reason = diag.get("reason")
+        if self.last_phase == "failed" and self.archived.goal is None:
+            self._remember_archived_laydown(obs)
         return result
 
     def _learned_action(self, obs):
@@ -809,7 +1417,10 @@ class BoundedPolicy(TrainedGenericPolicy):
             xy = getattr(leaf, "xy", None)
         if xy is None or np.asarray(xy).shape != (2,):
             return None, None
-        return ("archived", type(leaf).__name__, "pickup"), np.r_[xy, TABLE_Z]
+        # A completed controlled laydown followed by a verified new pose fit
+        # starts a second pickup. Preserve jump checks within each pickup.
+        pickup = "regrasp" if getattr(leaf, "regrasped", False) else "pickup"
+        return ("archived", type(leaf).__name__, pickup), np.r_[xy, TABLE_Z]
 
     def _learned_geometry(self):
         a = self.active
@@ -818,6 +1429,7 @@ class BoundedPolicy(TrainedGenericPolicy):
         pickup = self.last_phase in PICKUP_PHASES
         point = a.source_xyz if pickup else a.target_xyz
         reason = "low_confidence" if a.confidence < 0.5 else None
+        part = None
         if pickup:
             part = _localize(self.current).get(a.source_class)
             if part is not None and part.confidence >= 0.5:
@@ -825,9 +1437,86 @@ class BoundedPolicy(TrainedGenericPolicy):
                     reason = "geometry_disagrees"
                 point = part.xyz
         rotation, translation = self.transform
+        base_point = rotation @ point + translation
+        skill = self.skill
+        fitted_pickup = a.source_class.startswith(("washer_", "nut_"))
+        if (
+            pickup
+            and fitted_pickup
+            and a.confidence >= 0.5
+            and isinstance(skill, GenericSkill)
+            and skill.assignment is a
+            and skill.name == a.source_class
+            and skill.stage in PICKUP_PHASES
+            and skill.pose is not None
+            and skill.pose.mode == "flat"
+        ):
+            # A missing triangulation can follow a valid flat pickup as the hand
+            # occludes one camera. Preserve the active skill's supported base-
+            # frame fit, with current mask confirmation and a finite expiry.
+            fitted = np.asarray(skill.pose.center, dtype=float)
+            if fitted.shape == (3,) and np.isfinite(fitted).all():
+                if np.linalg.norm(fitted - base_point) > JUMP_M:
+                    reason = "geometry_disagrees"
+                step = int(skill.observation_step or 0)
+                identity = self._assignment_identity(a)
+                previous = getattr(skill, "bounded_pickup_fit", None)
+                current_views = sum(
+                    view.get("observation_step") == step
+                    and any(
+                        detection["class_name"] == a.source_class
+                        and detection["confidence"] >= 0.5
+                        for detection in view.get("detections", ())
+                    )
+                    for view in self.current.values()
+                )
+                supported = (
+                    part is not None and part.confidence >= 0.5 and current_views >= 2
+                )
+                if not supported:
+                    from .generic_skills import _camera, _find
+
+                    for role, view in self.current.items():
+                        palm = np.asarray(view.get("observation_palm", ()), dtype=float)
+                        if (
+                            view.get("observation_step") != step
+                            or palm.shape != (7,)
+                            or not np.isfinite(palm).all()
+                        ):
+                            continue
+                        camera = _camera(
+                            role,
+                            view,
+                            skill.registration or self.transform,
+                            {"ee_pos": palm[:3], "ee_quat": palm[3:]},
+                        )
+                        match = (
+                            None
+                            if camera is None
+                            else _find(view, camera, a.source_class, fitted, 0.024)
+                        )
+                        if match is not None and match[1]["confidence"] >= 0.5:
+                            supported = True
+                            break
+                if supported and reason != "geometry_disagrees":
+                    skill.bounded_pickup_fit = {
+                        "identity": identity,
+                        "center": fitted.copy(),
+                        "step": step,
+                    }
+                    base_point = fitted
+                elif (
+                    previous is not None
+                    and previous["identity"] == identity
+                    and np.linalg.norm(previous["center"] - fitted) < CONSISTENT_M
+                    and 0 <= step - previous["step"] <= 40
+                ):
+                    base_point = fitted
+                elif reason is None:
+                    reason = "pickup_fit_unconfirmed"
         return (
             (a.source_class, a.seat_name, "pickup" if pickup else "place"),
-            rotation @ point + translation,
+            base_point,
             reason,
         )
 
@@ -931,6 +1620,13 @@ class BoundedPolicy(TrainedGenericPolicy):
             for a in self.plan
             if placement_state(a, current, self.goal_parts or {}) == "satisfied"
         )
+        pending = [a for a in self.plan if a not in completed]
+        required = None
+        if pending and re.search(r"\bthen\b", obs["instruction"], re.IGNORECASE):
+            first_order = min(a.order for a in pending)
+            required = {
+                self._assignment_identity(a) for a in pending if a.order == first_order
+            }
         # These factories perform their own real optical source/seat fits.
         for factory_name, factory in (
             ("fixture_sequence", fixture_sequence),
@@ -952,6 +1648,11 @@ class BoundedPolicy(TrainedGenericPolicy):
             except LocalizationBudgetExhausted:
                 sequence = None
             if sequence is None:
+                continue
+            if (
+                required is not None
+                and self._assignment_identity(sequence.assignment) not in required
+            ):
                 continue
             if any(
                 self._assignment_goal(a, True) is None
@@ -986,6 +1687,11 @@ class BoundedPolicy(TrainedGenericPolicy):
             candidates.append(self.last_consistent[1])
         for assignment in candidates:
             if assignment in completed:
+                continue
+            if (
+                required is not None
+                and self._assignment_identity(assignment) not in required
+            ):
                 continue
             source = current.get(assignment.source_class)
             if source is None or source.confidence < 0.35 or len(source.views) < 2:
@@ -1049,6 +1755,13 @@ class BoundedPolicy(TrainedGenericPolicy):
         return None
 
     def _archive_unresolved(self):
+        if self.last_phase == "finished" and self.reason == "placement_unverified":
+            # A completed release needs a short settling window. If practice
+            # still requests actions after it, reacquire from the new views.
+            if not hasattr(self, "_settling_since") or self._settling_since[0] != self.episode:
+                self._settling_since = (self.episode, self.legacy_tick)
+            return self.legacy_tick - self._settling_since[1] >= 24
+        self._settling_since = (self.episode, self.legacy_tick)
         if self.last_phase in {"hold", "missing", "failed"}:
             return True
         if self.last_phase == "await_score" and self.archived.goal is None:
@@ -1207,6 +1920,7 @@ class BoundedPolicy(TrainedGenericPolicy):
             return self.history[step]
         self.last_guard = None
         start = monotonic()
+        previous_phase = self.last_phase
         proposal = self._proposal(obs)
         if self.incident is not None:
             if self.localizing_since is None:
@@ -1218,6 +1932,35 @@ class BoundedPolicy(TrainedGenericPolicy):
                 )
         elif self.pending is None and self.incident is None:
             self.localizing_since = None
+        planned_count = len(proposal.get("actions", [proposal]))
+        archived = self.route == "archived" and self.pending is None
+        phase = previous_phase if previous_phase not in {"start", None} else self.last_phase
+        carry_limited = False
+        leaf = self._archive_leaf() if archived and self.archived.goal is None else None
+        if leaf is not None and hasattr(leaf, "use_chromatic_rim"):
+            proposal = self._ring_grip_proposal(obs, leaf, phase, proposal)
+        if leaf is not None and phase == "transfer" and hasattr(leaf, "use_chromatic_rim"):
+            # Bound tangential travel from the beginning of the transfer.
+            # The thin ring can slip well before the hand reaches the tray.
+            proposal, carry_limited = limit_carry_speed(proposal, self.command, 0.18)
+        if (isinstance(self.skill, GenericSkill) and self.skill.stage == "descend"
+                and self.skill.grasp is not None and len(self.plan) > 1
+                and proposal.get("type") == "action_chunk" and len(proposal["actions"]) > 2):
+            # Two steps per proprioceptive update while well above the fitted
+            # grasp. Four steps would divide the same 2 mm target-lead allowance
+            # over twice the duration. The exact swept speed/lead checks still
+            # apply to every row, including for a stationary or obstructed arm.
+            reach = 0.131 if self.skill.kind == "washer" else 0.1146
+            pickup_palm = self.skill.grasp - self.skill.grasp_rotation[:, 2] * reach
+            if obs["proprio"]["ee_pos"][2] - pickup_palm[2] > 0.035:
+                proposal = dict(proposal, actions=proposal["actions"][:2])
+                if "chunk_len" in proposal:
+                    proposal["chunk_len"] = 2
+        contact_limited = False
+        if archived:
+            proposal, contact_limited = limit_archived_contact(
+                proposal, self.command, np.asarray(obs["proprio"]["joint_pos"]), phase, leaf
+            )
         response, final_command, guard_reason = guard_chunk(
             proposal,
             self.command,
@@ -1242,7 +1985,11 @@ class BoundedPolicy(TrainedGenericPolicy):
             self.last_guard = guard_reason
         if self.route == "archived" and self.pending is None:
             self.legacy_tick += len(actions)
-            if len(actions) != len(proposal.get("actions", [proposal])):
+            if self.archive_manual_step:
+                self.archived.original.expected = self.legacy_tick
+                self.archived.original.opening = self.grip
+                self._sync_archive()
+            if len(actions) != planned_count:
                 # The archive accepted a longer proposal. Keep its next request
                 # and timeout clock on the number of steps actually emitted.
                 if self.archived.goal is not None:
@@ -1251,7 +1998,7 @@ class BoundedPolicy(TrainedGenericPolicy):
                     self.archived.original.expected = self.legacy_tick
                 else:
                     self.archived.original.baseline.next_step = self.legacy_tick
-            if guard_reason or self.legacy_origin != 0:
+            if guard_reason or carry_limited or contact_limited or len(actions) != planned_count or self.legacy_origin != 0:
                 self._sync_archive()
         elif self.skill is not None:
             self.skill.sync_command(self.command)
@@ -1312,4 +2059,6 @@ class BoundedPolicy(TrainedGenericPolicy):
             "placement_observations": self.placement_observations,
             "last_placement_event": self.last_placement_event,
             "grasp_contradictions": self.grasp_contradictions,
+            "part_transitions": list(self.part_transitions),
+            "nut_refinement": self.nut_refinement,
         }
