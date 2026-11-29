@@ -69,7 +69,7 @@ def evaluate(dataset, segment_descriptor, pose_descriptor, work):
                           map(float,seg.seg.class_result(class_rows[i])))) if i in class_rows else {})
         if count and not stats:
             raise ValueError(f"Missing metrics for supported class {name}")
-        parts[name] = dict(gt=count, status="measured" if count else "unsupported", **stats)
+        parts[name] = dict(gt=count, status="measured" if count else "unsupported", **(stats or dict.fromkeys(("precision", "recall", "mask_AP50", "mask_AP50_95"))))
     names = descriptors["pose"]["keypoint_names"]
     assert list(names[4:10]) == list(SEATS)[:6] and names[10:] == [f"tray_inner_{i}" for i in range(4)]
     groups = {seat: [] for seat in SEATS}
@@ -91,7 +91,7 @@ def evaluate(dataset, segment_descriptor, pose_descriptor, work):
                 h,w = res.orig_shape
                 gt[:,:2] *= [w,h]
             boxes = res.boxes.conf.cpu().numpy()
-            keypoints = res.keypoints.data.cpu().numpy()
+            keypoints = res.keypoints.data.cpu().numpy() if res.keypoints is not None else []
             for seat, indices in SEATS.items():
                 if gt is not None and not all(gt[indices,2] == 2):
                     ignored[seat] += 1

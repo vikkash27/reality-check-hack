@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / "rc-modal"))
 from rc_training import gpu_image, volume
 
 app = modal.App("rc-perception-heldout-stage1")
-image = gpu_image.add_local_file(ROOT / "evaluation/v0_stage_eval.py", "/app/v0_stage_eval.py")
+image = gpu_image.add_local_file(ROOT / "rc-modal/rc_training.py", "/app/rc_training.py").add_local_file(ROOT / "evaluation/v0_stage_eval.py", "/app/v0_stage_eval.py")
 
 
 @app.function(image=image, gpu="L4", cpu=(8,8), memory=(16384,16384), volumes={"/data":volume},
