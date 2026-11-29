@@ -6,7 +6,7 @@ import unittest
 
 from evaluation.modular_skills.coverage import ROOT, case_row
 from evaluation.modular_skills.coverage_batch import (
-    LEGACY_HARNESS, case_bank, case_path, completeness, import_rows, paired, save, select, summarize_directory,
+    LEGACY_HARNESS, case_bank, case_path, completeness, import_committed_run, import_rows, paired, save, select, summarize_directory,
     trained_release, verify_resume,
 )
 from evaluation.modular_skills.coverage_policy import read_phase_trace
@@ -60,6 +60,23 @@ class CoverageBatchTests(unittest.TestCase):
             verify_resume(spec, dict(spec, harness_sha256={"physics": "changed"}))
         with self.assertRaisesRegex(ValueError, "different case bank"):
             verify_resume(spec, dict(spec, cases=spec["cases"][:1]))
+
+    def test_cross_volume_resume_preserves_existing_case_and_runtime(self):
+        spec = {"run_id": "frozen", "cases": [("public", "existing", 900000), ("public", "missing", 900001)],
+                "engine_identity": {"mujoco": "4.0.1"}, "harness_sha256": {"physics": "exact"}}
+        case = tuple(spec["cases"][0])
+        row = case_row(case[1], case[2], "public")
+        row.update(status="failed", end_reason="step_limit", steps=1200)
+        record = {"row": row, "runtime": {"mujoco": "4.0.1", "platform": "Linux"}, "source": "modal"}
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            save(directory / "run.json", spec)
+            save(case_path(directory, case), record)
+            carried = import_committed_run(spec, directory)
+            self.assertEqual(list(carried), [case])
+            self.assertEqual(carried[case]["row"], row)
+            self.assertEqual(carried[case]["runtime"], record["runtime"])
+            self.assertIn("carried_over_run_sha256", carried[case])
 
     def test_trained_receipt_requires_exact_validation_above_both_thresholds(self):
         descriptor = {"production_eligible": True, "onnx_sha256": "onnx", "source_checkpoint_sha256": "pt",

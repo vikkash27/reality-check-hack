@@ -16,7 +16,7 @@ import modal
 
 from evaluation.modular_skills import coverage as physics
 from evaluation.modular_skills.coverage_batch import (
-    case_bank, case_path, controller_identity, import_rows, read, save, select, trained_release,
+    case_bank, case_path, controller_identity, import_committed_run, import_rows, read, save, select, trained_release,
     verify_resume,
 )
 
@@ -217,7 +217,8 @@ def build_spec(run_id, revision):
 
 @app.local_entrypoint()
 def launch(run_id: str, revision: str, max_spend_usd: float, stage: str = "full",
-           imports: str = "", receipt: str = "", trained_receipt: str = ""):
+           imports: str = "", receipt: str = "", trained_receipt: str = "",
+           carry_over: str = ""):
     if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]{2,90}", run_id):
         raise ValueError("Use a unique alphanumeric run ID")
     if stage not in {"smoke", "priority", "held-out", "full"}:
@@ -231,6 +232,10 @@ def launch(run_id: str, revision: str, max_spend_usd: float, stage: str = "full"
     if trained_receipt:
         spec["trained_candidate"] = trained_release(Path(trained_receipt), spec["controller"], weights)
     imported = import_rows(spec, [Path(path) for path in imports.split(",") if path])
+    if carry_over:
+        if VOLUME == "rc-data" or imports:
+            raise ValueError("Carry a complete read-only snapshot into the dedicated Volume")
+        imported = import_committed_run(spec, Path(carry_over))
     requested = select([tuple(case) for case in spec["cases"]], spec["splits"], stage)
     worst_case = len(set(requested) - imported.keys()) * CASE_RESERVATION + DRIVER_RESERVATION
     if not worst_case <= max_spend_usd <= 80.0:

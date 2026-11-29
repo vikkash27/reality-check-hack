@@ -206,6 +206,27 @@ def case_path(output, case):
     return output / "episodes" / panel / task / f"{seed}.json"
 
 
+def import_committed_run(spec, directory):
+    """Carry a read-only snapshot across Volumes without replaying committed cases."""
+    original = read(directory / "run.json")
+    verify_resume(original, spec)
+    original_sha = sha(directory / "run.json")
+    results = {}
+    for entry in spec["cases"]:
+        case = tuple(entry)
+        path = case_path(directory, case)
+        if not path.is_file():
+            continue
+        record = read(path)
+        row = record["row"]
+        if ((row["task"], row["seed"]) != case[1:]
+                or row["profile"] != ("public" if case[0] == "public" else "eval")
+                or any(record["runtime"][key] != value for key, value in spec["engine_identity"].items())):
+            raise ValueError(f"Invalid committed row in source Volume snapshot: {case}")
+        results[case] = dict(record, carried_over_run_sha256=original_sha)
+    return results
+
+
 def metrics(rows):
     result = summarize(rows)
     result["end_reasons"] = dict(Counter(row["end_reason"] or "unknown" for row in rows))
