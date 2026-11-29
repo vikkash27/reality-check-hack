@@ -27,6 +27,7 @@ CPUS = 16
 MEMORY_GIB = 64
 GPU_HOURLY_USD = GPU_COUNT * 3.95 + CPUS * .0473 + MEMORY_GIB * .008
 SMOKE_TIMEOUT = 120
+MODAL_SMOKE_TIMEOUT = 360
 TRAIN_TIMEOUT = 5700
 MODAL_TRAIN_TIMEOUT = 21600
 STARTUP_TIMEOUT = 600
@@ -84,7 +85,7 @@ def launch_command(dataset, repo, output, steps, batch, workers, save_freq, *, r
         f'--dataset.repo_id={repo}', f'--dataset.root={dataset}', '--dataset.eval_split=0',
         '--policy.type=goal_act', '--policy.device=cuda', '--policy.push_to_hub=false',
         '--policy.initialize_imagenet_backbone=true', '--accelerator.mixed_precision=bf16',
-        '--accelerator.find_unused_parameters=false',
+        '--accelerator.ddp.find_unused_parameters=false',
         f'--batch_size={batch}', f'--num_workers={workers}', '--prefetch_factor=2',
         f'--steps={steps}', f'--save_freq={save_freq}', f'--log_freq={1 if smoke else min(100, save_freq)}',
         '--env_eval_freq=0', '--eval_steps=0', '--trackio.enable=false',
@@ -176,6 +177,7 @@ def train_once(run_id, code_rev, dataset, manifest_sha, min_episodes, steps, bat
 
     started = time.monotonic()
     timeout = SMOKE_TIMEOUT if smoke else TRAIN_TIMEOUT
+    reservation = (MODAL_SMOKE_TIMEOUT if smoke else TRAIN_TIMEOUT) + STARTUP_TIMEOUT
     dataset = Path(dataset).resolve()
     if not smoke and (not dataset.is_relative_to(DATASET_MOUNT) or dataset.name != 'train'):
         raise ValueError('Pick the immutable F train partition on the configured dataset Volume')
@@ -208,7 +210,7 @@ def train_once(run_id, code_rev, dataset, manifest_sha, min_episodes, steps, bat
               'global_batch': batch * GPU_COUNT, 'workers_per_rank': workers, 'planned_steps': steps,
               'checkpoint_every_steps': frequency, 'command': command, 'smoke_only': smoke,
               'output_volume': OUTPUT_VOLUME, 'run_path': str(run), 'gpu_hourly_usd': GPU_HOURLY_USD,
-              'max_function_usd': (timeout + STARTUP_TIMEOUT) * GPU_HOURLY_USD / 3600,
+              'max_function_usd': reservation * GPU_HOURLY_USD / 3600,
               'started_unix': time.time(), 'backbone_sha256': EXPECTED_WEIGHT_SHA,
               'parent_resume_checkpoint': str(resume_checkpoint) if resume_checkpoint else None}
     save(run / 'launch.json', record)
@@ -224,11 +226,12 @@ def train_once(run_id, code_rev, dataset, manifest_sha, min_episodes, steps, bat
 
     try:
         fit_started = time.monotonic()
+        deadline = (fit_started if smoke else started) + timeout
         timed_out = False
         try:
-            buffer = 10 if smoke else 240
-            first = run_process(command, log, timeout - (time.monotonic() - started) - buffer,
-                                persist_checkpoints)
+            buffer = 0 if smoke else 240
+            on_tick = (lambda: None) if smoke else persist_checkpoints
+            first = run_process(command, log, deadline - time.monotonic() - buffer, on_tick)
         except TimeoutError:
             if smoke or not (output / 'checkpoints/last/pretrained_model/train_config.json').is_file():
                 raise
@@ -238,7 +241,7 @@ def train_once(run_id, code_rev, dataset, manifest_sha, min_episodes, steps, bat
             checkpoint = output / 'checkpoints/last/pretrained_model/train_config.json'
             next_command = launch_command(dataset, repo, output, steps + 1, batch, workers, frequency,
                                           resume=checkpoint.resolve())
-            resume = run_process(next_command, log, timeout - (time.monotonic() - started) - 8)
+            resume = run_process(next_command, log, deadline - time.monotonic())
         else:
             resume = None
         from training.modular_imitation.act_export import export_checkpoint, validate_partition
@@ -267,7 +270,7 @@ def train_once(run_id, code_rev, dataset, manifest_sha, min_episodes, steps, bat
 
 
 @app.function(image=smoke_image, gpu='H100:2', cpu=CPUS, memory=MEMORY_GIB * 1024,
-              volumes={'/artifacts': artifacts}, timeout=SMOKE_TIMEOUT + 30,
+              volumes={'/artifacts': artifacts}, timeout=MODAL_SMOKE_TIMEOUT,
               startup_timeout=STARTUP_TIMEOUT, scaledown_window=2, retries=0, max_containers=1,
               block_network=True)
 def smoke(run_id: str, code_rev: str, batch: int = 4, workers: int = 0):
