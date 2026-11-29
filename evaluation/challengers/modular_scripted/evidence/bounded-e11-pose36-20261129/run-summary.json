@@ -1,0 +1,106 @@
+{
+  "candidate": "840d303ac81ee3f9f7f3fb0bd80b11bf7cf8e448",
+  "models": {
+    "segment": "b59e2844f325247290953988e76844d6857af46698e5954aa8e2805f9b2167f9",
+    "pose": "e777920483d2fbbdce36609c9006a9e3bc625d136a94094ad8b875262deb92c7"
+  },
+  "baseline": "753637115dd28c9a50d810723d1a7d83cf37e991",
+  "baseline_hf": "3aa6a607cc642162ffb4c6c0946070bb4abf1fed",
+  "matched_initial_states_and_six_views": 20,
+  "heldout_candidate": {
+    "successes": 0,
+    "expected": 20,
+    "act_seconds_mean": 6.960645599999999,
+    "act_budget_timeouts": 0,
+    "policy_errors": 19,
+    "step_limits": 0,
+    "stops": 1,
+    "peak_force_n": 171.83017109259123
+  },
+  "failure_phases": {
+    "Final alignment": 15,
+    "Approach": 2,
+    "Localization": 2,
+    "Descent": 1
+  },
+  "heldout_baseline": {
+    "act_budget_timeouts": 0,
+    "act_seconds_mean": 0.11386525,
+    "completed": 20,
+    "expected": 20,
+    "identical_saved_final_states": 20,
+    "peak_force_n": 0.0,
+    "step_limits": 20,
+    "stops": 0,
+    "successes": 0,
+    "termination_counts": {
+      "step_limit": 20
+    }
+  },
+  "public": [
+    {
+      "task": "bolt_and_nut_to_fixture",
+      "seed": 900000,
+      "success": true,
+      "protective_stop": null,
+      "peak_force_n": 38.175918283603366,
+      "end_reason": "done"
+    },
+    {
+      "task": "bolt_and_nut_to_fixture",
+      "seed": 900001,
+      "success": true,
+      "protective_stop": null,
+      "peak_force_n": 30.162165535962355,
+      "end_reason": "done"
+    },
+    {
+      "task": "bolt_and_nut_to_fixture",
+      "seed": 900002,
+      "success": true,
+      "protective_stop": null,
+      "peak_force_n": 37.90595187666886,
+      "end_reason": "done"
+    },
+    {
+      "task": "bolt_and_nut_to_fixture",
+      "seed": 900003,
+      "success": false,
+      "protective_stop": null,
+      "peak_force_n": 39.74103875097653,
+      "end_reason": "runtime_error"
+    },
+    {
+      "task": "bolt_to_tray",
+      "seed": 900000,
+      "success": true,
+      "protective_stop": null,
+      "peak_force_n": 36.321240140171554,
+      "end_reason": "done"
+    },
+    {
+      "task": "bolt_to_tray",
+      "seed": 900001,
+      "success": true,
+      "protective_stop": null,
+      "peak_force_n": 31.02454756322149,
+      "end_reason": "done"
+    },
+    {
+      "task": "bolt_to_tray",
+      "seed": 900002,
+      "success": true,
+      "protective_stop": null,
+      "peak_force_n": 87.82582346411529,
+      "end_reason": "done"
+    },
+    {
+      "task": "bolt_to_tray",
+      "seed": 900003,
+      "success": false,
+      "protective_stop": null,
+      "peak_force_n": 34.81750202955071,
+      "end_reason": "step_limit"
+    }
+  ]
+}
