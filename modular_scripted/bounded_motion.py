@@ -10,7 +10,7 @@ import math
 from itertools import pairwise
 
 import numpy as np
-from kinematics import HOME, LINKS, arm
+from kinematics import HOME, LINKS, TABLE_Z, arm
 
 from .safety import LOWER, UPPER, origins, safe
 
@@ -353,6 +353,129 @@ def _descent_chunk(response, source, command, measured, velocity, grip):
         first_reason or "grasp_descent_target_lead",
         grasp_descent=True,
     )
+
+
+def jaws_above_block(palm_xy, jaw_axis, origin, rotation, opening):
+    """Check the finger followers against the registered fixture's raised block."""
+    # The 140 mm parallel jaws have a 27 mm wide pad and a follower behind
+    # each pad. Include registration error and the follower's outer edge.
+    half_gap = 0.070 * np.clip(opening, 0.0, 1.0)
+    direction = np.asarray(jaw_axis)[:2]
+    for sign in (-1, 1):
+        for radius in (half_gap, half_gap + 0.019):
+            foot = np.asarray(palm_xy) + sign * radius * direction
+            x, y = rotation.T @ (foot - origin)
+            if -0.026 - 0.018 <= x <= 0.125 + 0.018 and abs(y) <= 0.115 + 0.018:
+                return True
+    return False
+
+
+def limit_archived_contact(proposal, command, measured, phase, leaf):
+    """Recognize the last centimetre of descent from the active primitive's fit."""
+    if leaf is None or phase not in {
+        "descend", "head_descend", "lower", "insert", "push_down", "lay_flat"
+    }:
+        return proposal, False
+    # Use the detected seat and the held transform for raised contact. For
+    # free tabletop grasps the public part drawing supplies the finger height.
+    contact_point = None
+    if phase == "insert":
+        if not hasattr(leaf, "hole"):
+            return proposal, False
+        # The side-on bolt approaches the fitted bore mouth tip first.
+        contact_point = np.array([-0.048, 0.0, 0.133])
+        ceiling = leaf.top + 0.008
+    elif phase == "lay_flat":
+        contact_point = np.array([-0.017, 0.0, 0.109])
+        ceiling = TABLE_Z + 0.044
+    elif phase == "lower":
+        if hasattr(leaf, "top_z") and hasattr(leaf, "held"):
+            height = leaf.top_z + leaf.held[2] + 0.0178
+        elif hasattr(leaf, "use_chromatic_rim"):
+            height = TABLE_Z + 0.220
+        elif hasattr(leaf, "parameters"):
+            height = TABLE_Z + leaf.parameters.heights.get("lower", 0.191)
+        else:
+            return proposal, False
+        ceiling = height + 0.010
+    else:
+        if phase == "push_down":
+            height = TABLE_Z + 0.166
+        elif phase == "head_descend":
+            height = TABLE_Z + 0.164
+        elif hasattr(leaf, "top_z"):
+            height = TABLE_Z + 0.1146 + 0.015
+        elif hasattr(leaf, "hole"):
+            height = TABLE_Z + 0.140
+        elif hasattr(leaf, "use_chromatic_rim"):
+            height = TABLE_Z + 0.134
+        elif hasattr(leaf, "parameters"):
+            height = TABLE_Z + leaf.parameters.heights["descend"]
+        else:
+            return proposal, False
+        ceiling = height + 0.010
+
+    fixture_risk = getattr(leaf, "fixture_contact_risk", False)
+    if fixture_risk and phase in {"lower", "descend", "head_descend"}:
+        # The raised deck occupies 115 mm above table. A downward finger
+        # extends another 133 mm below the palm, well above tabletop grasp.
+        ceiling = max(ceiling, TABLE_Z + 0.115 + 0.133 + 0.028)
+
+    def point_height(q):
+        palm, rotation, _ = arm(q)
+        return palm[2] if contact_point is None else (palm + rotation @ contact_point)[2]
+
+    rows = proposal.get("actions", [proposal])
+    cursor = command.copy()
+    height = point_height(cursor)
+    measured_height = point_height(measured)
+    output = []
+    limited = False
+    for row in rows:
+        delta = np.asarray(row["values"], dtype=float)
+        end = cursor + delta
+        next_height = point_height(end)
+        # Allow the original travel above the contact band. Return that prefix
+        # before the first contact row for another measured observation.
+        if next_height < height and min(height, next_height, measured_height) <= ceiling:
+            if output and not limited:
+                return _response(proposal, output), True
+            # The public arm uses a 100 ms lookahead. At 40 mm/s, at most
+            # 4 mm of downward target lead is necessary once contact is near.
+            speed, lead = (0.025, 0.0015) if fixture_risk else (0.040, 0.004)
+            allowed = min(speed * DT, max(0.0, lead + height - measured_height))
+            factor = min(1.0, allowed / max(1e-9, height - next_height))
+            end = cursor + factor * delta
+            # Recheck the actual nonlinear FK rather than trusting the chord.
+            while factor > 1e-5 and height - point_height(end) > allowed + 1e-7:
+                factor *= 0.5
+                end = cursor + factor * delta
+            output.append(dict(row, values=(end - cursor).tolist()))
+            limited = True
+            if len(output) >= 2:
+                return _response(proposal, output), True
+        else:
+            output.append(row)
+        cursor, height = end, point_height(end)
+    return (_response(proposal, output), True) if limited else (proposal, False)
+
+
+def limit_carry_speed(proposal, command, speed):
+    """Slow a grasped thin part during transport while retaining every grip command."""
+    actions = proposal.get("actions", [proposal])
+    cursor = command.copy()
+    previous = arm(cursor)[0]
+    output = []
+    limited = False
+    for row in actions:
+        delta = np.asarray(row["values"], dtype=float)
+        distance = np.linalg.norm(arm(cursor + delta)[0] - previous)
+        factor = min(1.0, DT * speed / max(distance, 1e-12))
+        limited |= factor < 1.0
+        cursor = cursor + factor * delta
+        previous = arm(cursor)[0]
+        output.append(dict(row, values=(factor * delta).tolist()))
+    return (_response(proposal, output), True) if limited else (proposal, False)
 
 
 def guard_chunk(response, initial_command, obs, grip, *, grasp_descent=False):
