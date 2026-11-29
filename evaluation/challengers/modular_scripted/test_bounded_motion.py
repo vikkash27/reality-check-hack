@@ -235,10 +235,37 @@ class GraspDescentTests(unittest.TestCase):
             original, HOME, packet(), 0.28, grasp_descent=True
         )
         self.assertIn("grasp_descent_speed", reason)
-        self.assertEqual(len(result["actions"]), 1)
+        self.assertEqual(len(result["actions"]), 4)
         np.testing.assert_allclose(self.check_slow(result, HOME, HOME), target)
         self.assertGreater(np.linalg.norm(target - HOME), 0)
         self.assertEqual(result["actions"][0]["gripper"], 0.28)
+
+    def test_scaled_descent_reuses_four_rows_with_one_measured_bound(self):
+        original = chunk([action(self.descent(0.004)) for _ in range(4)])
+        result, target, _ = motion.guard_chunk(
+            original, HOME, packet(), 0.28, grasp_descent=True
+        )
+        self.assertEqual(len(result["actions"]), 4)
+        self.check_slow(result, HOME, HOME)
+        descent = np.max(
+            motion._grasp_points(HOME)[:, 2] - motion._grasp_points(target)[:, 2]
+        )
+        self.assertGreater(descent, 0.0018)
+        self.assertLessEqual(descent, motion.GRASP_DESCENT_LEAD + 1e-9)
+        ratios = [
+            np.linalg.norm(row["values"])
+            / np.linalg.norm(original["actions"][i]["values"])
+            for i, row in enumerate(result["actions"])
+        ]
+        np.testing.assert_allclose(ratios, np.repeat(ratios[0], 4))
+
+    def test_descent_observation_horizon_is_four_rows(self):
+        original = chunk([action(self.descent(0.00002)) for _ in range(16)])
+        result, _, reason = motion.guard_chunk(
+            original, HOME, packet(), 0.28, grasp_descent=True
+        )
+        self.assertEqual(len(result["actions"]), 4)
+        self.assertEqual(reason, "bounded:grasp_descent_observation_horizon")
 
     def test_already_slow_descent_is_exact_passthrough(self):
         original = chunk([action(self.descent(0.0003))])
@@ -338,6 +365,107 @@ class GraspDescentTests(unittest.TestCase):
             self.assertEqual(
                 motion._descent_path_reason(q, target, q), "grasp_descent_speed"
             )
+
+
+class DescentProgressTests(unittest.TestCase):
+    def skill(self, gap=0.1325):
+        from . import generic_skills
+
+        assignment = SimpleNamespace(
+            source_class="nut_m24", seat_name="hex_m24", support_class=None
+        )
+        skill = generic_skills.GenericSkill(assignment, 0, HOME)
+        ee, rotation, _ = motion.arm(HOME)
+        goal = ee - [0.0, 0.0, gap]
+        skill.stage = "descend"
+        skill.registration = (np.eye(3), np.zeros(3))
+        skill.grasp_rotation = rotation
+        skill.grasp = goal + rotation[:, 2] * generic_skills.PAD_CENTER
+        skill.prior = skill.grasp.copy()
+        return skill, ee, goal, rotation
+
+    def observation(self, step, palm):
+        return {
+            "step": step,
+            "proprio": dict(packet()["proprio"], ee_pos=palm.tolist(), gripper=1.0),
+        }
+
+    def test_field_progress_outlives_180_steps_and_reaches_close(self):
+        from . import generic_skills
+
+        skill, ee, goal, rotation = self.skill()
+        with (
+            patch.object(generic_skills, "_rotation", return_value=rotation),
+            patch.object(skill, "_motion", return_value="descending"),
+        ):
+            self.assertEqual(
+                skill._advance(self.observation(0, ee), {}, skill.registration, 0.0),
+                "descending",
+            )
+            above = goal + [0.0, 0.0, 0.0303]
+            self.assertEqual(
+                skill._advance(
+                    self.observation(180, above), {}, skill.registration, 0.0
+                ),
+                "descending",
+            )
+            telemetry = skill.descent_telemetry()
+            self.assertAlmostEqual(telemetry["remaining_m"], 0.0303)
+            self.assertGreater(telemetry["phase_limit_steps"], 230)
+            self.assertEqual(telemetry["progress_age_steps"], 0)
+            skill._advance(
+                self.observation(230, goal + [0.0, 0.0, 0.005]),
+                {},
+                skill.registration,
+                0.0,
+            )
+        self.assertEqual(skill.stage, "close")
+        self.assertFalse(skill.descent_telemetry()["active"])
+
+    def test_stalled_palm_retries_without_waiting_full_extended_budget(self):
+        from . import generic_skills
+
+        skill, ee, _, rotation = self.skill()
+        with (
+            patch.object(generic_skills, "_rotation", return_value=rotation),
+            patch.object(skill, "_motion", return_value="descending"),
+        ):
+            skill._advance(self.observation(0, ee), {}, skill.registration, 0.0)
+            skill._advance(self.observation(41, ee), {}, skill.registration, 0.0)
+        self.assertEqual(skill.stage, "localize")
+        self.assertEqual(skill.reason, "descent_no_measured_progress")
+
+    def test_even_converging_descent_has_a_400_step_ceiling(self):
+        from . import generic_skills
+
+        skill, ee, goal, rotation = self.skill(1.0)
+        with (
+            patch.object(generic_skills, "_rotation", return_value=rotation),
+            patch.object(skill, "_motion", return_value="descending"),
+        ):
+            skill._advance(self.observation(0, ee), {}, skill.registration, 0.0)
+            skill._advance(
+                self.observation(399, goal + [0.0, 0.0, 0.6]),
+                {},
+                skill.registration,
+                0.0,
+            )
+            skill._advance(
+                self.observation(400, goal + [0.0, 0.0, 0.59]),
+                {},
+                skill.registration,
+                0.0,
+            )
+        self.assertEqual(skill.descent_state["phase_limit_steps"], 400)
+        self.assertEqual(skill.stage, "localize")
+        self.assertEqual(skill.reason, "waypoint_timeout_descend")
+
+    def test_telemetry_is_a_copy(self):
+        skill, ee, _, _ = self.skill()
+        skill._record_descent(self.observation(0, ee)["proprio"], 0)
+        view = skill.descent_telemetry()
+        view["remaining_m"] = 100
+        self.assertNotEqual(skill.descent_telemetry()["remaining_m"], 100)
 
 
 if __name__ == "__main__":

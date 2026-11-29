@@ -530,6 +530,7 @@ class GenericSkill:
         self.last_held_error_m = None
         self.last_insert_z = None
         self.last_insert_progress_step = int(step)
+        self.descent_state = None
 
     @property
     def needs_fresh_views(self):
@@ -581,6 +582,47 @@ class GenericSkill:
         self.missing = 0
         if stage == "close":
             self.last_close_aperture = None
+        if stage == "descend":
+            self.descent_state = None
+
+    def _record_descent(self, proprio, step):
+        reach = PAD_TIP - 0.002 if self.kind == "washer" else PAD_CENTER
+        goal_z = float((self.grasp - self.grasp_rotation[:, 2] * reach)[2])
+        palm_z = float(proprio["ee_pos"][2])
+        remaining = max(0.0, palm_z - goal_z)
+        if self.descent_state is None:
+            self.descent_state = {
+                "start_remaining_m": remaining,
+                "best_remaining_m": remaining,
+                "last_progress_step": int(step),
+                # At the fixed 2 mm lead, a four-row packet can require ~0.4 mm
+                # measured progress per step. Bound the extra time by400steps.
+                "phase_limit_steps": min(
+                    400, max(LIMITS["descend"], math.ceil(remaining / 0.0004) + 40)
+                ),
+            }
+        state = self.descent_state
+        if remaining <= state["best_remaining_m"] - 0.001:
+            state["best_remaining_m"] = remaining
+            state["last_progress_step"] = int(step)
+        state.update(
+            palm_z_m=palm_z,
+            goal_palm_z_m=goal_z,
+            remaining_m=remaining,
+            observed_step=int(step),
+        )
+        return state
+
+    def descent_telemetry(self):
+        """Latest measured descent progress, suitable for the caller's trace."""
+        if self.descent_state is None:
+            return None
+        state = dict(self.descent_state)
+        state["active"] = self.stage == "descend"
+        state["progress_age_steps"] = (
+            state["observed_step"] - state["last_progress_step"]
+        )
+        return state
 
     def _hold(self, grip, count=6):
         self.grip = float(grip)
@@ -994,6 +1036,13 @@ class GenericSkill:
             if stage == "carry" and self.insertion_yaw is not None
             else LIMITS[stage]
         )
+        if stage == "descend":
+            descent = self._record_descent(proprio, step)
+            phase_limit = descent["phase_limit_steps"]
+            if step - descent["last_progress_step"] > 40:
+                return self._retry_at(
+                    step, act_seconds, "descent_no_measured_progress", self.prior
+                )
         if age >= phase_limit:
             if closed and stage != "recover":
                 self.reason = f"waypoint_timeout_{stage}"

@@ -261,13 +261,64 @@ def _active_retreat(command, measured, velocity, grip, reason, *, grasp_descent=
     )
 
 
+def _descent_chunk(response, source, command, measured, velocity, grip):
+    """Reuse one measured state for at most four fully checked control rows."""
+    actions = source[:4]
+
+    def scaled_rows(factor):
+        target = command.copy()
+        rows = []
+        for action in actions:
+            delta = np.asarray(action["values"], dtype=float) * factor
+            next_target = target + delta
+            reason = _path_reason(target, next_target)
+            if reason is None:
+                reason = _descent_path_reason(target, next_target, measured)
+            if reason:
+                return None, None, reason
+            rows.append(dict(action, values=delta.tolist()))
+            target = next_target
+        return rows, target, None
+
+    rows, target, reason = scaled_rows(1.0)
+    if reason is None:
+        if len(actions) == len(source):
+            return response, target, None
+        return (
+            _response(response, source[:4]),
+            target,
+            "bounded:grasp_descent_observation_horizon",
+        )
+    first_reason = reason
+    low, high = 0.0, 1.0
+    best = None
+    # Maximise bounded progress instead of repeatedly rounding down to the next
+    # power of two and returning a single row. No predicted measured motion is
+    # used: the complete chunk stays within the same fresh 2 mm lead envelope.
+    for _ in range(10):
+        factor = (low + high) / 2
+        rows, target, reason = scaled_rows(factor)
+        if reason is None:
+            low = factor
+            best = (rows, target)
+        else:
+            high = factor
+    if best is not None:
+        rows, target = best
+        if max(np.linalg.norm(row["values"]) for row in rows) >= 1e-6:
+            return _response(response, rows), target, f"bounded:{first_reason}:chunk"
+    return _active_retreat(
+        command, measured, velocity, grip, first_reason, grasp_descent=True
+    )
+
+
 def guard_chunk(response, initial_command, obs, grip, *, grasp_descent=False):
     """Return (action, resulting commanded joints, reason), with exact passthrough.
 
-    A corrected chunk ends at its first changed row so subsequent movement gets
-    a fresh observation. grasp_descent additionally bounds downward fingertip
-    speed and measured vertical target lead, including a stalled palm. Its
-    default preserves archived motion. Runtime errors identify invalid input or an infeasible
+    Archived corrections end at their first changed row. Grasp descent reuses
+    the fresh measured state for at most four fully checked, uniformly scaled
+    rows, bounding downward fingertip speed and total vertical target lead,
+    including a stalled palm. Its default preserves archived motion. Runtime errors identify invalid input or an infeasible
     active escape. The caller must report these instead of inventing a safe pose.
     """
     command = _vector(initial_command, "initial_command").copy()
@@ -305,6 +356,8 @@ def guard_chunk(response, initial_command, obs, grip, *, grasp_descent=False):
         return _active_retreat(
             command, measured, velocity, grip, reason, grasp_descent=grasp_descent
         )
+    if grasp_descent:
+        return _descent_chunk(response, source, command, measured, velocity, grip)
     prefix = []
     for action in source:
         delta = np.asarray(action["values"], dtype=float)
