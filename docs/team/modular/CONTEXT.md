@@ -3,6 +3,14 @@
 ## Current decision — trained policies and held-out coverage
 
 
+### 02:54 GMT — Checkup owns the paired run; H100 training recovery
+
+Checkup chat `01a224f8-6c49-7451-a3e8-4556418c2a26` owns the only resumed paired 84 candidate, using the finished 84-row baseline. All other paired drivers remain held. Controller safety owns the fixes and exact-case acceptance. The unguarded step-290 reproduction matched its original RGB, states, steps and 1,592.2 N stop. Guarded acceptance and a final paired score are pending. Vikkash retains final submission approval.
+
+H100 main segmentation completed all 16 epochs. E16 mask AP50/.95 was .91659/.58106; the best evaluated E10 was .91706/.59543. Native final ONNX b59e2844… matches the skipped-validation E11 graph rather than E10 or terminal E16. Checkup has sole validation of that exact native graph. A10G pose E6 retained .995/.995 in 230.08 s (pose loss .34275, box .19031, visibility .08522), checkpoint ad73f6fa…. The raw E16 and pose E6 graph validations have existing V0 calls. Fast E8 finished; its immutable graph d45ee95b… and preceding E6 are retained.
+
+The released H100 slot was reserved to fine-tune physical-support pose before ACT. GPU call fc-01M8JKAB3SHMJVB4HBSA8RCFT8 selected pose E6 and exited before training because data_pipeline was missing from its isolated image. Its actual GPU name was not measured. The corrected isolated source 56bbbea passed seven tests; exact-image CPU preflight fc-01M8JKHQ34ZWZDYTWZGSDRZYS0 is checking the 4,800-frame release and checkpoint transfer before a new H100-only permit. No change to B’s deployed app. ACT is held for this allocation; converted-500 READY was absent on the live Volume. Source collector was at 1,242 accepted from 2,380 attempts, zero failed jobs, $17.24 completed worker spend. Live November meter $74.90016 gross and $0 billed; conservative gross plus existing caps $1,114.90 of $1,200. No submission.
+
 ### 02:45 GMT — motion benchmarks paused by Vikkash
 
 The stale main-e2/pose-e2 candidate stopped with 68 of 84 scored rows (24 public, 44 held-out). All 84 baseline rows are preserved in /private/tmp/rc-v0-fixed-paired-0232. No matching host or Docker benchmark worker remained at verification. One simulated protective stop reached 1,592.24 N at step 290. There is no final paired estimate. The earlier completed 8+20 diagnostic scored 7/8 public, 0/20 held-out, zero protective stops on its separate seeds. Keep those results separate. Baseline Git 7536371, HF 3aa6a60; best official 17.03. The actual V0 bank is 57a51711…, distinct from the unused E alternative.
