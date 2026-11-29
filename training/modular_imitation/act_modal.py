@@ -23,6 +23,7 @@ COVERAGE = ROOT / 'configs/modular_coverage/manifest.json' if modal.is_local() e
 SMOKE = Path(os.environ.get('RC_ACT_SMOKE_DATA', '/private/tmp/rc-g2-smoke-data'))
 INPUT_VOLUME = os.environ.get('RC_ACT_INPUT_VOLUME', 'rc-data')
 OUTPUT_VOLUME = os.environ.get('RC_ACT_OUTPUT_VOLUME', 'rc-data')
+SOURCE_REVISION = os.environ.get('RC_ACT_SOURCE_REVISION', '')
 GPU_COUNT = 2
 CPUS = 16
 MEMORY_GIB = 64
@@ -44,7 +45,8 @@ image = (
           'PYTHONPATH': '/g2', 'RC_ACT_BACKBONE': '/g2/backbone', 'HF_HOME': '/tmp/g2-hf',
           'PATH': '/opt/venv/bin:/usr/local/bin:/usr/bin:/bin',
           'GLOO_SOCKET_IFNAME': 'lo', 'NCCL_SOCKET_IFNAME': 'lo',
-          'RC_ACT_INPUT_VOLUME': INPUT_VOLUME, 'RC_ACT_OUTPUT_VOLUME': OUTPUT_VOLUME})
+          'RC_ACT_INPUT_VOLUME': INPUT_VOLUME, 'RC_ACT_OUTPUT_VOLUME': OUTPUT_VOLUME,
+          'RC_ACT_SOURCE_REVISION': SOURCE_REVISION})
 )
 if modal.is_local():
     image = (image.add_local_dir(ROOT / 'policy', '/g2/policy', ignore=['__pycache__'])
@@ -107,6 +109,7 @@ def launch_command(dataset, repo, output, steps, batch, workers, save_freq, *, r
                           f'--output_dir={output}']
     return command + [
         f'--dataset.repo_id={repo}', f'--dataset.root={dataset}', '--dataset.eval_split=0',
+        '--dataset.video_backend=pyav',
         '--policy.type=goal_act', '--policy.device=cuda', '--policy.push_to_hub=false',
         '--policy.initialize_imagenet_backbone=true', '--accelerator.mixed_precision=bf16',
         '--accelerator.ddp.find_unused_parameters=false',
@@ -159,12 +162,19 @@ def train_input(dataset, manifest_sha, min_episodes, *, smoke):
         if marker.get('smoke_only') is not True:
             raise ValueError('Smoke requires a plumbing-only sample')
         return marker['repo_id'], info, marker
+    certificate_path = dataset.parent / 'READY.json'
+    certificate = json.loads(certificate_path.read_text())
+    if (certificate.get('status') != 'READY'
+            or certificate['files_sha256'].get('conversion.json') != manifest_sha):
+        raise ValueError('F READY certificate does not admit the requested conversion')
     conversion_path = dataset.parent / 'conversion.json'
     if sha256(conversion_path) != manifest_sha:
         raise ValueError('F immutable conversion digest did not match the launch receipt')
     conversion = json.loads(conversion_path.read_text())
     if conversion.get('test_fixture') is not False or conversion.get('smoke_only'):
         raise ValueError('A test fixture or smoke dataset cannot be used for production')
+    if conversion.get('reload_verified') is not True:
+        raise ValueError('F must verify an actual LeRobot reload before production')
     if conversion.get('action_semantics') != ACTION_SEMANTICS:
         raise ValueError('F snapshot command labels differ from the ACT target convention')
     part = conversion['partitions']['train']
@@ -183,7 +193,8 @@ def train_input(dataset, manifest_sha, min_episodes, *, smoke):
             continue
         partition = declared[name]
         episodes = dataset.parent / name / 'provenance/episodes.json'
-        if sha256(episodes) != partition['manifest_sha256']:
+        if (sha256(episodes) != partition['manifest_sha256']
+                or certificate['files_sha256'].get(f'{name}/provenance/episodes.json') != partition['manifest_sha256']):
             raise ValueError(f'{name} episode provenance hash did not match the F conversion')
         entries = json.loads(episodes.read_text())
         part_parents = {entry['parent_id'] for entry in entries}
@@ -205,7 +216,9 @@ def train_input(dataset, manifest_sha, min_episodes, *, smoke):
             raise ValueError(f'{name} overlaps previously read F parents or simulator seeds')
         parents.update(part_parents)
         seeds.update(part_seeds)
-    return part['repo_id'], info, part
+    provenance = {**part, 'certificate_sha256': sha256(certificate_path),
+                  'certificate_input_sha256': certificate['input_sha256']}
+    return part['repo_id'], info, provenance
 
 
 def train_once(run_id, code_rev, dataset, manifest_sha, min_episodes, steps, batch, workers, *,
@@ -326,6 +339,8 @@ def training_budget_exhausted():
               retries=0, max_containers=1, single_use_containers=True, block_network=True)
 def train(run_id: str, code_rev: str, dataset: str, manifest_sha: str, min_episodes: int,
           steps: int, batch: int, workers: int = 6, resume_run: str = ''):
+    if SOURCE_REVISION and code_rev != SOURCE_REVISION:
+        raise ValueError('Training launch source does not match the stamped deployment')
     if min_episodes not in (1000, 3000):
         raise ValueError('Launch G2 only on an authorised 1k or 3k F milestone')
     if not 1 <= steps <= 30000 or not 1 <= batch <= 32 or not 1 <= workers <= 8:
