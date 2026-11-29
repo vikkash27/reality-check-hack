@@ -168,6 +168,16 @@ class BoundedPolicy(TrainedGenericPolicy):
                 self.localization_seconds += elapsed
                 self.localization_started = None
 
+    def _stamp_current_views(self, obs, *, all_views):
+        palm = [*obs["proprio"]["ee_pos"], *obs["proprio"]["ee_quat"]]
+        for role in ("wrist", "left", "right") if all_views else ("wrist",):
+            if role in self.current:
+                self.current[role] = dict(
+                    self.current[role],
+                    observation_step=int(obs["step"]),
+                    observation_palm=palm.copy(),
+                )
+
     def _observe(self, obs, *, all_views):
         # Once a real target is committed, cadence-limited visual servoing is
         # execution feedback, not another semantic localization attempt. Its
@@ -211,6 +221,7 @@ class BoundedPolicy(TrainedGenericPolicy):
                 )
                 start = self.localization_clock()
                 super()._observe(obs, all_views=sides)
+                self._stamp_current_views(obs, all_views=sides)
                 self.tracking_seconds += max(0.0, self.localization_clock() - start)
                 self.tracking_step = self.last_observation_step = step
                 if sides:
@@ -238,6 +249,7 @@ class BoundedPolicy(TrainedGenericPolicy):
             result = self._localization_call(
                 "observe", super()._observe, obs, all_views=all_views
             )
+            self._stamp_current_views(obs, all_views=all_views)
             self.last_observation_step = obs["step"]
             return result
         except LocalizationBudgetExhausted:

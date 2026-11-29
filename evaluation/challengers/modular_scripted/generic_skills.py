@@ -530,11 +530,15 @@ class GenericSkill:
         self.last_held_error_m = None
         self.last_insert_z = None
         self.last_insert_progress_step = int(step)
+        self.resumed_alignment = False
+        self.observation_step = None
         self.descent_state = None
 
     @property
     def needs_fresh_views(self):
-        return self.stage in ("localize", "approach", "lift", "carry", "verify")
+        return self.stage in ("localize", "approach", "lift", "carry", "verify") or (
+            self.resumed_alignment and self.stage in ("align", "insert")
+        )
 
     @property
     def needs_wrist_view(self):
@@ -564,6 +568,7 @@ class GenericSkill:
         ):
             return False
         self.assignment = assignment
+        self.resumed_alignment = True
         self.failed = self.done = False
         self.reason = "carried_target_retry"
         self.seat_bias = self.place_center = self.last_evidence = None
@@ -665,30 +670,88 @@ class GenericSkill:
             )
         return pose is not None
 
-    def _learn_held(self, views, proprio):
-        """Correct the palm-relative centre with the presently visible wrist mask."""
-        rotation, palm = _rotation(proprio), np.asarray(proprio["ee_pos"])
-        wrist = views.get("wrist", {})
-        camera = _camera("wrist", wrist, self.registration, proprio)
-        expected = palm + rotation @ self.held
-        match = _find(wrist, camera, self.name, expected, 0.037)
-        if match is None:
+    def _side_fallback_enabled(self):
+        return self.resumed_alignment and self.stage in {"align", "insert"}
+
+    def _side_view_current(self, view):
+        return (
+            self.observation_step is not None
+            and view.get("observation_step") == self.observation_step
+        )
+
+    def _wrist_view_usable(self, view, proprio):
+        stamp = view.get("observation_step")
+        if stamp is None or stamp == self.observation_step:
+            return True
+        palm = np.asarray(view.get("observation_palm", ()), dtype=float)
+        current = np.r_[proprio["ee_pos"], proprio["ee_quat"]]
+        if palm.shape != (7,) or not np.isfinite(palm).all():
             return False
+        # q and -q represent the same orientation; static pixels are usable
+        # only when the measured camera/palm pose itself is still unchanged.
+        return (
+            np.allclose(palm[:3], current[:3], atol=1e-5, rtol=0)
+            and min(
+                np.linalg.norm(palm[3:] - current[3:]),
+                np.linalg.norm(palm[3:] + current[3:]),
+            )
+            < 1e-4
+        )
+
+    def _held_error(self, role, view, proprio, expected, *, side=False):
+        camera = _camera(role, view, self.registration, proprio)
+        if camera is None:
+            return None
+        match = _find(view, camera, self.name, expected, 0.037)
+        if match is None or (side and match[1]["confidence"] < 0.5):
+            return None
         uv, _ = match
         expected_uv = camera.pixels(expected)
         if self.kind == "bolt":
-            axis = rotation @ self.held_axis
+            axis = _rotation(proprio) @ self.held_axis
             expected_uv = _bolt_silhouette_center(
                 camera, BOLTS[self.name], expected, axis
             )
-        # Compare two points on the same plane. Perspective bias from looking
-        # obliquely at the held object cancels to first order.
         observed = camera.unproject(uv, expected[2])
         projected = camera.unproject(expected_uv, expected[2])
         if observed is None or projected is None:
-            return False
+            return None
         error = observed - projected
-        if np.linalg.norm(error[:2]) > 0.035:
+        if not np.isfinite(error).all() or np.linalg.norm(error[:2]) > 0.035:
+            return None
+        return error, camera.eye
+
+    def _learn_held(self, views, proprio):
+        """Keep valid wrist feedback; recover occlusion using two current sides."""
+        rotation, palm = _rotation(proprio), np.asarray(proprio["ee_pos"])
+        expected = palm + rotation @ self.held
+        wrist = views.get("wrist", {})
+        result = (
+            self._held_error("wrist", wrist, proprio, expected)
+            if self._wrist_view_usable(wrist, proprio)
+            else None
+        )
+        if result is not None:
+            error = result[0]
+        elif self._side_fallback_enabled():
+            # Adapted from rc-success-multiview-servo; wrist-first behavior,
+            # exact current-step provenance and independent baselines are stricter.
+            estimates = []
+            for role in ("left", "right"):
+                view = views.get(role, {})
+                if not self._side_view_current(view):
+                    return False
+                row = self._held_error(role, view, proprio, expected, side=True)
+                if row is None:
+                    return False
+                estimates.append(row)
+            if (
+                np.linalg.norm(estimates[0][1] - estimates[1][1]) < 0.05
+                or np.linalg.norm((estimates[0][0] - estimates[1][0])[:2]) > 0.006
+            ):
+                return False
+            error = (estimates[0][0] + estimates[1][0]) / 2
+        else:
             return False
         self.last_held_error_m = float(np.linalg.norm(error[:2]))
         local_update = rotation.T @ error
@@ -764,9 +827,45 @@ class GenericSkill:
             clearance = TRAY_WALL_HEIGHT + PAD_TIP - PAD_CENTER
         return settled, settled + clearance * UP, preferred
 
+    def _side_destination_bias(self, views, proprio):
+        """Two independently registered current seat estimates, in robot base."""
+        if not self._side_fallback_enabled() or self.seat not in SEAT_KPT:
+            return None
+        rotation, translation = self.registration
+        mouth = rotation @ np.asarray(self.assignment.target_xyz) + translation
+        estimates = []
+        for role in ("left", "right"):
+            view = views.get(role, {})
+            points = view.get("fixture_keypoints")
+            camera = _camera(role, view, self.registration, proprio)
+            if not self._side_view_current(view) or camera is None or points is None:
+                return None
+            points = np.asarray(points)
+            if (
+                points.shape != (14, 3)
+                or not np.isfinite(points).all()
+                or points[SEAT_KPT[self.seat], 2] < 0.4
+            ):
+                return None
+            observed = camera.unproject(points[SEAT_KPT[self.seat], :2], mouth[2])
+            if observed is None or not np.isfinite(observed).all():
+                return None
+            offset = (observed - mouth)[:2]
+            if np.linalg.norm(offset) > 0.027:
+                return None
+            estimates.append((offset, camera.eye))
+        if (
+            np.linalg.norm(estimates[0][1] - estimates[1][1]) < 0.05
+            or np.linalg.norm(estimates[0][0] - estimates[1][0]) > 0.004
+        ):
+            return None
+        return (estimates[0][0] + estimates[1][0]) / 2
+
     def _destination_bias(self, views, proprio, target):
         """Measure the actual seat/peg in the same wrist image as the hand."""
         wrist = views.get("wrist", {})
+        if not self._wrist_view_usable(wrist, proprio):
+            return self._side_destination_bias(views, proprio)
         camera = _camera("wrist", wrist, self.registration, proprio)
         if self.seat.startswith("on:") and self.support in BOLTS:
             length, _, _, _ = BOLTS[self.support]
@@ -796,7 +895,7 @@ class GenericSkill:
             return min(candidates, key=lambda row: row[0])[1] if candidates else None
         keypoints = wrist.get("fixture_keypoints")
         if keypoints is None:
-            return None
+            return self._side_destination_bias(views, proprio)
         keypoints = np.asarray(keypoints)
         rotation, translation = self.registration
         if self.seat == "tray":
@@ -821,7 +920,7 @@ class GenericSkill:
         # visible constellation of other fixture landmarks.
         observed_transform = fixture_to_base(wrist, proprio)
         if observed_transform is None:
-            return None
+            return self._side_destination_bias(views, proprio)
         observed_r, observed_t = observed_transform
         target_local = rotation.T @ (target - translation)
         return (observed_r @ target_local + observed_t - target)[:2]
@@ -1251,6 +1350,7 @@ class GenericSkill:
 
     def act(self, obs, current_views, fixture_to_base_transform, act_seconds=0.0):
         step = int(obs["step"])
+        self.observation_step = step
         if step != self.last_step:
             # A measured waypoint transition may use the same valid observation
             # instead of spending a full action chunk holding the old waypoint.
