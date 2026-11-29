@@ -32,6 +32,8 @@ TRAINED_FILES = (
     "generic_skills.py",
     "goal_assignment.py",
     "locked_primitives.py",
+    "observation_recovery.py",
+    "optical_perception.py",
     "perception.py",
     "quality.py",
     "safety.py",
@@ -39,7 +41,7 @@ TRAINED_FILES = (
 )
 TRAINED_ENTRY = "modular_scripted.generic_policy:TrainedGenericPolicy"
 OPTICAL_ENTRY = "modular_scripted.optical_policy:OpticalGenericPolicy"
-OPTICAL_FILES = (*TRAINED_FILES, "optical_perception.py", "optical_policy.py")
+OPTICAL_FILES = (*TRAINED_FILES, "optical_policy.py")
 FAST_MASK_ENTRY = "modular_scripted.fast_mask_policy:FastMaskOpticalPolicy"
 
 
