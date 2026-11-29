@@ -476,21 +476,31 @@ def smoke_cpu(run_id, manifest_sha, code_revision):
     volumes={"/data": DATA_VOLUME, "/sources": BASE_VOLUME.read_only()},
     block_network=True,
 )
-def export_model(export_id, source_run, checkpoint_step, manifest_sha, release_revision):
+def export_model(export_id, source_run, checkpoint_step, manifest_sha, release_revision, smoke_export):
     run = DATA / "training" / "g1-smolvla" / source_run
     receipt_path = run / "receipt.json"
     receipt = json.loads(receipt_path.read_text())
-    if receipt["mode"] != "training" or receipt["train_manifest_sha256"] != manifest_sha:
-        raise ValueError("Export must use an audited production training run")
+    smoke_modes = {"cpu_pipeline_smoke_excluded_from_production", "pipeline_smoke_excluded_from_production"}
+    valid_modes = smoke_modes if smoke_export else {"training"}
+    if receipt["mode"] not in valid_modes or receipt["train_manifest_sha256"] != manifest_sha:
+        raise ValueError("Export mode or training manifest differs from the original run")
+    checkpoints = run / "output" / "checkpoints"
     marker = run / "committed-checkpoints" / f"{checkpoint_step:08d}.json"
-    details = json.loads(marker.read_text())
-    if not details["checkpoint"].isdecimal():
-        raise ValueError("Expected a numbered committed checkpoint")
-    checkpoint = run / "output" / "checkpoints" / details["checkpoint"]
-    expected = checkpoint_details(checkpoint)
-    if not all(details[key] == value for key, value in expected.items()):
-        raise ValueError("Checkpoint changed after its commit receipt")
-    destination = DATA / "exports" / "g1-smolvla" / export_id
+    if smoke_export and not marker.exists() and receipt["mode"] == "cpu_pipeline_smoke_excluded_from_production":
+        candidates = [path for path in checkpoints.iterdir() if path.name.isdecimal() and int(path.name) == checkpoint_step]
+        if len(candidates) != 1:
+            raise ValueError("Expected exactly one saved CPU smoke checkpoint")
+        checkpoint = candidates[0]
+        checkpoint_details(checkpoint)
+    else:
+        details = json.loads(marker.read_text())
+        if not details["checkpoint"].isdecimal():
+            raise ValueError("Expected a numbered committed checkpoint")
+        checkpoint = checkpoints / details["checkpoint"]
+        expected = checkpoint_details(checkpoint)
+        if not all(details[key] == value for key, value in expected.items()):
+            raise ValueError("Checkpoint changed after its commit receipt")
+    destination = DATA / ("smoke-proofs" if smoke_export else "exports") / "g1-smolvla" / export_id
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.mkdir(exist_ok=False)
     with (destination / "export.json").open("w") as report:
@@ -505,7 +515,7 @@ def export_model(export_id, source_run, checkpoint_step, manifest_sha, release_r
     result = {"weights": str((destination / "weights").relative_to(DATA)), "release_code_revision": release_revision,
               "training_code_revision": receipt["code_revision"], "checkpoint_optimizer_step": checkpoint_step,
               "export_manifest_sha256": digest(destination / "weights" / "smolvla_export.json"),
-              "offline_runtime": json.loads(runtime_report.read_text())}
+              "offline_runtime": json.loads(runtime_report.read_text()), "production_eligible": not smoke_export}
     (destination / "receipt.json").write_text(json.dumps(result, indent=2) + "\n")
     DATA_VOLUME.commit()
     print(json.dumps(result), flush=True)
@@ -535,7 +545,7 @@ def confirm_interrupted_call(prior_run):
 def main(run_id: str, dataset_path: str, manifest_sha: str, code_revision: str, smoke: bool = False,
          min_episodes: int = 1000, max_seconds: int = 3600, steps: int = 10000, batch: int = 8, workers: int = 4,
          prepare_only: bool = False, cpu_smoke: bool = False, resume_run: str = "",
-         export_run: str = "", checkpoint_step: int = 0, single_gpu: bool = False):
+         export_run: str = "", checkpoint_step: int = 0, single_gpu: bool = False, smoke_export: bool = False):
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]+", run_id) or not re.fullmatch(r"[0-9a-f]{64}", manifest_sha):
         raise ValueError("Supply a fresh run id and the immutable train manifest SHA-256")
     if not re.fullmatch(r"[0-9a-f]{40}", code_revision):
@@ -543,13 +553,16 @@ def main(run_id: str, dataset_path: str, manifest_sha: str, code_revision: str, 
     if resume_run and (not re.fullmatch(r"[a-z0-9][a-z0-9-]+", resume_run) or run_id == resume_run
                        or smoke or cpu_smoke or prepare_only):
         raise ValueError("Resume only an earlier production run into a fresh run directory")
+    if smoke_export and not export_run:
+        raise ValueError("Specify the saved smoke run to verify")
     if export_run:
         if (not re.fullmatch(r"[a-z0-9][a-z0-9-]+", export_run) or checkpoint_step < 1
                 or resume_run or smoke or cpu_smoke or prepare_only):
             raise ValueError("Export one immutable production checkpoint into a new export path")
-        call = export_model.spawn(run_id, export_run, checkpoint_step, manifest_sha, code_revision)
+        call = export_model.spawn(run_id, export_run, checkpoint_step, manifest_sha, code_revision, smoke_export)
+        prefix = "smoke-proofs" if smoke_export else "exports"
         print(json.dumps({"app": APP.app_id, "function_call": call.object_id,
-                          "export": f"rc-data:/exports/g1-smolvla/{run_id}"}), flush=True)
+                          "export": f"rc-data:/{prefix}/g1-smolvla/{run_id}"}), flush=True)
         return
     if cpu_smoke:
         if dataset_path != PILOT or smoke or prepare_only:

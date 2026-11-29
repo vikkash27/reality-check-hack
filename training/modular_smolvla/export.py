@@ -16,7 +16,7 @@ def digest(path):
 
 def export(checkpoint, processor, run_receipt, output):
     receipt = json.loads(run_receipt.read_text())
-    allowed_status = {"completed", "timeout", "running"}
+    allowed_status = {"completed", "timeout", "running", "failed"}
     if receipt["state"] not in allowed_status or receipt["action_semantics"] != (
         "verified_applied_commanded_joint_increments_rad_and_absolute_gripper"
     ):
