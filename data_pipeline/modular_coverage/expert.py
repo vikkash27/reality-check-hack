@@ -4,6 +4,7 @@ All motion uses the supplied physical step boundary. Unsupported geometries stay
 explicit. ExistingTeachers remains available for paired baseline comparisons.
 """
 from __future__ import annotations
+import math
 import numpy as np
 from data_pipeline.sim.teacher import BoltToTrayTeacher, Phase, UnsupportedScene, frame_from_x
 from data_pipeline.sim.fixture_bolt_teacher import FixtureBoltTeacher
@@ -24,8 +25,14 @@ class FlatPartPlacementTeacher(BoltToTrayTeacher):
         if seat.kind!='tray' and not (seat.kind=='hole_vertical' and part.shape=='washer'):
             raise UnsupportedScene('Expected tray or washer-over-bore goal')
         _,home_rotation=self.site_pose(self.q_target)
-        tangent=rotation[:2,0].copy()
-        if tangent @ home_rotation[:2,0]<0:tangent=-tangent
+        if part.shape == 'nut':
+            initial = math.atan2(rotation[1,0],rotation[0,0]) + math.pi/2
+            home_yaw = math.atan2(home_rotation[1,0],home_rotation[0,0])
+            angle = initial + math.pi/3 * round((home_yaw-initial)/(math.pi/3))
+            tangent = np.array([math.cos(angle),math.sin(angle)])
+        else:
+            tangent=rotation[:2,0].copy()
+            if tangent @ home_rotation[:2,0]<0:tangent=-tangent
         orientation=frame_from_x(tangent)
         # Pads pinch both outside rims. Keep fingertips 2mm above the surface.
         grasp_z=max(float(position[2])+self.pad_offset,self.reach+.002)
@@ -45,6 +52,20 @@ class FlatPartPlacementTeacher(BoltToTrayTeacher):
             Phase('retreat',1,at(target,release_z+.12),orientation,.005,10),
             Phase('hold',1,wait=10**9),
         ]
+    def _begin_phase(self, control_step):
+        phase = self.phase
+        if phase.name in ('transfer','lower'):
+            position,_ = self.env.part_pose(self.part.name)
+            if position[2] < self.plan_info['part_start'][2]+.04:
+                raise RuntimeError('grasp_lost_before_'+phase.name)
+        if phase.name == 'lower':
+            position,_ = self.env.part_pose(self.part.name)
+            palm = self.env.data.site_xpos[self.env.tip]
+            target,_ = self.env.seated_pose(self.env.task.goals[0])
+            phase.pos[:2] = target[:2] - (position-palm)[:2]
+            self.plan_info['slip_compensated_lower_xy'] = phase.pos[:2].tolist()
+        super()._begin_phase(control_step)
+
     def _on_phase_end(self):
         position,_=self.env.part_pose(self.part.name)
         self.state.checks[self.phase.name]=position.tolist()
