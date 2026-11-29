@@ -143,3 +143,76 @@ class LockedWaypointProgressTests(unittest.TestCase):
         self.assertEqual([a.source_class for a in result.assignments], ["nut_m30"])
         self.assertEqual(locate.call_args.args[1], "nut")
         self.assertEqual(locate.call_count, 1)
+
+
+class RecaptureCoverageTests(unittest.TestCase):
+    def test_known_single_fixture_operation_is_opt_in(self):
+        from kinematics import TABLE_Z
+
+        obs = {"instruction": "Seat the M30 nut in its hex pocket."}
+        seats = {"pocket_xy": np.array(SEATS["hex_m30"][:2]), "top_z": TABLE_Z + 0.115}
+        transform = (np.eye(3), np.array([0, 0, TABLE_Z]))
+        with (
+            patch("fixture.perception.fixture_targets", return_value=seats),
+            patch(
+                "fixture.perception.locate_part",
+                return_value={"xy": np.array([0.3, 0.2])},
+            ),
+        ):
+            self.assertIsNone(fixture_sequence(obs, np.zeros(6), transform, {}))
+            sequence = fixture_sequence(
+                obs, np.zeros(6), transform, {}, allow_single=True
+            )
+        self.assertEqual(sequence.assignment.source_class, "nut_m30")
+        self.assertEqual(sequence.assignment.seat_name, "hex_m30")
+
+    def test_both_frozen_tray_families_ground_from_rgb(self):
+        from kinematics import TABLE_Z
+
+        from .locked_primitives import tray_sequence
+
+        transform = (np.eye(3), np.array([0, 0, TABLE_Z]))
+        source = np.array([0.25, 0.15])
+        for part, expected in [
+            ("M30 bolt", "bolt_m30x100"),
+            ("M33 washer", "washer_m33"),
+        ]:
+            with (
+                self.subTest(part=part),
+                patch("vision.decode", return_value=np.zeros((360, 640, 3))),
+                patch(
+                    "parameters.load_parameters",
+                    return_value=SimpleNamespace(goal_arm_q=np.zeros(6)),
+                ),
+                patch("tray.detect_tray", return_value=(np.array([-0.0735, 0.0]), 0)),
+                patch("bolt_transport.pose.estimate", return_value={"body_xy": source}),
+                patch("washer_rim.side_prior", return_value=(source, False)),
+            ):
+                obs = {
+                    "instruction": f"Put the {part} in the tray.",
+                    "images": {"right": "current"},
+                    "goal": {"right": "goal", "wrist": "goal"},
+                }
+                sequence = tray_sequence(obs, np.zeros(6), transform, {})
+                self.assertEqual(sequence.assignment.source_class, expected)
+                self.assertEqual(sequence.assignment.seat_name, "tray")
+
+    def test_unsupported_tray_inputs_abstain_before_pixel_processing(self):
+        from .locked_primitives import tray_sequence
+
+        with patch("vision.decode") as decode:
+            for instruction in [
+                "Put the M16 bolt in the tray.",
+                "Put the nut on a post.",
+                "Never put the bolt in the tray.",
+                "Put the M42 nut in the tray.",
+            ]:
+                self.assertIsNone(
+                    tray_sequence(
+                        {"instruction": instruction},
+                        np.zeros(6),
+                        (np.eye(3), np.zeros(3)),
+                        {},
+                    )
+                )
+        decode.assert_not_called()

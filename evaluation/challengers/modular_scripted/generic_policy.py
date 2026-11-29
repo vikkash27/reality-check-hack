@@ -342,12 +342,21 @@ class TrainedGenericPolicy(Policy):
             or obs.get("images", {}).get("wrist") == image
         ):
             return None
-        from .locked_primitives import fixture_sequence
+        from .locked_primitives import fixture_sequence, tray_sequence
 
         self.fixture_fallback_attempted = True
         sequence = fixture_sequence(
-            obs, self.command, self.transform, current, completed=completed
+            obs,
+            self.command,
+            self.transform,
+            current,
+            completed=completed,
+            allow_single=True,
         )
+        if sequence is None:
+            sequence = tray_sequence(
+                obs, self.command, self.transform, current, completed=completed
+            )
         if sequence is None:
             return None
         pending = {a.source_class for a in sequence.assignments}

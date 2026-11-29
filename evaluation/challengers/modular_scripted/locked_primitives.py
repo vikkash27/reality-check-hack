@@ -160,7 +160,9 @@ _FIXTURE_OPERATIONS = {
 }
 
 
-def fixture_sequence(obs, command, transform, current, *, completed=()):
+def fixture_sequence(
+    obs, command, transform, current, *, completed=(), allow_single=False
+):
     """Bind two independent observed fasteners before starting their archived motions."""
     from fixture.intent import route_instruction
     from fixture.perception import fixture_targets, locate_part
@@ -169,9 +171,13 @@ def fixture_sequence(obs, command, transform, current, *, completed=()):
     from .goal_assignment import SEATS, Assignment, _selectors_match
 
     plan = route_instruction(obs["instruction"])
-    if not plan.ok or plan.decoys or len(plan.steps) != 2:
+    if (
+        not plan.ok
+        or plan.decoys
+        or len(plan.steps) not in ((1, 2) if allow_single else (2,))
+    ):
         return None
-    if {step.seat.value for step in plan.steps} != set(_FIXTURE_OPERATIONS):
+    if not {step.seat.value for step in plan.steps} <= set(_FIXTURE_OPERATIONS):
         return None
     rotation, translation = transform
     seats = fixture_targets(obs)
@@ -226,6 +232,75 @@ def fixture_sequence(obs, command, transform, current, *, completed=()):
         if assignments
         else None
     )
+
+
+def tray_sequence(obs, command, transform, current, *, completed=()):
+    """Ground one supported tray operation with its frozen RGB perceptors."""
+    from fixture.intent import route_instruction
+    from kinematics import TABLE_Z
+    from parameters import load_parameters
+    from tray import detect_tray
+    from vision import decode, side_target
+
+    from .generic_skills import BOLTS, TRAY_INNER
+    from .goal_assignment import Assignment, _selectors_match
+
+    plan = route_instruction(obs["instruction"])
+    if not plan.ok or plan.decoys or len(plan.steps) != 1:
+        return None
+    step = plan.steps[0]
+    if step.seat.value != "tray" or step.legacy_skill is None:
+        return None
+    name = {"bolt": "bolt_m30x100", "washer": "washer_m33"}.get(step.part.value)
+    if name is None or not _selectors_match(
+        step.source_clause, name, ("tray", (), "any", None)
+    ):
+        return None
+    if any(a.source_class == name and a.seat_name == "tray" for a in completed):
+        return None
+    before, after = decode(obs["images"]["right"]), decode(obs["goal"]["right"])
+    parameters = load_parameters()
+    target = detect_tray(
+        before,
+        after,
+        goal_wrist=decode(obs["goal"]["wrist"]),
+        goal_arm_q=parameters.goal_arm_q,
+    )
+    if target is None:
+        return None
+    if name == "washer_m33":
+        from washer import side_washer
+        from washer_rim import side_prior
+
+        source, _ = side_prior(before, after, side_washer)
+        height = 0.0025
+    else:
+        from bolt_transport.pose import estimate
+
+        pose = estimate(obs)
+        source = pose["body_xy"] if pose is not None else side_target(before, after)
+        height = BOLTS[name][3]
+    if source is None or not np.isfinite(source).all():
+        return None
+    rotation, translation = transform
+    source = rotation.T @ (np.r_[source, TABLE_Z + height] - translation)
+    seat = rotation.T @ (np.r_[target[0], TABLE_Z + 0.004] - translation)
+    if not np.all(seat[:2] >= TRAY_INNER[0]) or not np.all(seat[:2] <= TRAY_INNER[1]):
+        return None
+    if name in current and np.linalg.norm(current[name].xyz[:2] - source[:2]) > 0.045:
+        return None
+    assignment = Assignment(
+        name,
+        tuple(source),
+        "tray",
+        tuple(seat),
+        "any",
+        0.65,
+        0,
+        evidence="locked_rgb",
+        instruction_clause=step.source_clause,
+    )
+    return FixtureSequence((assignment,), command, transform, completed=completed)
 
 
 class FixtureSequence:

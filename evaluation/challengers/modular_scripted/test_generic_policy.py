@@ -314,11 +314,50 @@ class AlternateViewFallbackTests(unittest.TestCase):
     def test_unsupported_fallback_abstains_once(self):
         policy = self.policy()
         obs = {"proprio": {"joint_pos": np.full(6, 0.03)}, "images": {"wrist": "fresh"}}
-        with patch(
-            "evaluation.challengers.modular_scripted.locked_primitives.fixture_sequence",
-            return_value=None,
-        ) as make:
+        with (
+            patch(
+                "evaluation.challengers.modular_scripted.locked_primitives.fixture_sequence",
+                return_value=None,
+            ) as make,
+            patch(
+                "evaluation.challengers.modular_scripted.locked_primitives.tray_sequence",
+                return_value=None,
+            ),
+        ):
             self.assertIsNone(policy._maybe_fixture_fallback(obs, {}))
             self.assertIsNone(policy._maybe_fixture_fallback(obs, {}))
         self.assertEqual(make.call_count, 1)
         self.assertIsNone(policy.skill)
+
+
+class TrayRecaptureIdempotenceTests(unittest.TestCase):
+    def test_tray_fallback_uses_same_single_attempt_and_command(self):
+        policy = AlternateViewFallbackTests().policy()
+        assignment = Assignment(
+            "bolt_m30x100",
+            (0.2, 0.1, 0.02),
+            "tray",
+            (-0.0735, 0, 0.004),
+            "any",
+            0.65,
+            0,
+        )
+        sequence = SimpleNamespace(assignments=(assignment,), assignment=assignment)
+        obs = {"proprio": {"joint_pos": np.full(6, 0.03)}, "images": {"wrist": "fresh"}}
+        response = module.hold(1.0, 4)
+        with (
+            patch(
+                "evaluation.challengers.modular_scripted.locked_primitives.fixture_sequence",
+                return_value=None,
+            ),
+            patch(
+                "evaluation.challengers.modular_scripted.locked_primitives.tray_sequence",
+                return_value=sequence,
+            ) as make,
+            patch.object(policy, "_execute", return_value=response),
+        ):
+            self.assertEqual(policy._maybe_fixture_fallback(obs, {}), response)
+            self.assertIsNone(policy._maybe_fixture_fallback(obs, {}))
+        self.assertEqual(make.call_count, 1)
+        np.testing.assert_array_equal(make.call_args.args[1], policy.command)
+        self.assertEqual(policy.plan, (assignment,))
