@@ -49,3 +49,9 @@ The five-minute check at 01:38:15 GMT found GPU v3 still detached and waiting fo
 CPU v2 reached the actual LeRobot invocation but stopped in configuration parsing. Draccus interpreted the CLI value `--accelerator.mixed_precision=no` as the string `'False'`. Omit the CPU flag to use the upstream `no` default. A local test on LeRobot 0.7.0 verified both the default CPU precision and explicit BF16 GPU mode. The CPU call result was terminal `RuntimeError: CPU CLI exited 1`. The persisted logs are `rc-data:/training/g1-smolvla/native-smoke-cpu-v2-20261129-g1/train.log`.
 
 F inspected state still contains only pilot/collection directories. No production run was triggered. The latest verified source is published on branch `learning/smolvla-g1`.
+
+## 01:39 GMT F release pin and recovery
+
+F's detached production root is `fc-01M8JF8R2ZP7ADTZKRB3JP6G8P`. Its planned train source is `rc-modular-demos-20261129-f1:/snapshots/f-demo-production-20261129-0139/accepted-1000/dataset/READY.json`. F confirmed there was no READY receipt yet. The CPU preprocessor checks the READY file against the conversion and train provenance hashes and verifies zero held-out combinations, reserved evaluation seeds, and office rooms. It records F's source input, READY and conversion pins before committing the derivative. Run the equivalent preparation for the 3,000 release only after its own READY.
+
+CPU v3 `ap-gS2cFH8QUDKOdMfw3ADl66`, call `fc-01M8JF97CFQKYRNH7MMNTFK48N`, launched at approximately 01:39 GMT from `1e98fa47626f31c76971dd21ad9e3caa0ea5a797`. It relies on the verified upstream CPU precision default. GPU v3 stays on its existing BF16 call. If that four-GPU job reaches allocation and stalls in DDP again, stop that exact attempt before switching to the implemented single H100 BF16 route. The single-device route keeps predict-32 and serve-16 and costs $3.95 per GPU-hour plus CPU and memory.

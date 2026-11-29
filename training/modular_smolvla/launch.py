@@ -145,12 +145,27 @@ def cli_args(base, dataset, partition, output, *, batch, workers, steps, log, sa
 )
 def prepare(dataset_path, derivative_id, manifest_sha, source_volume_name):
     source = Path("/demos") / dataset_path
+    ready = source / "READY.json"
+    ready_sha = digest(ready)
+    certification = json.loads(ready.read_text())
+    hashes = certification["files_sha256"]
+    if (certification["status"] != "READY" or hashes["conversion.json"] != digest(source / "conversion.json")
+            or hashes["train/provenance/episodes.json"] != manifest_sha):
+        raise ValueError("F READY receipt does not match the conversion or train manifest")
+    source_conversion = json.loads((source / "conversion.json").read_text())
+    groups = source_conversion["split_certification"]
+    if source_conversion["reload_verified"] is not True or any(
+        groups[key] != 0 for key in ("held_out_combinations", "reserved_evaluation_seeds", "office_rooms")
+    ):
+        raise ValueError("F snapshot is missing replay proof or includes reserved evaluation groups")
     output = DATA / "datasets" / "g1-smolvla" / derivative_id
     subprocess.run([PYTHON, "/g1/dataset.py", str(source), str(output), manifest_sha], check=True)
     path = output / "conversion.json"
     lineage = json.loads(path.read_text())
     lineage["source_modal_volume"] = source_volume_name
     lineage["source_modal_path"] = dataset_path
+    lineage["source_ready_sha256"] = ready_sha
+    lineage["source_input_sha256"] = certification["input_sha256"]
     path.write_text(json.dumps(lineage, indent=2) + "\n")
     DATA_VOLUME.commit()
     print(json.dumps({"derivative": str(output.relative_to(DATA)), "conversion_sha256": digest(path)}), flush=True)
@@ -166,8 +181,9 @@ def training_root(root, dataset, smoke, source_volume_name):
     if source_path.is_absolute() or ".." in source_path.parts:
         raise ValueError("Invalid F source volume path")
     source = Path("/demos") / source_path
-    if digest(source / "conversion.json") != conversion["source_conversion_sha256"]:
-        raise ValueError("F source dataset changed after action derivation")
+    if (digest(source / "conversion.json") != conversion["source_conversion_sha256"]
+            or digest(source / "READY.json") != conversion["source_ready_sha256"]):
+        raise ValueError("F source dataset or its completion receipt changed after action derivation")
     if not conversion["uses_source_videos"]:
         return dataset, conversion
     overlay = Path("/tmp/g1-training-dataset")
@@ -227,16 +243,16 @@ def commit_checkpoint(run, previous_step, started, planned_steps):
     return step
 
 
-def resume_checkpoint(prior_run, dataset_path, manifest_sha, conversion_sha, batch, steps, stopped_call=""):
+def resume_checkpoint(prior_run, dataset_path, manifest_sha, conversion_sha, batch, steps, stopped_call="", world_size=4):
     prior = json.loads((prior_run / "receipt.json").read_text())
     interrupted = stopped_call and prior.get("function_call") == stopped_call
     terminal = prior["state"] in {"timeout", "failed", "completed"} or (prior["state"] == "running" and interrupted)
     if prior["mode"] != "training" or not terminal:
         raise ValueError("Resume requires a terminal production attempt with a committed checkpoint")
-    expected = (dataset_path, manifest_sha, conversion_sha, 4 * batch, POLICY_IMAGE, BASE_REVISION, PROCESSOR_REVISION)
+    expected = (dataset_path, manifest_sha, conversion_sha, world_size * batch, POLICY_IMAGE, BASE_REVISION, PROCESSOR_REVISION)
     keys = ("dataset", "train_manifest_sha256", "conversion_sha256", "global_batch", "runtime_image",
             "base_revision", "processor_revision")
-    if tuple(prior[key] for key in keys) != expected:
+    if tuple(prior[key] for key in keys) != expected or len(prior["gpus"]) != world_size:
         raise ValueError("Resume dataset, batch, runtime or base pins changed")
     receipts = sorted((prior_run / "committed-checkpoints").glob("*.json"))
     if not receipts:
@@ -251,45 +267,54 @@ def resume_checkpoint(prior_run, dataset_path, manifest_sha, conversion_sha, bat
     return checkpoint / "pretrained_model" / "train_config.json", details["optimizer_step"]
 
 
+TRAIN_VOLUMES = {"/data": DATA_VOLUME, "/sources": BASE_VOLUME.read_only(), "/demos": F_VOLUME.read_only()}
+
+
 @APP.function(
-    image=IMAGE,
-    gpu="H100:4",
-    cpu=16,
-    memory=65536,
-    timeout=21600,
-    max_containers=1,
-    volumes={"/data": DATA_VOLUME, "/sources": BASE_VOLUME.read_only(), "/demos": F_VOLUME.read_only()},
-    block_network=True,
+    image=IMAGE, gpu="H100:4", cpu=16, memory=65536, timeout=21600, max_containers=1,
+    volumes=TRAIN_VOLUMES, block_network=True,
 )
-def train(run_id, dataset_path, manifest_sha, code_revision, min_episodes, smoke, max_seconds, steps, batch,
-          workers, resume_run, stopped_call, source_volume_name):
+def train(*args):
+    return run_training(*args, world_size=4)
+
+
+@APP.function(
+    image=IMAGE, gpu="H100", cpu=12, memory=49152, timeout=21600, max_containers=1,
+    volumes=TRAIN_VOLUMES, block_network=True,
+)
+def train_single(*args):
+    return run_training(*args, world_size=1)
+
+
+def run_training(run_id, dataset_path, manifest_sha, code_revision, min_episodes, smoke, max_seconds, steps,
+                 batch, workers, resume_run, stopped_call, source_volume_name, *, world_size):
     import importlib.metadata as md
     import torch
 
     root = DATA / dataset_path
     dataset, partition, info = verify_dataset(root, manifest_sha, min_episodes, smoke)
     dataset, conversion = training_root(root, dataset, smoke, source_volume_name)
-    if md.version("lerobot") != "0.7.0" or torch.cuda.device_count() != 4 or not torch.cuda.is_bf16_supported():
-        raise RuntimeError("Smoke and training require LeRobot 0.7.0 and four visible bf16 CUDA devices")
+    if md.version("lerobot") != "0.7.0" or torch.cuda.device_count() != world_size or not torch.cuda.is_bf16_supported():
+        raise RuntimeError(f"Training requires LeRobot 0.7.0 and {world_size} visible bf16 CUDA devices")
 
     run = DATA / "training" / "g1-smolvla" / run_id
     run.mkdir(parents=True, exist_ok=False)
     base = Path("/tmp/g1-smolvla-base")
     prepare_base(SOURCES / "base", SOURCES / "processor", base)
-    epoch_steps = math.ceil(info["total_frames"] / (4 * batch))
+    epoch_steps = math.ceil(info["total_frames"] / (world_size * batch))
     save_steps = steps if smoke else min(epoch_steps, 200)
-    distributed = [
-        PYTHON, "-m", "torch.distributed.run", "--rdzv-backend=static", "--master-addr=127.0.0.1",
-        "--master-port=29671", "--nnodes=1", "--nproc-per-node=4",
-    ]
+    runner = [PYTHON]
+    if world_size > 1:
+        runner += ["-m", "torch.distributed.run", "--rdzv-backend=static", "--master-addr=127.0.0.1",
+                   "--master-port=29671", "--nnodes=1", f"--nproc-per-node={world_size}"]
     first_step = 0
     if resume_run:
         config, first_step = resume_checkpoint(run.parent / resume_run, dataset_path, manifest_sha,
-                                               digest(root / "conversion.json"), batch, steps, stopped_call)
-        argv = [*distributed, "/opt/venv/bin/lerobot-train", f"--config_path={config}", "--resume=true",
+                                               digest(root / "conversion.json"), batch, steps, stopped_call, world_size)
+        argv = [*runner, "/opt/venv/bin/lerobot-train", f"--config_path={config}", "--resume=true",
                 f"--output_dir={run / 'output'}", f"--steps={steps}", f"--save_freq={save_steps}"]
     else:
-        argv = [*distributed, *cli_args(base, dataset, partition, run / "output", batch=batch, workers=workers,
+        argv = [*runner, *cli_args(base, dataset, partition, run / "output", batch=batch, workers=workers,
                                       steps=steps, log=1 if smoke else 20, save=save_steps)]
     started = time.time()
     receipt = {
@@ -301,14 +326,16 @@ def train(run_id, dataset_path, manifest_sha, code_revision, min_episodes, smoke
         "torch": torch.__version__, "lerobot": md.version("lerobot"),
         "action_semantics": INCREMENTS, "action_provenance_counts": conversion["action_provenance_counts"],
         "source_conversion_sha256": conversion["source_conversion_sha256"],
-        "gpus": [torch.cuda.get_device_name(index) for index in range(4)],
+        "source_ready_sha256": conversion.get("source_ready_sha256"),
+        "gpus": [torch.cuda.get_device_name(index) for index in range(world_size)],
         "mode": "pipeline_smoke_excluded_from_production" if smoke else "training",
-        "episodes": info["total_episodes"], "frames": info["total_frames"], "global_batch": 4 * batch,
+        "episodes": info["total_episodes"], "frames": info["total_frames"], "global_batch": world_size * batch,
         "planned_steps": steps, "max_process_seconds": max_seconds, "command": argv,
         "epoch_steps_estimate": epoch_steps, "checkpoint_interval_steps": save_steps,
         "resume_from_run": resume_run or None, "resume_from_optimizer_step": first_step,
         "resume_previous_call_confirmed_terminal": stopped_call or None,
-        "gpu_hourly_usd": 15.80, "gpu_reservation_usd": round(max_seconds / 3600 * 15.80, 2),
+        "gpu_hourly_usd": 3.95 * world_size,
+        "gpu_reservation_usd": round(max_seconds / 3600 * 3.95 * world_size, 2),
         "state": "running", "started_at_unix": started,
     }
     receipt_path = run / "receipt.json"
@@ -506,7 +533,7 @@ def confirm_interrupted_call(prior_run):
 def main(run_id: str, dataset_path: str, manifest_sha: str, code_revision: str, smoke: bool = False,
          min_episodes: int = 1000, max_seconds: int = 3600, steps: int = 10000, batch: int = 8, workers: int = 4,
          prepare_only: bool = False, cpu_smoke: bool = False, resume_run: str = "",
-         export_run: str = "", checkpoint_step: int = 0):
+         export_run: str = "", checkpoint_step: int = 0, single_gpu: bool = False):
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]+", run_id) or not re.fullmatch(r"[0-9a-f]{64}", manifest_sha):
         raise ValueError("Supply a fresh run id and the immutable train manifest SHA-256")
     if not re.fullmatch(r"[0-9a-f]{40}", code_revision):
@@ -532,8 +559,11 @@ def main(run_id: str, dataset_path: str, manifest_sha: str, code_revision: str, 
     if path.is_absolute() or ".." in path.parts:
         raise ValueError("Dataset paths are relative to the pinned Modal volume")
     if prepare_only:
-        if smoke or path.parts[:1] != ("demos",):
-            raise ValueError("Prepare only the frozen F dataset under demos/")
+        if smoke or not path.parts or path.parts[0] != "snapshots" or path.name != "dataset":
+            raise ValueError("Prepare only the frozen F dataset under snapshots/")
+        ready = b"".join(F_VOLUME.read_file(f"{dataset_path}/READY.json"))
+        if not ready:
+            raise ValueError("F snapshot does not have its completion receipt")
         call = prepare.spawn(dataset_path, run_id, manifest_sha, F_VOLUME_NAME)
         print(json.dumps({"app": APP.app_id, "function_call": call.object_id,
                           "derived_dataset": f"rc-data:/datasets/g1-smolvla/{run_id}"}), flush=True)
@@ -541,7 +571,7 @@ def main(run_id: str, dataset_path: str, manifest_sha: str, code_revision: str, 
     if smoke:
         if dataset_path != PILOT:
             raise ValueError("The bounded pilot is restricted to the isolated pilot dataset")
-        max_seconds, steps, batch, workers = 120, 5, 2, 0
+        max_seconds, steps, batch, workers = 120, 5, 8 if single_gpu else 2, 0
     elif path.parts[:2] != ("datasets", "g1-smolvla") or min_episodes not in (1000, 3000):
         raise ValueError("Production requires the prepared F derivative under datasets/g1-smolvla with a 1k or 3k floor")
     elif not 120 <= max_seconds <= 7200 or min(steps, batch, workers) < 1:
@@ -552,7 +582,8 @@ def main(run_id: str, dataset_path: str, manifest_sha: str, code_revision: str, 
         if (prepared["action_semantics"] != INCREMENTS or train_partition["episodes"] < min_episodes
                 or train_partition["manifest_sha256"] != manifest_sha):
             raise ValueError("The committed action derivative does not match the requested production snapshot")
-    call = train.spawn(run_id, dataset_path, manifest_sha, code_revision, min_episodes, smoke,
-                       max_seconds, steps, batch, workers, resume_run, confirm_interrupted_call(resume_run), F_VOLUME_NAME)
+    worker = train_single if single_gpu else train
+    call = worker.spawn(run_id, dataset_path, manifest_sha, code_revision, min_episodes, smoke,
+                        max_seconds, steps, batch, workers, resume_run, confirm_interrupted_call(resume_run), F_VOLUME_NAME)
     print(json.dumps({"app": APP.app_id, "function_call": call.object_id, "run_id": run_id,
                       "receipt": f"rc-data:/training/g1-smolvla/{run_id}/receipt.json"}), flush=True)
