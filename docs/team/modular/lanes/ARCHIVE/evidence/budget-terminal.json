@@ -1,0 +1,67 @@
+{
+  "reservation": {
+    "reservation_usd": 5.0,
+    "approved_usd": 5.0,
+    "owner": "A archive worker",
+    "purpose": "Reusable fixed-map segment/pose input archive",
+    "build": {
+      "cpu": 8,
+      "memory_gib": 8,
+      "timeout_s": 3600,
+      "retries": 2,
+      "maximum_attempts": 3,
+      "startup_allowance_s": 900,
+      "max_containers": 1,
+      "worst_case_usd": 2.0681999999999996
+    },
+    "acceptance": {
+      "cpu": 16,
+      "memory_gib": 16,
+      "timeout_s": 1800,
+      "retries": 0,
+      "maximum_fresh_tests": 2,
+      "startup_allowance_s": 900,
+      "max_containers": 1,
+      "worst_case_usd": 1.65456
+    },
+    "storage_metadata_reservation_usd": 0.5,
+    "total_worst_case_usd": 4.222759999999999,
+    "source_approval_sha256": "9fbdeafd07f2a88e18de41bae24dcdf1ab910a7e922ce6f539c06f00c673c4bd",
+    "parent_map_sha256": "562425888889dda8fe05c43efe29d0d993a473ac02b19f54cb1a9299649c801f",
+    "reserved_at": "2026-11-29T02:19:53.080279+00:00",
+    "function_call_id": "fc-01M8JJPA88NVBQ22D277RJVHNQ",
+    "app_name": "rc-perception-input-archive-v1",
+    "output_volume": "rc-perception-input-archives",
+    "output_revision": "legacy-b-certified456-map56242588-v1-20261129",
+    "build_launch_receipt_sha256": "39087ae6bfe6bd4038775bba2d73096451579a58a6cd4b2fbd9d4b2ba049c2e1",
+    "prior_terminal_call_id": "fc-01M8JJ32PSJMMCNKSCYJFZJAC6",
+    "startup_failure_allowance_usd": 0.05,
+    "combined_worst_case_usd": 4.27276,
+    "prior_terminal_call_ids": [
+      "fc-01M8JHYYKFW1M0CYWNN5J7733F",
+      "fc-01M8JJ32PSJMMCNKSCYJFZJAC6"
+    ],
+    "read_workers": 16,
+    "shard_workers": 1,
+    "replacement_automatic_retries": 0,
+    "status": "DONE",
+    "completed_utc": "2026-11-29T03:04:46.613410+00:00",
+    "manifest_sha256": "253b180bc7d970e2892d80062ceb1f1265e833ec8f1a9fc128c474e86e66cf1d",
+    "build_seconds": 1363.799667382,
+    "tar_bytes": 11054161920,
+    "acceptance_call_ids": [
+      "fc-01M8JM0CS0WWX451AA11QYFG61"
+    ],
+    "acceptance_seconds": 102.496808244,
+    "acceptance_dispatch_to_result_seconds": 106.152776,
+    "acceptance_target_pass": true,
+    "acceptance_tests_used": 1,
+    "acceptance_tests_unused": 1,
+    "terminal_receipt_sha256": "919ce72090f8eac031a6d8f3672249123509e0eb1790b24db6042ede267820fe",
+    "independent_source_inventory_sha256": "762b3b39257cbf48a08cd1d948b570e88c9a194ba49aa7d7ad14040598d41d04"
+  },
+  "inclusive_a_reserved_usd": 87.1018,
+  "ceiling_usd": 100,
+  "ledger_sha256": "2968ba0e7ad82b4bc43d9d722271e1d32aa8d303ba01044681e64a9bfecb9594",
+  "shared_billed_spend": "not isolated"
+}

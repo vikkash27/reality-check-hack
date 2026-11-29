@@ -1,0 +1,398 @@
+/private/tmp/c-expert-lerobot/bin/python tools/run_checks.py
+Preflight scope: working source (tracked + untracked, respecting Git ignores); 1217 files, 34.79 MiB
+PASS: cheap repository preflight. Run official practice for the full submission checks.
+Created HOLD contract-smoke config: /var/folders/k4/c_xwhm3105zgyb686j71h_0r0000gn/T/rc-hold-smoke-8qp8168h/policy_config.json
+
+[1/4] manifest.json
+PASS manifest.json is valid (model link is supplied in the dashboard; weights not downloaded)
+
+[2/4] your entry point (policy.entrypoint:TeamPolicy)
+PASS policy.entrypoint:TeamPolicy imported (rc_runtime not importable here, so with importlib only; `python -I -m rc_runtime --selfcheck` in the image runs the loader checks)
+[team-policy] HOLD CONTRACT SMOKE ONLY: no trained model or manipulation capability
+PASS load() in 0.0 s, act() in 1 ms on a step-0 observation: valid action_chunk (16 actions)
+
+[3/4] example servers in examples/
+SKIP examples/server_fastapi: fastapi/uvicorn are not installed here (they are in the judged image)
+PASS examples/server_stdlib: /healthz 200 {} (plain python (rc_runtime not importable here))
+PASS examples/server_stdlib: /readyz ready after weights load, contract v0, schema_version 3
+PASS examples/server_stdlib: /act echoes episode_id/step (body + headers) and returns a valid joint_delta (1 action)
+
+[4/4] SDK server HTTP contract
+PASS /healthz 200 {} immediately (after 2 ms, pre-weights)
+PASS /readyz not-ready before load, contract v0, schema_version 3, capabilities
+PASS /readyz flips ready after load() completes
+PASS /act echoes episode_id/step verbatim (body + X-RC-* headers) + action
+PASS malformed /act (missing step) -> 400 with readable message
+PASS /act rejects schema v2 and incomplete goal views
+PASS a failed load() stays not-ready and exposes only a bounded error
+
+13 passed · 1 skipped · 0 notes
+ALL PASS
+Default check supplied the HOLD smoke fixture: contract plumbing only; this does not establish learned-model loading or task success.
+test_seeded_mechanisms_and_controls (test_articulated_transfer.ArticulatedTransferTests.test_seeded_mechanisms_and_controls) ... ok
+test_state_available_and_cross_origin_requests_cannot_launch (test_bench_server.BenchHTTPTests.test_state_available_and_cross_origin_requests_cannot_launch) ... 127.0.0.1 - - [29/Nov/2026 02:42:04] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 02:42:04] "POST /api/runs HTTP/1.1" 403 -
+127.0.0.1 - - [29/Nov/2026 02:42:04] "POST /api/runs HTTP/1.1" 403 -
+127.0.0.1 - - [29/Nov/2026 02:42:04] "POST /api/runs HTTP/1.1" 403 -
+ok
+test_strict_request_contract_and_successful_start (test_bench_server.BenchHTTPTests.test_strict_request_contract_and_successful_start) ... 127.0.0.1 - - [29/Nov/2026 02:42:04] "POST /api/runs HTTP/1.1" 400 -
+127.0.0.1 - - [29/Nov/2026 02:42:04] "POST /api/runs HTTP/1.1" 400 -
+127.0.0.1 - - [29/Nov/2026 02:42:04] "POST /api/runs HTTP/1.1" 400 -
+127.0.0.1 - - [29/Nov/2026 02:42:04] "POST /api/runs HTTP/1.1" 400 -
+127.0.0.1 - - [29/Nov/2026 02:42:04] "POST /api/runs HTTP/1.1" 400 -
+127.0.0.1 - - [29/Nov/2026 02:42:04] "POST /api/runs HTTP/1.1" 202 -
+ok
+test_commands_select_exact_candidate_and_expected_scenario_limits (test_bench_server.BenchStoreTests.test_commands_select_exact_candidate_and_expected_scenario_limits) ... ok
+test_operator_configured_release_paths_stay_outside_browser_input (test_bench_server.BenchStoreTests.test_operator_configured_release_paths_stay_outside_browser_input) ... ok
+test_pin_commit_persist_worker_and_reject_parallel_job (test_bench_server.BenchStoreTests.test_pin_commit_persist_worker_and_reject_parallel_job) ... ok
+test_pressure_screen_invokes_bounded_suite_and_displays_partial_progress (test_bench_server.BenchStoreTests.test_pressure_screen_invokes_bounded_suite_and_displays_partial_progress) ... ok
+test_restart_keeps_live_detached_worker_busy (test_bench_server.BenchStoreTests.test_restart_keeps_live_detached_worker_busy) ... ok
+test_restart_recovers_dead_worker_and_imports_official_report (test_bench_server.BenchStoreTests.test_restart_recovers_dead_worker_and_imports_official_report) ... ok
+test_running_job_progress_reads_completed_official_journals (test_bench_server.BenchStoreTests.test_running_job_progress_reads_completed_official_journals) ... ok
+test_vision_fixture_is_nonempty_and_readable_by_image_user (test_bench_server.BenchStoreTests.test_vision_fixture_is_nonempty_and_readable_by_image_user) ... ok
+test_worker_executes_real_launcher_contract_and_saves_outcome (test_bench_server.BenchStoreTests.test_worker_executes_real_launcher_contract_and_saves_outcome) ... ok
+test_worker_keeps_failure_evidence (test_bench_server.BenchStoreTests.test_worker_keeps_failure_evidence) ... ok
+test_model_dimensions_match_m30_drawing (test_bolt_transport.BoltTransportTests.test_model_dimensions_match_m30_drawing) ... ok
+test_only_planned_bolt_uses_new_transport (test_bolt_transport.BoltTransportTests.test_only_planned_bolt_uses_new_transport) ... ok
+test_three_pose_hypotheses_include_face_constraint (test_bolt_transport.BoltTransportTests.test_three_pose_hypotheses_include_face_constraint) ... ok
+test_config_matches_module (test_command_labels.ContractConfigTests.test_config_matches_module) ... ok
+test_constants_match_participant_api (test_command_labels.ContractConfigTests.test_constants_match_participant_api) ... ok
+test_chunk_starts_skip_windows_with_excluded_rows_but_allow_tail_padding (test_command_labels.ProxyIncrementTests.test_chunk_starts_skip_windows_with_excluded_rows_but_allow_tail_padding) ... ok
+test_first_row_is_relative_to_home (test_command_labels.ProxyIncrementTests.test_first_row_is_relative_to_home) ... ok
+test_gripper_nonfinite_and_timestamp_flags (test_command_labels.ProxyIncrementTests.test_gripper_nonfinite_and_timestamp_flags) ... ok
+test_idle_rows (test_command_labels.ProxyIncrementTests.test_idle_rows) ... ok
+test_off_home_start_flags_only_the_first_row (test_command_labels.ProxyIncrementTests.test_off_home_start_flags_only_the_first_row) ... ok
+test_oversized_row_is_flagged_not_rewritten_and_replay_drifts (test_command_labels.ProxyIncrementTests.test_oversized_row_is_flagged_not_rewritten_and_replay_drifts) ... ok
+test_speed_scale_flags_and_scales_whole_step (test_command_labels.ProxyIncrementTests.test_speed_scale_flags_and_scales_whole_step) ... ok
+test_target_limit_is_flagged (test_command_labels.ProxyIncrementTests.test_target_limit_is_flagged) ... ok
+test_unclamped_increments_replay_to_the_absolute_rows (test_command_labels.ProxyIncrementTests.test_unclamped_increments_replay_to_the_absolute_rows) ... ok
+test_native_pair_requires_held_released_stack (test_constraint_controller.NativeTests.test_native_pair_requires_held_released_stack) ... skipped 'requires practice engine, MuJoCo and OpenCV'
+test_training_stack_does_not_reuse_any_bank_parent (test_constraint_controller.NativeTests.test_training_stack_does_not_reuse_any_bank_parent) ... skipped 'requires practice engine, MuJoCo and OpenCV'
+test_camera_ray_round_trip_at_multiple_resolutions (test_constraint_controller.PerceptionTests.test_camera_ray_round_trip_at_multiple_resolutions) ... ok
+test_identical_views_cannot_imply_a_relocation (test_constraint_controller.PerceptionTests.test_identical_views_cannot_imply_a_relocation) ... ok
+test_actions_are_bounded_increments_and_idempotent (test_edge_nut.EdgeNutRecoveryTests.test_actions_are_bounded_increments_and_idempotent) ... ok
+test_box_clearance_sign (test_edge_nut.EdgeNutRecoveryTests.test_box_clearance_sign) ... ok
+test_fixture_frame_inverts_perception_offsets (test_edge_nut.EdgeNutRecoveryTests.test_fixture_frame_inverts_perception_offsets) ... ok
+test_lying_nut_hands_over_immediately (test_edge_nut.EdgeNutRecoveryTests.test_lying_nut_hands_over_immediately) ... ok
+test_lying_reset_goes_straight_to_nut_skill (test_edge_nut.EdgeNutRecoveryTests.test_lying_reset_goes_straight_to_nut_skill) ... ok
+test_missing_nut_fails_with_open_zero_hold (test_edge_nut.EdgeNutRecoveryTests.test_missing_nut_fails_with_open_zero_hold) ... ok
+test_push_avoids_bolt_half_plane_and_obstacles (test_edge_nut.EdgeNutRecoveryTests.test_push_avoids_bolt_half_plane_and_obstacles) ... ok
+test_push_avoids_fixture_footprint (test_edge_nut.EdgeNutRecoveryTests.test_push_avoids_fixture_footprint) ... ok
+test_side_prior_waits_for_wrist_observation (test_edge_nut.EdgeNutRecoveryTests.test_side_prior_waits_for_wrist_observation) ... ok
+test_strategy_is_validated (test_edge_nut.EdgeNutRecoveryTests.test_strategy_is_validated) ... ok
+test_wrist_prior_plans_and_aligns_closing_axis_with_nut_axis (test_edge_nut.EdgeNutRecoveryTests.test_wrist_prior_plans_and_aligns_closing_axis_with_nut_axis) ... ok
+test_clips_link_to_frozen_episodes_and_comparisons (test_encord_review.EncordPacketTests.test_clips_link_to_frozen_episodes_and_comparisons) ... ok
+test_measured_events_fall_between_actual_observations (test_encord_review.EncordPacketTests.test_measured_events_fall_between_actual_observations) ... ok
+test_observation_display_intervals (test_encord_review.EncordPacketTests.test_observation_display_intervals) ... ok
+test_actual_native_smoke_is_two_real_cases_not_a_quick_bank (test_evaluation.PairedResultsTests.test_actual_native_smoke_is_two_real_cases_not_a_quick_bank) ... ok
+test_bad_score_and_settings (test_evaluation.PairedResultsTests.test_bad_score_and_settings) ... ok
+test_bank_bundle_refuses_existing_directory (test_evaluation.PairedResultsTests.test_bank_bundle_refuses_existing_directory) ... ok
+test_bound_immutable_context (test_evaluation.PairedResultsTests.test_bound_immutable_context) ... ok
+test_command_line (test_evaluation.PairedResultsTests.test_command_line) ... ok
+test_current_pack_writer_and_aggregator (test_evaluation.PairedResultsTests.test_current_pack_writer_and_aggregator) ... skipped 'requires participant pack runner environment'
+test_image_and_weight_provenance (test_evaluation.PairedResultsTests.test_image_and_weight_provenance) ... ok
+test_incomplete_stdout_and_logs_survive_failed_bundle (test_evaluation.PairedResultsTests.test_incomplete_stdout_and_logs_survive_failed_bundle) ... /private/tmp/c-expert-lerobot/bin/python -c 'import sys; print("{"); print("runner stopped", file=sys.stderr); sys.exit(2)'
+ok
+test_invalid_episode_rows (test_evaluation.PairedResultsTests.test_invalid_episode_rows) ... ok
+test_scores_failures_and_pairs_in_permuted_report (test_evaluation.PairedResultsTests.test_scores_failures_and_pairs_in_permuted_report) ... ok
+test_seed_limited_bundle_validates_only_selected_cases (test_evaluation.PairedResultsTests.test_seed_limited_bundle_validates_only_selected_cases) ... ok
+test_adds_selected_report_once_and_omits_local_weights_path (test_export_bench_site.StaticReviewExportTests.test_adds_selected_report_once_and_omits_local_weights_path) ... ok
+test_invalid_input_does_not_publish_a_partial_site (test_export_bench_site.StaticReviewExportTests.test_invalid_input_does_not_publish_a_partial_site) ... ok
+test_terminal_chunk_ignores_unsent_tail_and_uses_post_limit_target (test_fastener_applied_digest.AppliedDigestTest.test_terminal_chunk_ignores_unsent_tail_and_uses_post_limit_target) ... ok
+test_identical_tripod_images_produce_no_placement (test_fastener_goals.FastenerGoalsTests.test_identical_tripod_images_produce_no_placement) ... /Users/vikkash/.codex/worktrees/mod-input-archive/reality-check-hack/evaluation/challengers/fixture/perception.py:88: RuntimeWarning: divide by zero encountered in matmul
+  observed = (hull.reshape(-1, 2) @ dirs.T).max(0)
+/Users/vikkash/.codex/worktrees/mod-input-archive/reality-check-hack/evaluation/challengers/fixture/perception.py:88: RuntimeWarning: overflow encountered in matmul
+  observed = (hull.reshape(-1, 2) @ dirs.T).max(0)
+/Users/vikkash/.codex/worktrees/mod-input-archive/reality-check-hack/evaluation/challengers/fixture/perception.py:88: RuntimeWarning: invalid value encountered in matmul
+  observed = (hull.reshape(-1, 2) @ dirs.T).max(0)
+/Users/vikkash/.codex/worktrees/mod-input-archive/reality-check-hack/evaluation/challengers/fixture/perception.py:91: RuntimeWarning: divide by zero encountered in matmul
+  return (_project(vertices, _perturbed(params)) @ dirs.T).max(0) - observed
+/Users/vikkash/.codex/worktrees/mod-input-archive/reality-check-hack/evaluation/challengers/fixture/perception.py:91: RuntimeWarning: overflow encountered in matmul
+  return (_project(vertices, _perturbed(params)) @ dirs.T).max(0) - observed
+/Users/vikkash/.codex/worktrees/mod-input-archive/reality-check-hack/evaluation/challengers/fixture/perception.py:91: RuntimeWarning: invalid value encountered in matmul
+  return (_project(vertices, _perturbed(params)) @ dirs.T).max(0) - observed
+/Users/vikkash/.codex/worktrees/mod-input-archive/reality-check-hack/evaluation/challengers/vision_ik/kinematics.py:67: RuntimeWarning: divide by zero encountered in matmul
+  rays = np.column_stack([(uv[:, 0] - 319.5) / focal, (179.5 - uv[:, 1]) / focal,
+/Users/vikkash/.codex/worktrees/mod-input-archive/reality-check-hack/evaluation/challengers/vision_ik/kinematics.py:67: RuntimeWarning: overflow encountered in matmul
+  rays = np.column_stack([(uv[:, 0] - 319.5) / focal, (179.5 - uv[:, 1]) / focal,
+/Users/vikkash/.codex/worktrees/mod-input-archive/reality-check-hack/evaluation/challengers/vision_ik/kinematics.py:67: RuntimeWarning: invalid value encountered in matmul
+  rays = np.column_stack([(uv[:, 0] - 319.5) / focal, (179.5 - uv[:, 1]) / focal,
+/Users/vikkash/.codex/worktrees/mod-input-archive/reality-check-hack/evaluation/challengers/fastener_goals/grounding.py:50: RuntimeWarning: divide by zero encountered in matmul
+  spans = np.ptp(pixels @ dirs.T, axis=0)
+/Users/vikkash/.codex/worktrees/mod-input-archive/reality-check-hack/evaluation/challengers/fastener_goals/grounding.py:50: RuntimeWarning: overflow encountered in matmul
+  spans = np.ptp(pixels @ dirs.T, axis=0)
+/Users/vikkash/.codex/worktrees/mod-input-archive/reality-check-hack/evaluation/challengers/fastener_goals/grounding.py:50: RuntimeWarning: invalid value encountered in matmul
+  spans = np.ptp(pixels @ dirs.T, axis=0)
+/Users/vikkash/.codex/worktrees/mod-input-archive/reality-check-hack/evaluation/challengers/fastener_goals/grounding.py:55: RuntimeWarning: divide by zero encountered in matmul
+  widths = np.ptp(predicted @ dirs.T, axis=1)
+/Users/vikkash/.codex/worktrees/mod-input-archive/reality-check-hack/evaluation/challengers/fastener_goals/grounding.py:55: RuntimeWarning: overflow encountered in matmul
+  widths = np.ptp(predicted @ dirs.T, axis=1)
+/Users/vikkash/.codex/worktrees/mod-input-archive/reality-check-hack/evaluation/challengers/fastener_goals/grounding.py:55: RuntimeWarning: invalid value encountered in matmul
+  widths = np.ptp(predicted @ dirs.T, axis=1)
+ok
+test_ordered_sources_and_destinations_bind_before_motion (test_fastener_goals.FastenerGoalsTests.test_ordered_sources_and_destinations_bind_before_motion) ... /Users/vikkash/.codex/worktrees/mod-input-archive/reality-check-hack/evaluation/challengers/fixture/perception.py:255: RuntimeWarning: divide by zero encountered in matmul
+  supports = hull @ _DIRECTIONS.T
+/Users/vikkash/.codex/worktrees/mod-input-archive/reality-check-hack/evaluation/challengers/fixture/perception.py:255: RuntimeWarning: overflow encountered in matmul
+  supports = hull @ _DIRECTIONS.T
+/Users/vikkash/.codex/worktrees/mod-input-archive/reality-check-hack/evaluation/challengers/fixture/perception.py:255: RuntimeWarning: invalid value encountered in matmul
+  supports = hull @ _DIRECTIONS.T
+/Users/vikkash/.codex/worktrees/mod-input-archive/reality-check-hack/evaluation/challengers/fixture/perception.py:266: RuntimeWarning: divide by zero encountered in matmul
+  boundary = projected @ _DIRECTIONS.T
+/Users/vikkash/.codex/worktrees/mod-input-archive/reality-check-hack/evaluation/challengers/fixture/perception.py:266: RuntimeWarning: overflow encountered in matmul
+  boundary = projected @ _DIRECTIONS.T
+/Users/vikkash/.codex/worktrees/mod-input-archive/reality-check-hack/evaluation/challengers/fixture/perception.py:266: RuntimeWarning: invalid value encountered in matmul
+  boundary = projected @ _DIRECTIONS.T
+ok
+test_replayed_step_is_identical_and_failed_first_skill_stops_sequence (test_fastener_goals.FastenerGoalsTests.test_replayed_step_is_identical_and_failed_first_skill_stops_sequence) ... ok
+test_round_decoy_and_nut_are_distinguished_in_native_rgb (test_fastener_goals.FastenerGoalsTests.test_round_decoy_and_nut_are_distinguished_in_native_rgb) ... ok
+test_spatial_selector_requires_agreement_with_goal_change (test_fastener_goals.FastenerGoalsTests.test_spatial_selector_requires_agreement_with_goal_change) ... ok
+test_excludes_seed_and_teacher_phase_from_served_state (test_fastener_phase.SpecialistChecks.test_excludes_seed_and_teacher_phase_from_served_state) ... ok
+test_first_physical_difference_is_separate_from_command_difference (test_fastener_phase.SpecialistChecks.test_first_physical_difference_is_separate_from_command_difference) ... ok
+test_training_and_reload_preserve_distinct_short_commands (test_fastener_phase.SpecialistChecks.test_training_and_reload_preserve_distinct_short_commands) ... ok
+test_each_prediction_observes_the_applied_previous_command (test_fit_rollout.PairedRolloutTests.test_each_prediction_observes_the_applied_previous_command) ... ok
+test_reset_digest_covers_every_view_and_ignores_transport_id (test_fit_rollout.PairedRolloutTests.test_reset_digest_covers_every_view_and_ignores_transport_id) ... ok
+test_destination_hole_with_reference_tray_is_rejected_for_washer (test_fixture_intent.DestinationVsReferenceTests.test_destination_hole_with_reference_tray_is_rejected_for_washer) ... ok
+test_non_seat_and_proximity_destinations_abstain (test_fixture_intent.DestinationVsReferenceTests.test_non_seat_and_proximity_destinations_abstain) ... ok
+test_reference_hole_is_not_mistaken_for_destination (test_fixture_intent.DestinationVsReferenceTests.test_reference_hole_is_not_mistaken_for_destination) ... ok
+test_reference_tray_is_not_mistaken_for_destination (test_fixture_intent.DestinationVsReferenceTests.test_reference_tray_is_not_mistaken_for_destination) ... ok
+test_source_locations_are_not_destinations (test_fixture_intent.DestinationVsReferenceTests.test_source_locations_are_not_destinations) ... ok
+test_contradictory_negation_or_ambiguous_same_kind_decoy (test_fixture_intent.NegationAndDecoyTests.test_contradictory_negation_or_ambiguous_same_kind_decoy) ... ok
+test_positive_placement_with_explicit_decoys (test_fixture_intent.NegationAndDecoyTests.test_positive_placement_with_explicit_decoys) ... ok
+test_pure_negation_and_leave_alone_abstain (test_fixture_intent.NegationAndDecoyTests.test_pure_negation_and_leave_alone_abstain) ... ok
+test_compositional_two_step_outside_legacy_pair (test_fixture_intent.NovelWordingAndOrderingTests.test_compositional_two_step_outside_legacy_pair) ... ok
+test_shorter_bolt_to_tray_is_compositional_only_and_abstains_in_legacy (test_fixture_intent.NovelWordingAndOrderingTests.test_shorter_bolt_to_tray_is_compositional_only_and_abstains_in_legacy) ... ok
+test_temporal_ordering_before_after_first_then (test_fixture_intent.NovelWordingAndOrderingTests.test_temporal_ordering_before_after_first_then) ... ok
+test_unseen_single_step_wordings (test_fixture_intent.NovelWordingAndOrderingTests.test_unseen_single_step_wordings) ... ok
+test_planner_bench_31_cases_with_and_without_scene_description (test_fixture_intent.PublicAndBenchmarkCompatibilityTests.test_planner_bench_31_cases_with_and_without_scene_description) ... ok
+test_preserves_all_25_public_phrasings_and_order (test_fixture_intent.PublicAndBenchmarkCompatibilityTests.test_preserves_all_25_public_phrasings_and_order) ... ok
+test_reuses_exact_hybrid_skill_enum (test_fixture_intent.PublicAndBenchmarkCompatibilityTests.test_reuses_exact_hybrid_skill_enum) ... ok
+test_lab_bolt_insertion_instructions (test_fixture_intent.PublishedFourCustomTasksTests.test_lab_bolt_insertion_instructions) ... ok
+test_lab_nut_alignment_instructions (test_fixture_intent.PublishedFourCustomTasksTests.test_lab_nut_alignment_instructions) ... ok
+test_lab_nut_sort_instructions_typed_compositional_and_decoy (test_fixture_intent.PublishedFourCustomTasksTests.test_lab_nut_sort_instructions_typed_compositional_and_decoy) ... ok
+test_lab_ordered_fixture_instructions (test_fixture_intent.PublishedFourCustomTasksTests.test_lab_ordered_fixture_instructions) ... ok
+test_explicit_scene_description_grounding_and_ambiguity (test_fixture_intent.UnderspecifiedLeftRightAndDisambiguationTests.test_explicit_scene_description_grounding_and_ambiguity) ... ok
+test_underspecified_left_right_multi_slot_seats_request_pixels (test_fixture_intent.UnderspecifiedLeftRightAndDisambiguationTests.test_underspecified_left_right_multi_slot_seats_request_pixels) ... ok
+test_underspecified_left_right_requests_pixel_disambiguation (test_fixture_intent.UnderspecifiedLeftRightAndDisambiguationTests.test_underspecified_left_right_requests_pixel_disambiguation) ... ok
+test_ambiguous_empty_questions_disjunctions_and_plurals_abstain (test_fixture_intent.UnsupportedAmbiguousAndNoPrivilegeTests.test_ambiguous_empty_questions_disjunctions_and_plurals_abstain) ... ok
+test_never_infers_from_seed_task_id_or_privileged_state (test_fixture_intent.UnsupportedAmbiguousAndNoPrivilegeTests.test_never_infers_from_seed_task_id_or_privileged_state) ... ok
+test_unsupported_sizes_pairs_and_incomplete_compositions_abstain (test_fixture_intent.UnsupportedAmbiguousAndNoPrivilegeTests.test_unsupported_sizes_pairs_and_incomplete_compositions_abstain) ... ok
+test_hex_alignment_keeps_shortest_equivalent_rotation (test_fixture_nut.NutSkillTests.test_hex_alignment_keeps_shortest_equivalent_rotation) ... ok
+test_missing_nut_replies_with_valid_open_hold (test_fixture_nut.NutSkillTests.test_missing_nut_replies_with_valid_open_hold) ... ok
+test_rim_recovers_centre_and_orientation_from_camera (test_fixture_nut.NutSkillTests.test_rim_recovers_centre_and_orientation_from_camera) ... ok
+test_rejects_double_differencing_for_both_runtimes (test_flux_backend.FluxConfigAndEmbodimentTests.test_rejects_double_differencing_for_both_runtimes) ... ok
+test_rejects_hub_ids_path_traversal_and_flash_attention (test_flux_backend.FluxConfigAndEmbodimentTests.test_rejects_hub_ids_path_traversal_and_flash_attention) ... ok
+test_rejects_so101_and_droid_checkpoints_as_ur12e (test_flux_backend.FluxConfigAndEmbodimentTests.test_rejects_so101_and_droid_checkpoints_as_ur12e) ... ok
+test_rejects_tampered_snapshot_checksum (test_flux_backend.FluxConfigAndEmbodimentTests.test_rejects_tampered_snapshot_checksum) ... ok
+test_absolute_joint_targets_mode_tracks_commanded_target_not_measured_state (test_flux_backend.TargetTrackingAndInferenceTests.test_absolute_joint_targets_mode_tracks_commanded_target_not_measured_state) ... ok
+test_command_target_tracker_clamps_step_and_elbow_limits (test_flux_backend.TargetTrackingAndInferenceTests.test_command_target_tracker_clamps_step_and_elbow_limits) ... ok
+test_event_increments_mode_does_not_double_difference_or_auto_rescale_gripper (test_flux_backend.TargetTrackingAndInferenceTests.test_event_increments_mode_does_not_double_difference_or_auto_rescale_gripper) ... ok
+test_explicit_affine_gripper_calibration_requires_provenance (test_flux_backend.TargetTrackingAndInferenceTests.test_explicit_affine_gripper_calibration_requires_provenance) ... ok
+test_team_policy_integration_six_view_reset_and_duplicate_cache (test_flux_backend.TargetTrackingAndInferenceTests.test_team_policy_integration_six_view_reset_and_duplicate_cache) ... ok
+test_eligible_starts_include_terminal_window_and_exclude_injected_rows (test_flux_goals.GoalViewTests.test_eligible_starts_include_terminal_window_and_exclude_injected_rows) ... ok
+test_held_out_seed_is_excluded_before_reading_images (test_flux_goals.GoalViewTests.test_held_out_seed_is_excluded_before_reading_images) ... ok
+test_six_camera_temporal_pairing_and_applied_targets (test_flux_goals.GoalViewTests.test_six_camera_temporal_pairing_and_applied_targets) ... ok
+test_horizon_and_one_native_backward_then_reload (test_flux_pilot_step.PilotTrainingTest.test_horizon_and_one_native_backward_then_reload) ... skipped 'requires pinned upstream FLUX and torch'
+test_invalid_proxy_rejected_before_upstream (test_flux_pilot_step.PilotTrainingTest.test_invalid_proxy_rejected_before_upstream) ... skipped 'requires pinned upstream FLUX and torch'
+test_requires_pinned_inventory_recipe_and_16_steps (test_flux_projection.ProjectionSnapshotTests.test_requires_pinned_inventory_recipe_and_16_steps) ... ok
+test_ambiguous_and_unmatched_rgb (test_grasp_evidence.GuardTests.test_ambiguous_and_unmatched_rgb) ... skipped 'requires the isolated grey-kit export and OpenCV'
+test_proposed_close_depends_on_alignment_at_identical_pixels (test_grasp_evidence.GuardTests.test_proposed_close_depends_on_alignment_at_identical_pixels) ... skipped 'requires the isolated grey-kit export and OpenCV'
+test_qualified_and_compound_requests_abstain (test_grasp_evidence.GuardTests.test_qualified_and_compound_requests_abstain) ... skipped 'requires the isolated grey-kit export and OpenCV'
+test_blank_image_reports_failure_and_returns_prior (test_held_bolt.FallbackTests.test_blank_image_reports_failure_and_returns_prior) ... ok
+test_wrong_image_size_is_rejected (test_held_bolt.FallbackTests.test_wrong_image_size_is_rejected) ... ok
+test_camera_looks_down_the_fingers (test_held_bolt.GeometryTests.test_camera_looks_down_the_fingers) ... ok
+test_project_and_ray_are_inverse (test_held_bolt.GeometryTests.test_project_and_ray_are_inverse) ... ok
+test_tip_at_height_recovers_a_point_on_the_ray (test_held_bolt.GeometryTests.test_tip_at_height_recovers_a_point_on_the_ray) ... ok
+test_xy_correction_moves_the_goal_by_the_offset_change (test_held_bolt.GeometryTests.test_xy_correction_moves_the_goal_by_the_offset_change) ... ok
+test_base64_and_array_inputs_agree (test_held_bolt.RecordedFrameTests.test_base64_and_array_inputs_agree) ... ok
+test_each_seed_within_two_and_a_half_millimetres (test_held_bolt.RecordedFrameTests.test_each_seed_within_two_and_a_half_millimetres) ... ok
+test_tracker_keeps_last_good_fit_through_an_unreadable_frame (test_held_bolt.RecordedFrameTests.test_tracker_keeps_last_good_fit_through_an_unreadable_frame) ... ok
+test_ambiguous_and_negative_cases (test_hybrid_policy.PlannerTests.test_ambiguous_and_negative_cases) ... ok
+test_each_public_phrasing (test_hybrid_policy.PlannerTests.test_each_public_phrasing) ... ok
+test_schema_rejects_unknown_fields_and_compositions (test_hybrid_policy.PlannerTests.test_schema_rejects_unknown_fields_and_compositions) ... ok
+test_changed_goal_holds_preserving_gripper_and_new_episode_resets (test_hybrid_policy.PolicyTests.test_changed_goal_holds_preserving_gripper_and_new_episode_resets) ... ok
+test_fixture_never_partially_executes (test_hybrid_policy.PolicyTests.test_fixture_never_partially_executes) ... ok
+test_only_public_data_and_exact_action_on_duplicate (test_hybrid_policy.PolicyTests.test_only_public_data_and_exact_action_on_duplicate) ... ok
+test_replay_does_not_guess_and_rejects_object_substitution (test_hybrid_policy.PolicyTests.test_replay_does_not_guess_and_rejects_object_substitution) ... ok
+test_terminal_executor_still_opens_gripper (test_hybrid_policy.PolicyTests.test_terminal_executor_still_opens_gripper) ... ok
+test_unconfirmed_release_is_not_reported_as_task_completion (test_hybrid_policy.PolicyTests.test_unconfirmed_release_is_not_reported_as_task_completion) ... ok
+test_appearance_is_reproducible_and_varies_within_and_across_parents (test_isaac_randomized.SeededRenderingTests.test_appearance_is_reproducible_and_varies_within_and_across_parents) ... ok
+test_parents_are_disjoint_from_sealed_final (test_isaac_randomized.SeededRenderingTests.test_parents_are_disjoint_from_sealed_final) ... ok
+test_unpinned_worker_fails_before_launch (test_isaac_randomized.SeededRenderingTests.test_unpinned_worker_fails_before_launch) ... ok
+test_confirmation_never_reuses_screen_or_final (test_learned_control.PanelTests.test_confirmation_never_reuses_screen_or_final) ... ok
+test_closing_uses_dwell_despite_contact_displacement (test_learned_control.StudentTests.test_closing_uses_dwell_despite_contact_displacement) ... ok
+test_reject_leaking_scene_even_under_a_different_parent (test_learned_control.StudentTests.test_reject_leaking_scene_even_under_a_different_parent) ... ok
+test_weight_change_changes_arm_and_absolute_aperture (test_learned_control.StudentTests.test_weight_change_changes_arm_and_absolute_aperture) ... ok
+test_staged_hold_is_readable_by_submission_uid (test_modal_pilot.ModalPilotStageTests.test_staged_hold_is_readable_by_submission_uid) ... skipped 'requires the SHA-pinned participant archive and uv'
+test_hold_cannot_pass_actual_model_gate (test_model_check.ModelGateTests.test_hold_cannot_pass_actual_model_gate) ... ok
+test_malformed_and_incomplete_configuration_fail (test_model_check.ModelGateTests.test_malformed_and_incomplete_configuration_fail) ... ok
+test_only_explicit_model_config_reaches_load_gate (test_model_check.ModelGateTests.test_only_explicit_model_config_reaches_load_gate) ... ok
+test_each_goal_view_must_change_and_current_views_must_match (test_nut_teacher.CaptureTests.test_each_goal_view_must_change_and_current_views_must_match) ... ok
+test_source_ambiguity (test_nut_teacher.CaptureTests.test_source_ambiguity) ... ok
+test_terminal_window_boundaries (test_nut_teacher.CaptureTests.test_terminal_window_boundaries) ... ok
+test_frozen_parent_ownership (test_nut_teacher.PanelTests.test_frozen_parent_ownership) ... ok
+test_identity_index (test_nut_teacher.PanelTests.test_identity_index) ... ok
+test_copy_is_self_contained_and_reuse_detects_tampering (test_package_flux_fit.FitExportTests.test_copy_is_self_contained_and_reuse_detects_tampering) ... Verified flux-3-action-base.safetensors (30 bytes)
+Verified text_encoder/config.json (24 bytes)
+Verified text_encoder/model-00001-of-00002.safetensors (45 bytes)
+Verified text_encoder/model-00002-of-00002.safetensors (45 bytes)
+Verified video_vae.safetensors (21 bytes)
+Verified text_encoder/test-0 (19 bytes)
+Verified text_encoder/test-1 (19 bytes)
+Verified text_encoder/test-2 (19 bytes)
+Verified text_encoder/test-3 (19 bytes)
+Verified text_encoder/test-4 (19 bytes)
+Verified text_encoder/test-5 (19 bytes)
+Verified text_encoder/test-6 (19 bytes)
+Verified text_encoder/test-7 (19 bytes)
+Verified text_encoder/test-8 (19 bytes)
+Verified text_encoder/test-9 (19 bytes)
+Verified text_encoder/test-10 (20 bytes)
+Verified text_encoder/test-11 (20 bytes)
+Verified text_encoder/test-12 (20 bytes)
+Verified inventory.json (2143 bytes)
+Verified recipe.json (300 bytes)
+Verified projection.safetensors (7 bytes)
+ok
+test_invalid_base_and_external_links_do_not_publish (test_package_flux_fit.FitExportTests.test_invalid_base_and_external_links_do_not_publish) ... Verified flux-3-action-base.safetensors (30 bytes)
+Verified text_encoder/config.json (24 bytes)
+Verified text_encoder/model-00001-of-00002.safetensors (45 bytes)
+Verified text_encoder/model-00002-of-00002.safetensors (45 bytes)
+ok
+test_recipe_binding (test_package_flux_fit.FitExportTests.test_recipe_binding) ... ok
+test_exports_runnable_arrays_with_train_only_quantiles (test_pilot_window.PilotWindowTests.test_exports_runnable_arrays_with_train_only_quantiles) ... ok
+test_case_id_pairing_and_ordered_language (test_planner_bench.PlannerBenchTests.test_case_id_pairing_and_ordered_language) ... ok
+test_duplicate_models_and_duplicate_json_fields (test_planner_bench.PlannerBenchTests.test_duplicate_models_and_duplicate_json_fields) ... ok
+test_latency_partial_and_correctness_independent (test_planner_bench.PlannerBenchTests.test_latency_partial_and_correctness_independent) ... ok
+test_portable_packet_and_no_overwrite (test_planner_bench.PlannerBenchTests.test_portable_packet_and_no_overwrite) ... ok
+test_public_pool_and_answer_free_export (test_planner_bench.PlannerBenchTests.test_public_pool_and_answer_free_export) ... ok
+test_reject_bad_rows_duplicate_missing_and_mixed_packets (test_planner_bench.PlannerBenchTests.test_reject_bad_rows_duplicate_missing_and_mixed_packets) ... ok
+test_bad_request_fails_before_creating_directories (test_planner_trial.PlannerTrialTests.test_bad_request_fails_before_creating_directories) ... ok
+test_busy_lock (test_planner_trial.PlannerTrialTests.test_busy_lock) ... ok
+test_missing_engine_releases_lock (test_planner_trial.PlannerTrialTests.test_missing_engine_releases_lock) ... ok
+test_faults_apply_to_each_row_without_changing_release_output (test_playground.PlaygroundTests.test_faults_apply_to_each_row_without_changing_release_output) ... ok
+test_manual_controls_are_bounded (test_playground.PlaygroundTests.test_manual_controls_are_bounded) ... ok
+test_policy_receives_observation_only_and_uncertain_step_requires_reset (test_playground.PlaygroundTests.test_policy_receives_observation_only_and_uncertain_step_requires_reset) ... ok
+test_rejects_invalid_reset_before_replacing_episode (test_playground.PlaygroundTests.test_rejects_invalid_reset_before_replacing_episode) ... ok
+test_shared_bench_engines_are_rejected (test_playground.PlaygroundTests.test_shared_bench_engines_are_rejected) ... ok
+test_step_tokens_protect_against_stale_tabs_and_record_applied_action (test_playground.PlaygroundTests.test_step_tokens_protect_against_stale_tabs_and_record_applied_action) ... ok
+test_failed_episode_never_reads_images_or_imitation_labels (test_playground_fit.FitBoundaries.test_failed_episode_never_reads_images_or_imitation_labels) ... ok
+test_forged_admission_flags_cannot_include_intervention_or_prefix (test_playground_fit.FitBoundaries.test_forged_admission_flags_cannot_include_intervention_or_prefix) ... ok
+test_no_window_crosses_an_injected_row_or_lacks_final_observation (test_playground_fit.FitBoundaries.test_no_window_crosses_an_injected_row_or_lacks_final_observation) ... ok
+test_validation_means_weight_each_parent_equally (test_playground_fit.FitBoundaries.test_validation_means_weight_each_parent_equally) ... ok
+test_validation_outlier_excluded_from_normalization (test_playground_fit.FitBoundaries.test_validation_outlier_excluded_from_normalization) ... ok
+test_different_variants_share_one_parent (test_playground_fit.ParentSplits.test_different_variants_share_one_parent) ... ok
+test_dynamic_rows_and_phase_average (test_playground_fit_calibration.CalibratedReadout.test_dynamic_rows_and_phase_average) ... ok
+test_parent_folds_never_split_variants (test_playground_fit_calibration.CalibratedReadout.test_parent_folds_never_split_variants) ... ok
+test_ridge_recovers_linear_euler_correction (test_playground_fit_calibration.CalibratedReadout.test_ridge_recovers_linear_euler_correction) ... ok
+test_frame_labels_preserve_recovery_and_injection (test_playground_recordings.RecordingTests.test_frame_labels_preserve_recovery_and_injection) ... ok
+test_frame_lookup_is_bounded_to_recorded_directory (test_playground_recordings.RecordingTests.test_frame_lookup_is_bounded_to_recorded_directory) ... ok
+test_policy_archive_excludes_untracked_bytecode_but_detects_tracked_edits (test_playground_recordings.RecordingTests.test_policy_archive_excludes_untracked_bytecode_but_detects_tracked_edits) ... ok
+test_clipping_is_reported_only_after_whole_chunk_validation (test_policy.BoundaryTests.test_clipping_is_reported_only_after_whole_chunk_validation) ... ok
+test_complete_chunk_and_clamps (test_policy.BoundaryTests.test_complete_chunk_and_clamps) ... ok
+test_max_actions_is_a_strict_control_horizon (test_policy.BoundaryTests.test_max_actions_is_a_strict_control_horizon) ... ok
+test_nonfinite_and_nonnumeric_commands_rejected (test_policy.BoundaryTests.test_nonfinite_and_nonnumeric_commands_rejected) ... ok
+test_single_action_and_invalid_chunk_rejection (test_policy.BoundaryTests.test_single_action_and_invalid_chunk_rejection) ... ok
+test_clip_diagnostics_are_bounded_and_duplicates_not_counted_twice (test_policy.PolicyTests.test_clip_diagnostics_are_bounded_and_duplicates_not_counted_twice) ... ok
+test_direct_call_rejects_bad_envelope_before_backend_mutation (test_policy.PolicyTests.test_direct_call_rejects_bad_envelope_before_backend_mutation) ... ok
+test_duplicate_does_not_advance_and_new_episode_resets (test_policy.PolicyTests.test_duplicate_does_not_advance_and_new_episode_resets) ... ok
+test_failed_reload_cannot_use_previous_backend (test_policy.PolicyTests.test_failed_reload_cannot_use_previous_backend) ... ok
+test_flux_without_snapshot_config_fails_clearly (test_policy.PolicyTests.test_flux_without_snapshot_config_fails_clearly) ... ok
+test_hold_is_explicit_and_deterministic (test_policy.PolicyTests.test_hold_is_explicit_and_deterministic) ... ok
+test_missing_mount_invalid_config_and_unknown_backend_fail (test_policy.PolicyTests.test_missing_mount_invalid_config_and_unknown_backend_fail) ... ok
+test_official_repeated_warmup_does_not_leak_into_real_episode (test_policy.PolicyTests.test_official_repeated_warmup_does_not_leak_into_real_episode) ... ok
+test_configuration_symlink_is_not_followed (test_policy.SmokeConfigTests.test_configuration_symlink_is_not_followed) ... ok
+test_container_user_can_read_smoke_configuration (test_policy.SmokeConfigTests.test_container_user_can_read_smoke_configuration) ... ok
+test_existing_non_smoke_or_non_object_files_are_preserved (test_policy.SmokeConfigTests.test_existing_non_smoke_or_non_object_files_are_preserved) ... ok
+test_default_keeps_team_commit_and_forwards_official_options (test_practice_desktop.DesktopCandidateTests.test_default_keeps_team_commit_and_forwards_official_options) ... ok
+test_dirty_default_checkout_requires_explicit_revision (test_practice_desktop.DesktopCandidateTests.test_dirty_default_checkout_requires_explicit_revision) ... ok
+test_explicit_old_subtree_ignores_working_changes_and_preserves_provenance (test_practice_desktop.DesktopCandidateTests.test_explicit_old_subtree_ignores_working_changes_and_preserves_provenance) ... ok
+test_forwarded_options_cannot_replace_provenance_paths (test_practice_desktop.DesktopCandidateTests.test_forwarded_options_cannot_replace_provenance_paths) ... ok
+test_invalid_reference_is_rejected_before_docker (test_practice_desktop.DesktopCandidateTests.test_invalid_reference_is_rejected_before_docker) ... ok
+test_selected_root_requires_its_own_manifest (test_practice_desktop.DesktopCandidateTests.test_selected_root_requires_its_own_manifest) ... ok
+test_unsafe_or_non_directory_subtrees_are_rejected_before_docker (test_practice_desktop.DesktopCandidateTests.test_unsafe_or_non_directory_subtrees_are_rejected_before_docker) ... ok
+test_api_failure_is_clipped_and_missing_token_makes_no_request (test_projectsim_assets.ProjectSimAssetsTests.test_api_failure_is_clipped_and_missing_token_makes_no_request) ... ok
+test_incomplete_packages_leave_no_files (test_projectsim_assets.ProjectSimAssetsTests.test_incomplete_packages_leave_no_files) ... ok
+test_preview_job_and_complete_package (test_projectsim_assets.ProjectSimAssetsTests.test_preview_job_and_complete_package) ... ok
+test_catalog_lineage_and_geometry (test_projectsim_curriculum.CurriculumTest.test_catalog_lineage_and_geometry) ... ok
+test_panel_balance_native_contacts_and_replay (test_projectsim_curriculum.CurriculumTest.test_panel_balance_native_contacts_and_replay) ... ok
+test_physics_probes_use_the_released_meshes (test_projectsim_curriculum.CurriculumTest.test_physics_probes_use_the_released_meshes) ... ok
+test_remote_preview_has_no_credential_and_reserves_six (test_projectsim_curriculum.CurriculumTest.test_remote_preview_has_no_credential_and_reserves_six) ... ok
+test_mixed_matches_all_current_observations (test_projectsim_transfer.ProjectSimTransferTests.test_mixed_matches_all_current_observations) ... ok
+test_source_scale_and_size (test_projectsim_transfer.ProjectSimTransferTests.test_source_scale_and_size) ... ok
+test_washer_pair_is_render_only_and_diagonals_reproduce (test_projectsim_transfer.ProjectSimTransferTests.test_washer_pair_is_render_only_and_diagonals_reproduce) ... ok
+test_directory_input_finds_episode_journals (test_rerun_journal.RerunJournalTests.test_directory_input_finds_episode_journals) ... ok
+test_parse_aligns_observations_actions_and_events (test_rerun_journal.RerunJournalTests.test_parse_aligns_observations_actions_and_events) ... ok
+test_writes_recording (test_rerun_journal.RerunJournalTests.test_writes_recording) ... skipped 'rerun-sdk not installed'
+test_increments_and_proprio_align_with_pre_action_frame (test_sim_imitation.ExportTests.test_increments_and_proprio_align_with_pre_action_frame) ... ok
+test_intervention_stops_on_reacquisition (test_sim_playground.CaptureTests.test_intervention_stops_on_reacquisition) ... ok
+test_only_verified_correction_after_last_failure_is_admitted (test_sim_playground.CaptureTests.test_only_verified_correction_after_last_failure_is_admitted) ... ok
+test_parent_split_depends_on_original_scene (test_sim_playground.CaptureTests.test_parent_split_depends_on_original_scene) ... ok
+test_untriggered_variant_and_abandoned_clean_attempt_are_masked (test_sim_playground.CaptureTests.test_untriggered_variant_and_abandoned_clean_attempt_are_masked) ... ok
+test_folds_and_budget (test_sim_render_fit.FrozenSimRenderFitTests.test_folds_and_budget) ... ok
+test_frozen_metrics_digests_and_counts (test_sim_render_fit.FrozenSimRenderFitTests.test_frozen_metrics_digests_and_counts) ... ok
+test_features_are_identical_for_sparse_and_dense_inference (test_sim_render_fit.PerceptionTests.test_features_are_identical_for_sparse_and_dense_inference) ... skipped 'requires perception experiment dependencies'
+test_off_camera_frames_still_count_false_positives (test_sim_render_fit.PerceptionTests.test_off_camera_frames_still_count_false_positives) ... skipped 'requires perception experiment dependencies'
+test_one_blob_cannot_claim_two_targets (test_sim_render_fit.PerceptionTests.test_one_blob_cannot_claim_two_targets) ... skipped 'requires perception experiment dependencies'
+test_full_matrix_has_distinct_protected_cases (test_skill_matrix.SkillMatrixTests.test_full_matrix_has_distinct_protected_cases) ... ok
+test_pairs_by_case_and_reports_lost_and_gained_completions (test_skill_matrix.SkillMatrixTests.test_pairs_by_case_and_reports_lost_and_gained_completions) ... ok
+test_rejects_missing_case_or_smoke_protocol (test_skill_matrix.SkillMatrixTests.test_rejects_missing_case_or_smoke_protocol) ... ok
+test_duplicate_or_unsupported_cases_are_rejected (test_stress_suite.StressSuiteTests.test_duplicate_or_unsupported_cases_are_rejected) ... ok
+test_incomplete_and_capped_runs_cannot_pass_full_suite (test_stress_suite.StressSuiteTests.test_incomplete_and_capped_runs_cannot_pass_full_suite) ... ok
+test_infrastructure_failure_and_forged_totals_are_rejected (test_stress_suite.StressSuiteTests.test_infrastructure_failure_and_forged_totals_are_rejected) ... ok
+test_official_score_above_100_is_preserved (test_stress_suite.StressSuiteTests.test_official_score_above_100_is_preserved) ... ok
+test_operational_gates_preserve_raw_score (test_stress_suite.StressSuiteTests.test_operational_gates_preserve_raw_score) ... ok
+test_pairing_rejects_screen_and_full_bank_mix (test_stress_suite.StressSuiteTests.test_pairing_rejects_screen_and_full_bank_mix) ... ok
+test_pinned_public_cases_are_disjoint_and_cover_hard_poses_and_rooms (test_stress_suite.StressSuiteTests.test_pinned_public_cases_are_disjoint_and_cover_hard_poses_and_rooms) ... ok
+test_release_command_preserves_explicit_source_and_weights (test_stress_suite.StressSuiteTests.test_release_command_preserves_explicit_source_and_weights) ... ok
+test_scored_policy_failure_counts_as_zero_with_zero_steps_allowed (test_stress_suite.StressSuiteTests.test_scored_policy_failure_counts_as_zero_with_zero_steps_allowed) ... ok
+test_screen_is_four_predeclared_cases_with_its_own_identity (test_stress_suite.StressSuiteTests.test_screen_is_four_predeclared_cases_with_its_own_identity) ... ok
+test_changed_entry_needs_actual_snapshot (test_tooling.CheckGateTests.test_changed_entry_needs_actual_snapshot) ... ok
+test_contract_only_exit_zero_is_not_success (test_tooling.CheckGateTests.test_contract_only_exit_zero_is_not_success) ... ok
+test_practice_rejects_invalid_budget_even_for_dry_run (test_tooling.CheckGateTests.test_practice_rejects_invalid_budget_even_for_dry_run) ... ok
+test_existing_unmanaged_directory_is_preserved (test_tooling.PackImportTests.test_existing_unmanaged_directory_is_preserved) ... ok
+test_import_is_verified_and_idempotent (test_tooling.PackImportTests.test_import_is_verified_and_idempotent) ... ok
+test_modified_simulator_asset_is_detected_and_preserved (test_tooling.PackImportTests.test_modified_simulator_asset_is_detected_and_preserved) ... ok
+test_traversal_is_rejected_without_partial_import (test_tooling.PackImportTests.test_traversal_is_rejected_without_partial_import) ... ok
+test_wrong_archive_is_rejected_before_extraction (test_tooling.PackImportTests.test_wrong_archive_is_rejected_before_extraction) ... ok
+test_untracked_code_is_checked_and_ignored_secrets_are_not_copied (test_tooling.SourceSnapshotTests.test_untracked_code_is_checked_and_ignored_secrets_are_not_copied) ... ok
+test_checked_in_ur12e_configs_match_backend_schema (test_training_flux.SnapshotExporterAndConfigTests.test_checked_in_ur12e_configs_match_backend_schema) ... ok
+test_immutable_snapshot_export_verify_and_model_check_gate (test_training_flux.SnapshotExporterAndConfigTests.test_immutable_snapshot_export_verify_and_model_check_gate) ... ok
+test_modal_pilot_prerequisite_check_reports_exact_blockers (test_training_flux.SnapshotExporterAndConfigTests.test_modal_pilot_prerequisite_check_reports_exact_blockers) ... ok
+test_real_data01_manifest_filtering_when_present (test_training_flux.SnapshotExporterAndConfigTests.test_real_data01_manifest_filtering_when_present) ... skipped 'DATA-01 local manifest not present in this environment'
+test_build_event_action_rows_preserves_raw_gripper_by_default (test_training_flux.UR12eContractTests.test_build_event_action_rows_preserves_raw_gripper_by_default) ... ok
+test_filter_episode_rejects_off_home_val_short_and_infeasible (test_training_flux.UR12eContractTests.test_filter_episode_rejects_off_home_val_short_and_infeasible) ... ok
+test_no_double_differencing_guard (test_training_flux.UR12eContractTests.test_no_double_differencing_guard) ... ok
+test_proxy_increment_conversion_marks_proxy_and_recovers_clipped_steps (test_training_flux.UR12eContractTests.test_proxy_increment_conversion_marks_proxy_and_recovers_clipped_steps) ... ok
+test_train_only_normalization_roundtrip_and_degenerate_span (test_training_flux.UR12eContractTests.test_train_only_normalization_roundtrip_and_degenerate_span) ... ok
+test_recorded_physical_siblings (test_transfer_counterfactual.TransferCounterfactualTest.test_recorded_physical_siblings) ... ok
+test_reject_counterfeit_siblings (test_transfer_counterfactual.TransferCounterfactualTest.test_reject_counterfeit_siblings) ... ok
+test_saved_windows_against_native_journals (test_transfer_counterfactual.TransferCounterfactualTest.test_saved_windows_against_native_journals) ... skipped 'needs local data artifact'
+test_corrupt_file_rejected (test_transfer_data_audit.TransferAuditTests.test_corrupt_file_rejected) ... ok
+test_detects_conditioned_action_divergence_and_split_aliases (test_transfer_data_audit.TransferAuditTests.test_detects_conditioned_action_divergence_and_split_aliases) ... ok
+test_identical_condition_conflict_and_same_label_paraphrase (test_transfer_data_audit.TransferAuditTests.test_identical_condition_conflict_and_same_label_paraphrase) ... ok
+test_applied_command_uses_target_history_and_absolute_opening (test_transfer_teacher.TransferTeacherTests.test_applied_command_uses_target_history_and_absolute_opening) ... ok
+test_group_split_rejects_withheld_shapes_families_scenes_and_parents (test_transfer_teacher.TransferTeacherTests.test_group_split_rejects_withheld_shapes_families_scenes_and_parents) ... ok
+test_replay_mismatch_aborts_before_writing_a_window (test_transfer_teacher.TransferTeacherTests.test_replay_mismatch_aborts_before_writing_a_window) ... ok
+test_samples_include_lead_in_to_contacts_and_full_future (test_transfer_teacher.TransferTeacherTests.test_samples_include_lead_in_to_contacts_and_full_future) ... ok
+test_populated_distinct_layouts (test_transfer_world.CatalogTests.test_populated_distinct_layouts) ... ok
+test_whole_family_and_shape_holdouts (test_transfer_world.CatalogTests.test_whole_family_and_shape_holdouts) ... ok
+test_action_reproducibility_and_atomic_rejection (test_transfer_world.NativeTests.test_action_reproducibility_and_atomic_rejection) ... skipped 'requires installed participant engine and MuJoCo'
+test_capture_retains_protective_stop_as_failed_demonstration (test_transfer_world.NativeTests.test_capture_retains_protective_stop_as_failed_demonstration) ... skipped 'requires installed participant engine and MuJoCo'
+test_ordered_second_must_leave_and_return (test_transfer_world.NativeTests.test_ordered_second_must_leave_and_return) ... skipped 'requires installed participant engine and MuJoCo'
+test_pack_honors_shorter_engine_horizon (test_transfer_world.NativeTests.test_pack_honors_shorter_engine_horizon) ... skipped 'requires installed participant engine and MuJoCo'
+test_policy_observations_export_and_cached_goal (test_transfer_world.NativeTests.test_policy_observations_export_and_cached_goal) ... skipped 'requires installed participant engine and MuJoCo'
+test_protective_stop_finishes_one_row_and_rejects_the_tail (test_transfer_world.NativeTests.test_protective_stop_finishes_one_row_and_rejects_the_tail) ... skipped 'requires installed participant engine and MuJoCo'
+test_public_engine_delegation (test_transfer_world.NativeTests.test_public_engine_delegation) ... skipped 'requires installed participant engine and MuJoCo'
+test_team_checks_transient_and_refreshed_violations (test_transfer_world.NativeTests.test_team_checks_transient_and_refreshed_violations) ... skipped 'requires installed participant engine and MuJoCo'
+test_wrong_part_and_anchored_target (test_transfer_world.NativeTests.test_wrong_part_and_anchored_target) ... skipped 'requires installed participant engine and MuJoCo'
+test_changed_controller_is_left_intact (test_washer_geometry.DetectorInstallTests.test_changed_controller_is_left_intact) ... ok
+test_independent_export_can_be_composed (test_washer_geometry.DetectorInstallTests.test_independent_export_can_be_composed) ... ok
+test_report_matches_frozen_detector_and_paired_controls (test_washer_geometry.DetectorInstallTests.test_report_matches_frozen_detector_and_paired_controls) ... ok
+test_coloured_ring_requires_a_hole_and_evidence_on_rim (test_washer_geometry.WasherGeometryTests.test_coloured_ring_requires_a_hole_and_evidence_on_rim) ... ok
+test_neutral_wrist_keeps_original_result (test_washer_geometry.WasherGeometryTests.test_neutral_wrist_keeps_original_result) ... ok
+
+----------------------------------------------------------------------
+Ran 283 tests in 18.798s
+
+OK (skipped=24)
+LOCAL CHECKS PASSED. GPU model performance and judged-image execution require separate practice.
