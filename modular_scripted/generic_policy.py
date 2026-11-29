@@ -1,0 +1,789 @@
+"""One observation-only episode controller for all trained entrant tasks."""
+
+from __future__ import annotations
+
+import base64
+import json
+import os
+import sys
+from dataclasses import replace
+from pathlib import Path
+from time import monotonic
+
+import cv2
+import numpy as np
+from kinematics import HOME, TABLE_Z, arm, servo
+from rc_sdk.policy import Policy
+
+from .generic_skills import BOLTS, FLAT_PARTS, POCKET_DEPTH, TRAY_INNER, GenericSkill
+from .goal_assignment import (
+    _localize,
+    _standing_supported,
+    infer_assignments,
+)
+from .perception import KEYPOINT_NAMES, Perception
+from .safety import guard
+from .servo import RetryBudget, fixture_to_base
+
+ROLES = ("wrist", "left", "right")
+STEP_LIMIT = 1050
+ACT_LIMIT_S = 55.0
+MAX_SCAN_POSES = 4
+VIEW_MOTION = ((0.0, 0.0), (0.0, -0.07), (0.08, 0.0), (0.0, 0.07))
+TRANSPORT_ALLOWANCE_S = 0.023
+
+
+def hold(grip, steps=16):
+    action = {"type": "joint_delta", "values": [0.0] * 6, "gripper": float(grip)}
+    return {"type": "action_chunk", "actions": [action] * steps}
+
+
+def decode(encoded):
+    if not isinstance(encoded, str):
+        raise TypeError("camera image must be a base64 JPEG")
+    image = cv2.imdecode(
+        np.frombuffer(base64.b64decode(encoded, validate=True), np.uint8),
+        cv2.IMREAD_COLOR,
+    )
+    if image is None:
+        raise ValueError("invalid camera JPEG")
+    return image
+
+
+def _standing(part, name):
+    return name.startswith("bolt_") and _standing_supported(
+        part, int(name.split("x")[1]) / 1000
+    )
+
+
+def registration_quality(registration):
+    return (
+        (registration["inliers"], -registration["reprojection_rmse_px"])
+        if registration is not None
+        else (0, float("-inf"))
+    )
+
+
+def placement_state(assignment, current, goals):
+    """Require clearly associated parts and comparable geometry before completion."""
+    if assignment.evidence in {"instruction", "locked_rgb"}:
+        return instruction_placement_state(assignment, current)
+    part = current.get(assignment.source_class)
+    goal = goals.get(assignment.source_class)
+    if part is None or goal is None or min(part.confidence, goal.confidence) < 0.4:
+        return "uncertain"
+    delta = part.xyz - goal.xyz
+    is_tray = assignment.seat_name == "tray"
+    if np.linalg.norm(delta[:2]) > (0.020 if is_tray else 0.010):
+        return "unsatisfied"
+    if abs(delta[2]) > (0.018 if is_tray else 0.012):
+        return "unsatisfied"
+    if assignment.target_pose == "standing_on_head" and not _standing(
+        part, assignment.source_class
+    ):
+        return "uncertain"
+    support_name = assignment.support_class
+    if support_name is not None:
+        support = current.get(support_name)
+        goal_support = goals.get(support_name)
+        if (
+            support is None
+            or goal_support is None
+            or min(support.confidence, goal_support.confidence) < 0.4
+        ):
+            return "uncertain"
+        relation_error = (part.xyz - support.xyz) - (goal.xyz - goal_support.xyz)
+        if np.linalg.norm(relation_error[:2]) > 0.010 or abs(relation_error[2]) > 0.012:
+            return "unsatisfied"
+        if assignment.seat_name.startswith("on:") and not _standing(
+            support, support_name
+        ):
+            return "uncertain"
+    return "satisfied"
+
+
+def instruction_placement_state(assignment, current):
+    """Verify a grounded instruction target using observed settled part geometry."""
+    name = assignment.source_class
+    part = current.get(name)
+    if part is None or part.confidence < 0.55:
+        return "uncertain"
+    target = np.asarray(assignment.target_xyz)
+    seat = assignment.seat_name
+    expected_z = target[2]
+    tolerance_z = 0.010
+    if seat == "tray":
+        if not np.all(part.xyz[:2] > TRAY_INNER[0]) or not np.all(
+            part.xyz[:2] < TRAY_INNER[1]
+        ):
+            return "unsatisfied"
+        if name in BOLTS:
+            length, _, _, head_radius = BOLTS[name]
+            if assignment.target_pose == "standing_on_head":
+                if not _standing(part, name):
+                    return "unsatisfied"
+                expected_z += length / 2
+                tolerance_z = 0.025
+            else:
+                expected_z += head_radius
+                tolerance_z = 0.016
+        else:
+            half_thickness = FLAT_PARTS[name][0] / 2
+            expected_z += half_thickness
+            # The tray wall can hide the bottom of a thick nut. Its visible
+            # centroid may approach either face even when the nut is seated.
+            tolerance_z = max(tolerance_z, half_thickness)
+        return (
+            "satisfied"
+            if abs(part.xyz[2] - expected_z) <= tolerance_z
+            else "unsatisfied"
+        )
+    if np.linalg.norm(part.xyz[:2] - target[:2]) > 0.010:
+        return "unsatisfied"
+
+    support_name = assignment.support_class
+    if support_name is not None:
+        support = current.get(support_name)
+        if support is None or support.confidence < 0.55:
+            return "uncertain"
+        if np.linalg.norm(support.xyz[:2] - target[:2]) > 0.012:
+            return "unsatisfied"
+        if seat.startswith("on:"):
+            if not _standing(support, support_name):
+                return "unsatisfied"
+        elif abs(support.xyz[2] - target[2]) > 0.016:
+            return "unsatisfied"
+    if seat.startswith("bore_") and name in BOLTS:
+        expected_z += BOLTS[name][1] / 2
+        if support_name in FLAT_PARTS:
+            expected_z += FLAT_PARTS[support_name][0]
+    elif not seat.startswith("on:"):
+        expected_z += FLAT_PARTS[name][0] / 2 - POCKET_DEPTH.get(seat, 0.0)
+    return (
+        "satisfied" if abs(part.xyz[2] - expected_z) <= tolerance_z else "unsatisfied"
+    )
+
+
+class TrainedGenericPolicy(Policy):
+    """Decode learned observations, execute, verify geometric progress and replan."""
+
+    def load(self):
+        from .locked_primitives import require_frozen_assets
+
+        weights = Path(os.environ.get("RC_WEIGHTS_DIR", "/weights"))
+        require_frozen_assets(weights)
+        self.perception = self._load_perception(weights)
+        self.perception.warmup()
+        self.locked_primitives = True
+        self.episode = None
+
+    def _load_perception(self, weights):
+        return Perception(weights, require_production=True)
+
+    def _reset(self, episode):
+        self.episode = episode
+        self.command = HOME.copy()
+        self.grip = 1.0
+        self.history = {}
+        self.current = {}
+        self.current_bgr = {}
+        self.goal_bgr = {}
+        self.goals = None
+        self.goal_parts = None
+        self.side_registrations = {}
+        self.plan = ()
+        self.transform = None
+        self.transform_quality = None
+        self.skill = None
+        self.active = None
+        self.retry = RetryBudget(step_limit=STEP_LIMIT, act_limit_s=ACT_LIMIT_S)
+        self.act_seconds = 0.0
+        self.safety_modified = 0
+        self.completed = 0
+        self.last_log = None
+        self.stopped = None
+        self.matches = 0
+        self.scan_idx = 0
+        self.scan_start = None
+        self.scan_origin = None
+        self.followup = None
+        self.followup_misses = 0
+        self.reason = None
+        self.first_movement_step = None
+        self.replans = 0
+        self.last_locked = False
+        self.localized_sources = []
+        self.visible_seats = []
+        self.supplemented_current = {}
+        self.supplemented_goals = {}
+        self.using_fixture_supplement = False
+        self.fixture_sequence_considered = False
+        self.scan_observation_origin = None
+        self.fixture_fallback_attempted = False
+        self.last_observed_parts = {}
+        self.release_observations = {}
+
+    def _observe(self, obs, *, all_views):
+        set_observation = getattr(self.perception, "set_observation", None)
+        if set_observation is not None:
+            set_observation(
+                {
+                    key: obs[key]
+                    for key in ("episode_id", "step", "images", "goal", "proprio")
+                }
+            )
+        if self.goals is None:
+            self.goal_bgr = {role: decode(obs["goal"][role]) for role in ROLES}
+            self.goals = {
+                role: self.perception.predict(self.goal_bgr[role], role)
+                for role in ROLES
+            }
+            self.side_registrations = {
+                role: self.goals[role]["camera_from_fixture"] for role in ROLES[1:]
+            }
+        active_roles = ROLES if all_views else ("wrist",)
+        for role in active_roles:
+            self.current_bgr[role] = decode(obs["images"][role])
+            self.current[role] = self.perception.predict(self.current_bgr[role], role)
+            if role == "wrist":
+                continue
+            # Side cameras and fixture share a fixed pose across current and goal
+            # within the same episode. Reuse the strongest registration per camera.
+            candidate = self.current[role]["camera_from_fixture"]
+            previous = self.side_registrations[role]
+            if registration_quality(candidate) > registration_quality(previous):
+                self.side_registrations[role] = candidate
+                self.goals[role]["camera_from_fixture"] = candidate
+                self.goal_parts = None
+            self.current[role]["camera_from_fixture"] = self.side_registrations[role]
+        if self.goal_parts is None:
+            self.goal_parts = _localize(self.goals)
+        wrist = self.current["wrist"]
+        transform = fixture_to_base(wrist, obs["proprio"])
+        if transform is None:
+            return
+        rotation, translation = transform
+        registration = wrist["camera_from_fixture"]
+        if rotation[2, 2] < 0.93 or abs(translation[2] - TABLE_Z) > 0.03:
+            return
+        quality = registration_quality(registration)
+        if self.transform is not None:
+            _, prior_translation = self.transform
+            if np.linalg.norm(prior_translation - translation) > 0.035:
+                return
+        if self.transform_quality is None or quality > self.transform_quality:
+            self.transform = transform
+            self.transform_quality = quality
+
+    def _stop(self, reason):
+        self.stopped = reason
+        return hold(self.grip)
+
+    def _scan(self, obs, reason):
+        """Move the camera a short distance relative to its current optical vantage."""
+        self.reason = reason
+        if self.grip < 0.8:
+            return self._stop("reobserve_while_holding")
+        if self.scan_origin is None:
+            position, orientation, _ = arm(self.command)
+            self.scan_origin = (
+                position,
+                float(np.arctan2(orientation[1, 0], orientation[0, 0])),
+            )
+            self.scan_start = obs["step"]
+            measured = obs["proprio"].get("joint_pos")
+            image = obs.get("images", {}).get("wrist")
+            if measured is not None and image is not None:
+                self.scan_observation_origin = (np.asarray(measured).copy(), image)
+        if self.scan_idx >= MAX_SCAN_POSES:
+            self.reason = "ambiguous_after_bounded_view_scan:" + reason
+            return hold(self.grip, 4)
+        origin, heading = self.scan_origin
+        raise_by = max(0.025, TABLE_Z + 0.30 - origin[2])
+        offsets = (*VIEW_MOTION[self.scan_idx], raise_by)
+        target = origin + offsets
+        q = self.command.copy()
+        position, _, _ = arm(q)
+        if (
+            np.linalg.norm(position - target) < 0.012
+            or obs["step"] - self.scan_start > 30
+        ):
+            self.scan_idx += 1
+            self.scan_start = obs["step"]
+            return hold(1.0, 4)
+        rows = []
+        for _ in range(4):
+            change = np.clip(0.55 * servo(q, target, heading), -0.018, 0.018)
+            q += change
+            rows.append(
+                {"type": "joint_delta", "values": change.tolist(), "gripper": 1.0}
+            )
+        return {"type": "action_chunk", "actions": rows}
+
+    def _clear_scan(self):
+        self.scan_origin = None
+        self.scan_start = None
+        self.scan_idx = 0
+        self.scan_observation_origin = None
+
+    def _maybe_fixture_fallback(self, obs, current, completed=()):
+        """Retry supported operations after a measured alternate view supplied fresh RGB."""
+        if (
+            not getattr(self, "locked_primitives", False)
+            or self.fixture_fallback_attempted
+            or self.transform is None
+            or self.scan_idx < 1
+            or self.scan_observation_origin is None
+            or self.grip < 0.8
+        ):
+            return None
+        joints, image = self.scan_observation_origin
+        measured = np.asarray(obs["proprio"].get("joint_pos", ()), dtype=float)
+        if (
+            measured.shape != joints.shape
+            or np.linalg.norm(measured - joints) < 0.02
+            or obs.get("images", {}).get("wrist") == image
+        ):
+            return None
+        from .locked_primitives import fixture_sequence, tray_sequence
+
+        self.fixture_fallback_attempted = True
+        sequence = fixture_sequence(
+            obs,
+            self.command,
+            self.transform,
+            current,
+            completed=completed,
+            allow_single=True,
+        )
+        if sequence is None:
+            sequence = tray_sequence(
+                obs, self.command, self.transform, current, completed=completed
+            )
+        if sequence is None:
+            return None
+        pending = {a.source_class for a in sequence.assignments}
+        retained = tuple(a for a in self.plan if a.source_class not in pending)
+        self.plan = retained + sequence.assignments
+        self.active = sequence.assignment
+        self.skill = sequence
+        self.skill.retry = self.retry
+        self.followup = None
+        self.followup_misses = 0
+        self._clear_scan()
+        self.reason = "dispatch_archived_after_alternate_view"
+        return self._execute(obs, already_fresh=True)
+
+    def _infer(self, obs, **kwargs):
+        plan = infer_assignments(obs["instruction"], self.current, self.goals, **kwargs)
+        if plan or not self.current_bgr:
+            return plan
+        plan = infer_assignments(
+            obs["instruction"],
+            self.current,
+            self.goals,
+            current_images=self.current_bgr,
+            goal_images=self.goal_bgr,
+            proprio=obs["proprio"],
+            **kwargs,
+        )
+        if (
+            plan
+            or self.transform is None
+            or not getattr(self, "locked_primitives", False)
+        ):
+            return plan
+        from .locked_primitives import observed_fixture_parts
+
+        self.supplemented_current, self.supplemented_goals = observed_fixture_parts(
+            obs, self.transform
+        )
+        if not self.supplemented_goals:
+            return []
+        plan = infer_assignments(
+            obs["instruction"],
+            self.current,
+            self.goals,
+            supplemental_current=self.supplemented_current,
+            supplemental_goals=self.supplemented_goals,
+            **kwargs,
+        )
+        if plan:
+            self.using_fixture_supplement = True
+        return [
+            replace(assignment, evidence="locked_rgb")
+            if assignment.source_class in self.supplemented_goals
+            else assignment
+            for assignment in plan
+        ]
+
+    def _remember_parts(self, obs, current):
+        from .observation_recovery import assignment_key
+
+        for assignment in self.plan:
+            part = current.get(assignment.source_class)
+            if (
+                part is not None
+                and part.confidence >= 0.55
+                and len(getattr(part, "views", ())) >= 2
+            ):
+                self.last_observed_parts[assignment_key(self.episode, assignment)] = (
+                    obs["step"],
+                    part,
+                )
+
+    def _recover_release(self, obs, current):
+        from .observation_recovery import assignment_key, reacquire_released
+
+        if self.followup is None:
+            return
+        for assignment in self.plan:
+            if (
+                assignment.source_class != self.followup
+                or assignment.source_class in current
+            ):
+                continue
+            key = assignment_key(self.episode, assignment)
+            candidate = reacquire_released(
+                assignment,
+                self.current,
+                self.current_bgr,
+                self.last_observed_parts.get(key),
+                obs["step"],
+            )
+            if candidate is None:
+                self.release_observations.pop(key, None)
+                continue
+            prior = self.release_observations.get(key)
+            self.release_observations[key] = (obs["step"], candidate)
+            if (
+                prior is not None
+                and prior[0] < obs["step"] <= prior[0] + 16
+                and np.linalg.norm(prior[1].xyz - candidate.xyz) <= 0.001
+            ):
+                current[assignment.source_class] = candidate
+
+    def _choose(self, obs):
+        self._observe(obs, all_views=True)
+        if not self.plan and (self.scan_idx > 0 or self.reason is not None):
+            from .observation_recovery import resolve_duplicate_sizes
+
+            self.current = resolve_duplicate_sizes(self.current)
+        current = _localize(self.current)
+        self._remember_parts(obs, current)
+        self._recover_release(obs, current)
+        if self.using_fixture_supplement:
+            from .locked_primitives import observed_fixture_parts
+
+            self.supplemented_current, _ = observed_fixture_parts(obs, self.transform)
+            current = self.supplemented_current | current
+            self.goal_parts = self.supplemented_goals | self.goal_parts
+        self.localized_sources = sorted(current)
+        visible_seats = set()
+        for view in self.current.values():
+            points = view.get("fixture_keypoints")
+            if view.get("camera_from_fixture") is not None and points is not None:
+                visible_seats.update(
+                    KEYPOINT_NAMES[i] for i in range(4, 14) if points[i, 2] >= 0.5
+                )
+        self.visible_seats = sorted(visible_seats)
+        if (
+            self.transform is not None
+            and not self.fixture_sequence_considered
+            and getattr(self, "locked_primitives", False)
+        ):
+            from .locked_primitives import fixture_sequence
+
+            self.fixture_sequence_considered = True
+            sequence = fixture_sequence(obs, self.command, self.transform, current)
+            if sequence is not None:
+                self.plan = sequence.assignments
+                self.active = sequence.assignment
+                self.skill = sequence
+                self.skill.retry = self.retry
+                self.reason = "dispatch_observed_fixture_sequence"
+                return self._execute(obs, already_fresh=True)
+        if not self.plan:
+            self.plan = tuple(self._infer(obs))
+            if self.using_fixture_supplement:
+                current = self.supplemented_current | current
+                self.goal_parts = self.supplemented_goals | self.goal_parts
+                self.localized_sources = sorted(current)
+        if self.transform is None:
+            return self._scan(obs, "unresolved_fixture_registration")
+        if not self.plan:
+            fallback = self._maybe_fixture_fallback(obs, current)
+            if fallback is not None:
+                return fallback
+            if not current:
+                return self._scan(obs, "unresolved_source_pose")
+            if not self.visible_seats:
+                return self._scan(obs, "unresolved_seat_evidence")
+            return self._scan(obs, "unresolved_semantic_plan")
+        progress = {
+            a.source_class: placement_state(a, current, self.goal_parts)
+            for a in self.plan
+        }
+        if self.followup is not None:
+            state = progress[self.followup]
+            if state != "satisfied":
+                self.followup_misses += 1
+                if self.followup_misses < 3:
+                    self.reason = "waiting_for_released_placement_evidence"
+                    return hold(self.grip, 4)
+                if not self.retry.request(obs["step"], self.act_seconds):
+                    return self._stop("unverified_placement_retry_budget")
+                self.replans += 1
+            else:
+                self.completed += 1
+            self.followup = None
+            self.followup_misses = 0
+        if all(state == "satisfied" for state in progress.values()):
+            self.reason = "confirming_observed_scene_match"
+            self.matches += 1
+            if self.matches >= 2 and obs["proprio"]["gripper"] > 0.8:
+                return self._stop("observed_scene_match")
+            return hold(self.grip, 4)
+        self.matches = 0
+        pending = sorted(self.plan, key=lambda a: (a.order, -a.confidence))
+        for assignment in pending:
+            state = progress[assignment.source_class]
+            if state == "satisfied":
+                continue
+            source = current.get(assignment.source_class)
+            if state != "unsatisfied" or source is None:
+                verified = tuple(
+                    a for a in self.plan if progress[a.source_class] == "satisfied"
+                )
+                fallback = self._maybe_fixture_fallback(obs, current, verified)
+                if fallback is not None:
+                    return fallback
+                return self._scan(obs, "unresolved_part_pose")
+            support = assignment.support_class
+            target_xyz = assignment.target_xyz
+            refreshed_assignment = assignment
+            if (
+                support is not None
+                and progress.get(support, "satisfied") != "satisfied"
+            ):
+                continue
+            if assignment.evidence == "instruction":
+                verified = [
+                    a for a in self.plan if progress[a.source_class] == "satisfied"
+                ]
+                refreshed = self._infer(obs, completed=verified)
+                candidate = next(
+                    (a for a in refreshed if a.source_class == assignment.source_class),
+                    None,
+                )
+                if candidate is None:
+                    return self._scan(
+                        obs, "instruction_landmarks_or_source_unconfirmed"
+                    )
+                if (
+                    candidate.seat_name,
+                    candidate.target_pose,
+                    candidate.support_class,
+                ) != (
+                    assignment.seat_name,
+                    assignment.target_pose,
+                    assignment.support_class,
+                ):
+                    return self._scan(obs, "instruction_relation_changed")
+                refreshed_assignment = candidate
+                target_xyz = candidate.target_xyz
+            elif support is not None:
+                observed_support, goal_support = (
+                    current.get(support),
+                    self.goal_parts.get(support),
+                )
+                if (
+                    observed_support is None
+                    or goal_support is None
+                    or min(observed_support.confidence, goal_support.confidence) < 0.4
+                ):
+                    return self._scan(obs, "unresolved_live_support_pose")
+                displacement = observed_support.xyz - goal_support.xyz
+                if (
+                    np.linalg.norm(displacement[:2]) > 0.012
+                    or abs(displacement[2]) > 0.018
+                ):
+                    return self._scan(obs, "support_does_not_match_goal")
+                if assignment.seat_name.startswith("on:"):
+                    if not _standing(observed_support, support):
+                        return self._scan(obs, "support_not_confirmed_upright")
+                    target_xyz = tuple(np.asarray(target_xyz) + displacement)
+            self._clear_scan()
+            self.active = replace(
+                refreshed_assignment,
+                source_xyz=tuple(source.xyz),
+                target_xyz=target_xyz,
+                confidence=min(refreshed_assignment.confidence, source.confidence),
+            )
+            if assignment.evidence == "instruction":
+                self.plan = tuple(
+                    self.active
+                    if part.source_class == self.active.source_class
+                    else part
+                    for part in self.plan
+                )
+            self.reason = "dispatch_observed_unsatisfied_assignment"
+            self.skill = None
+            if getattr(self, "locked_primitives", False):
+                from .locked_primitives import locked_skill
+
+                protect_pocket = any(
+                    a.seat_name == "hex_m30" and progress[a.source_class] == "satisfied"
+                    for a in self.plan
+                )
+                self.skill = locked_skill(
+                    self.active, self.command, obs, self.transform, protect_pocket
+                )
+            if self.skill is None:
+                self.skill = GenericSkill(self.active, obs["step"], self.command.copy())
+            # Both the skill's immediate recovery and the episode's replan
+            # spend from the same physical retry budget.
+            self.skill.retry = self.retry
+            return self._execute(obs, already_fresh=True)
+        return self._scan(obs, "unresolved_support_dependency")
+
+    def _execute(self, obs, *, already_fresh=False):
+        self.last_locked = getattr(self.skill, "locked_motion", False)
+        release_view = self.last_locked and self.skill.stage in {
+            "insert",
+            "open",
+            "release",
+            "retreat",
+        }
+        if not already_fresh and release_view:
+            self._observe(obs, all_views=True)
+            self._remember_parts(obs, _localize(self.current))
+            already_fresh = True
+        if not already_fresh:
+            if self.skill.needs_fresh_views:
+                self._observe(obs, all_views=True)
+            elif self.skill.needs_wrist_view:
+                self._observe(obs, all_views=False)
+        response = self.skill.act(
+            obs, self.current, self.transform, act_seconds=self.act_seconds
+        )
+        if hasattr(self.skill, "assignment"):
+            self.active = self.skill.assignment
+        self.reason = self.skill.reason
+        if self.skill.failed:
+            grip = float(self.skill.grip)
+            if grip < 0.8:
+                self.stopped = "skill_failed_holding:" + str(self.skill.reason)
+            elif not self.retry.request(obs["step"], self.act_seconds):
+                self.stopped = "skill_retry_budget:" + str(self.skill.reason)
+            else:
+                self.replans += 1
+            self.skill = None
+            self.active = None
+        elif self.skill.done:
+            self.followup = self.active.source_class
+            self.skill = None
+            self.active = None
+        return response
+
+    def act(self, obs):
+        started = monotonic()
+        if self.episode != obs["episode_id"]:
+            self._reset(obs["episode_id"])
+        step = obs["step"]
+        if step in self.history:
+            return self.history[step]
+        self.last_locked = False
+        try:
+            if self.stopped:
+                proposal = hold(self.grip)
+            elif step >= STEP_LIMIT or self.act_seconds >= ACT_LIMIT_S:
+                proposal = self._stop("episode_watchdog")
+            elif self.skill is not None:
+                proposal = self._execute(obs)
+            else:
+                proposal = self._choose(obs)
+            response, target, modified = guard(
+                proposal,
+                self.command,
+                max_flange_speed=0.45 if self.last_locked else 0.35,
+            )
+            self.command = target
+            self.grip = response["actions"][-1]["gripper"]
+            self.safety_modified += modified
+            if self.first_movement_step is None:
+                for offset, action in enumerate(response["actions"]):
+                    if any(action["values"]):
+                        self.first_movement_step = step + offset
+                        break
+            if self.skill is not None:
+                self.skill.sync_command(target)
+        except (
+            ValueError,
+            KeyError,
+            TypeError,
+            cv2.error,
+            np.linalg.LinAlgError,
+        ) as exc:
+            response = self._stop(
+                f"observation_or_action_error:{type(exc).__name__}:{exc}"
+            )
+        finally:
+            self.act_seconds += monotonic() - started + TRANSPORT_ALLOWANCE_S
+        self.history[step] = response
+        diagnostic = self.diagnostics()
+        signature = tuple(
+            diagnostic[k]
+            for k in (
+                "phase",
+                "part",
+                "reason",
+                "stop",
+                "retries",
+                "first_movement_step",
+            )
+        )
+        if signature != self.last_log:
+            print(json.dumps({"step": step, "diagnostics": diagnostic}), flush=True)
+            if os.environ.get("RC_E_TRACE") == "1":
+                print(
+                    "RC_PHASE " + json.dumps({"step": step, **diagnostic}),
+                    file=sys.stderr,
+                    flush=True,
+                )
+            self.last_log = signature
+        return response
+
+    def diagnostics(self):
+        return {
+            "phase": str(self.skill.stage) if self.skill else "observe",
+            "part": self.active.source_class if self.active else None,
+            "reason": self.reason,
+            "stop": self.stopped,
+            "assignments": len(self.plan),
+            "goal_seats": [f"{a.source_class}:{a.seat_name}" for a in self.plan],
+            "assignment_evidence": [a.evidence for a in self.plan],
+            "localized_sources": self.localized_sources,
+            "visible_seat_landmarks": self.visible_seats,
+            "locked_primitive": self.last_locked,
+            "placements_verified": self.completed,
+            "fixture_registered": self.transform is not None,
+            "registered_views": [
+                r
+                for r, v in self.current.items()
+                if v["camera_from_fixture"] is not None
+            ],
+            "detected_parts": {
+                r: [
+                    d["class_name"]
+                    for d in v["detections"]
+                    if d["class_name"] != "fixture"
+                ]
+                for r, v in self.current.items()
+            },
+            "first_movement_step": self.first_movement_step,
+            "retries": self.retry.used,
+            "replans": self.replans,
+            "safety_modified_steps": self.safety_modified,
+            "act_seconds_estimate": round(self.act_seconds, 3),
+        }
