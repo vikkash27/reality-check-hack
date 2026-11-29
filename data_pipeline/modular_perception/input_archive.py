@@ -8,6 +8,7 @@ import os
 from pathlib import Path, PurePosixPath
 import tarfile
 import time
+import threading
 
 APPROVAL_SHA = '9fbdeafd07f2a88e18de41bae24dcdf1ab910a7e922ce6f539c06f00c673c4bd'
 SPLIT_SHA = '562425888889dda8fe05c43efe29d0d993a473ac02b19f54cb1a9299649c801f'
@@ -55,7 +56,8 @@ def prepare(approval_path, map_path, cache_root):
             raise ValueError('Legacy schema or writer differs')
     shards = []
     for dest_split, count in [('train', 6010), ('val', 420)]:
-        parents = sorted(p for p, s in split['parents'].items() if s == dest_split)
+        parents = sorted((p for p, s in split['parents'].items() if s == dest_split),
+                         key=lambda p: (split['parent_metadata'][p]['source'], p))
         if len(parents) != count:
             raise ValueError('Frozen parent count mismatch')
         for offset in range(0, len(parents), 128):
@@ -91,7 +93,48 @@ def prepare(approval_path, map_path, cache_root):
                 heads=dict(segment=dict(names=CLASSES), pose=dict(names=['fixture'], kpt_shape=[14,3], flip_idx=list(range(14)))))
 
 
-def build(plan_path, source_root, output, *, shard_workers=4, read_workers=32):
+def verify_completed(root, shard):
+    """Reuse a complete pair only after source-pinned index and every TAR payload pass."""
+    root = Path(root)
+    sid = shard['id']
+    target, index_path = root/'shards'/f'{sid}.tar', root/'indexes'/f'{sid}.json'
+    if not target.exists() or not index_path.exists():
+        return None
+    raw_index = index_path.read_bytes()
+    index = json.loads(raw_index)
+    if ({k:v for k,v in index.items() if k not in ('files','schema')} !=
+            {k:v for k,v in shard.items() if k != 'files'}
+            or index.get('schema') != 'legacy-input-archive-index-v1'
+            or [{k:v for k,v in r.items() if k != 'bytes'} for r in index['files']] != shard['files']):
+        raise ValueError('Completed index does not match frozen plan; preserve and investigate')
+    expected = {r['path']:r for r in index['files']}
+    seen = set()
+    with target.open('rb') as raw:
+        stream = HashReader(raw)
+        with tarfile.open(fileobj=stream, mode='r|', bufsize=1024*1024) as tar:
+            iterator = iter(tar)
+            first = next(iterator,None)
+            if (first is None or not first.isfile() or first.name != shard['prefix']+'manifest.json'
+                    or tar.extractfile(first).read() != raw_index):
+                raise ValueError('Completed TAR/index pair differs')
+            for member in iterator:
+                name = safe_path(member.name,shard['prefix'])
+                if not member.isfile() or name not in expected or name in seen:
+                    raise ValueError('Invalid completed TAR payload')
+                data = tar.extractfile(member).read()
+                if len(data) != expected[name]['bytes'] or sha256(data).hexdigest() != expected[name]['sha256']:
+                    raise ValueError('Completed source payload differs')
+                seen.add(name)
+        while stream.read(4*1024*1024):
+            pass
+    if seen != set(expected):
+        raise ValueError('Completed TAR payload missing')
+    return dict(id=sid,path=str(target.relative_to(root)),sha256=stream.hash.hexdigest(),bytes=stream.bytes,
+                index_path=str(index_path.relative_to(root)),index_sha256=sha256(raw_index).hexdigest(),
+                parents=len(shard['parents']),images=6*len(shard['parents']),split=shard['split'])
+
+
+def build(plan_path, source_root, output, *, shard_workers=1, read_workers=16, checkpoint=None):
     plan = json.loads(Path(plan_path).read_text())
     if plan['approval_sha256'] != APPROVAL_SHA or plan['parent_map_sha256'] != SPLIT_SHA:
         raise ValueError('Wrong plan identity')
@@ -101,7 +144,12 @@ def build(plan_path, source_root, output, *, shard_workers=4, read_workers=32):
         raise FileExistsError('Immutable revision is already published')
     started = time.monotonic()
     source_root = Path(source_root).resolve()
+    counters, counter_lock = dict(files=0,bytes=0), threading.Lock()
     def build_one(shard):
+        reused = verify_completed(output,shard)
+        if reused is not None:
+            print(json.dumps(dict(event='shard_verified_reuse',**reused)),flush=True)
+            return reused
         sid = shard['id']
         def read(row):
             relative = PurePosixPath(row['source']).relative_to('/data')
@@ -111,6 +159,11 @@ def build(plan_path, source_root, output, *, shard_workers=4, read_workers=32):
             raw = src.read_bytes()
             if sha256(raw).hexdigest() != row['sha256']:
                 raise ValueError(f'Source hash mismatch: {row["source"]}')
+            with counter_lock:
+                counters['files'] += 1
+                counters['bytes'] += len(raw)
+                if counters['files'] % 512 == 0:
+                    print(json.dumps(dict(event='source_progress',**counters,seconds=time.monotonic()-started)),flush=True)
             return dict(row, bytes=len(raw)), raw
         with ThreadPoolExecutor(max_workers=read_workers) as pool:
             payloads = list(pool.map(read, shard['files']))
@@ -136,8 +189,16 @@ def build(plan_path, source_root, output, *, shard_workers=4, read_workers=32):
                    parents=len(shard['parents']), images=6*len(shard['parents']), split=shard['split'])
         print(json.dumps(dict(event='shard_complete', **row)), flush=True)
         return row
-    with ThreadPoolExecutor(max_workers=shard_workers) as pool:
-        rows = list(pool.map(build_one, plan['shards']))
+    rows = []
+    # Commit only between bounded waves, with all TAR descriptors closed.
+    for offset in range(0,len(plan['shards']),shard_workers):
+        with ThreadPoolExecutor(max_workers=shard_workers) as pool:
+            rows.extend(pool.map(build_one,plan['shards'][offset:offset+shard_workers]))
+        save(output/'build_progress.json',dict(completed_shards=rows,source_reads=counters,
+                                             seconds=time.monotonic()-started))
+        if checkpoint is not None:
+            checkpoint()
+        print(json.dumps(dict(event='checkpoint',shards=len(rows),seconds=time.monotonic()-started)),flush=True)
     map_raw = encoded(plan['parent_map'])
     # Preserve the original canonical map bytes, including its exact digest.
     if sha256(map_raw).hexdigest() != SPLIT_SHA:
@@ -147,7 +208,8 @@ def build(plan_path, source_root, output, *, shard_workers=4, read_workers=32):
                     parent_map_sha256=SPLIT_SHA, parent_map_path='parent_map.json', shards=rows,
                     heads=plan['heads'], counts=dict(train=36060, val=2520),
                     parent_counts=dict(train=6010,val=420), unique_rgb=38580,
-                    build_seconds=time.monotonic()-started, tar_bytes=sum(r['bytes'] for r in rows))
+                    build_seconds=time.monotonic()-started, tar_bytes=sum(r['bytes'] for r in rows),
+                    source_reads=counters,shard_workers=shard_workers,read_workers=read_workers)
     save(output/'manifest.json', manifest)
     (output/'manifest.sha256').write_text(digest_file(output/'manifest.json')+'\n')
     return manifest

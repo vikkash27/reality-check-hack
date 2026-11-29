@@ -1,0 +1,19 @@
+test_checkpoint_resume_does_not_reread_source (data_pipeline.modular_perception.test_input_archive.ArchiveTests.test_checkpoint_resume_does_not_reread_source) ... {"event": "shard_complete", "id": "train-0000", "path": "shards/train-0000.tar", "sha256": "be5388916f6ff751cc706ab50c304510e77f025c2ba13d97f949bfafdd013c8b", "bytes": 30720, "index_path": "indexes/train-0000.json", "index_sha256": "c79ab44bf4fe2b21e9599af4f6e7d7dc4dc9519fdc7cb33c5224df75730d8dbe", "parents": 1, "images": 6, "split": "train"}
+{"event": "checkpoint", "shards": 1, "seconds": 0.006702958002279047}
+{"event": "shard_verified_reuse", "id": "train-0000", "path": "shards/train-0000.tar", "sha256": "be5388916f6ff751cc706ab50c304510e77f025c2ba13d97f949bfafdd013c8b", "bytes": 30720, "index_path": "indexes/train-0000.json", "index_sha256": "c79ab44bf4fe2b21e9599af4f6e7d7dc4dc9519fdc7cb33c5224df75730d8dbe", "parents": 1, "images": 6, "split": "train"}
+{"event": "checkpoint", "shards": 1, "seconds": 0.0034812499980034772}
+ok
+test_incomplete_pair_not_reused (data_pipeline.modular_perception.test_input_archive.ArchiveTests.test_incomplete_pair_not_reused) ... ok
+test_payload_mutation_rejected (data_pipeline.modular_perception.test_input_archive.ArchiveTests.test_payload_mutation_rejected) ... ok
+test_reuse_rehashes_complete_pair (data_pipeline.modular_perception.test_input_archive.ArchiveTests.test_reuse_rehashes_complete_pair) ... ok
+test_reuse_rejects_bad_payload (data_pipeline.modular_perception.test_input_archive.ArchiveTests.test_reuse_rejects_bad_payload) ... ok
+test_reuse_rejects_changed_plan (data_pipeline.modular_perception.test_input_archive.ArchiveTests.test_reuse_rejects_changed_plan) ... ok
+test_shared_rgb_and_native_labels (data_pipeline.modular_perception.test_input_archive.ArchiveTests.test_shared_rgb_and_native_labels) ... ok
+test_tar_links_rejected (data_pipeline.modular_perception.test_input_archive.ArchiveTests.test_tar_links_rejected) ... ok
+test_tar_mutation_rejected (data_pipeline.modular_perception.test_input_archive.ArchiveTests.test_tar_mutation_rejected) ... ok
+test_unsafe_paths (data_pipeline.modular_perception.test_input_archive.ArchiveTests.test_unsafe_paths) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.115s
+
+OK

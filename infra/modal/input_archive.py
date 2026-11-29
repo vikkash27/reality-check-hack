@@ -30,15 +30,16 @@ def module():
 
 
 @app.function(image=image,cpu=(8,8),memory=(8192,8192),timeout=3600,startup_timeout=900,
-              retries=2,max_containers=1,scaledown_window=2,
+              retries=0,max_containers=1,scaledown_window=2,
               volumes={'/source':source.read_only(),'/archives':archives})
 def build_archive():
     m=module()
-    result=m.build('/app/plan.json','/source','/archives/'+REVISION)
+    result=m.build('/app/plan.json','/source','/archives/'+REVISION,checkpoint=archives.commit)
     archives.commit()
     result['manifest_sha256']=m.digest_file('/archives/'+REVISION+'/manifest.json')
     result['volume']=VOLUME_NAME
     result['revision']=REVISION
+    result['container_id']=os.environ.get('MODAL_TASK_ID')
     return result
 
 
