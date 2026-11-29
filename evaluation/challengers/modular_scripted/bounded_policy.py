@@ -10,12 +10,12 @@ from time import monotonic
 
 import numpy as np
 from hybrid.planner import plan_instruction
-from kinematics import TABLE_Z, arm, servo
+from kinematics import HOME, TABLE_Z, arm, servo
 from transfer_dispatch.policy import TransferDispatchPolicy
 
 from .bounded_motion import guard_chunk
 from .generic_policy import TrainedGenericPolicy, hold, placement_state
-from .generic_skills import GenericSkill
+from .generic_skills import GenericSkill, _pose_command, _rotation
 from .goal_assignment import _localize
 
 LOCALIZATION_STEPS = 15
@@ -122,7 +122,21 @@ class BoundedPolicy(TrainedGenericPolicy):
         self.selected_evidence = None
         self.last_consistent = None
         self.last_observation_step = None
+        self.retry.step_limit, self.retry.act_limit_s, self.retry.reserve_steps = (
+            1200,
+            85.0,
+            0,
+        )
         self.first_pass_keys = set()
+        self.step_recovery = None
+        self.reachable_assignments = {}
+        self.carried_recoveries = 0
+        self.target_recoveries = 0
+        self.search_waypoints = 0
+        self.last_recovery_reason = None
+        self.tracking_seconds = 0.0
+        self.tracking_step = None
+        self.tracking_side_step = None
 
     def _remaining_localization(self):
         live = (
@@ -155,12 +169,53 @@ class BoundedPolicy(TrainedGenericPolicy):
                 self.localization_started = None
 
     def _observe(self, obs, *, all_views):
-        if (
-            self.incident is not None
-            and self.incident["committed"]
+        # Once a real target is committed, cadence-limited visual servoing is
+        # execution feedback, not another semantic localization attempt. Its
+        # measured time still spends the common /act budget.
+        committed = (
+            self.active is not None
+            and self._assignment_identity(self.active) in self.reachable_assignments
             and self.skill is not None
+        )
+        tracking_stage = committed and (
+            str(self.skill.stage)
+            in {
+                "approach",
+                "descend",
+                "close",
+                "lift",
+                "carry",
+                "align",
+                "insert",
+                "release",
+                "retreat",
+                "verify",
+                "recover",
+            }
+            or (self.step_recovery is not None and self.step_recovery["carried"])
+        )
+        if tracking_stage and self._remaining_localization() <= max(
+            0.05,
+            *(
+                self.localization_costs.get(kind, 0.25) * 1.5
+                for kind in ("predict", "observe")
+            ),
         ):
-            return super()._observe(obs, all_views=all_views)
+            step = int(obs["step"])
+            if (
+                self.tracking_step is None or step - self.tracking_step >= 8
+            ) and self.act_seconds < 83.0:
+                sides = (
+                    self.tracking_side_step is None
+                    or step - self.tracking_side_step >= 24
+                )
+                start = self.localization_clock()
+                super()._observe(obs, all_views=sides)
+                self.tracking_seconds += max(0.0, self.localization_clock() - start)
+                self.tracking_step = self.last_observation_step = step
+                if sides:
+                    self.tracking_side_step = step
+            return None
         predict = self.perception.predict
         # Preserve a coherent previous observation if the next view cannot fit.
         fields = (
@@ -264,13 +319,317 @@ class BoundedPolicy(TrainedGenericPolicy):
         return False
 
     def _unavailable(self, obs, reason):
-        incident = self._new_incident(obs)
-        incident["blocked"] = True
-        self.route = "unavailable"
-        self.stopped = "bounded_localization_unavailable:" + reason
+        return self._queue_step_recovery(obs, reason)
+
+    @staticmethod
+    def _assignment_identity(assignment):
+        return (
+            assignment.source_class,
+            assignment.seat_name,
+            assignment.target_pose,
+            assignment.support_class,
+        )
+
+    def _remember_assignment(self, assignment):
+        if (
+            assignment is not None
+            and self._assignment_goal(assignment, False) is not None
+        ):
+            self.reachable_assignments[self._assignment_identity(assignment)] = (
+                assignment
+            )
+
+    def _best_recovery_assignment(self, assignment):
+        if assignment is not None:
+            key = self._assignment_identity(assignment)
+            if self._assignment_goal(assignment, False) is not None:
+                self._remember_assignment(assignment)
+                return assignment
+            previous = self.reachable_assignments.get(key)
+            if (
+                previous is not None
+                and self._assignment_goal(previous, False) is not None
+            ):
+                return previous
+        if self.last_consistent is not None:
+            previous = self.last_consistent[1]
+            if (
+                assignment is None
+                or self._assignment_identity(previous)
+                == self._assignment_identity(assignment)
+            ) and self._assignment_goal(previous, False) is not None:
+                return previous
+        return None
+
+    def _recovery_motion(self, obs, target, grip):
+        # Full palm orientation is preserved while backing off or revisiting a
+        # view. No source or seat position is invented by this motion generator.
+        count = min(8, max(1, 1200 - int(obs["step"])))
+        rotation = _rotation(obs["proprio"])
+        final = _pose_command(self.command, target, rotation, count, 0.01)
+        delta = (final - self.command) / count
+        action = {
+            "type": "joint_delta",
+            "values": delta.tolist(),
+            "gripper": float(grip),
+        }
+        return {
+            "type": "action_chunk",
+            "actions": [action.copy() for _ in range(count)],
+        }
+
+    def _queue_step_recovery(
+        self, obs, reason, *, skill=None, assignment=None, resume_stage=None
+    ):
+        if self.step_recovery is None:
+            skill = self.skill if skill is None else skill
+            assignment = self.active if assignment is None else assignment
+            carried = self.grip < 0.8 or (
+                skill is not None and getattr(skill, "held", None) is not None
+            )
+            ee = np.asarray(obs["proprio"]["ee_pos"], dtype=float)
+            if ee.shape != (3,) or not np.isfinite(ee).all():
+                raise ValueError("Recovery requires finite measured palm position")
+            backoff = ee + [0.0, 0.0, 0.03]
+            if not reachable(backoff):
+                home = arm(HOME)[0]
+                direction = home - ee
+                backoff = ee + direction * min(
+                    1.0, 0.03 / max(1e-8, np.linalg.norm(direction))
+                )
+            self.step_recovery = {
+                "mode": "backoff",
+                "start": obs["step"],
+                "origin": ee.copy(),
+                "goal": backoff,
+                "skill": skill,
+                "assignment": self._best_recovery_assignment(assignment),
+                "requested": assignment,
+                "grip": float(self.grip),
+                "carried": carried,
+                "resume_stage": resume_stage or getattr(skill, "stage", None),
+                "observe_step": obs["step"],
+                "search_index": 0,
+            }
+            self.carried_recoveries += int(carried)
+            self.target_recoveries += 1
+        self.last_recovery_reason = reason
         self.fallback_reason = reason
-        self.last_phase = "evidence_unavailable"
-        raise EvidenceUnavailable(self.stopped)
+        self.pending = None
+        self.incident = None
+        self.localizing_since = None
+        self.stopped = None
+        self.route = "recovery"
+        self.last_phase = self.step_recovery["mode"]
+        return self._step_recovery_proposal(obs)
+
+    def _resume_recovery_skill(self, obs, state, assignment):
+        skill = state["skill"]
+        if state["carried"]:
+            if skill is None:
+                return False
+            hook = getattr(skill, "recover_target", None)
+            if hook is not None:
+                if not hook(assignment, obs["step"]):
+                    return False
+            else:
+                # Resume an archived held primitive in-place. Never reset it or
+                # replace it with an empty-hand GenericSkill.
+                leaf = getattr(skill, "leaf", None) or skill
+                primitive = getattr(leaf, "primitive", None)
+                if primitive is None:
+                    return False
+                rotation, translation = self.transform
+                target = rotation @ np.asarray(assignment.target_xyz) + translation
+                for name in ("pocket", "hole", "place_xy"):
+                    if hasattr(primitive, name):
+                        setattr(primitive, name, target[:2].copy())
+                leaf.assignment = assignment
+                leaf.failed = primitive.failed = False
+                leaf.done = primitive.done = False
+                primitive.stage = (
+                    state["resume_stage"]
+                    if state["resume_stage"] not in {"failed", "recover", None}
+                    else "align"
+                )
+                for timer in ("start", "stage_step"):
+                    if hasattr(primitive, timer):
+                        setattr(primitive, timer, obs["step"])
+                leaf.responses.clear()
+                if hasattr(skill, "failed"):
+                    skill.failed = False
+            skill.grip = state["grip"]
+        else:
+            current = _localize(self.current).get(assignment.source_class)
+            fresh = (
+                current is not None
+                and current.confidence >= 0.35
+                and len(current.views) >= 2
+                and self.last_observation_step is not None
+                and obs["step"] - self.last_observation_step <= 15
+            )
+            if not fresh:
+                # Revisit a same-identity previously reachable source at a high
+                # standoff. Contact still requires a new source observation.
+                source = self._assignment_goal(assignment, True)
+                if source is None:
+                    return False
+                goal = source + [0.0, 0.0, 0.25]
+                goal[2] = max(goal[2], TABLE_Z + 0.115 + 0.133 + 0.022)
+                ee = np.asarray(obs["proprio"]["ee_pos"], dtype=float)
+                if reachable(goal) and np.linalg.norm(ee - goal) > 0.012:
+                    state["goal"] = goal
+                    state["mode"] = "guarded_approach"
+                    state["observe_step"] = obs["step"] + 64
+                    self.last_phase = "guarded_previous_approach"
+                    self.selected_evidence = "previous_reachable_source_standoff"
+                return False
+            assignment = replace(assignment, source_xyz=tuple(current.xyz))
+            skill = GenericSkill(assignment, obs["step"], self.command.copy())
+        skill.step_limit, skill.act_limit_s = 1200, 85.0
+        skill.retry = self.retry
+        skill.sync_command(self.command)
+        self.skill, self.active = skill, assignment
+        self.plan = tuple(
+            assignment if a.source_class == assignment.source_class else a
+            for a in self.plan
+        ) or (assignment,)
+        self._remember_assignment(assignment)
+        self.step_recovery = None
+        self.route = "learned"
+        self.reason = (
+            "resumed_carried_alignment"
+            if state["carried"]
+            else "resumed_reachable_assignment"
+        )
+        self.selected_evidence = "reachable_previous_or_refreshed_assignment"
+        return True
+
+    def _step_recovery_proposal(self, obs):
+        state = self.step_recovery
+        if int(obs["step"]) >= 1200:
+            return hold(state["grip"], 1)
+        ee = np.asarray(obs["proprio"]["ee_pos"], dtype=float)
+        if state["mode"] == "backoff":
+            self.last_phase = "backoff"
+            if (
+                np.linalg.norm(ee - state["goal"]) > 0.008
+                and obs["step"] - state["start"] < 40
+            ):
+                return self._recovery_motion(obs, state["goal"], state["grip"])
+            state["mode"] = "observe"
+        if state["mode"] == "guarded_approach":
+            self.last_phase = "guarded_previous_approach"
+            if (
+                np.linalg.norm(ee - state["goal"]) > 0.012
+                and obs["step"] < state["observe_step"]
+            ):
+                return self._recovery_motion(obs, state["goal"], state["grip"])
+            state["mode"] = "observe"
+        if state["mode"] == "search":
+            self.last_phase = "active_observation"
+            # A purposeful view gets enough physical time; do not spend repeated
+            # inference calls while the same camera waypoint is still settling.
+            if obs["step"] < state["observe_step"]:
+                return self._recovery_motion(obs, state["goal"], state["grip"])
+            state["mode"] = "observe"
+        self.last_phase = "reestimate_target"
+        try:
+            self._observe(obs, all_views=True)
+            estimates = self._infer(obs) if self.transform is not None else ()
+            requested = state["requested"]
+            compatible = [
+                a
+                for a in estimates
+                if (
+                    requested is None
+                    or self._assignment_identity(a)
+                    == self._assignment_identity(requested)
+                )
+                and self._assignment_goal(a, False) is not None
+            ]
+            if compatible:
+                state["assignment"] = max(compatible, key=lambda a: a.confidence)
+                self._remember_assignment(state["assignment"])
+        except LocalizationBudgetExhausted:
+            self.budget_fallbacks += 1
+        assignment = state["assignment"] or self._best_recovery_assignment(
+            state["requested"]
+        )
+        if assignment is not None and self._resume_recovery_skill(
+            obs, state, assignment
+        ):
+            return self._execute(obs, already_fresh=True)
+        if state["mode"] == "guarded_approach":
+            return self._recovery_motion(obs, state["goal"], state["grip"])
+        # No target estimate: keep the grasp and visit bounded, known reachable
+        # camera poses; newly observed targets may resume the same assignment.
+        offsets = (
+            (0.03, 0.0, 0.03),
+            (0.0, 0.03, 0.03),
+            (-0.03, 0.0, 0.03),
+            (0.0, -0.03, 0.03),
+        )
+        for _ in offsets:
+            offset = offsets[state["search_index"] % len(offsets)]
+            state["search_index"] += 1
+            candidate = state["origin"] + offset
+            if reachable(candidate):
+                state["goal"] = candidate
+                break
+        state["mode"] = "search"
+        state["observe_step"] = obs["step"] + 32
+        self.search_waypoints += 1
+        self.last_phase = "active_observation"
+        return self._recovery_motion(obs, state["goal"], state["grip"])
+
+    def _execute(self, obs, *, already_fresh=False):
+        saved, assignment = self.skill, self.active
+        if saved is None:
+            return self._queue_step_recovery(obs, "missing_active_skill")
+        saved.step_limit, saved.act_limit_s = 1200, 85.0
+        stage = str(saved.stage)
+        if assignment is not None and self._assignment_goal(assignment, False) is None:
+            return self._queue_step_recovery(
+                obs,
+                "unreachable_target",
+                skill=saved,
+                assignment=assignment,
+                resume_stage=stage,
+            )
+        self._remember_assignment(assignment)
+        try:
+            result = super()._execute(obs, already_fresh=already_fresh)
+        except LocalizationBudgetExhausted:
+            self.budget_fallbacks += 1
+            if (
+                self.grip < 0.8
+                and assignment is not None
+                and self._assignment_identity(assignment) in self.reachable_assignments
+            ):
+                # Retain the previously verified goal once expensive perception
+                # is exhausted; the held part and finite motion remain guarded.
+                result = super()._execute(obs, already_fresh=True)
+            else:
+                return self._queue_step_recovery(
+                    obs,
+                    "perception_budget_revisit",
+                    skill=saved,
+                    assignment=assignment,
+                    resume_stage=stage,
+                )
+        if getattr(saved, "failed", False) or str(saved.stage) == "recover":
+            # super() can clear the only reference; restore the original object
+            # before dispatching the backoff/re-estimation state machine.
+            self.skill, self.active = saved, assignment
+            return self._queue_step_recovery(
+                obs,
+                "skill_recovery:" + str(saved.reason),
+                skill=saved,
+                assignment=assignment,
+                resume_stage=stage,
+            )
+        return result
 
     def _view_motion(self, obs):
         q = self.command.copy()
@@ -683,9 +1042,11 @@ class BoundedPolicy(TrainedGenericPolicy):
         return self._fallback(obs, "grounded_after_one_reobserve")
 
     def _proposal(self, obs):
+        if self.step_recovery is not None:
+            return self._step_recovery_proposal(obs)
         self._measured_progress(obs)
         if self.incident is not None and self.incident["blocked"]:
-            raise EvidenceUnavailable(self.stopped)
+            return self._queue_step_recovery(obs, self.stopped or "target_unavailable")
         try:
             return self._propose(obs)
         except LocalizationBudgetExhausted as exc:
@@ -718,6 +1079,9 @@ class BoundedPolicy(TrainedGenericPolicy):
             )
         else:
             result = self._learned_action(obs)
+            if self.step_recovery is not None:
+                self.last_phase = self.step_recovery["mode"]
+                return result
             key, point, reason = self._learned_geometry()
             if (
                 self.stopped
@@ -749,6 +1113,7 @@ class BoundedPolicy(TrainedGenericPolicy):
             self.targets[key] = point.copy()
             if self.active is not None:
                 self.last_consistent = (obs["step"], self.active)
+                self._remember_assignment(self.active)
         if self.incident is None:
             if key is not None and key not in self.first_pass_keys:
                 self.first_pass_accepts += 1
@@ -779,7 +1144,15 @@ class BoundedPolicy(TrainedGenericPolicy):
         elif self.pending is None and self.incident is None:
             self.localizing_since = None
         response, final_command, guard_reason = guard_chunk(
-            proposal, self.command, obs, self.grip
+            proposal,
+            self.command,
+            obs,
+            self.grip,
+            grasp_descent=(
+                self.route == "learned"
+                and isinstance(self.skill, GenericSkill)
+                and (self.last_phase == "descend" or self.skill.stage == "descend")
+            ),
         )
         self.command = np.asarray(final_command).copy()
         actions = (
@@ -834,4 +1207,13 @@ class BoundedPolicy(TrainedGenericPolicy):
             "budget_fallbacks": self.budget_fallbacks,
             "fallback_reason": self.fallback_reason,
             "selected_evidence": self.selected_evidence,
+            "carried_recoveries": self.carried_recoveries,
+            "target_recoveries": self.target_recoveries,
+            "search_waypoints": self.search_waypoints,
+            "step_recovery_mode": self.step_recovery["mode"]
+            if self.step_recovery
+            else None,
+            "last_recovery_reason": self.last_recovery_reason,
+            "tracking_seconds": round(self.tracking_seconds, 6),
+            "tracking_step": self.tracking_step,
         }
