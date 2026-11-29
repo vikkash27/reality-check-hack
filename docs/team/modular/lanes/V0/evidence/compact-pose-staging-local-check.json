@@ -1,0 +1,169 @@
+{
+  "schema": "compact-pose-staging-local-check-v1",
+  "scope": "local transport fixture using existing validated120labels/RGB; no expanded panel generation or cloud/model run",
+  "fixture_root": "/private/tmp/compact-pose-stage-fixture-jum6rbkn",
+  "release_sha256": "14cd224af9a9d90a483ff7bad0c35abd55df031537ba5f07c09bc25d0ee23724",
+  "main": {
+    "status": "PASS",
+    "dataset": "/private/tmp/compact-pose-stage-fixture-jum6rbkn/staged-main",
+    "yaml": "/private/tmp/compact-pose-stage-fixture-jum6rbkn/staged-main/pose/data.yaml",
+    "counts": {
+      "train": 54,
+      "val": 66
+    },
+    "parents": {
+      "train": 9,
+      "val": 11
+    },
+    "verified_images": 120,
+    "verified_labels": 120,
+    "host_rows": {
+      "nut_support": 164,
+      "washer_support": 119,
+      "fixture": 120,
+      "bolt_post": 84
+    },
+    "rgb_bytes": 33229721,
+    "label_bytes": 195245,
+    "payload_bytes": 33424966,
+    "elapsed_seconds": 0.1523684999992838,
+    "release_sha256": "14cd224af9a9d90a483ff7bad0c35abd55df031537ba5f07c09bc25d0ee23724",
+    "index_sha256": "d6edd4c8ca593e6da3e6f6c51fdd1c489ee0baa880b0d0e8c6423b162b1db7ef",
+    "active_validation_parent_sha256": "659e10c83a52e229897110a6360a8b752c4edeef5599d9fb1fc7763b6a81bfe7"
+  },
+  "fast": {
+    "status": "PASS",
+    "dataset": "/private/tmp/compact-pose-stage-fixture-jum6rbkn/staged-fast",
+    "yaml": "/private/tmp/compact-pose-stage-fixture-jum6rbkn/staged-fast/pose/data.yaml",
+    "counts": {
+      "train": 18,
+      "val": 66
+    },
+    "parents": {
+      "train": 3,
+      "val": 11
+    },
+    "verified_images": 84,
+    "verified_labels": 84,
+    "host_rows": {
+      "nut_support": 118,
+      "washer_support": 73,
+      "fixture": 84,
+      "bolt_post": 54
+    },
+    "rgb_bytes": 23293928,
+    "label_bytes": 132502,
+    "payload_bytes": 23426430,
+    "elapsed_seconds": 0.09057116699841572,
+    "release_sha256": "14cd224af9a9d90a483ff7bad0c35abd55df031537ba5f07c09bc25d0ee23724",
+    "index_sha256": "edb668806c40090ea909fcd05eaca208312ed8b88a4d8202dfadbcd58cc71634",
+    "active_validation_parent_sha256": "659e10c83a52e229897110a6360a8b752c4edeef5599d9fb1fc7763b6a81bfe7"
+  },
+  "resume": {
+    "status": "PASS",
+    "dataset": "/private/tmp/compact-pose-stage-fixture-jum6rbkn/staged-main",
+    "yaml": "/private/tmp/compact-pose-stage-fixture-jum6rbkn/staged-main/pose/data.yaml",
+    "counts": {
+      "train": 54,
+      "val": 66
+    },
+    "parents": {
+      "train": 9,
+      "val": 11
+    },
+    "verified_images": 120,
+    "verified_labels": 120,
+    "host_rows": {
+      "nut_support": 164,
+      "washer_support": 119,
+      "fixture": 120,
+      "bolt_post": 84
+    },
+    "rgb_bytes": 33229721,
+    "label_bytes": 195245,
+    "payload_bytes": 33424966,
+    "elapsed_seconds": 0.12938641699656728,
+    "release_sha256": "14cd224af9a9d90a483ff7bad0c35abd55df031537ba5f07c09bc25d0ee23724",
+    "index_sha256": "d6edd4c8ca593e6da3e6f6c51fdd1c489ee0baa880b0d0e8c6423b162b1db7ef",
+    "active_validation_parent_sha256": "659e10c83a52e229897110a6360a8b752c4edeef5599d9fb1fc7763b6a81bfe7"
+  },
+  "checks": [
+    "all staged image/label/metadata hashes",
+    "YOLO image-to-label path derivation",
+    "4classes18slots YAML",
+    "six-view protected parent identity",
+    "same fixed heldout fast/main",
+    "idempotent index identity",
+    "62expected raw output channels"
+  ],
+  "model_data_contract": {
+    "active_validation_parent_sha256": "659e10c83a52e229897110a6360a8b752c4edeef5599d9fb1fc7763b6a81bfe7",
+    "class_names": [
+      "fixture",
+      "bolt_post",
+      "nut_support",
+      "washer_support"
+    ],
+    "expected_raw_prediction_channels": 62,
+    "flip_augmentation": false,
+    "image_size": 640,
+    "keypoint_names": [
+      "block_top_0",
+      "block_top_1",
+      "block_top_2",
+      "block_top_3",
+      "bore_m16",
+      "bore_m24",
+      "bore_m30",
+      "hex_m24",
+      "hex_m30",
+      "hex_m36",
+      "tray_inner_0",
+      "tray_inner_1",
+      "tray_inner_2",
+      "tray_inner_3",
+      "bolt_tip",
+      "bolt_under_head",
+      "nut_top_center",
+      "washer_top_center"
+    ],
+    "kpt_shape": [
+      18,
+      3
+    ],
+    "panel_plan_sha256": "6475434d9d0e25459de0723d6e6e9e231e577dddc3c691e9b0ead7083b7d644e",
+    "parent_split_sha256": "562425888889dda8fe05c43efe29d0d993a473ac02b19f54cb1a9299649c801f",
+    "release_sha256": "14cd224af9a9d90a483ff7bad0c35abd55df031537ba5f07c09bc25d0ee23724",
+    "schema": "compact-physical-pose-model-data-v1",
+    "source_approval_sha256": "9fbdeafd07f2a88e18de41bae24dcdf1ab910a7e922ce6f539c06f00c673c4bd",
+    "task": "pose",
+    "visible_slots_by_class": {
+      "bolt_post": [
+        14,
+        15
+      ],
+      "fixture": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "nut_support": [
+        16
+      ],
+      "washer_support": [
+        17
+      ]
+    }
+  }
+}
