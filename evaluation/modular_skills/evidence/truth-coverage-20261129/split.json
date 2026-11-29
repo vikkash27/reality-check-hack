@@ -1,0 +1,386 @@
+{
+  "split_scope": "Task combinations by coverage manifest v1_split. Room, phrasing, and seed holdout are independent.",
+  "tasks": {
+    "held_out": [
+      "ours_stand_b16",
+      "ours_pocket_n24",
+      "ours_b16_n24_any_b",
+      "ours_b16_n24_ord_b",
+      "ours_b16_n24_ord_n",
+      "ours_b24_n24_any_b",
+      "ours_b24_n24_ord_b",
+      "ours_b24_n24_ord_n",
+      "ours_b24_n36_any_b",
+      "ours_b24_n36_ord_b",
+      "ours_b24_n36_ord_n",
+      "ours_b30_n24_any_b",
+      "ours_b30_n24_ord_b",
+      "ours_b30_n24_ord_n",
+      "ours_b30_n36_ord_b",
+      "ours_b30_n36_ord_n",
+      "ours_n24_n30",
+      "ours_n24_n36",
+      "ours_tray_n36_hole_b24",
+      "ours_washer_on_b24"
+    ],
+    "train": [
+      "ours_tray_b16",
+      "ours_tray_b24",
+      "ours_tray_b30",
+      "ours_tray_n24",
+      "ours_tray_n30",
+      "ours_tray_n36",
+      "ours_tray_w33",
+      "ours_hole_b16",
+      "ours_hole_b24",
+      "ours_stand_b24",
+      "ours_hole_b30",
+      "ours_stand_b30",
+      "ours_pocket_n30",
+      "ours_pocket_n36",
+      "ours_washer_hole",
+      "ours_b16_n30_any_b",
+      "ours_b16_n30_ord_b",
+      "ours_b16_n30_ord_n",
+      "ours_b16_n36_any_b",
+      "ours_b16_n36_ord_b",
+      "ours_b16_n36_ord_n",
+      "ours_b24_n30_any_b",
+      "ours_b24_n30_ord_b",
+      "ours_b24_n30_ord_n",
+      "ours_b30_n30_any_b",
+      "ours_b30_n30_ord_b",
+      "ours_b30_n30_ord_n",
+      "ours_b30_n36_any_b",
+      "ours_b16_b24",
+      "ours_b16_b30",
+      "ours_b24_b30",
+      "ours_n30_n36",
+      "ours_tray_b16_hole_b24",
+      "ours_tray_b16_hole_b30",
+      "ours_tray_b24_hole_b16",
+      "ours_tray_b24_hole_b30",
+      "ours_tray_b30_hole_b16",
+      "ours_tray_b30_hole_b24",
+      "ours_tray_n24_hole_b16",
+      "ours_tray_n24_hole_b24",
+      "ours_tray_n24_hole_b30",
+      "ours_tray_n30_hole_b16",
+      "ours_tray_n30_hole_b24",
+      "ours_tray_n30_hole_b30",
+      "ours_tray_n36_hole_b16",
+      "ours_tray_n36_hole_b30",
+      "ours_tray_w33_hole_b16",
+      "ours_tray_w33_hole_b24",
+      "ours_tray_w33_hole_b30",
+      "ours_washer_then_m30",
+      "ours_washer_on_b30"
+    ]
+  },
+  "runs": {
+    "baseline": {
+      "controller": "83cfed9497e6bad0e63da282763c523a7d1d393af4885bd855dfbad810268cc0",
+      "elapsed_seconds": 64.062,
+      "splits": {
+        "held_out": {
+          "attempted": 160,
+          "status_counts": {
+            "success": 0,
+            "failed": 25,
+            "unsupported": 135,
+            "runtime_error": 0
+          },
+          "supported": 25,
+          "success_over_attempted": {
+            "numerator": 0,
+            "denominator": 160
+          },
+          "success_over_supported": {
+            "numerator": 0,
+            "denominator": 25
+          },
+          "precision_over_successes": {
+            "n": 0,
+            "mean": null
+          },
+          "steps_over_applied_rollouts": {
+            "n": 25,
+            "mean": 286.48
+          },
+          "steps_over_successes": {
+            "n": 0,
+            "mean": null
+          },
+          "score_over_scored": {
+            "n": 25,
+            "mean": 2.002709
+          },
+          "protective_stops": 25
+        },
+        "train": {
+          "attempted": 408,
+          "status_counts": {
+            "success": 26,
+            "failed": 36,
+            "unsupported": 346,
+            "runtime_error": 0
+          },
+          "supported": 62,
+          "success_over_attempted": {
+            "numerator": 26,
+            "denominator": 408
+          },
+          "success_over_supported": {
+            "numerator": 26,
+            "denominator": 62
+          },
+          "precision_over_successes": {
+            "n": 26,
+            "mean": 0.889457
+          },
+          "steps_over_applied_rollouts": {
+            "n": 62,
+            "mean": 379.887097
+          },
+          "steps_over_successes": {
+            "n": 26,
+            "mean": 354.5
+          },
+          "score_over_scored": {
+            "n": 62,
+            "mean": 40.240958
+          },
+          "protective_stops": 36
+        }
+      }
+    },
+    "6ec2f2b": {
+      "controller": "a1464302407c9edea980936a65f8839dd93d1e7b5eef3dfcf4ef6e8b83075010",
+      "elapsed_seconds": 51.506,
+      "splits": {
+        "held_out": {
+          "attempted": 0,
+          "status_counts": {
+            "success": 0,
+            "failed": 0,
+            "unsupported": 0,
+            "runtime_error": 0
+          },
+          "supported": 0,
+          "success_over_attempted": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "success_over_supported": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "precision_over_successes": {
+            "n": 0,
+            "mean": null
+          },
+          "steps_over_applied_rollouts": {
+            "n": 0,
+            "mean": null
+          },
+          "steps_over_successes": {
+            "n": 0,
+            "mean": null
+          },
+          "score_over_scored": {
+            "n": 0,
+            "mean": null
+          },
+          "protective_stops": 0
+        },
+        "train": {
+          "attempted": 56,
+          "status_counts": {
+            "success": 21,
+            "failed": 20,
+            "unsupported": 15,
+            "runtime_error": 0
+          },
+          "supported": 41,
+          "success_over_attempted": {
+            "numerator": 21,
+            "denominator": 56
+          },
+          "success_over_supported": {
+            "numerator": 21,
+            "denominator": 41
+          },
+          "precision_over_successes": {
+            "n": 21,
+            "mean": 0.953214
+          },
+          "steps_over_applied_rollouts": {
+            "n": 41,
+            "mean": 469.585366
+          },
+          "steps_over_successes": {
+            "n": 21,
+            "mean": 420.857143
+          },
+          "score_over_scored": {
+            "n": 41,
+            "mean": 47.082851
+          },
+          "protective_stops": 16
+        }
+      }
+    },
+    "a42d0ff": {
+      "controller": "7e646ae36404f5f92a7c7f0a2127950bfce962d041fd0cf6c2224dc0e7b4a96b",
+      "elapsed_seconds": 64.839,
+      "splits": {
+        "held_out": {
+          "attempted": 0,
+          "status_counts": {
+            "success": 0,
+            "failed": 0,
+            "unsupported": 0,
+            "runtime_error": 0
+          },
+          "supported": 0,
+          "success_over_attempted": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "success_over_supported": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "precision_over_successes": {
+            "n": 0,
+            "mean": null
+          },
+          "steps_over_applied_rollouts": {
+            "n": 0,
+            "mean": null
+          },
+          "steps_over_successes": {
+            "n": 0,
+            "mean": null
+          },
+          "score_over_scored": {
+            "n": 0,
+            "mean": null
+          },
+          "protective_stops": 0
+        },
+        "train": {
+          "attempted": 56,
+          "status_counts": {
+            "success": 24,
+            "failed": 17,
+            "unsupported": 15,
+            "runtime_error": 0
+          },
+          "supported": 41,
+          "success_over_attempted": {
+            "numerator": 24,
+            "denominator": 56
+          },
+          "success_over_supported": {
+            "numerator": 24,
+            "denominator": 41
+          },
+          "precision_over_successes": {
+            "n": 24,
+            "mean": 0.959062
+          },
+          "steps_over_applied_rollouts": {
+            "n": 41,
+            "mean": 588.585366
+          },
+          "steps_over_successes": {
+            "n": 24,
+            "mean": 401.75
+          },
+          "score_over_scored": {
+            "n": 41,
+            "mean": 53.776686
+          },
+          "protective_stops": 7
+        }
+      }
+    },
+    "9e82621": {
+      "controller": "00185b2d0c7c7bb1a49737c0e068514925a2b62bd7b0d7ea96405ec537aaa4d7",
+      "elapsed_seconds": 209.626,
+      "splits": {
+        "held_out": {
+          "attempted": 160,
+          "status_counts": {
+            "success": 5,
+            "failed": 67,
+            "unsupported": 88,
+            "runtime_error": 0
+          },
+          "supported": 72,
+          "success_over_attempted": {
+            "numerator": 5,
+            "denominator": 160
+          },
+          "success_over_supported": {
+            "numerator": 5,
+            "denominator": 72
+          },
+          "precision_over_successes": {
+            "n": 5,
+            "mean": 0.544892
+          },
+          "steps_over_applied_rollouts": {
+            "n": 72,
+            "mean": 434.416667
+          },
+          "steps_over_successes": {
+            "n": 5,
+            "mean": 940.6
+          },
+          "score_over_scored": {
+            "n": 72,
+            "mean": 7.494837
+          },
+          "protective_stops": 66
+        },
+        "train": {
+          "attempted": 408,
+          "status_counts": {
+            "success": 80,
+            "failed": 101,
+            "unsupported": 227,
+            "runtime_error": 0
+          },
+          "supported": 181,
+          "success_over_attempted": {
+            "numerator": 80,
+            "denominator": 408
+          },
+          "success_over_supported": {
+            "numerator": 80,
+            "denominator": 181
+          },
+          "precision_over_successes": {
+            "n": 80,
+            "mean": 0.790498
+          },
+          "steps_over_applied_rollouts": {
+            "n": 181,
+            "mean": 545.055249
+          },
+          "steps_over_successes": {
+            "n": 80,
+            "mean": 521.075
+          },
+          "score_over_scored": {
+            "n": 181,
+            "mean": 40.185592
+          },
+          "protective_stops": 96
+        }
+      }
+    }
+  }
+}
