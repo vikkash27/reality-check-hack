@@ -1,6 +1,6 @@
 # G2 goal-conditioned ACT
 
-Task G2. Input revision `e1648d03cbc4a7f2064ee17f354805fed6b4633a`. Worktree `mod-goal-act`, branch `learning/mod-goal-act`. Owned paths are the G2 additions under `policy/backends/` and `training/modular_imitation/`, plus this lane document. Integration and release remain with the parent. Acceptance is a real two-H100 bf16 fit with a saved optimiser state, exact resume, offline export and separate validation, followed by a matched closed-loop public and team-authored held-out comparison on each promoted export. Use the organiser self-test with the actual snapshot and require `ALL PASS`.
+Task G2. Input revision `e1648d03cbc4a7f2064ee17f354805fed6b4633a`. Worktree `mod-goal-act`, branch `learning/mod-goal-act`. Owned paths are the G2 additions under `policy/backends/` and `training/modular_imitation/`, plus this lane document. Integration and release remain with the parent. Production acceptance starts with a certified immutable 500-demo train snapshot and a single-device bf16 fit with a saved optimiser state, measured losses and an offline export. Promotion also requires frozen validation and a paired closed-loop public and team-authored held-out comparison. Historical two-H100 results below are smoke evidence. Use the organiser self-test with the actual snapshot and require `ALL PASS`.
 
 ## Runtime and data
 
@@ -25,7 +25,7 @@ The production gate takes F's immutable LeRobot v3 snapshot, conversion SHA, pos
 
 Rate `$9.1688/h` for H100:2, 16 vCPUs and 64 GiB. 120 active seconds is $0.31. Each production job is bounded to 5,700 execution seconds plus 600 seconds start allowance, a $16.05 maximum at the observed rate. Both planned runs plus smoke retries are within the $110 lane cap. No resource transfer requested.
 
-## Waiting for production data
+## Original 1,000/3,000 intake plan at 01:28 GMT
 
 No 1,000 or 3,000 eligible F intake has been received, so neither production fit is launched. On receipt, verify the snapshot revision and held-out seal, then launch a unique detached job for each admitted snapshot. Record the returned app/call ID, output path, throughput-based ETA, checkpoint SHA and paired public/team-held-out results here. Smoke weights are excluded. Promotion requires a positive paired held-out improvement and at least 6/8 public successes. G2 makes no official submissions.
 
@@ -103,3 +103,7 @@ Vikkash requested a fresh-context handoff through the integration coordinator. T
 The handoff identified intake PID `70500`, exec session `95657`, script `/private/tmp/rc-g2-f-intake-one-gpu.py`, log `/private/tmp/rc-g2-f-intake-one-gpu.log`, and receipts `/private/tmp/rc-g2-intake-one-gpu`. At takeover, host process checks found no matching process and the exact exclusive watcher lock was available. No verification or launch receipt existed. The integration coordinator has been notified. The watcher script, 500-only clearance, current Modal deployment and F calls were left as received while confirming provider state.
 
 The coordinator approved reattaching the exact unchanged intake script after reconciling the absent process. Deployment `ap-IPVO9BVPFEdJ1SdW6zC70O`, train `fu-ITsrRap3CqWODy3QchX9MD`, showed zero queued inputs, zero runners and zero running inputs. The receipt directory held no reservation or launch. Detached successor PID `97544` acquired the same exclusive lock, with the existing append-only log and 500-only priority release. No training call was created by the recovery.
+
+New user direction, 02:32 GMT. See /Users/vikkash/Documents/ChatGPT/reality-check-hack/.local/handoffs/models-first-benchmark-0232.md for models-first ordering, immediate ungated 8/20 diagnostic panels, fixed 3-seed paired benchmark vs 7536371 and mandatory human go before any submission.
+
+The watcher remained detached at 02:27:59 GMT, 5m17s after restart. The Volume still listed only `export_calls.json` beneath `accepted-500` and there was no launch reservation. At 02:32:35 GMT, the same 16 exporter calls were all nonterminal. Training runtime, GPU allocation, optimisation and production exports remain pending dataset certification.
