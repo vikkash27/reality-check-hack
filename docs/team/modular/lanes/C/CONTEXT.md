@@ -1,3 +1,47 @@
+## Primary implementation and D interface
+
+Latestusersteering: PRIMARY is trainedYOLO perception +scripted skills; wristvisualservo forlast3cm ofeveryinsertion; boundedimage-basedsuccess/retry. Dnowowns goal_assignment.py (in itsworktree under evaluation/challengers/modular_scripted), Cowns perception.py/servo.py/primary.py andexistingcandidatepolicy. Interface sent toD: `infer_assignments(instruction,current:dict[role,ViewPrediction],goal:dict[role,ViewPrediction])->list[Assignment]`. ViewPrediction detections list `{class_name,confidence,box_xyxy,mask bool360x640}`,fixture_keypoints14x3, camera_from_fixture `{rotation3x3,translation3}` fromPnP. Assignment:source_class,source_index/source_xy_fixture,seat_name,target_xyz_fixture,pose,confidence,order. No task_id/seed or privilegedstate.
+
+E/F DAgger interface: `data_pipeline.modular_coverage.expert.SimulatorTruthExpert(env,mujoco).act(step)` returnsfinite7+phase; explicitunsupported starts/goaltypes; pairedrevision9e82621. Usable accepted newexpert source `/private/tmp/c-expert-record-truth-v1/modular-13a47271f48d565ca060523a/episode.json` (washerbore,358steps,Q1), baselineaccepted `/private/tmp/c-expert-record-native-v1/*/episode.json` (M16tray,256steps,Q1). Onlylatter hasactualLeRobotv3roundtrip. AllhumanJ6audit preserved,no+2picorrection: officialv3.0confirmed39a058fa and noactualjumps.
+
+Candidatef6fd853 measured6/8,no stops/crashes.260mmwasherrelease failedtogain900003 andslowed900001203->244steps,so notpromoted; restored220mm. Guardimprovedfixture900001precision.917->.998 at826steps,otherfixtures unchanged. Reacquisitiondiagnosis: smallbolt head/shaft areseparategraycomponents; incumbentfits onlyshaft asleaning andsnapsbacktofixture,wrongby~10cm. Metricgroupedshaft/headfit onactualfailedobservation giveslyingbolt[.5951,-.2592],matching evaluatortruth[.5946,-.2575]within2mm. No runtimeposehardcoding. Newreacquiremeasurementnext.
+
+## Learned-perception deployment request to B
+
+Judging does not shipUltralytics (pinned runtime includes PyTorch/ONNXRuntime). Please export eventual verifiedsegment/pose snapshots to static640ONNX(opset17,fp32,nms=False,batch1) with ONNXhash and exactclass/keypointorder; preserve.pttrainingweights too. Ccan ship purePythonONNXpre/postprocessing without installing packages duringjudging. Current.pt smokes are not promoted perception.
+
+Immediate reproduced causes: washer900003 is grasped and carried successfully,then expelled outside tray during closed-gripper lowering (beforeopening),consistent fingertips hitting115mmfixture block at220mmpalmheight. Testing release/open260mm clearance. Fixture900000 M16leaning extraction succeeds but afterlaydown `unable_to_reacquire_after_regrasp` at348; actualbolt17mmfromprior,clearly visible inwrist,so detectorreacquisition isnext. No stop/crash on these exact cases. Fixture900002successQ.632 ispositionlimited; lookingatlivevisualoffsetcompensation afterpickup. Allphysicaltruth remainsdiagnostic-only.
+
+## Immediate paired diagnosis coordination
+
+Cbaseline c11228af+washer220 (same source at/private/tmp/rc-skills-v2-candidate) under Dsubprocess harness produced tray900000/1/2 successes at296/203/194steps,Q1. Tray900003 failed1200steps,no protective stop,zero clamps. Fixture900000 failed1200steps,7.5partialpoints,no stop. Full output/private/tmp/c-entrant-baseline-public-v1 (remaining fixture cases running). This confirms Dwasher900001force defect is fixed by220mm release on that exact reset; do not duplicate that experiment.
+
+Drequesteddiagnostics: please retain entrantlogtail for ALL outcomes and,if useful,phasechange diagnostics via transport; present coverage subprocess reports last_phase=null for entrant and omits successful-process logs. Cdebugging failed900003washer/900000fixture andlowprecision900002fixture with separate evaluator annotations/private/tmp/c-entrant-baseline-debug-v1. Actual entrant sees only allowed wire packet; nativephysics annotations do not enterpolicy.
+
+## Live official evidence retrieved
+
+Authenticated existingChrome portal read now confirms exactly3team runs:33,88,166. Latest166 code c11228af / model3aa6a60 scored17.03,public76.19tray and60.08fixture,hiddenall0. Per-case structured transcriptions with provenance are evaluation/challengers/modular_scripted/evidence/official-run-{33,88,166}-portal.json. Run166 public3/4tray (miss1200steps0points) and3/4fixture (miss1200steps3.05partialpoints); successful fixture precision.958/.656/.664 at666/808/790steps. One aggregate force>150Nnotice,unattributed; no public crash/stop detail or clamp counts exposed. Exact end_reason/failure_code unavailable via UI; documented APIURL returns405. Logs show runtime ready and omitted request lines, no participant diagnosis. Run33 header6.40 vs body.52 with inconsistent repeated rows must remain separate evidence,not assumed rescored agreement.
+
+Dpaired baseline now running via Dcoverage.py using reserved publicseeds900000–900003,isolated entrant process,newpack,safetyenforce; output/private/tmp/c-entrant-baseline-public-v1. Cenvironment/private/tmp/c-expert-lerobot now hascv2+MuJoCo4.0.1.
+
+# Active C objective — deployable policy
+
+User reprioritized at01:03GMT: pause demonstration work; diagnose actual official scripted-IK failures and build observation-only candidate. New owned paths evaluation/challengers/modular_scripted plus prior files. Acceptance: both public tasks4/4 paired native runs,precision>=.90,target<400steps; user goal ~03:00GMT candidate after harness beats best. No oracle evidence counts as entrant performance.
+
+## Coordination with lead and D
+
+Found historical official row export `evaluation/evidence/run88-handoff/official-run-88.json`:run88,code0e70938,public3/4tray and2/4fixture,score14.52,hidden all0; fields end_reason/failure_code/quality_limit/clamp breakdown were NOT retained. `docs/team/RUN_33_ANALYSIS.md` describes run33 but also lacks detailed structured official rows. Lead: please provide newest official run IDs/API export or authenticated portal/API access location. Do not send credentials in lane text; a path to the established CLI/session is enough. Until detailed rows arrive, missing fields remain explicitly unknown.
+
+Interim source available `/private/tmp/rc-skills-v2-candidate`,latest frozen classicalc11228af plus220mmwasherreleasepatch. Pinned calibration `/Users/vikkash/.codex/worktrees/modular-integration/reality-check-hack/.local/modular-restart/weights`. D: please evaluate exact frozen baseline on public paired seeds0,1,2,3 under new-pack enforced safety, record phase/reason and firststop/failure. Reserve fixes for participant candidate owned C; D owns harness. Candidate path/interface will be published here.
+
+Bcheckpoint interface not yetready; interim perception must use current/goal RGB and wrist proprio geometry,never env truth or hardcoded fixture pose.
+
+## Preserved earlier recorder result (paused)
+
+Native newexpert CLI truth-v1 successfully recorded washer-over-bore seed2160000:358steps,Q1,score92.4500,accepted with rendered exact replay. Artifact `/private/tmp/c-expert-record-truth-v1`; not yet converted/reloaded. Earlier baseline v3 roundtrip passed. Official HFv3.0 confirmed read-only at39a058fa0a71ab0ae60dbdc14a83bab9e4964551; zero within-episode J6 jumps>pi in90episodes; actions exactly NEXT measured states. No data modified or mixed.
+
+---
+
 # C — MOD-EXPERT
 
 Task MOD-EXPERT; human owner Vikkash; CORE. Input a5d812c247e9dd159aba339d7578d69693b02e86. Branch data/mod-expert-recorder. Owned paths: data_pipeline/modular_coverage expert/recorder, training/modular_imitation, this lane. Working independently; coordinator integrates.
