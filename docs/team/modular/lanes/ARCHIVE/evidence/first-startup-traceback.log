@@ -1,0 +1,58 @@
+2026-11-29 02:26:40+00:00   File "/pkg/modal/_runtime/task_lifecycle_manager.py", line 84, in handle_task_lifecycle_exception
+2026-11-29 02:26:40+00:00     yield
+2026-11-29 02:26:40+00:00   File "/pkg/modal/_container_entrypoint.py", line 362, in hydrate_function
+2026-11-29 02:26:40+00:00     service = get_function_service(function_def, _client)
+2026-11-29 02:26:40+00:00               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 02:26:40+00:00   File "/pkg/modal/_container_entrypoint.py", line 340, in get_function_service
+2026-11-29 02:26:40+00:00     service = import_single_function_service(
+2026-11-29 02:26:40+00:00               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 02:26:40+00:00   File "/pkg/modal/_runtime/user_code_imports.py", line 509, in import_single_function_service
+2026-11-29 02:26:40+00:00     module = importlib.import_module(function_def.module_name)
+2026-11-29 02:26:40+00:00              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 02:26:40+00:00   File "/usr/local/lib/python3.11/importlib/__init__.py", line 126, in import_module
+2026-11-29 02:26:40+00:00     return _bootstrap._gcd_import(name[level:], package, level)
+2026-11-29 02:26:40+00:00            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 02:26:40+00:00   File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+2026-11-29 02:26:40+00:00   File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+2026-11-29 02:26:40+00:00   File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+2026-11-29 02:26:40+00:00   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+2026-11-29 02:26:40+00:00   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+2026-11-29 02:26:40+00:00   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+2026-11-29 02:26:40+00:00   File "/root/input_archive.py", line 11, in <module>
+2026-11-29 02:26:40+00:00     ROOT = Path(__file__).resolve().parents[2]
+2026-11-29 02:26:40+00:00            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+2026-11-29 02:26:40+00:00   File "/usr/local/lib/python3.11/pathlib.py", line 445, in __getitem__
+2026-11-29 02:26:40+00:00     raise IndexError(idx)
+2026-11-29 02:26:40+00:00 IndexError: 2
+2026-11-29 02:26:42+00:00 Function fu-RaWqw7CGVDZlVag08xd7hu failed during startup.
+2026-11-29 02:26:42+00:00 Runner failed with exception: IndexError(2)
+2026-11-29 02:26:43+00:00 Volume mounted at /source is using 82.8% of available inodes (414181 out of 500000). If you reach the limit, creating new files will fail.
+2026-11-29 02:26:45+00:00 Traceback (most recent call last):
+2026-11-29 02:26:45+00:00   File "/pkg/modal/_runtime/task_lifecycle_manager.py", line 84, in handle_task_lifecycle_exception
+2026-11-29 02:26:45+00:00     yield
+2026-11-29 02:26:45+00:00   File "/pkg/modal/_container_entrypoint.py", line 362, in hydrate_function
+2026-11-29 02:26:45+00:00     service = get_function_service(function_def, _client)
+2026-11-29 02:26:45+00:00               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 02:26:45+00:00   File "/pkg/modal/_container_entrypoint.py", line 340, in get_function_service
+2026-11-29 02:26:45+00:00     service = import_single_function_service(
+2026-11-29 02:26:45+00:00               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 02:26:45+00:00   File "/pkg/modal/_runtime/user_code_imports.py", line 509, in import_single_function_service
+2026-11-29 02:26:45+00:00     module = importlib.import_module(function_def.module_name)
+2026-11-29 02:26:45+00:00              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 02:26:45+00:00   File "/usr/local/lib/python3.11/importlib/__init__.py", line 126, in import_module
+2026-11-29 02:26:45+00:00     return _bootstrap._gcd_import(name[level:], package, level)
+2026-11-29 02:26:45+00:00            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 02:26:45+00:00   File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+2026-11-29 02:26:45+00:00   File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+2026-11-29 02:26:45+00:00   File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+2026-11-29 02:26:45+00:00   File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+2026-11-29 02:26:45+00:00   File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+2026-11-29 02:26:45+00:00   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+2026-11-29 02:26:45+00:00   File "/root/input_archive.py", line 11, in <module>
+2026-11-29 02:26:45+00:00     ROOT = Path(__file__).resolve().parents[2]
+2026-11-29 02:26:45+00:00            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+2026-11-29 02:26:45+00:00   File "/usr/local/lib/python3.11/pathlib.py", line 445, in __getitem__
+2026-11-29 02:26:45+00:00     raise IndexError(idx)
+2026-11-29 02:26:45+00:00 IndexError: 2
+2026-11-29 02:26:47+00:00 Function fu-RaWqw7CGVDZlVag08xd7hu failed during startup.
+2026-11-29 02:26:47+00:00 Runner failed with exception: IndexError(2)

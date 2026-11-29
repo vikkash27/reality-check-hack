@@ -1,0 +1,18 @@
+# Archive successor execution
+
+Task MOD-INPUT-ARCHIVE; input `3fa5e0cac2a5a1f5c0ec232bee4d3996f2868db5`; branch `data/mod-input-archive`. Sole successor owns `data_pipeline/modular_perception/input_archive.py`, focused tests, `infra/modal/input_archive.py`, ARCHIVE evidence and A archive budget/evidence. Default checkout is untouched.
+
+Old owner explicitly ceased implementation/dispatch in `HANDOFF.md` at 02:22:27 UTC; no previous archive code/job existed. Live Modal inventory confirmed no competing builder. Existing B staging/GPU calls stay under B ownership.
+
+Baseline: seven label/eligibility tests PASS. Five focused archive tests PASS: payload corruption, TAR hash mutation, TAR link rejection, traversal rejection, native label topology and POSIX shared RGB inode. Full plan validates all 456 source manifest hashes, exact parent map and matching segment/pose source RGB. 51 split-specific shards contain 6,430 parents, 38,580 RGB identities, 77,160 head labels and 77,160 aliases. Full source inventory SHA matches independent coordinator value `762b3b39257cbf48a08cd1d948b570e88c9a194ba49aa7d7ad14040598d41d04`.
+
+Build launched once at 02:25:49 UTC with durable call `fc-01M8JHYYKFW1M0CYWNN5J7733F`, named app `rc-perception-input-archive-v1`. Dedicated v2 Volume `rc-perception-input-archives`, revision `legacy-b-certified456-map56242588-v1-20261129`. Builder CPU8/8GiB/3600s/retries2/max1; separate acceptance CPU16/16GiB/1800s/retries0/max1. Existing locked A booking remains $5, total A $87.1018/$100, pessimistic combined job/storage bound $4.22276. Exact call attached to existing ledger.
+
+Acceptance command is `accept_archive(manifest_sha256, workers=8, attempt=1)` from the deployed app, after build terminal PASS and immutable manifest readback. It times a fresh empty ephemeral destination before first archive storage read through full streamed TAR/member SHA validation, hardlinks, exact active parent map and full per-head counts; target under180s. Server storage cache state is unknown. No actual throughput claim until terminal receipt.
+
+## Startup recovery and source checks — 02:29 UTC
+The initial call hit `IndexError` during Modal relocation of the launcher to `/root/input_archive.py`. The launcher now guards local root resolution with `modal.is_local()` and uses a distinct core module name. Simulated relocated remote import passes. The first pending input briefly entered corrected source reads after redeployment, then was explicitly cancelled at 02:27:36 and confirmed TERMINATED with zero backlog/running before replacement. No completed shard or archive revision was published by it. Preserve its trace and original receipt under evidence.
+
+The sole corrected call is `fc-01M8JJ32PSJMMCNKSCYJFZJAC6`, spawned 02:28:05 UTC and mounted source at 02:28:08. No parallel replacement or GPU job was started. Existing booking now records $0.05 for failed startup/brief source reads plus the original $4.22276 full conservative bound, totalling $4.27276 within $5.
+
+`make check` passed 283 tests with 24 skips and the HOLD contract self-test ALL PASS using `/private/tmp/c-expert-lerobot/bin/python`. The pinned integration `.local` engine path was unavailable. The first environment vanished during subprocess tests; the second exposed an installed `tests` package collision. A temporary `/private/tmp/rc-archive-test-shim/sitecustomize.py` resolves this checkout's tests namespace for the successful rerun; no product or test source was changed for it. Archive-specific five tests also pass. These are source/contract checks; full real-data archive acceptance remains pending.
