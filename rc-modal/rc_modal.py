@@ -1,6 +1,7 @@
 """Parallel Reality Check generation and training with immutable Volume outputs."""
 from pathlib import Path
 import json
+import asyncio
 import os
 import time
 import uuid
@@ -13,7 +14,7 @@ PACK = Path(os.environ.get('RC_PARTICIPANT_PACK', ROOT / '.local/contestant-pack
 if modal.is_local() and not (PACK / 'PUBLISHED_FROM').is_file():
     raise RuntimeError('Set RC_PARTICIPANT_PACK to the original pinned organiser pack')
 VOLUME = 'rc-data'
-app = modal.App('rc-modular-v2')
+app = modal.App('rc-modular-label-recovery')
 vol = modal.Volume.from_name(VOLUME, create_if_missing=True)
 sim_image = (
     modal.Image.debian_slim(python_version='3.11')
@@ -86,39 +87,110 @@ def render_shard(task_id: str, seed0: int, n: int, profile: str, run_id: str,
                 participant_revision=result['participant_revision'])
 
 
-@app.function(image=sim_image, cpu=1, memory=2048, volumes={'/data': vol},
-              timeout=2400, retries=0, scaledown_window=2)
-def render_wave(jobs, run_id):
+async def publish_progress(results, run_id, failures, *, phase):
     from data_pipeline.modular_perception.eligibility import make_allowlist
     output = Path('/data/frames') / run_id
-    output.mkdir(parents=True, exist_ok=True)
-    results, failures = [], []
-    for result in render_shard.starmap(jobs, return_exceptions=True, order_outputs=False):
-        if isinstance(result, Exception):
-            failures.append(repr(result))
-        else:
-            results.append(result)
-        report = make_allowlist(results, run_id)
-        report['failures'] = failures
-        report['completed_shards'] = len(results)
-        save_json(output / 'progress.json', report)
-        if report['eligible'] and not (output / 'eligible-10k.json').exists():
-            save_json(output / 'eligible-10k.json', report)
-            writers = {r['label_writer_sha256'] for r in results}
-            revisions = {r['participant_revision'] for r in results}
-            if len(writers) != 1 or revisions != {'60b22acaa2deda6b93b18d8af04e178f62a7c561'}:
-                raise ValueError('Mixed label writer or participant revisions')
-            save_json(output / 'production_approval.json', dict(report,
-                schema='modular-production-approval-v1', status='APPROVED',
-                production_run_id=run_id, run_root=str(output),
-                label_writer_sha256=next(iter(writers)), participant_revision=next(iter(revisions))))
-        vol.commit()
-        print(json.dumps({k: report[k] for k in ('completed_shards', 'images', 'counts', 'eligible', 'failures')}), flush=True)
-    save_json(output / 'final.json', report)
-    vol.commit()
-    if failures:
-        raise RuntimeError(f'{len(failures)} shards failed: {failures[:3]}')
+    report = make_allowlist(results, run_id)
+    report.update(failures=failures, completed_shards=len(results), phase=phase,
+                  updated_at=time.time())
+    save_json(output / 'progress.json', report)
+    if report['eligible'] and not (output / 'production_approval.json').exists():
+        writers = {r['label_writer_sha256'] for r in results}
+        revisions = {r['participant_revision'] for r in results}
+        if writers != {'88bca495bb5c63815d0932ea5275ac85b7bea18cefd7f6395cc52392c2f19b6a'} or revisions != {'60b22acaa2deda6b93b18d8af04e178f62a7c561'}:
+            raise ValueError('Label writer or participant differs from certified pilot')
+        save_json(output / 'eligible-10k.json', report)
+        save_json(output / 'production_approval.json', dict(report,
+            schema='modular-production-approval-v1', status='APPROVED',
+            production_run_id=run_id, run_root=str(output),
+            label_writer_sha256=next(iter(writers)), participant_revision=next(iter(revisions))))
+    await vol.commit.aio()
+    print(json.dumps({k: report[k] for k in ('completed_shards', 'images', 'counts', 'eligible', 'phase', 'failures')}), flush=True)
     return report
+
+
+@app.function(image=sim_image, cpu=2, memory=4096, volumes={'/data': vol},
+              timeout=900, max_containers=50, retries=0, scaledown_window=2)
+def audit_existing(job):
+    from data_pipeline.modular_perception.eligibility import audit_shard
+    task, seed0, n, profile, run_id, packdir = job
+    directory = Path(f'/data/frames/{run_id}/{profile}/{task}/{seed0:07d}')
+    manifest = json.loads((directory / 'manifest.json').read_text())
+    if manifest['seeds'] != list(range(seed0, seed0 + n)) or manifest['profile'] != profile:
+        raise ValueError('Committed shard does not match original job')
+    audit = audit_shard(directory)
+    return dict(audit, task=task, seed0=seed0, output=str(directory),
+                elapsed_s=manifest['elapsed_s'], label_writer_sha256=manifest['label_writer_sha256'],
+                participant_revision=manifest['participant_revision'])
+
+
+@app.function(image=sim_image, cpu=1, memory=2048, volumes={'/data': vol},
+              timeout=3600, max_containers=1, retries=0, scaledown_window=2)
+async def recover_wave(jobs, run_id, recovery_id):
+    """Deploy first, then spawn this call. Completed immutable shards are never rendered."""
+    from data_pipeline.modular_perception.eligibility import validate_run_id
+    validate_run_id(run_id)
+    await vol.reload.aio()
+    output = Path('/data/frames') / run_id
+    output.mkdir(parents=True, exist_ok=True)
+    lock = output / 'recovery-active.lock'
+    lock.mkdir()  # independent of client lifetime; concurrent recoveries fail closed
+    recovery = output / 'recoveries' / recovery_id
+    recovery.mkdir(parents=True, exist_ok=False)
+    results, failures, existing, missing = [], [], [], []
+    try:
+        for job in jobs:
+            task, seed0, n, profile, job_run, _ = job
+            if job_run != run_id:
+                raise ValueError('Cross-run recovery rejected')
+            directory = output / profile / task / f'{seed0:07d}'
+            if (directory / 'manifest.json').is_file():
+                existing.append(job)
+            else:
+                missing.append(job)
+                # Original app is confirmed stopped. Preserve partial bytes for audit;
+                # move stale locks/partials aside before resubmitting only missing seeds.
+                candidates = [directory, Path(str(directory) + '.lock')]
+                candidates += list(directory.parent.glob(f'.{seed0:07d}.partial-*')) if directory.parent.exists() else []
+                for candidate in candidates:
+                    if candidate.exists():
+                        quarantine = output / '_quarantine' / recovery_id / task / candidate.name
+                        quarantine.parent.mkdir(parents=True, exist_ok=True)
+                        candidate.rename(quarantine)
+        save_json(recovery / 'inventory.json', dict(existing_jobs=existing, missing_jobs=missing,
+            committed_shards=len(existing), missing_shards=len(missing), total_shards=len(jobs),
+            recovery_id=recovery_id, original_run_id=run_id, initial_at=time.time()))
+        await vol.commit.aio()
+        print(json.dumps(dict(inventory_existing=len(existing), inventory_missing=len(missing))), flush=True)
+        async def invoke(function, args):
+            call = await function.spawn.aio(*args)
+            return await call.get.aio()
+        pending = [asyncio.create_task(invoke(audit_existing, (job,))) for job in existing]
+        for future in asyncio.as_completed(pending):
+            try:
+                results.append(await future)
+            except Exception as exc:
+                failures.append(repr(exc))
+            await publish_progress(results, run_id, failures, phase='auditing-committed')
+        if failures:
+            raise RuntimeError('Committed shard audit failed; missing renders not launched')
+        save_json(recovery / 'audited-inventory.json', dict(results=results, missing_jobs=missing))
+        await vol.commit.aio()
+        pending = [asyncio.create_task(invoke(render_shard, tuple(job))) for job in missing]
+        for future in asyncio.as_completed(pending):
+            try:
+                results.append(await future)
+            except Exception as exc:
+                failures.append(repr(exc))
+            await publish_progress(results, run_id, failures, phase='recovering-missing')
+        report = await publish_progress(results, run_id, failures, phase='complete')
+        save_json(output / 'final.json', report)
+        if failures:
+            raise RuntimeError(f'{len(failures)} missing shards failed')
+        return dict(images=report['images'], counts=report['counts'], completed_shards=len(results))
+    finally:
+        lock.rmdir()
+        await vol.commit.aio()
 
 
 @app.local_entrypoint()
@@ -147,18 +219,19 @@ def render(tasks_file: str = 'tasks.txt', variation: str = 'eval', seeds_per_sha
     # Pilot + render + one audit coordinator; reserve $15 for 24h Volume storage,
     # and $10 for startup/validation. Zero automatic retries; no GPU allocation.
     reservation = forecast + 2400 / 3600 * (.04730 + 2 * .008) + 25
-    if reservation > 90:
-        raise ValueError(f'Render reservation ${reservation:.2f} exceeds lane ceiling $90')
+    if reservation > 100:
+        raise ValueError(f'Render reservation ${reservation:.2f} exceeds lane ceiling $100')
     output = ROOT / '.local/modular-v2' / run_id
     output.mkdir(parents=True, exist_ok=False)
     launch = {'run_id': run_id, 'jobs': len(jobs), 'task_count': len(tasks),
         'parents': len(jobs) * seeds_per_shard, 'expected_images': len(jobs) * seeds_per_shard * 6,
         'max_containers': 500, 'cpu_per_worker': 2, 'render_timeout_s': 900,
         'compute_reservation_usd': forecast, 'reservation_usd': reservation,
-        'additional_ceiling_usd': 90, 'automatic_retries': 0,
+        'additional_ceiling_usd': 100, 'automatic_retries': 0,
         'volume': VOLUME, 'packdir': packdir, 'profile': variation,
         'shard_jobs': jobs, 'code_revision': os.environ.get('RC_CODE_REVISION', 'uncommitted')}
     save_json(output / 'launch.json', launch)
-    result = render_wave.remote(jobs, run_id)
-    save_json(output / 'metrics.json', result)
-    print(json.dumps({k: result[k] for k in ('images', 'counts', 'completed_shards', 'eligible')}))
+    function = modal.Function.from_name('rc-modular-label-recovery', 'recover_wave')
+    call = function.spawn(jobs, run_id, time.strftime('recovery-%Y%m%dT%H%M%S'))
+    save_json(output / 'durable-call.json', {'function_call_id': call.object_id})
+    print(call.object_id, flush=True)
