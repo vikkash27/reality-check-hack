@@ -312,3 +312,75 @@ class ObservableGuardTests(unittest.TestCase):
         np.testing.assert_allclose(
             policy.command, HOME + np.array(response["actions"][0]["values"])
         )
+
+
+class LivePickupGuardTests(unittest.TestCase):
+    def policy(self, locked):
+        policy = policy_module.TrainedGenericPolicy()
+        policy._reset("guard-unit")
+        policy.grip = 0.28
+        policy.active = assignment()
+        policy.plan = (policy.active,)
+        policy.transform = (np.eye(3), np.array([0.5, 0.0, TABLE_Z]))
+        policy.skill = SimpleNamespace(
+            locked_motion=locked,
+            assignment=policy.active,
+            reason="approach",
+            stage="approach",
+            done=False,
+            failed=False,
+            sync_command=lambda target: None,
+            act=lambda *args, **kwargs: proposal(),
+        )
+        return policy
+
+    def apply(self, policy, step, xyz):
+        def observe(_obs, *, all_views):
+            self.assertTrue(all_views)
+            policy.current = merge(scene("nut_m30", xyz))
+
+        policy._observe = observe
+        with redirect_stdout(io.StringIO()):
+            response = policy.act(packet(policy.command, step=step))
+        return response["actions"][0]
+
+    def test_live_pickup_49_51mm_with_stationary_seat_and_both_executors(self):
+        for locked in (False, True):
+            with self.subTest(locked=locked):
+                policy = self.policy(locked)
+                seat = policy.active.target_xyz
+                self.assertTrue(
+                    any(self.apply(policy, 0, (0.20, -0.12, 0.02))["values"])
+                )
+                accepted = policy.last_pickup[1].copy()
+                # Pixel quantization yields 50.95 and 48.92 mm triangulated jumps.
+                rejected = self.apply(policy, 1, (0.2512, -0.12, 0.02))
+                self.assertEqual(policy.motion_guard_reason, "pickup_jump_reobserve")
+                self.assertFalse(any(rejected["values"]))
+                np.testing.assert_array_equal(policy.last_pickup[1], accepted)
+                allowed = self.apply(policy, 2, (0.2488, -0.12, 0.02))
+                self.assertIsNone(policy.motion_guard_reason)
+                self.assertTrue(any(allowed["values"]))
+                self.assertGreater(
+                    np.linalg.norm(policy.last_pickup[1] - accepted), 0.045
+                )
+                self.assertEqual(policy.active.target_xyz, seat)
+
+    def test_carry_does_not_compare_the_moving_part_to_its_pickup_location(self):
+        policy = self.policy(True)
+        self.apply(policy, 0, (0.20, -0.12, 0.02))
+        self.assertIsNotNone(policy.last_pickup)
+        policy.skill.stage = "carry"
+        row = self.apply(policy, 1, (0.28, -0.12, 0.02))
+        self.assertIsNone(policy.motion_guard_reason)
+        self.assertTrue(any(row["values"]))
+        self.assertIsNone(policy.last_pickup)
+
+    def test_below_table_pickup_keeps_previous_accepted_observation(self):
+        policy = self.policy(False)
+        self.apply(policy, 0, (0.20, -0.12, 0.02))
+        accepted = policy.last_pickup[1].copy()
+        row = self.apply(policy, 1, (0.20, -0.12, -0.01))
+        self.assertEqual(policy.motion_guard_reason, "pickup_workspace_reobserve")
+        self.assertFalse(any(row["values"]))
+        np.testing.assert_array_equal(policy.last_pickup[1], accepted)

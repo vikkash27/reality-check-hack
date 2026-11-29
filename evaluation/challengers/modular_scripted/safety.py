@@ -132,6 +132,21 @@ def _forearm_margin(start, target, count):
     return float(gap.min() - FOREARM_SWEEP_MIN)
 
 
+def target_in_workspace(point):
+    """Test a metric target in the robot base frame against the public cell."""
+    from kinematics import TABLE_Z
+
+    point = np.asarray(point, dtype=float)
+    return (
+        point.shape == (3,)
+        and np.isfinite(point).all()
+        and -0.49 <= point[0] <= 0.94
+        and -0.59 <= point[1] <= 0.44
+        and TABLE_Z - 0.001 <= point[2] <= 1.20
+        and np.linalg.norm(point - [0.0, 0.0, 0.1807]) <= 1.35
+    )
+
+
 class ObservableMotionGuard:
     """Stock-sensor guards. Tracking error is a proxy, never force/contact."""
 
@@ -308,7 +323,7 @@ class ObservableMotionGuard:
         evidence=None,
         approach_point=None,
     ):
-        from kinematics import TABLE_Z, arm
+        from kinematics import arm
 
         self.reason, self.braking = None, False
         initial = np.asarray(initial, dtype=float)
@@ -451,12 +466,7 @@ class ObservableMotionGuard:
                     initial, measured, grip, "invalid_transform_reobserve", False, None
                 )
             world = r @ local + t
-            if not (
-                -0.49 <= world[0] <= 0.94
-                and -0.59 <= world[1] <= 0.44
-                and TABLE_Z - 0.001 <= world[2] <= 1.20
-                and np.linalg.norm(world - np.array([0.0, 0.0, 0.1807])) <= 1.35
-            ):
+            if not target_in_workspace(world):
                 return self._brake(
                     initial,
                     measured,

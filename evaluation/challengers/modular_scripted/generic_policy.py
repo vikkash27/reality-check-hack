@@ -25,10 +25,30 @@ from .goal_assignment import (
     infer_assignments,
 )
 from .perception import KEYPOINT_NAMES, Perception
-from .safety import ObservableMotionGuard
+from .safety import ObservableMotionGuard, target_in_workspace
 from .servo import RetryBudget, fixture_to_base
 
 ROLES = ("wrist", "left", "right")
+PICKUP_STAGES = frozenset(
+    {
+        "detect",
+        "localize",
+        "observe",
+        "reobserve",
+        "retry",
+        "orient",
+        "approach",
+        "descend",
+        "close",
+        "grasp",
+        "head_approach",
+        "head_descend",
+        "head_close",
+        "push_approach",
+        "push_down",
+    }
+)
+
 STEP_LIMIT = 1050
 ACT_LIMIT_S = 55.0
 MAX_SCAN_POSES = 4
@@ -222,6 +242,8 @@ class TrainedGenericPolicy(Policy):
         self.using_fixture_supplement = False
         self.fixture_sequence_considered = False
         self.motion_guard = ObservableMotionGuard()
+        self.last_pickup = None
+        self.pending_pickup = None
         self.motion_guard_reason = None
         self.proposal_assignment = None
         self.proposal_snapshot = None
@@ -632,6 +654,28 @@ class TrainedGenericPolicy(Policy):
                 not in self.motion_guard.last_targets
             ):
                 return "insufficient_multiview_reobserve"
+        if self.proposal_stage in PICKUP_STAGES:
+            source = parts.get(assignment.source_class)
+            if source is None or counts[assignment.source_class] < 2:
+                return "insufficient_multiview_reobserve"
+            rotation, translation = self.transform
+            observed = rotation @ np.asarray(source.xyz) + translation
+            planned = rotation @ np.asarray(assignment.source_xyz) + translation
+            if (
+                not target_in_workspace(observed)
+                or not target_in_workspace(planned)
+                or min(observed[2], planned[2]) < TABLE_Z
+            ):
+                return "pickup_workspace_reobserve"
+            key = (assignment.source_class, assignment.seat_name)
+            reference = planned
+            if self.last_pickup is not None and self.last_pickup[0] == key:
+                reference = self.last_pickup[1]
+            if np.linalg.norm(observed - reference) > self.motion_guard.jump_m:
+                return "pickup_jump_reobserve"
+            if np.linalg.norm(planned - observed) > self.motion_guard.jump_m:
+                return "pickup_identity_disagrees_reobserve"
+            self.pending_pickup = (key, observed.copy())
         return None
 
     def act(self, obs):
@@ -644,6 +688,7 @@ class TrainedGenericPolicy(Policy):
         self.last_locked = False
         self.proposal_assignment = None
         self.proposal_snapshot = None
+        self.pending_pickup = None
         try:
             if self.stopped:
                 proposal = hold(self.grip)
@@ -657,10 +702,7 @@ class TrainedGenericPolicy(Policy):
             approach_point = None
             if producing is not None and self.transform is not None:
                 stage = self.proposal_stage
-                source_stage = any(
-                    word in stage
-                    for word in ("approach", "descend", "close", "grasp", "localize")
-                )
+                source_stage = stage in PICKUP_STAGES
                 point = producing.source_xyz if source_stage else producing.target_xyz
                 r, t = map(np.asarray, self.transform)
                 if (
@@ -681,6 +723,11 @@ class TrainedGenericPolicy(Policy):
                 approach_point=approach_point,
             )
             self.motion_guard_reason = guard_reason
+            if guard_reason is None:
+                if self.pending_pickup is not None:
+                    self.last_pickup = self.pending_pickup
+                elif producing is not None and self.proposal_stage not in PICKUP_STAGES:
+                    self.last_pickup = None
             if guard_reason and self.proposal_snapshot is not None:
                 (
                     skill,
