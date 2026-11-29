@@ -66,3 +66,6 @@ A owns MOD-INPUT-ARCHIVE in the isolated `data/mod-input-archive` tree. The trai
 
 ## Early candidate publication
 The first actualbest.pt will be exported immediately onCPU inside its existing SSD container, using immutableepochN.pt and matchingepochmetrics, withoutwaiting8/16epochs or anotherGPU. Helper `publish_candidate.py` can be executed via containerexec with CUDA_VISIBLE_DEVICES empty; it emits rc-perception-models:/candidates/JOB/epochNNNN-SHA/{model.pt,model.onnx,export.json,candidate.json}, actualcheckpoint/ONNXhashes and explicit measuredvalidationepoch. Defaultsconf.25,NMSIoU.7,keypointconf.5 remainuncalibrated andreported. LowAP is a sensor-only integrationcandidate behindfallback, never automaticpromotion; rootretains6/8zero-stops+4/20actual gate. Exactinput-index metadata is persisted for optimizer-bearing resume. ThisCPUhelper doesnotrestartorchange currenttraining/stagingcalls.
+
+## Ownership relinquished 2026-11-29T02:22:58.816831+00:00
+Control transferred to coordinator chat01a2251b-7ca9-73c3-ad5d-f86c77297864 and freshB. See HANDOFF.md for exact live handles, paths, code commits and first-best export contract. Parent reports actual first fast epochloss; successor has exact telemetry. This operator has not run the candidate publisher. All live jobs remain untouched; no further monitoring, mutation or launch by this operator.
