@@ -5,9 +5,11 @@ The model manifest explicitly identifies every artifact and confidence threshold
 """
 
 from __future__ import annotations
+
 import hashlib
 import json
 from pathlib import Path
+
 import cv2
 import numpy as np
 
@@ -119,13 +121,13 @@ def decode_segment(outputs, confidence=0.35, iou=0.5):
         x, y, w, h = map(float, row[:4])
         box = np.array([x - w / 2, y - h / 2, x + w / 2, y + h / 2])
         candidates.append(
-            dict(
-                index=index,
-                class_id=class_id,
-                confidence=score,
-                box=box,
-                coefficients=row[-channels:],
-            )
+            {
+                "index": index,
+                "class_id": class_id,
+                "confidence": score,
+                "box": box,
+                "coefficients": row[-channels:],
+            }
         )
     result = []
     for candidate in nms(candidates, confidence, iou):
@@ -143,13 +145,13 @@ def decode_segment(outputs, confidence=0.35, iou=0.5):
         box[[0, 2]] = np.clip(box[[0, 2]], 0, 640)
         box[[1, 3]] = np.clip(box[[1, 3]], 0, 360)
         result.append(
-            dict(
-                class_name=CLASSES[candidate["class_id"]],
-                class_id=candidate["class_id"],
-                confidence=candidate["confidence"],
-                box_xyxy=box,
-                mask=cropped[140:500],
-            )
+            {
+                "class_name": CLASSES[candidate["class_id"]],
+                "class_id": candidate["class_id"],
+                "confidence": candidate["confidence"],
+                "box_xyxy": box,
+                "mask": cropped[140:500],
+            }
         )
     return result
 
@@ -164,12 +166,12 @@ def decode_pose(outputs, confidence=0.35, iou=0.5):
             continue
         x, y, w, h = map(float, row[:4])
         candidates.append(
-            dict(
-                class_id=0,
-                confidence=float(row[4]),
-                box=np.array([x - w / 2, y - h / 2, x + w / 2, y + h / 2]),
-                keypoints=row[5:].reshape(14, 3).copy(),
-            )
+            {
+                "class_id": 0,
+                "confidence": float(row[4]),
+                "box": np.array([x - w / 2, y - h / 2, x + w / 2, y + h / 2]),
+                "keypoints": row[5:].reshape(14, 3).copy(),
+            }
         )
     kept = nms(candidates, confidence, iou)
     if not kept:
@@ -238,13 +240,13 @@ def register_fixture(keypoints, anchors, focal, minimum_confidence=0.35):
         or np.any((anchors @ rotation.T + translation)[:, 2] <= 0)
     ):
         return None
-    return dict(
-        rotation=rotation,
-        translation=translation,
-        reprojection_rmse_px=error,
-        inliers=len(chosen),
-        focal=float(focal),
-    )
+    return {
+        "rotation": rotation,
+        "translation": translation,
+        "reprojection_rmse_px": error,
+        "inliers": len(chosen),
+        "focal": float(focal),
+    }
 
 
 def pixel_to_fixture(uv, camera, height):
@@ -324,8 +326,8 @@ class Perception:
             )
             focal = 180 / np.tan(np.deg2rad((61.1 if role == "wrist" else 54.9) / 2))
             camera = register_fixture(keypoints, self.anchors, focal, self.confidence)
-        return dict(
-            detections=detections,
-            fixture_keypoints=keypoints,
-            camera_from_fixture=camera,
-        )
+        return {
+            "detections": detections,
+            "fixture_keypoints": keypoints,
+            "camera_from_fixture": camera,
+        }

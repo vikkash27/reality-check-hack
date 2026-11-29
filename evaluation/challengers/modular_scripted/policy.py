@@ -1,14 +1,17 @@
 """Deployable entrant using only instruction, three current/goal RGBs and proprio."""
 
 from __future__ import annotations
+
 import json
+
 import numpy as np
-from transfer_dispatch.policy import TransferDispatchPolicy
 from combined.policy import CombinedPolicy
 from fixture.bolt_identity import IdentityBoltSkill
 from fixture.clearance import ClearanceBoltSkill
 from hybrid.policy import hold
 from kinematics import HOME
+from transfer_dispatch.policy import TransferDispatchPolicy
+
 from .safety import guard
 
 
@@ -92,7 +95,7 @@ class ModularScriptedPolicy(TransferDispatchPolicy):
         signature = json.dumps(diagnostic, sort_keys=True, default=str)
         if signature != self.last_log:
             print(
-                json.dumps(dict(step=step, diagnostics=diagnostic), default=str),
+                json.dumps({"step": step, "diagnostics": diagnostic}, default=str),
                 flush=True,
             )
             self.last_log = signature

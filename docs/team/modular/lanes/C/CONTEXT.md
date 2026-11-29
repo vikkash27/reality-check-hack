@@ -1,3 +1,11 @@
+## New official release verification — run205
+
+Authenticated portal confirms a NEW run205 is SCORED, submitted29Nov01:12 andfinished01:17. Exactcode753637115dd28c9a50d810723d1a7d83cf37e991;modelvikkash27/reality-check-adaptive-policy@3aa6a607cc642162ffb4c6c0946070bb4abf1fed;runtimev13. Total16.85 versusrun16617.03. Tray74.71 versus76.19;fixture60.08unchanged;hiddenallzeroandallrepetitionsreportedlyendednormally. Sourcepinchangedcorrectly,modelpinunchanged.
+
+All8success/failureflagsmatch166. Sevenpublicrowsmatch exactly. Trayrepetition3changed205->309steps (+104),Qremains100%,points100.49->94.57. Tray1/2remain183steps,Q1,102.13;tray4miss1200,0. Fixture rows remain666/Q.958/82.92;808/Q.656/77.03;miss1200/3.05;790/Q.664/77.33. OneaggregateTCPforce>150Nnotice(1/8),noattribution. Exactclamps/end_reason/failure_codearenotdisclosedbyUI. Evidence:`evaluation/challengers/modular_scripted/evidence/official-run-205-portal.json`.
+
+The releaseactuallyran;thisisnotunchangedsource. Gitdiffconfirmsonlywasher.pyHEIGHTS release/open .181->.220m. Affectedpath: canonicalwashertrayrequest -> WasherTray.washer_step;lines110–116targettrayXYwithTABLE_Z+height. `release`keepsgripperclosed;near transitionsinto`open`,whichcommandsgripper1andholds24steps(lines138–141). BoltTransportandfixtureinsertionroutesareunchanged,sofixtureandmostrowsstayingidenticalisexpected. Officialrowsdonotidentifythepartintrayrep3,sothatidentityisnotclaimedasobserved. Noadditionaldashboardactionperformed.
+
 # C — primary scripted policy interim handoff
 
 Task: MOD-EXPERT / PRIMARY-SCRIPTED. Human owner: Vikkash. Lane: CORE. Status: VERIFY.
