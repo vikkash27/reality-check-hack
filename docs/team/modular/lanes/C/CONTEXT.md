@@ -25,3 +25,7 @@ Fixed duplicate mkdir and explicit unsupported accounting. Failed early/short tr
 Native new-pack baseline: 12 planned public-profile attempts across six tasks; 3 succeeded (M16 tray seed2000000:256steps,Q1; M24 tray2010002:275steps,Q1; M30 pocket2140000:521steps,Q0.4371). Six unsupported starts; M16 hole J3 protective stop; both M36 pocket runs TCP force stops. Full per-case evidence /private/tmp/c-expert-baseline.json.
 
 Actual safety-enforced M16 tray recorder:256steps,score97.2882,Q1,accepted,exact state-hash replay,all six current/goal views rendered. Artifact /private/tmp/c-expert-record-native-v1. LeRobot0.7 conversion succeeded to /private/tmp/c-expert-lerobot-native-v1/train (v3.0,20Hz,256frames). Reload comparison underway. Installed training API probe passes on CPU (CUDA0; no GPU certification). Isolated environment /private/tmp/c-expert-lerobot. No training launched.
+
+## Expert extension interface for D
+
+New opt-in `from data_pipeline.modular_coverage.expert import SimulatorTruthExpert`; same `(env,mujoco)` constructor and `.act(step)->(finite7,phase)` interface as ExistingTeachers. Adds dimension-aware lying M24/M30 bore plans and flat nut/washer tray or washer bore plans. Baseline remains `ExistingTeachers`. Extensions are experimental pending paired physical measurements. Upright/leaning starts, edge nuts, standing-tray and washer stacking remain explicit unsupported.
