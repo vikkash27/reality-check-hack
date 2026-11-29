@@ -10,13 +10,23 @@ No paid jobs were launched. Gross H reservation for this check was $0. The H cei
 
 ## H-0223 handoff
 
-Human owner Vikkash. Input `e58fd9e3413802536926e0d8501835111e6de7d7`. Owned the local verifier, its focused tests and this handoff. The lease returns to the integration owner at handoff. The earlier pilot above remains a runtime-only result.
+Human owner Vikkash. Input `e58fd9e3413802536926e0d8501835111e6de7d7`. Owned the local verifier, its focused tests and this handoff. The lease returns to the integration owner at handoff. The score-gate follow-up starts from `9e1b5e7`. The earlier pilot above remains a runtime-only result.
 
 The verifier accepts C's `modular-optical-candidate-v1` or `modular-trained-candidate-v1` receipt. Both bind every staged source and weight file. For an optical capsule the runtime probe verifies the registered provider and records actual RGB predictions during the entrant's action. Trained capsules retain both B export checks and the two traced ONNX forwards. The builder revision recorded by C/E and the separate source-only Git commit are bound through the exact file hashes.
 
 With a completed E run, pass the preregistered bank and harness from the independent E checkout. Include E's separate candidate pin if its runner recorded one. The verifier checks the E source revision, the actual entrant and weight bytes, the sensor mode, the runner hashes, the enforced safety setting and the frozen case membership. It counts eight E public episodes on seeds 900000–900003 and 20 held-out episodes, checks the original physics and six RGB reset hashes are present, and requires at least six and four successes respectively with zero protective stops. The bank must exclude prior confirmation seeds. E and the release owner must independently retain the training/DAgger exclusion history. The runner's JSON cannot establish the human tuning history.
 
 H's synthetic acceptance check is `python3 -m unittest tools.modular_release.test_gate`. Run from the integration checkout after merging. Use `ruff check tools/modular_release` for lint.
+
+### Current score gate
+
+An exact source and full weight snapshot must meet **all four** conditions before release. These are at least 6/8 on the E public panel, zero protective stops in all 28 episodes, at least 4/20 on the frozen authored panel, and a harness estimate strictly above 17.03 points at the leaderboard's published precision. The smallest passing displayed estimate is 17.04. Exact organiser self-test and public practice still follow qualification. The report records the calculation under `sensor_gate.score_estimate`.
+
+The published contest averages four repetitions for each of two public and four hidden tasks. It weights each public task by 1 and each hidden task by 1.5, for a denominator of 8. The authored panel has one scored repetition for each of 20 distinct held-out tasks. Use the arithmetic mean of those 20 task scores, H, to estimate the mean over the four unknown official hidden tasks. The estimate is **(public task 1 mean + public task 2 mean + 6 × H) / 8**. The public means use all four E repetitions per task. This assigns 25% to public and 75% to the authored proxy. It assumes the authored distribution approximates the contest's hidden distribution. No correspondence between individual authored and hidden tasks is known. The resulting number is a harness estimate. [Participant rules, Scoring](../../../../competition/contestants/RULES.md#scoring)
+
+Use each repetition's engine-v2 points. A completion earns 70 + Q × (5 + 10 × log₂(1200 / steps)), with precision Q on the 0–1 scale and no upper points cap. A normal incomplete rollout keeps its engine partial score, between zero inclusive and 15 exclusive. Official aggregation retains a policy failure's engine score when present, and scores a team failure without an engine score as zero. An infrastructure failure needs a replacement for the same seed. An ordinary finished rollout missing its score is unscored. H requires a full, safety-clean, numerically scored panel and rejects runtime or infrastructure failures, so it never imputes missing E evidence. Task means and the estimate use the runner's six-decimal precision before two-decimal half-up rounding for the threshold. Sources are the published pack's `engine/rc_engine/score.py` and `runner/rc_runner/scoring.py` at revision `60b22acaa2deda6b93b18d8af04e178f62a7c561`.
+
+The 16 focused tests cover the denominator, threshold rounding, missing points, normal partial credit and completions above 100 points. A separate parity check used eight already public rows and synthetic proxy scores. The pinned organiser scorer and this estimator agreed at both six-decimal and leaderboard precision.
 
 ### Runtime and practice commands
 
@@ -43,3 +53,5 @@ The archived `dabd28400af0691f546f75b0effe2cf1cd3d5bd3` builder was staged priva
 The pinned organiser ARM64 image returned a valid action chunk after six optical predictions, load 0.262 s and act 0.363 s, and its loader selfcheck passed. Evidence is in `/private/tmp/rc-h-dabd284-0226/probe`. The integration lead's stock self-test ended 10 passed, ALL PASS in `/private/tmp/rc-lead-dabd284-arm64-selftest.log`. No paid H job ran. The lead reported 7/8 public and 0/20 held-out. The candidate was rejected. H did not open its sealed episodes or run an official practice.
 
 The public model `vikkash27/reality-check-adaptive-policy@3aa6a607cc642162ffb4c6c0946070bb4abf1fed` contains five files. The evaluated capsule contained calibration.npz and config.json only. .gitattributes, ATTRIBUTION.md and README.md also exist in the HF snapshot. Subsequent entrants using that snapshot must stage, evaluate and verify all five files to establish complete-tree identity.
+
+New user direction, 02:32 GMT. See /Users/vikkash/Documents/ChatGPT/reality-check-hack/.local/handoffs/models-first-benchmark-0232.md for models-first ordering, immediate ungated 8/20 diagnostic panels, fixed 3-seed paired benchmark vs 7536371 and mandatory human go before any submission.

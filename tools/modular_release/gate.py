@@ -566,9 +566,11 @@ def main():
                 )
             if args.mode == "practice":
                 report["public"] = check_practice(args, release, expected, weight_hashes)
-        report["release_checks_complete"] = bool(
+        report["runtime_and_sensor_checks_complete"] = bool(
             args.mode == "practice" and args.held_out and args.model and args.platform == "linux/amd64"
         )
+        report["release_checks_complete"] = False
+        report["submission_authority"] = "Vikkash explicit go after fixed paired benchmark review"
         (args.out / "verification.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
     except (
         ImportError,
@@ -579,7 +581,9 @@ def main():
         subprocess.SubprocessError,
     ) as exc:
         parser.exit(1, f"FAILED: {exc}\n")
-    status = "RELEASE CHECKS COMPLETE" if report["release_checks_complete"] else "PARTIAL VERIFICATION"
+    status = (
+        "RUNTIME AND SENSOR CHECKS COMPLETE" if report["runtime_and_sensor_checks_complete"] else "PARTIAL VERIFICATION"
+    )
     print(f"{status}: {args.out / 'verification.json'}")
 
 

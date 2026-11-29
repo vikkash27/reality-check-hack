@@ -109,6 +109,8 @@ class SensorGateTest(unittest.TestCase):
                         "profile": profile,
                         "steps": 12 if success else 1200,
                         "success": success,
+                        "score": 70.0 if success else 7.5,
+                        "precision": 0.0 if success else None,
                         "status": "success" if success else "failed",
                         "end_reason": "done" if success else "step_limit",
                         "failure_code": None,
@@ -166,6 +168,36 @@ class SensorGateTest(unittest.TestCase):
         )
         self.assertEqual(self.check()["successes"], {"held_out": 4, "public": 6})
 
+    def test_estimator_keeps_partial_scores_and_group_weights(self):
+        result = self.check()["score_estimate"]
+        self.assertEqual(result["held_out_proxy_mean"], (4 * 70 + 16 * 7.5) / 20)
+        self.assertEqual(sorted(result["public_task_means"].values()), [38.75, 70.0])
+        self.assertEqual(result["estimated_points"], 28.59375)
+        self.assertEqual(result["leaderboard_precision_points"], 28.59)
+        self.assertTrue(result["beats_best"])
+
+    def test_estimate_must_beat_published_precision(self):
+        public = {task: [80.0, 80.0, 80.0, 0.0] for task, _ in evidence.PUBLIC}
+        # Public group contributes 15 points. Choose proxy means around the displayed tie.
+        for points, passed in ((17.03, False), (17.034999, False), (17.035, True)):
+            held = {str(i): [(points - 15) / 0.75] for i in range(20)}
+            self.assertEqual(evidence.estimate_points(public, held)["beats_best"], passed)
+
+    def test_refuses_unscored_episodes_and_normalized_scores(self):
+        for raw in (None, True, float("nan"), float("inf"), -1, 0.9):
+            with self.subTest(raw=raw):
+                self.mutate(self.rows[0], score=raw)
+                with self.assertRaises(ValueError):
+                    self.check()
+        self.mutate(self.rows[0], score=70.0)
+        self.mutate(self.rows[-1], score=None)
+        with self.assertRaisesRegex(ValueError, "episode points"):
+            self.check()
+
+    def test_allows_completed_points_over_100(self):
+        self.mutate(self.rows[0], steps=75, precision=1.0, score=115.0)
+        self.assertTrue(self.check()["score_estimate"]["beats_best"])
+
     def test_refuses_other_source_and_weights(self):
         self.weights["extra"] = self.digest
         with self.assertRaisesRegex(ValueError, "source or weights"):
@@ -179,12 +211,12 @@ class SensorGateTest(unittest.TestCase):
             gate.check_capsule(evidence.read(self.receipt), self.entry, self.files, self.weights)
 
     def test_rejects_three_held_out_successes(self):
-        self.mutate(self.rows[8], success=False, status="failed", end_reason="step_limit")
+        self.mutate(self.rows[8], success=False, status="failed", end_reason="step_limit", score=7.5)
         with self.assertRaisesRegex(ValueError, "Sensor gate failed"):
             self.check()
 
     def test_rejects_five_public_successes(self):
-        self.mutate(self.rows[0], success=False, status="failed", end_reason="step_limit")
+        self.mutate(self.rows[0], success=False, status="failed", end_reason="step_limit", score=7.5)
         with self.assertRaisesRegex(ValueError, "Sensor gate failed"):
             self.check()
 
