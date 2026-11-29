@@ -59,13 +59,21 @@ def safe_data(path):
     return artifact_path(path)
 
 
-@app.function(image=cpu_image, cpu=(2, 2), memory=(16384, 16384),
+@app.function(image=cpu_image, cpu=(16, 16), memory=(16384, 16384),
               volumes={'/data': volume}, timeout=1800, retries=0, max_containers=1,
               scaledown_window=2)
 def freeze_snapshot(approval: str, dataset: str):
+    os.environ['OPENBLAS_NUM_THREADS']='1'
     from training.modular_perception.certify import freeze
     started = time.monotonic()
-    result = freeze(safe_data(approval), safe_data(dataset))
+    last_commit = [0.]
+    def progress(row):
+        row['elapsed_seconds']=time.monotonic()-started
+        save(Path(str(safe_data(dataset))+'.freeze_progress.json'),row)
+        print(json.dumps(row),flush=True)
+        if time.monotonic()-last_commit[0]>5:
+            volume.commit();last_commit[0]=time.monotonic()
+    result = freeze(safe_data(approval), safe_data(dataset),workers=16,progress=progress)
     volume.commit()
     return dict(certificate=result, elapsed_seconds=time.monotonic() - started)
 
@@ -401,7 +409,10 @@ def main(stage: str, dataset: str, job_id: str, deadline_utc: str, kind: str = '
     elif stage == 'prepare':
         result = runtime_preflight.remote(job_id)
     elif stage == 'freeze':
-        result = freeze_snapshot.remote(approval, dataset)
+        call = freeze_snapshot.spawn(approval,dataset)
+        save(local_output/'handle.json',dict(function_call_id=call.object_id,dataset=dataset))
+        print(json.dumps(dict(function_call_id=call.object_id,status='DETACHED',dataset=dataset)))
+        return
     elif stage == 'smoke':
         result = (segment_smoke if kind == 'segment' else pose_smoke).remote(dataset, job_id, deadline_utc)
     else:

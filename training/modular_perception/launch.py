@@ -13,7 +13,7 @@ PROFILES = {
     'watch': dict(gpus=0, cpus=1, gib=2, timeout=10800),
     'export': dict(gpus=0, cpus=4, gib=8, timeout=600),
     'prepare': dict(gpus=0, cpus=2, gib=4, timeout=600),
-    'freeze': dict(gpus=0, cpus=2, gib=16, timeout=1800),
+    'freeze': dict(gpus=0, cpus=16, gib=16, timeout=1800),
     'segment-smoke': dict(gpus=4, cpus=16, gib=128, timeout=900),
     'pose-smoke': dict(gpus=1, cpus=16, gib=64, timeout=900),
     'segment': dict(gpus=4, cpus=16, gib=128, timeout=5400),

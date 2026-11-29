@@ -38,7 +38,7 @@ def verify_shard(root):
     return manifest, records
 
 
-def build_snapshot(shards, output, *, require_validation=True):
+def build_snapshot(shards, output, *, require_validation=True, audited=None, progress=None):
     """Copy verified shards into an immutable fixed dataset; no training sees live appends."""
     # Keep the stable logical mount path in data.yaml across Modal containers.
     output = Path(os.path.abspath(str(output)))
@@ -56,8 +56,14 @@ def build_snapshot(shards, output, *, require_validation=True):
                     (temporary / kind / folder / split).mkdir(parents=True)
         parents, frames, sources = {}, set(), []
         counts = dict(train=0, val=0, test=0)
+        expected_copies = {}
         for shard in sorted(map(lambda p: Path(p).resolve(), shards)):
-            manifest, records = verify_shard(shard)
+            if audited is None:
+                manifest, records = verify_shard(shard)
+            else:
+                manifest, records, audit_digest = audited[str(shard)]
+                if sha256((shard / "manifest.json").read_bytes()).hexdigest() != audit_digest:
+                    raise ValueError("Audited source manifest changed before copy")
             sources.append(dict(path=str(shard), manifest_sha256=sha256((shard / "manifest.json").read_bytes()).hexdigest()))
             for record in records:
                 parent, split = record["parent_id"], record["split"]
@@ -75,6 +81,9 @@ def build_snapshot(shards, output, *, require_validation=True):
                             relative = Path(kind) / folder / split / (stem + suffix)
                             # Copy, rather than link to mutable producers. Snapshot owns its bytes.
                             shutil.copyfile(shard / relative, temporary / relative)
+                            expected_copies[str(relative)] = manifest["files"][str(relative)]
+            if progress:
+                progress(dict(phase="copying", copied_images=sum(counts.values())))
         if not counts["train"] or (require_validation and not counts["val"]):
             raise ValueError(f"Need nonempty train and held validation sets, got {counts}")
         for kind in ("segment", "pose"):
@@ -85,6 +94,9 @@ def build_snapshot(shards, output, *, require_validation=True):
             write_json(temporary / kind / "data.yaml", config)
         inventory = {str(p.relative_to(temporary)): sha256(p.read_bytes()).hexdigest()
                      for p in sorted(temporary.rglob("*")) if p.is_file()}
+        for name, expected in expected_copies.items():
+            if inventory[name] != expected:
+                raise ValueError(f"Copied bytes differ from independently audited source: {name}")
         result = dict(schema="modular-perception-snapshot-v1", sources=sources, counts=counts,
                       parents=parents, files=inventory)
         write_json(temporary / "snapshot.json", result)
