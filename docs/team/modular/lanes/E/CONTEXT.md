@@ -37,3 +37,21 @@ A separate lane reported a provider layer ceiling on `rc-data`. Both existing E 
 Linux CPU public now complete for both references. Fallback `7536371` was 7/8, Q 0.869510 over seven successes and mean 490.43 steps per success. Prior `c11228af` was 5/8, Q 0.817313 over five and 604.4 steps per success. Neither panel clamped actions. One prior public TCP-force stop and no fallback public forces above 120 N. The fallback's earlier native CGL public result remains 6/8 and is separately attributed. Authored held-out snapshots were 0/129 fallback and 0/142 prior, all recorded attempts at 1,200 steps. Training combinations were 17/334 and 16/335.
 
 The trained validation admission now accepts a distinct independent held-out snapshot when both models share the certified validation split and exact checkpoint IDs. The two upstream raw proofs and the validation certificate must match the frozen weight hashes. The reducer separately exposes committed, pending, and terminal-infrastructure-missing case counts. Eleven focused checks pass, including cross-Volume transfer.
+
+## 01:54 GMT exact-pose execution diagnostic
+
+Fixed panel is all 20 distinct authored held-out combinations, one case each at seed 900000. Source `60da1e443ba7c8f14bae070e6c0de3e8ee861541` was archived under `/private/tmp/rc-e-oracle-source-60da1e4`. Evaluator-only glue `/private/tmp/rc-core-eval-hook-20261129.py` injects the exact assignment, fixture transform, part centre, signed axis/yaw and live projected camera evidence. The standard policy, skill logic, guard, watchdog, motion limits and physics scorer continue to choose, execute and evaluate every action. The run has no learned-perception or release evidence. Early adapter attempts mixing world and UR-base z are excluded. The final adapter subtracts 0.187 m from fixture, scene point and camera heights and asserts the reset UR palm and fixture round trip.
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  /private/tmp/c-expert-lerobot/bin/python /private/tmp/rc-e-exact-physics.py \
+  --source /private/tmp/rc-e-oracle-source-60da1e4 \
+  --revision 60da1e443ba7c8f14bae070e6c0de3e8ee861541 \
+  --out /private/tmp/rc-e-oracle-full-measures-60da1e4 --workers 6
+```
+
+Corrected baseline session 92077 completed 20/20 attempts, 0 successes, 15 first transport failures (carry waypoint deadline), two place failures (align deadline), and three false positive verifies. All 20 terminal scores had 1,200 steps. Zero clamps, protective stops, TCP force above 120 N or runtime errors. The three verify cases put M24 nuts on edge: tilt 1.5708 rad vs tolerance 0.1745, height error 7.22 mm vs tolerance 2 mm, XY passes, scorer hold 0. Measured waypoint targets and tool deltas are in `/private/tmp/rc-e-oracle-carry-detail-60da1e4`.
+
+Controlled transport-only candidate `a3d4c64293a30d22095ffa0b137437b0ce5657eb61d594254822a9dff4a9955c` of `generic_skills.py`, session 30431, finished 5/20 on identical resets, all five M30 variants. Mean Q 0.732608 and 656.8 steps over five successes. Remaining first failures are eight transport, four place and three verify. Zero clamps, protective stops, TCP >120 N and runtime errors. Raw `/private/tmp/rc-e-oracle-full-transport-a3d4c64`. Follow-up `transport-progress-0cd0382` session 36649 is measuring a carry deadline-only change on three M24 cases and one M30 control. Await C verification and next skill fix for the next full paired 20.
+
+Legacy terminal reconciliation found fallback full 576/576 and prior 574/576. Both public and held-out panels complete. Fallback 0/160 held-out and 20/408 train; prior 0/160 and 19/406 train. All held-out attempts reached 1,200 steps. All 140 fallback and all 152 prior Linux held-out motion traces stationary. Public strict pairs 8/8, held-out 132/160 strict, with mixed platform resets excluded. Prior’s remaining two train cases launched on isolated `rc-eval-coverage` carrying over 574 committed rows, app `ap-BJ4tRbETAbVtIQRVXs3sLO`, coordinator `fc-01M8JFSNC5V51QZ9D50284ASF5`, $0.08 worst-case. No shared-volume retries.
