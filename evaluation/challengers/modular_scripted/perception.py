@@ -102,7 +102,7 @@ def nms(candidates, confidence, iou):
     return sorted(kept, key=lambda r: -r["confidence"])
 
 
-def decode_segment(outputs, confidence=0.35, iou=0.5):
+def decode_segment(outputs, confidence=0.35, iou=0.5, *, input_size=640):
     if len(outputs) != 2:
         raise ValueError("SegmentONNX must expose prediction and prototypes")
     prototype = np.asarray(outputs[1])
@@ -124,6 +124,7 @@ def decode_segment(outputs, confidence=0.35, iou=0.5):
         score = float(scores[index])
         x, y, w, h = map(float, row[:4])
         box = np.array([x - w / 2, y - h / 2, x + w / 2, y + h / 2])
+        box *= 640 / input_size
         candidates.append(
             {
                 "index": index,

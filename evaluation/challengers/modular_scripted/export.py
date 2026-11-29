@@ -332,6 +332,11 @@ def export_optical(
     locked_assets,
     optical_weights=None,
     fast_mask=None,
+    main_mask=None,
+    fast_class_report=None,
+    main_class_report=None,
+    bolt_mask=None,
+    bolt_class_report=None,
     repo=ROOT,
     revision="HEAD",
 ):
@@ -366,40 +371,33 @@ def export_optical(
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(asset, destination)
         _copy_locked_assets(locked_assets, weights)
+        candidates = {
+            k: v
+            for k, v in (("fast", fast_mask), ("main", main_mask), ("bolt", bolt_mask))
+            if v
+        }
+        reports = {
+            k: v
+            for k, v in (
+                ("fast", fast_class_report),
+                ("main", main_class_report),
+                ("bolt", bolt_class_report),
+            )
+            if v
+        }
+        if (candidates or reports) and not fast_mask:
+            raise ValueError("Learned optical mode requires a primary fast mask head")
         if fast_mask:
-            from .perception import CLASSES
+            from .mask_routing import freeze_masks
 
-            source = Path(fast_mask)
-            model = source / "model.onnx"
-            descriptor = json.loads((source / "candidate.json").read_text())
-            info = descriptor["export"]
-            if (
-                descriptor.get("kind") != "segment"
-                or descriptor.get("status") != "RUNNABLE_CANDIDATE"
-                or tuple(info["class_names"]) != CLASSES
-                or not is_sha256(descriptor.get("checkpoint_sha256"))
-                or info.get("source_checkpoint_sha256")
-                != descriptor["checkpoint_sha256"]
-                or _sha(model) != descriptor["onnx_sha256"]
-            ):
-                raise ValueError(
-                    "Segmentation export does not match its frozen checkpoint receipt"
-                )
-            shutil.copyfile(model, weights / "fast_mask.onnx")
             _json(
-                weights / "fast_mask.json",
-                {
-                    "schema": "modular-fast-mask-optical-v1",
-                    "classes": list(CLASSES),
-                    "checkpoint_sha256": descriptor["checkpoint_sha256"],
-                    "onnx_sha256": descriptor["onnx_sha256"],
-                    "confidence": descriptor["thresholds"]["object_confidence"],
-                    "iou": descriptor["thresholds"]["nms_iou"],
-                },
+                weights / "fast_mask.json", freeze_masks(weights, candidates, reports)
             )
         receipt = {
             "schema": "modular-optical-candidate-v1",
-            "mode": "fast_mask_optical" if fast_mask else "optical",
+            "mode": "class_routed_optical"
+            if reports
+            else ("fast_mask_optical" if fast_mask else "optical"),
             "observation_only": True,
             "challenger_revision": commit,
             "support_source_revision": LOCKED_MOTION,
@@ -474,6 +472,10 @@ def main():
         type=Path,
         help="frozen fast segment candidate directory for optical registration",
     )
+    p.add_argument("--main-mask", type=Path)
+    p.add_argument("--bolt-mask", type=Path)
+    for head in ("fast", "main", "bolt"):
+        p.add_argument(f"--{head}-class-report", type=Path)
     p.add_argument(
         "--segment", type=Path, help="verified production segment export directory"
     )
@@ -511,7 +513,18 @@ def main():
         a.pose_validation,
         a.validation_dataset,
     )
-    if a.optical or a.optical_weights or a.fast_mask:
+    if any(
+        (
+            a.optical,
+            a.optical_weights,
+            a.fast_mask,
+            a.main_mask,
+            a.bolt_mask,
+            a.fast_class_report,
+            a.main_class_report,
+            a.bolt_class_report,
+        )
+    ):
         if any(trained_inputs) or a.allow_mixed_production:
             p.error("choose one optical or trained mode for each immutable export")
         if not a.locked_assets:
@@ -520,6 +533,11 @@ def main():
             a.output,
             optical_weights=a.optical_weights,
             fast_mask=a.fast_mask,
+            main_mask=a.main_mask,
+            bolt_mask=a.bolt_mask,
+            fast_class_report=a.fast_class_report,
+            main_class_report=a.main_class_report,
+            bolt_class_report=a.bolt_class_report,
             locked_assets=a.locked_assets,
             revision=a.revision,
         )
