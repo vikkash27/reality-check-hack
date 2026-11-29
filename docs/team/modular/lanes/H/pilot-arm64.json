@@ -1,0 +1,55 @@
+{
+  "mode": "pilot",
+  "platform": "linux/arm64",
+  "bundle_revision": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+  "image": "ghcr.io/lucasucal/rc-policy@sha256:44c732f59be0be553e9ed6a1b2094f01d6065a0394280f4b6038f02816a40375",
+  "assets": {
+    "pose": {
+      "file": "pose.onnx",
+      "sha256": "72c78a7a3f4837c8607f3eff92883b7cfd8b8acd25111f906e7d1a2db6bd9d92",
+      "export_sha256": "6448d8902626de128f94f738b499965f9245c13b2823f3330270b55fc9378e75",
+      "dataset_sha256": "d89d7465ad6e20269106b6889b89f0985553f4f34a717d2d3e7f50d8982f1543",
+      "checkpoint_sha256": "acdd85944ac61aa371a3bf429d358f3a2d6c2494b3a49d0dd324001b11730b4d"
+    }
+  },
+  "weights_sha256": {
+    "pose-export.json": "6448d8902626de128f94f738b499965f9245c13b2823f3330270b55fc9378e75",
+    "pose.onnx": "72c78a7a3f4837c8607f3eff92883b7cfd8b8acd25111f906e7d1a2db6bd9d92"
+  },
+  "projected_h_cost_usd": 0.0,
+  "probe": {
+    "packages": {
+      "numpy": "2.2.6",
+      "onnxruntime-gpu": "1.32.0",
+      "opencv-contrib-python-headless": "4.13.0.92"
+    },
+    "model_forwards_cpu": {
+      "pose": {
+        "images.wrist": {
+          "jpeg_sha256": "5d3dc7a3d2d11a9e8c94e740dd59a99edcedfdb2a3b8200a22db6e343f9f5217",
+          "seconds": 0.07622645900028147
+        },
+        "images.left": {
+          "jpeg_sha256": "01ce1527c5614c943ee4ecafe782c14ba3350689479f11f32a2d3896951cfba2",
+          "seconds": 0.07499679200009268
+        },
+        "images.right": {
+          "jpeg_sha256": "fe0fda38b20502cc0191b6c18a47f5a2d5f72bbf72e9451ee8e4400fee143376",
+          "seconds": 0.08770004199959658
+        },
+        "goal.wrist": {
+          "jpeg_sha256": "0d4b61d071014db87680920766303fc55a9e6bc32fd71c295a7ca8d66bf87518",
+          "seconds": 0.07911054200030776
+        },
+        "goal.left": {
+          "jpeg_sha256": "6915bee35f75c52420e990ea6dd2538ee181cff0b3138f098e0dede1e6dfeddb",
+          "seconds": 0.07667812499948923
+        },
+        "goal.right": {
+          "jpeg_sha256": "44729477003dd00937388227a069c17528c23a03c814d12ea02be9049488d540",
+          "seconds": 0.07537491699986276
+        }
+      }
+    }
+  }
+}
