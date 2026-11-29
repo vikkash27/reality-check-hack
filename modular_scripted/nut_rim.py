@@ -1,4 +1,4 @@
-"""Fit a flat M24 nut's visible upper hex rim from current RGB."""
+"""Fit the visible upper hex rim of a flat, size-identified nut from current RGB."""
 
 from __future__ import annotations
 
@@ -10,6 +10,15 @@ import numpy as np
 from kinematics import TABLE_Z
 
 
+# Thickness, half the across-flat dimension and nominal bore radius from the
+# published fastener drawings, in metres.
+SEATED_NUTS = {
+    "nut_m24": (0.0215, 0.018, 0.012),
+    "nut_m30": (0.0256, 0.023, 0.015),
+    "nut_m36": (0.0310, 0.0275, 0.018),
+}
+
+
 @dataclass(frozen=True)
 class NutRimFit:
     center: np.ndarray
@@ -18,16 +27,18 @@ class NutRimFit:
     contour_pixels: float
 
 
-def flat_nut_rim(image, camera, prior, name):
+def flat_nut_rim(image, camera, prior, name, *, support_z=TABLE_Z):
     """Return a complete upper-face fit, or None when it is not observable.
 
     The camera supplies calibrated pixels/unproject methods. The current part
     identity supplies physical dimensions. A visible central opening and all six
-    opposite supporting flats must agree with the M24 drawing before replacing
+    opposite supporting flats must agree with the part drawing before replacing
     a segmentation centroid. The body centre is below the fitted upper face.
     """
-    if name != "nut_m24" or camera is None or image is None:
+    if name not in SEATED_NUTS or camera is None or image is None or not np.isfinite(support_z):
         return None
+    thickness, half_width, _ = SEATED_NUTS[name]
+    center_z = support_z + thickness / 2
     prior = np.asarray(prior, dtype=float)
     image = np.asarray(image)
     if (
@@ -36,7 +47,7 @@ def flat_nut_rim(image, camera, prior, name):
         or image.ndim != 3
         or image.shape[2] != 3
         or abs(camera.axes[2, 2]) < 0.45
-        or abs(prior[2] - (TABLE_Z + 0.01075)) > 0.008
+        or abs(prior[2] - center_z) > 0.008
     ):
         return None
     neutral = np.ptp(image.astype(np.int16), axis=2) < 50
@@ -60,7 +71,7 @@ def flat_nut_rim(image, camera, prior, name):
             opening = cv2.contourArea(contours[child])
             if not 0.05 * area < opening < 0.75 * area:
                 continue
-            points = [camera.unproject(p, TABLE_Z + 0.0215) for p in contour[:, 0]]
+            points = [camera.unproject(p, support_z + thickness) for p in contour[:, 0]]
             if any(point is None for point in points):
                 continue
             points = np.asarray(points)[:, :2]
@@ -70,13 +81,13 @@ def flat_nut_rim(image, camera, prior, name):
             extent = np.ptp(points, axis=0)
             if (
                 np.linalg.norm(center - prior[:2]) > 0.030
-                or np.any(extent < 0.028)
-                or np.any(extent > 0.052)
+                or np.any(extent < 0.78 * 2 * half_width)
+                or np.any(extent > 1.45 * 2 * half_width)
             ):
                 continue
             support = np.einsum("nd,akd->akn", points - center, normals).max(axis=2)
             half_widths = (support[:, :3] + support[:, 3:]) / 2
-            error = np.sqrt(np.mean((half_widths - 0.018) ** 2, axis=1))
+            error = np.sqrt(np.mean((half_widths - half_width) ** 2, axis=1))
             choice = int(error.argmin())
             if error[choice] > 0.0015:
                 continue
@@ -89,17 +100,17 @@ def flat_nut_rim(image, camera, prior, name):
             actual = ((points - refined) @ normals[choice].T).max(axis=0)
             # Reject a fitted centre supported by only one side or one flat.
             if (
-                np.max(abs(actual - 0.018)) > 0.0025
+                np.max(abs(actual - half_width)) > 0.0025
                 or cv2.pointPolygonTest(
                     points.astype(np.float32), tuple(refined), False
                 )
                 <= 0
             ):
                 continue
-            score = float(np.sqrt(np.mean((actual - 0.018) ** 2)))
+            score = float(np.sqrt(np.mean((actual - half_width) ** 2)))
             if best is None or score < best.residual_m:
                 best = NutRimFit(
-                    np.r_[refined, TABLE_Z + 0.01075],
+                    np.r_[refined, center_z],
                     float(angles[choice]),
                     score,
                     float(area),

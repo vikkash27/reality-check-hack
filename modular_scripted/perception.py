@@ -375,25 +375,11 @@ class Perception:
         pose_layout(self.pose_contract)
         self.manifest = manifest
         self.sessions = {}
+        self.verify_gpu_warmup = session_factory is None
         if session_factory is None:
-            import onnxruntime as ort
+            from .onnx_session import create_session
 
-            available = ort.get_available_providers()
-            providers = [
-                p
-                for p in ("CUDAExecutionProvider", "CPUExecutionProvider")
-                if p in available
-            ]
-            options = ort.SessionOptions()
-            options.intra_op_num_threads = (
-                min(4, len(os.sched_getaffinity(0)))
-                if hasattr(os, "sched_getaffinity")
-                else 4
-            )
-            options.inter_op_num_threads = 1
-
-            def session_factory(path):
-                return ort.InferenceSession(str(path), options, providers=providers)
+            session_factory = create_session
 
         for kind in ("segment", "pose"):
             item = manifest[kind]
@@ -421,6 +407,12 @@ class Perception:
             ):
                 raise ValueError("Expected static FP32 1x3x640x640 ONNX input")
         self.predict(np.zeros((360, 640, 3), dtype=np.uint8), "wrist")
+        if self.verify_gpu_warmup:
+            from .onnx_session import verify_warmup
+
+            for kind, session in self.sessions.items():
+                verify_warmup(kind, session)
+            self.verify_gpu_warmup = False
 
     def predict(self, bgr, role, *, pose=True):
         if role not in ("wrist", "left", "right"):

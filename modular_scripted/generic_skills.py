@@ -10,7 +10,7 @@ import numpy as np
 from kinematics import TABLE_Z, arm, rx, rz, wrist_camera
 
 from .goal_assignment import _localize
-from .nut_rim import flat_nut_rim
+from .nut_rim import SEATED_NUTS, flat_nut_rim
 from .safety import LOWER, UPPER, safe
 from .servo import RetryBudget, fixture_to_base, mask_center
 
@@ -25,9 +25,7 @@ FLAT_PARTS = {
     "nut_m12": (0.0108, 0.009, 0.006),
     "nut_m16": (0.0148, 0.012, 0.008),
     "nut_m20": (0.0180, 0.015, 0.010),
-    "nut_m24": (0.0215, 0.018, 0.012),
-    "nut_m30": (0.0256, 0.023, 0.015),
-    "nut_m36": (0.0310, 0.0275, 0.018),
+    **SEATED_NUTS,
     "washer_m12": (0.0025, 0.012, 0.0065),
     "washer_m16": (0.0030, 0.015, 0.0085),
     "washer_m20": (0.0030, 0.0185, 0.0105),
@@ -571,6 +569,8 @@ class GenericSkill:
         self.final_pending = False
         self.force_fresh_views = False
         self.final_counts = {"starts": 0, "cycles": 0, "releases": 0}
+        self.part_release_step = None
+        self.part_release_budget = None
 
     @property
     def needs_fresh_views(self):
@@ -707,7 +707,7 @@ class GenericSkill:
 
     def _source(self, views, proprio):
         pose = _observe(views, self.registration, proprio, self.name, self.prior)
-        if self.name == "nut_m24" and pose is not None:
+        if self.name in SEATED_NUTS and pose is not None:
             wrist = views.get("wrist", {})
             image = wrist.get("bgr")
             if image is not None and self._wrist_view_usable(wrist, proprio):
@@ -1177,6 +1177,19 @@ class GenericSkill:
             "contact_basis": "small_command_lead_and_low_motion_not_force",
             "opening_center_z": None if not state else float(state["release"][2]),
             "seated_center_z": None if not state else float(state["geometric"][2]),
+            "bore_standoff": state.get("bore_standoff"),
+            "part_release_requested_step": None
+            if self.part_release_budget is None
+            else self.part_release_budget["requested"],
+            "part_release_effective_step": None
+            if self.part_release_budget is None
+            else self.part_release_budget["effective"],
+            "part_release_overrun_steps": 0
+            if self.part_release_budget is None
+            else self.part_release_budget.get("overrun", 0),
+            "part_local_budget_exhausted": False
+            if self.part_release_budget is None
+            else self.part_release_budget.get("exhausted", False),
         }
 
     def _final_holding(self, proprio):
@@ -1222,6 +1235,9 @@ class GenericSkill:
             self.final_progress = {"best": error, "step": step}
         elif error <= self.final_progress["best"] - 0.001:
             self.final_progress.update(best=error, step=step)
+        if self._admit_part_release_budget(obs, palm, rotation):
+            self._start_final_placement(obs, geometric, release, rotation)
+            return True
         if step - self.final_progress["step"] < 40:
             return False
         self._start_final_placement(obs, geometric, release, rotation)
@@ -1261,24 +1277,52 @@ class GenericSkill:
             lift_rotation=_rotation(obs["proprio"]),
             event="lift_and_refresh",
         )
-        self._final_enter("final_lift", obs["step"])
+        palm = self.final_state["release"] - self.final_state["rotation"] @ self.held
+        self._admit_part_release_budget(obs, palm, self.final_state["rotation"])
+        if self.part_release_budget is not None and type(self.part_release_step) is int:
+            self.force_fresh_views = True
+            self.final_state["event"] = "part_horizon_reestimate_without_extra_lift"
+            self._final_enter("final_observe", obs["step"])
+        else:
+            self._final_enter("final_lift", obs["step"])
 
     def _final_motion(self, proprio, goal, rotation, grip):
         # Compatible with c334a35's measured-lead limit, restricted to these
         # final-placement phases; existing grasp descent is unchanged.
         ee = np.asarray(proprio["ee_pos"], dtype=float)
-        waypoint = ee + np.clip(np.asarray(goal) - ee, -0.004, 0.004)
+        count = 4
+        if (
+            self.part_release_budget is not None
+            and type(self.part_release_step) is int
+            and self.final_state is not None
+            and self.stage == "final_align"
+            and self.held is not None
+        ):
+            opening = (
+                self.final_state["release"] - self.final_state["rotation"] @ self.held
+            )
+            if (
+                ee[2] - opening[2] > 0.020 + 1e-9
+                and np.asarray(goal)[2] < ee[2] - 0.0001
+            ):
+                count = 2
+        shift = np.clip(np.asarray(goal) - ee, -0.004, 0.004)
+        if count == 2:
+            shift *= min(1.0, 0.001 / max(1e-12, np.linalg.norm(shift)))
+        waypoint = ee + shift
         waypoint[2] = max(waypoint[2], ee[2] - 0.001)
-        target = _pose_command(self.command, waypoint, rotation, 4, 0.006)
+        target = _pose_command(self.command, waypoint, rotation, count, 0.006)
         planned = arm(self.command)[0]
         down = planned[2] - arm(target)[0][2]
         if down > 0:
-            allowance = min(0.004, max(0.0, planned[2] - ee[2] + 0.001))
+            allowance = min(
+                0.001 if count == 2 else 0.004, max(0.0, planned[2] - ee[2] + 0.001)
+            )
             target = self.command + (target - self.command) * min(1.0, allowance / down)
-        delta = (target - self.command) / 4
+        delta = (target - self.command) / count
         self.command = target
         self.grip = float(grip)
-        return _chunk(delta, self.grip, 4)
+        return _chunk(delta, self.grip, count)
 
     def _record_final_sample(self, proprio):
         state = self.final_state
@@ -1356,12 +1400,310 @@ class GenericSkill:
         self._enter("release", int(obs["step"]))
         return self._hold(1.0, 4)
 
+    def _admit_part_release_budget(self, obs, palm, rotation):
+        requested = self.part_release_step
+        if type(requested) is not int or requested < 0:
+            return False
+        if self.part_release_budget is None:
+            ee = np.asarray(obs["proprio"]["ee_pos"], dtype=float)
+            # Far multipart travel observes again after two rows, retaining
+            # the same 1mm measured lead. Last20mm keeps four physical rows.
+            # These scheduling estimates never authorize a release.
+            distance = max(0.0, float(ee[2] - palm[2]) - 0.003)
+            lateral = float(np.linalg.norm(ee[:2] - palm[:2]))
+            angle = float(
+                np.linalg.norm(cv2.Rodrigues(rotation @ _rotation(obs["proprio"]).T)[0])
+            )
+            far_distance = max(0.0, distance - 0.020)
+            near_distance = min(distance, 0.020)
+            descent_steps = math.ceil(far_distance / 0.0005) + math.ceil(
+                near_distance / 0.00025
+            )
+            approach_steps = max(
+                descent_steps,
+                math.ceil(lateral / 0.001) * 4,
+                math.ceil(angle / 0.02),
+            )
+            self.part_release_budget = {
+                "requested": requested,
+                "effective": max(requested, int(obs["step"]) + approach_steps + 12),
+                "prepare_steps": approach_steps + 12,
+                "overrun": 0,
+            }
+        return (
+            int(obs["step"])
+            >= self.part_release_budget["requested"]
+            - self.part_release_budget["prepare_steps"]
+        )
+
+    def _part_safe_open(self, obs, *, best_effort=False):
+        state = self.final_state
+        ee = np.asarray(obs["proprio"]["ee_pos"], dtype=float)
+        actual = _rotation(obs["proprio"])
+        part = ee + actual @ self.held
+        angle = float(np.linalg.norm(cv2.Rodrigues(state["rotation"] @ actual.T)[0]))
+        velocity = np.asarray(obs["proprio"].get("joint_vel", ()), dtype=float)
+        lateral_tolerance = 0.009 if best_effort else 0.004
+        height_error = part[2] - state["release"][2]
+        height_ok = (
+            -0.002 <= height_error <= 0.008
+            if best_effort
+            else abs(height_error) <= 0.004
+        )
+        measured_q = np.asarray(obs["proprio"].get("joint_pos", ()), dtype=float)
+        small_lead = not best_effort or (
+            measured_q.shape == (6,)
+            and np.isfinite(measured_q).all()
+            and np.max(abs(self.command - measured_q)) <= 0.03
+            and np.linalg.norm(arm(self.command)[0] - ee) <= 0.006
+        )
+        return bool(
+            np.isfinite(part).all()
+            and np.linalg.norm(part[:2] - state["release"][:2]) <= lateral_tolerance
+            and height_ok
+            and small_lead
+            and angle <= (0.15 if best_effort else 0.12)
+            and velocity.shape == (6,)
+            and np.isfinite(velocity).all()
+            and np.max(abs(velocity)) <= (0.15 if best_effort else 0.25)
+        )
+
+    def _part_bore_standoff_open(self, obs):
+        """Release a stationary upright shaft over its own observed bore mouth.
+
+        Radii are from published fixture_v3.json. This is restricted to the
+        spent multipart budget; normal insertion/release height is unchanged.
+        """
+        budget = self.part_release_budget
+        state = self.final_state
+        step = int(obs["step"])
+        matches = {
+            "bolt_m16x50": ("bore_m16", 0.010),
+            "bolt_m24x70": ("bore_m24", 0.014),
+            "bolt_m30x100": ("bore_m30", 0.0175),
+        }
+        match = matches.get(self.name)
+        if (
+            type(self.part_release_step) is not int
+            or budget is None
+            or state is None
+            or match is None
+            or self.seat != match[0]
+            or self.support is not None
+            or self.assignment.target_pose != "inserted"
+            or not self._final_holding(obs["proprio"])
+            or step < budget["requested"]
+            or (not budget.get("exhausted", False) and step < budget["effective"])
+        ):
+            return False
+        proprio = obs["proprio"]
+        ee = np.asarray(proprio["ee_pos"], dtype=float)
+        actual = _rotation(proprio)
+        axis = _unit(actual @ self.held_axis)  # directed shank-tip toward head
+        length, head, radius, _ = BOLTS[self.name]
+        center = ee + actual @ self.held
+        tip = center - axis * (length / 2)
+        # Generic settled centre = mouth + head - length/2. The observed bias
+        # already lives in state.geometric, so it is applied exactly once.
+        mouth = state["geometric"] + UP * (length / 2 - head)
+        radial = float(np.linalg.norm(tip[:2] - mouth[:2]))
+        height = float(tip[2] - mouth[2])
+        clearance = match[1] - radius - 0.0005
+        measured = np.asarray(proprio.get("joint_pos", ()), dtype=float)
+        velocity = np.asarray(proprio.get("joint_vel", ()), dtype=float)
+        valid = (
+            np.isfinite(tip).all()
+            and np.isfinite(mouth).all()
+            and axis[2] >= math.cos(math.radians(3))
+            and radial <= clearance
+            and -0.020 <= height <= 0.012
+            and measured.shape == velocity.shape == (6,)
+            and np.isfinite(measured).all()
+            and np.isfinite(velocity).all()
+            and np.max(abs(velocity)) <= 0.15
+            and np.max(abs(self.command - measured)) <= 0.03
+            and np.linalg.norm(arm(self.command)[0] - ee) <= 0.006
+        )
+        if not valid:
+            budget.pop("bore_standoff_window", None)
+            return False
+        previous = budget.get("bore_standoff_window")
+        if (
+            previous is None
+            or np.linalg.norm(ee - previous["palm"]) > 0.001
+            or np.linalg.norm(cv2.Rodrigues(actual @ previous["rotation"].T)[0]) > 0.02
+        ):
+            budget["bore_standoff_window"] = {
+                "step": step,
+                "palm": ee.copy(),
+                "rotation": actual.copy(),
+            }
+            return False
+        if step - previous["step"] < 12:
+            return False
+        state["bore_standoff"] = {
+            "tip_radial_error_m": radial,
+            "tip_above_mouth_m": height,
+            "radial_clearance_m": clearance,
+            "stable_steps": step - previous["step"],
+            "basis": "observed_pose_and_published_shaft_bore_geometry",
+        }
+        return True
+
+    def _advance_part_placement(self, obs, views):
+        state = self.final_state
+        budget = self.part_release_budget
+        step = int(obs["step"])
+        proprio = obs["proprio"]
+        ee = np.asarray(proprio["ee_pos"], dtype=float)
+        budget["overrun"] = max(0, step - budget["requested"])
+        self._record_final_sample(proprio)
+        if self.stage == "final_observe":
+            fresh = all(
+                views.get(role, {}).get("observation_step") == step
+                for role in ("wrist", "left", "right")
+            )
+            if not fresh and step - self.stage_step < 8:
+                self.force_fresh_views = True
+                return self._hold(state["grip"], 4)
+            self.force_fresh_views = False
+            if fresh:
+                self._learn_held(views, proprio)
+                geometric, release, rotation = self._final_geometry()
+                bias = self._destination_bias(views, proprio, geometric)
+                if (
+                    bias is not None
+                    and np.isfinite(bias).all()
+                    and np.linalg.norm(bias) < 0.027
+                ):
+                    self.seat_bias = np.asarray(bias).copy()
+                    geometric, release, rotation = self._final_geometry()
+                if all(
+                    np.isfinite(row).all() for row in (geometric, release, rotation)
+                ):
+                    state.update(
+                        geometric=geometric.copy(),
+                        release=release.copy(),
+                        rotation=rotation.copy(),
+                    )
+            state["event"] = (
+                "part_budget_fresh_reestimate"
+                if fresh
+                else "part_budget_previous_estimate"
+            )
+            budget.update(last_progress_step=step, best_error=float("inf"))
+            self._final_enter("final_align", step)
+            return None
+        if self._part_safe_open(obs):
+            reason = (
+                "part_release_safe_open"
+                if step <= budget["requested"]
+                else "part_release_horizon_overrun_safe_open"
+            )
+            return self._final_release(obs, reason)
+        if (
+            step >= budget["requested"] or budget.get("exhausted", False)
+        ) and self._part_safe_open(obs, best_effort=True):
+            # Once the requested horizon arrives, an already safe practical
+            # opening must not wait for the 64-step search budget to expire.
+            reason = (
+                "part_budget_best_effort_near_seat_open"
+                if budget.get("exhausted", False)
+                else "part_release_horizon_practical_open"
+            )
+            return self._final_release(obs, reason)
+        if self._part_bore_standoff_open(obs):
+            return self._final_release(obs, "part_budget_aligned_bore_standoff_open")
+        # Preserve 48 steps for opening, retracting and the next assignment.
+        # A spent local search returns to a measured reachable pose and opens,
+        # rather than continuing a blocked descent through the episode cap.
+        finish_step = min(budget["requested"], getattr(self, "step_limit", STOP_STEP)) - 64
+        if step >= finish_step:
+            if "finish_start" not in budget:
+                budget.update(
+                    finish_start=step,
+                    finish_palm=state["best_palm"].copy(),
+                    finish_rotation=state["best_rotation"].copy(),
+                )
+            age = step - budget["finish_start"]
+            if age >= 16 or (
+                age >= 4
+                and self._near(
+                    proprio, budget["finish_palm"], budget["finish_rotation"], 0.005
+                )
+            ):
+                return self._final_release(obs, "part_deadline_measured_best_estimate_open")
+            state["event"] = "part_deadline_return_to_measured_best_pose"
+            return self._final_motion(
+                proprio, budget["finish_palm"], budget["finish_rotation"], state["grip"]
+            )
+        # The deadline cannot license opening at the lifted align pose or at an
+        # unsafe lateral offset. Continue the existing guarded local descent.
+        palm = state["release"] - state["rotation"] @ self.held
+        goal = palm.copy()
+        lateral = np.linalg.norm(ee[:2] - palm[:2])
+        angle = np.linalg.norm(
+            cv2.Rodrigues(state["rotation"] @ _rotation(proprio).T)[0]
+        )
+        if lateral > 0.006 or angle > 0.15:
+            goal[2] = max(ee[2], palm[2] + 0.010)
+        if budget.get("exhausted", False):
+            state["event"] = "part_budget_spent_guarded_descent_only"
+            return self._final_motion(proprio, goal, state["rotation"], state["grip"])
+        error = lateral + max(0.0, float(ee[2] - palm[2]))
+        if error < budget.get("best_error", float("inf")) - 0.0005:
+            budget.update(best_error=error, last_progress_step=step)
+        if "search_start" not in budget and (
+            step - budget.get("last_progress_step", step) >= 12
+            or step >= budget["effective"]
+        ):
+            budget["search_start"] = step
+        if "search_start" in budget:
+            elapsed = step - budget["search_start"]
+            if elapsed < 48:
+                index = min(11, elapsed // 4)
+                offset = _placement_spiral(2)[index]
+                yaw = (
+                    math.radians((0, 1, 2, 3, 4, 5, 4, 3, 2, 1, 0, -1)[index])
+                    if abs((state["rotation"] @ self.held_axis)[2]) >= 0.95
+                    else 0.0
+                )
+                rotation = rz(yaw) @ state["rotation"]
+                goal = state["release"] + np.r_[offset, 0.0] - rotation @ self.held
+                # Never search laterally across the lip while too low.
+                if lateral > 0.006:
+                    goal[2] = max(ee[2], palm[2] + 0.010)
+                state["event"] = "part_budget_bounded_local_search"
+                return self._final_motion(proprio, goal, rotation, state["grip"])
+            if elapsed < 64:
+                # Revisit the closest measured XY, at the actual practical
+                # opening height; the measured safe-open test still decides.
+                best = state["best_palm"]
+                if np.linalg.norm(best[:2] - palm[:2]) <= 0.004:
+                    goal[:2] = best[:2]
+                state["event"] = "part_budget_best_reachable_opening"
+            else:
+                budget["exhausted"] = True
+                if self._part_safe_open(obs, best_effort=True):
+                    return self._final_release(
+                        obs, "part_budget_best_effort_near_seat_open"
+                    )
+                state["event"] = "part_budget_spent_guarded_descent_only"
+                return self._final_motion(
+                    proprio, goal, state["rotation"], state["grip"]
+                )
+        else:
+            state["event"] = "part_budget_guarded_descent"
+        return self._final_motion(proprio, goal, state["rotation"], state["grip"])
+
     def _advance_final_placement(self, obs, views, act_seconds):
         state = self.final_state
         proprio = obs["proprio"]
         step = int(obs["step"])
         ee = np.asarray(proprio["ee_pos"])
         age = step - self.stage_step
+        if self.part_release_budget is not None and type(self.part_release_step) is int:
+            return self._advance_part_placement(obs, views)
         if (
             step >= getattr(self, "step_limit", STOP_STEP) - 96
             or act_seconds >= getattr(self, "act_limit_s", 55.0) - 8
