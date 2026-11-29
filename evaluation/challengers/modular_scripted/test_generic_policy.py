@@ -1,11 +1,13 @@
 """Regression checks for observation-only sequencing and held retries."""
 
+import base64
 import io
 import unittest
 from contextlib import redirect_stdout
 from types import SimpleNamespace
 from unittest.mock import patch
 
+import cv2
 import numpy as np
 
 from . import generic_policy as module
@@ -224,6 +226,31 @@ class GenericEpisodeContract(unittest.TestCase):
         self.assertEqual(module.placement_state(assignment, tray, {}), "satisfied")
         tray["nut_m36"] = self.part([-0.082, 0.016, 0.045])
         self.assertEqual(module.placement_state(assignment, tray, {}), "unsatisfied")
+
+    def test_optical_provider_receives_one_allowed_packet_before_predictions(self):
+        ok, jpeg = cv2.imencode(".jpg", np.zeros((360, 640, 3), dtype=np.uint8))
+        self.assertTrue(ok)
+        images = dict.fromkeys(module.ROLES, base64.b64encode(jpeg).decode())
+        packet = dict(self.obs(0), images=images, goal=images, task_id="do-not-read")
+        calls = []
+
+        class Optical:
+            def set_observation(self, observation):
+                calls.append(("observe", tuple(observation)))
+
+            def predict(self, bgr, role):
+                calls.append(("predict", role))
+                return {"detections": (), "camera_from_fixture": None}
+
+        policy = module.TrainedGenericPolicy()
+        policy._reset(packet["episode_id"])
+        policy.perception = Optical()
+        policy._observe(packet, all_views=True)
+        self.assertEqual(
+            calls,
+            [("observe", ("episode_id", "step", "images", "goal", "proprio"))]
+            + [("predict", role) for role in 2 * module.ROLES],
+        )
 
 
 if __name__ == "__main__":

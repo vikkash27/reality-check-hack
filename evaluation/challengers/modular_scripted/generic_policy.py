@@ -169,9 +169,12 @@ class TrainedGenericPolicy(Policy):
 
     def load(self):
         weights = Path(os.environ.get("RC_WEIGHTS_DIR", "/weights"))
-        self.perception = Perception(weights, require_production=True)
+        self.perception = self._load_perception(weights)
         self.perception.warmup()
         self.episode = None
+
+    def _load_perception(self, weights):
+        return Perception(weights, require_production=True)
 
     def _reset(self, episode):
         self.episode = episode
@@ -204,6 +207,14 @@ class TrainedGenericPolicy(Policy):
         self.replans = 0
 
     def _observe(self, obs, *, all_views):
+        set_observation = getattr(self.perception, "set_observation", None)
+        if set_observation is not None:
+            set_observation(
+                {
+                    key: obs[key]
+                    for key in ("episode_id", "step", "images", "goal", "proprio")
+                }
+            )
         if self.goals is None:
             self.goals = {
                 role: self.perception.predict(decode(obs["goal"][role]), role)
@@ -406,6 +417,9 @@ class TrainedGenericPolicy(Policy):
                 )
             self.reason = "dispatch_observed_unsatisfied_assignment"
             self.skill = GenericSkill(self.active, obs["step"], self.command.copy())
+            # Both the skill's immediate recovery and the episode's replan
+            # spend from the same physical retry budget.
+            self.skill.retry = self.retry
             return self._execute(obs, already_fresh=True)
         return self._scan(obs, "unresolved_support_dependency")
 

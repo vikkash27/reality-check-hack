@@ -36,6 +36,8 @@ TRAINED_FILES = (
     "servo.py",
 )
 TRAINED_ENTRY = "modular_scripted.generic_policy:TrainedGenericPolicy"
+OPTICAL_ENTRY = "modular_scripted.optical_policy:OpticalGenericPolicy"
+OPTICAL_FILES = (*TRAINED_FILES, "optical_perception.py", "optical_policy.py")
 
 
 def _json(path, payload):
@@ -48,6 +50,55 @@ def _sha(path):
         for block in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(block)
     return digest.hexdigest()
+
+
+def _source_revision(repo, revision):
+    return subprocess.check_output(
+        ["git", "-C", str(repo), "rev-parse", "--verify", revision + "^{commit}"],
+        text=True,
+    ).strip()
+
+
+def _stage_participant(participant, repo, commit, files, entry_point):
+    support = subprocess.check_output(
+        [
+            "git",
+            "-C",
+            str(repo),
+            "archive",
+            BASELINE,
+            "kinematics.py",
+            "ATTRIBUTION.md",
+            "scripts",
+        ],
+    )
+    with tarfile.open(fileobj=io.BytesIO(support)) as archive:
+        archive.extractall(participant, filter="data")
+    package = participant / "modular_scripted"
+    package.mkdir()
+    for name in files:
+        source = "evaluation/challengers/modular_scripted/" + name
+        (package / name).write_bytes(
+            subprocess.check_output(
+                ["git", "-C", str(repo), "show", f"{commit}:{source}"]
+            )
+        )
+    _json(
+        participant / "manifest.json",
+        {
+            "schema_version": 3,
+            "contract": "v0",
+            "entry_point": entry_point,
+        },
+    )
+
+
+def _capsule_files(stage):
+    return {
+        path.relative_to(stage).as_posix(): _sha(path)
+        for path in sorted(stage.rglob("*"))
+        if path.is_file()
+    }
 
 
 def _anchors(fixture_spec):
@@ -210,22 +261,7 @@ def export_trained(
             "Mixed production exports require a separately labelled candidate"
         )
 
-    commit = subprocess.check_output(
-        ["git", "-C", str(repo), "rev-parse", "--verify", revision + "^{commit}"],
-        text=True,
-    ).strip()
-    support = subprocess.check_output(
-        [
-            "git",
-            "-C",
-            str(repo),
-            "archive",
-            BASELINE,
-            "kinematics.py",
-            "ATTRIBUTION.md",
-            "scripts",
-        ]
-    )
+    commit = _source_revision(repo, revision)
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as temporary:
         stage = Path(temporary) / "candidate"
@@ -233,26 +269,7 @@ def export_trained(
         weights = stage / "weights"
         participant.mkdir(parents=True)
         weights.mkdir()
-        with tarfile.open(fileobj=io.BytesIO(support)) as archive:
-            archive.extractall(participant, filter="data")
-
-        package = participant / "modular_scripted"
-        package.mkdir()
-        for name in TRAINED_FILES:
-            source = "evaluation/challengers/modular_scripted/" + name
-            (package / name).write_bytes(
-                subprocess.check_output(
-                    ["git", "-C", str(repo), "show", f"{commit}:{source}"]
-                )
-            )
-        _json(
-            participant / "manifest.json",
-            {
-                "schema_version": 3,
-                "contract": "v0",
-                "entry_point": TRAINED_ENTRY,
-            },
-        )
+        _stage_participant(participant, repo, commit, TRAINED_FILES, TRAINED_ENTRY)
 
         model_manifest = {
             "schema": "modular-perception-onnx-v1",
@@ -297,11 +314,45 @@ def export_trained(
             "training": training,
             "validation": validation,
             "validation_certificate": authorization,
-            "files": {
-                path.relative_to(stage).as_posix(): _sha(path)
-                for path in sorted(stage.rglob("*"))
-                if path.is_file()
-            },
+            "files": _capsule_files(stage),
+        }
+        _json(stage / "receipt.json", receipt)
+        stage.rename(output)
+    return receipt
+
+
+def export_optical(output, *, optical_weights, repo=ROOT, revision="HEAD"):
+    """Freeze a separate optical entrant and its explicit geometry assets."""
+    output = Path(output).resolve()
+    if output.exists():
+        raise FileExistsError(output)
+    assets = Path(optical_weights).resolve()
+    asset_paths = sorted(assets.rglob("*"))
+    asset_files = [p for p in asset_paths if p.is_file()]
+    if not assets.is_dir() or not asset_files:
+        raise ValueError(
+            "Optical export requires the provider's explicit offline assets"
+        )
+    if any(p.is_symlink() for p in asset_paths):
+        raise ValueError("Optical snapshot assets must be ordinary files")
+    commit = _source_revision(repo, revision)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=output.parent) as temporary:
+        stage = Path(temporary) / "candidate"
+        participant = stage / "participant"
+        participant.mkdir(parents=True)
+        _stage_participant(participant, repo, commit, OPTICAL_FILES, OPTICAL_ENTRY)
+        for asset in asset_files:
+            destination = stage / "weights" / asset.relative_to(assets)
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(asset, destination)
+        receipt = {
+            "schema": "modular-optical-candidate-v1",
+            "mode": "optical",
+            "observation_only": True,
+            "challenger_revision": commit,
+            "support_source_revision": BASELINE,
+            "files": _capsule_files(stage),
         }
         _json(stage / "receipt.json", receipt)
         stage.rename(output)
@@ -357,6 +408,9 @@ def main():
     p = argparse.ArgumentParser(__doc__)
     p.add_argument("output", type=Path)
     p.add_argument(
+        "--optical-weights", type=Path, help="explicit optical provider asset directory"
+    )
+    p.add_argument(
         "--segment", type=Path, help="verified production segment export directory"
     )
     p.add_argument(
@@ -395,6 +449,14 @@ def main():
         a.pose_validation,
         a.validation_dataset,
     )
+    if a.optical_weights:
+        if any(trained_inputs) or a.allow_mixed_production:
+            p.error("choose one optical or trained mode for each immutable export")
+        result = export_optical(
+            a.output, optical_weights=a.optical_weights, revision=a.revision
+        )
+        print(json.dumps({"output": str(a.output), "files": len(result["files"])}))
+        return
     if any(trained_inputs):
         if not all(trained_inputs):
             p.error(
