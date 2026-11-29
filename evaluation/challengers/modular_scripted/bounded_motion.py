@@ -261,6 +261,45 @@ def _active_retreat(command, measured, velocity, grip, reason, *, grasp_descent=
     )
 
 
+def _descent_scale(actions, command, measured):
+    """Estimate a conservative scale before exact swept validation."""
+    largest = max(np.max(np.abs(action["values"])) for action in actions)
+    joint_scale = min(1.0, MAX_INCREMENT / largest) if largest else 1.0
+    factor, reason = 1.0, "joint_increment" if joint_scale < 1.0 else None
+    initial_points = _grasp_points(command)
+    measured_heights = _grasp_points(measured)[:, 2]
+    available_lead = np.maximum(
+        0.0, GRASP_DESCENT_LEAD - (measured_heights - initial_points[:, 2])
+    )
+    cursor = command.copy()
+    previous_points = initial_points
+    previous_flange = origins(command)[-2:]
+    for action in actions:
+        cursor = cursor + np.asarray(action["values"], dtype=float) * joint_scale
+        points = _grasp_points(cursor)
+        downward = float(np.max(previous_points[:, 2] - points[:, 2]))
+        if downward > GRASP_DESCENT_SPEED * DT:
+            factor = min(factor, GRASP_DESCENT_SPEED * DT / downward)
+            reason = reason or "grasp_descent_speed"
+        cumulative = initial_points[:, 2] - points[:, 2]
+        moving_down = cumulative > 1e-12
+        if moving_down.any():
+            lead_scale = float(
+                np.min(available_lead[moving_down] / cumulative[moving_down])
+            )
+            if lead_scale < 1.0:
+                factor = min(factor, lead_scale)
+                reason = reason or "grasp_descent_target_lead"
+        flange = origins(cursor)[-2:]
+        distance = float(np.linalg.norm(flange - previous_flange, axis=1).max())
+        if distance > SPEED * DT:
+            factor = min(factor, SPEED * DT / distance)
+            reason = reason or "commanded_tool0_speed"
+        previous_points, previous_flange = points, flange
+    scale = joint_scale * factor
+    return (scale * 0.95 if scale < 1.0 else 1.0), reason
+
+
 def _descent_chunk(response, source, command, measured, velocity, grip):
     """Reuse one measured state for at most four fully checked control rows."""
     actions = source[:4]
@@ -280,35 +319,39 @@ def _descent_chunk(response, source, command, measured, velocity, grip):
             target = next_target
         return rows, target, None
 
-    rows, target, reason = scaled_rows(1.0)
-    if reason is None:
-        if len(actions) == len(source):
-            return response, target, None
-        return (
-            _response(response, source[:4]),
-            target,
-            "bounded:grasp_descent_observation_horizon",
-        )
-    first_reason = reason
-    low, high = 0.0, 1.0
-    best = None
-    # Maximise bounded progress instead of repeatedly rounding down to the next
-    # power of two and returning a single row. No predicted measured motion is
-    # used: the complete chunk stays within the same fresh 2 mm lead envelope.
-    for _ in range(10):
-        factor = (low + high) / 2
+    factor, first_reason = _descent_scale(actions, command, measured)
+    # One exact verification is enough on the common path. Geometry/curvature
+    # can make the endpoint estimate optimistic, so shrink and recheck when
+    # necessary. Every emitted row passes the complete original swept checks.
+    for _ in range(12):
+        if factor <= 0.0:
+            break
         rows, target, reason = scaled_rows(factor)
         if reason is None:
-            low = factor
-            best = (rows, target)
-        else:
-            high = factor
-    if best is not None:
-        rows, target = best
-        if max(np.linalg.norm(row["values"]) for row in rows) >= 1e-6:
-            return _response(response, rows), target, f"bounded:{first_reason}:chunk"
+            if factor == 1.0:
+                if len(actions) == len(source):
+                    return response, target, None
+                return (
+                    _response(response, source[:4]),
+                    target,
+                    "bounded:grasp_descent_observation_horizon",
+                )
+            if max(np.linalg.norm(row["values"]) for row in rows) >= 1e-6:
+                return (
+                    _response(response, rows),
+                    target,
+                    f"bounded:{first_reason}:chunk",
+                )
+            break
+        first_reason = first_reason or reason
+        factor *= 0.5
     return _active_retreat(
-        command, measured, velocity, grip, first_reason, grasp_descent=True
+        command,
+        measured,
+        velocity,
+        grip,
+        first_reason or "grasp_descent_target_lead",
+        grasp_descent=True,
     )
 
 

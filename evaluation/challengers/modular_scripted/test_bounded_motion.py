@@ -259,6 +259,84 @@ class GraspDescentTests(unittest.TestCase):
         ]
         np.testing.assert_allclose(ratios, np.repeat(ratios[0], 4))
 
+    def test_real_step123_uses_one_exact_four_row_verification(self):
+        measured = np.array(
+            [
+                -3.0716593495645874,
+                -1.8888681979877482,
+                -2.1399540880430297,
+                -0.6835775708383472,
+                1.570758395498222,
+                -0.5639890728405988,
+            ]
+        )
+        velocity = np.array(
+            [
+                0.04170791095216451,
+                0.029444524298298882,
+                0.032213692771593215,
+                -0.05943529470477677,
+                0.00042792692549261264,
+                -0.24767432228422256,
+            ]
+        )
+        command = np.array(
+            [
+                -3.0687781935930216,
+                -1.8868268436592364,
+                -2.1377623395911636,
+                -0.6877531784267213,
+                1.5707665197419491,
+                -0.5815803494997289,
+            ]
+        )
+        original = chunk(
+            [
+                action(
+                    [
+                        9.291977973757692e-05,
+                        -0.00691527740261888,
+                        -0.0020967496452641843,
+                        0.009000000000000008,
+                        1.2568545716407087e-06,
+                        8.8866701650675e-05,
+                    ],
+                    1.0,
+                )
+                for _ in range(4)
+            ]
+        )
+        with patch.object(motion, "_path_reason", wraps=motion._path_reason) as checked:
+            result, target, reason = motion.guard_chunk(
+                original, command, packet(measured, velocity), 1.0, grasp_descent=True
+            )
+        self.assertEqual(len(result["actions"]), 4)
+        self.assertLessEqual(checked.call_count, 8)
+        self.assertIn("grasp_descent", reason)
+        self.check_slow(result, command, measured)
+        np.testing.assert_allclose(
+            target, command + np.sum([r["values"] for r in result["actions"]], axis=0)
+        )
+
+    def test_estimated_scale_is_still_exactly_checked_and_shrunk(self):
+        original = chunk([action(self.descent(0.004)) for _ in range(4)])
+        real = motion._descent_path_reason
+        calls = []
+
+        def first_candidate_fails(start, target, measured):
+            calls.append(1)
+            return "workspace" if len(calls) == 1 else real(start, target, measured)
+
+        with patch.object(
+            motion, "_descent_path_reason", side_effect=first_candidate_fails
+        ):
+            result, _, _ = motion.guard_chunk(
+                original, HOME, packet(), 0.28, grasp_descent=True
+            )
+        self.assertGreater(len(calls), 4)
+        self.assertEqual(len(result["actions"]), 4)
+        self.check_slow(result, HOME, HOME)
+
     def test_descent_observation_horizon_is_four_rows(self):
         original = chunk([action(self.descent(0.00002)) for _ in range(16)])
         result, _, reason = motion.guard_chunk(
