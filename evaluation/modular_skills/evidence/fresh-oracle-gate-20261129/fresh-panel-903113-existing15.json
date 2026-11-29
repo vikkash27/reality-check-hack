@@ -1,0 +1,268 @@
+{
+  "candidate_under_test": "existing15",
+  "cases": [
+    {
+      "panel": "held_out",
+      "profile": "eval",
+      "seed": 903113,
+      "task": "ours_stand_b16"
+    },
+    {
+      "panel": "held_out",
+      "profile": "eval",
+      "seed": 903113,
+      "task": "ours_pocket_n24"
+    },
+    {
+      "panel": "held_out",
+      "profile": "eval",
+      "seed": 903113,
+      "task": "ours_b16_n24_any_b"
+    },
+    {
+      "panel": "held_out",
+      "profile": "eval",
+      "seed": 903113,
+      "task": "ours_b16_n24_ord_b"
+    },
+    {
+      "panel": "held_out",
+      "profile": "eval",
+      "seed": 903113,
+      "task": "ours_b16_n24_ord_n"
+    },
+    {
+      "panel": "held_out",
+      "profile": "eval",
+      "seed": 903113,
+      "task": "ours_b24_n24_any_b"
+    },
+    {
+      "panel": "held_out",
+      "profile": "eval",
+      "seed": 903113,
+      "task": "ours_b24_n24_ord_b"
+    },
+    {
+      "panel": "held_out",
+      "profile": "eval",
+      "seed": 903113,
+      "task": "ours_b24_n24_ord_n"
+    },
+    {
+      "panel": "held_out",
+      "profile": "eval",
+      "seed": 903113,
+      "task": "ours_b24_n36_any_b"
+    },
+    {
+      "panel": "held_out",
+      "profile": "eval",
+      "seed": 903113,
+      "task": "ours_b24_n36_ord_b"
+    },
+    {
+      "panel": "held_out",
+      "profile": "eval",
+      "seed": 903113,
+      "task": "ours_b24_n36_ord_n"
+    },
+    {
+      "panel": "held_out",
+      "profile": "eval",
+      "seed": 903113,
+      "task": "ours_b30_n24_any_b"
+    },
+    {
+      "panel": "held_out",
+      "profile": "eval",
+      "seed": 903113,
+      "task": "ours_b30_n24_ord_b"
+    },
+    {
+      "panel": "held_out",
+      "profile": "eval",
+      "seed": 903113,
+      "task": "ours_b30_n24_ord_n"
+    },
+    {
+      "panel": "held_out",
+      "profile": "eval",
+      "seed": 903113,
+      "task": "ours_b30_n36_ord_b"
+    },
+    {
+      "panel": "held_out",
+      "profile": "eval",
+      "seed": 903113,
+      "task": "ours_b30_n36_ord_n"
+    },
+    {
+      "panel": "held_out",
+      "profile": "eval",
+      "seed": 903113,
+      "task": "ours_n24_n30"
+    },
+    {
+      "panel": "held_out",
+      "profile": "eval",
+      "seed": 903113,
+      "task": "ours_n24_n36"
+    },
+    {
+      "panel": "held_out",
+      "profile": "eval",
+      "seed": 903113,
+      "task": "ours_tray_n36_hole_b24"
+    },
+    {
+      "panel": "held_out",
+      "profile": "eval",
+      "seed": 903113,
+      "task": "ours_washer_on_b24"
+    },
+    {
+      "panel": "public",
+      "profile": "public",
+      "seed": 900000,
+      "task": "bolt_to_tray"
+    },
+    {
+      "panel": "public",
+      "profile": "public",
+      "seed": 900001,
+      "task": "bolt_to_tray"
+    },
+    {
+      "panel": "public",
+      "profile": "public",
+      "seed": 900002,
+      "task": "bolt_to_tray"
+    },
+    {
+      "panel": "public",
+      "profile": "public",
+      "seed": 900003,
+      "task": "bolt_to_tray"
+    },
+    {
+      "panel": "public",
+      "profile": "public",
+      "seed": 900000,
+      "task": "bolt_and_nut_to_fixture"
+    },
+    {
+      "panel": "public",
+      "profile": "public",
+      "seed": 900001,
+      "task": "bolt_and_nut_to_fixture"
+    },
+    {
+      "panel": "public",
+      "profile": "public",
+      "seed": 900002,
+      "task": "bolt_and_nut_to_fixture"
+    },
+    {
+      "panel": "public",
+      "profile": "public",
+      "seed": 900003,
+      "task": "bolt_and_nut_to_fixture"
+    }
+  ],
+  "frozen_at_utc": "2026-11-29T02:03:43.833415+00:00",
+  "gate": {
+    "max_steps": 1200,
+    "minimum_fresh_held_out_success": 9,
+    "minimum_public_success": 6
+  },
+  "known_exclusions": {
+    "historical9_disjoint_fresh_seed": 901107,
+    "manifest_max_reserved_seed": 900199,
+    "manifest_reserved_seed_count": 11264,
+    "overlaps_training_seed_bands": false,
+    "previous_debug_seed": 900000
+  },
+  "manifest_sha256": "504ee00fbab9a76861dd956774d5db77c66c2e7db16fa19d90b41ff7f5339d08",
+  "one_unseen_seed": 903113,
+  "preexisting_candidate_sources": {
+    "existing12": {
+      "core_commit": "60da1e443ba7c8f14bae070e6c0de3e8ee861541",
+      "historical_runs": "rc-e-oracle-full-path-e6e89aa",
+      "skill_commit": "5dc4ef567f3911da55a1694b56dc9d95931a8962",
+      "source_files_sha256": {
+        "evaluation/challengers/modular_scripted/__init__.py": "3ca2893e1cb7d73826d003f1ba31ea895372882dd5d660cd64303d9a567a841b",
+        "evaluation/challengers/modular_scripted/export.py": "869b02da84fa59a6b4f501ce2224dead4943e4fffe45f4285fa4fc20027c0881",
+        "evaluation/challengers/modular_scripted/generic_policy.py": "1d827eb591c9319e58b306c5151f971a1c6ed4a6d2f50353784a96e09208fa8c",
+        "evaluation/challengers/modular_scripted/generic_skills.py": "e6e89aa1a02488c1fb3f1df98c938b4c7c9ea568be987f897455a9dcc38a6600",
+        "evaluation/challengers/modular_scripted/goal_assignment.py": "42254fdc6e1a0406a77a498346f04d36dd2386a7443017c41eeea57deaa44028",
+        "evaluation/challengers/modular_scripted/perception.py": "8ef9fa1d4514580cb11cd19af5727597c89e3dff54d95176a4ccf4d3d431a031",
+        "evaluation/challengers/modular_scripted/policy.py": "43f1a247c9577ce1a6d7f4d6c948656bbfa8f6b6d595425cd02518ce8ca429cb",
+        "evaluation/challengers/modular_scripted/quality.py": "2dbc1391e58ce432a9c9ff2917617d2d4a2c36b8f8b864f790585d9cfea4a327",
+        "evaluation/challengers/modular_scripted/reacquire.py": "fde0542d8bbc6eede780fd2c8a81cd8aa3f7093861e28590806786b8becaa097",
+        "evaluation/challengers/modular_scripted/safety.py": "ac6beef724a66d5a08e8adb4f7303fd6ff2163723117f80f73fd23b8a077e099",
+        "evaluation/challengers/modular_scripted/servo.py": "c77f6773aa7b559282bb9dd69f8c12fcdfd2a54c102e325e7dc09519c30a71ed",
+        "evaluation/challengers/modular_scripted/test_generic_policy.py": "7c151d35c105642a6fa33a8b48eac303319889ad6e6af16553a1cdf9bfeddd69",
+        "evaluation/challengers/modular_scripted/test_generic_skills.py": "25653e18354cd5d121a7a7de859bccdcc5bf4d61057bc6f1c66cb634e78bb8ec",
+        "evaluation/challengers/modular_scripted/test_goal_assignment.py": "2d999b6810feb79215cba489621befb499187197fb81539231048baa5138d703",
+        "evaluation/challengers/modular_scripted/test_perception.py": "9712bb27e0f8ab7aedb58c08c8cc66183f82f0c2df7b42557b4f5224fcda3696",
+        "evaluation/challengers/modular_scripted/test_quality.py": "f421b07b583d0e6db98d5fb427a4ae2dbec72dcdcf7247a7d4073bd2e464a216",
+        "kinematics.py": "50556d2e72ec56760f7d5f016e6f9d17c334085c04c4a39fd534b6284d94ded5"
+      }
+    },
+    "existing15": {
+      "historical_runs": "rc-e-oracle-full-path-nut-ef2d927",
+      "source_files_sha256": {
+        "evaluation/challengers/modular_scripted/__init__.py": "3ca2893e1cb7d73826d003f1ba31ea895372882dd5d660cd64303d9a567a841b",
+        "evaluation/challengers/modular_scripted/export.py": "869b02da84fa59a6b4f501ce2224dead4943e4fffe45f4285fa4fc20027c0881",
+        "evaluation/challengers/modular_scripted/generic_policy.py": "1d827eb591c9319e58b306c5151f971a1c6ed4a6d2f50353784a96e09208fa8c",
+        "evaluation/challengers/modular_scripted/generic_skills.py": "ef2d927ac90c50ad716ad2bf4dc8a792fa45ad66241f81beaf154aa7c4d7d0e0",
+        "evaluation/challengers/modular_scripted/goal_assignment.py": "42254fdc6e1a0406a77a498346f04d36dd2386a7443017c41eeea57deaa44028",
+        "evaluation/challengers/modular_scripted/perception.py": "8ef9fa1d4514580cb11cd19af5727597c89e3dff54d95176a4ccf4d3d431a031",
+        "evaluation/challengers/modular_scripted/policy.py": "43f1a247c9577ce1a6d7f4d6c948656bbfa8f6b6d595425cd02518ce8ca429cb",
+        "evaluation/challengers/modular_scripted/quality.py": "2dbc1391e58ce432a9c9ff2917617d2d4a2c36b8f8b864f790585d9cfea4a327",
+        "evaluation/challengers/modular_scripted/reacquire.py": "fde0542d8bbc6eede780fd2c8a81cd8aa3f7093861e28590806786b8becaa097",
+        "evaluation/challengers/modular_scripted/safety.py": "ac6beef724a66d5a08e8adb4f7303fd6ff2163723117f80f73fd23b8a077e099",
+        "evaluation/challengers/modular_scripted/servo.py": "c77f6773aa7b559282bb9dd69f8c12fcdfd2a54c102e325e7dc09519c30a71ed",
+        "evaluation/challengers/modular_scripted/test_generic_policy.py": "7c151d35c105642a6fa33a8b48eac303319889ad6e6af16553a1cdf9bfeddd69",
+        "evaluation/challengers/modular_scripted/test_generic_skills.py": "25653e18354cd5d121a7a7de859bccdcc5bf4d61057bc6f1c66cb634e78bb8ec",
+        "evaluation/challengers/modular_scripted/test_goal_assignment.py": "2d999b6810feb79215cba489621befb499187197fb81539231048baa5138d703",
+        "evaluation/challengers/modular_scripted/test_perception.py": "9712bb27e0f8ab7aedb58c08c8cc66183f82f0c2df7b42557b4f5224fcda3696",
+        "evaluation/challengers/modular_scripted/test_quality.py": "f421b07b583d0e6db98d5fb427a4ae2dbec72dcdcf7247a7d4073bd2e464a216",
+        "kinematics.py": "50556d2e72ec56760f7d5f016e6f9d17c334085c04c4a39fd534b6284d94ded5"
+      }
+    },
+    "historical9": {
+      "core_commit": "60da1e443ba7c8f14bae070e6c0de3e8ee861541",
+      "historical_runs": "rc-e-oracle-full-alternate-427b14c",
+      "skill_commit": "ead02c85e23e62d5e1fee1059d2d86e0b00c233b",
+      "source_files_sha256": {
+        "evaluation/challengers/modular_scripted/__init__.py": "3ca2893e1cb7d73826d003f1ba31ea895372882dd5d660cd64303d9a567a841b",
+        "evaluation/challengers/modular_scripted/export.py": "869b02da84fa59a6b4f501ce2224dead4943e4fffe45f4285fa4fc20027c0881",
+        "evaluation/challengers/modular_scripted/generic_policy.py": "1d827eb591c9319e58b306c5151f971a1c6ed4a6d2f50353784a96e09208fa8c",
+        "evaluation/challengers/modular_scripted/generic_skills.py": "427b14c4bd6e771c34a8254cbc51ecba9a66257b88a1ef8b2f61d2e0dd18fb69",
+        "evaluation/challengers/modular_scripted/goal_assignment.py": "42254fdc6e1a0406a77a498346f04d36dd2386a7443017c41eeea57deaa44028",
+        "evaluation/challengers/modular_scripted/perception.py": "8ef9fa1d4514580cb11cd19af5727597c89e3dff54d95176a4ccf4d3d431a031",
+        "evaluation/challengers/modular_scripted/policy.py": "43f1a247c9577ce1a6d7f4d6c948656bbfa8f6b6d595425cd02518ce8ca429cb",
+        "evaluation/challengers/modular_scripted/quality.py": "2dbc1391e58ce432a9c9ff2917617d2d4a2c36b8f8b864f790585d9cfea4a327",
+        "evaluation/challengers/modular_scripted/reacquire.py": "fde0542d8bbc6eede780fd2c8a81cd8aa3f7093861e28590806786b8becaa097",
+        "evaluation/challengers/modular_scripted/safety.py": "ac6beef724a66d5a08e8adb4f7303fd6ff2163723117f80f73fd23b8a077e099",
+        "evaluation/challengers/modular_scripted/servo.py": "c77f6773aa7b559282bb9dd69f8c12fcdfd2a54c102e325e7dc09519c30a71ed",
+        "evaluation/challengers/modular_scripted/test_generic_policy.py": "7c151d35c105642a6fa33a8b48eac303319889ad6e6af16553a1cdf9bfeddd69",
+        "evaluation/challengers/modular_scripted/test_generic_skills.py": "25653e18354cd5d121a7a7de859bccdcc5bf4d61057bc6f1c66cb634e78bb8ec",
+        "evaluation/challengers/modular_scripted/test_goal_assignment.py": "2d999b6810feb79215cba489621befb499187197fb81539231048baa5138d703",
+        "evaluation/challengers/modular_scripted/test_perception.py": "9712bb27e0f8ab7aedb58c08c8cc66183f82f0c2df7b42557b4f5224fcda3696",
+        "evaluation/challengers/modular_scripted/test_quality.py": "f421b07b583d0e6db98d5fb427a4ae2dbec72dcdcf7247a7d4073bd2e464a216",
+        "kinematics.py": "50556d2e72ec56760f7d5f016e6f9d17c334085c04c4a39fd534b6284d94ded5"
+      }
+    }
+  },
+  "previous_manifest_sha256": "4bc43dbf7faae180c9ff885136581897fbde906c6e7e713da3725bd5eb0cc4e6",
+  "schema": "modular-preregistered-oracle-gate-v1",
+  "sensor_swap_condition": {
+    "explicit_optical_only_admissible_after_oracle_gate": true,
+    "learned_optic_heads_require_production_map_proof": true,
+    "minimum_fresh_held_out_success": 9,
+    "minimum_public_success": 6
+  }
+}
