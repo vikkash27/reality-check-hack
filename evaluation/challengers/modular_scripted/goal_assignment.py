@@ -47,6 +47,7 @@ class Part:
     xyz: np.ndarray
     confidence: float
     views: list
+    support_base: tuple[float, float, float] | None = None
 
 
 def _localize(views):
@@ -85,6 +86,18 @@ def _localize(views):
         part = _triangulate(rows)
         if part is not None:
             result[name] = part
+    for view in views.values():
+        support = view.get("observed_support")
+        if support is not None and support.class_name in result:
+            part = result[support.class_name]
+            if np.linalg.norm(part.xyz[:2] - support.base_xyz[:2]) <= 0.025:
+                part.support_base = support.base_xyz
+                part.xyz[:] = support.base_xyz
+                part.xyz[2] += 0.5 * (
+                    HEAD_HEIGHT[SIZE[support.class_name]]
+                    + int(support.class_name.split("x")[1]) / 1000
+                )
+                part.confidence = max(part.confidence, support.confidence)
     return result
 
 
@@ -137,6 +150,8 @@ def _triangulate(rows):
 
 def _standing_supported(goal, length):
     """Look for the tip high above the tray floor in a non-overhead silhouette."""
+    if goal.support_base is not None:
+        return True
     xyz = goal.xyz.copy()
     xyz[2] = 0.004 + length
     for _, _, _, camera, mask in goal.views:
@@ -160,7 +175,7 @@ def _destination(source, goal, goals, clause):
     # Only consider the destination after the subject qualifier.
     clause = re.sub(r"\b(?:nearer|nearest|closest) (?:to )?(?:the )?tray\b", "", clause)
     if re.search(
-        r"\b(shank|post|peg|stud)\b|(?:on|onto|over|around) (?:the |a )?(?:standing |upright )?bolt",
+        r"\b(shank|post|peg|stud)\b|(?:on|onto|over|around) (?:the |a )?(?:standing |upright )?(?:m\d+ )?bolt",
         clause,
     ):
         matches = [
@@ -306,6 +321,525 @@ TARGET_NOUN = (
 )
 
 
+@dataclass(frozen=True)
+class StandingSupport:
+    """Upright bolt axis in fixture metres, plus the actual agreeing masks."""
+
+    class_name: str
+    base_xyz: tuple[float, float, float]
+    confidence: float
+    masks: dict
+
+
+def _support_pixels(view, image, *, rgb_components=False):
+    cam = view.get("camera_from_fixture")
+    if cam is None or image is None:
+        return []
+    # Bright neutral printed PLA against the practice table. A learned bolt
+    # mask can still propose a dark or partly occluded observation.
+    parts = []
+    if rgb_components:
+        bgr = image.astype(np.int16)
+        neutral = (bgr.mean(2) > 90) & (np.ptp(bgr, axis=2) < 42)
+        _, indices, stats, centers = cv2.connectedComponentsWithStats(
+            neutral.astype(np.uint8)
+        )
+        for i, (x, y, w, h, area) in enumerate(stats[1:], 1):
+            if not (15 <= area <= 5500 and 3 <= w <= 120 and 3 <= h <= 120):
+                continue
+            parts.append(
+                (centers[i], (x, y, w, h), indices[y : y + h, x : x + w] == i, None)
+            )
+    for det in view["detections"]:
+        if not det["class_name"].startswith("bolt_") or det["confidence"] < 0.5:
+            continue
+        mask = np.asarray(det["mask"], dtype=np.uint8)
+        x, y, w, h = cv2.boundingRect(mask)
+        if w < 3 or h < 3:
+            continue
+        ys, xs = np.nonzero(mask)
+        parts.append(
+            (
+                np.array([xs.mean(), ys.mean()]),
+                (x, y, w, h),
+                mask[y : y + h, x : x + w].astype(bool),
+                det["class_name"],
+            )
+        )
+    return parts
+
+
+def _project_support(points, cam):
+    camera_points = points @ np.asarray(cam["rotation"]).T + cam["translation"]
+    return (camera_points[:, :2] / camera_points[:, 2, None]) * cam["focal"] + [
+        319.5,
+        179.5,
+    ]
+
+
+def _support_template(center, name, cam):
+    diameter = SIZE[name]
+    height = HEAD_HEIGHT[diameter]
+    length = int(name.split("x")[1]) / 1000
+    angles = np.arange(16) * 2 * np.pi / 16
+    circle = np.column_stack((np.cos(angles), np.sin(angles)))
+    head = np.column_stack([circle * (HEAD_WIDTH[diameter] * 0.53), np.zeros(16)])
+    shaft = np.column_stack([circle * (diameter * 0.0005), np.full(16, height)])
+    points = (
+        np.vstack([head, head + [0, 0, height], shaft, shaft + [0, 0, length]]) + center
+    )
+    uv = np.rint(_project_support(points, cam)).astype(np.int32)
+    x, y = uv.min(0)
+    w, h = uv.max(0) - [x, y] + 1
+    if (
+        x < 0
+        or y < 0
+        or x + w > 640
+        or y + h > 360
+        or not (3 <= w <= 150 and 3 <= h <= 150)
+    ):
+        return None
+    uv -= np.array([x, y], dtype=np.int32)
+    mask = np.zeros((h, w), np.uint8)
+    for half in (uv[:32], uv[32:]):
+        cv2.fillConvexPoly(mask, cv2.convexHull(half), 1)
+    ys, xs = np.nonzero(mask)
+    return np.array([x + xs.mean(), y + ys.mean()]), (x, y, w, h), mask.astype(bool)
+
+
+def _mask_overlap(template, component, tolerance):
+    # The offset accounts only for measured sub-frame calibration jitter.
+    uv, (x, y, w, h), mask = template
+    center, (a, b, c, d), actual, _ = component
+    shift = np.rint(center - uv).astype(int)
+    if np.linalg.norm(shift) > tolerance:
+        return 0.0
+    x += shift[0]
+    y += shift[1]
+    x0, y0 = max(x, a), max(y, b)
+    x1, y1 = min(x + w, a + c), min(y + h, b + d)
+    if x0 >= x1 or y0 >= y1:
+        return 0.0
+    intersect = np.count_nonzero(
+        mask[y0 - y : y1 - y, x0 - x : x1 - x]
+        & actual[y0 - b : y1 - b, x0 - a : x1 - a]
+    )
+    return intersect / (np.count_nonzero(mask) + np.count_nonzero(actual) - intersect)
+
+
+def _visible_surface(xy):
+    x, y = xy
+    if abs(y) < 0.115 and -0.026 < x < 0.125:
+        # A seated bolt's exposed head is not a standing support.
+        return 0.115
+    return 0.004 if abs(y) < 0.111 and -0.121 < x < -0.026 else 0.0
+
+
+def observe_standing_support(images, views, *, rgb_components=False):
+    """Fit the shank AND broad head in wrist and at least one side camera.
+
+    images maps camera roles to uint8 BGR; views uses Perception.predict's
+    schema. The known bolt dimensions are metric hypotheses. No support is
+    inferred from a bare fixture landmark or from a task name.
+    """
+    from .perception import pixel_to_fixture
+
+    cams = {
+        k: v["camera_from_fixture"]
+        for k, v in views.items()
+        if v.get("camera_from_fixture") is not None and k in images
+    }
+    if "wrist" not in cams or len(cams) < 2:
+        return None
+    parts = {
+        k: _support_pixels(views[k], images[k], rgb_components=rgb_components)
+        for k in cams
+    }
+    wrist = cams["wrist"]
+    hypotheses = []
+    for candidate in parts["wrist"]:
+        uv, _, _, tag = candidate
+        for name in [tag] if tag else [n for n in SIZE if n.startswith("bolt_")]:
+            diameter = SIZE[name]
+            length = int(name.split("x")[1]) / 1000
+            mid = 0.38 * (length + HEAD_HEIGHT[diameter])
+            center = pixel_to_fixture(uv, wrist, mid)
+            if center is None or np.linalg.norm(center[:2]) > 0.8:
+                continue
+            floor = _visible_surface(center[:2])
+            center = pixel_to_fixture(uv, wrist, floor + mid)
+            center[2] = floor
+            tpl = _support_template(center, name, wrist)
+            if tpl is None:
+                continue
+            # Align the predicted *shape centroid* with the observation; the
+            # visible silhouette centroid need not lie on the support axis.
+            corrected = pixel_to_fixture(uv + (uv - tpl[0]), wrist, floor + mid)
+            center[:2] = corrected[:2]
+            tpl = _support_template(center, name, wrist)
+            score = _mask_overlap(tpl, candidate, 4) if tpl else 0.0
+            if score < 0.60:
+                continue
+            used = {"wrist": candidate}
+            side_scores = []
+            for role, cam in cams.items():
+                if role == "wrist" or abs(cam["rotation"][2, 2]) > 0.88:
+                    continue
+                tpl = _support_template(center, name, cam)
+                if tpl is None:
+                    continue
+                best = (0.0, None)
+                for part in parts[role]:
+                    if part[3] and part[3] != name:
+                        continue
+                    value = _mask_overlap(tpl, part, 9)
+                    if value > best[0]:
+                        best = (value, part)
+                if best[0] >= 0.60:
+                    used[role] = best[1]
+                    side_scores.append(best[0])
+            if side_scores:
+                quality = min(score, max(side_scores))
+                hypotheses.append((quality, name, center.copy(), used))
+    if not hypotheses:
+        return None
+    hypotheses.sort(key=lambda x: -x[0])
+    quality, name, center, used = hypotheses[0]
+    for rival, other, point, _ in hypotheses[1:]:
+        if (
+            other != name or np.linalg.norm(point[:2] - center[:2]) > 0.018
+        ) and quality - rival < 0.09:
+            return None
+    masks = {}
+    for role, (_, (x, y, w, h), part, _) in used.items():
+        mask = np.zeros((360, 640), bool)
+        mask[y : y + h, x : x + w] = part
+        masks[role] = mask
+    return StandingSupport(name, tuple(center), quality, masks)
+
+
+def _attach_support(views, support):
+    result = dict(views)
+    for role, mask in support.masks.items():
+        dets = views[role]["detections"]
+        same = [
+            d
+            for d in dets
+            if d["class_name"] == support.class_name and d["confidence"] >= 0.35
+        ]
+        if len(same) > 1:
+            return None
+        if (
+            same
+            and np.count_nonzero(mask & same[0]["mask"])
+            / max(1, min(mask.sum(), same[0]["mask"].sum()))
+            < 0.35
+        ):
+            return None
+        if not same:
+            for det in dets:
+                if (
+                    det["confidence"] >= 0.60
+                    and np.count_nonzero(mask & det["mask"])
+                    / max(1, np.count_nonzero(mask))
+                    > 0.50
+                ):
+                    return None
+            x, y, w, h = cv2.boundingRect(mask.astype(np.uint8))
+            row = {
+                "class_name": support.class_name,
+                "class_id": CLASSES.index(support.class_name),
+                "confidence": support.confidence,
+                "mask": mask,
+                "box_xyxy": np.array([x, y, x + w, y + h]),
+            }
+            dets = [*dets, row]
+        result[role] = dict(views[role], detections=dets, observed_support=support)
+    return result
+
+
+def _goal_shank(images, views, support):
+    """A ring can hide the head. Confirm exposed upper shank in real goal RGB."""
+    name = support.class_name
+    floor = np.array(support.base_xyz)
+    diameter = SIZE[name]
+    length = int(name.split("x")[1]) / 1000
+    angles = np.arange(16) * 2 * np.pi / 16
+    circle = np.column_stack((np.cos(angles), np.sin(angles))) * diameter * 0.0005
+    head = HEAD_HEIGHT[diameter]
+    outline = (
+        np.vstack(
+            [
+                np.column_stack((circle, np.full(16, z)))
+                for z in (head + 0.50 * length, head + length)
+            ]
+        )
+        + floor
+    )
+    masks = {}
+    for role, image in images.items():
+        cam = views.get(role, {}).get("camera_from_fixture")
+        if cam is None:
+            continue
+        uv = np.rint(_project_support(outline, cam)).astype(np.int32)
+        roi = np.zeros(image.shape[:2], np.uint8)
+        cv2.fillConvexPoly(roi, cv2.convexHull(uv), 1)
+        # Registration can shift the projected outline slightly. Estimate
+        # local contrast against the table/scene on either side of the shaft.
+        if roi.sum() < 12:
+            continue
+        surrounding = cv2.dilate(roi, np.ones((13, 13), np.uint8)).astype(
+            bool
+        ) & ~roi.astype(bool)
+        brightness = image.mean(2)
+        neutral = (brightness > 90) & (np.ptp(image.astype(np.int16), axis=2) < 42)
+        inside = roi.astype(bool)
+        if not surrounding.any() or np.mean(neutral[inside]) < 0.59:
+            continue
+        if (
+            np.median(brightness[inside]) - np.percentile(brightness[surrounding], 25)
+            < 18
+        ):
+            continue
+        masks[role] = inside & neutral
+    if len(masks) < 2 or "wrist" not in masks:
+        return None
+    return StandingSupport(name, support.base_xyz, support.confidence, masks)
+
+
+def register_support_views(
+    current_images, current_views, goal_images, goal_views, proprio=None
+):
+    """Use measured fixture silhouettes if the keypoint head is unavailable.
+
+    The frozen participant's wrist calibration and right optical registration
+    are validated against visible masks, never against a reset or task ID.
+    """
+    import base64
+
+    from fixture.perception import _fixture, _fixture_vertices, _project, _side_camera
+    from kinematics import HOME, TABLE_Z, rz, wrist_camera
+    from registration import _silhouette_fit
+    from tray import goal_wrist_camera
+    from vision import fixture
+
+    def fixture_image(img, view):
+        choices = [
+            d
+            for d in view.get("detections", ())
+            if d["class_name"] == "fixture" and d["confidence"] >= 0.35
+        ]
+        if len(choices) > 1:
+            return None
+        if not choices:
+            return img
+        synthetic = np.zeros_like(img)
+        synthetic[np.asarray(choices[0]["mask"], bool)] = [230, 230, 20]
+        return synthetic
+
+    def encoded(img):
+        return base64.b64encode(cv2.imencode(".png", img)[1]).decode("ascii")
+
+    if (
+        not goal_images
+        or not {"wrist", "right"}.issubset(goal_images)
+        or "wrist" not in current_images
+    ):
+        return None
+    g = fixture_image(goal_images["wrist"], goal_views.get("wrist", {}))
+    r = fixture_image(goal_images["right"], goal_views.get("right", {}))
+    c = fixture_image(current_images["wrist"], current_views.get("wrist", {}))
+    if any(x is None for x in (g, r, c)):
+        return None
+    g_wire = encoded(g)
+    fixture_pose = _fixture(g_wire)
+    if fixture_pose is None:
+        return None
+    origin, yaw = fixture_pose
+    rotation = rz(yaw)
+    base = np.r_[origin, TABLE_Z]
+    target = (origin + rotation[:2, :2] @ [-0.0735, 0.0], yaw + np.pi / 2)
+
+    def fit(img, camera):
+        contours, _ = cv2.findContours(
+            fixture(img).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE
+        )
+        return (
+            _silhouette_fit(
+                max(contours, key=cv2.contourArea), img.shape[:2], target, camera
+            )
+            if contours
+            else 0.0
+        )
+
+    gcam = max(
+        (goal_wrist_camera(None), goal_wrist_camera(HOME)), key=lambda cam: fit(g, cam)
+    )
+    if fit(g, gcam) < 0.78:
+        return None
+    if proprio is None:
+        cmask, gmask = fixture(c), fixture(g)
+        if np.sum(cmask & gmask) / max(1, np.sum(cmask | gmask)) < 0.90:
+            return None
+        ccam = gcam
+    else:
+        ccam = wrist_camera(proprio)
+        if fit(c, ccam) < 0.78:
+            return None
+    right = _side_camera(encoded(r), g_wire)
+    if fit(r, right) < 0.72:
+        return None
+
+    def add(views, wrist, wrist_image):
+        out = dict(views)
+        for role, (eye, axes, focal) in (("wrist", wrist), ("right", right)):
+            v = views.get(role, {"detections": [], "fixture_keypoints": None})
+            if v.get("camera_from_fixture") is None:
+                R = np.diag([1.0, -1.0, 1.0]) @ axes.T
+                contour_image = wrist_image if role == "wrist" else r
+                contours, _ = cv2.findContours(
+                    fixture(contour_image).astype(np.uint8),
+                    cv2.RETR_EXTERNAL,
+                    cv2.CHAIN_APPROX_SIMPLE,
+                )
+                if not contours:
+                    continue
+                obs = np.zeros(contour_image.shape[:2], np.uint8)
+                cv2.drawContours(
+                    obs, [cv2.convexHull(max(contours, key=cv2.contourArea))], -1, 1, 1
+                )
+                hull = cv2.convexHull(
+                    np.rint(
+                        _project(_fixture_vertices(origin, yaw), (eye, axes, focal))
+                    ).astype(np.int32)
+                )
+                pred = np.zeros_like(obs)
+                cv2.polylines(pred, [hull], True, 1, 1)
+                d0 = cv2.distanceTransform(1 - obs, cv2.DIST_L2, 3)[pred.astype(bool)]
+                d1 = cv2.distanceTransform(1 - pred, cv2.DIST_L2, 3)[obs.astype(bool)]
+                rmse = float(np.sqrt(np.mean(np.r_[d0, d1] ** 2)))
+                out[role] = dict(
+                    v,
+                    camera_from_fixture={
+                        "rotation": R @ rotation,
+                        "translation": R @ (base - eye),
+                        "focal": focal,
+                        "inliers": 0,
+                        "reprojection_rmse_px": rmse,
+                        "method": "fixture_silhouette",
+                    },
+                )
+        return out
+
+    return add(current_views, ccam, c), add(goal_views, gcam, g)
+
+
+def _added_material(
+    current_images, goal_images, current_views, goal_views, support, source
+):
+    """Require a changed bright rim by the bolt head in a registered fixed view."""
+    diameter = SIZE[support.class_name]
+    floor = np.array(support.base_xyz)
+    head = HEAD_HEIGHT[diameter]
+    outer = {
+        "washer_m12": 0.024,
+        "washer_m16": 0.030,
+        "washer_m20": 0.037,
+        "washer_m33": 0.060,
+    }.get(source) or 1.7 * SIZE[source] / 1000
+    inner = (SIZE[source] + (1 if source.startswith("washer") else 0)) * 0.001
+    a = np.arange(24) * 2 * np.pi / 24
+    c = np.column_stack((np.cos(a), np.sin(a)))
+    for role in ("right", "left", "wrist"):
+        if role not in current_images or role not in goal_images:
+            continue
+        cam = goal_views.get(role, {}).get("camera_from_fixture")
+        cur = current_views.get(role, {}).get("camera_from_fixture")
+        if cam is None or cur is None:
+            continue
+        pts = (
+            np.vstack(
+                [
+                    np.column_stack((c * outer / 2, np.full(24, z)))
+                    for z in (head, head + THICKNESS[source])
+                ]
+            )
+            + floor
+        )
+        uv = _project_support(pts, cam)
+        if np.max(np.linalg.norm(uv - _project_support(pts, cur), axis=1)) > 1.5:
+            continue
+        roi = np.zeros((360, 640), np.uint8)
+        cv2.fillConvexPoly(roi, cv2.convexHull(np.rint(uv).astype(np.int32)), 1)
+        shank = (
+            np.column_stack((c * inner / 2, np.full(24, head + THICKNESS[source])))
+            + floor
+        )
+        cv2.fillConvexPoly(
+            roi,
+            cv2.convexHull(np.rint(_project_support(shank, cam)).astype(np.int32)),
+            0,
+        )
+        before = current_images[role].astype(np.int16)
+        after = goal_images[role].astype(np.int16)
+        delta = (after - before).mean(2)
+        added = (delta > 18) & (np.ptp(after, axis=2) < 48) & roi.astype(bool)
+        if added.sum() >= max(8, 0.075 * roi.sum()):
+            return True
+    return False
+
+
+def ground_support_views(
+    current_images,
+    current_views,
+    goal_images,
+    goal_views,
+    *,
+    source_class=None,
+    proprio=None,
+):
+    """Return augmented current and goal views or None when evidence disagrees.
+
+    Call only for a requested nut/washer-on-standing-bolt relation. The same
+    augmented predictions can be used for inference and subsequent verification.
+    Goal-free instruction fallback requires two current observations.
+    """
+    if any(
+        current_views.get(r, {}).get("camera_from_fixture") is None
+        for r in ("wrist", "right")
+    ):
+        registered = register_support_views(
+            current_images, current_views, goal_images, goal_views, proprio
+        )
+        if registered is None:
+            return None
+        current_views, goal_views = registered
+    support = observe_standing_support(current_images, current_views)
+    if support is None:
+        return None
+    current = _attach_support(current_views, support)
+    if current is None:
+        return None
+    goals = goal_views
+    if goal_images:
+        if source_class not in THICKNESS or not _added_material(
+            current_images,
+            goal_images,
+            current_views,
+            goal_views,
+            support,
+            source_class,
+        ):
+            return None
+        verified = _goal_shank(goal_images, goal_views, support)
+        if verified is None:
+            return None
+        goals = _attach_support(goal_views, verified)
+        if goals is None:
+            return None
+    return current, goals, support
+
+
 def _selectors_match(clause, name, dest):
     """Bind *every* metric token to its noun. Unknown or unbound sizes veto."""
     seat, _, _, support = dest
@@ -403,13 +937,19 @@ def _text_destination(name, clause, current, views, prior):
             ):
                 continue
             # This bound supports table or tray floor. Never assume a raised pedestal.
-            if -0.026 < part.xyz[0] < 0.125 and abs(part.xyz[1]) < 0.115:
+            if (
+                part.support_base is None
+                and -0.026 < part.xyz[0] < 0.125
+                and abs(part.xyz[1]) < 0.115
+            ):
                 continue
             floor = (
                 0.004
                 if -0.121 < part.xyz[0] < -0.026 and abs(part.xyz[1]) < 0.111
                 else 0.0
             )
+            if part.support_base is not None:
+                floor = part.support_base[2]
             xyz = (*part.xyz[:2], floor + HEAD_HEIGHT[diameter] + THICKNESS[name] / 2)
             dest = ("on:" + bolt, xyz, "over_shank", bolt)
             if _selectors_match(clause, name, dest):
@@ -491,7 +1031,14 @@ def _text_destination(name, clause, current, views, prior):
 
 
 def infer_assignments(
-    instruction, current_views, goal_views, *, completed=()
+    instruction,
+    current_views,
+    goal_views,
+    *,
+    completed=(),
+    current_images=None,
+    goal_images=None,
+    proprio=None,
 ) -> list[Assignment]:
     """Return a complete ordered plan; [] means abstain and reobserve.
 
@@ -515,6 +1062,31 @@ def infer_assignments(
         instruction,
     ):
         return []
+    if current_images is not None and re.search(
+        r"\b(shank|post|peg|stud)\b|(?:on|onto|over|around) (?:the |a )?(?:standing |upright )?(?:m\d+ )?bolt",
+        instruction,
+    ):
+        noun = PART_PATTERN.search(instruction)
+        observed = {
+            d["class_name"]
+            for view in current_views.values()
+            for d in view.get("detections", ())
+            if d["confidence"] >= 0.35
+        }
+        sources = _candidates(noun[1], instruction, {}, observed) if noun else []
+        if len(sources) != 1 or sources[0] not in THICKNESS:
+            return []
+        grounded = ground_support_views(
+            current_images,
+            current_views,
+            goal_images,
+            goal_views,
+            source_class=sources[0],
+            proprio=proprio,
+        )
+        if grounded is None:
+            return []
+        current_views, goal_views, _ = grounded
     current, goals = _localize(current_views), _localize(goal_views)
     observed = {
         d["class_name"]
