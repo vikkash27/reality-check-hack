@@ -1,0 +1,134 @@
+{
+  "schema": "ssd-staging-local-probe-v1",
+  "fixture": "/private/tmp/mod-label-pilot-d-shard",
+  "scope": "local host real corrected-pilot RGB/labels; no cloud throughput claim",
+  "probe_root": "/private/tmp/rc-ssd-functional-7kyzco3h",
+  "results": [
+    {
+      "status": "PASS",
+      "kind": "segment",
+      "dataset": "/private/tmp/rc-ssd-functional-7kyzco3h/stage-1",
+      "files": 240,
+      "bytes": 33351725,
+      "reused_files": 0,
+      "workers": 1,
+      "planning_seconds": 0.002963375001854729,
+      "copy_seconds": 0.1173229160012852,
+      "elapsed_seconds": 0.12028691600062302,
+      "counts": {
+        "val": 12,
+        "train": 108,
+        "test": 0
+      },
+      "parent_split_sha256": "772c7aa77860cfa60b952fede45342e1ea704a00b316575114dab813690ac574",
+      "staging_plan_sha256": "b6230e6dd7ee3f8af40a06669138601c2a3beb59505b749b64b50cbe6146fb70",
+      "index_sha256": "45fea3796fadb97ec6663ed0744984532639dce75871a7dc0817defb83c4ade5",
+      "available_ephemeral_bytes": 10034696192
+    },
+    {
+      "status": "PASS",
+      "kind": "segment",
+      "dataset": "/private/tmp/rc-ssd-functional-7kyzco3h/stage-16",
+      "files": 240,
+      "bytes": 33351725,
+      "reused_files": 0,
+      "workers": 16,
+      "planning_seconds": 0.003038291000848403,
+      "copy_seconds": 0.044854166997538414,
+      "elapsed_seconds": 0.047893250000925036,
+      "counts": {
+        "val": 12,
+        "train": 108,
+        "test": 0
+      },
+      "parent_split_sha256": "772c7aa77860cfa60b952fede45342e1ea704a00b316575114dab813690ac574",
+      "staging_plan_sha256": "b6230e6dd7ee3f8af40a06669138601c2a3beb59505b749b64b50cbe6146fb70",
+      "index_sha256": "babcf6a3e0a8a1b87026eb1ecde34074539569c1a493165c8763abe58840696f",
+      "available_ephemeral_bytes": 10000515072
+    }
+  ],
+  "resume": {
+    "status": "PASS",
+    "kind": "segment",
+    "dataset": "/private/tmp/rc-ssd-functional-7kyzco3h/stage-16",
+    "files": 240,
+    "bytes": 33351725,
+    "reused_files": 239,
+    "workers": 16,
+    "planning_seconds": 0.002783249998174142,
+    "copy_seconds": 0.036496208998869406,
+    "elapsed_seconds": 0.03927966599803767,
+    "counts": {
+      "val": 12,
+      "train": 108,
+      "test": 0
+    },
+    "parent_split_sha256": "772c7aa77860cfa60b952fede45342e1ea704a00b316575114dab813690ac574",
+    "staging_plan_sha256": "b6230e6dd7ee3f8af40a06669138601c2a3beb59505b749b64b50cbe6146fb70",
+    "index_sha256": "babcf6a3e0a8a1b87026eb1ecde34074539569c1a493165c8763abe58840696f",
+    "available_ephemeral_bytes": 10000502784
+  },
+  "fast": {
+    "status": "PASS",
+    "kind": "pose",
+    "dataset": "/private/tmp/rc-ssd-functional-7kyzco3h/fast",
+    "files": 72,
+    "bytes": 9985804,
+    "reused_files": 0,
+    "workers": 8,
+    "planning_seconds": 0.0012864579985034652,
+    "copy_seconds": 0.014929917000699788,
+    "elapsed_seconds": 0.01621658300064155,
+    "counts": {
+      "val": 12,
+      "train": 24,
+      "test": 0
+    },
+    "parent_split_sha256": "772c7aa77860cfa60b952fede45342e1ea704a00b316575114dab813690ac574",
+    "staging_plan_sha256": "71913ffffa0fb18b20e10fd30808ae0f5c8be7b66e278edf0262a14438edc4eb",
+    "index_sha256": "600ea0a54f9d565bc5119c547851c2001b0e9420b91364ec874ab3378c3635b6",
+    "available_ephemeral_bytes": 9990209536
+  },
+  "overlay": {
+    "status": "PASS",
+    "kind": "segment",
+    "dataset": "/private/tmp/rc-ssd-functional-7kyzco3h/overlay-stage",
+    "files": 240,
+    "bytes": 33351726,
+    "reused_files": 0,
+    "workers": 8,
+    "planning_seconds": 0.002842417001374997,
+    "copy_seconds": 0.04424387499966542,
+    "elapsed_seconds": 0.047086500002478715,
+    "counts": {
+      "val": 12,
+      "train": 108,
+      "test": 0
+    },
+    "parent_split_sha256": "772c7aa77860cfa60b952fede45342e1ea704a00b316575114dab813690ac574",
+    "staging_plan_sha256": "a4207cb58b62e8cf6c3300e8dc2bd591b2c51e9c339185640391f0dafc35f4cf",
+    "index_sha256": "4b78359e6dc922ad8647ba7d1a31f04e1a7342d63178badb8fe9a5d56c9c863c",
+    "available_ephemeral_bytes": 9956028416
+  },
+  "structured_failure": {
+    "parent_id": "479b0b870e1b20be748ed60d",
+    "source": "/private/tmp/mod-label-pilot-d-shard/segment/images/train/479b0b870e1b20be748ed60d-eval-goal-right.png",
+    "original_source": "/private/tmp/mod-label-pilot-d-shard/segment/images/train/479b0b870e1b20be748ed60d-eval-goal-right.png",
+    "original_sha256": "0146c88aebbbb8e64db1db7ca98d7db2bd7c5246d58d179f1cfea20fd5f4681c",
+    "local_path": "/private/tmp/rc-ssd-functional-7kyzco3h/failure-test/segment/images/train/corrupt.png",
+    "relative": "segment/images/train/corrupt.png",
+    "expected_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "observed_sha256": "0146c88aebbbb8e64db1db7ca98d7db2bd7c5246d58d179f1cfea20fd5f4681c",
+    "error_type": "ValueError",
+    "error": "Copied payload differs from expected content hash"
+  },
+  "checks": [
+    "240 destination hashes",
+    "120 actual PNG decodes",
+    "protected reserve excluded",
+    "same val IDs fast/main",
+    "239 reused and1localcorruption repaired",
+    "structured SHA failure",
+    "approved derived label lineage"
+  ]
+}
