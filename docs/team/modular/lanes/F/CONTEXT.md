@@ -31,3 +31,11 @@ The deployment uses explicit collect.spawn() and persists root and child IDs. It
 Local archive-to-v3 export and official aggregation both passed. One358frame compact archive materialised and exported in26.71s to11425429bytes. Aggregation0.112s. Reload checked numeric actions,states,20Hz timestamps,instruction andall6camera tensor shapes. Every final file is SHA256certified. GOP20 sampled readback PSNR35.63–38.67dB.
 
 At the measured264–361s productive recorder timing, ideal200worker source throughput is about33–45accepted/minute before mixed-route failures and startup. Planning ETA1k around30minutes after full200concurrency plus export tail,3k about90minutes. Production observed throughput remains pending. The earlier20/60minute estimate was optimistic for richer room renders and is superseded.
+
+## Production launch at 01:38:45 GMT
+
+Source 01fda19 is pushed on data/mod-demo-dagger. Deployed app rc-modular-f-demos. Durable root call fc-01M8JF8R2ZP7ADTZKRB3JP6G8P runs f-demo-production-20261129-0139. Dedicated Volume rc-modular-demos-20261129-f1 stores /demos/f-demo-production-20261129-0139/plan.json, calls.json, progress.json and immutable episode TAR/metadata/receipt leaves. Initial concurrency is 64. It expands after a two-archive official-runtime export/aggregate check, then fills 200 live slots as parents complete. Healthy and completed saved FunctionCalls are reused on recovery.
+
+The compact smoke finished 4/4 accepted, zero clamps or stops. Mean worker 335.84 seconds, controller wall 396.19 seconds. Source cost estimate was $0.0473 plus controller overhead. Final fourth source seed140500 took388.13seconds and has archive SHA25657470522be79a107eeccf2301a8b4ed4d8f04667f764576af01e5a40e14132e2.
+
+Frozen snapshot roots will be /snapshots/f-demo-production-20261129-0139/accepted-1000/dataset and accepted-3000/dataset. Each includes conversion.json, READY.json and train/provenance/episodes.json. Shared 32-episode shards live under /v3-shards/<content-hash>. Every source block is hash-pinned, split-certified and reloaded before publication. Actual 1k/3k counts, timestamps, output hashes and throughput will be recorded as they arrive.
