@@ -1,0 +1,23 @@
+# A — MOD-LABEL
+
+Task MOD-LABEL; input a5d812c247e9dd159aba339d7578d69693b02e86; branch data/mod-label-wave.
+Owned paths: this lane file, rc-modal/rc_modal.py CPU orchestration, data_pipeline/modular_perception and focused validation.
+Expected artifact: corrected 25-scene pilot followed by bounded 497-shard labelled render wave on rc-data, plus eligible snapshot inputs for B.
+Acceptance: exact hash verification, six images per parent, unique parents, office only validation and non-office training, >=10k valid image allowlist including validation.
+
+Status: inspecting corrected sources and available CPU execution environment. No new cloud app submitted. Old label-pilot-20261129b and all earlier outputs excluded.
+Budget: additional Modal ceiling $90 including retries and CPU/RAM/storage. No GPU training authorised for this lane.
+
+## Corrected pilot submitted — 00:55 UTC
+Run `labels-corrected-pilot-20261129c`, one 25-seed shard, rc-data; log `/private/tmp/mod-label-pilot-c.log`. Detached remote coordinator survives local client exit. Source uses original organiser engine from `/Users/vikkash/.codex/worktrees/modular-integration/reality-check-hack/.local/contestant-pack`, marker pinned 60b22acaa2deda6b93b18d8af04e178f62a7c561.
+Local admission regression tests: 3 PASS; old-run paths, duplicate parents and missing validation rejected. Corrected renderer retains non-office train split; office maps to val. Production not yet approved.
+
+## B interface agreement
+Accepted B's `modular-production-approval-v1` schema. Production will publish `/data/frames/RUN/production_approval.json` only after pilot passes and >=10k fully hash-verified production images include both train and val. It will include status APPROVED, production_run_id, run_root, label_writer_sha256, participant_revision and exact completed shard paths/manifest hashes. Whole-shard overshoot preserves parents. `eligible-10k.json` is immutable at threshold; `progress.json` advances; no output from any earlier run is admitted. B should independently reverify before snapshot copying.
+
+Pilot c app `ap-lS5oG9l34gJbvcFbRQmihG` failed during remote module import before rendering: local source pack preflight incorrectly ran in the container. Corrected preflight to `modal.is_local()`; retry uses fresh run `labels-corrected-pilot-20261129d`. No pilot c images admitted.
+Pilot d app: `ap-zkpbh4gsFNuhSDgFHTNgdM`. Remote coordinator and shard mounted and running, no geometry result yet. Full-wave worst-case CPU/RAM timeout reservation is $15.73; coordinator < $0.05; additional $25 reserved for storage/startup/validation, total < $41 plus pilot/retry. Using official rates B checked: CPU $0.0000131/core/s, RAM $0.00000222/GiB/s, Volume $0.09/GiB/month. No automatic retries. Storage budget assumes 24-hour retention and will be updated from measured pilot bytes; no indefinite storage expense claim.
+
+## Offline verification
+`/Users/vikkash/Downloads/reality-check-practice/engine/.venv/bin/python -m unittest training.modular_perception.test_labels data_pipeline.modular_perception.test_eligibility`: 7 PASS. Python compile of CPU orchestrator and admission module: PASS.
+Runtime safeguards: two CPU and 4GiB RAM per render worker; 900s hard timeout, retries=0, scaledown=2s, max_containers=500; remote coordinator one CPU/2GiB/2400s. Actual concurrent service capacity is not assumed; observe scheduling during wave. 71 tasks ×7 shards ×25 seeds=12,425 unique parents and74,550 current+goal camera images. No new model training.
