@@ -59,6 +59,9 @@ def export(checkpoint, processor, run_receipt, output):
         "lerobot/smolvla_base": {"revision": receipt["base_revision"], "license": "Apache-2.0"},
         "HuggingFaceTB/SmolVLM2-500M-Video-Instruct": {"revision": receipt["processor_revision"], "license": "Apache-2.0"},
     }, indent=2) + "\n")
+    (output / "policy_config.json").write_text(json.dumps({
+        "config_version": 1, "backend": "smolvla", "chunk_size": 16,
+    }, indent=2) + "\n")
     summary = {
         "schema": "rc-smolvla-export-v1", "action_semantics": receipt["action_semantics"],
         "checkpoint_step": int(checkpoint.parent.name),

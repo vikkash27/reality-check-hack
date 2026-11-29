@@ -142,24 +142,24 @@ def cli_args(base, dataset, partition, output, *, batch, workers, steps, log, sa
     volumes={"/data": DATA_VOLUME, "/demos": F_VOLUME.read_only()},
     block_network=True,
 )
-def prepare(dataset_path, derivative_id, manifest_sha):
+def prepare(dataset_path, derivative_id, manifest_sha, source_volume_name):
     source = Path("/demos") / dataset_path
     output = DATA / "datasets" / "g1-smolvla" / derivative_id
     subprocess.run([PYTHON, "/g1/dataset.py", str(source), str(output), manifest_sha], check=True)
     path = output / "conversion.json"
     lineage = json.loads(path.read_text())
-    lineage["source_modal_volume"] = F_VOLUME_NAME
+    lineage["source_modal_volume"] = source_volume_name
     lineage["source_modal_path"] = dataset_path
     path.write_text(json.dumps(lineage, indent=2) + "\n")
     DATA_VOLUME.commit()
     print(json.dumps({"derivative": str(output.relative_to(DATA)), "conversion_sha256": digest(path)}), flush=True)
 
 
-def training_root(root, dataset, smoke):
+def training_root(root, dataset, smoke, source_volume_name):
     conversion = json.loads((root / "conversion.json").read_text())
     if smoke:
         return dataset, conversion
-    if conversion.get("source_modal_volume") != F_VOLUME_NAME:
+    if conversion.get("source_modal_volume") != source_volume_name:
         raise ValueError("Derived dataset binds a different F source volume")
     source_path = Path(conversion["source_modal_path"])
     if source_path.is_absolute() or ".." in source_path.parts:
@@ -259,13 +259,13 @@ def resume_checkpoint(prior_run, dataset_path, manifest_sha, conversion_sha, bat
     block_network=True,
 )
 def train(run_id, dataset_path, manifest_sha, code_revision, min_episodes, smoke, max_seconds, steps, batch,
-          workers, resume_run):
+          workers, resume_run, source_volume_name):
     import importlib.metadata as md
     import torch
 
     root = DATA / dataset_path
     dataset, partition, info = verify_dataset(root, manifest_sha, min_episodes, smoke)
-    dataset, conversion = training_root(root, dataset, smoke)
+    dataset, conversion = training_root(root, dataset, smoke, source_volume_name)
     if md.version("lerobot") != "0.7.0" or torch.cuda.device_count() != 4 or not torch.cuda.is_bf16_supported():
         raise RuntimeError("Smoke and training require LeRobot 0.7.0 and four visible bf16 CUDA devices")
 
@@ -420,10 +420,52 @@ def smoke_cpu(run_id, manifest_sha, code_revision):
         DATA_VOLUME.commit()
 
 
+@APP.function(
+    image=PROBE_IMAGE, cpu=8, memory=24576, timeout=360, max_containers=1,
+    volumes={"/data": DATA_VOLUME, "/sources": BASE_VOLUME.read_only()},
+    block_network=True,
+)
+def export_model(export_id, source_run, checkpoint_step, manifest_sha, release_revision):
+    run = DATA / "training" / "g1-smolvla" / source_run
+    receipt_path = run / "receipt.json"
+    receipt = json.loads(receipt_path.read_text())
+    if receipt["mode"] != "training" or receipt["train_manifest_sha256"] != manifest_sha:
+        raise ValueError("Export must use an audited production training run")
+    marker = run / "committed-checkpoints" / f"{checkpoint_step:08d}.json"
+    details = json.loads(marker.read_text())
+    if not details["checkpoint"].isdecimal():
+        raise ValueError("Expected a numbered committed checkpoint")
+    checkpoint = run / "output" / "checkpoints" / details["checkpoint"]
+    expected = checkpoint_details(checkpoint)
+    if not all(details[key] == value for key, value in expected.items()):
+        raise ValueError("Checkpoint changed after its commit receipt")
+    destination = DATA / "exports" / "g1-smolvla" / export_id
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.mkdir(exist_ok=False)
+    with (destination / "export.json").open("w") as report:
+        subprocess.run([PYTHON, "/g1/export.py", str(checkpoint / "pretrained_model"), str(SOURCES / "processor"),
+                        str(receipt_path), str(destination / "weights")], stdout=report, check=True, timeout=150)
+    runtime_report = destination / "offline-runtime.json"
+    with runtime_report.open("w") as report:
+        env = {**os.environ, "OMP_NUM_THREADS": "6", "TORCH_NUM_THREADS": "6", "HF_HUB_OFFLINE": "1",
+               "TRANSFORMERS_OFFLINE": "1", "PYTHONPATH": "/g1", "HF_HOME": "/tmp/g1-hf-cache"}
+        subprocess.run([PYTHON, "/g1/runtime_check.py", str(destination / "weights"), str(DATA / PILOT / "train")],
+                       env=env, stdout=report, check=True, timeout=150)
+    result = {"weights": str((destination / "weights").relative_to(DATA)), "release_code_revision": release_revision,
+              "training_code_revision": receipt["code_revision"], "checkpoint_optimizer_step": checkpoint_step,
+              "export_manifest_sha256": digest(destination / "weights" / "smolvla_export.json"),
+              "offline_runtime": json.loads(runtime_report.read_text())}
+    (destination / "receipt.json").write_text(json.dumps(result, indent=2) + "\n")
+    DATA_VOLUME.commit()
+    print(json.dumps(result), flush=True)
+    return result
+
+
 @APP.local_entrypoint()
 def main(run_id: str, dataset_path: str, manifest_sha: str, code_revision: str, smoke: bool = False,
          min_episodes: int = 1000, max_seconds: int = 3600, steps: int = 10000, batch: int = 8, workers: int = 4,
-         prepare_only: bool = False, cpu_smoke: bool = False, resume_run: str = ""):
+         prepare_only: bool = False, cpu_smoke: bool = False, resume_run: str = "",
+         export_run: str = "", checkpoint_step: int = 0):
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]+", run_id) or not re.fullmatch(r"[0-9a-f]{64}", manifest_sha):
         raise ValueError("Supply a fresh run id and the immutable train manifest SHA-256")
     if not re.fullmatch(r"[0-9a-f]{40}", code_revision):
@@ -431,6 +473,14 @@ def main(run_id: str, dataset_path: str, manifest_sha: str, code_revision: str, 
     if resume_run and (not re.fullmatch(r"[a-z0-9][a-z0-9-]+", resume_run) or run_id == resume_run
                        or smoke or cpu_smoke or prepare_only):
         raise ValueError("Resume only an earlier production run into a fresh run directory")
+    if export_run:
+        if (not re.fullmatch(r"[a-z0-9][a-z0-9-]+", export_run) or checkpoint_step < 1
+                or resume_run or smoke or cpu_smoke or prepare_only):
+            raise ValueError("Export one immutable production checkpoint into a new export path")
+        call = export_model.spawn(run_id, export_run, checkpoint_step, manifest_sha, code_revision)
+        print(json.dumps({"app": APP.app_id, "function_call": call.object_id,
+                          "export": f"rc-data:/exports/g1-smolvla/{run_id}"}), flush=True)
+        return
     if cpu_smoke:
         if dataset_path != PILOT or smoke or prepare_only:
             raise ValueError("Use only the isolated increment pilot for the supplemental CPU smoke")
@@ -443,7 +493,7 @@ def main(run_id: str, dataset_path: str, manifest_sha: str, code_revision: str, 
     if prepare_only:
         if smoke or path.parts[:1] != ("demos",):
             raise ValueError("Prepare only the frozen F dataset under demos/")
-        call = prepare.spawn(dataset_path, run_id, manifest_sha)
+        call = prepare.spawn(dataset_path, run_id, manifest_sha, F_VOLUME_NAME)
         print(json.dumps({"app": APP.app_id, "function_call": call.object_id,
                           "derived_dataset": f"rc-data:/datasets/g1-smolvla/{run_id}"}), flush=True)
         return
@@ -462,6 +512,6 @@ def main(run_id: str, dataset_path: str, manifest_sha: str, code_revision: str, 
                 or train_partition["manifest_sha256"] != manifest_sha):
             raise ValueError("The committed action derivative does not match the requested production snapshot")
     call = train.spawn(run_id, dataset_path, manifest_sha, code_revision, min_episodes, smoke,
-                       max_seconds, steps, batch, workers, resume_run)
+                       max_seconds, steps, batch, workers, resume_run, F_VOLUME_NAME)
     print(json.dumps({"app": APP.app_id, "function_call": call.object_id, "run_id": run_id,
                       "receipt": f"rc-data:/training/g1-smolvla/{run_id}/receipt.json"}), flush=True)
