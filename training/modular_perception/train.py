@@ -56,6 +56,7 @@ def train(dataset, output, weights, *, kind="segment", epochs=20, batch=256, img
     if not snapshot["counts"]["train"] or not snapshot["counts"]["val"]:
         raise ValueError("Train and validation partitions must be nonempty")
     metadata = dict(schema="modular-perception-training-v1", dataset_sha256=snapshot_hash,
+                    training_source_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
                     kind=kind, initial_weights_sha256=sha256(weights.read_bytes()).hexdigest(),
                     ultralytics=ultralytics.__version__, torch=torch.__version__,
                     world_size=world, epochs=epochs, batch=batch, imgsz=imgsz,

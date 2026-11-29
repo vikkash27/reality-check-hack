@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from hashlib import sha256
 import json
 import os
+import signal
 from pathlib import Path
 import subprocess
 import sys
@@ -88,6 +89,23 @@ def runtime_preflight(job_id: str):
     return result
 
 
+def bounded_command(command, timeout):
+    process = subprocess.Popen(command, env=dict(os.environ, PYTHONPATH='/app'),
+                               cwd='/app', start_new_session=True)
+    try:
+        returncode = process.wait(timeout=timeout)
+    except BaseException:
+        os.killpg(process.pid, signal.SIGTERM)
+        try:
+            process.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            os.killpg(process.pid, signal.SIGKILL)
+            process.wait(timeout=10)
+        raise
+    if returncode:
+        raise subprocess.CalledProcessError(returncode, command)
+
+
 def run_training(kind, dataset, job_id, smoke, smoke_output, resume, deadline_utc):
     from training.modular_perception.certify import verify_certificate
     profile = kind + '-smoke' if smoke else kind
@@ -132,8 +150,7 @@ def run_training(kind, dataset, job_id, smoke, smoke_output, resume, deadline_ut
     volume.commit()
     # A subprocess deadline also leaves time to preserve error metadata before Modal timeout.
     try:
-        subprocess.run(command, check=True, timeout=configuration['timeout'] - 120,
-                       env=dict(os.environ, PYTHONPATH='/app'), cwd='/app')
+        bounded_command(command, configuration['timeout'] - 120)
         request = output / 'reduce_imgsz.request.json'
         if request.exists() and not smoke:
             fallback = json.loads(request.read_text())
@@ -147,8 +164,7 @@ def run_training(kind, dataset, job_id, smoke, smoke_output, resume, deadline_ut
                 raise TimeoutError('512px resume checkpoint saved; insufficient bounded runtime remains')
             save(output / 'fallback_launch.json', dict(command=command, remaining_seconds=remaining_s))
             volume.commit()
-            subprocess.run(command, check=True, timeout=remaining_s,
-                           env=dict(os.environ, PYTHONPATH='/app'), cwd='/app')
+            bounded_command(command, remaining_s)
         proofs = [json.loads((output / f'rank{rank}_training_proof.json').read_text()) for rank in range(world)]
         if any(not row['backward_observed'] or row['optimizer_updates'] < 1 or
                row['parameter_delta_abs_max'] <= 0 for row in proofs):
@@ -210,7 +226,8 @@ def main(stage: str, dataset: str, job_id: str, deadline_utc: str, kind: str = '
     reservation_ledger = reserve(ledger, job_id, profile, deadline_utc=deadline_utc)
     local_output = ROOT / '.local/mod-training-b' / job_id
     save(local_output / 'launch.json', dict(job_id=job_id, stage=stage, kind=kind,
-         dataset=dataset, deadline_utc=deadline_utc, ledger=reservation_ledger))
+         dataset=dataset, deadline_utc=deadline_utc, ledger=reservation_ledger,
+         code_revision=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()))
     if stage == 'prepare':
         result = runtime_preflight.remote(job_id)
     elif stage == 'freeze':

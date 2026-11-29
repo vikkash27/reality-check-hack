@@ -33,3 +33,5 @@ Planned conservative reservations include900s startup+120s drain and25% overhead
 
 ## Verification milestone — 01:01 UTC
 12 focused tests PASS: original4 geometry plus8 admission/budget/deadline guards. AST compilation PASS and Modal wrapper import PASS. Reserved CPU-only runtimepreflight launched with log `/private/tmp/b-training-preflight.log`; image currentlybuilding, appID tofollow. GPU jobs0; modelmetrics unavailable; no10k snapshot yet. Full conservative envelope: prepare,freeze,bothsmokes,bothfullruns plus25USDbuild/storage is below100USD (well within350). Worst-case reservations include900sstartup+120sdrain and25%overhead; actualelapsed spendstill pending.
+
+CPU runtime preflight app `ap-Ma7auHEtUTi726W1V4qCZV` ([Modal](https://modal.com/apps/vikkash27/main/ap-Ma7auHEtUTi726W1V4qCZV)) is building pinned CUDA runtime onCPU; zeroGPU jobs. Initial implementation milestone commit2f91d72. A corrected pilotPASS and production run `labels-corrected-wave-20261129a` is active; only `/data/frames/labels-corrected-wave-20261129a/production_approval.json` may admit v1. Its approval is pending.
