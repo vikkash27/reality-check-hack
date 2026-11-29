@@ -58,8 +58,10 @@ D is running on GPT-6.2 Sol. The preliminary *simulator-truth teacher* baseline 
 
 | Check | Result | Evidence |
 | --- | --- | --- |
-| Modal profile and secrets | Partial | `modal profile current` returned `vikkash27`; secret listing succeeded. Created `huggingface` with `HF_TOKEN`. A named `bfl` secret is missing and the project has no supplied `BFL_API_KEY`; requested secure entry in Modal. |
+| Modal profile and secrets | Pass | Profile `vikkash27`, environment `main`. Live container `ap-mvTHpgLO76on7s0RkC6vkZ` verified the nonempty key `HF_TOKEN` from `huggingface` and the nonempty key `black_forest_labs` from `custom-secret`. For BFL jobs bind `custom-secret` and read `os.environ['black_forest_labs']`. The standard key `BFL_API_KEY` is absent. No secret values were printed. |
 | Hugging Face login and upload | Pass | Logged in as `vikkash27`. Created an isolated branch in public `vikkash27/reality-check-adaptive-policy`, uploaded a test file, and verified anonymous readback at `8529e7b2f4473c6770f0d7d91e2b63ffe225b9d1`. This commit is an upload test, not a model candidate. |
 | GitHub authentication and push | Pass | `gh auth status` succeeded as `vikkash27`; policy repo role ADMIN; actual push to `runtime/modular-integration` succeeded. |
 | uv and practice install | Pass | uv 0.12.1, pinned pack 60b22aca, `cd runner && uv sync --group practice` exit 0, `python -m rc_runner.practice --help` exit 0 inside that runner. |
 | Docker | Pass | `docker info` returned Docker Desktop server 29.7.2 with 12 CPUs. |
+
+At 01:06 the CLI matrix is fully green. The observation-only public baseline finished 5/8, with 2/8 meeting all three quality gates. Tray went 2/4: the two bolt successes had precision 1.0 in 296 and 194 steps; the washers reached a protective stop at step 184 and a timeout. Fixture went 3/4: one timeout; the successes took 808, 692 and 1,031 steps at precision 0.917, 0.632 and 0.443. These are local results for the prior entrant, with no new leaderboard submission.
