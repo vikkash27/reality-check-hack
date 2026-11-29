@@ -31,3 +31,13 @@ Actual safety-enforced M16 tray recorder:256steps,score97.2882,Q1,accepted,exact
 New opt-in `from data_pipeline.modular_coverage.expert import SimulatorTruthExpert`; same `(env,mujoco)` constructor and `.act(step)->(finite7,phase)` interface as ExistingTeachers. Adds dimension-aware lying M24/M30 bore plans and flat nut/washer tray or washer bore plans. Baseline remains `ExistingTeachers`. Extensions are experimental pending paired physical measurements. Upright/leaning starts, edge nuts, standing-tray and washer stacking remain explicit unsupported.
 
 Candidate6ec2f2b added native successes for flat nuts to tray: M24 seed2030000 (388steps,Q1), M30 seeds2040000/1 (432/419steps,Q1). Initial M36/washer lower phases hit force stops; increasing clearance for a paired correction. Candidate v1 remains preserved. Real local human data located at ~/.cache/reality-check-data/raw/reality-check-dataset@39a058fa; inspecting read-only, no correction applied.
+
+## Current measured expert revision
+
+9e82621 fixes nut-flat grasp direction, keeps40mm release clearance, compensates actual live object-to-palm offset before lower and reports grasp loss as failed attempt. Same14case bank:9successes versus4 at6ec2f2b, all five measured flat-part tasks now have successes (M24/M30/M36 nut tray, washer tray, washer bore). All measured successes Q1 except washer-bore seed2160003 Q0.9959. Four unsupported starts, one M30 bore plane:left protective stop. No broad sweep launched. Artifacts /private/tmp/c-expert-candidate-v{1,2,3}.json; v3 revision field HEAD-candidate-v3 denotes exact9e82621. Extended bore skills remain unsafe/experimental; no accepted bore demos claimed.
+
+Recorder now exposes `--teacher baseline|truth-v1` and persists a composite teacher_revision hash plus every teacher source hash. `--resume` only skips complete immutable attempts with exact parent/teacher lineage. Baseline is the compatibility default. New expert recording and roundtrip are next.
+
+Read-only real-data audit: cached snapshot39a058fa0a71ab0ae60dbdc14a83bab9e4964551 has90episodes (59JSON human,31MCAP),22410frames; no in-episode J6 jumps over pi. Actions equal next measured joint states exactly across22320in-episode pairs. Conversion metadata explicitly calls them inferred achieved targets, not original controller commands. Therefore no unwrapping or relabelling applied, and this snapshot is not mixed with commanded-target sim imitation. Official v3.0 revision verification underway.
+
+Actual baseline native LeRobot reload passed:256frames; indices0/128/255 all six current/goal views pixel-exact, action/state float32 tolerance3e-7, instruction exact. Fresh ACT command parses and validates against installed0.7.0; CPU only, no model or training instantiated.
