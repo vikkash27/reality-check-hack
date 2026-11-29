@@ -1,4 +1,4 @@
-"""Verify the offline trained modular entrant without publishing or submitting anything."""
+"""Verify the offline sensor-only modular entrant without publishing or submitting anything."""
 
 import argparse
 import hashlib
@@ -9,6 +9,11 @@ import subprocess
 import sys
 from pathlib import Path
 from uuid import uuid4
+
+if __package__:
+    from . import sensor_evidence
+else:
+    import sensor_evidence
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
@@ -113,6 +118,53 @@ def asset_check(kind, filename, receipt_path, weights, *, production):
     }
 
 
+def check_capsule(receipt, manifest, source_hashes, weight_hashes):
+    if "participant_sha256" in receipt and "files" not in receipt:
+        require(source_hashes == receipt["participant_sha256"], "Release commit differs from C's source-only export")
+        return "trained"
+    require(receipt.get("observation_only") is True, "Expected an observation-only capsule")
+    entries = {
+        "modular-optical-candidate-v1": ("optical", "modular_scripted.optical_policy:OpticalGenericPolicy"),
+        "modular-trained-candidate-v1": ("trained", "modular_scripted.generic_policy:TrainedGenericPolicy"),
+    }
+    provider, entry = entries[receipt["schema"]]
+    require(
+        manifest["entry_point"] == entry and (provider != "optical" or receipt["mode"] == "optical"),
+        "Entrant entry point does not match its declared provider",
+    )
+    require(
+        re.fullmatch("[0-9a-f]{40}", receipt["challenger_revision"])
+        and receipt["support_source_revision"] == "753637115dd28c9a50d810723d1a7d83cf37e991",
+        "Capsule does not identify its frozen source and public primitive revision",
+    )
+    files = {f"participant/{key}": value for key, value in source_hashes.items()}
+    files.update({f"weights/{key}": value for key, value in weight_hashes.items()})
+    require(files == receipt["files"], "Packaged source or weights differ from C's capsule")
+    return provider
+
+
+def trained_assets(args):
+    model_manifest = read_json(args.weights / "modular_perception.json")
+    require(
+        model_manifest["schema"] == "modular-perception-onnx-v1",
+        "Unsupported installed C perception manifest",
+    )
+    assets = {}
+    for kind, receipt in (("segment", args.segment_export), ("pose", args.pose_export)):
+        item = model_manifest[kind]
+        assets[kind] = asset_check(kind, item["file"], receipt, args.weights, production=True)
+        require(
+            item["sha256"] == assets[kind]["sha256"],
+            f"{kind}: C's manifest disagrees with B's receipt",
+        )
+    require(
+        assets["segment"]["sha256"] != assets["pose"]["sha256"],
+        "Expected two distinct ONNX files",
+    )
+
+    return assets
+
+
 def prepare_candidate(args, release):
     import rc_checks
     from practice import checks_run, provenance
@@ -126,10 +178,6 @@ def prepare_candidate(args, release):
     )
     stage = provenance.export_commit(args.repo, git.sha, args.out / "submission")
     source_hashes = tree_hashes(stage)
-    require(
-        source_hashes == read_json(args.source_receipt)["participant_sha256"],
-        "Release commit differs from C's source-only export",
-    )
     manifest = read_json(stage / "manifest.json")
     require(
         manifest["contract"] == "v0" and manifest["schema_version"] == 3 and ":" in manifest["entry_point"],
@@ -149,23 +197,14 @@ def prepare_candidate(args, release):
         "Weights differ from the pinned snapshot hashes",
     )
 
-    model_manifest = read_json(args.weights / "modular_perception.json")
-    require(
-        model_manifest["schema"] == "modular-perception-onnx-v1",
-        "Unsupported installed C perception manifest",
-    )
-    assets = {}
-    for kind, receipt in (("segment", args.segment_export), ("pose", args.pose_export)):
-        item = model_manifest[kind]
-        assets[kind] = asset_check(kind, item["file"], receipt, args.weights, production=True)
-        require(
-            item["sha256"] == assets[kind]["sha256"],
-            f"{kind}: C's manifest disagrees with B's receipt",
-        )
-    require(
-        assets["segment"]["sha256"] != assets["pose"]["sha256"],
-        "Expected two distinct ONNX files",
-    )
+    capsule = read_json(args.source_receipt)
+    provider = check_capsule(capsule, manifest, source_hashes, weight_hashes)
+    if provider == "optical":
+        require(not (args.segment_export or args.pose_export), "Optical verification does not use B exports")
+        assets = {}
+    else:
+        require(args.segment_export and args.pose_export, "Trained verification requires both B export receipts")
+        assets = trained_assets(args)
 
     checks = checks_run.run_checks(stage, args.weights, rc_checks.load_release(release))
     (args.out / "packaging.log").write_text("\n".join(checks.lines()) + "\n")
@@ -175,7 +214,7 @@ def prepare_candidate(args, release):
         tree_hashes(stage) == source_hashes,
         "Export includes files stripped by the judged runner",
     )
-    return stage, assets, source_hashes, weight_hashes, rc_checks.tree_sha256(stage)
+    return stage, provider, assets, source_hashes, weight_hashes, rc_checks.tree_sha256(stage)
 
 
 def docker_run(args, image, source, basename, python_args, timeout):
@@ -206,8 +245,10 @@ def docker_run(args, image, source, basename, python_args, timeout):
     if basename == "forward.log":
         samples = args.pack / "starter/scripts/sample_obs"
         mounts = [
-            "--mount", f"type=bind,src={HERE},dst=/verify,readonly",
-            "--mount", f"type=bind,src={samples},dst=/official_samples,readonly",
+            "--mount",
+            f"type=bind,src={HERE},dst=/verify,readonly",
+            "--mount",
+            f"type=bind,src={samples},dst=/official_samples,readonly",
         ]
     cmd = [
         limits.docker_bin,
@@ -323,6 +364,15 @@ def check_practice(args, release, expected, weight_hashes):
         "The practice weights differ from the verified offline weights",
     )
     rows = report["episodes"]
+    successes = public_successes(rows)
+    return {
+        "successes": successes,
+        "episodes": rows,
+        "hf_revision": provenance["hf_sha"],
+    }
+
+
+def public_successes(rows):
     require(
         {(row["task"], row["seed"]) for row in rows} == PUBLIC and len(rows) == len(PUBLIC),
         "Public practice must include exactly both tasks and seeds 0–3",
@@ -333,75 +383,13 @@ def check_practice(args, release, expected, weight_hashes):
         all(
             row["act"]["total_s"] <= ACT_BUDGET
             and not row.get("failure_code")
-            and row["end_reason"] != "act_budget_exceeded"
+            and row["end_reason"] not in ("protective_stop", "act_budget_exceeded")
+            and not row.get("protective_stop")
             for row in rows
         ),
-        "Public practice had a runtime error or exceeded the cumulative /act budget",
+        "Public practice had a protective stop, runtime error or exceeded the cumulative /act budget",
     )
-    return {
-        "successes": successes,
-        "episodes": rows,
-        "hf_revision": provenance["hf_sha"],
-    }
-
-
-def check_held_out(path, commit, source_hashes, weight_hashes):
-    manifest_path = ROOT / "configs/modular_coverage/manifest.json"
-    manifest = read_json(manifest_path)
-    held = {task["task_id"] for task in manifest["tasks"] if task["v1_split"] == "held_out"}
-    expected = {(task, seed) for task in held for seed in range(900000, 900008)}
-    require(
-        len(expected) == 160,
-        "Authored held-out case bank differs from the agreed 20 x 8",
-    )
-
-    setup = read_json(path / "summary.json")
-    controller = setup["controller"]
-    config = setup["case_config"]
-    require(
-        setup["protocol"] == "modular-coverage-physics-v1"
-        and setup["manifest_sha256"] == sha(manifest_path)
-        and config["safety"] == "enforce"
-        and config["profile"] == "eval"
-        and config["max_steps"] == 1200,
-        "Held-out evidence does not use the frozen coverage manifest, eval settings and full cap",
-    )
-    require(
-        controller["kind"] == "observation_only_policy"
-        and controller["revision"] == commit
-        and controller["files_sha256"] == source_hashes
-        and controller["weight_sha256"] == weight_hashes,
-        "Held-out evidence did not use the verified observation-only source and weights",
-    )
-    rows = [json.loads(line) for line in (path / "episodes.jsonl").read_text().splitlines()]
-    indexed = {(row["task"], row["seed"]): row for row in rows}
-    require(
-        len(indexed) == len(rows) == config["expected"] and expected <= indexed.keys(),
-        "Held-out evidence has missing or duplicate cases",
-    )
-    rows = [indexed[case] for case in sorted(expected)]
-    successes = [row for row in rows if row["success"] is True]
-    require(successes, "Held-out coverage gate failed at 0/160")
-    require(
-        all(row["steps"] > 0 and len(row["reset_view_sha256"]) == 6 for row in successes),
-        "A claimed held-out success lacks rollout steps or observation provenance",
-    )
-    fields = (
-        "task",
-        "seed",
-        "success",
-        "steps",
-        "precision",
-        "end_reason",
-        "failure_code",
-    )
-    return {
-        "successes": len(successes),
-        "attempts": len(rows),
-        "summary_sha256": sha(path / "summary.json"),
-        "episodes_sha256": sha(path / "episodes.jsonl"),
-        "episodes": [{key: row.get(key) for key in fields} for row in rows],
-    }
+    return successes
 
 
 def main():
@@ -409,7 +397,7 @@ def main():
     parser.add_argument("mode", choices=("pilot", "verify", "practice"))
     parser.add_argument("--pack", type=Path, required=True)
     parser.add_argument("--weights", type=Path, required=True)
-    parser.add_argument("--pose-export", type=Path, required=True)
+    parser.add_argument("--pose-export", type=Path)
     parser.add_argument("--segment-export", type=Path)
     parser.add_argument(
         "--repo",
@@ -427,6 +415,9 @@ def main():
     parser.add_argument("--gpus", default="none")
     parser.add_argument("--engine", default="http://127.0.0.1:8090")
     parser.add_argument("--held-out", type=Path, help="E’s held-out harness evidence directory")
+    parser.add_argument("--release-bank", type=Path, help="Independent preregistered E bank file")
+    parser.add_argument("--candidate-pin", type=Path, help="Independent E pin for candidates added after sealing")
+    parser.add_argument("--harness-dir", type=Path, help="Trusted E sensor runner directory at its evaluated commit")
     parser.add_argument("--model", help="Published HF model ID for optional pinned practice download")
     parser.add_argument("--revision", help="Full HF revision")
     parser.add_argument(
@@ -452,19 +443,18 @@ def main():
                 "Use a full Hugging Face revision",
             )
         pilot = args.mode == "pilot"
-        require(not (pilot and args.held_out), "--held-out applies to a trained candidate")
+        require(not pilot or (args.pose_export and not args.held_out), "Pilot requires its pose export only")
         require(
-            pilot
-            or all(
-                (
-                    args.segment_export,
-                    args.repo,
-                    args.commit,
-                    args.source_receipt,
-                    args.weights_hashes,
-                )
-            ),
-            "Production verification requires --segment-export, --repo, --commit, --source-receipt and --weights-hashes",
+            pilot or all((args.repo, args.commit, args.source_receipt, args.weights_hashes)),
+            "Candidate verification requires --repo, --commit, --source-receipt and --weights-hashes",
+        )
+        require(
+            not args.held_out or (args.release_bank and args.harness_dir),
+            "Sensor evidence requires --release-bank and --harness-dir",
+        )
+        require(
+            args.held_out or not any((args.release_bank, args.candidate_pin, args.harness_dir)),
+            "Supply --held-out with sensor evidence inputs",
         )
         args.pack, args.weights, args.out = (path.resolve() for path in (args.pack, args.weights, args.out))
         require(args.weights.is_dir(), "Missing /weights input directory")
@@ -474,6 +464,7 @@ def main():
         image = f"{image_info['repository']}@{platform_digest}"
         args.out.mkdir(parents=True)
         if pilot:
+            provider = "pilot"
             source = args.pack / "starter"
             assets = {
                 "pose": asset_check(
@@ -487,7 +478,7 @@ def main():
             weight_hashes = tree_hashes(args.weights)
         else:
             args.repo = args.repo.resolve()
-            source, assets, source_hashes, weight_hashes, tree_digest = prepare_candidate(args, release)
+            source, provider, assets, source_hashes, weight_hashes, tree_digest = prepare_candidate(args, release)
         models = {kind: item["file"] for kind, item in assets.items()}
         probe = docker_run(
             args,
@@ -499,12 +490,14 @@ def main():
                 "/verify/probe.py",
                 json.dumps(models),
                 *(["--pilot"] if pilot else []),
+                *(["--optical"] if provider == "optical" else []),
             ],
             1800,
         )
         report = {
             "mode": args.mode,
             "platform": args.platform,
+            "provider": provider,
             "bundle_revision": bundle_revision,
             "image": image,
             "assets": assets,
@@ -559,9 +552,23 @@ def main():
                 selfcheck=selfcheck.strip(),
             )
             if args.held_out:
-                report["held_out"] = check_held_out(args.held_out, args.commit, source_hashes, weight_hashes)
+                report["sensor_gate"] = sensor_evidence.validate(
+                    args.held_out,
+                    args.release_bank,
+                    args.candidate_pin,
+                    args.harness_dir,
+                    ROOT / "configs/modular_coverage/manifest.json",
+                    args.pack / "runner/rc_runner/motion.py",
+                    args.source_receipt,
+                    source_hashes,
+                    weight_hashes,
+                    provider,
+                )
             if args.mode == "practice":
                 report["public"] = check_practice(args, release, expected, weight_hashes)
+        report["release_checks_complete"] = bool(
+            args.mode == "practice" and args.held_out and args.model and args.platform == "linux/amd64"
+        )
         (args.out / "verification.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
     except (
         ImportError,
@@ -572,7 +579,8 @@ def main():
         subprocess.SubprocessError,
     ) as exc:
         parser.exit(1, f"FAILED: {exc}\n")
-    print(f"{'RUNTIME ONLY' if pilot else 'VERIFIED'}: {args.out / 'verification.json'}")
+    status = "RELEASE CHECKS COMPLETE" if report["release_checks_complete"] else "PARTIAL VERIFICATION"
+    print(f"{status}: {args.out / 'verification.json'}")
 
 
 if __name__ == "__main__":

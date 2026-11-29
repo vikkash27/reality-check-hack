@@ -62,7 +62,7 @@ def run_models(models, samples):
     return forwards
 
 
-def run_entrant(models):
+def run_entrant(models, *, optical=False):
     """Observe actual ORT calls made by the candidate's unmodified entry point."""
     import numpy as np
     import onnxruntime as ort
@@ -113,7 +113,21 @@ def run_entrant(models):
         for calls in observed.values():
             calls.clear()
         start = time.monotonic()
-        action = policy.act(selftest.sample_observation())
+        optical_calls = 0
+        if optical:
+            provider = policy.perception
+            if (type(provider).__module__, type(provider).__name__) != (
+                "modular_scripted.optical_perception",
+                "OpticalPerception",
+            ):
+                raise ValueError("Optical entrant did not load its registered RGB provider")
+            with patch.object(provider, "predict", wraps=provider.predict) as predict:
+                action = policy.act(selftest.sample_observation())
+                optical_calls = predict.call_count
+            if not optical_calls:
+                raise ValueError("Entrant did not run the optical provider on the official sample")
+        else:
+            action = policy.act(selftest.sample_observation())
         act_seconds = time.monotonic() - start
 
     if not all(observed.values()):
@@ -131,6 +145,7 @@ def run_entrant(models):
         "act_seconds": act_seconds,
         "action_type": action["type"],
         "onnx_calls": observed,
+        "optical_calls": optical_calls,
     }
 
 
@@ -138,6 +153,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("models", help="kind-to-relative-path JSON")
     parser.add_argument("--pilot", action="store_true")
+    parser.add_argument("--optical", action="store_true")
     args = parser.parse_args()
     models = json.loads(args.models)
     versions = {
@@ -146,10 +162,10 @@ def main():
     }
     report = {
         "packages": versions,
-        "model_forwards_cpu": run_models(models, SAMPLE),
+        "model_forwards_cpu": run_models(models, SAMPLE) if models else {},
     }
     if not args.pilot:
-        report["entrant"] = run_entrant(models)
+        report["entrant"] = run_entrant(models, optical=args.optical)
     print("RC_H_PROBE " + json.dumps(report, allow_nan=False), flush=True)
 
 
