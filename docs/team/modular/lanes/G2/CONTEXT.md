@@ -28,3 +28,38 @@ Rate `$9.1688/h` for H100:2, 16 vCPUs and 64 GiB. 120 active seconds is $0.31. E
 ## Waiting for production data
 
 No 1,000 or 3,000 eligible F intake has been received, so neither production fit is launched. On receipt, verify the snapshot revision and held-out seal, then launch a unique detached job for each admitted snapshot. Record the returned app/call ID, output path, throughput-based ETA, checkpoint SHA and paired public/team-held-out results here. Smoke weights are excluded. Promotion requires a positive paired held-out improvement and at least 6/8 public successes. G2 makes no official submissions.
+
+## Subsequent smoke milestones
+
+- Smoke c proved the pinned runtime, two visible CUDA devices and the two-rank ACT path up to backward. Effective global batch 8 and 51,567,495 trainable parameters. The run hit the 150-second outer timeout at 01:30:50 after importing DataLoader workers, before a committed optimizer checkpoint. Its launch receipt is present at the listed path.
+- Smoke d `ap-TXd6syKhA48V3ISzGHrEWv` / `fc-01M8JEV0HEDQ7KW63V6HRJW6TM`, run `g2-smoke-20261129-0131d`, exposed an incorrect nested CLI option. The official tail had `goal_act_cli.py: error: unrecognized arguments: --accelerator.find_unused_parameters=false`. It performed no optimizer step. The invalid fit wrote no numbered checkpoint. Resume consequently reported a missing config through the provider-volume alias. The failed app was stopped at 01:34:32 and had zero active tasks.
+- Smoke e `ap-RpSuWrCfEcNCHLQTXOMMeZ` / `fc-01M8JEYZRX7QB5J3E39PCF5WB6`, run `g2-smoke-20261129-0133e`, source `1902aa5258a664402b3b925abf96c2757643d773`. Uses the audited `--accelerator.ddp.find_unused_parameters=false`, zero loader subprocesses, static 127.0.0.1 rendezvous, disabled external network and separate startup allowance. The first training subprocess and the resume share a 120-second budget. Durable path `rc-data:/g2-act/g2-smoke-20261129-0133e/`. Retrieve an official tail with `modal app logs --tail 20 ap-RpSuWrCfEcNCHLQTXOMMeZ | tail -20`.
+- A local continuation from step 3 into a new output created step 4 while keeping the previous checkpoint immutable. Loss 66.666 at step 4. Log `/private/tmp/rc-g2-cpu-resume-fresh-path.log`.
+- Runtime conversion reproduced each of 614 recorded applied joint increments across both smoke trajectories, with zero discrepancy or extra speed limit. A runtime check on actual offline weights returned 16 actions, advanced the command target by exactly three rows on a three-step request, reproduced repeated replies, and reset on a new episode. Log `/private/tmp/rc-g2-wire-retry.log`.
+
+## Production launch and release checks
+
+F confirmed its dedicated input Volume is `rc-modular-demos-20261129-f1`. Each launch uses the exact eligible F train root, conversion SHA and target episode count from its receipt. A separate frozen val root, when included, must have its own matching provenance hash and parents and seeds disjoint from training.
+
+```sh
+RC_ACT_INPUT_VOLUME=rc-modular-demos-20261129-f1 modal run --detach \
+  training/modular_imitation/act_modal.py::launch \
+  --run-id "$RUN_ID" --code-rev "$SOURCE_SHA" \
+  --dataset "/datasets/$F_TRAIN_PATH" --manifest-sha "$F_CONVERSION_SHA" \
+  --min-episodes "$EPISODES" --steps 30000 --batch "$BATCH_PER_RANK"
+```
+
+The launcher returns one durable app and function call ID. It uses a six-hour supervisor limit and a separate 5,700-second hard container budget to enforce the allocation. Checkpoints commit to the Volume at least every 1,000 steps and as frequently as each complete epoch if shorter. The trainer reserves time to publish the latest verified checkpoint when the fit reaches the internal time limit. An interrupted run can resume under a fresh run ID with `--resume-run "$PRIOR_ID"` when source, dataset digest and loader topology match. Use the same call and official tail for a five-minute liveness check. A healthy call continues on its current ID.
+
+Package a fresh isolated source directory, select the challenger entrypoint in its manifest, and run the organiser self-test. Use the team runner documented under `evaluation/modular_skills/COVERAGE.md` with the public and authored holdout manifests. Compare on the same seeds against the current primary, with no smoke datasets or checkpoints admitted. The F producer has measured one accepted cloud parent only. No production eligibility receipt, fit ETA, learned public scores or holdout scores exist yet.
+
+
+### Verified two-H100 smoke result
+
+The same smoke e call returned `status: passed`. Step 1/2/3 losses were 86.681, 39.761 and 30.291. Gradient norms were measured and nonzero on all three updates. The first training subprocess took 42.55s, exact optimizer and sampler resume took 38.05s, and the total bounded container work took 114.16s. The estimate is $0.2908 active compute at the pinned lane rate. The steady smoke sample took 0.106s for global batch 8 after warmup, with 1.68 GB reported GPU allocation. This small image fixture does not establish video-backed production throughput.
+
+The offline GPU export is `rc-data:/g2-act/g2-smoke-20261129-0133e/weights`, checkpoint `000003`, model SHA-256 `e990ac90dfcef119af85d282f395a024f7b5aab711e404ed29fcd7db82cda271`, manifest SHA-256 `c3947ddcc946303cf80661cea77da396827e4fae8d1d3e90b74e7356da889756`. Fresh offline CUDA reload validated 107 target rows over eight windows from the separate smoke episode. Per-joint MAE in radians was `[0.108767, 0.192757, 0.040567, 0.243059, 0.000353, 0.260031]`. Wrist current/goal swap changed outputs. This comes from a smoke-only checkpoint and no paired manipulation result exists.
+
+Pinned-engine `make check` succeeded with 283 discovered tests and 12 skips using the temporary package namespace shim in `/private/tmp/rc-g2-tests-shim`. Log `/private/tmp/rc-g2-check-pinned.log`.
+
+The same function call returned the completed result at 01:38:25 GMT, five minutes after launch. Model SHA matched and the Volume listed result.json, tail-20.log and weights. The production intake guard passed a compatible metadata check and rejected a deliberately substituted reserved seed. Numbered checkpoint selection preserves mounted paths. Exported files are readable by the runtime UID.

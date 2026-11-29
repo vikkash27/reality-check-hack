@@ -24,7 +24,7 @@ def sha256(path):
 
 
 def export_checkpoint(checkpoint, output, receipt):
-    checkpoint, output = Path(checkpoint).resolve(), Path(output)
+    checkpoint, output = Path(os.path.abspath(checkpoint)), Path(output)
     if output.exists():
         raise FileExistsError(output)
     backlog = Path(os.environ['RC_ACT_BACKBONE']) / RESNET_NAME
@@ -36,7 +36,7 @@ def export_checkpoint(checkpoint, output, receipt):
         model.mkdir(parents=True)
         for path in checkpoint.iterdir():
             if path.name in ('config.json', 'model.safetensors') or path.name.startswith('policy_'):
-                shutil.copy2(path, model / path.name)
+                shutil.copyfile(path, model / path.name)
         config_file = model / 'config.json'
         config = json.loads(config_file.read_text())
         if config.get('type') != 'goal_act' or config['chunk_size'] != PREDICTION_STEPS:
@@ -52,11 +52,15 @@ def export_checkpoint(checkpoint, output, receipt):
             'The deployment model includes the fitted backbone in policy/model.safetensors. '
             'The file here records the training initialization.\n'
         )
+        for path in staged.rglob('*'):
+            path.chmod(0o755 if path.is_dir() else 0o644)
         manifest = {'schema_version': 'rc-goal-act-v1', 'action_semantics': ACTION_SEMANTICS,
                     'predict_steps': PREDICTION_STEPS, 'serve_steps': SERVE_STEPS,
                     'checkpoint': checkpoint.parent.name, 'source': receipt,
                     'files_sha256': {str(p.relative_to(staged)): sha256(p) for p in staged.rglob('*') if p.is_file()}}
         write_json(staged / 'act_manifest.json', manifest)
+        (staged / 'act_manifest.json').chmod(0o644)
+        staged.chmod(0o755)
         staged.rename(output)
     return {'path': str(output), 'checkpoint': manifest['checkpoint'],
             'manifest_sha256': sha256(output / 'act_manifest.json'),

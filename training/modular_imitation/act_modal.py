@@ -19,6 +19,7 @@ IMAGE = ('ghcr.io/lucasucal/rc-policy@'
          'sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4')
 BACKBONE = Path(os.environ.get(
     'RC_ACT_BACKBONE_FILE', str(Path.home() / '.cache/torch/hub/checkpoints/resnet18-f37072fd.pth')))
+COVERAGE = ROOT / 'configs/modular_coverage/manifest.json' if modal.is_local() else ROOT / 'coverage-manifest.json'
 SMOKE = Path(os.environ.get('RC_ACT_SMOKE_DATA', '/private/tmp/rc-g2-smoke-data'))
 INPUT_VOLUME = os.environ.get('RC_ACT_INPUT_VOLUME', 'rc-data')
 OUTPUT_VOLUME = os.environ.get('RC_ACT_OUTPUT_VOLUME', 'rc-data')
@@ -48,7 +49,8 @@ image = (
 if modal.is_local():
     image = (image.add_local_dir(ROOT / 'policy', '/g2/policy', ignore=['__pycache__'])
              .add_local_dir(ROOT / 'training/modular_imitation', '/g2/training/modular_imitation', ignore=['__pycache__'])
-             .add_local_file(BACKBONE, '/g2/backbone/resnet18-f37072fd.pth'))
+             .add_local_file(BACKBONE, '/g2/backbone/resnet18-f37072fd.pth')
+             .add_local_file(COVERAGE, '/g2/coverage-manifest.json'))
 smoke_image = image.add_local_dir(SMOKE, '/g2/smoke') if modal.is_local() and SMOKE.is_dir() else image
 DATASET_MOUNT = '/artifacts' if INPUT_VOLUME == OUTPUT_VOLUME else '/datasets'
 mounts = {'/artifacts': artifacts}
@@ -71,6 +73,28 @@ def workspace_job(run_id):
     if re.fullmatch(r'g2-[a-z0-9][a-z0-9-]{4,75}', run_id) is None:
         raise ValueError('Use a unique lower-case g2-* run ID')
     return Path('/artifacts/g2-act') / run_id
+
+
+def checkpoint_directory(output):
+    checkpoints = output / 'checkpoints'
+    # LeRobot's completion marker is a relative symlink. Read its destination
+    # name and rebuild the mounted path instead of following it via realpath.
+    pointer = checkpoints / 'last'
+    try:
+        label = pointer.readlink().name
+    except OSError:
+        raise FileNotFoundError(f'No complete ACT checkpoint pointer in {checkpoints}') from None
+    if not label.isascii() or not label.isdigit():
+        raise ValueError(f'Unexpected ACT checkpoint name: {label!r}')
+    step = checkpoints / label
+    expected = (
+        'pretrained_model/config.json', 'pretrained_model/train_config.json',
+        'pretrained_model/model.safetensors', 'training_state/training_step.json',
+        'training_state/optimizer_state.safetensors', 'training_state/rng_state.safetensors',
+    )
+    if not all((step / name).is_file() for name in expected):
+        raise FileNotFoundError(f'Incomplete ACT checkpoint in {step}')
+    return step
 
 
 def launch_command(dataset, repo, output, steps, batch, workers, save_freq, *, resume=None, smoke=False):
@@ -149,6 +173,10 @@ def train_input(dataset, manifest_sha, min_episodes, *, smoke):
     if part['episodes'] < min_episodes:
         raise ValueError(f'Need at least {min_episodes} certified training episodes')
     declared = conversion['partitions']
+    coverage = json.loads(COVERAGE.read_text())
+    reserved = set(coverage['reserved_seeds'])
+    heldout = {item['task_id'] for item in coverage['tasks'] if item['v1_split'] == 'held_out'}
+    withheld_rooms = set(coverage['held_out_rooms'])
     parents, seeds = set(), set()
     for name in ('train', 'val', 'test'):
         if name not in declared:
@@ -164,6 +192,15 @@ def train_input(dataset, manifest_sha, min_episodes, *, smoke):
             raise ValueError(f'{name} count or parent identity differs from the conversion')
         if any(entry.get('split') != name for entry in entries):
             raise ValueError(f'{name} contains episodes declared in another split')
+        if name == 'train':
+            if reserved & part_seeds or any(entry['task_id'] in heldout for entry in entries):
+                raise ValueError('F train partition overlaps a reserved seed or held-out task')
+            sim = [entry for entry in entries if entry.get('source') == 'simulator_teacher']
+            sim_seeds = {entry.get('seed') for entry in sim}
+            if len(sim_seeds) != len(sim) or any(type(seed) is not int for seed in sim_seeds):
+                raise ValueError('Every simulator training parent must have a unique integer seed')
+            if any(entry.get('room_id') in withheld_rooms for entry in sim):
+                raise ValueError('F train partition contains a held-out room')
         if parents & part_parents or seeds & part_seeds:
             raise ValueError(f'{name} overlaps previously read F parents or simulator seeds')
         parents.update(part_parents)
@@ -178,7 +215,7 @@ def train_once(run_id, code_rev, dataset, manifest_sha, min_episodes, steps, bat
     started = time.monotonic()
     timeout = SMOKE_TIMEOUT if smoke else TRAIN_TIMEOUT
     reservation = (MODAL_SMOKE_TIMEOUT if smoke else TRAIN_TIMEOUT) + STARTUP_TIMEOUT
-    dataset = Path(dataset).resolve()
+    dataset = Path(os.path.abspath(dataset))
     if not smoke and (not dataset.is_relative_to(DATASET_MOUNT) or dataset.name != 'train'):
         raise ValueError('Pick the immutable F train partition on the configured dataset Volume')
     repo, info, provenance = train_input(dataset, manifest_sha, min_episodes, smoke=smoke)
@@ -198,9 +235,7 @@ def train_once(run_id, code_rev, dataset, manifest_sha, min_episodes, steps, bat
                     'global_batch': batch * GPU_COUNT, 'workers_per_rank': workers, 'smoke_only': False}
         if any(receipt[name] != value for name, value in required.items()):
             raise ValueError('Resume requires the same production code, dataset and data-loader topology')
-        resume_checkpoint = (prior / 'fit/checkpoints/last/pretrained_model/train_config.json').resolve(strict=True)
-        if not (resume_checkpoint.parents[1] / 'training_state').is_dir():
-            raise ValueError('Prior ACT checkpoint has no optimizer/sampler state')
+        resume_checkpoint = checkpoint_directory(prior / 'fit') / 'pretrained_model/train_config.json'
         if int(resume_checkpoint.parents[1].name) >= steps:
             raise ValueError('Resume must advance beyond the saved optimizer step')
     command = launch_command(dataset, repo, output, steps, batch, workers, frequency, resume=resume_checkpoint, smoke=smoke)
@@ -219,9 +254,13 @@ def train_once(run_id, code_rev, dataset, manifest_sha, min_episodes, steps, bat
 
     def persist_checkpoints():
         nonlocal last_checkpoint
-        pointer = output / 'checkpoints/last'
-        if pointer.is_symlink() and (current := pointer.readlink()) != last_checkpoint:
-            last_checkpoint = current
+        try:
+            completed = checkpoint_directory(output)
+        except FileNotFoundError:
+            return
+        if completed != last_checkpoint:
+            last_checkpoint = completed
+            save(run / 'latest-checkpoint.json', {'step': int(completed.name), 'path': str(completed)})
             artifacts.commit()
 
     try:
@@ -233,19 +272,19 @@ def train_once(run_id, code_rev, dataset, manifest_sha, min_episodes, steps, bat
             on_tick = (lambda: None) if smoke else persist_checkpoints
             first = run_process(command, log, deadline - time.monotonic() - buffer, on_tick)
         except TimeoutError:
-            if smoke or not (output / 'checkpoints/last/pretrained_model/train_config.json').is_file():
+            if smoke or last_checkpoint is None:
                 raise
             timed_out = True
             first = round(time.monotonic() - fit_started, 2)
         if smoke:
-            checkpoint = output / 'checkpoints/last/pretrained_model/train_config.json'
+            checkpoint = checkpoint_directory(output) / 'pretrained_model/train_config.json'
             next_command = launch_command(dataset, repo, output, steps + 1, batch, workers, frequency,
-                                          resume=checkpoint.resolve())
+                                          resume=checkpoint)
             resume = run_process(next_command, log, deadline - time.monotonic())
         else:
             resume = None
         from training.modular_imitation.act_export import export_checkpoint, validate_partition
-        deployed = export_checkpoint(output / 'checkpoints/last/pretrained_model', run / 'weights', record)
+        deployed = export_checkpoint(checkpoint_directory(output) / 'pretrained_model', run / 'weights', record)
         val = dataset.parent / 'val'
         validation = (validate_partition(run / 'weights', val, device='cuda', max_windows=8 if smoke else 32)
                       if (val / 'meta/info.json').is_file() else None)
