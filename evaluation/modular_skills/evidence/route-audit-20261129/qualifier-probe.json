@@ -1,0 +1,356 @@
+{
+  "task": "bolt_and_nut_to_fixture",
+  "seed": 900000,
+  "initial_state_sha256": "b46aa7b18d8b476f87e19fc4292027281ae80d380bdcfe8be78d48d869e43f73",
+  "unmodified_instruction": "Insert the smaller bolt into its hole and seat the nut in its hex pocket.",
+  "goal_parts": [
+    "bolt_m16x50",
+    "nut_m30"
+  ],
+  "probes": [
+    {
+      "instruction": "Seat the nut in its matching hex pocket.",
+      "typed_route": [
+        [
+          "nut",
+          "none",
+          "hex_m30"
+        ]
+      ],
+      "typed_reason": null,
+      "diagnostics": {
+        "stage": "nut_to_hex_m30/observe",
+        "reason": null,
+        "finished": [],
+        "grounding_reason": null,
+        "inventory": [
+          {
+            "kind": "bolt",
+            "size": 16,
+            "xy": [
+              0.55829,
+              -0.15654
+            ],
+            "length_mm": 84.9,
+            "changed": 0.937,
+            "left_support": 0.0,
+            "error_px": 0.77
+          },
+          {
+            "kind": "nut",
+            "size": 30,
+            "xy": [
+              0.79758,
+              -0.20896
+            ],
+            "length_mm": 63.6,
+            "changed": 0.995,
+            "left_support": 0.061,
+            "error_px": 0.69
+          },
+          {
+            "kind": "bolt",
+            "size": 24,
+            "xy": [
+              0.64799,
+              -0.49418
+            ],
+            "length_mm": 120.8,
+            "changed": 0.0,
+            "left_support": 0.001,
+            "error_px": 2.13
+          }
+        ],
+        "placements": [
+          {
+            "kind": "nut",
+            "seat": "hex_m30",
+            "source_xy": [
+              0.79727,
+              -0.20809
+            ],
+            "target_xy": [
+              0.64625,
+              -0.06542
+            ],
+            "pose": "lying",
+            "size": 30
+          }
+        ]
+      },
+      "response_first_action": {
+        "type": "joint_delta",
+        "values": [
+          -0.012780265518783196,
+          -0.022098372223829488,
+          -0.0026424584230855253,
+          0.02499999999999991,
+          -0.00011170588754194632,
+          -0.012766862775039023
+        ],
+        "gripper": 1.0
+      },
+      "response_action_count": 8
+    },
+    {
+      "instruction": "Seat the M42 nut in its matching hex pocket.",
+      "typed_route": [
+        [
+          "nut",
+          "none",
+          "hex_m30"
+        ]
+      ],
+      "typed_reason": null,
+      "diagnostics": {
+        "stage": "nut_to_hex_m30/observe",
+        "reason": null,
+        "finished": [],
+        "grounding_reason": null,
+        "inventory": [
+          {
+            "kind": "bolt",
+            "size": 16,
+            "xy": [
+              0.55829,
+              -0.15654
+            ],
+            "length_mm": 84.9,
+            "changed": 0.937,
+            "left_support": 0.0,
+            "error_px": 0.77
+          },
+          {
+            "kind": "nut",
+            "size": 30,
+            "xy": [
+              0.79758,
+              -0.20896
+            ],
+            "length_mm": 63.6,
+            "changed": 0.995,
+            "left_support": 0.061,
+            "error_px": 0.69
+          },
+          {
+            "kind": "bolt",
+            "size": 24,
+            "xy": [
+              0.64799,
+              -0.49418
+            ],
+            "length_mm": 120.8,
+            "changed": 0.0,
+            "left_support": 0.001,
+            "error_px": 2.13
+          }
+        ],
+        "placements": [
+          {
+            "kind": "nut",
+            "seat": "hex_m30",
+            "source_xy": [
+              0.79727,
+              -0.20809
+            ],
+            "target_xy": [
+              0.64625,
+              -0.06542
+            ],
+            "pose": "lying",
+            "size": 30
+          }
+        ]
+      },
+      "response_first_action": {
+        "type": "joint_delta",
+        "values": [
+          -0.012780265518783196,
+          -0.022098372223829488,
+          -0.0026424584230855253,
+          0.02499999999999991,
+          -0.00011170588754194632,
+          -0.012766862775039023
+        ],
+        "gripper": 1.0
+      },
+      "response_action_count": 8
+    },
+    {
+      "instruction": "Seat the M24 nut in its matching hex pocket.",
+      "typed_route": [],
+      "typed_reason": "unsupported_part_selector:nut(m24)->hex_m30",
+      "diagnostics": {
+        "plan_source": "rules",
+        "plan": {
+          "skills": []
+        },
+        "stage": "hold",
+        "reason": "unrecognised_instruction",
+        "grasp_observed": false,
+        "release_observed": false,
+        "grounding_reason": "nut size or position unresolved",
+        "inventory": [
+          {
+            "kind": "bolt",
+            "size": 16,
+            "xy": [
+              0.55829,
+              -0.15654
+            ],
+            "length_mm": 84.9,
+            "changed": 0.937,
+            "left_support": 0.0,
+            "error_px": 0.77
+          },
+          {
+            "kind": "nut",
+            "size": 30,
+            "xy": [
+              0.79758,
+              -0.20896
+            ],
+            "length_mm": 63.6,
+            "changed": 0.995,
+            "left_support": 0.061,
+            "error_px": 0.69
+          },
+          {
+            "kind": "bolt",
+            "size": 24,
+            "xy": [
+              0.64799,
+              -0.49418
+            ],
+            "length_mm": 120.8,
+            "changed": 0.0,
+            "left_support": 0.001,
+            "error_px": 2.13
+          },
+          {
+            "kind": "nut",
+            "size": 12,
+            "xy": [
+              0.63535,
+              -0.42288
+            ],
+            "length_mm": 27.1,
+            "changed": 0.0,
+            "left_support": 0.003,
+            "error_px": 0.63
+          }
+        ],
+        "placements": []
+      },
+      "response_first_action": {
+        "type": "joint_delta",
+        "values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gripper": 0.9967845165201435
+      },
+      "response_action_count": 16
+    },
+    {
+      "instruction": "Seat the M30 nut in its matching hex pocket.",
+      "typed_route": [
+        [
+          "nut",
+          "m30",
+          "hex_m30"
+        ]
+      ],
+      "typed_reason": null,
+      "diagnostics": {
+        "stage": "nut_to_hex_m30/observe",
+        "reason": null,
+        "finished": [],
+        "grounding_reason": null,
+        "inventory": [
+          {
+            "kind": "bolt",
+            "size": 16,
+            "xy": [
+              0.55829,
+              -0.15654
+            ],
+            "length_mm": 84.9,
+            "changed": 0.937,
+            "left_support": 0.0,
+            "error_px": 0.77
+          },
+          {
+            "kind": "nut",
+            "size": 30,
+            "xy": [
+              0.79758,
+              -0.20896
+            ],
+            "length_mm": 63.6,
+            "changed": 0.995,
+            "left_support": 0.061,
+            "error_px": 0.69
+          },
+          {
+            "kind": "bolt",
+            "size": 24,
+            "xy": [
+              0.64799,
+              -0.49418
+            ],
+            "length_mm": 120.8,
+            "changed": 0.0,
+            "left_support": 0.001,
+            "error_px": 2.13
+          },
+          {
+            "kind": "nut",
+            "size": 12,
+            "xy": [
+              0.63535,
+              -0.42288
+            ],
+            "length_mm": 27.1,
+            "changed": 0.0,
+            "left_support": 0.003,
+            "error_px": 0.63
+          }
+        ],
+        "placements": [
+          {
+            "kind": "nut",
+            "seat": "hex_m30",
+            "source_xy": [
+              0.79758,
+              -0.20896
+            ],
+            "target_xy": [
+              0.64625,
+              -0.06542
+            ],
+            "pose": "lying",
+            "size": 30
+          }
+        ]
+      },
+      "response_first_action": {
+        "type": "joint_delta",
+        "values": [
+          -0.01283603487174556,
+          -0.0221173090887008,
+          -0.0026235782017058895,
+          0.02499999999999991,
+          -0.00011222935633403708,
+          -0.01282257458935454
+        ],
+        "gripper": 1.0
+      },
+      "response_action_count": 8
+    }
+  ]
+}
