@@ -128,6 +128,9 @@ def run_case(case):
     phase = None
     stage = "reset"
     clamps, holds = {}, {}
+    trace_actions = getattr(options, "trace_actions", False)
+    nonzero_actions = gripper_changes = 0
+    first_nonzero_step = last_nonzero_step = None
     try:
         env = catalog.make(task)
         env.configure_episode("three_view", options.cap, None)
@@ -152,7 +155,7 @@ def run_case(case):
             expert = expert_type(env, eng.mujoco)
         else:
             entrant = PolicyProcess(options.policy, options.weights, options.entry_point,
-                                    options.sdk_path, options.policy_python)
+                                    options.sdk_path, options.policy_python, trace=trace_actions)
             report["policy_runtime"] = entrant.runtime
         report.update(supported=True, load_seconds=round(time.monotonic() - load_start, 6))
         while True:
@@ -193,6 +196,13 @@ def run_case(case):
             for index, action in enumerate(actions):
                 env.render = bool(entrant) and index == len(actions) - 1
                 result = env.step(action)
+                if trace_actions:
+                    if any(abs(value) > 1e-6 for value in action.values):
+                        nonzero_actions += 1
+                        last_nonzero_step = env.step_count - 1
+                        if first_nonzero_step is None:
+                            first_nonzero_step = last_nonzero_step
+                    gripper_changes += abs(float(action.gripper) - grip) > 1e-6
                 grip = float(action.gripper)
                 if index < len(hits):
                     motion.add_clamps(clamps, hits[index])
@@ -222,6 +232,10 @@ def run_case(case):
     finally:
         if entrant:
             entrant.close()
+            if trace_actions:
+                report["phase_trace"] = entrant.phase_trace
+                stop = next((event for event in entrant.phase_trace if event.get("stop")), None)
+                report["policy_stop"] = {"step": stop["step"], "reason": stop["stop"]} if stop else None
             if report["status"] == "runtime_error" and entrant.log_tail:
                 report["policy_log_tail"] = entrant.log_tail
         if env:
@@ -229,6 +243,11 @@ def run_case(case):
                 report.update(steps=env.step_count, final_state_sha256=env.state_hash(),
                               protective_stop=env.protective_stop, safety_peaks=env.safety_peaks)
             env.close()
+    if trace_actions:
+        report["motion_diagnostics"] = dict(nonzero_joint_actions=nonzero_actions,
+                                            first_nonzero_action_step=first_nonzero_step,
+                                            last_nonzero_action_step=last_nonzero_step,
+                                            gripper_changes=gripper_changes)
     if result is not None:
         report["score"] = float(result.score)
         if report["success"]:

@@ -1,0 +1,68 @@
+"""Regression coverage for split and cross-runtime resume rules."""
+import json
+import tempfile
+from pathlib import Path
+import unittest
+
+from evaluation.modular_skills.coverage import ROOT, case_row
+from evaluation.modular_skills.coverage_batch import (
+    LEGACY_HARNESS, case_bank, case_path, import_rows, paired, save, select, summarize_directory,
+)
+
+
+class CoverageBatchTests(unittest.TestCase):
+    def test_case_bank_and_priority(self):
+        cases, splits = case_bank(ROOT / "configs/modular_coverage")
+        self.assertEqual(len(set(cases)), 576)
+        self.assertEqual(len(select(cases, splits, "held-out")), 168)
+        priority = select(cases, splits, "priority")
+        self.assertEqual(sum(case[0] == "coverage" for case in priority), 20)
+        self.assertEqual(sum(case[0] == "public" for case in priority), 8)
+
+    def test_resume_rejects_different_fingerprint(self):
+        cases, splits = case_bank(ROOT / "configs/modular_coverage")
+        row = case_row("bolt_to_tray", 900000, "public")
+        row.update(status="failed", end_reason="step_limit", steps=1200)
+        spec = dict(cases=cases, splits=splits, harness_sha256={"new": "source"},
+                    controller={"fingerprint": "candidate-a"}, manifest_sha256="manifest",
+                    coverage_pack_sha256={}, engine_identity={"mujoco": "4.0.1"})
+        legacy = dict(spec, protocol="modular-coverage-physics-v1", harness_sha256=LEGACY_HARNESS,
+                      runtime={"mujoco": "4.0.1", "platform": "macOS"},
+                      case_config={"panel": "public", "profile": "public", "max_steps": 1200,
+                                   "safety": "enforce", "tasks": [row["task"]], "seeds": [row["seed"]]})
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            save(directory / "run.json", legacy)
+            (directory / "episodes.jsonl").write_text(json.dumps(row) + "\n")
+            self.assertEqual(len(import_rows(spec, [directory])), 1)
+            self.assertEqual(len(import_rows(spec, [directory, directory])), 1)
+            with self.assertRaisesRegex(ValueError, "mismatch in controller"):
+                import_rows(dict(spec, controller={"fingerprint": "candidate-b"}), [directory])
+
+    def test_reports_partial_results_and_rejects_render_mismatches(self):
+        cases, splits = case_bank(ROOT / "configs/modular_coverage")
+        case = select(cases, splits, "priority")[8]
+        row = case_row(case[1], case[2], "eval")
+        row.update(status="failed", end_reason="protective_stop", failure_code=None,
+                   steps=185, protective_stop={"limit": "tcp_force_n", "step": 185, "value": 155},
+                   clamps={"joint": 3}, initial_state_sha256="state", room="office",
+                   instruction="assemble", target_parts=["nut"], reset_view_sha256={"wrist": "view-a"})
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            save(directory / "run.json", dict(cases=cases, splits=splits))
+            save(case_path(directory, case), {"row": row, "source": "modal", "runtime": {"platform": "Linux"}})
+            _, records, results = summarize_directory(directory)
+            self.assertEqual(results["held_out"]["attempted"], 1)
+            self.assertEqual(results["held_out"]["scheduled_bank"], 160)
+            self.assertEqual(results["priority_held_out"]["steps_over_applied_rollouts"], {"n": 1, "mean": 185})
+            self.assertEqual(results["held_out"]["precision_over_successes"]["n"], 0)
+            self.assertEqual(results["held_out"]["clamp_counts"], {"joint": 3})
+            self.assertEqual(results["held_out"]["protective_stop_reasons"], {"tcp_force_n": 1})
+            candidate = {case: {"row": dict(row, reset_view_sha256={"wrist": "view-b"}), "group": "held_out"}}
+            report = paired(records, candidate)["held_out"]
+            self.assertEqual(report["matched_pairs"], 0)
+            self.assertEqual(report["unmatched_fields"], {"reset_view_sha256": 1})
+
+
+if __name__ == "__main__":
+    unittest.main()

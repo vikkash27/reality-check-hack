@@ -39,15 +39,18 @@ def receive(conn, limit):
 
 
 class PolicyProcess:
-    def __init__(self, source, weights, entry_point, sdk_path, python):
+    def __init__(self, source, weights, entry_point, sdk_path, python, trace=False):
         self.conn, child = socket.socketpair()
         self.process = None
         self.logs = tempfile.TemporaryFile()
+        self.trace = trace
         try:
             with child:
                 env = {key: os.environ[key] for key in ("PATH", "LANG", "LC_ALL", "SYSTEMROOT")
                        if key in os.environ}
                 env.update(RC_WEIGHTS_DIR=str(weights), OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1")
+                if trace:
+                    env["RC_E_TRACE"] = "1"
                 self.process = subprocess.Popen(
                     [str(python), "-IB", str(Path(__file__).resolve()), str(child.fileno()),
                      entry_point, str(sdk_path or "")],
@@ -76,9 +79,29 @@ class PolicyProcess:
             except subprocess.TimeoutExpired:
                 self.process.kill()
                 self.process.wait()
-        self.logs.seek(max(0, self.logs.seek(0, 2) - 4096))
+        end = self.logs.seek(0, 2)
+        if self.trace:
+            self.logs.seek(max(0, end - 1024 * 1024))
+            self.phase_trace = read_phase_trace(self.logs.read().decode(errors="replace"))
+        self.logs.seek(max(0, end - 4096))
         self.log_tail = "\n".join(self.logs.read().decode(errors="replace").splitlines()[-20:])
         self.logs.close()
+
+
+def read_phase_trace(log):
+    events = []
+    for line in log.splitlines():
+        if not line.startswith("RC_PHASE "):
+            continue
+        try:
+            event = json.loads(line.removeprefix("RC_PHASE "))
+        except (json.JSONDecodeError, ValueError):
+            continue
+        if (isinstance(event, dict) and type(event.get("step")) is int
+                and 0 <= event["step"] <= 1200 and isinstance(event.get("phase"), str)
+                and (not events or event["step"] >= events[-1]["step"])):
+            events.append(event)
+    return events
 
 
 def main():

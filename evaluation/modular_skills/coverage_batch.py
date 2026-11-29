@@ -1,0 +1,249 @@
+"""Plan, resume and report durable observation-only coverage panels."""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+import json
+from pathlib import Path
+
+from .coverage import (
+    DEFAULT_SEEDS, PUBLIC_SEEDS, PUBLIC_TASKS, file_hashes, object_hash, reduce_rows, sha, summarize,
+)
+
+LEGACY_HARNESS = {
+    "coverage.py": "8213cfa0d58f13e252b34b71af8760802d9b13218d192a6407e64980b222edcf",
+    "coverage_policy.py": "79aee9db0ab5f3c2aef373c34a9fc466ee36a11dd726bb5de4dfbc6a8f499953",
+}
+
+PRIORITY_HELD_OUT = (
+    "ours_washer_on_b24", "ours_pocket_n24", "ours_n24_n36",
+    "ours_tray_n36_hole_b24", "ours_b16_n24_ord_n",
+)
+
+
+def save(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + "\n")
+    temporary.replace(path)
+
+
+def read(path):
+    return json.loads(path.read_text())
+
+
+def controller_identity(policy, weights, sdk, revision):
+    manifest = read(policy / "manifest.json")
+    if (manifest["schema_version"], manifest["contract"]) != (3, "v0"):
+        raise ValueError("Entrant must declare schema 3 and contract v0")
+    identity = {
+        "kind": "observation_only_policy", "entry_point": manifest["entry_point"],
+        "revision": revision, "files_sha256": file_hashes(policy),
+        "weight_sha256": file_hashes(weights), "sdk_sha256": file_hashes(sdk / "rc_sdk", "*.py"),
+    }
+    if not identity["weight_sha256"] or not identity["sdk_sha256"]:
+        raise ValueError("Expected frozen weights and official SDK files")
+    identity["fingerprint_sha256"] = object_hash(identity)
+    return identity
+
+
+def case_bank(bundle):
+    manifest = read(bundle / "manifest.json")
+    splits = {row["task_id"]: "train" if row["v1_split"] == "train" else "held_out"
+              for row in manifest["tasks"]}
+    tasks = (bundle / "packs/coverage/tasks.txt").read_text().split()
+    if len(tasks) != len(set(tasks)) or set(tasks) != splits.keys():
+        raise ValueError("Coverage task registry mismatch")
+    if Counter(splits.values()) != {"train": 51, "held_out": 20}:
+        raise ValueError("Expected 51 train and 20 held-out combinations")
+    if any(splits.get(task) != "held_out" for task in PRIORITY_HELD_OUT):
+        raise ValueError("Priority probe includes a training task")
+    tasks = [*PRIORITY_HELD_OUT, *(t for t in tasks if t not in PRIORITY_HELD_OUT)]
+    tasks.sort(key=lambda task: splits[task] == "train")
+    seeds = DEFAULT_SEEDS
+    if not set(seeds) <= set(manifest["reserved_seeds"]):
+        raise ValueError("Coverage seed bank mismatch")
+    public = [("public", task, seed) for task in PUBLIC_TASKS for seed in PUBLIC_SEEDS]
+    coverage = [("coverage", task, seed) for seed in seeds for task in tasks]
+    coverage.sort(key=lambda case: (
+        not (case[1] in PRIORITY_HELD_OUT and case[2] in PUBLIC_SEEDS),
+        splits[case[1]] == "train",
+    ))
+    return public + coverage, splits
+
+
+def select(cases, splits, stage):
+    if stage == "smoke":
+        return [cases[0], next(case for case in cases if case[0] == "coverage" and case[2] == 900004)]
+    if stage == "priority":
+        return [case for case in cases if case[0] == "public" or
+                (case[1] in PRIORITY_HELD_OUT and case[2] in PUBLIC_SEEDS)]
+    if stage == "held-out":
+        return [case for case in cases if case[0] == "public" or splits[case[1]] == "held_out"]
+    return cases
+
+
+def import_rows(spec, imports):
+    """Import terminal rows from older journals only with matching frozen inputs."""
+    eligible = {tuple(case) for case in spec["cases"]}
+    imported = {}
+    for directory in imports:
+        old = read(directory / "run.json")
+        for key in ("controller", "manifest_sha256", "coverage_pack_sha256"):
+            if old[key] != spec[key]:
+                raise ValueError(f"{directory}: mismatch in {key}")
+        if old["protocol"] != "modular-coverage-physics-v1" or old["harness_sha256"] not in (spec["harness_sha256"], LEGACY_HARNESS):
+            raise ValueError(f"{directory}: mismatched observation/action protocol source")
+        for key, expected in spec["engine_identity"].items():
+            if old["runtime"][key] != expected:
+                raise ValueError(f"{directory}: mismatch in runtime {key}")
+        config = old["case_config"]
+        panel = config["panel"]
+        profile = "public" if panel == "public" else "eval"
+        if config["safety"] != "enforce" or config["max_steps"] != 1200 or config["profile"] != profile:
+            raise ValueError(f"{directory}: mismatched rollout settings")
+        for line in (directory / "episodes.jsonl").read_text().splitlines():
+            row = json.loads(line)
+            key = panel, row["task"], row["seed"]
+            if (key not in eligible or row["profile"] != profile
+                    or row["task"] not in config["tasks"] or row["seed"] not in config["seeds"]):
+                raise ValueError(f"{directory}: invalid case {key}")
+            if row["status"] == "runtime_error":
+                continue
+            record = {"row": row, "runtime": old["runtime"], "source": "imported",
+                      "run_json_sha256": sha(directory / "run.json")}
+            previous = imported.setdefault(key, record)
+            if previous["row"] != record["row"] or previous["runtime"] != record["runtime"]:
+                raise ValueError(f"Conflicting results for imported case {key}")
+    return imported
+
+
+def case_path(output, case):
+    panel, task, seed = case
+    return output / "episodes" / panel / task / f"{seed}.json"
+
+
+def metrics(rows):
+    result = summarize(rows)
+    result["end_reasons"] = dict(Counter(row["end_reason"] or "unknown" for row in rows))
+    result["failure_codes"] = dict(Counter(row["failure_code"] for row in rows if row["failure_code"]))
+    result["protective_stop_reasons"] = dict(Counter(
+        row["protective_stop"]["limit"] for row in rows if row["protective_stop"]
+    ))
+    result["cases_with_clamps"] = sum(bool(row.get("clamps")) for row in rows)
+    clamps = Counter()
+    for row in rows:
+        clamps.update(row.get("clamps", {}))
+    result["clamp_counts"] = dict(clamps)
+    peak_forces = [row.get("safety_peaks", {}).get("tcp_force_n") for row in rows]
+    peak_forces = [value for value in peak_forces if value is not None]
+    result["tcp_force_above_120n"] = {
+        "numerator": sum(value > 120 for value in peak_forces), "denominator": len(peak_forces),
+    }
+    phases = Counter()
+    final_reasons = Counter()
+    phase_traces = 0
+    stop_reasons = Counter()
+    watchdog_steps = []
+    for row in rows:
+        events = row.get("phase_trace") or []
+        if not events or row["steps"] is None:
+            continue
+        phase_traces += 1
+        end = row["steps"]
+        events = [{"phase": "before_first_trace", "step": 0}, *events]
+        for here, following in zip(events, [*events[1:], {"step": end}]):
+            phases[here["phase"]] += max(0, min(end, following["step"]) - min(end, here["step"]))
+        stop = row.get("policy_stop") or {}
+        if stop.get("reason"):
+            stop_reasons[stop["reason"]] += 1
+            if "watchdog" in stop["reason"]:
+                watchdog_steps.append(stop["step"])
+        reason = stop.get("reason") or events[-1].get("reason")
+        if not row["success"] and isinstance(reason, str):
+            final_reasons[reason] += 1
+    result["traced_phase_rollouts"] = phase_traces
+    result["phase_physics_steps"] = dict(phases)
+    result["policy_stop_reasons"] = dict(stop_reasons)
+    result["watchdog_commanded_stop_steps"] = {
+        "n": len(watchdog_steps), "mean": round(sum(watchdog_steps) / len(watchdog_steps), 6)
+        if watchdog_steps else None,
+    }
+    result["top_final_trace_reasons_on_failure"] = dict(final_reasons.most_common(3))
+    traces = [row["motion_diagnostics"] for row in rows if "motion_diagnostics" in row]
+    result["motion_traces"] = len(traces)
+    result["no_nonzero_joint_action"] = sum(trace["nonzero_joint_actions"] == 0 for trace in traces)
+    return result
+
+
+def summarize_directory(output):
+    spec = read(output / "run.json")
+    cases = [tuple(case) for case in spec["cases"]]
+    records = {case: read(case_path(output, case)) for case in cases if case_path(output, case).is_file()}
+    panels = {
+        "priority_held_out": [case for case in select(cases, spec["splits"], "priority") if case[0] == "coverage"],
+        "public": [case for case in cases if case[0] == "public"],
+        **{group: [case for case in cases if spec["splits"].get(case[1]) == group]
+           for group in ("train", "held_out")},
+    }
+    results = {}
+    for panel, planned in panels.items():
+        relevant = [records[case] for case in planned if case in records]
+        rows = [record["row"] for record in relevant]
+        result = metrics(rows)
+        result["scheduled_bank"] = len(planned)
+        result["native_imports"] = sum(record["source"] == "imported" for record in relevant)
+        result["runtime_platforms"] = dict(Counter(record["runtime"]["platform"] for record in relevant))
+        result["per_task"] = reduce_rows(rows, sorted({case[1] for case in planned}))
+        if panel == "public":
+            result["quality_gate_cases"] = sum(row["success"] and row["precision"] >= 0.9
+                                               and row["steps"] < 400 for row in rows)
+        results[panel] = result
+    return spec, records, results
+
+
+def paired(baseline, candidate):
+    from .coverage_compare import match_status
+
+    result = {}
+    for group in ("train", "held_out", "public"):
+        matched = []
+        mismatch = Counter()
+        for case in baseline.keys() & candidate.keys():
+            if group != candidate[case].get("group", case[0]):
+                continue
+            before, after = baseline[case]["row"], candidate[case]["row"]
+            absent, changed = match_status(before, after, entrant=True)
+            if absent or changed:
+                mismatch.update([*(f"missing:{key}" for key in absent), *changed])
+            else:
+                matched.append((before, after))
+        result[group] = {
+            "matched_pairs": len(matched), "unmatched_fields": dict(mismatch),
+            "baseline": metrics([pair[0] for pair in matched]),
+            "candidate": metrics([pair[1] for pair in matched]),
+        }
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--compare", type=Path, help="Baseline directory with matching case journals")
+    args = parser.parse_args()
+    spec, records, results = summarize_directory(args.output)
+    report = {"controller": spec["controller"], "panels": results}
+    if args.compare:
+        before_spec, before, _ = summarize_directory(args.compare)
+        for key in ("manifest_sha256", "coverage_pack_sha256", "engine_identity", "harness_sha256"):
+            if before_spec[key] != spec[key]:
+                raise ValueError(f"Cannot pair runs with mismatched {key}")
+        report["strict_pairs"] = paired(
+            before, {case: dict(record, group=spec["splits"].get(case[1], "public"))
+                     for case, record in records.items()},
+        )
+    print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False))
+
+
+if __name__ == "__main__":
+    main()
