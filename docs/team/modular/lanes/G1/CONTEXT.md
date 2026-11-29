@@ -41,3 +41,11 @@ The v2 GPU attempt was waiting for H100 capacity. The CPU v1 run exposed an impo
 - CPU smoke v2 `ap-20JZO63NuTgE3oi00z0KUX`, call `fc-01M8JEYPARV72JQJNXGJ7X12HB`. Detached at approximately 01:33 GMT to perform one real optimizer step and warm an exported snapshot with network blocked. Receipt under `rc-data:/training/g1-smolvla/native-smoke-cpu-v2-20261129-g1/`.
 
 A local safetensors fixture verified discovery of a numbered optimizer checkpoint, receipt contents, source hash rejection, and construction of the resume configuration path. These checks verify the guard logic. A real trainer resume measurement remains pending.
+
+## 01:38 GMT exact liveness
+
+The five-minute check at 01:38:15 GMT found GPU v3 still detached and waiting for four co-located H100 GPUs, zero active tasks. The most recent scheduler logs were at 01:34:23 and 01:35:12 GMT. There is no GPU start receipt or optimizer metric and the provider gave no start ETA. The campaign has one intended GPU request. GPU v1 stopped at 01:31:05. The operator explicitly stopped the superseded GPU v2 and CPU v1 apps at 01:36:28, with zero running tasks in each.
+
+CPU v2 reached the actual LeRobot invocation but stopped in configuration parsing. Draccus interpreted the CLI value `--accelerator.mixed_precision=no` as the string `'False'`. Omit the CPU flag to use the upstream `no` default. A local test on LeRobot 0.7.0 verified both the default CPU precision and explicit BF16 GPU mode. The CPU call result was terminal `RuntimeError: CPU CLI exited 1`. The persisted logs are `rc-data:/training/g1-smolvla/native-smoke-cpu-v2-20261129-g1/train.log`.
+
+F inspected state still contains only pilot/collection directories. No production run was triggered. The latest verified source is published on branch `learning/smolvla-g1`.

@@ -13,6 +13,7 @@ import selectors
 import signal
 import subprocess
 import sys
+import threading
 import time
 
 import modal
@@ -226,9 +227,11 @@ def commit_checkpoint(run, previous_step, started, planned_steps):
     return step
 
 
-def resume_checkpoint(prior_run, dataset_path, manifest_sha, conversion_sha, batch, steps):
+def resume_checkpoint(prior_run, dataset_path, manifest_sha, conversion_sha, batch, steps, stopped_call=""):
     prior = json.loads((prior_run / "receipt.json").read_text())
-    if prior["mode"] != "training" or prior["state"] not in {"timeout", "failed", "completed"}:
+    interrupted = stopped_call and prior.get("function_call") == stopped_call
+    terminal = prior["state"] in {"timeout", "failed", "completed"} or (prior["state"] == "running" and interrupted)
+    if prior["mode"] != "training" or not terminal:
         raise ValueError("Resume requires a terminal production attempt with a committed checkpoint")
     expected = (dataset_path, manifest_sha, conversion_sha, 4 * batch, POLICY_IMAGE, BASE_REVISION, PROCESSOR_REVISION)
     keys = ("dataset", "train_manifest_sha256", "conversion_sha256", "global_batch", "runtime_image",
@@ -259,7 +262,7 @@ def resume_checkpoint(prior_run, dataset_path, manifest_sha, conversion_sha, bat
     block_network=True,
 )
 def train(run_id, dataset_path, manifest_sha, code_revision, min_episodes, smoke, max_seconds, steps, batch,
-          workers, resume_run, source_volume_name):
+          workers, resume_run, stopped_call, source_volume_name):
     import importlib.metadata as md
     import torch
 
@@ -282,7 +285,7 @@ def train(run_id, dataset_path, manifest_sha, code_revision, min_episodes, smoke
     first_step = 0
     if resume_run:
         config, first_step = resume_checkpoint(run.parent / resume_run, dataset_path, manifest_sha,
-                                               digest(root / "conversion.json"), batch, steps)
+                                               digest(root / "conversion.json"), batch, steps, stopped_call)
         argv = [*distributed, "/opt/venv/bin/lerobot-train", f"--config_path={config}", "--resume=true",
                 f"--output_dir={run / 'output'}", f"--steps={steps}", f"--save_freq={save_steps}"]
     else:
@@ -291,6 +294,7 @@ def train(run_id, dataset_path, manifest_sha, code_revision, min_episodes, smoke
     started = time.time()
     receipt = {
         "run_id": run_id, "dataset": dataset_path, "train_manifest_sha256": manifest_sha,
+        "function_call": modal.current_function_call_id(),
         "conversion_sha256": digest(root / "conversion.json"), "code_revision": code_revision,
         "launch_source_sha256": digest(SOURCE), "base_revision": BASE_REVISION,
         "processor_revision": PROCESSOR_REVISION, "runtime_image": POLICY_IMAGE,
@@ -303,6 +307,7 @@ def train(run_id, dataset_path, manifest_sha, code_revision, min_episodes, smoke
         "planned_steps": steps, "max_process_seconds": max_seconds, "command": argv,
         "epoch_steps_estimate": epoch_steps, "checkpoint_interval_steps": save_steps,
         "resume_from_run": resume_run or None, "resume_from_optimizer_step": first_step,
+        "resume_previous_call_confirmed_terminal": stopped_call or None,
         "gpu_hourly_usd": 15.80, "gpu_reservation_usd": round(max_seconds / 3600 * 15.80, 2),
         "state": "running", "started_at_unix": started,
     }
@@ -320,46 +325,63 @@ def train(run_id, dataset_path, manifest_sha, code_revision, min_episodes, smoke
         "NCCL_SOCKET_IFNAME": "lo",
         "HF_HOME": "/tmp/g1-hf-cache",
     }
-    with (run / "train.log").open("wb") as log:
-        process = subprocess.Popen(argv, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True)
-        deadline = time.monotonic() + max_seconds
-        selector = selectors.DefaultSelector()
-        selector.register(process.stdout, selectors.EVENT_READ)
-        timed_out = False
-        saved_step = first_step
-        last_commit = time.monotonic()
-        while selector.get_map():
-            for key, _ in selector.select(1):
-                output = os.read(key.fd, 65536)
-                if output:
-                    log.write(output)
-                    log.flush()
-                    sys.stdout.buffer.write(output)
-                    sys.stdout.buffer.flush()
-                else:
-                    selector.unregister(key.fileobj)
-            now = time.monotonic()
-            if not timed_out and now > deadline and process.poll() is None:
-                timed_out = True
-                try:
-                    os.killpg(process.pid, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
-            step = commit_checkpoint(run, saved_step, started, steps)
-            if step > saved_step or now - last_commit >= 180:
-                DATA_VOLUME.commit()
-                saved_step = step
-                last_commit = now
-        result = process.wait(timeout=20)
-    saved_step = commit_checkpoint(run, saved_step, started, steps)
-    receipt["last_committed_optimizer_step"] = saved_step if saved_step > first_step else None
-    receipt.update(state="completed" if result == 0 else ("timeout" if timed_out else "failed"),
-                   exit_code=result, elapsed_seconds=round(time.time() - started, 2))
-    receipt_path.write_text(json.dumps(receipt, indent=2) + "\n")
-    DATA_VOLUME.commit()
-    print(json.dumps(receipt), flush=True)
-    if result:
-        raise RuntimeError(f"lerobot-train ended with {receipt['state']} ({result})")
+    saved_step = first_step
+    timed_out = threading.Event()
+    try:
+        with (run / "train.log").open("wb") as log, selectors.DefaultSelector() as selector:
+            process = subprocess.Popen(argv, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                       start_new_session=True)
+
+            def terminate():
+                if process.poll() is None:
+                    timed_out.set()
+                    try:
+                        os.killpg(process.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+
+            watchdog = threading.Timer(max_seconds, terminate)
+            watchdog.daemon = True
+            watchdog.start()
+            last_commit = time.monotonic()
+            try:
+                selector.register(process.stdout, selectors.EVENT_READ)
+                while selector.get_map():
+                    for key, _ in selector.select(1):
+                        output = os.read(key.fd, 65536)
+                        if output:
+                            log.write(output)
+                            log.flush()
+                            sys.stdout.buffer.write(output)
+                            sys.stdout.buffer.flush()
+                        else:
+                            selector.unregister(key.fileobj)
+                    step = commit_checkpoint(run, saved_step, started, steps)
+                    now = time.monotonic()
+                    if step > saved_step or now - last_commit >= 180:
+                        DATA_VOLUME.commit()
+                        saved_step = step
+                        last_commit = now
+                result = process.wait(timeout=20)
+            finally:
+                terminate()
+                watchdog.cancel()
+                process.stdout.close()
+        saved_step = commit_checkpoint(run, saved_step, started, steps)
+        receipt.update(state="completed" if result == 0 else ("timeout" if timed_out.is_set() else "failed"),
+                       exit_code=result)
+        if result:
+            raise RuntimeError(f"lerobot-train ended with {receipt['state']} ({result})")
+    except Exception as error:
+        if receipt["state"] == "running":
+            receipt.update(state="timeout" if timed_out.is_set() else "failed", failure_type=type(error).__name__)
+        raise
+    finally:
+        receipt["last_committed_optimizer_step"] = saved_step if saved_step > first_step else None
+        receipt["elapsed_seconds"] = round(time.time() - started, 2)
+        receipt_path.write_text(json.dumps(receipt, indent=2) + "\n")
+        DATA_VOLUME.commit()
+        print(json.dumps(receipt), flush=True)
     return receipt
 
 
@@ -379,7 +401,7 @@ def smoke_cpu(run_id, manifest_sha, code_revision):
     output = run / "output"
     argv = [PYTHON, *cli_args(base, dataset, partition, output, batch=1, workers=0, steps=1, log=1, save=1)]
     argv = [arg for arg in argv if not arg.startswith("--accelerator.mixed_precision=")]
-    argv.extend(("--policy.device=cpu", "--accelerator.mixed_precision=no"))
+    argv.append("--policy.device=cpu")
     receipt = {
         "run_id": run_id, "code_revision": code_revision, "train_manifest_sha256": manifest_sha,
         "mode": "cpu_pipeline_smoke_excluded_from_production", "action_semantics": INCREMENTS,
@@ -461,6 +483,25 @@ def export_model(export_id, source_run, checkpoint_step, manifest_sha, release_r
     return result
 
 
+def confirm_interrupted_call(prior_run):
+    if not prior_run:
+        return ""
+    path = f"training/g1-smolvla/{prior_run}/receipt.json"
+    receipt = json.loads(b"".join(DATA_VOLUME.read_file(path)))
+    if receipt["state"] != "running":
+        return ""
+    key = receipt.get("function_call")
+    if not key:
+        raise ValueError("Interrupted attempt lacks a pinned Modal call")
+    try:
+        modal.FunctionCall.from_id(key).get(timeout=3)
+    except (modal.exception.FunctionTimeoutError, modal.exception.RemoteError):
+        pass
+    except TimeoutError as error:
+        raise ValueError("Modal still reports the prior training call as active") from error
+    return key
+
+
 @APP.local_entrypoint()
 def main(run_id: str, dataset_path: str, manifest_sha: str, code_revision: str, smoke: bool = False,
          min_episodes: int = 1000, max_seconds: int = 3600, steps: int = 10000, batch: int = 8, workers: int = 4,
@@ -512,6 +553,6 @@ def main(run_id: str, dataset_path: str, manifest_sha: str, code_revision: str, 
                 or train_partition["manifest_sha256"] != manifest_sha):
             raise ValueError("The committed action derivative does not match the requested production snapshot")
     call = train.spawn(run_id, dataset_path, manifest_sha, code_revision, min_episodes, smoke,
-                       max_seconds, steps, batch, workers, resume_run, F_VOLUME_NAME)
+                       max_seconds, steps, batch, workers, resume_run, confirm_interrupted_call(resume_run), F_VOLUME_NAME)
     print(json.dumps({"app": APP.app_id, "function_call": call.object_id, "run_id": run_id,
                       "receipt": f"rc-data:/training/g1-smolvla/{run_id}/receipt.json"}), flush=True)
