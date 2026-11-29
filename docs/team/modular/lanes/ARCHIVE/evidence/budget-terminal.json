@@ -60,8 +60,28 @@
     "terminal_receipt_sha256": "919ce72090f8eac031a6d8f3672249123509e0eb1790b24db6042ede267820fe",
     "independent_source_inventory_sha256": "762b3b39257cbf48a08cd1d948b570e88c9a194ba49aa7d7ad14040598d41d04"
   },
-  "inclusive_a_reserved_usd": 87.1018,
+  "inclusive_a_reserved_usd": 89.1018,
   "ceiling_usd": 100,
   "ledger_sha256": "2968ba0e7ad82b4bc43d9d722271e1d32aa8d303ba01044681e64a9bfecb9594",
-  "shared_billed_spend": "not isolated"
+  "shared_billed_spend": "not isolated",
+  "remaining_a_headroom_usd": 10.8982,
+  "archive_booking_time_inclusive_a_reserved_usd": 87.1018,
+  "archive_booking_time_remaining_a_headroom_usd": 12.8982,
+  "inclusive_a_derivation": {
+    "method": "prior_reserved_usd + sum(reservations[*].reservation_usd)",
+    "prior_reserved_usd": 73.19,
+    "reservations": {
+      "labels-corrected-wave-20261129a-repair0140": 6.9118,
+      "seat-v1-relabel-20261129": 1.0,
+      "seat-v1-expansion-4800-20261129": 1.0,
+      "perception-input-archive-v1-20261129": 5.0,
+      "seat-v1-tail-fanout-20261129": 2.0
+    },
+    "raw_sum_decimal": "89.1017999999999995",
+    "rounding": "USD to four decimal places; only binary-float representation noise removed",
+    "derived_utc": "2026-11-29T03:06:52.505980+00:00",
+    "canonical_ledger_path": "/Users/vikkash/.codex/worktrees/mod-label-wave/reality-check-hack/.local/modular-v2/a-budget-ledger.json",
+    "canonical_ledger_sha256": "2968ba0e7ad82b4bc43d9d722271e1d32aa8d303ba01044681e64a9bfecb9594",
+    "allocations_changed": false
+  }
 }
