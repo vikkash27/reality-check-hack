@@ -1,0 +1,36 @@
+{
+  "task_id": "MOD-TARGET-AMBIGUITY",
+  "owner": "Vikkash",
+  "input_commit": "dabd28400af0691f546f75b0effe2cf1cd3d5bd3",
+  "runtime_file": "evaluation/challengers/modular_scripted/goal_assignment.py",
+  "runtime_sha256": "65f677e84455761fef7fca9d8d30945b0193b7d51cff51d3d92cc5f06e747da7",
+  "focused_tests": 51,
+  "new_regression_tests": 6,
+  "scaffold_tests": 283,
+  "scaffold_skipped": 13,
+  "actual_trained_selftest": {
+    "passed": 10,
+    "skipped": 0,
+    "verdict": "ALL PASS",
+    "log_sha256": "4a7617069a0811c0dea669990b62922a70289053baa57060e4691f4c644b011a",
+    "base_capsule": "/private/tmp/rc-c-trained-main-e2-dabd284",
+    "local_overlay": "/private/tmp/rc-c-trained-target-ambiguity",
+    "weights_unchanged": true
+  },
+  "baseline_findings": [
+    "Missing goal nut plus duplicate smallnut clutter blocked matching-pocket text fallback.",
+    "A duplicate goal M16 bolt was mistaken for a missing goal, permitting text fallback."
+  ],
+  "coverage": [
+    "Duplicate high-confidence M12/M16/M20 nut/washer clutter preserves M16 bolt and M30 nut fixture plan.",
+    "Duplicated matched targets in current or goal views abstain.",
+    "Duplicated live post support abstains.",
+    "M33 washer tray and explicitly requested M12 nut tray remain eligible.",
+    "Normal prediction/controller path retains all clutter detections and independent episode watchdog."
+  ],
+  "limitations": [
+    "No physics rollout or manipulation improvement claimed.",
+    "Initial scaffold run encountered unrelated installed tests package; rerun used temporary sitecustomize binding the checkout tests namespace, with no repository environment edits.",
+    "This commit does not include the subsequently requested observable-motion safety guard."
+  ]
+}

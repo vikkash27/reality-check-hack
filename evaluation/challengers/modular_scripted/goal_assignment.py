@@ -50,6 +50,27 @@ class Part:
     support_base: tuple[float, float, float] | None = None
 
 
+def _ambiguous_classes(views):
+    """Keep duplicate-instance evidence distinct from an absent observation."""
+    ambiguous = set()
+    for role in ("left", "right", "wrist"):
+        view = views.get(role, {})
+        if view.get("camera_from_fixture") is None:
+            continue
+        seen = set()
+        for det in view.get("detections", ()):
+            name = det["class_name"]
+            if name not in SIZE or not 0.35 <= det["confidence"] <= 1.0:
+                continue
+            mask = np.asarray(det["mask"], dtype=np.uint8)
+            if np.count_nonzero(mask) < 12:
+                continue
+            if name in seen:
+                ambiguous.add(name)
+            seen.add(name)
+    return ambiguous
+
+
 def _localize(views):
     """Triangulate mask centres using registered, distinct camera roles."""
     observations = {}
@@ -249,6 +270,12 @@ def _destination(source, goal, goals, clause):
 
 def _candidates(family, clause, current, observed):
     members = [n for n in observed if n.startswith(family + "_")]
+    if family == "nut" and re.search(r"\b(pocket|recess)\b", clause):
+        # Only classes with a compatible published hex seat can be subjects of
+        # this destination. Small clutter nuts must not veto text fallback for
+        # an observed pocket nut. All detections remain available to safety and
+        # other tasks, including explicit small-nut requests for the tray.
+        members = [n for n in members if f"hex_m{SIZE[n]}" in SEATS]
     explicit = re.search(
         r"\bm(\d+)(?:x\d+)?\s+" + family + r"\b|\b" + family + r"\s+m(\d+)", clause
     )
@@ -1089,6 +1116,7 @@ def infer_assignments(
         if grounded is None:
             return []
         current_views, goal_views, _ = grounded
+    ambiguous = _ambiguous_classes(current_views) | _ambiguous_classes(goal_views)
     current = (supplemental_current or {}) | _localize(current_views)
     goals = (supplemental_goals or {}) | _localize(goal_views)
     observed = {
@@ -1227,6 +1255,11 @@ def infer_assignments(
                         )
                     )
         if len(candidates) != 1:
+            return []
+        # A duplicate target is not a missing goal that instruction fallback
+        # may replace. Apply this veto only to the chosen subject/live support;
+        # unrelated duplicate clutter cannot invalidate a grounded assignment.
+        if {candidates[0].source_class, candidates[0].support_class} & ambiguous:
             return []
         support = candidates[0].support_class
         if support and (
