@@ -2,8 +2,12 @@
 
 import hashlib
 import json
+import math
 import re
+from collections import defaultdict
+from decimal import ROUND_HALF_UP, Decimal
 
+BEST_OFFICIAL_POINTS = 17.03
 SENSOR_MODE = "isolated observation-only policy transport and actual RGB"
 PUBLIC = {(task, seed) for task in ("bolt_to_tray", "bolt_and_nut_to_fixture") for seed in range(900000, 900004)}
 VIEWS = {f"{group}.{role}" for group in ("images", "goal") for role in ("left", "right", "wrist")}
@@ -20,6 +24,63 @@ def read(path):
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def episode_points(row):
+    """Only fully scored, safety-clean rollouts reach the sensor release gate."""
+    raw = row["score"]
+    require(
+        type(raw) in (int, float) and math.isfinite(raw) and raw >= 0, "Missing or invalid engine-v2 episode points"
+    )
+    if row["success"]:
+        quality = row["precision"]
+        require(
+            type(quality) in (int, float) and math.isfinite(quality) and 0 <= quality <= 1,
+            "Missing or invalid success precision",
+        )
+        expected = 70 + quality * (5 + 10 * math.log2(1200 / row["steps"]))
+        require(
+            math.isclose(raw, expected, rel_tol=0, abs_tol=1e-6),
+            "Completion points disagree with organiser precision and step formula",
+        )
+    else:
+        require(raw < 15, "Incomplete episode points must be below 15")
+    return raw
+
+
+def estimate_points(public, held_out):
+    """Substitute the mean authored task score for the unobserved hidden-task mean."""
+    require(
+        set(public) == {task for task, _ in PUBLIC} and all(len(v) == 4 for v in public.values()),
+        "Expected four repetitions of each public task",
+    )
+    require(
+        len(held_out) == 20 and all(len(v) == 1 for v in held_out.values()),
+        "Expected one scored repetition of each of 20 authored proxy tasks",
+    )
+    # rc_runner.scoring rounds each task mean and then the contest total to six decimals.
+    public_means = {task: round(sum(values) / len(values), 6) for task, values in public.items()}
+    proxy_mean = sum(round(values[0], 6) for values in held_out.values()) / len(held_out)
+    points = round((sum(public_means.values()) + 6 * proxy_mean) / 8, 6)
+    displayed = float(Decimal(str(points)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+    return {
+        "scorer": "engine-v2",
+        "kind": "authored_held_out_proxy",
+        "public_task_means": public_means,
+        "public_tasks": 2,
+        "public_repetitions_per_task": 4,
+        "held_out_proxy_mean": proxy_mean,
+        "proxy_tasks": 20,
+        "proxy_repetitions_per_task": 1,
+        "public_weight_per_task": 1,
+        "official_hidden_tasks": 4,
+        "official_hidden_weight_per_task": 1.5,
+        "contest_weight_sum": 8,
+        "estimated_points": points,
+        "leaderboard_precision_points": displayed,
+        "must_exceed": BEST_OFFICIAL_POINTS,
+        "beats_best": displayed > BEST_OFFICIAL_POINTS,
+    }
 
 
 def validate(
@@ -97,6 +158,7 @@ def validate(
         require(candidate["sensor"] == "optical_rgb_only", "Unexpected optical sensor identity")
 
     counts = {"public": 0, "held_out": 0}
+    scores = {"public": defaultdict(list), "held_out": defaultdict(list)}
     row_hashes = {}
     for panel, task, seed, profile in sorted(expected):
         file = directory / f"{panel}-{task}-{seed}.json"
@@ -123,9 +185,15 @@ def validate(
             ),
             "Missing simulation or six-view reset evidence",
         )
+        scores[panel][task].append(episode_points(row))
         counts[panel] += row["success"]
         row_hashes[file.name] = sha(file)
-    require(counts["public"] >= 6 and counts["held_out"] >= 4, f"Sensor gate failed: {counts}")
+    estimate = estimate_points(scores["public"], scores["held_out"])
+    require(
+        counts["public"] >= 6 and counts["held_out"] >= 4 and estimate["beats_best"],
+        f"Sensor gate failed: {counts}, authored-proxy estimate {estimate['leaderboard_precision_points']:.2f}"
+        f" (must exceed {BEST_OFFICIAL_POINTS:.2f})",
+    )
     require(summary["passed"] is True and summary["public_admission"] is True, "E summary did not pass")
     for panel, size in (("public", 8), ("held_out", 20)):
         metrics = summary["panels"][panel]
@@ -136,6 +204,7 @@ def validate(
         )
     return {
         "successes": counts,
+        "score_estimate": estimate,
         "attempts": {"public": 8, "held_out": 20},
         "protective_stops": 0,
         "bank_sha256": bank_sha,
