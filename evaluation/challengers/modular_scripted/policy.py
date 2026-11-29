@@ -15,7 +15,15 @@ from .safety import guard
 class ReacquireBolt(ClearanceBoltSkill, IdentityBoltSkill):
     """Preserve the incumbent skills while allowing a measured local regrasp fix."""
 
-    pass
+    def observe_part(self, obs):
+        if self.stage == "reobserve":
+            from .reacquire import reacquire_m16
+
+            candidate = reacquire_m16(obs, self.target)
+            if candidate is not None:
+                self.laydown_heading = self.heading
+                return candidate
+        return super().observe_part(obs)
 
 
 class GroundedPolicy(CombinedPolicy):
@@ -31,7 +39,7 @@ class ModularScriptedPolicy(TransferDispatchPolicy):
         import washer
 
         # An open finger spans beyond the tray: clear the115mmblock before opening.
-        washer.HEIGHTS.update(release=0.260, open=0.260, retreat=0.290)
+        washer.HEIGHTS.update(release=0.220, open=0.220, retreat=0.245)
         self.original = GroundedPolicy()
         self.original.load()
         self.episode = None

@@ -13,7 +13,7 @@ import tempfile
 
 BASELINE = "c11228afb56e525935cc41873a57bb8172a947c1"
 ROOT = Path(__file__).resolve().parents[3]
-PARTICIPANT_FILES = ("__init__.py", "policy.py", "safety.py")
+PARTICIPANT_FILES = ("__init__.py", "policy.py", "safety.py", "reacquire.py")
 
 
 def export(output, *, repo=ROOT):

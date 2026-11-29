@@ -1,3 +1,11 @@
+## Primary implementation and D interface
+
+Latestusersteering: PRIMARY is trainedYOLO perception +scripted skills; wristvisualservo forlast3cm ofeveryinsertion; boundedimage-basedsuccess/retry. Dnowowns goal_assignment.py (in itsworktree under evaluation/challengers/modular_scripted), Cowns perception.py/servo.py/primary.py andexistingcandidatepolicy. Interface sent toD: `infer_assignments(instruction,current:dict[role,ViewPrediction],goal:dict[role,ViewPrediction])->list[Assignment]`. ViewPrediction detections list `{class_name,confidence,box_xyxy,mask bool360x640}`,fixture_keypoints14x3, camera_from_fixture `{rotation3x3,translation3}` fromPnP. Assignment:source_class,source_index/source_xy_fixture,seat_name,target_xyz_fixture,pose,confidence,order. No task_id/seed or privilegedstate.
+
+E/F DAgger interface: `data_pipeline.modular_coverage.expert.SimulatorTruthExpert(env,mujoco).act(step)` returnsfinite7+phase; explicitunsupported starts/goaltypes; pairedrevision9e82621. Usable accepted newexpert source `/private/tmp/c-expert-record-truth-v1/modular-13a47271f48d565ca060523a/episode.json` (washerbore,358steps,Q1), baselineaccepted `/private/tmp/c-expert-record-native-v1/*/episode.json` (M16tray,256steps,Q1). Onlylatter hasactualLeRobotv3roundtrip. AllhumanJ6audit preserved,no+2picorrection: officialv3.0confirmed39a058fa and noactualjumps.
+
+Candidatef6fd853 measured6/8,no stops/crashes.260mmwasherrelease failedtogain900003 andslowed900001203->244steps,so notpromoted; restored220mm. Guardimprovedfixture900001precision.917->.998 at826steps,otherfixtures unchanged. Reacquisitiondiagnosis: smallbolt head/shaft areseparategraycomponents; incumbentfits onlyshaft asleaning andsnapsbacktofixture,wrongby~10cm. Metricgroupedshaft/headfit onactualfailedobservation giveslyingbolt[.5951,-.2592],matching evaluatortruth[.5946,-.2575]within2mm. No runtimeposehardcoding. Newreacquiremeasurementnext.
+
 ## Learned-perception deployment request to B
 
 Judging does not shipUltralytics (pinned runtime includes PyTorch/ONNXRuntime). Please export eventual verifiedsegment/pose snapshots to static640ONNX(opset17,fp32,nms=False,batch1) with ONNXhash and exactclass/keypointorder; preserve.pttrainingweights too. Ccan ship purePythonONNXpre/postprocessing without installing packages duringjudging. Current.pt smokes are not promoted perception.
