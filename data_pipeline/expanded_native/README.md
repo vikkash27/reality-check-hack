@@ -1,5 +1,9 @@
 # Expanded native demonstration curriculum
 
+The [v2 handoff](HANDOFF_V2.md) records the completed thin-washer, leaning-bolt,
+ordered-assembly and policy-correction releases. The [no-washer learner guide](NO_WASHER.md)
+provides the separate common/medium/hard training selection and volume paths.
+
 DATA-02, simulation/data lane. The collector uses the participant pack at
 `60b22acaa2deda6b93b18d8af04e178f62a7c561`, its native MuJoCo scorer and
 three public camera roles. The original scale-public training and development

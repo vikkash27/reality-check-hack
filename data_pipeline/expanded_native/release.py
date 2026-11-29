@@ -60,6 +60,9 @@ def assemble(output, shards, validation, frozen_index, held_out=(), audits=()):
     for path in audits:
         audit = json.loads(path.read_text())
         for identity, verdicts in audit["shards"].items():
+            # Empty training manifests can be identical for separate all-failed
+            # shards. Their distinct diagnostic reports remain part of identity.
+            identity = (identity, verdicts["report_sha256"])
             if identity in audited:
                 raise ValueError(f"Duplicate independent audit for {identity}")
             audited[identity] = (verdicts, sha256(path))
@@ -118,9 +121,10 @@ def assemble(output, shards, validation, frozen_index, held_out=(), audits=()):
             admitted = set(source_episodes)
             verdicts, audit_sha = None, None
             if audits:
-                if manifest_sha not in audited:
+                audit_identity = (manifest_sha, sha256(shard / "report.json"))
+                if audit_identity not in audited:
                     raise ValueError(f"Missing independent audit for {shard}")
-                verdicts, audit_sha = audited[manifest_sha]
+                verdicts, audit_sha = audited[audit_identity]
                 if verdicts["report_sha256"] != sha256(shard / "report.json"):
                     raise ValueError(f"Independent audit report identity mismatch: {shard}")
                 if set(verdicts["episodes"]) != admitted:
