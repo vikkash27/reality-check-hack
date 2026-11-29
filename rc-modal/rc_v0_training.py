@@ -14,6 +14,8 @@ from pathlib import Path
 import subprocess
 import sys
 import time
+import threading
+from functools import wraps
 
 import modal
 
@@ -158,6 +160,35 @@ def bounded_command(command, timeout):
         raise subprocess.CalledProcessError(returncode, command)
 
 
+def bounded_training_retry(function):
+    @wraps(function)
+    def guarded(kind, dataset, job_id, smoke, smoke_output, resume, deadline_utc):
+        if smoke:
+            return function(kind,dataset,job_id,smoke,smoke_output,resume,deadline_utc)
+        # This admission survives a Volume stall and container termination.
+        admission_store=modal.Dict.from_name('rc-v0-training-admissions',create_if_missing=True)
+        proposed=dict(dataset=dataset,kind=kind,attempts=0,
+            deadline_unix=min(time.time()+5280,
+                datetime.fromisoformat(deadline_utc.replace('Z','+00:00')).timestamp()-120))
+        admission_store.put(job_id,proposed,skip_if_exists=True)
+        admission=admission_store.get(job_id)
+        if admission['dataset']!=dataset or admission['kind']!=kind:
+            raise ValueError('Durable retry admission identity mismatch')
+        admission['attempts']+=1
+        if admission['attempts']>3 or time.time()>=admission['deadline_unix']:
+            raise TimeoutError('Durable cumulative training admission exhausted')
+        admission_store.put(job_id,admission)
+        # Termination also bounds a hung commit/import; retries retain the same deadline.
+        watchdog=threading.Timer(admission['deadline_unix']-time.time()+120,lambda:os._exit(124))
+        watchdog.daemon=True;watchdog.start()
+        try:
+            return function(kind,dataset,job_id,smoke,smoke_output,resume,deadline_utc)
+        finally:
+            watchdog.cancel()
+    return guarded
+
+
+@bounded_training_retry
 def run_training(kind, dataset, job_id, smoke, smoke_output, resume, deadline_utc):
     from training.modular_perception.v0_certify import verify_certificate, freeze_smoke_pilot
     profile = kind + '-smoke' if smoke else kind
@@ -172,7 +203,8 @@ def run_training(kind, dataset, job_id, smoke, smoke_output, resume, deadline_ut
         volume.commit()
     else:
         certificate = verify_certificate(dataset)
-    training_source = sha256(Path('/app/training/modular_perception/train.py').read_bytes()).hexdigest()
+    trainer_module = 'v0_pose_train' if kind == 'pose' else 'v0_segment_train'
+    training_source = sha256(Path('/app/training/modular_perception/'+trainer_module+'.py').read_bytes()).hexdigest()
     output = safe_data('/data/training/' + job_id)
     if not smoke:
         smoke_root = safe_data(smoke_output)
@@ -183,16 +215,53 @@ def run_training(kind, dataset, job_id, smoke, smoke_output, resume, deadline_ut
             raise ValueError('Smoke used an unauthorized different immutable snapshot')
         if gate['training_source_sha256'] != training_source:
             raise ValueError('Training implementation changed after smoke; rerun the real smoke')
-    if output.exists() and not resume:
-        raise FileExistsError('Output exists; explicit resume or new immutable job ID required')
     output.mkdir(parents=True, exist_ok=True)
+    admission_path = output / 'retry_admission.json'
+    cumulative_deadline = (datetime.now(timezone.utc).timestamp() + configuration['timeout'] - 120 if smoke else
+        modal.Dict.from_name('rc-v0-training-admissions').get(job_id)['deadline_unix'])
+    if admission_path.exists():
+        admission = json.loads(admission_path.read_text())
+        if admission['dataset_sha256'] != certificate['snapshot_sha256'] or admission['training_source_sha256'] != training_source:
+            raise ValueError('Retry dataset/trainer identity changed')
+        cumulative_deadline = admission['cumulative_deadline_unix']
+        admission['attempts'] += 1
+        if admission['attempts'] > (1 if smoke else 3):
+            raise RuntimeError('Retry admission exhausted')
+        completed = output/'wrapper_result.json'
+        if completed.exists():
+            return json.loads(completed.read_text())
+        manifest = output/'training_manifest.json'
+        if manifest.exists() and not resume:
+            history = output/'epoch_metrics.jsonl'
+            rows = [json.loads(row) for row in history.read_text().splitlines()] if history.exists() else []
+            candidates = [(row, output/'weights'/f"epoch{row['epoch']-1}.pt") for row in reversed(rows)]
+            for row, checkpoint in candidates:
+                if checkpoint.is_file() and sha256(checkpoint.read_bytes()).hexdigest() == row['checkpoint_sha256']:
+                    resume = str(checkpoint)
+                    admission['resume_epoch'] = row['epoch']
+                    admission['resume_sha256'] = row['checkpoint_sha256']
+                    break
+            if not resume:
+                if rows:
+                    raise RuntimeError('No exact immutable epoch checkpoint survived retry')
+                manifest.rename(output/f'training_manifest.before-attempt{admission["attempts"]}.json')
+    else:
+        if any(output.iterdir()):
+            raise FileExistsError('Preexisting output lacks bounded retry admission')
+        admission = dict(attempts=1, cumulative_deadline_unix=cumulative_deadline,
+            dataset_sha256=certificate['snapshot_sha256'],training_source_sha256=training_source,
+            max_attempts=1 if smoke else 3,logical_training_budget_seconds=configuration['timeout']-120)
+    if cumulative_deadline-time.time() < 60:
+        raise TimeoutError('Cumulative v0 retry compute admission expired')
+    save(admission_path,admission)
+    volume.commit()
     world = 1
     batch = 16 if kind == 'segment' else 32
     epochs = 1 if smoke else (20 if kind == 'segment' else 30)
     weights = '/opt/weights/yolo11s-seg.pt' if kind == 'segment' else '/opt/weights/yolo11s-pose.pt'
     launcher = ([sys.executable, '-m', 'torch.distributed.run', '--standalone',
                  '--nproc_per_node=4', '--max_restarts=0'] if world > 1 else [sys.executable])
-    command = launcher + ['-m', 'training.modular_perception.train',
+    command = launcher + ['-m', 'training.modular_perception.'+trainer_module,
                '--dataset', str(dataset), '--output', str(output), '--kind', kind,
                '--weights', weights, '--epochs', str(epochs), '--batch', str(batch),
                '--imgsz', '640', '--device', '0,1,2,3' if world == 4 else '0',
@@ -211,7 +280,7 @@ def run_training(kind, dataset, job_id, smoke, smoke_output, resume, deadline_ut
     volume.commit()
     # A subprocess deadline also leaves time to preserve error metadata before Modal timeout.
     try:
-        bounded_command(command, configuration['timeout'] - 120)
+        bounded_command(command, min(configuration['timeout']-120, cumulative_deadline-time.time()))
         request = output / 'reduce_imgsz.request.json'
         if request.exists() and not smoke:
             fallback = json.loads(request.read_text())
@@ -267,15 +336,15 @@ def pose_smoke(dataset: str, job_id: str, deadline_utc: str):
 
 
 @app.function(image=gpu_image, gpu='H100', cpu=(16, 16), memory=(65536, 65536),
-              volumes={'/data': volume}, timeout=5400, startup_timeout=900,
-              retries=0, max_containers=1, scaledown_window=2)
+              volumes={'/data': volume}, timeout=21600, startup_timeout=900,
+              retries=2, max_containers=1, scaledown_window=2)
 def segment(dataset: str, job_id: str, smoke_output: str, resume: str, deadline_utc: str):
     return run_training('segment', dataset, job_id, False, smoke_output, resume, deadline_utc)
 
 
 @app.function(image=gpu_image, gpu='H100', cpu=(16, 16), memory=(65536, 65536),
-              volumes={'/data': volume}, timeout=5400, startup_timeout=900,
-              retries=0, max_containers=1, scaledown_window=2)
+              volumes={'/data': volume}, timeout=21600, startup_timeout=900,
+              retries=2, max_containers=1, scaledown_window=2)
 def pose(dataset: str, job_id: str, smoke_output: str, resume: str, deadline_utc: str):
     return run_training('pose', dataset, job_id, False, smoke_output, resume, deadline_utc)
 
@@ -351,6 +420,14 @@ def durable_v0(plan: dict, budget: dict):
                         calls[kind+'_early_export']=call;state['handles'][kind+'_early_export']=call.object_id
                         early_exports.add(kind);report()
             for name,call in list(calls.items()):
+                if name in ('segment','pose'):
+                    admission_file=safe_data('/data/training/'+plan[name+'_job'])/'retry_admission.json'
+                    if admission_file.exists():
+                        admission=json.loads(admission_file.read_text())
+                        if time.time()>admission['cumulative_deadline_unix']+120:
+                            call.cancel();del calls[name]
+                            state['errors'][name]='Cumulative retry watchdog expired'
+                            state['kinds'][name]='TRAINING_BUDGET_STOPPED';report();continue
                 try:result=call.get(timeout=0)
                 except TimeoutError:continue
                 except BaseException as error:
@@ -408,3 +485,121 @@ def main(job_id: str='v0-20261129a', deadline_utc: str='2026-11-29T05:00:00Z', r
     result=dict(function_call_id=call.object_id,plan=plan,budget=budget)
     save(ROOT/'.local/mod-training-v0'/job_id/'handle.json',result)
     print(json.dumps(result,allow_nan=False))
+
+
+@app.function(image=cpu_image,cpu=(1,1),memory=(2048,2048),
+              volumes={'/data':volume},timeout=10800,startup_timeout=900,
+              retries=0,max_containers=1,scaledown_window=2)
+def durable_pose_recovery(plan: dict, budget: dict):
+    state_path=safe_data('/data/training-watchers/'+plan['watch_id']+'/state.json')
+    state=dict(plan=plan,budget=budget,handles={},completed={},status='POSE_SMOKE_RUNNING')
+    def report():
+        state['updated_at']=datetime.now(timezone.utc).isoformat()
+        save(state_path,state);volume.commit()
+    try:
+        smoke=pose_smoke.spawn(plan['smoke_dataset'],plan['smoke_job'],plan['deadline_utc'])
+        state['handles']['pose_smoke']=smoke.object_id;report()
+        state['completed']['pose_smoke']=smoke.get();state['status']='WAITING_PRODUCTION_FREEZE';report()
+        state['completed']['dataset_freeze']=modal.FunctionCall.from_id(plan['freeze_call_id']).get()
+        training=pose.spawn(plan['dataset'],plan['job_id'],'/data/training/'+plan['smoke_job'],'',plan['deadline_utc'])
+        state['handles']['pose']=training.object_id;state['status']='TRAINING';report()
+        early=None
+        while True:
+            volume.reload()
+            root=safe_data('/data/training/'+plan['job_id'])
+            history=root/'epoch_metrics.jsonl'
+            if early is None and history.exists():
+                rows=[json.loads(row) for row in history.read_text().splitlines()]
+                valid=[row for row in rows if not row['nonfinite_metrics']]
+                if valid:
+                    early=export_epoch.spawn(plan['job_id'],plan['dataset'],'pose',valid[0]['epoch'])
+                    state['handles']['pose_early_export']=early.object_id;report()
+            try:result=training.get(timeout=0)
+            except TimeoutError:
+                time.sleep(10);continue
+            state['completed']['pose']=result;break
+        final=export_onnx.spawn('/data/training/'+plan['job_id']+'/weights/best.pt',
+            plan['dataset'],plan['job_id']+'-final-onnx','pose')
+        state['handles']['pose_final_export']=final.object_id;state['status']='EXPORTING';report()
+        if early:
+            try:state['completed']['pose_early_export']=early.get()
+            except BaseException as error:state['early_export_error']=repr(error)
+        state['completed']['pose_final_export']=final.get()
+        state['status']='COMPLETE_REQUIRE_HARNESS';report();return state
+    except BaseException as error:
+        state['status']='FAILED';state['error']=repr(error);report();raise
+
+
+@app.local_entrypoint()
+def recover_pose(watch_id: str='v0-pose-recovery-20261129c',deadline_utc: str='2026-11-29T05:00:00Z'):
+    ledger=str(ROOT/'.local/mod-training-v0/budget.json')
+    budget=reserve(ledger,watch_id,'watch',deadline_utc=deadline_utc)
+    budget=reserve(ledger,watch_id+'-smoke','pose-smoke',deadline_utc=deadline_utc)
+    plan=dict(watch_id=watch_id,deadline_utc=deadline_utc,
+        smoke_dataset='/data/datasets/labels-corrected-wave-20261129a-v0-smoke300a',
+        dataset='/data/datasets/labels-corrected-wave-20261129a-v0-3000a',
+        smoke_job=watch_id+'-smoke',job_id='v0-20261129a-pose',
+        freeze_call_id='fc-01M8JED21SQHQ0Q8K78CJH3QGX')
+    call=modal.Function.from_name('rc-modular-perception-training-v0','durable_pose_recovery').spawn(plan,budget)
+    receipt=dict(function_call_id=call.object_id,plan=plan,budget=budget)
+    save(ROOT/'.local/mod-training-v0'/watch_id/'handle.json',receipt)
+    print(json.dumps(receipt,allow_nan=False))
+
+
+@app.function(image=cpu_image,cpu=(1,1),memory=(2048,2048),
+              volumes={'/data':volume},timeout=10800,startup_timeout=900,
+              retries=0,max_containers=1,scaledown_window=2)
+def durable_segment_recovery(plan: dict, budget: dict):
+    state_path=safe_data('/data/training-watchers/'+plan['watch_id']+'/state.json')
+    state=dict(plan=plan,budget=budget,handles={},completed={},status='SEGMENT_SMOKE_RUNNING')
+    def report():
+        state['updated_at']=datetime.now(timezone.utc).isoformat()
+        save(state_path,state);volume.commit()
+    try:
+        smoke=segment_smoke.spawn(plan['smoke_dataset'],plan['smoke_job'],plan['deadline_utc'])
+        state['handles']['segment_smoke']=smoke.object_id;report()
+        state['completed']['segment_smoke']=smoke.get();state['status']='WAITING_PRODUCTION_FREEZE';report()
+        state['completed']['dataset_freeze']=modal.FunctionCall.from_id(plan['freeze_call_id']).get()
+        training=segment.spawn(plan['dataset'],plan['job_id'],'/data/training/'+plan['smoke_job'],'',plan['deadline_utc'])
+        state['handles']['segment']=training.object_id;state['status']='TRAINING';report()
+        early=None
+        while True:
+            volume.reload()
+            root=safe_data('/data/training/'+plan['job_id'])
+            history=root/'epoch_metrics.jsonl'
+            if early is None and history.exists():
+                rows=[json.loads(row) for row in history.read_text().splitlines()]
+                valid=[row for row in rows if not row['nonfinite_metrics']]
+                if valid:
+                    early=export_epoch.spawn(plan['job_id'],plan['dataset'],'segment',valid[0]['epoch'])
+                    state['handles']['segment_early_export']=early.object_id;report()
+            try:result=training.get(timeout=0)
+            except TimeoutError:
+                time.sleep(10);continue
+            state['completed']['segment']=result;break
+        final=export_onnx.spawn('/data/training/'+plan['job_id']+'/weights/best.pt',
+            plan['dataset'],plan['job_id']+'-final-onnx','segment')
+        state['handles']['segment_final_export']=final.object_id;state['status']='EXPORTING';report()
+        if early:
+            try:state['completed']['segment_early_export']=early.get()
+            except BaseException as error:state['early_export_error']=repr(error)
+        state['completed']['segment_final_export']=final.get()
+        state['status']='COMPLETE_REQUIRE_HARNESS';report();return state
+    except BaseException as error:
+        state['status']='FAILED';state['error']=repr(error);report();raise
+
+
+@app.local_entrypoint()
+def recover_segment(watch_id: str="v0-segment-recovery-20261129c",deadline_utc: str="2026-11-29T05:00:00Z"):
+    ledger=str(ROOT/".local/mod-training-v0/budget.json")
+    budget=reserve(ledger,watch_id,"watch",deadline_utc=deadline_utc)
+    budget=reserve(ledger,watch_id+"-smoke","segment-smoke",deadline_utc=deadline_utc)
+    plan=dict(watch_id=watch_id,deadline_utc=deadline_utc,
+        smoke_dataset="/data/datasets/labels-corrected-wave-20261129a-v0-smoke300a",
+        dataset="/data/datasets/labels-corrected-wave-20261129a-v0-3000a",
+        smoke_job=watch_id+"-smoke",job_id="v0-20261129a-segment",
+        freeze_call_id="fc-01M8JED21SQHQ0Q8K78CJH3QGX")
+    call=modal.Function.from_name("rc-modular-perception-training-v0","durable_segment_recovery").spawn(plan,budget)
+    receipt=dict(function_call_id=call.object_id,plan=plan,budget=budget)
+    save(ROOT/".local/mod-training-v0"/watch_id/"handle.json",receipt)
+    print(json.dumps(receipt,allow_nan=False))
