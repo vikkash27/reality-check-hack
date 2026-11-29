@@ -598,6 +598,17 @@ class BoundedPolicy(TrainedGenericPolicy):
                 resume_stage=stage,
             )
         self._remember_assignment(assignment)
+        # The grasp waypoint is fixed during descent. Each action still reads
+        # measured joints and palm pose. A guard-shortened chunk can be one
+        # step long; refresh its visual target at a physical-step cadence.
+        if (
+            isinstance(saved, GenericSkill)
+            and stage == "descend"
+            and self.step_recovery is None
+            and self.last_observation_step is not None
+            and 0 <= obs["step"] - self.last_observation_step < 12
+        ):
+            already_fresh = True
         try:
             result = super()._execute(obs, already_fresh=already_fresh)
         except LocalizationBudgetExhausted:

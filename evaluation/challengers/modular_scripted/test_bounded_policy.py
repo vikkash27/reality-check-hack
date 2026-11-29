@@ -469,6 +469,19 @@ class StepRecoveryTests(unittest.TestCase):
         self.assertEqual(self.p.last_recovery_reason, "unreachable_target")
         self.assertEqual(self.p.grip, 0.2)
 
+    def test_one_step_descent_chunks_reuse_the_view_but_refresh_at_twelve_steps(self):
+        from .generic_policy import TrainedGenericPolicy
+
+        self.skill.stage = "descend"
+        self.p.last_observation_step = 300
+        with patch.object(
+            TrainedGenericPolicy, "_execute", return_value=self.action
+        ) as execute:
+            for step in (301, 311, 312):
+                self.p._execute(dict(self.obs, step=step))
+            fresh = [call.kwargs["already_fresh"] for call in execute.call_args_list]
+        self.assertEqual(fresh, [True, True, False])
+
     def test_stale_previous_empty_hand_estimate_drives_only_guarded_standoff(self):
         self.p.grip = 1.0
         self.skill.grip = 1.0
