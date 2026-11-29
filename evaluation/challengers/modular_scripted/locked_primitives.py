@@ -154,20 +154,19 @@ def _ground_archived_fixture(assignment, obs, transform, operation):
     )
 
 
-
 _FIXTURE_OPERATIONS = {
     "bore_m16": ("bolt_m16x50", "bolt", "hole_xy"),
     "hex_m30": ("nut_m30", "nut", "pocket_xy"),
 }
 
 
-def fixture_sequence(obs, command, transform, current):
+def fixture_sequence(obs, command, transform, current, *, completed=()):
     """Bind two independent observed fasteners before starting their archived motions."""
     from fixture.intent import route_instruction
     from fixture.perception import fixture_targets, locate_part
     from kinematics import TABLE_Z
 
-    from .goal_assignment import Assignment, SEATS, _selectors_match
+    from .goal_assignment import SEATS, Assignment, _selectors_match
 
     plan = route_instruction(obs["instruction"])
     if not plan.ok or plan.decoys or len(plan.steps) != 2:
@@ -179,28 +178,54 @@ def fixture_sequence(obs, command, transform, current):
     if seats is None:
         return None
     assignments = []
+    finished = {(a.source_class, a.seat_name, a.target_pose) for a in completed}
     for index, step in enumerate(plan.steps):
         seat = step.seat.value
         name, kind, key = _FIXTURE_OPERATIONS[seat]
         # Other source sizes, supports and qualifiers belong to the generic planner.
-        if step.part.value != kind or step.legacy_skill is None or not _selectors_match(
-            step.source_clause, name, (seat, SEATS[seat], "inserted", None)
+        if (
+            step.part.value != kind
+            or step.legacy_skill is None
+            or not _selectors_match(
+                step.source_clause, name, (seat, SEATS[seat], "inserted", None)
+            )
         ):
             return None
+        if (name, seat, "inserted") in finished:
+            continue
         observed = locate_part(obs, kind)
         if observed is None:
             return None
         source = rotation.T @ (np.r_[observed["xy"], TABLE_Z] - translation)
         measured_seat = rotation.T @ (np.r_[seats[key], seats["top_z"]] - translation)
-        if not np.isfinite(source).all() or np.linalg.norm(measured_seat - SEATS[seat]) > 0.018:
+        if (
+            not np.isfinite(source).all()
+            or np.linalg.norm(measured_seat - SEATS[seat]) > 0.018
+        ):
             return None
-        if name in current and np.linalg.norm(current[name].xyz[:2] - source[:2]) > 0.045:
+        if (
+            name in current
+            and np.linalg.norm(current[name].xyz[:2] - source[:2]) > 0.045
+        ):
             return None
-        assignments.append(Assignment(
-            name, tuple(source), seat, tuple(measured_seat), "inserted",
-            0.65, index, evidence="locked_rgb", instruction_clause=step.source_clause,
-        ))
-    return FixtureSequence(assignments, command, transform)
+        assignments.append(
+            Assignment(
+                name,
+                tuple(source),
+                seat,
+                tuple(measured_seat),
+                "inserted",
+                0.65,
+                index,
+                evidence="locked_rgb",
+                instruction_clause=step.source_clause,
+            )
+        )
+    return (
+        FixtureSequence(assignments, command, transform, completed=completed)
+        if assignments
+        else None
+    )
 
 
 class FixtureSequence:
@@ -210,8 +235,9 @@ class FixtureSequence:
     needs_wrist_view = False
     locked_motion = True
 
-    def __init__(self, assignments, command, transform):
+    def __init__(self, assignments, command, transform, *, completed=()):
         self.assignments = tuple(assignments)
+        self.protect_completed_pocket = any(a.seat_name == "hex_m30" for a in completed)
         self.command = command.copy()
         self.transform = transform
         self.index = 0
@@ -242,8 +268,13 @@ class FixtureSequence:
             self.index += 1
             self.leaf = None
         if self.leaf is None:
-            protect = self.index > 0 and self.assignments[self.index - 1].seat_name == "hex_m30"
-            self.leaf = locked_skill(self.assignment, self.command, obs, self.transform, protect)
+            protect = self.protect_completed_pocket or (
+                self.index > 0
+                and self.assignments[self.index - 1].seat_name == "hex_m30"
+            )
+            self.leaf = locked_skill(
+                self.assignment, self.command, obs, self.transform, protect
+            )
             self.leaf.retry = self.retry
         response = self.leaf.act(obs, views, transform, act_seconds)
         self.grip = self.leaf.grip
@@ -326,6 +357,8 @@ class LockedSkill:
         self.first = True
         self.retries = 0
         self.bound = None
+        self.motion_marker = None
+        self.responses = {}
 
     @property
     def stage(self):
@@ -365,7 +398,84 @@ class LockedSkill:
         action = {"type": "joint_delta", "values": [0.0] * 6, "gripper": self.grip}
         return {"type": "action_chunk", "actions": [action] * 6}
 
-    def act(self, obs, _views, _transform, act_seconds):
+    def _stalled_motion(self, obs, act_seconds):
+        """Retry once only after a motion phase stops making measured progress."""
+        moving = {
+            "approach",
+            "descend",
+            "lift",
+            "orient",
+            "pivot",
+            "align",
+            "insert",
+            "transfer",
+            "lower",
+            "high",
+            "extract",
+            "carry_out",
+            "head_approach",
+            "head_descend",
+            "retreat",
+        }
+        joints = np.asarray(obs["proprio"].get("joint_pos", ()), dtype=float)
+        if (
+            self.stage not in moving
+            or joints.shape != (6,)
+            or not np.isfinite(joints).all()
+        ):
+            self.motion_marker = None
+            return None
+        step = obs["step"]
+        marker = self.motion_marker
+        if marker is None or marker[0] != self.stage:
+            self.motion_marker = (self.stage, step, step, joints.copy())
+            return None
+        stage, entered, progressed, previous = marker
+        if np.linalg.norm(joints - previous) >= 0.01:
+            self.motion_marker = (stage, entered, step, joints.copy())
+            return None
+        if step - entered < 96 or step - progressed < 64:
+            return None
+        if getattr(self.retry, "locked_waypoint_used", False) or not self.retry.request(
+            step, act_seconds
+        ):
+            self.failed = True
+            self.reason = "locked_waypoint_stalled:" + stage
+            return self._hold()
+        from .safety import guard
+
+        # Unload a lagging target toward the measured reachable pose. The normal
+        # guard checks every recovery increment and preserves the current grip.
+        command = self.primitive.command.copy()
+        actions = []
+        for _ in range(4):
+            change = np.clip(0.5 * (joints - command), -0.012, 0.012)
+            command += change
+            actions.append(
+                {"type": "joint_delta", "values": change.tolist(), "gripper": self.grip}
+            )
+        response, _, _ = guard(
+            {"type": "action_chunk", "actions": actions}, self.primitive.command
+        )
+        self.retry.locked_waypoint_used = True
+        self.motion_marker = (stage, step, step, joints.copy())
+        for timer in ("stage_step", "start"):
+            if hasattr(self.primitive, timer):
+                setattr(self.primitive, timer, step + len(actions))
+        self.reason = "locked_waypoint_recenter_retry:" + stage
+        return response
+
+    def act(self, obs, views, transform, act_seconds):
+        step = obs["step"]
+        if step not in self.responses:
+            self.responses[step] = self._advance(obs, views, transform, act_seconds)
+        return self.responses[step]
+
+    def _advance(self, obs, _views, _transform, act_seconds):
+        recovery = self._stalled_motion(obs, act_seconds)
+        if recovery is not None:
+            return recovery
+        self.reason = None
         # The frozen bolt executor requires this legacy field to enter its
         # motion routine. Its actual routing and targets come from the bound
         # part, seat and six current/goal observations supplied above.

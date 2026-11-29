@@ -218,6 +218,8 @@ class TrainedGenericPolicy(Policy):
         self.supplemented_goals = {}
         self.using_fixture_supplement = False
         self.fixture_sequence_considered = False
+        self.scan_observation_origin = None
+        self.fixture_fallback_attempted = False
 
     def _observe(self, obs, *, all_views):
         set_observation = getattr(self.perception, "set_observation", None)
@@ -287,6 +289,10 @@ class TrainedGenericPolicy(Policy):
                 float(np.arctan2(orientation[1, 0], orientation[0, 0])),
             )
             self.scan_start = obs["step"]
+            measured = obs["proprio"].get("joint_pos")
+            image = obs.get("images", {}).get("wrist")
+            if measured is not None and image is not None:
+                self.scan_observation_origin = (np.asarray(measured).copy(), image)
         if self.scan_idx >= MAX_SCAN_POSES:
             return self._stop(reason)
         origin, heading = self.scan_origin
@@ -315,6 +321,46 @@ class TrainedGenericPolicy(Policy):
         self.scan_origin = None
         self.scan_start = None
         self.scan_idx = 0
+        self.scan_observation_origin = None
+
+    def _maybe_fixture_fallback(self, obs, current, completed=()):
+        """Retry supported operations after a measured alternate view supplied fresh RGB."""
+        if (
+            not getattr(self, "locked_primitives", False)
+            or self.fixture_fallback_attempted
+            or self.transform is None
+            or self.scan_idx < 1
+            or self.scan_observation_origin is None
+            or self.grip < 0.8
+        ):
+            return None
+        joints, image = self.scan_observation_origin
+        measured = np.asarray(obs["proprio"].get("joint_pos", ()), dtype=float)
+        if (
+            measured.shape != joints.shape
+            or np.linalg.norm(measured - joints) < 0.02
+            or obs.get("images", {}).get("wrist") == image
+        ):
+            return None
+        from .locked_primitives import fixture_sequence
+
+        self.fixture_fallback_attempted = True
+        sequence = fixture_sequence(
+            obs, self.command, self.transform, current, completed=completed
+        )
+        if sequence is None:
+            return None
+        pending = {a.source_class for a in sequence.assignments}
+        retained = tuple(a for a in self.plan if a.source_class not in pending)
+        self.plan = retained + sequence.assignments
+        self.active = sequence.assignment
+        self.skill = sequence
+        self.skill.retry = self.retry
+        self.followup = None
+        self.followup_misses = 0
+        self._clear_scan()
+        self.reason = "dispatch_archived_after_alternate_view"
+        return self._execute(obs, already_fresh=True)
 
     def _infer(self, obs, **kwargs):
         plan = infer_assignments(obs["instruction"], self.current, self.goals, **kwargs)
@@ -402,6 +448,9 @@ class TrainedGenericPolicy(Policy):
         if self.transform is None:
             return self._scan(obs, "unresolved_fixture_registration")
         if not self.plan:
+            fallback = self._maybe_fixture_fallback(obs, current)
+            if fallback is not None:
+                return fallback
             if not current:
                 return self._scan(obs, "unresolved_source_pose")
             if not self.visible_seats:
@@ -439,6 +488,12 @@ class TrainedGenericPolicy(Policy):
                 continue
             source = current.get(assignment.source_class)
             if state != "unsatisfied" or source is None:
+                verified = tuple(
+                    a for a in self.plan if progress[a.source_class] == "satisfied"
+                )
+                fallback = self._maybe_fixture_fallback(obs, current, verified)
+                if fallback is not None:
+                    return fallback
                 return self._scan(obs, "unresolved_part_pose")
             support = assignment.support_class
             target_xyz = assignment.target_xyz

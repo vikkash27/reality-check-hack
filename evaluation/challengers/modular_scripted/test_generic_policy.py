@@ -255,3 +255,70 @@ class GenericEpisodeContract(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AlternateViewFallbackTests(unittest.TestCase):
+    def policy(self):
+        policy = module.TrainedGenericPolicy()
+        policy._reset("fallback")
+        policy.locked_primitives = True
+        policy.transform = (np.eye(3), np.zeros(3))
+        policy.scan_idx = 1
+        policy.scan_observation_origin = (np.zeros(6), "original")
+        return policy
+
+    def test_fallback_waits_for_actual_motion_and_fresh_rgb(self):
+        policy = self.policy()
+        obs = {"proprio": {"joint_pos": np.zeros(6)}, "images": {"wrist": "fresh"}}
+        with patch(
+            "evaluation.challengers.modular_scripted.locked_primitives.fixture_sequence"
+        ) as make:
+            self.assertIsNone(policy._maybe_fixture_fallback(obs, {}))
+            obs["proprio"]["joint_pos"] = np.full(6, 0.03)
+            obs["images"]["wrist"] = "original"
+            self.assertIsNone(policy._maybe_fixture_fallback(obs, {}))
+        make.assert_not_called()
+        self.assertFalse(policy.fixture_fallback_attempted)
+
+    def test_handoff_keeps_command_and_completed_operation(self):
+        policy = self.policy()
+        completed = Assignment(
+            "bolt_m16x50", (0, 0, 0), "bore_m16", (0, 0, 0.115), "inserted", 0.9, 0
+        )
+        pending = Assignment(
+            "nut_m30", (0.2, 0, 0), "hex_m30", (0.08, 0.08, 0.115), "inserted", 0.65, 1
+        )
+        policy.plan = (completed, pending)
+        policy.command = module.HOME + 0.01
+        command = policy.command.copy()
+        sequence = SimpleNamespace(assignments=(pending,), assignment=pending)
+        obs = {"proprio": {"joint_pos": np.full(6, 0.03)}, "images": {"wrist": "fresh"}}
+        response = module.hold(1.0, 4)
+        with (
+            patch(
+                "evaluation.challengers.modular_scripted.locked_primitives.fixture_sequence",
+                return_value=sequence,
+            ) as make,
+            patch.object(policy, "_execute", return_value=response),
+        ):
+            self.assertEqual(
+                policy._maybe_fixture_fallback(obs, {}, (completed,)), response
+            )
+            self.assertIsNone(policy._maybe_fixture_fallback(obs, {}, (completed,)))
+        np.testing.assert_array_equal(make.call_args.args[1], command)
+        self.assertEqual(make.call_args.kwargs["completed"], (completed,))
+        self.assertEqual(policy.plan, (completed, pending))
+        self.assertIs(sequence.retry, policy.retry)
+        self.assertEqual(make.call_count, 1)
+
+    def test_unsupported_fallback_abstains_once(self):
+        policy = self.policy()
+        obs = {"proprio": {"joint_pos": np.full(6, 0.03)}, "images": {"wrist": "fresh"}}
+        with patch(
+            "evaluation.challengers.modular_scripted.locked_primitives.fixture_sequence",
+            return_value=None,
+        ) as make:
+            self.assertIsNone(policy._maybe_fixture_fallback(obs, {}))
+            self.assertIsNone(policy._maybe_fixture_fallback(obs, {}))
+        self.assertEqual(make.call_count, 1)
+        self.assertIsNone(policy.skill)
