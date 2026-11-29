@@ -1,4 +1,9 @@
 """Exact organiser-engine perception supervision (privileged, training only)."""
-from .capture import render_shard
 
-__all__ = ["render_shard"]
+
+def render_shard(*args, **kwargs):
+    from .capture import render_shard as capture
+    return capture(*args, **kwargs)
+
+
+__all__ = ['render_shard']
