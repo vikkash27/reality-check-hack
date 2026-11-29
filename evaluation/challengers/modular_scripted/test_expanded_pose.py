@@ -92,7 +92,7 @@ class ExpandedPoseContract(unittest.TestCase):
 
     def test_real_pose_session_output_reaches_fixture_geometry(self):
         with tempfile.TemporaryDirectory() as temp:
-            root = Path(temp)
+            root = Path(temp).resolve()
             data = contract()
             (root / "contract.json").write_text(json.dumps(data))
             manifest = {
@@ -149,7 +149,7 @@ class PerHeadCertificates(unittest.TestCase):
         from .test_quality import CHECKPOINT, wrapper
 
         with tempfile.TemporaryDirectory() as temp:
-            root = Path(temp)
+            root = Path(temp).resolve()
             manifest = {"validation": {}, "validation_certificates": {}}
 
             def write(name, content):
