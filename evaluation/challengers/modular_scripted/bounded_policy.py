@@ -14,11 +14,22 @@ from kinematics import TABLE_Z, arm, servo
 from transfer_dispatch.policy import TransferDispatchPolicy
 
 from .bounded_motion import guard_chunk
-from .generic_policy import TrainedGenericPolicy
+from .generic_policy import TrainedGenericPolicy, hold, placement_state
 from .generic_skills import GenericSkill
 from .goal_assignment import _localize
 
 LOCALIZATION_STEPS = 15
+LOCALIZATION_SECONDS = 20.0
+
+
+class LocalizationBudgetExhausted(RuntimeError):
+    pass
+
+
+class EvidenceUnavailable(RuntimeError):
+    """Explicit early episode failure after bounded real observation attempts."""
+
+
 JUMP_M = 0.05
 CONSISTENT_M = 0.025
 PICKUP_PHASES = {
@@ -99,6 +110,167 @@ class BoundedPolicy(TrainedGenericPolicy):
         self.view_index = 0
         self.learned_passes = 0
         self.last_report = None
+        self.incident = None
+        self.localization_seconds = 0.0
+        self.localization_clock = getattr(self, "localization_clock", monotonic)
+        self.localization_started = None
+        self.localization_depth = 0
+        self.localization_costs = {}
+        self.first_pass_accepts = 0
+        self.budget_fallbacks = 0
+        self.fallback_reason = None
+        self.selected_evidence = None
+        self.last_consistent = None
+        self.last_observation_step = None
+        self.first_pass_keys = set()
+
+    def _remaining_localization(self):
+        live = (
+            0.0
+            if self.localization_started is None
+            else self.localization_clock() - self.localization_started
+        )
+        return max(0.0, LOCALIZATION_SECONDS - self.localization_seconds - live)
+
+    def _localization_call(self, kind, function, *args, **kwargs):
+        # Keep a measured reserve before each individual inference/registration.
+        reserve = max(0.05, self.localization_costs.get(kind, 0.25) * 1.5)
+        if self._remaining_localization() <= reserve:
+            raise LocalizationBudgetExhausted(kind)
+        outer = self.localization_depth == 0
+        start = self.localization_clock()
+        if outer:
+            self.localization_started = start
+        self.localization_depth += 1
+        try:
+            return function(*args, **kwargs)
+        finally:
+            elapsed = max(0.0, self.localization_clock() - start)
+            self.localization_costs[kind] = max(
+                elapsed, self.localization_costs.get(kind, 0.0)
+            )
+            self.localization_depth -= 1
+            if outer:
+                self.localization_seconds += elapsed
+                self.localization_started = None
+
+    def _observe(self, obs, *, all_views):
+        if (
+            self.incident is not None
+            and self.incident["committed"]
+            and self.skill is not None
+        ):
+            return super()._observe(obs, all_views=all_views)
+        predict = self.perception.predict
+        # Preserve a coherent previous observation if the next view cannot fit.
+        fields = (
+            "goals",
+            "goal_bgr",
+            "goal_parts",
+            "current",
+            "current_bgr",
+            "side_registrations",
+            "transform",
+            "transform_quality",
+        )
+        prior = {name: getattr(self, name) for name in fields}
+        prior["current"] = self.current.copy()
+        prior["current_bgr"] = self.current_bgr.copy()
+        self.perception.predict = lambda *a, **kw: self._localization_call(
+            "predict", predict, *a, **kw
+        )
+        try:
+            result = self._localization_call(
+                "observe", super()._observe, obs, all_views=all_views
+            )
+            self.last_observation_step = obs["step"]
+            return result
+        except LocalizationBudgetExhausted:
+            for name, value in prior.items():
+                setattr(self, name, value)
+            raise
+        finally:
+            self.perception.predict = predict
+
+    def _infer(self, obs, **kwargs):
+        return self._localization_call("infer", super()._infer, obs, **kwargs)
+
+    def _new_incident(self, obs):
+        if self.incident is None:
+            self.incident = {
+                "start": obs["step"],
+                "reobserved": False,
+                "fallback": False,
+                "archive_attempted": False,
+                "committed": False,
+                "blocked": False,
+                "assignment": self.active,
+                "skill": self.skill,
+                "goal": None,
+                "origin": None,
+            }
+            self.localizing_since = obs["step"]
+        return self.incident
+
+    def _commit_recovery(self, obs, evidence, goal=None):
+        incident = self._new_incident(obs)
+        incident["committed"] = True
+        incident["goal"] = None if goal is None else np.asarray(goal).copy()
+        measured = np.asarray(obs.get("proprio", {}).get("ee_pos", ()), dtype=float)
+        incident["origin_joints"] = np.asarray(
+            obs.get("proprio", {}).get("joint_pos", ()), dtype=float
+        ).copy()
+        incident["origin"] = (
+            measured.copy()
+            if measured.shape == (3,) and np.isfinite(measured).all()
+            else None
+        )
+        self.selected_evidence = evidence
+        self.stopped = None
+
+    def _measured_progress(self, obs):
+        incident = self.incident
+        if incident is None or not incident["committed"] or incident["origin"] is None:
+            return False
+        current = np.asarray(obs.get("proprio", {}).get("ee_pos", ()), dtype=float)
+        if current.shape != (3,) or not np.isfinite(current).all():
+            return False
+        origin, goal = incident["origin"], incident["goal"]
+        delta = current - origin
+        commanded = arm(self.command)[0] - origin
+        # A lateral clearance or upward transport waypoint is real progress,
+        # even when its straight-line distance to the final seat increases.
+        toward_command = (
+            np.linalg.norm(commanded) > 1e-8
+            and np.dot(delta, commanded) / np.linalg.norm(commanded) >= 0.004
+        )
+        toward_goal = (
+            goal is not None
+            and np.linalg.norm(origin - goal) - np.linalg.norm(current - goal) >= 0.004
+        )
+        joints = np.asarray(obs.get("proprio", {}).get("joint_pos", ()), dtype=float)
+        old_joints = incident.get("origin_joints", np.empty(0))
+        joint_progress = False
+        if joints.shape == old_joints.shape == (6,) and np.isfinite(joints).all():
+            motion = joints - old_joints
+            demand = self.command - old_joints
+            joint_progress = (
+                np.linalg.norm(motion) >= 0.025 and np.dot(motion, demand) > 0
+            )
+        if toward_goal or toward_command or joint_progress:
+            self.incident = None
+            self.localizing_since = None
+            return True
+        return False
+
+    def _unavailable(self, obs, reason):
+        incident = self._new_incident(obs)
+        incident["blocked"] = True
+        self.route = "unavailable"
+        self.stopped = "bounded_localization_unavailable:" + reason
+        self.fallback_reason = reason
+        self.last_phase = "evidence_unavailable"
+        raise EvidenceUnavailable(self.stopped)
 
     def _view_motion(self, obs):
         q = self.command.copy()
@@ -110,7 +282,9 @@ class BoundedPolicy(TrainedGenericPolicy):
         goal = pos + np.array([dx, dy, min(0.016, max(0.0, 0.23 - pos[2]))])
         heading = float(np.arctan2(rotation[1, 0], rotation[0, 0]))
         actions = []
-        for _ in range(2):
+        if not reachable(goal):
+            return hold(self.grip, 1)
+        for _ in range(6):
             dq = np.clip(servo(q, goal, heading) * 0.35, -0.01, 0.01)
             actions.append(
                 {"type": "joint_delta", "values": dq.tolist(), "gripper": self.grip}
@@ -174,7 +348,17 @@ class BoundedPolicy(TrainedGenericPolicy):
         if self.legacy_origin is None:
             self._start_archive(obs)
         packet = dict(obs, step=self.legacy_tick)
-        result = self.archived.act(packet)
+        if self.last_phase in PICKUP_PHASES | {
+            "start",
+            "reobserve",
+            "search",
+            "hold",
+            "missing",
+            "failed",
+        }:
+            result = self._localization_call("archive", self.archived.act, packet)
+        else:
+            result = self.archived.act(packet)
         diag = self.archived.diagnostics()
         self.last_phase = str(diag.get("stage") or "archive").split("/")[-1]
         self.reason = diag.get("reason")
@@ -223,6 +407,10 @@ class BoundedPolicy(TrainedGenericPolicy):
         )
 
     def _begin_recovery(self, obs, reason, key=None, point=None):
+        incident = self._new_incident(obs)
+        if incident["reobserved"]:
+            return self._fallback(obs, reason)
+        incident["reobserved"] = True
         self.pending = {
             "reason": reason,
             "key": key,
@@ -234,25 +422,206 @@ class BoundedPolicy(TrainedGenericPolicy):
         self.stopped = None
         self.last_guard = reason
         self.last_phase = "reobserve"
-        return self._view_motion(obs)
+        # A carried object keeps its original command, grasp and stage. Do not
+        # manufacture an empty-hand camera trajectory or reset its pickup.
+        return hold(self.grip, 1) if self.grip < 0.8 else self._view_motion(obs)
 
     def _fallback(self, obs, reason):
-        self.route = "archived"
-        self.legacy_origin = None
-        self.localizing_since = None
-        self.skill, self.active, self.stopped = None, None, None
-        self.fallback_count += 1
+        incident = self._new_incident(obs)
+        self.pending = None
+        self.fallback_reason = reason
         self.last_guard = reason
-        result = self._archive_action(obs)
-        if self._archive_unresolved():
-            # The legacy locator can itself abstain on a new assembly. A new
-            # camera position is useful even when neither estimator has a pose.
-            self.route = "learned"
+        if incident["fallback"]:
+            return self._unavailable(obs, reason)
+        incident["fallback"] = True
+        self.fallback_count += 1
+        if self.grip < 0.8:
+            # Keep the same primitive/assignment while carrying, even if a source
+            # detector is now occluded by the grasp.
+            if self.skill is not None:
+                self.route = "learned"
+                self._commit_recovery(
+                    obs,
+                    "carried_existing_skill",
+                    self._assignment_goal(self.active, False),
+                )
+                return self._execute_recovery(obs)
+            if self.route == "archived" and self.legacy_origin is not None:
+                self._commit_recovery(obs, "carried_existing_archive")
+                return self._archive_action(obs)
+            return self._unavailable(obs, "carrying_without_resumable_skill")
+        grounded = self._grounded_recovery(obs)
+        if grounded is not None:
+            return grounded
+        # Dispatch at most once. A true archive abstention is terminal for this
+        # incident, never an invitation to reset the learned observer deadline.
+        if (
+            not incident["archive_attempted"]
+            and self._remaining_localization()
+            > self.localization_costs.get("archive", 0.25) * 1.5
+        ):
+            self.route = "archived"
             self.legacy_origin = None
-            self.plan = ()
-            self.last_phase = "search"
-            return self._view_motion(obs)
+            incident["archive_attempted"] = True
+            try:
+                result = self._archive_action(obs)
+                if not self._archive_unresolved():
+                    _, point = self._archive_geometry()
+                    self._commit_recovery(obs, "fresh_archived_optical", point)
+                    return result
+            except LocalizationBudgetExhausted:
+                pass
+        if not incident["reobserved"]:
+            # One finite viewpoint, never a cyclic scanner, when no usable
+            # assignment exists. The next call either grounds it or fails early.
+            return self._begin_recovery(obs, "no_verified_reachable_target")
+        return self._unavailable(obs, "no_verified_reachable_target")
+
+    def _execute_recovery(self, obs):
+        result = self._execute(obs, already_fresh=True)
+        self.last_phase = (
+            str(self.skill.stage) if self.skill is not None else "localize"
+        )
         return result
+
+    def _assignment_goal(self, assignment, pickup):
+        if assignment is None or self.transform is None:
+            return None
+        rotation, translation = self.transform
+        point = (
+            rotation
+            @ np.asarray(assignment.source_xyz if pickup else assignment.target_xyz)
+            + translation
+        )
+        return point if reachable(point) else None
+
+    def _grounded_recovery(self, obs):
+        from .locked_primitives import fixture_sequence, locked_skill, tray_sequence
+
+        if self.transform is None:
+            return None
+        current = _localize(self.current)
+        completed = tuple(
+            a
+            for a in self.plan
+            if placement_state(a, current, self.goal_parts or {}) == "satisfied"
+        )
+        # These factories perform their own real optical source/seat fits.
+        for factory_name, factory in (
+            ("fixture_sequence", fixture_sequence),
+            ("tray_sequence", tray_sequence),
+        ):
+            try:
+                kwargs = {"completed": completed}
+                if factory is fixture_sequence:
+                    kwargs["allow_single"] = True
+                sequence = self._localization_call(
+                    "ground_" + factory_name,
+                    factory,
+                    obs,
+                    self.command,
+                    self.transform,
+                    current,
+                    **kwargs,
+                )
+            except LocalizationBudgetExhausted:
+                sequence = None
+            if sequence is None:
+                continue
+            if any(
+                self._assignment_goal(a, True) is None
+                or self._assignment_goal(a, False) is None
+                for a in sequence.assignments
+            ):
+                continue
+            self.plan = completed + tuple(sequence.assignments)
+            self.active, self.skill = sequence.assignment, sequence
+            self.skill.retry = self.retry
+            self.route = "learned"
+            self._commit_recovery(
+                obs,
+                "fresh_archived_grounded_sequence",
+                self._assignment_goal(self.active, True),
+            )
+            return self._execute_recovery(obs)
+        # After a budget deadline accept the best consistent multi-view estimate,
+        # including lower confidence, rather than restarting semantic resolution.
+        if (
+            self.last_observation_step is None
+            or not 0 <= obs["step"] - self.last_observation_step <= LOCALIZATION_STEPS
+        ):
+            return None
+        candidates = list(self.plan)
+        if self.active is not None:
+            candidates.insert(0, self.active)
+        if (
+            self.last_consistent is not None
+            and 0 <= obs["step"] - self.last_consistent[0] <= LOCALIZATION_STEPS
+        ):
+            candidates.append(self.last_consistent[1])
+        for assignment in candidates:
+            if assignment in completed:
+                continue
+            source = current.get(assignment.source_class)
+            if source is None or source.confidence < 0.35 or len(source.views) < 2:
+                continue
+            if (
+                not np.isfinite(source.xyz).all()
+                or np.linalg.norm(np.asarray(assignment.source_xyz) - source.xyz)
+                > CONSISTENT_M
+            ):
+                continue
+            a = replace(assignment, source_xyz=tuple(source.xyz))
+            if (
+                self._assignment_goal(a, True) is None
+                or self._assignment_goal(a, False) is None
+            ):
+                continue
+            try:
+                skill = self._localization_call(
+                    "locked_skill",
+                    locked_skill,
+                    a,
+                    self.command,
+                    obs,
+                    self.transform,
+                    any(done.seat_name == "hex_m30" for done in completed),
+                )
+            except LocalizationBudgetExhausted:
+                skill = None
+            if skill is not None and getattr(skill, "operation", None) in {
+                "bore",
+                "pocket",
+            }:
+                # Evaluate the archived first-observation binding without sending
+                # its proposed action. LockedSkill caches this step idempotently.
+                skill.retry = self.retry
+                try:
+                    self._localization_call(
+                        "locked_bind",
+                        skill.act,
+                        obs,
+                        self.current,
+                        self.transform,
+                        self.act_seconds,
+                    )
+                    if skill.failed:
+                        skill = None
+                except LocalizationBudgetExhausted:
+                    skill = None
+            if skill is None:
+                skill = GenericSkill(a, obs["step"], self.command.copy())
+            self.active, self.skill = a, skill
+            self.skill.retry = self.retry
+            self.plan = tuple(
+                a if old.source_class == a.source_class else old for old in self.plan
+            ) or (a,)
+            self.route = "learned"
+            self._commit_recovery(
+                obs, "consistent_multiview_assignment", self._assignment_goal(a, True)
+            )
+            return self._execute_recovery(obs)
+        return None
 
     def _archive_unresolved(self):
         if self.last_phase in {"hold", "missing", "failed"}:
@@ -264,69 +633,66 @@ class BoundedPolicy(TrainedGenericPolicy):
 
     def _recover(self, obs):
         old, self.pending = self.pending, None
+        if self.grip < 0.8:
+            return self._fallback(obs, "carried_reobserve_resume")
         if self.route == "archived":
-            # Re-run the baseline's metric optical locator on the new camera frame.
             self.legacy_origin = None
+            self.incident["archive_attempted"] = True
             result = self._archive_action(obs)
             key, fresh = self._archive_geometry()
-            if fresh is not None and reachable(fresh):
-                if old["key"] == key and not (
-                    stable(old["point"], fresh) or stable(old["prior"], fresh)
-                ):
-                    return self._recover_learned(obs, old)
+            if (
+                fresh is not None
+                and reachable(fresh)
+                and (
+                    old["key"] != key
+                    or stable(old["point"], fresh)
+                    or stable(old["prior"], fresh)
+                )
+                and not self._archive_unresolved()
+            ):
                 self.targets[key] = fresh.copy()
-            elif old["key"] is not None or self._archive_unresolved():
-                return self._recover_learned(obs, old)
-            return result
+                self._commit_recovery(obs, "fresh_archived_optical", fresh)
+                return result
         return self._recover_learned(obs, old)
 
     def _recover_learned(self, obs, old):
         self.learned_passes += 1
-        self._observe(obs, all_views=True)
-        estimates = self._infer(obs) if self.transform is not None else []
-        previous = old["assignment"]
-        for a in estimates:
-            if previous is not None and (a.source_class, a.seat_name) != (
-                previous.source_class,
-                previous.seat_name,
-            ):
-                continue
-            if a.confidence < 0.5:
-                continue
-            rotation, translation = self.transform
-            part = _localize(self.current).get(a.source_class)
-            if part is None or part.confidence < 0.5 or len(part.views) < 2:
-                continue
-            # The two fresh camera rays must agree on a reachable source; a
-            # confirmed new location supersedes a stale locked estimate.
-            pickup = rotation @ part.xyz + translation
-            destination = rotation @ a.target_xyz + translation
-            if not reachable(pickup) or not reachable(destination):
-                continue
-            a = replace(a, source_xyz=tuple(part.xyz))
-            self.targets[(a.source_class, a.seat_name, "pickup")] = pickup.copy()
-            self.route = "learned"
-            self.plan, self.active = (a,), a
-            if (
-                self.grip < 0.5
-                and isinstance(self.skill, GenericSkill)
-                and self.skill.held is not None
-            ):
-                self.skill.assignment = a
-                self.skill.seat_bias = None
-            else:
-                self.skill = GenericSkill(a, obs["step"], self.command)
-            self.skill.retry = self.retry
-            result = self._execute(obs, already_fresh=True)
-            self.last_phase = self.skill.stage if self.skill else "localize"
-            if (
-                not localization_has_no_motion(result, self.last_phase)
-                and self.stopped is None
-            ):
-                return result
-        return self._fallback(obs, "archived_localization_after_reobserve")
+        try:
+            self._observe(obs, all_views=True)
+            estimates = self._infer(obs) if self.transform is not None else []
+            if estimates:
+                previous = old["assignment"]
+                if previous is not None:
+                    estimates = [
+                        a
+                        for a in estimates
+                        if (a.source_class, a.seat_name, a.target_pose)
+                        == (
+                            previous.source_class,
+                            previous.seat_name,
+                            previous.target_pose,
+                        )
+                    ]
+                # Retain the original plan and completed assignments.
+                known = {a.source_class for a in estimates}
+                self.plan = tuple(
+                    a for a in self.plan if a.source_class not in known
+                ) + tuple(estimates)
+        except LocalizationBudgetExhausted:
+            self.budget_fallbacks += 1
+        return self._fallback(obs, "grounded_after_one_reobserve")
 
     def _proposal(self, obs):
+        self._measured_progress(obs)
+        if self.incident is not None and self.incident["blocked"]:
+            raise EvidenceUnavailable(self.stopped)
+        try:
+            return self._propose(obs)
+        except LocalizationBudgetExhausted as exc:
+            self.budget_fallbacks += 1
+            return self._fallback(obs, "wall_budget:" + str(exc))
+
+    def _propose(self, obs):
         if self.route is None:
             self.route = (
                 "archived" if ordinary_request(obs["instruction"]) else "learned"
@@ -336,6 +702,9 @@ class BoundedPolicy(TrainedGenericPolicy):
             and obs["step"] - self.localizing_since >= LOCALIZATION_STEPS
         ):
             self.pending = None
+            if self.incident is not None and self.incident["committed"]:
+                return self._unavailable(obs, "no_measured_progress_after_commit")
+            self.budget_fallbacks += 1
             return self._fallback(obs, "localization_budget")
         if self.pending is not None:
             return self._recover(obs)
@@ -364,12 +733,29 @@ class BoundedPolicy(TrainedGenericPolicy):
                 and np.linalg.norm(point - self.targets[key]) > JUMP_M
             ):
                 reason = "target_jump"
+        if (
+            reason == "low_confidence"
+            and self.incident is not None
+            and self.incident["committed"]
+            and point is not None
+            and reachable(point)
+        ):
+            reason = None
         if reason:
             if self.localizing_since is None:
                 self.localizing_since = obs["step"]
             return self._begin_recovery(obs, reason, key, point)
         if point is not None:
             self.targets[key] = point.copy()
+            if self.active is not None:
+                self.last_consistent = (obs["step"], self.active)
+        if self.incident is None:
+            if key is not None and key not in self.first_pass_keys:
+                self.first_pass_accepts += 1
+                self.first_pass_keys.add(key)
+            self.selected_evidence = "first_pass_sane"
+        elif not self.incident["committed"]:
+            self._commit_recovery(obs, "fresh_consistent_estimate", point)
         return result
 
     def act(self, observation):
@@ -382,12 +768,7 @@ class BoundedPolicy(TrainedGenericPolicy):
         self.last_guard = None
         start = monotonic()
         proposal = self._proposal(obs)
-        if self.route == "learned" and self.last_phase in {
-            "localize",
-            "observe",
-            "reobserve",
-            "detect",
-        }:
+        if self.incident is not None:
             if self.localizing_since is None:
                 self.localizing_since = step
             remaining = LOCALIZATION_STEPS - (step - self.localizing_since)
@@ -395,7 +776,7 @@ class BoundedPolicy(TrainedGenericPolicy):
                 proposal = dict(
                     proposal, actions=proposal["actions"][: max(1, remaining)]
                 )
-        elif self.pending is None:
+        elif self.pending is None and self.incident is None:
             self.localizing_since = None
         response, final_command, guard_reason = guard_chunk(
             proposal, self.command, obs, self.grip
@@ -446,4 +827,11 @@ class BoundedPolicy(TrainedGenericPolicy):
             "localization_start": self.localizing_since,
             "learned_calls": self.learned_passes,
             "stop": self.stopped,
+            "localization_seconds": round(self.localization_seconds, 6),
+            "localization_remaining_seconds": round(self._remaining_localization(), 6),
+            "reobserve_count": self.recovery_count,
+            "first_pass_accepts": self.first_pass_accepts,
+            "budget_fallbacks": self.budget_fallbacks,
+            "fallback_reason": self.fallback_reason,
+            "selected_evidence": self.selected_evidence,
         }
