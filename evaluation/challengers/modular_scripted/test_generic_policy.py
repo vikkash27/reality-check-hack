@@ -1,0 +1,214 @@
+"""Regression checks for observation-only sequencing and held retries."""
+
+import io
+import unittest
+from contextlib import redirect_stdout
+from types import SimpleNamespace
+from unittest.mock import patch
+
+import numpy as np
+
+from . import generic_policy as module
+from .goal_assignment import Assignment
+from .safety import guard
+
+
+class GenericEpisodeContract(unittest.TestCase):
+    def setUp(self):
+        self.goals = {
+            "washer_m16": self.part([0.01, 0.01, 0.119]),
+            "bolt_m16x50": self.part([0.01, 0.01, 0.125]),
+        }
+        self.current = {
+            "washer_m16": self.part([-0.24, 0.10, 0.003]),
+            "bolt_m16x50": self.part([-0.24, 0.18, 0.014]),
+        }
+        self.plan = [
+            Assignment(
+                "washer_m16",
+                (0, 0, 0),
+                "bore_m16",
+                (0.01, 0.01, 0.115),
+                "flat_over_bore",
+                0.9,
+                0,
+            ),
+            Assignment(
+                "bolt_m16x50",
+                (0, 0, 0),
+                "bore_m16",
+                (0.01, 0.01, 0.115),
+                "inserted",
+                0.9,
+                1,
+                "washer_m16",
+            ),
+        ]
+
+    @staticmethod
+    def part(xyz):
+        return SimpleNamespace(xyz=np.asarray(xyz), confidence=0.9)
+
+    def policy(self):
+        owner = self
+        policy = module.TrainedGenericPolicy()
+        policy.episode = None
+
+        def observe(_obs, *, all_views):
+            self.assertTrue(all_views)
+            policy.goal_parts = owner.goals
+            policy.transform = (np.eye(3), np.zeros(3))
+
+        policy._observe = observe
+        return policy
+
+    @staticmethod
+    def obs(step):
+        return {
+            "episode_id": "wire-test",
+            "step": step,
+            "instruction": "Place the washer over the bore, then the bolt through it.",
+            "proprio": {"gripper": 1.0},
+        }
+
+    def test_two_observed_placements_continue_without_reparsing(self):
+        owner = self
+        order = []
+
+        class Skill:
+            def __init__(self, assignment, step, commanded_q):
+                name = assignment.source_class
+                order.append(name)
+                np.testing.assert_array_equal(
+                    assignment.source_xyz, owner.current[name].xyz
+                )
+                self.name = name
+                self.stage = "place"
+                self.failed = False
+                self.done = False
+                self.reason = "release"
+
+            def act(self, obs, views, transform, act_seconds):
+                owner.current[self.name] = owner.goals[self.name]
+                self.done = True
+                return module.hold(1.0, 4)
+
+        policy = self.policy()
+        with (
+            patch.object(module, "_localize", side_effect=lambda _: self.current),
+            patch.object(module, "infer_assignments", return_value=self.plan) as infer,
+            patch.object(module, "GenericSkill", Skill),
+            redirect_stdout(io.StringIO()),
+        ):
+            first = policy.act(self.obs(0))
+            self.assertEqual(policy.act(self.obs(0)), first)
+            policy.act(self.obs(4))
+            policy.act(self.obs(8))
+            policy.act(self.obs(12))
+        infer.assert_called_once()
+        self.assertEqual(order, ["washer_m16", "bolt_m16x50"])
+        self.assertEqual(policy.completed, 2)
+        self.assertEqual(policy.stopped, "observed_scene_match")
+
+    def test_verified_part_requires_matching_live_support(self):
+        current = {"bolt_m16x50": self.goals["bolt_m16x50"]}
+        self.assertEqual(
+            module.placement_state(self.plan[1], current, self.goals), "uncertain"
+        )
+        current["washer_m16"] = self.part([0.04, 0.01, 0.119])
+        self.assertEqual(
+            module.placement_state(self.plan[1], current, self.goals), "unsatisfied"
+        )
+
+    def test_grounded_instruction_can_place_and_verify_without_goal_detection(self):
+        owner = self
+        self.goals = {}
+        assignment = Assignment(
+            "washer_m16",
+            tuple(self.current["washer_m16"].xyz),
+            "tray",
+            (-0.0735, 0.0, 0.004),
+            "any",
+            0.68,
+            0,
+            evidence="instruction",
+            instruction_clause="place the m16 washer in the tray",
+        )
+
+        class Skill:
+            def __init__(self, target, step, commanded_q):
+                owner.assertEqual(target, assignment)
+                self.failed = False
+                self.done = False
+                self.reason = "release"
+
+            def act(self, obs, views, transform, act_seconds):
+                owner.current["washer_m16"] = owner.part([-0.0735, 0.0, 0.0055])
+                self.done = True
+                return module.hold(1.0, 4)
+
+        policy = self.policy()
+        with (
+            patch.object(module, "_localize", side_effect=lambda _: self.current),
+            patch.object(
+                module, "infer_assignments", return_value=[assignment]
+            ) as infer,
+            patch.object(module, "GenericSkill", Skill),
+            redirect_stdout(io.StringIO()),
+        ):
+            policy.act(self.obs(0))
+            policy.act(self.obs(4))
+            policy.act(self.obs(8))
+        self.assertEqual(infer.call_count, 2)
+        infer.assert_called_with(self.obs(0)["instruction"], {}, None, completed=[])
+        self.assertEqual(policy.completed, 1)
+        self.assertEqual(policy.stopped, "observed_scene_match")
+
+    def test_ambiguous_empty_plan_reobserves_without_dispatch(self):
+        policy = self.policy()
+        with (
+            patch.object(module, "_localize", side_effect=lambda _: self.current),
+            patch.object(module, "infer_assignments", return_value=[]),
+            patch.object(module, "GenericSkill") as skill,
+            redirect_stdout(io.StringIO()),
+        ):
+            policy.act(self.obs(0))
+        skill.assert_not_called()
+        self.assertEqual(policy.reason, "unresolved_goal_or_fixture_registration")
+        self.assertIsNone(policy.stopped)
+
+    def test_failure_while_holding_keeps_grip_and_stops(self):
+        class FailedSkill:
+            grip = 0.0
+            failed = True
+            reason = "retract_blocked"
+
+            def __init__(self, assignment, step, commanded_q):
+                pass
+
+            def act(self, obs, views, transform, act_seconds):
+                return module.hold(0.0, 4)
+
+        policy = self.policy()
+        with (
+            patch.object(module, "_localize", side_effect=lambda _: self.current),
+            patch.object(module, "infer_assignments", return_value=self.plan),
+            patch.object(module, "GenericSkill", FailedSkill),
+            redirect_stdout(io.StringIO()),
+        ):
+            policy.act(self.obs(0))
+            next_action = policy.act(self.obs(4))
+        self.assertEqual(policy.stopped, "skill_failed_holding:retract_blocked")
+        self.assertTrue(all(row["gripper"] == 0.0 for row in next_action["actions"]))
+
+    def test_guard_rejects_nonfinite_commands_before_clipping(self):
+        proposal = {"type": "joint_delta", "gripper": 1.0, "values": [np.inf] + [0] * 5}
+        with self.assertRaises(ValueError):
+            guard(proposal, module.HOME)
+        proposal.update(gripper=np.nan, values=[0] * 6)
+        with self.assertRaises(ValueError):
+            guard(proposal, module.HOME)
+
+
+if __name__ == "__main__":
+    unittest.main()

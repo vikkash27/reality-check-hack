@@ -58,25 +58,35 @@ def guard(response, initial):
     rows = []
     modified = 0
     source = response["actions"] if response["type"] == "action_chunk" else [response]
+    if not 1 <= len(source) <= 16:
+        raise ValueError("invalid generated chunk size")
     for action in source:
-        delta = np.clip(np.asarray(action["values"], dtype=float), -0.04, 0.04)
-        if delta.shape != (6,) or not np.isfinite(delta).all():
+        requested = np.asarray(action["values"], dtype=float)
+        grip = float(action["gripper"])
+        if (
+            requested.shape != (6,)
+            or not np.isfinite(requested).all()
+            or not math.isfinite(grip)
+        ):
             raise ValueError("invalid generated joint increment")
+        delta = np.clip(requested, -0.04, 0.04)
         scale = 1.0
         while scale > 1 / 1024 and not safe(target + scale * delta, target):
             scale *= 0.5
         if not safe(target + scale * delta, target):
             scale = 0.0
-        modified += int(scale != 1.0 or not np.array_equal(delta, action["values"]))
+        modified += int(
+            scale != 1.0
+            or not np.array_equal(delta, requested)
+            or not 0.0 <= grip <= 1.0
+        )
         applied = scale * delta
         target += applied
         rows.append(
             {
                 "type": "joint_delta",
                 "values": applied.tolist(),
-                "gripper": float(np.clip(action["gripper"], 0, 1)),
+                "gripper": float(np.clip(grip, 0, 1)),
             }
         )
-    if not 1 <= len(rows) <= 16:
-        raise ValueError("invalid generated chunk size")
     return {"type": "action_chunk", "actions": rows}, target, modified

@@ -8,10 +8,13 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
 
 import cv2
 import numpy as np
+
+from .quality import verify_weight_validation
 
 CLASSES = (
     "bolt_m16x50",
@@ -111,13 +114,14 @@ def decode_segment(outputs, confidence=0.35, iou=0.5):
         raise ValueError("Expected mask prototypes batch1")
     channels = prototype.shape[1]
     predictions = rows(outputs[0], 4 + len(CLASSES) + channels)
+    class_scores = predictions[:, 4 : 4 + len(CLASSES)]
+    class_ids = class_scores.argmax(axis=1)
+    scores = class_scores[np.arange(len(predictions)), class_ids]
     candidates = []
-    for index, row in enumerate(predictions):
-        scores = row[4 : 4 + len(CLASSES)]
-        class_id = int(scores.argmax())
-        score = float(scores[class_id])
-        if score < confidence:
-            continue
+    for index in np.flatnonzero(scores >= confidence):
+        row = predictions[index]
+        class_id = int(class_ids[index])
+        score = float(scores[index])
         x, y, w, h = map(float, row[:4])
         box = np.array([x - w / 2, y - h / 2, x + w / 2, y + h / 2])
         candidates.append(
@@ -161,9 +165,7 @@ def decode_pose(outputs, confidence=0.35, iou=0.5):
         raise ValueError("PoseONNX must expose one rawprediction tensor")
     predictions = rows(outputs[0], 4 + 1 + 14 * 3)
     candidates = []
-    for row in predictions:
-        if row[4] < confidence:
-            continue
+    for row in predictions[predictions[:, 4] >= confidence]:
         x, y, w, h = map(float, row[:4])
         candidates.append(
             {
@@ -263,7 +265,7 @@ def pixel_to_fixture(uv, camera, height):
 
 
 class Perception:
-    def __init__(self, weights, *, session_factory=None):
+    def __init__(self, weights, *, require_production=False, session_factory=None):
         root = Path(weights).resolve()
         manifest = json.loads((root / "modular_perception.json").read_text())
         if (
@@ -273,6 +275,12 @@ class Perception:
             raise ValueError("Unsupported modelmanifest or changedclassorder")
         if tuple(manifest["keypoint_names"]) != KEYPOINT_NAMES:
             raise ValueError("Expected14ordered keypointnames")
+        if require_production and manifest.get("production_eligible") is not True:
+            raise ValueError(
+                "Trained entrant requires production-certified model exports"
+            )
+        if require_production:
+            verify_weight_validation(root, manifest)
         self.anchors = np.asarray(manifest["fixture_anchors_m"], dtype=float)
         if self.anchors.shape != (14, 3) or not np.isfinite(self.anchors).all():
             raise ValueError("Invalid canonical fixture anchors")
@@ -288,9 +296,16 @@ class Perception:
                 for p in ("CUDAExecutionProvider", "CPUExecutionProvider")
                 if p in available
             ]
+            options = ort.SessionOptions()
+            options.intra_op_num_threads = (
+                min(4, len(os.sched_getaffinity(0)))
+                if hasattr(os, "sched_getaffinity")
+                else 4
+            )
+            options.inter_op_num_threads = 1
 
             def session_factory(path):
-                return ort.InferenceSession(str(path), providers=providers)
+                return ort.InferenceSession(str(path), options, providers=providers)
 
         for kind in ("segment", "pose"):
             item = manifest[kind]
@@ -304,7 +319,20 @@ class Perception:
             self.sessions[kind] = session_factory(path)
         self.confidence = float(manifest.get("confidence", 0.35))
         self.iou = float(manifest.get("iou", 0.5))
+        if not 0 < self.confidence < 1 or not 0 < self.iou < 1:
+            raise ValueError("Invalid detector confidence or overlap threshold")
         self.revision = sha(root / "modular_perception.json")
+
+    def warmup(self):
+        """Check declared input/output contract and initialize both sessions."""
+        for session in self.sessions.values():
+            (model_input,) = session.get_inputs()
+            if (
+                model_input.shape != [1, 3, 640, 640]
+                or model_input.type != "tensor(float)"
+            ):
+                raise ValueError("Expected static FP32 1x3x640x640 ONNX input")
+        self.predict(np.zeros((360, 640, 3), dtype=np.uint8), "wrist")
 
     def predict(self, bgr, role, *, pose=True):
         if role not in ("wrist", "left", "right"):
