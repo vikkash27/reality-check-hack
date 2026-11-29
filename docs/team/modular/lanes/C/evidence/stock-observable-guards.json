@@ -1,0 +1,53 @@
+{
+  "task_id": "MOD-STOCK-GUARDS",
+  "input_commit": "21d54aa",
+  "base_trained_commit": "dabd28400af0691f546f75b0effe2cf1cd3d5bd3",
+  "files": {
+    "safety.py": "ed6b1b51f6bee3c9e6209003c0ff18736763049f80cbbb576b4219ebfc330fe9",
+    "generic_policy.py": "8dfba4db8bd0e3f648f2920b7c75fd0086baa737a716b624ff7d32640e5a6d62",
+    "generic_skills.py": "50b05f8d0c673d18273aa98ba7a719725ec1889746dfdeb60ef8e2ffd261dde6",
+    "goal_assignment.py": "65f677e84455761fef7fca9d8d30945b0193b7d51cff51d3d92cc5f06e747da7",
+    "test_observable_guard.py": "013568950b8af09fc6f736b3e9c3e07bbda1f6edc367908c068fce85fbb3ed27",
+    "test_generic_policy.py": "0596e3492d83214a7438d9d3f64956ad4c1e14776b259a5e9d237559c7196a8b"
+  },
+  "focused_tests": 61,
+  "guard_regression_tests": 10,
+  "lint": "PASS",
+  "tests_log": "/private/tmp/rc-c-stock-guards-focused.log",
+  "tests_log_sha256": "cd1fddfcf70dc500f57a7fbd09223ca62da31e5e98e3defc5febfdff8408c95a",
+  "participant_overlay": "/private/tmp/rc-c-stock-observable-guards",
+  "overlay": {
+    "base_capsule": "/private/tmp/rc-c-trained-main-e2-dabd284",
+    "base_receipt_sha256": "516432d5b5b3a28862018c2f492795de3654255991860249e2f5a5c2c4bd1386",
+    "overlay_sha256": {
+      "generic_policy.py": "8dfba4db8bd0e3f648f2920b7c75fd0086baa737a716b624ff7d32640e5a6d62",
+      "generic_skills.py": "50b05f8d0c673d18273aa98ba7a719725ec1889746dfdeb60ef8e2ffd261dde6",
+      "safety.py": "ed6b1b51f6bee3c9e6209003c0ff18736763049f80cbbb576b4219ebfc330fe9",
+      "goal_assignment.py": "65f677e84455761fef7fca9d8d30945b0193b7d51cff51d3d92cc5f06e747da7"
+    },
+    "weights": "/private/tmp/rc-c-trained-main-e2-dabd284/weights",
+    "note": "Verification overlay; original capsule untouched; no benchmark or physics replay."
+  },
+  "new_cloud_jobs": 0,
+  "new_replays": 0,
+  "new_benchmarks": 0,
+  "force_contact_signal_available": false,
+  "limits": {
+    "commanded_tool_m_s": 0.1,
+    "measured_speed_stop_proxy_m_s": 0.12,
+    "tracking_palm_proxy_m": 0.025,
+    "tracking_joint_proxy_rad": 0.12,
+    "target_jump_m": 0.05,
+    "mask_min_confidence": 0.5,
+    "maximum_feedback_actions": 1
+  },
+  "geometry_source_commit": "56b32398cfe7aa639d80d94772b45e0ab7f251f9",
+  "physical_clearance_verified": false,
+  "actual_trained_selftest": {
+    "passed": 10,
+    "skipped": 0,
+    "verdict": "ALL PASS",
+    "log": "/private/tmp/rc-c-stock-guards-selftest.log",
+    "log_sha256": "f4685a0a42dc298cad01e045f4b591db9304b6096e85bd7ee2f249347b59929c"
+  }
+}

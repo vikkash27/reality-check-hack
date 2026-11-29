@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+import copy
 import json
 import os
 import sys
@@ -17,12 +18,14 @@ from rc_sdk.policy import Policy
 
 from .generic_skills import BOLTS, FLAT_PARTS, POCKET_DEPTH, TRAY_INNER, GenericSkill
 from .goal_assignment import (
+    _ambiguous_classes,
+    _fit_rays,
     _localize,
     _standing_supported,
     infer_assignments,
 )
 from .perception import KEYPOINT_NAMES, Perception
-from .safety import guard
+from .safety import ObservableMotionGuard
 from .servo import RetryBudget, fixture_to_base
 
 ROLES = ("wrist", "left", "right")
@@ -218,6 +221,11 @@ class TrainedGenericPolicy(Policy):
         self.supplemented_goals = {}
         self.using_fixture_supplement = False
         self.fixture_sequence_considered = False
+        self.motion_guard = ObservableMotionGuard()
+        self.motion_guard_reason = None
+        self.proposal_assignment = None
+        self.proposal_snapshot = None
+        self.proposal_stage = ""
 
     def _observe(self, obs, *, all_views):
         set_observation = getattr(self.perception, "set_observation", None)
@@ -531,15 +539,27 @@ class TrainedGenericPolicy(Policy):
     def _execute(self, obs, *, already_fresh=False):
         self.last_locked = getattr(self.skill, "locked_motion", False)
         if not already_fresh:
-            if self.skill.needs_fresh_views:
-                self._observe(obs, all_views=True)
-            elif self.skill.needs_wrist_view:
-                self._observe(obs, all_views=False)
+            # Locked executors also require fresh stock RGB/proprio each step.
+            self._observe(obs, all_views=True)
+        self.proposal_snapshot = (
+            self.skill,
+            copy.deepcopy(self.skill.__dict__),
+            self.followup,
+            self.followup_misses,
+            self.replans,
+            self.stopped,
+            copy.deepcopy(self.retry.__dict__),
+            self.active,
+        )
         response = self.skill.act(
             obs, self.current, self.transform, act_seconds=self.act_seconds
         )
+        # A locked sequence may hand over to its next leaf inside this call.
+        # Bind evidence to the assignment that actually produced the proposal.
         if hasattr(self.skill, "assignment"):
             self.active = self.skill.assignment
+        self.proposal_assignment = self.active
+        self.proposal_stage = str(getattr(self.skill, "stage", ""))
         self.reason = self.skill.reason
         if self.skill.failed:
             grip = float(self.skill.grip)
@@ -557,6 +577,63 @@ class TrainedGenericPolicy(Policy):
             self.active = None
         return response
 
+    def _motion_evidence(self, assignment, descending):
+        """Gate only task-relevant masks; retain all clutter for collision checks."""
+        relevant = {assignment.source_class}
+        if assignment.support_class:
+            relevant.add(assignment.support_class)
+        if relevant & _ambiguous_classes(self.current):
+            return "ambiguous_target_mask_reobserve"
+        strong = {}
+        counts = dict.fromkeys(relevant, 0)
+        for role, view in self.current.items():
+            detections = [
+                d for d in view.get("detections", ()) if d["confidence"] >= 0.5
+            ]
+            strong[role] = dict(view, detections=detections)
+            if view.get("camera_from_fixture") is not None:
+                for name in relevant:
+                    if any(
+                        d["class_name"] == name and np.count_nonzero(d["mask"]) >= 12
+                        for d in detections
+                    ):
+                        counts[name] += 1
+        fixture_views = sum(
+            view.get("camera_from_fixture") is not None
+            and view.get("fixture_keypoints") is not None
+            and np.count_nonzero(np.asarray(view["fixture_keypoints"])[:, 2] >= 0.5)
+            >= 6
+            for view in strong.values()
+        )
+        if fixture_views < 2:
+            return "low_fixture_confidence_reobserve"
+        parts = _localize(strong)
+        for name in relevant:
+            if (
+                name == assignment.source_class
+                and (assignment.source_class, assignment.seat_name)
+                not in self.motion_guard.last_targets
+                and name in parts
+                and np.linalg.norm(parts[name].xyz - np.asarray(assignment.source_xyz))
+                > 0.05
+            ):
+                return "source_identity_disagrees_reobserve"
+            if counts[name] < 1:
+                return "low_mask_confidence_reobserve"
+            if counts[name] >= 2:
+                part = parts.get(name)
+                fit = None if part is None else _fit_rays(part.views)
+                if fit is None or fit[1].max() > 0.010:
+                    return "inconsistent_multiview_reobserve"
+            elif (
+                descending
+                or name == assignment.support_class
+                or (assignment.source_class, assignment.seat_name)
+                not in self.motion_guard.last_targets
+            ):
+                return "insufficient_multiview_reobserve"
+        return None
+
     def act(self, obs):
         started = monotonic()
         if self.episode != obs["episode_id"]:
@@ -565,6 +642,8 @@ class TrainedGenericPolicy(Policy):
         if step in self.history:
             return self.history[step]
         self.last_locked = False
+        self.proposal_assignment = None
+        self.proposal_snapshot = None
         try:
             if self.stopped:
                 proposal = hold(self.grip)
@@ -574,11 +653,57 @@ class TrainedGenericPolicy(Policy):
                 proposal = self._execute(obs)
             else:
                 proposal = self._choose(obs)
-            response, target, modified = guard(
+            producing = self.proposal_assignment or self.active
+            approach_point = None
+            if producing is not None and self.transform is not None:
+                stage = self.proposal_stage
+                source_stage = any(
+                    word in stage
+                    for word in ("approach", "descend", "close", "grasp", "localize")
+                )
+                point = producing.source_xyz if source_stage else producing.target_xyz
+                r, t = map(np.asarray, self.transform)
+                if (
+                    r.shape == (3, 3)
+                    and t.shape == (3,)
+                    and np.isfinite(r).all()
+                    and np.isfinite(t).all()
+                ):
+                    approach_point = r @ np.asarray(point) + t
+            response, target, modified, guard_reason, fatal = self.motion_guard.apply(
                 proposal,
                 self.command,
-                max_flange_speed=0.45 if self.last_locked else 0.35,
+                obs,
+                grip=self.grip,
+                assignment=producing,
+                transform=self.transform,
+                evidence=self._motion_evidence,
+                approach_point=approach_point,
             )
+            self.motion_guard_reason = guard_reason
+            if guard_reason and self.proposal_snapshot is not None:
+                (
+                    skill,
+                    state,
+                    followup,
+                    misses,
+                    replans,
+                    stopped,
+                    retry,
+                    prior_active,
+                ) = self.proposal_snapshot
+                skill.__dict__.clear()
+                skill.__dict__.update(state)
+                self.skill, self.active = skill, prior_active
+                self.followup, self.followup_misses = followup, misses
+                self.replans, self.stopped = replans, stopped
+                self.retry.__dict__.clear()
+                self.retry.__dict__.update(retry)
+                self.skill.retry = self.retry
+                if getattr(self.skill, "leaf", None) is not None:
+                    self.skill.leaf.retry = self.retry
+            if fatal:
+                self.stopped = "observable_guard:" + guard_reason
             self.command = target
             self.grip = response["actions"][-1]["gripper"]
             self.safety_modified += modified
@@ -596,9 +721,25 @@ class TrainedGenericPolicy(Policy):
             cv2.error,
             np.linalg.LinAlgError,
         ) as exc:
-            response = self._stop(
-                f"observation_or_action_error:{type(exc).__name__}:{exc}"
+            self.stopped = f"observation_or_action_error:{type(exc).__name__}:{exc}"
+            measured = np.asarray(
+                obs.get("proprio", {}).get("joint_pos", []), dtype=float
             )
+            if measured.shape != (6,) or not np.isfinite(measured).all():
+                measured = None
+            response, target, modified, reason, _ = self.motion_guard._brake(
+                self.command,
+                measured,
+                self.grip,
+                "invalid_proposal_brake",
+                True,
+                self.motion_guard.last_transform,
+            )
+            self.command = target
+            self.motion_guard_reason = reason
+            self.safety_modified += modified
+            if self.skill is not None:
+                self.skill.sync_command(target)
         finally:
             self.act_seconds += monotonic() - started + TRANSPORT_ALLOWANCE_S
         self.history[step] = response
@@ -656,5 +797,9 @@ class TrainedGenericPolicy(Policy):
             "retries": self.retry.used,
             "replans": self.replans,
             "safety_modified_steps": self.safety_modified,
+            "motion_guard": self.motion_guard_reason,
+            "tracking_error_proxy_m": self.motion_guard.tracking_error_m,
+            "command_target_braking": self.motion_guard.braking,
+            "force_contact_signal": "unavailable_in_stock_schema3",
             "act_seconds_estimate": round(self.act_seconds, 3),
         }

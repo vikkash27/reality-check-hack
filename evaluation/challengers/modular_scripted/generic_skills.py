@@ -151,7 +151,7 @@ def _find(view, camera, name, prior, radius):
     gate = max(10.0, radius * camera.focal / depth)
     candidates = []
     for detection in view.get("detections", ()):
-        if detection["class_name"] != name:
+        if detection["class_name"] != name or detection["confidence"] < 0.5:
             continue
         center = mask_center(detection)
         if center is None:

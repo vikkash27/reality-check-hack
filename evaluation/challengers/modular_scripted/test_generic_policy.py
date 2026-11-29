@@ -192,6 +192,8 @@ class GenericEpisodeContract(unittest.TestCase):
                 return module.hold(0.0, 4)
 
         policy = self.policy()
+        policy._reset("wire-test")
+        policy.grip = 0.0  # This case starts while already holding the part.
         with (
             patch.object(module, "_localize", side_effect=lambda _: self.current),
             patch.object(module, "infer_assignments", return_value=self.plan),
