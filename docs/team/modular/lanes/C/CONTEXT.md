@@ -29,3 +29,5 @@ Actual safety-enforced M16 tray recorder:256steps,score97.2882,Q1,accepted,exact
 ## Expert extension interface for D
 
 New opt-in `from data_pipeline.modular_coverage.expert import SimulatorTruthExpert`; same `(env,mujoco)` constructor and `.act(step)->(finite7,phase)` interface as ExistingTeachers. Adds dimension-aware lying M24/M30 bore plans and flat nut/washer tray or washer bore plans. Baseline remains `ExistingTeachers`. Extensions are experimental pending paired physical measurements. Upright/leaning starts, edge nuts, standing-tray and washer stacking remain explicit unsupported.
+
+Candidate6ec2f2b added native successes for flat nuts to tray: M24 seed2030000 (388steps,Q1), M30 seeds2040000/1 (432/419steps,Q1). Initial M36/washer lower phases hit force stops; increasing clearance for a paired correction. Candidate v1 remains preserved. Real local human data located at ~/.cache/reality-check-data/raw/reality-check-dataset@39a058fa; inspecting read-only, no correction applied.

@@ -29,7 +29,7 @@ class FlatPartPlacementTeacher(BoltToTrayTeacher):
         orientation=frame_from_x(tangent)
         # Pads pinch both outside rims. Keep fingertips 2mm above the surface.
         grasp_z=max(float(position[2])+self.pad_offset,self.reach+.002)
-        release_z=seat.top_z+self.reach+.006
+        release_z=seat.top_z+self.reach+.040
         target,_=env.seated_pose(goal)
         def at(xy,z):return np.array([xy[0],xy[1],z])
         self.plan_info={'part_start':position.tolist(),'target':target.tolist(),
