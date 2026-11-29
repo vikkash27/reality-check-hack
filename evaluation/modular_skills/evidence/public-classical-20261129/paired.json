@@ -1,0 +1,557 @@
+{
+  "protocol": "modular-coverage-comparison-v1",
+  "baseline_fingerprint": "5da61a0dcfb8995d09b2e2f2fd4f0507a40fb54f3ca2e2e8f0ce22c4646720bd",
+  "candidate_fingerprint": "1f9f3aaf1df5f92f5d4b653816b02ec987b62b8d5a2ebec442afa9b12a5ff4f4",
+  "summary": {
+    "expected": 8,
+    "matched": 8,
+    "transitions": {
+      "failed->failed": 2,
+      "failed->success": 1,
+      "success->success": 5
+    },
+    "baseline": {
+      "attempted": 8,
+      "status_counts": {
+        "success": 5,
+        "failed": 3,
+        "unsupported": 0,
+        "runtime_error": 0
+      },
+      "supported": 8,
+      "success_over_attempted": {
+        "numerator": 5,
+        "denominator": 8
+      },
+      "success_over_supported": {
+        "numerator": 5,
+        "denominator": 8
+      },
+      "precision_over_successes": {
+        "n": 5,
+        "mean": 0.798369
+      },
+      "steps_over_applied_rollouts": {
+        "n": 8,
+        "mean": 700.625
+      },
+      "steps_over_successes": {
+        "n": 5,
+        "mean": 604.2
+      },
+      "score_over_scored": {
+        "n": 8,
+        "mean": 55.284322
+      },
+      "protective_stops": 1
+    },
+    "candidate": {
+      "attempted": 8,
+      "status_counts": {
+        "success": 6,
+        "failed": 2,
+        "unsupported": 0,
+        "runtime_error": 0
+      },
+      "supported": 8,
+      "success_over_attempted": {
+        "numerator": 6,
+        "denominator": 8
+      },
+      "success_over_supported": {
+        "numerator": 6,
+        "denominator": 8
+      },
+      "precision_over_successes": {
+        "n": 6,
+        "mean": 0.831974
+      },
+      "steps_over_applied_rollouts": {
+        "n": 8,
+        "mean": 703.0
+      },
+      "steps_over_successes": {
+        "n": 6,
+        "mean": 537.333333
+      },
+      "score_over_scored": {
+        "n": 8,
+        "mean": 67.424279
+      },
+      "protective_stops": 0
+    },
+    "precision_delta_both_success": {
+      "n": 5,
+      "mean": 0.0
+    },
+    "steps_delta_both_success": {
+      "n": 5,
+      "mean": 0.0
+    },
+    "steps_delta_both_rolled": {
+      "n": 8,
+      "mean": 2.375
+    }
+  },
+  "per_task": {
+    "bolt_to_tray": {
+      "expected": 4,
+      "matched": 4,
+      "transitions": {
+        "failed->failed": 1,
+        "failed->success": 1,
+        "success->success": 2
+      },
+      "baseline": {
+        "attempted": 4,
+        "status_counts": {
+          "success": 2,
+          "failed": 2,
+          "unsupported": 0,
+          "runtime_error": 0
+        },
+        "supported": 4,
+        "success_over_attempted": {
+          "numerator": 2,
+          "denominator": 4
+        },
+        "success_over_supported": {
+          "numerator": 2,
+          "denominator": 4
+        },
+        "precision_over_successes": {
+          "n": 2,
+          "mean": 1.0
+        },
+        "steps_over_applied_rollouts": {
+          "n": 4,
+          "mean": 468.5
+        },
+        "steps_over_successes": {
+          "n": 2,
+          "mean": 245.0
+        },
+        "score_over_scored": {
+          "n": 4,
+          "mean": 50.898583
+        },
+        "protective_stops": 1
+      },
+      "candidate": {
+        "attempted": 4,
+        "status_counts": {
+          "success": 3,
+          "failed": 1,
+          "unsupported": 0,
+          "runtime_error": 0
+        },
+        "supported": 4,
+        "success_over_attempted": {
+          "numerator": 3,
+          "denominator": 4
+        },
+        "success_over_supported": {
+          "numerator": 3,
+          "denominator": 4
+        },
+        "precision_over_successes": {
+          "n": 3,
+          "mean": 1.0
+        },
+        "steps_over_applied_rollouts": {
+          "n": 4,
+          "mean": 473.25
+        },
+        "steps_over_successes": {
+          "n": 3,
+          "mean": 231.0
+        },
+        "score_over_scored": {
+          "n": 4,
+          "mean": 75.178497
+        },
+        "protective_stops": 0
+      },
+      "precision_delta_both_success": {
+        "n": 2,
+        "mean": 0.0
+      },
+      "steps_delta_both_success": {
+        "n": 2,
+        "mean": 0.0
+      },
+      "steps_delta_both_rolled": {
+        "n": 4,
+        "mean": 4.75
+      }
+    },
+    "bolt_and_nut_to_fixture": {
+      "expected": 4,
+      "matched": 4,
+      "transitions": {
+        "failed->failed": 1,
+        "success->success": 3
+      },
+      "baseline": {
+        "attempted": 4,
+        "status_counts": {
+          "success": 3,
+          "failed": 1,
+          "unsupported": 0,
+          "runtime_error": 0
+        },
+        "supported": 4,
+        "success_over_attempted": {
+          "numerator": 3,
+          "denominator": 4
+        },
+        "success_over_supported": {
+          "numerator": 3,
+          "denominator": 4
+        },
+        "precision_over_successes": {
+          "n": 3,
+          "mean": 0.663949
+        },
+        "steps_over_applied_rollouts": {
+          "n": 4,
+          "mean": 932.75
+        },
+        "steps_over_successes": {
+          "n": 3,
+          "mean": 843.666667
+        },
+        "score_over_scored": {
+          "n": 4,
+          "mean": 59.670061
+        },
+        "protective_stops": 0
+      },
+      "candidate": {
+        "attempted": 4,
+        "status_counts": {
+          "success": 3,
+          "failed": 1,
+          "unsupported": 0,
+          "runtime_error": 0
+        },
+        "supported": 4,
+        "success_over_attempted": {
+          "numerator": 3,
+          "denominator": 4
+        },
+        "success_over_supported": {
+          "numerator": 3,
+          "denominator": 4
+        },
+        "precision_over_successes": {
+          "n": 3,
+          "mean": 0.663949
+        },
+        "steps_over_applied_rollouts": {
+          "n": 4,
+          "mean": 932.75
+        },
+        "steps_over_successes": {
+          "n": 3,
+          "mean": 843.666667
+        },
+        "score_over_scored": {
+          "n": 4,
+          "mean": 59.670061
+        },
+        "protective_stops": 0
+      },
+      "precision_delta_both_success": {
+        "n": 3,
+        "mean": 0.0
+      },
+      "steps_delta_both_success": {
+        "n": 3,
+        "mean": 0.0
+      },
+      "steps_delta_both_rolled": {
+        "n": 4,
+        "mean": 0.0
+      }
+    }
+  },
+  "pairs": [
+    {
+      "task": "bolt_and_nut_to_fixture",
+      "seed": 900000,
+      "baseline": {
+        "status": "failed",
+        "supported": true,
+        "end_reason": "step_limit",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 1200,
+        "score": 7.5,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "failed",
+        "supported": true,
+        "end_reason": "step_limit",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 1200,
+        "score": 7.5,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": 0
+    },
+    {
+      "task": "bolt_and_nut_to_fixture",
+      "seed": 900001,
+      "baseline": {
+        "status": "success",
+        "supported": true,
+        "end_reason": "done",
+        "failure_code": null,
+        "precision": 0.9173140861574112,
+        "quality_limit": "nut_m30 position",
+        "steps": 808,
+        "score": 79.82083072405304,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "success",
+        "supported": true,
+        "end_reason": "done",
+        "failure_code": null,
+        "precision": 0.9173140861574112,
+        "quality_limit": "nut_m30 position",
+        "steps": 808,
+        "score": 79.82083072405304,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": 0.0,
+      "steps_delta_both_success": 0,
+      "steps_delta_both_rolled": 0
+    },
+    {
+      "task": "bolt_and_nut_to_fixture",
+      "seed": 900002,
+      "baseline": {
+        "status": "success",
+        "supported": true,
+        "end_reason": "done",
+        "failure_code": null,
+        "precision": 0.6317161798051836,
+        "quality_limit": "bolt_m16x50 position",
+        "steps": 692,
+        "score": 78.17561055137689,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "success",
+        "supported": true,
+        "end_reason": "done",
+        "failure_code": null,
+        "precision": 0.6317161798051836,
+        "quality_limit": "bolt_m16x50 position",
+        "steps": 692,
+        "score": 78.17561055137689,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": 0.0,
+      "steps_delta_both_success": 0,
+      "steps_delta_both_rolled": 0
+    },
+    {
+      "task": "bolt_and_nut_to_fixture",
+      "seed": 900003,
+      "baseline": {
+        "status": "success",
+        "supported": true,
+        "end_reason": "done",
+        "failure_code": null,
+        "precision": 0.4428159769639693,
+        "quality_limit": "nut_m30 position",
+        "steps": 1031,
+        "score": 73.1838029165947,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "success",
+        "supported": true,
+        "end_reason": "done",
+        "failure_code": null,
+        "precision": 0.4428159769639693,
+        "quality_limit": "nut_m30 position",
+        "steps": 1031,
+        "score": 73.1838029165947,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": 0.0,
+      "steps_delta_both_success": 0,
+      "steps_delta_both_rolled": 0
+    },
+    {
+      "task": "bolt_to_tray",
+      "seed": 900000,
+      "baseline": {
+        "status": "success",
+        "supported": true,
+        "end_reason": "done",
+        "failure_code": null,
+        "precision": 1.0,
+        "quality_limit": null,
+        "steps": 296,
+        "score": 95.1936532486693,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "success",
+        "supported": true,
+        "end_reason": "done",
+        "failure_code": null,
+        "precision": 1.0,
+        "quality_limit": null,
+        "steps": 296,
+        "score": 95.1936532486693,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": 0.0,
+      "steps_delta_both_success": 0,
+      "steps_delta_both_rolled": 0
+    },
+    {
+      "task": "bolt_to_tray",
+      "seed": 900001,
+      "baseline": {
+        "status": "failed",
+        "supported": true,
+        "end_reason": "protective_stop",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 184,
+        "score": 3.5151685963584334,
+        "last_phase": null,
+        "protective_stop": {
+          "limit": "tcp_force_n",
+          "step": 184,
+          "value": 169.6
+        }
+      },
+      "candidate": {
+        "status": "success",
+        "supported": true,
+        "end_reason": "done",
+        "failure_code": null,
+        "precision": 1.0,
+        "quality_limit": null,
+        "steps": 203,
+        "score": 100.63482773310704,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": 19
+    },
+    {
+      "task": "bolt_to_tray",
+      "seed": 900002,
+      "baseline": {
+        "status": "success",
+        "supported": true,
+        "end_reason": "done",
+        "failure_code": null,
+        "precision": 1.0,
+        "quality_limit": null,
+        "steps": 194,
+        "score": 101.28905848308753,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "success",
+        "supported": true,
+        "end_reason": "done",
+        "failure_code": null,
+        "precision": 1.0,
+        "quality_limit": null,
+        "steps": 194,
+        "score": 101.28905848308753,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": 0.0,
+      "steps_delta_both_success": 0,
+      "steps_delta_both_rolled": 0
+    },
+    {
+      "task": "bolt_to_tray",
+      "seed": 900003,
+      "baseline": {
+        "status": "failed",
+        "supported": true,
+        "end_reason": "step_limit",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 1200,
+        "score": 3.596449719592402,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "candidate": {
+        "status": "failed",
+        "supported": true,
+        "end_reason": "step_limit",
+        "failure_code": null,
+        "precision": null,
+        "quality_limit": null,
+        "steps": 1200,
+        "score": 3.5964497195875214,
+        "last_phase": null,
+        "protective_stop": null
+      },
+      "matched": true,
+      "missing_match_fields": [],
+      "changed_match_fields": [],
+      "precision_delta_both_success": null,
+      "steps_delta_both_success": null,
+      "steps_delta_both_rolled": 0
+    }
+  ]
+}
