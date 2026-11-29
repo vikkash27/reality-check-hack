@@ -129,16 +129,77 @@ def _anchors(fixture_spec):
     return [[value / 1000 for value in point] for point in points]
 
 
+def _expanded_pose_export(directory, native):
+    """Normalize the real producer descriptor while retaining its exact evidence."""
+    from .perception import pose_layout
+
+    contract_path = directory / "model_data_contract.json"
+    contract = json.loads(contract_path.read_text())
+    pose_layout(contract)
+    if any(native.get(key) != value for key, value in contract.items()):
+        raise ValueError("Native pose export and semantic contract disagree")
+    staging = json.loads((directory / "staging.json").read_text())
+    verification = json.loads((directory / "onnx-verification.json").read_text())
+    if (
+        staging.get("status") != "PASS"
+        or any(
+            staging.get(key) != contract.get(key)
+            for key in ("release_sha256", "active_validation_parent_sha256")
+        )
+        or _sha(directory / "model.pt") != native.get("checkpoint_sha256")
+        or verification.get("status") != "PASS"
+        or verification.get("onnx_sha256") != native.get("onnx_sha256")
+        or verification.get("opset") != 17
+        or verification.get("graph_checked") is not True
+        or not verification.get("heldout_inference")
+        or any(
+            row.get("finite") is not True or row.get("output_shape") != [1, 62, 8400]
+            for row in verification["heldout_inference"]
+        )
+    ):
+        raise ValueError("Expanded pose lacks exact checkpoint/export verification")
+    return {
+        "schema": "modular-perception-onnx-v1",
+        "status": "PASS",
+        "task": "pose",
+        "production_eligible": True,
+        "class_names": contract["class_names"],
+        "keypoint_names": contract["keypoint_names"],
+        "source_checkpoint_sha256": native["checkpoint_sha256"],
+        "onnx_sha256": native["onnx_sha256"],
+        "snapshot_sha256": staging["index_sha256"],
+        "training_manifest": {"dataset_sha256": staging["index_sha256"]},
+        "heldout_inference": verification["heldout_inference"],
+        "input": verification["input"],
+        "outputs": verification["outputs"],
+        "opset": 17,
+        "batch": 1,
+        "half": False,
+        "dynamic": False,
+        "nms": False,
+        "pose_data_contract": contract,
+        "native_descriptor": native,
+        "native_descriptor_sha256": _sha(directory / "export.json"),
+        "inference_receipt_sha256": _sha(directory / "onnx-verification.json"),
+    }
+
+
 def _verified_export(directory, kind):
-    from .perception import CLASSES, KEYPOINT_NAMES
+    from .perception import CLASSES, pose_layout
 
     directory = Path(directory)
     descriptor = json.loads((directory / "export.json").read_text())
-    expected_classes = list(CLASSES) if kind == "segment" else ["fixture"]
+    if (
+        kind == "pose"
+        and descriptor.get("schema") == "compact-physical-pose-model-data-v1"
+    ):
+        descriptor = _expanded_pose_export(directory, descriptor)
+    pose_classes, pose_names, _ = pose_layout(descriptor.get("pose_data_contract"))
+    expected_classes = list(CLASSES) if kind == "segment" else list(pose_classes)
     expected_shapes = (
         sorted([[1, 50, 8400], [1, 32, 160, 160]])
         if kind == "segment"
-        else [[1, 47, 8400]]
+        else [[1, 4 + len(pose_classes) + 3 * len(pose_names), 8400]]
     )
     if (
         descriptor.get("schema") != "modular-perception-onnx-v1"
@@ -147,7 +208,7 @@ def _verified_export(directory, kind):
         or descriptor.get("production_eligible") is not True
         or not descriptor.get("heldout_inference")
         or descriptor.get("class_names") != expected_classes
-        or (kind == "pose" and descriptor.get("keypoint_names") != list(KEYPOINT_NAMES))
+        or (kind == "pose" and descriptor.get("keypoint_names") != list(pose_names))
         or not is_sha256(descriptor.get("snapshot_sha256"))
         or not is_sha256(descriptor.get("source_checkpoint_sha256"))
         or descriptor.get("training_manifest", {}).get("dataset_sha256")
@@ -234,6 +295,9 @@ def export_trained(
     repo=ROOT,
     revision="HEAD",
     allow_mixed=False,
+    pose_validation_dataset=None,
+    entry_point=TRAINED_ENTRY,
+    extra_source_files=(),
 ):
     """Freeze the exact committed entrant and its two production ONNX artifacts."""
     from .perception import CLASSES, KEYPOINT_NAMES
@@ -248,14 +312,26 @@ def export_trained(
     certificate, certificate_bytes, authorization = _validation_dataset(
         validation_dataset
     )
+    certificates = {"segment": certificate, "pose": certificate}
+    authorizations = {"segment": authorization, "pose": authorization}
+    pose_certificate_bytes = None
+    if pose_validation_dataset is not None:
+        pose_certificate, pose_certificate_bytes, pose_authorization = (
+            _validation_dataset(pose_validation_dataset)
+        )
+        pose_authorization["file"] = "pose-validation-certificate.json"
+        certificates["pose"] = pose_certificate
+        authorizations["pose"] = pose_authorization
     validation = {}
     evidence_files = {authorization["file"]: certificate_bytes}
+    if pose_certificate_bytes is not None:
+        evidence_files[authorizations["pose"]["file"]] = pose_certificate_bytes
     for kind, directory, path in (
         ("segment", segment, segment_validation),
         ("pose", pose, pose_validation),
     ):
         validation[kind], payloads = _validation_head(
-            kind, path, directory, certificate, exports[kind][0]
+            kind, path, directory, certificates[kind], exports[kind][0]
         )
         evidence_files.update(payloads)
     snapshots = {
@@ -267,6 +343,19 @@ def export_trained(
             "Mixed production exports require a separately labelled candidate"
         )
 
+    files = tuple(dict.fromkeys((*TRAINED_FILES, *extra_source_files)))
+    if any(Path(name).name != name or not name.endswith(".py") for name in files):
+        raise ValueError("Extra entrant sources must be Python module filenames")
+    module, separator, symbol = entry_point.partition(":")
+    if (
+        not separator
+        or not symbol
+        or not module.startswith("modular_scripted.")
+        or module.rsplit(".", 1)[-1] + ".py" not in files
+    ):
+        raise ValueError(
+            "Explicit entry point module must be included in entrant sources"
+        )
     commit = _source_revision(repo, revision)
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as temporary:
@@ -276,7 +365,7 @@ def export_trained(
         participant.mkdir(parents=True)
         weights.mkdir()
         _copy_locked_assets(locked_assets, weights)
-        _stage_participant(participant, repo, commit, TRAINED_FILES, TRAINED_ENTRY)
+        _stage_participant(participant, repo, commit, files, entry_point)
 
         model_manifest = {
             "schema": "modular-perception-onnx-v1",
@@ -288,9 +377,26 @@ def export_trained(
             "fixture_anchors_m": _anchors(fixture_spec),
             "validation": validation,
             "validation_certificate": authorization,
+            "validation_certificates": authorizations,
         }
         for filename, content in evidence_files.items():
             (weights / filename).write_bytes(content)
+        pose_contract = exports["pose"][0].get("pose_data_contract")
+        if pose_contract is not None:
+            contract_destination = weights / "pose-data-contract.json"
+            shutil.copyfile(
+                Path(pose) / "model_data_contract.json", contract_destination
+            )
+            model_manifest["pose_data_contract"] = {
+                "file": contract_destination.name,
+                "sha256": _sha(contract_destination),
+            }
+            for name in (
+                "export.json",
+                "onnx-verification.json",
+                "epoch36-identity.json",
+            ):
+                shutil.copyfile(Path(pose) / name, weights / ("pose-native-" + name))
         training = {}
         for kind, (descriptor, model) in exports.items():
             destination = weights / f"{kind}.onnx"
@@ -321,6 +427,7 @@ def export_trained(
             "training": training,
             "validation": validation,
             "validation_certificate": authorization,
+            "validation_certificates": authorizations,
             "files": _capsule_files(stage),
         }
         _json(stage / "receipt.json", receipt)
@@ -507,6 +614,9 @@ def main():
         type=Path,
         help="pinned production snapshot and certificate metadata",
     )
+    p.add_argument("--pose-validation-dataset", type=Path)
+    p.add_argument("--entry-point", default=TRAINED_ENTRY)
+    p.add_argument("--extra-source-file", action="append", default=[])
     p.add_argument("--revision", default="HEAD", help="exact entrant source commit")
     p.add_argument(
         "--allow-mixed-production",
@@ -570,6 +680,9 @@ def main():
             fixture_spec=a.fixture_spec,
             revision=a.revision,
             allow_mixed=a.allow_mixed_production,
+            pose_validation_dataset=a.pose_validation_dataset,
+            entry_point=a.entry_point,
+            extra_source_files=a.extra_source_file,
         )
         print(json.dumps({"output": str(a.output), "files": len(result["files"])}))
         return

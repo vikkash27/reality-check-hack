@@ -51,6 +51,41 @@ KEYPOINT_NAMES = (
 )
 
 
+SUPPORT_POSE_CLASSES = ("fixture", "bolt_post", "nut_support", "washer_support")
+SUPPORT_KEYPOINT_NAMES = KEYPOINT_NAMES + (
+    "bolt_tip",
+    "bolt_under_head",
+    "nut_top_center",
+    "washer_top_center",
+)
+SUPPORT_VISIBLE_SLOTS = {
+    "fixture": tuple(range(14)),
+    "bolt_post": (14, 15),
+    "nut_support": (16,),
+    "washer_support": (17,),
+}
+
+
+def pose_layout(contract=None):
+    """Return an explicit legacy or producer-defined support-pose layout."""
+    if contract is None:
+        return ("fixture",), KEYPOINT_NAMES, {"fixture": tuple(range(14))}
+    slots = {
+        name: tuple(indices)
+        for name, indices in contract.get("visible_slots_by_class", {}).items()
+    }
+    if (
+        contract.get("schema") != "compact-physical-pose-model-data-v1"
+        or tuple(contract.get("class_names", ())) != SUPPORT_POSE_CLASSES
+        or tuple(contract.get("keypoint_names", ())) != SUPPORT_KEYPOINT_NAMES
+        or contract.get("kpt_shape") != [18, 3]
+        or contract.get("expected_raw_prediction_channels") != 62
+        or slots != SUPPORT_VISIBLE_SLOTS
+    ):
+        raise ValueError("Unsupported or reordered expanded pose semantics")
+    return SUPPORT_POSE_CLASSES, SUPPORT_KEYPOINT_NAMES, SUPPORT_VISIBLE_SLOTS
+
+
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
@@ -161,27 +196,68 @@ def decode_segment(outputs, confidence=0.35, iou=0.5, *, input_size=640):
     return result
 
 
-def decode_pose(outputs, confidence=0.35, iou=0.5):
+def decode_pose_instances(outputs, confidence=0.35, iou=0.5, *, contract=None):
+    """Decode class-aware pose hosts and retain only each host's semantic slots."""
     if len(outputs) != 1:
-        raise ValueError("PoseONNX must expose one rawprediction tensor")
-    predictions = rows(outputs[0], 4 + 1 + 14 * 3)
+        raise ValueError("PoseONNX must expose one raw prediction tensor")
+    classes, names, visible = pose_layout(contract)
+    predictions = rows(outputs[0], 4 + len(classes) + len(names) * 3)
+    scores = predictions[:, 4 : 4 + len(classes)]
+    ids = scores.argmax(1)
+    best = scores[np.arange(len(scores)), ids]
     candidates = []
-    for row in predictions[predictions[:, 4] >= confidence]:
-        x, y, w, h = map(float, row[:4])
+    for index in np.flatnonzero(best >= confidence):
+        row = predictions[index]
+        x, y, width, height = map(float, row[:4])
         candidates.append(
             {
-                "class_id": 0,
-                "confidence": float(row[4]),
-                "box": np.array([x - w / 2, y - h / 2, x + w / 2, y + h / 2]),
-                "keypoints": row[5:].reshape(14, 3).copy(),
+                "class_id": int(ids[index]),
+                "confidence": float(best[index]),
+                "box": np.array(
+                    [x - width / 2, y - height / 2, x + width / 2, y + height / 2]
+                ),
+                "keypoints": row[4 + len(classes) :].reshape(len(names), 3).copy(),
             }
         )
-    kept = nms(candidates, confidence, iou)
-    if not kept:
+    result = []
+    for candidate in nms(candidates, confidence, iou):
+        class_name = classes[candidate["class_id"]]
+        points = candidate["keypoints"]
+        points[:, 1] -= 140
+        valid = (
+            (points[:, 0] >= 0)
+            & (points[:, 0] < 640)
+            & (points[:, 1] >= 0)
+            & (points[:, 1] < 360)
+        )
+        points[~valid, 2] = 0.0
+        slots = visible[class_name]
+        box = candidate["box"] - [0, 140, 0, 140]
+        result.append(
+            {
+                "class_name": class_name,
+                "class_id": candidate["class_id"],
+                "confidence": candidate["confidence"],
+                "box_xyxy": box,
+                "landmarks": {names[i]: points[i].copy() for i in slots},
+            }
+        )
+    return result
+
+
+def fixture_pose_keypoints(instances):
+    """Use fixture-class observations only for the canonical fourteen-anchor PnP."""
+    fixture = next((row for row in instances if row["class_name"] == "fixture"), None)
+    if fixture is None:
         return None
-    keypoints = kept[0]["keypoints"]
-    keypoints[:, 1] -= 140
-    return keypoints
+    return np.asarray([fixture["landmarks"][name] for name in KEYPOINT_NAMES])
+
+
+def decode_pose(outputs, confidence=0.35, iou=0.5, *, contract=None):
+    """Keep the legacy fixture-array interface with an explicit model layout."""
+    return fixture_pose_keypoints(
+        decode_pose_instances(outputs, confidence, iou, contract=contract)
+    )
 
 
 def intrinsics(focal):
@@ -286,6 +362,17 @@ class Perception:
         if self.anchors.shape != (14, 3) or not np.isfinite(self.anchors).all():
             raise ValueError("Invalid canonical fixture anchors")
         self.names = tuple(manifest["keypoint_names"])
+        self.pose_contract = None
+        contract_pin = manifest.get("pose_data_contract")
+        if contract_pin is not None:
+            contract_path = (root / contract_pin["file"]).resolve()
+            if (
+                not contract_path.is_relative_to(root)
+                or sha(contract_path) != contract_pin["sha256"]
+            ):
+                raise ValueError("Missing or changed pose data contract")
+            self.pose_contract = json.loads(contract_path.read_text())
+        pose_layout(self.pose_contract)
         self.manifest = manifest
         self.sessions = {}
         if session_factory is None:
@@ -346,17 +433,22 @@ class Perception:
             self.iou,
         )
         keypoints = camera = None
+        supports = []
         if pose:
             session = self.sessions["pose"]
-            keypoints = decode_pose(
+            instances = decode_pose_instances(
                 session.run(None, {session.get_inputs()[0].name: tensor}),
                 self.confidence,
                 self.iou,
+                contract=self.pose_contract,
             )
+            keypoints = fixture_pose_keypoints(instances)
+            supports = [row for row in instances if row["class_name"] != "fixture"]
             focal = 180 / np.tan(np.deg2rad((61.1 if role == "wrist" else 54.9) / 2))
             camera = register_fixture(keypoints, self.anchors, focal, self.confidence)
         return {
             "detections": detections,
             "fixture_keypoints": keypoints,
             "camera_from_fixture": camera,
+            "support_keypoints": supports,
         }

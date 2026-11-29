@@ -83,6 +83,11 @@ def validation_result(kind, evidence, training_proof, certificate, model):
             evidence.get("immutable_models", {}).get(kind) != checkpoint
             or evidence.get("snapshot_sha256") != validation_snapshot
             or evidence.get("counts") != certificate["counts"]
+            or (
+                "immutable_onnx_models" in evidence
+                and evidence["immutable_onnx_models"].get(kind)
+                != model.get("onnx_sha256", model.get("sha256"))
+            )
         ):
             raise ValueError(
                 f"{kind} evaluator did not validate this exact checkpoint and held-out split"
@@ -130,17 +135,21 @@ def verify_weight_validation(root, manifest):
         raise ValueError(
             "Trained entrant requires both certified production quality proofs"
         )
-    certificate = _read_verified_json(
-        root, authorization["file"], authorization["sha256"]
-    )
-    if (
-        certificate.get("snapshot_sha256") != authorization["snapshot_sha256"]
-        or verify_validation_certificate(certificate) != authorization["heldout_images"]
-    ):
-        raise ValueError(
-            "Mounted validation certificate does not match the entrant manifest"
-        )
     for kind in METRIC_GATES:
+        head_authorization = manifest.get("validation_certificates", {}).get(
+            kind, authorization
+        )
+        certificate = _read_verified_json(
+            root, head_authorization["file"], head_authorization["sha256"]
+        )
+        if (
+            certificate.get("snapshot_sha256") != head_authorization["snapshot_sha256"]
+            or verify_validation_certificate(certificate)
+            != head_authorization["heldout_images"]
+        ):
+            raise ValueError(
+                "Mounted validation certificate does not match the entrant manifest"
+            )
         record = validation[kind]
         raw = _read_verified_json(
             root, record["receipt_file"], record["receipt_sha256"]
