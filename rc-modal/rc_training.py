@@ -107,6 +107,40 @@ def export_onnx(checkpoint: str, dataset: str, job_id: str, kind: str):
     return result
 
 
+@app.function(image=gpu_image,cpu=(2,2),memory=(4096,4096),
+              volumes={'/data':volume},timeout=600,startup_timeout=900,
+              retries=0,max_containers=1,scaledown_window=2)
+def inspect_checkpoint(checkpoint: str, dataset: str, job_id: str):
+    import torch
+    import numpy as np
+    from PIL import Image,ImageOps
+    from ultralytics import YOLO
+    model=YOLO(str(safe_data(checkpoint)))
+    module=model.model.float().eval()
+    bad={name:int((~torch.isfinite(value)).sum()) for name,value in module.state_dict().items()
+         if not torch.isfinite(value).all()}
+    image=next((safe_data(dataset)/model.task/'images/val').glob('*.png'))
+    rgb=Image.open(image).convert('RGB')
+    rgb=ImageOps.pad(rgb,(640,640),color=(114,114,114))
+    tensor=torch.from_numpy(np.asarray(rgb).copy().transpose(2,0,1)[None]).float()/255.
+    with torch.no_grad():
+        raw=module(tensor)
+    def tensor_summary(value):
+        if isinstance(value,torch.Tensor):
+            return dict(shape=list(value.shape),finite=bool(torch.isfinite(value).all()),
+                        nonfinite=int((~torch.isfinite(value)).sum()))
+        if isinstance(value,(list,tuple)):
+            return [tensor_summary(x) for x in value]
+        if isinstance(value,dict):
+            return {key:tensor_summary(x) for key,x in value.items()}
+        return str(type(value))
+    result=dict(checkpoint=checkpoint,nonfinite_state=bad,outputs=tensor_summary(raw),
+                image=str(image),diagnostic_only=True)
+    save(safe_data('/data/training/'+job_id)/'checkpoint_inspection.json',result)
+    volume.commit()
+    return result
+
+
 def bounded_command(command, timeout):
     process = subprocess.Popen(command, env=dict(os.environ, PYTHONPATH='/pkg:/app:' + os.environ.get('PYTHONPATH', '')),
                                cwd='/app', start_new_session=True)
@@ -250,82 +284,82 @@ def pose(dataset: str, job_id: str, smoke_output: str, resume: str, deadline_utc
               volumes={'/data':volume}, timeout=10800,startup_timeout=900,
               retries=0,max_containers=1,scaledown_window=2)
 def durable_watch(plan: dict, budget: dict):
-    """Reserve locally first; this bounded cloud manager owns every spawned handle."""
-    state_path = safe_data('/data/training-watchers/' + plan['watch_id'] + '/state.json')
-    state = dict(status='WAITING_SMOKES_AND_PRODUCTION', plan=plan, budget=budget,
-                 handles={}, started_at=datetime.now(timezone.utc).isoformat())
+    """Each kind proceeds on its own gate; independent detached freeze overlaps smokes."""
+    state_path=safe_data('/data/training-watchers/'+plan['watch_id']+'/state.json')
+    state=dict(status='WAITING_INDEPENDENT_GATES',plan=plan,budget=budget,handles={},
+               kinds={kind:'WAITING' for kind in ('segment','pose')},completed={},
+               started_at=datetime.now(timezone.utc).isoformat())
+    calls={}
+    started=time.monotonic()
     def report():
-        state['updated_at'] = datetime.now(timezone.utc).isoformat()
-        save(state_path,state); volume.commit()
-    def wait_calls(calls, stage):
-        pending = dict(calls); result = {}
-        while pending:
-            for name, call in list(pending.items()):
-                try:
-                    result[name] = call.get(timeout=0)
-                    del pending[name]
-                    state.setdefault('completed',{})[name] = result[name]
-                    report()
-                except TimeoutError:
-                    pass
-            if pending:
-                if datetime.now(timezone.utc) >= datetime.fromisoformat(plan['deadline_utc'].replace('Z','+00:00')):
-                    for call in pending.values():
-                        call.cancel()
-                    raise TimeoutError('Durable launch deadline reached')
-                time.sleep(10)
-        return result
+        state['updated_at']=datetime.now(timezone.utc).isoformat()
+        save(state_path,state);volume.commit()
     try:
         report()
-        # This manager does not retry failed smokes or reuse their data for production.
-        deadline = time.monotonic() + 1800
         while True:
             volume.reload()
-            smoke_results = {}
-            for kind in ('segment','pose'):
-                root = safe_data(plan[kind + '_smoke'])
-                failure = root / 'wrapper_failure.json'
+            certificate=safe_data(plan['dataset'])/'production_certificate.json'
+            state['immutable_production_ready']=certificate.exists()
+            for kind,function in (('segment',segment),('pose',pose)):
+                if state['kinds'][kind]!='WAITING':
+                    continue
+                root=safe_data(plan[kind+'_smoke'])
+                failure=root/'wrapper_failure.json'
+                gate=root/'wrapper_result.json'
                 if failure.exists():
-                    raise RuntimeError(f'{kind} smoke failed: {failure.read_text()}')
-                if (root / 'wrapper_result.json').exists():
-                    smoke_results[kind] = json.loads((root / 'wrapper_result.json').read_text())
-            ready = len(smoke_results)==2 and all(x.get('status')=='PASS' for x in smoke_results.values())
-            if ready and safe_data(plan['approval']).exists():
-                state['smokes'] = smoke_results
-                break
-            if time.monotonic() > deadline:
-                raise TimeoutError('30minute bounded data/smoke wait expired; no full GPU launch')
-            state['smokes_ready'] = list(smoke_results)
-            state['production_approval_available'] = safe_data(plan['approval']).exists()
-            report(); time.sleep(10)
-        state['status'] = 'FREEZING_PRODUCTION'; report()
-        freeze_call = freeze_snapshot.spawn(plan['approval'],plan['dataset'])
-        state['handles']['freeze'] = freeze_call.object_id; report()
-        wait_calls({'freeze':freeze_call},'freeze')
-        state['status'] = 'TRAINING_PRODUCTION'; report()
-        calls = {}
-        for kind,function in (('segment',segment),('pose',pose)):
-            call = function.spawn(plan['dataset'],plan[kind+'_job'],plan[kind+'_smoke'],'',plan['deadline_utc'])
-            calls[kind] = call
-            state['handles'][kind] = call.object_id
-            report()
-        wait_calls(calls,'train')
-        state['status'] = 'EXPORTING_ONNX'; report()
-        calls = {}
-        for kind in ('segment','pose'):
-            checkpoint = '/data/training/' + plan[kind+'_job'] + '/weights/best.pt'
-            call = export_onnx.spawn(checkpoint,plan['dataset'],plan[kind+'_export'],kind)
-            calls[kind+'_export'] = call
-            state['handles'][kind+'_export'] = call.object_id
-            report()
-        wait_calls(calls,'export')
-        state['status'] = 'COMPLETE_MODELS_AND_EXPORTS_REQUIRE_HARNESS'
-        report(); return state
+                    state['kinds'][kind]='BLOCKED_SMOKE'
+                    state.setdefault('errors',{})[kind]=failure.read_text()
+                    continue
+                if not gate.exists() or not certificate.exists():
+                    if time.monotonic()-started>1800:
+                        state['kinds'][kind]='BLOCKED_30MIN_GATE_WAIT'
+                    continue
+                smoke=json.loads(gate.read_text())
+                if smoke.get('status')!='PASS':
+                    state['kinds'][kind]='BLOCKED_SMOKE_STATUS';continue
+                remaining=(datetime.fromisoformat(plan['deadline_utc'].replace('Z','+00:00'))-
+                           datetime.now(timezone.utc)).total_seconds()
+                if remaining<5430:
+                    state['kinds'][kind]='BLOCKED_DEADLINE';continue
+                call=function.spawn(plan['dataset'],plan[kind+'_job'],str(root),'',plan['deadline_utc'])
+                calls[kind]=call
+                state['handles'][kind]=call.object_id
+                state['kinds'][kind]='TRAINING'
+                report()
+            for name,call in list(calls.items()):
+                try:
+                    result=call.get(timeout=0)
+                except TimeoutError:
+                    continue
+                except BaseException as error:
+                    del calls[name]
+                    kind=name.replace('_export','')
+                    state['kinds'][kind]='FAILED'
+                    state.setdefault('errors',{})[name]=repr(error)
+                    report();continue
+                del calls[name]
+                state['completed'][name]=result
+                kind=name.replace('_export','')
+                if name.endswith('_export'):
+                    state['kinds'][kind]='EXPORTED_REQUIRE_MATCHED_HARNESS'
+                else:
+                    checkpoint='/data/training/'+plan[kind+'_job']+'/weights/best.pt'
+                    export=export_onnx.spawn(checkpoint,plan['dataset'],plan[kind+'_export'],kind)
+                    calls[kind+'_export']=export
+                    state['handles'][kind+'_export']=export.object_id
+                    state['kinds'][kind]='EXPORTING_ONNX'
+                report()
+            active=any(value in ('WAITING','TRAINING','EXPORTING_ONNX') for value in state['kinds'].values())
+            if not active:
+                state['status']='FINISHED_INDEPENDENT_KINDS_REQUIRE_HARNESS'
+                report();return state
+            if datetime.now(timezone.utc)>=datetime.fromisoformat(plan['deadline_utc'].replace('Z','+00:00')):
+                for call in calls.values():call.cancel()
+                raise TimeoutError('Absolute durable watcher deadline reached')
+            report();time.sleep(10)
     except BaseException as error:
-        state['status'] = 'FAILED_OR_BLOCKED'
-        state['error'] = repr(error)
-        report()
-        raise
+        state['status']='FAILED_OR_BLOCKED';state['error']=repr(error)
+        report();raise
 
 
 @app.local_entrypoint()
@@ -333,7 +367,7 @@ def main(stage: str, dataset: str, job_id: str, deadline_utc: str, kind: str = '
          approval: str = '', smoke_output: str = '', resume: str = '',
          ledger: str = '', checkpoint: str = '',
          segment_smoke_output: str = '', pose_smoke_output: str = ''):
-    if stage not in ('prepare', 'freeze', 'smoke', 'train', 'export', 'watch') or kind not in ('segment', 'pose'):
+    if stage not in ('prepare', 'freeze', 'smoke', 'train', 'export', 'watch', 'inspect') or kind not in ('segment', 'pose'):
         raise ValueError('Use stage prepare/freeze/smoke/train and kind segment/pose')
     if not job_id or Path(job_id).name != job_id:
         raise ValueError('Use a unique simple job ID')
@@ -349,16 +383,20 @@ def main(stage: str, dataset: str, job_id: str, deadline_utc: str, kind: str = '
             # The full plan deadline covers the manager's bounded wait plus downstream work.
             budget = reserve(ledger,job_id+suffix,profile,deadline_utc=deadline_utc)
         save(ROOT/'.local/mod-training-b'/job_id/'plan.json',dict(plan=plan,budget=budget))
-        result = durable_watch.remote(plan,budget)
+        call = durable_watch.spawn(plan,budget)
+        save(ROOT/'.local/mod-training-b'/job_id/'handle.json',dict(function_call_id=call.object_id,plan=plan))
+        result = call.get()
         save(ROOT/'.local/mod-training-b'/job_id/'result.json',result)
         return
-    profile = stage if stage in ('prepare', 'freeze', 'export') else kind + ('-smoke' if stage == 'smoke' else '')
+    profile = 'prepare' if stage == 'inspect' else stage if stage in ('prepare', 'freeze', 'export') else kind + ('-smoke' if stage == 'smoke' else '')
     reservation_ledger = reserve(ledger, job_id, profile, deadline_utc=deadline_utc)
     local_output = ROOT / '.local/mod-training-b' / job_id
     save(local_output / 'launch.json', dict(job_id=job_id, stage=stage, kind=kind,
          dataset=dataset, deadline_utc=deadline_utc, ledger=reservation_ledger,
          code_revision=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()))
-    if stage == 'export':
+    if stage == 'inspect':
+        result = inspect_checkpoint.remote(checkpoint,dataset,job_id)
+    elif stage == 'export':
         result = export_onnx.remote(checkpoint, dataset, job_id, kind)
     elif stage == 'prepare':
         result = runtime_preflight.remote(job_id)
