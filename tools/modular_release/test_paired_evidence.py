@@ -2,6 +2,8 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 from . import paired_evidence as paired
 from . import sensor_evidence as sensor
@@ -27,7 +29,7 @@ class PairedEvidenceTest(unittest.TestCase):
                     {
                         "case_group": f"group-{i}",
                         "case_id": f"{i}-{repeat}",
-                        "seed": i * 3 + repeat,
+                        "seed": 900000 + (i % 4) + (repeat * 100) if panel == "public" else i * 3 + repeat,
                         "task": task,
                         "profile": profile,
                         "panel": panel,
@@ -37,6 +39,7 @@ class PairedEvidenceTest(unittest.TestCase):
         self.bank = {
             "schema": "modular-fixed-paired-benchmark-v1",
             "arm_case_count": len(cases),
+            "supersedes_unused_manifest_sha256": paired.SUPERSEDED_BANK_SHA256,
             "baseline_revision": paired.BASELINE,
             "baseline_hf_snapshot": paired.BASELINE_HF,
             "pack_published_from": self.pack_revision,
@@ -59,6 +62,26 @@ class PairedEvidenceTest(unittest.TestCase):
 
     def test_frozen_grid(self):
         self.assertEqual(self.check_bank()["arm_case_count"], 84)
+
+    def test_superseded_preregistration_is_rejected(self):
+        args = SimpleNamespace(paired_bank=self.root / "old-bank.json")
+        with (
+            patch.object(sensor, "sha", return_value=paired.SUPERSEDED_BANK_SHA256),
+            self.assertRaisesRegex(ValueError, "preregistered digest"),
+        ):
+            paired.verify(args, None, None, None, None)
+
+    def test_rejects_mixed_tray_variants(self):
+        row = next(row for row in self.bank["cases"] if row["task"] == "bolt_to_tray" and row["repeat"] == 1)
+        row["seed"] += 111
+        with self.assertRaisesRegex(ValueError, "even-bolt or odd-washer"):
+            self.check_bank()
+
+    def test_rejects_replaced_public_anchor(self):
+        row = next(row for row in self.bank["cases"] if row["panel"] == "public" and row["repeat"] == 0)
+        row["seed"] += 12000
+        with self.assertRaisesRegex(ValueError, "original public anchor"):
+            self.check_bank()
 
     def test_rejects_duplicate_seed(self):
         self.bank["cases"][1]["seed"] = self.bank["cases"][0]["seed"]
