@@ -86,4 +86,31 @@ echo "44ce459fdd90da2714d8e9ff6c73aafad97f2e83264fde03771bd461c5ebe125  /scratch
 
 Each NPZ preserves its source digest. It holds wrist, left and right RGB and the three corresponding goal views, measured pre-action joint state and aperture, and 16 applied commands at 20 Hz. Each command contains six joint-target increments in radians followed by absolute gripper opening. The manifest carries the original instruction, source frame and phase, parent and scene group. The report retains the raw trajectory digest, native success, release evidence, hold length, force peaks and non-target displacement. All 37 parents met at least six consecutive native hold steps. The maximum recorded 5 ms force peak was 149.964 N.
 
-The source archive and shard identities remain in `manifest.json` under `source.input_releases` for raw-trace audit. The selector copies every available window for an eligible parent. Some original v1 clips end before release, so the parent’s terminal outcome comes from the full archived trajectory.
+The source archive and shard identities remain in `manifest.json` under `source.input_releases` for raw-trace audit. The selector copies every available window for an eligible parent.
+
+## Append-only release completion and learned-prefix correction
+
+Three legacy clips stopped before the recorded gripper-open command. Their
+missing terminal windows were freshly rendered on their original native
+platforms and checked across all 948 replay steps. The added starts are bolt
+parent `21860420` at frame 462, and M24 nut parents `21860203` at 223 and
+`21860205` at 215. All three reach released, settled native six-step holds.
+They retain existing parents and introduce no new scene membership.
+
+The supplement's receipt is
+`datasets/expanded-native/release-tail-v1/receipts/22b4e87320180a55f9c2bebc97c381085e0e3e715dbf8c5a322bc49946108310.json`.
+Its archive is
+`datasets/expanded-native/release-tail-v1/releases/f582b6c1a9931a3d6b654ba41e35d9cbd467aadd628328a3dec9dcbdbabc99ea.tar`.
+Extract its `train/` separately and add that root alongside no-washer-v2.
+Do not duplicate its rows by including the superseded `combined` metadata
+revision; this final receipt identifies `combined-r2`.
+
+The separately certified learner-visited correction supplies 22 further
+windows from one new training parent. Its receipt is
+`datasets/expanded-native/policy-correction-v1/receipts/4ae06c770c81b90147c647b8d1225941b69a0808cb64faa17f61e35caa4af59a.json`.
+See [the correction recipe](../policy_correction/README.md). Both existing
+loaders successfully read the frozen reference, no-washer-v2, this correction
+and the three terminal windows together: **2,241 new training windows, 70 unique
+trajectories, and 65 independent reference validation rows**. The reference
+also contributes its existing 480 training windows; those are not counted as
+new data here. Scene grouping and the original 201-parent baseline stay fixed.

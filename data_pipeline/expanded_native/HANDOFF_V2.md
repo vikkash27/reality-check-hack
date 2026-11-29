@@ -72,6 +72,18 @@ excluded from imitation. Peak force was 90.94 N and test lift 49.46 mm.
 - Manifest SHA-256: `dac73371e396e8508e41c036eae440dc84d3960b6b011d1296034f1bfbd8b571`.
 - [Correction reproduction and limits](../policy_correction/README.md).
 
+Three append-only terminal windows complete the release commands missing from
+three older clips. They preserve the existing parent IDs and contribute **zero
+new trajectories**. Original releases are unchanged. The supplemented no-washer
+selection plus the separate correction bank contains **2,241 windows from 70
+unique trajectories**. Both learners loaded all of these alongside the frozen
+reference: 2,786 total rows, including 65 validation rows.
+
+- Terminal-window receipt: `datasets/expanded-native/release-tail-v1/receipts/22b4e87320180a55f9c2bebc97c381085e0e3e715dbf8c5a322bc49946108310.json`.
+- Terminal-window manifest SHA-256: `1bf043c26c7415cd2e555359de6f926c0a395d6c4993fd851d7fa348bf06e500`.
+- Use the receipt's `combined-r2` archive; its report records the correct
+  validation split count. The earlier metadata revision is superseded.
+
 Its report also contains 158 measured precontact target/jaw labels; ten
 training-window starts fall in that interval. Automatic approval review
 blocked the separate raw correction archive upload, citing the instruction
@@ -118,11 +130,13 @@ accessed. These teacher successes do not establish the student's public score.
 Ruff, 32 focused tests including native rollouts, and the pinned-pack
 `make check` passed (261 scaffold tests; 30 optional skips). Both training
 loaders passed. Every published archive was read back against its content
-address. Six bounded collection/audit apps closed with no infrastructure errors;
+address. Six core collection/audit apps and the single-CPU release-tail app
+closed with no infrastructure errors;
 job IDs and measured resource time are in `.local/expanded-native/handoff-v2.json`.
 Original 300 training parents and their holdouts were left unchanged.
 
 Next owner action: load the no-washer v2 selection and the distinct correction
-bank for the expanded-data challenger, keeping all scene siblings together.
+bank and the three terminal windows for the expanded-data challenger, keeping
+all scene siblings together.
 Use the existing held-out comparison plus the new holder diagnostic; preserve
 the clean 201-parent fit as its paired baseline.
