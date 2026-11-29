@@ -89,3 +89,9 @@ The one-GPU production deployment defaults to H100. The operator may redeploy th
 ## Current release gates
 
 The integration owner froze a fresh 20-case team-authored gate and the public scoring seeds. Keep those cases and seeds out of demonstrations, DAgger, learner inputs, normalization and checkpoint selection. Use the frozen cases for final candidate evidence. A trained candidate needs at least 6/8 actual public successes, zero protective stops, and at least 4/20 fresh held-out successes. Keep the earlier matched improvement against the primary where applicable. The public baseline primitive lock remains in force. These release criteria do not change the certified 500-episode production intake or the one-device resource and priority rules.
+
+## 500-member intake and dispatch clearance
+
+F froze the raw 500-member production source at 02:11:40.508 GMT. The raw manifest independently verified at SHA-256 `87769a3f3c2e89780d15332f88b6326974ca6238cf10517a310f0a6ecce2b6d7`. It has 500 unique parents and seeds and no frozen evaluation seed overlap. The official E authored-prepared manifest hashes are `4bc43dbf7faae180c9ff885136581897fbde906c6e7e713da3725bd5eb0cc4e6` and `dfd733da53c9f00c02954b0adc7bb69648bf5cf1d37d00360cf0938992f59bb3`. The verified seed union is public 900000–900003 and fresh authored 901107 and 903113.
+
+The integration owner cleared the first 500-member ACT dispatch at 02:15 GMT once F's recovered LeRobot snapshot is readable and certified. The admission watcher checks the READY and conversion hashes, positive LeRobot reload evidence, and exact raw parent, seed and source-archive SHA membership. Deployment `rc-g2-goal-act-prod-20261129` remains pinned to `279bb9edab7a2f179e525411b4a8e7a5e08dd0fc` on one H100. Receipts are under `/private/tmp/rc-g2-intake-one-gpu`. There is no production call as of 02:15. The 1,000/3,000 milestones remain configured, with first-dispatch clearance specific to 500.
