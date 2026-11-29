@@ -1,0 +1,9 @@
+{
+  "call_id": "fc-01M8JH5R355RGR4CDMXMF41D9Q",
+  "status": "TERMINAL_FAILED",
+  "result": {
+    "error": "KeyError('source_manifest_sha256')",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\n  File \"/Users/vikkash/.local/pipx/venvs/modal/lib/python3.14/site-packages/modal/_object.py\", line 46, in wrapped\n    return await method(self, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/vikkash/.local/pipx/venvs/modal/lib/python3.14/site-packages/modal/_functions.py\", line 2199, in get\n    return await self._invocation().poll_function(timeout=timeout, index=index)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/vikkash/.local/pipx/venvs/modal/lib/python3.14/site-packages/modal/_functions.py\", line 336, in poll_function\n    return await _process_result(\n           ^^^^^^^^^^^^^^^^^^^^^^\n        response.outputs[0].result, response.outputs[0].data_format, self.stub, self.client\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/Users/vikkash/.local/pipx/venvs/modal/lib/python3.14/site-packages/modal/_utils/function_utils.py\", line 572, in _process_result\n    raise exc_with_hints(exc)\n  File \"<ta-01M8JH6N7P12GS75DJ1QYSTGSR>:/root/rc_seat_labels.py\", line 83, in expand_compact\n  File \"<ta-01M8JH6N7P12GS75DJ1QYSTGSR>:/app/data_pipeline/modular_perception/support_compact.py\", line 174, in compact_batch\n  File \"<ta-01M8JH6N7P12GS75DJ1QYSTGSR>:/app/data_pipeline/modular_perception/support_compact.py\", line 103, in process_parent\nKeyError: 'source_manifest_sha256'\n"
+  },
+  "observed_unix": 1795918413.699268
+}

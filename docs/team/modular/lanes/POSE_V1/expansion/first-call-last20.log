@@ -1,0 +1,51 @@
+2026-11-29 02:12:22+00:00   File "/pkg/modal/_runtime/container_io_manager.py", line 266, in call_function_sync
+2026-11-29 02:12:22+00:00     expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+2026-11-29 02:12:22+00:00                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 02:12:22+00:00   File "/root/rc_seat_labels.py", line 83, in expand_compact
+2026-11-29 02:12:22+00:00     return compact_batch(plan,output.commit,'/engine/rc_engine/assets/fasteners','/app/pinned-ultralytics-data-utils.py')
+2026-11-29 02:12:22+00:00            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 02:12:22+00:00   File "/app/data_pipeline/modular_perception/support_compact.py", line 174, in compact_batch
+2026-11-29 02:12:22+00:00     result=process_parent(row,root,meshes,verify,tmp_image,plan)
+2026-11-29 02:12:22+00:00            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 02:12:22+00:00   File "/app/data_pipeline/modular_perception/support_compact.py", line 103, in process_parent
+2026-11-29 02:12:22+00:00     manifest,records=read_source(str(source),row['source_manifest_sha256'],row['records_sha256'])
+2026-11-29 02:12:22+00:00                                              ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 02:12:22+00:00 KeyError: 'source_manifest_sha256'
+2026-11-29 02:12:29+00:00 Traceback (most recent call last):
+2026-11-29 02:12:29+00:00   File "/pkg/modal/_runtime/container_io_manager.py", line 987, in handle_input_exception
+2026-11-29 02:12:29+00:00     yield
+2026-11-29 02:12:29+00:00   File "/pkg/modal/_container_entrypoint.py", line 189, in run_input_sync
+2026-11-29 02:12:29+00:00     values = io_context.call_function_sync()
+2026-11-29 02:12:29+00:00              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 02:12:29+00:00   File "/pkg/modal/_runtime/container_io_manager.py", line 266, in call_function_sync
+2026-11-29 02:12:29+00:00     expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+2026-11-29 02:12:29+00:00                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 02:12:29+00:00   File "/root/rc_seat_labels.py", line 83, in expand_compact
+2026-11-29 02:12:29+00:00     return compact_batch(plan,output.commit,'/engine/rc_engine/assets/fasteners','/app/pinned-ultralytics-data-utils.py')
+2026-11-29 02:12:29+00:00            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 02:12:29+00:00   File "/app/data_pipeline/modular_perception/support_compact.py", line 174, in compact_batch
+2026-11-29 02:12:29+00:00     result=process_parent(row,root,meshes,verify,tmp_image,plan)
+2026-11-29 02:12:29+00:00            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 02:12:29+00:00   File "/app/data_pipeline/modular_perception/support_compact.py", line 103, in process_parent
+2026-11-29 02:12:29+00:00     manifest,records=read_source(str(source),row['source_manifest_sha256'],row['records_sha256'])
+2026-11-29 02:12:29+00:00                                              ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 02:12:29+00:00 KeyError: 'source_manifest_sha256'
+2026-11-29 02:12:41+00:00 Traceback (most recent call last):
+2026-11-29 02:12:41+00:00   File "/pkg/modal/_runtime/container_io_manager.py", line 987, in handle_input_exception
+2026-11-29 02:12:41+00:00     yield
+2026-11-29 02:12:41+00:00   File "/pkg/modal/_container_entrypoint.py", line 189, in run_input_sync
+2026-11-29 02:12:41+00:00     values = io_context.call_function_sync()
+2026-11-29 02:12:41+00:00              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 02:12:41+00:00   File "/pkg/modal/_runtime/container_io_manager.py", line 266, in call_function_sync
+2026-11-29 02:12:41+00:00     expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+2026-11-29 02:12:41+00:00                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 02:12:41+00:00   File "/root/rc_seat_labels.py", line 83, in expand_compact
+2026-11-29 02:12:41+00:00     return compact_batch(plan,output.commit,'/engine/rc_engine/assets/fasteners','/app/pinned-ultralytics-data-utils.py')
+2026-11-29 02:12:41+00:00            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 02:12:41+00:00   File "/app/data_pipeline/modular_perception/support_compact.py", line 174, in compact_batch
+2026-11-29 02:12:41+00:00     result=process_parent(row,root,meshes,verify,tmp_image,plan)
+2026-11-29 02:12:41+00:00            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 02:12:41+00:00   File "/app/data_pipeline/modular_perception/support_compact.py", line 103, in process_parent
+2026-11-29 02:12:41+00:00     manifest,records=read_source(str(source),row['source_manifest_sha256'],row['records_sha256'])
+2026-11-29 02:12:41+00:00                                              ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 02:12:41+00:00 KeyError: 'source_manifest_sha256'

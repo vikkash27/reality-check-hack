@@ -59,3 +59,31 @@ def render_batch(plan: dict):
     result['finished']=time.time()
     write_json(receipt,result);output.commit()
     return result
+
+# The pinned scanner is loaded as unchanged AST functions, requiring no Torch runtime.
+compact_image=(image
+    .add_local_file(ROOT/'docs/team/modular/lanes/POSE_V1/expansion/panel-plan.json','/app/support-panel.json')
+    .add_local_file(ROOT/'docs/team/modular/lanes/POSE_V1/expansion/source-manifests.json','/app/support-source-manifests.json')
+    .add_local_file('/private/tmp/seat-v1-ultralytics-8.4.216/ultralytics/data/utils.py','/app/pinned-ultralytics-data-utils.py'))
+
+
+@app.function(image=compact_image,cpu=2,memory=4096,timeout=3600,startup_timeout=900,
+              retries=2,max_containers=1,volumes={'/data':source,'/pose-data':output},scaledown_window=2)
+def expand_compact():
+    from data_pipeline.modular_perception.support_compact import compact_batch
+    raw=Path('/app/support-panel.json').read_bytes()
+    digest=sha256(raw).hexdigest()
+    if digest!='c57ea287c968f2c1da1865a26bcdfc7bf17c874f8cb768ff27420f5143104228':
+        raise ValueError('Unapproved production panel')
+    plan=json.loads(raw)
+    if plan['parent_counts']!={'train':600,'val':200} or len(plan['parents'])!=800:
+        raise ValueError('Admission image bound changed')
+    if len({row['parent_id'] for row in plan['parents']})!=800:
+        raise ValueError('Duplicate parent in expansion')
+    sources=Path('/app/support-source-manifests.json').read_bytes()
+    if sha256(sources).hexdigest()!='c68b29804b815ca851cd7a8378d40901c6a72e18275927f0b16c8afa65dbf12a':
+        raise ValueError('Source manifest registry changed')
+    plan['source_manifests']=json.loads(sources)
+    plan['source_manifests_sha256']=sha256(sources).hexdigest()
+    plan['panel_plan_sha256']=digest
+    return compact_batch(plan,output.commit,'/engine/rc_engine/assets/fasteners','/app/pinned-ultralytics-data-utils.py')
