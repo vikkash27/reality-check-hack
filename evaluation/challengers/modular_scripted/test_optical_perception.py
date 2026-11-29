@@ -11,7 +11,7 @@ import cv2
 import numpy as np
 
 from .goal_assignment import _localize, infer_assignments
-from .optical_perception import ROLES, OpticalPerception, _point
+from .optical_perception import ROLES, OpticalPerception, _point, _register_left
 
 
 def wire(bgr):
@@ -39,6 +39,10 @@ class OpticalTests(unittest.TestCase):
                 self.assertIsNone(row["fixture_keypoints"])
         with self.assertRaises(ValueError):
             provider.predict(blank, "other")
+
+    def test_left_camera_needs_a_visible_fixture(self):
+        blank = np.full((360, 640, 3), 180, np.uint8)
+        self.assertIsNone(_register_left(blank, np.array([0.55, -0.20]), 0))
 
     def test_ambiguous_parallel_rays_abstain(self):
         ray = (np.zeros(3), np.array([0, 0, 1.0]))
