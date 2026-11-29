@@ -12,7 +12,7 @@ from pathlib import Path
 
 import modal
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[2] if modal.is_local() else Path('/g2')
 IMAGE = ('ghcr.io/lucasucal/rc-policy@'
          'sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4')
 BACKBONE = Path(os.environ.get(
@@ -37,12 +37,14 @@ image = (
     .env({'HF_HUB_OFFLINE': '1', 'HF_DATASETS_OFFLINE': '1', 'TRANSFORMERS_OFFLINE': '1',
           'PYTHONDONTWRITEBYTECODE': '1', 'PYTHONUNBUFFERED': '1', 'OMP_NUM_THREADS': '1',
           'PYTHONPATH': '/g2', 'RC_ACT_BACKBONE': '/g2/backbone', 'HF_HOME': '/tmp/g2-hf',
-          'PATH': '/opt/venv/bin:/usr/local/bin:/usr/bin:/bin'})
-    .add_local_dir(ROOT / 'policy', '/g2/policy', ignore=['__pycache__'])
-    .add_local_dir(ROOT / 'training/modular_imitation', '/g2/training/modular_imitation', ignore=['__pycache__'])
-    .add_local_file(BACKBONE, '/g2/backbone/resnet18-f37072fd.pth')
+          'PATH': '/opt/venv/bin:/usr/local/bin:/usr/bin:/bin',
+          'RC_ACT_INPUT_VOLUME': INPUT_VOLUME, 'RC_ACT_OUTPUT_VOLUME': OUTPUT_VOLUME})
 )
-smoke_image = image.add_local_dir(SMOKE, '/g2/smoke') if SMOKE.is_dir() else image
+if modal.is_local():
+    image = (image.add_local_dir(ROOT / 'policy', '/g2/policy', ignore=['__pycache__'])
+             .add_local_dir(ROOT / 'training/modular_imitation', '/g2/training/modular_imitation', ignore=['__pycache__'])
+             .add_local_file(BACKBONE, '/g2/backbone/resnet18-f37072fd.pth'))
+smoke_image = image.add_local_dir(SMOKE, '/g2/smoke') if modal.is_local() and SMOKE.is_dir() else image
 DATASET_MOUNT = '/artifacts' if INPUT_VOLUME == OUTPUT_VOLUME else '/datasets'
 mounts = {'/artifacts': artifacts}
 if INPUT_VOLUME != OUTPUT_VOLUME:
