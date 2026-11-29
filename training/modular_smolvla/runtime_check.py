@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import hashlib
 import io
 import json
 import os
@@ -12,6 +13,7 @@ import resource
 import time
 
 from PIL import Image
+import torch
 from lerobot.datasets.lerobot_dataset import LeRobotDataset
 from rc_sdk.contract import CAMERA_VIEWS, observation_error
 
@@ -19,7 +21,7 @@ from policy.backends.smolvla import SmolVLAEventPolicy
 
 
 def jpeg_rgb(tensor):
-    data = tensor.mul(255).round().to(dtype=__import__("torch").uint8).permute(1, 2, 0).numpy()
+    data = tensor.mul(255).round().to(dtype=torch.uint8).permute(1, 2, 0).numpy()
     with io.BytesIO() as buffer:
         Image.fromarray(data).save(buffer, format="JPEG", quality=95)
         return base64.b64encode(buffer.getvalue()).decode("ascii")
@@ -56,7 +58,7 @@ def run(weights, dataset):
         raise ValueError("Offline policy did not replan on the next observation")
     return {
         "mode": "non_promotable_offline_checkpoint_smoke",
-        "model_export_sha256": __import__("hashlib").sha256((weights / "smolvla_export.json").read_bytes()).hexdigest(),
+        "model_export_sha256": hashlib.sha256((weights / "smolvla_export.json").read_bytes()).hexdigest(),
         "load_seconds": round(loaded - begin, 3),
         "first_act_seconds": round(inferred - loaded, 3),
         "next_act_seconds_includes_memo_check": round(time.monotonic() - inferred, 3),
@@ -71,5 +73,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("weights", type=Path)
     parser.add_argument("dataset", type=Path)
+    parser.add_argument("--report", type=Path, help="Write only structured results to this path")
     args = parser.parse_args()
-    print(json.dumps(run(args.weights, args.dataset), indent=2))
+    result = json.dumps(run(args.weights, args.dataset), indent=2) + "\n"
+    if args.report:
+        staging = args.report.with_name(f".{args.report.name}.tmp")
+        staging.write_text(result)
+        staging.replace(args.report)
+    else:
+        print(result, end="")

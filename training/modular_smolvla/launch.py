@@ -13,6 +13,7 @@ import selectors
 import signal
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 
@@ -50,6 +51,12 @@ if modal.is_local():
 def digest(path):
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def atomic_json(path, value):
+    staged = path.with_name(f".{path.name}.tmp")
+    staged.write_text(json.dumps(value, indent=2) + "\n")
+    staged.replace(path)
 
 
 def verify_dataset(root, manifest_sha, min_episodes, smoke):
@@ -240,7 +247,7 @@ def commit_checkpoint(run, previous_step, started, planned_steps):
                  "planned_steps": planned_steps, "committed_at_unix": time.time()})
     receipts = run / "committed-checkpoints"
     receipts.mkdir(exist_ok=True)
-    (receipts / f"{step:08d}.json").write_text(json.dumps(info, indent=2) + "\n")
+    atomic_json(receipts / f"{step:08d}.json", info)
     print(json.dumps(info), flush=True)
     return step
 
@@ -341,7 +348,7 @@ def run_training(run_id, dataset_path, manifest_sha, code_revision, min_episodes
         "state": "running", "started_at_unix": started,
     }
     receipt_path = run / "receipt.json"
-    receipt_path.write_text(json.dumps(receipt, indent=2) + "\n")
+    atomic_json(receipt_path, receipt)
     print(json.dumps(receipt), flush=True)
     DATA_VOLUME.commit()
     env = {
@@ -408,7 +415,7 @@ def run_training(run_id, dataset_path, manifest_sha, code_revision, min_episodes
     finally:
         receipt["last_committed_optimizer_step"] = saved_step if saved_step > first_step else None
         receipt["elapsed_seconds"] = round(time.time() - started, 2)
-        receipt_path.write_text(json.dumps(receipt, indent=2) + "\n")
+        atomic_json(receipt_path, receipt)
         DATA_VOLUME.commit()
         print(json.dumps(receipt), flush=True)
     return receipt
@@ -452,15 +459,16 @@ def smoke_cpu(run_id, manifest_sha, code_revision):
         print((run / "train.log").read_text()[-6000:], flush=True)
         if process.returncode:
             raise RuntimeError(f"CPU CLI exited {process.returncode}")
-        receipt.update(state="completed", training_seconds=round(time.monotonic() - start, 2))
+        receipt.update(state="completed", exit_code=0, training_seconds=round(time.monotonic() - start, 2))
         path.write_text(json.dumps(receipt, indent=2) + "\n")
         checkpoint = sorted((output / "checkpoints").glob("[0-9]*/pretrained_model"))[-1]
         weights = run / "offline-weights"
         subprocess.run([PYTHON, "/g1/export.py", str(checkpoint), str(processor), str(path), str(weights)],
                        env=env, check=True, timeout=90)
-        with (run / "runtime.json").open("w") as report:
-            subprocess.run([PYTHON, "/g1/runtime_check.py", str(weights), str(dataset)], env=env,
-                           stdout=report, check=True, timeout=90)
+        with (run / "runtime.log").open("w") as log:
+            subprocess.run([PYTHON, "/g1/runtime_check.py", str(weights), str(dataset),
+                            "--report", str(run / "runtime.json")], env=env,
+                           stdout=log, stderr=subprocess.STDOUT, check=True, timeout=90)
         print((run / "runtime.json").read_text(), flush=True)
         return receipt
     except Exception:
@@ -477,46 +485,63 @@ def smoke_cpu(run_id, manifest_sha, code_revision):
     block_network=True,
 )
 def export_model(export_id, source_run, checkpoint_step, manifest_sha, release_revision, smoke_export):
+    sys.path.insert(0, "/g1")
+    from export import completed_checkpoint, complete_runtime_report, publish_staged_release
+    from safetensors import SafetensorError
+
+    def skip(reason):
+        result = {"state": "skipped", "reason": reason, "source_run": source_run,
+                  "checkpoint_optimizer_step": checkpoint_step}
+        print(json.dumps(result), flush=True)
+        return result
+
     run = DATA / "training" / "g1-smolvla" / source_run
-    receipt_path = run / "receipt.json"
-    receipt = json.loads(receipt_path.read_text())
-    smoke_modes = {"cpu_pipeline_smoke_excluded_from_production", "pipeline_smoke_excluded_from_production"}
-    valid_modes = smoke_modes if smoke_export else {"training"}
-    if receipt["mode"] not in valid_modes or receipt["train_manifest_sha256"] != manifest_sha:
-        raise ValueError("Export mode or training manifest differs from the original run")
-    checkpoints = run / "output" / "checkpoints"
-    marker = run / "committed-checkpoints" / f"{checkpoint_step:08d}.json"
-    if smoke_export and not marker.exists() and receipt["mode"] == "cpu_pipeline_smoke_excluded_from_production":
-        candidates = [path for path in checkpoints.iterdir() if path.name.isdecimal() and int(path.name) == checkpoint_step]
-        if len(candidates) != 1:
-            raise ValueError("Expected exactly one saved CPU smoke checkpoint")
-        checkpoint = candidates[0]
-        checkpoint_details(checkpoint)
-    else:
-        details = json.loads(marker.read_text())
-        if not details["checkpoint"].isdecimal():
-            raise ValueError("Expected a numbered committed checkpoint")
-        checkpoint = checkpoints / details["checkpoint"]
-        expected = checkpoint_details(checkpoint)
-        if not all(details[key] == value for key, value in expected.items()):
-            raise ValueError("Checkpoint changed after its commit receipt")
+    selection = completed_checkpoint(run, checkpoint_step, manifest_sha, smoke_export)
+    if selection is None:
+        return skip("missing complete successful single-GPU training receipt or committed checkpoint")
+    receipt, expected, checkpoint = selection
+    try:
+        details = checkpoint_details(checkpoint)
+    except (FileNotFoundError, json.JSONDecodeError, KeyError, SafetensorError, ValueError):
+        return skip("checkpoint is missing, incomplete, or invalid")
+    if not all(expected.get(key) == value for key, value in details.items()):
+        return skip("checkpoint changed after its commit receipt")
     destination = DATA / ("smoke-proofs" if smoke_export else "exports") / "g1-smolvla" / export_id
+    if destination.exists():
+        return skip("export path already exists")
     destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.mkdir(exist_ok=False)
-    with (destination / "export.json").open("w") as report:
-        subprocess.run([PYTHON, "/g1/export.py", str(checkpoint / "pretrained_model"), str(SOURCES / "processor"),
-                        str(receipt_path), str(destination / "weights")], stdout=report, check=True, timeout=150)
-    runtime_report = destination / "offline-runtime.json"
-    with runtime_report.open("w") as report:
-        env = {**os.environ, "OMP_NUM_THREADS": "6", "TORCH_NUM_THREADS": "6", "HF_HUB_OFFLINE": "1",
-               "TRANSFORMERS_OFFLINE": "1", "PYTHONPATH": "/g1", "HF_HOME": "/tmp/g1-hf-cache"}
-        subprocess.run([PYTHON, "/g1/runtime_check.py", str(destination / "weights"), str(DATA / PILOT / "train")],
-                       env=env, stdout=report, check=True, timeout=150)
-    result = {"weights": str((destination / "weights").relative_to(DATA)), "release_code_revision": release_revision,
-              "training_code_revision": receipt["code_revision"], "checkpoint_optimizer_step": checkpoint_step,
-              "export_manifest_sha256": digest(destination / "weights" / "smolvla_export.json"),
-              "offline_runtime": json.loads(runtime_report.read_text()), "production_eligible": not smoke_export}
-    (destination / "receipt.json").write_text(json.dumps(result, indent=2) + "\n")
+    with tempfile.TemporaryDirectory(prefix=f".{export_id}-", dir=destination.parent) as temporary:
+        staging = Path(temporary) / "staged"
+        staging.mkdir()
+        runtime_report = staging / "offline-runtime.json"
+        try:
+            with (staging / "export.json").open("w") as report:
+                exported = subprocess.run([PYTHON, "/g1/export.py", str(checkpoint / "pretrained_model"),
+                                           str(SOURCES / "processor"), str(run / "receipt.json"),
+                                           str(staging / "weights")], stdout=report, check=False, timeout=150)
+            if exported.returncode:
+                return skip("export subprocess failed")
+            with (staging / "offline-runtime.log").open("w") as log:
+                env = {**os.environ, "OMP_NUM_THREADS": "6", "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1",
+                       "PYTHONPATH": "/g1", "HF_HOME": "/tmp/g1-hf-cache"}
+                runtime = subprocess.run([PYTHON, "/g1/runtime_check.py", str(staging / "weights"),
+                                          str(DATA / PILOT / "train"), "--report", str(runtime_report)], env=env,
+                                         stdout=log, stderr=subprocess.STDOUT, check=False, timeout=150)
+        except subprocess.TimeoutExpired:
+            return skip("export or offline runtime timed out")
+        export_manifest = staging / "weights" / "smolvla_export.json"
+        if not export_manifest.is_file():
+            return skip("export subprocess produced no model manifest")
+        export_sha = digest(export_manifest)
+        report = complete_runtime_report(runtime_report, export_sha)
+        if runtime.returncode or report is None:
+            return skip("offline runtime failed or produced an incomplete report")
+        result = {"state": "READY", "weights": str((destination / "weights").relative_to(DATA)),
+                  "release_code_revision": release_revision, "training_code_revision": receipt["code_revision"],
+                  "checkpoint_optimizer_step": checkpoint_step, "export_manifest_sha256": export_sha,
+                  "offline_runtime": report, "production_eligible": not smoke_export}
+        if not publish_staged_release(staging, destination, result):
+            return skip("export path already exists")
     DATA_VOLUME.commit()
     print(json.dumps(result), flush=True)
     return result
@@ -559,6 +584,21 @@ def main(run_id: str, dataset_path: str, manifest_sha: str, code_revision: str, 
         if (not re.fullmatch(r"[a-z0-9][a-z0-9-]+", export_run) or checkpoint_step < 1
                 or resume_run or smoke or cpu_smoke or prepare_only):
             raise ValueError("Export one immutable production checkpoint into a new export path")
+        sys.path.insert(0, str(SOURCE.parent))
+        from export import checkpoint_name
+
+        def read_committed(relative):
+            try:
+                result = json.loads(b"".join(DATA_VOLUME.read_file(f"training/g1-smolvla/{export_run}/{relative}")))
+            except (FileNotFoundError, json.JSONDecodeError, UnicodeDecodeError):
+                return None
+            return result if isinstance(result, dict) else None
+
+        receipt = read_committed("receipt.json")
+        committed = read_committed(f"committed-checkpoints/{checkpoint_step:08d}.json")
+        if checkpoint_name(receipt, committed, checkpoint_step, manifest_sha, smoke_export) is None:
+            print(json.dumps({"state": "skipped", "reason": "single-GPU success or complete checkpoint receipt absent"}))
+            return
         call = export_model.spawn(run_id, export_run, checkpoint_step, manifest_sha, code_revision, smoke_export)
         prefix = "smoke-proofs" if smoke_export else "exports"
         print(json.dumps({"app": APP.app_id, "function_call": call.object_id,

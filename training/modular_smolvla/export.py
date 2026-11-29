@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import argparse
+import errno
 import hashlib
 import json
+import math
 from pathlib import Path
 import shutil
 
@@ -14,10 +16,79 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+def read_json_object(path):
+    try:
+        value = json.loads(path.read_text())
+    except (FileNotFoundError, json.JSONDecodeError, UnicodeDecodeError):
+        return None
+    return value if isinstance(value, dict) else None
+
+
+def checkpoint_name(receipt, marker, step, manifest_sha, smoke_export):
+    mode = "pipeline_smoke_excluded_from_production" if smoke_export else "training"
+    if (receipt is None or receipt.get("state") != "completed" or type(receipt.get("exit_code")) is not int or receipt["exit_code"] != 0
+            or receipt.get("mode") != mode or receipt.get("train_manifest_sha256") != manifest_sha
+            or not isinstance(receipt.get("function_call"), str)
+            or not receipt["function_call"].startswith("fc-")
+            or not isinstance(receipt.get("gpus"), list) or len(receipt["gpus"]) != 1
+            or not isinstance(receipt["gpus"][0], str) or "H100" not in receipt["gpus"][0]
+            or type(receipt.get("last_committed_optimizer_step")) is not int
+            or receipt["last_committed_optimizer_step"] < step):
+        return None
+    if (not marker or marker.get("optimizer_step") != step or not isinstance(marker.get("training_metadata"), dict)
+            or marker["training_metadata"].get("step") != step
+            or not isinstance(marker.get("files"), dict) or not marker["files"]):
+        return None
+    name = marker.get("checkpoint")
+    if not isinstance(name, str) or not name.isdecimal() or int(name) != step:
+        return None
+    return name
+
+
+def completed_checkpoint(run, step, manifest_sha, smoke_export):
+    receipt = read_json_object(run / "receipt.json")
+    marker = read_json_object(run / "committed-checkpoints" / f"{step:08d}.json")
+    name = checkpoint_name(receipt, marker, step, manifest_sha, smoke_export)
+    if name is None:
+        return None
+    directory = run / "output" / "checkpoints" / name
+    if not directory.is_dir() or directory.is_symlink():
+        return None
+    return receipt, marker, directory
+
+
+def complete_runtime_report(path, export_sha):
+    report = read_json_object(path)
+    if (not report or report.get("mode") != "non_promotable_offline_checkpoint_smoke"
+            or report.get("model_export_sha256") != export_sha or report.get("chunk_actions") != 16
+            or report.get("repeat_identical") is not True or report.get("device") not in {"cpu", "cuda"}
+            or type(report.get("peak_rss_kib")) is not int or report["peak_rss_kib"] <= 0):
+        return None
+    timings = ("load_seconds", "first_act_seconds", "next_act_seconds_includes_memo_check")
+    if any(type(report.get(key)) not in (int, float) or not math.isfinite(report[key]) or report[key] < 0
+           for key in timings):
+        return None
+    return report
+
+
+def publish_staged_release(staging, destination, result):
+    if destination.exists():
+        return False
+    candidate = staging / ".READY.json.tmp"
+    candidate.write_text(json.dumps(result, indent=2) + "\n")
+    candidate.replace(staging / "READY.json")
+    try:
+        staging.rename(destination)
+    except OSError as error:
+        if error.errno not in (errno.EEXIST, errno.ENOTEMPTY):
+            raise
+        return False
+    return True
+
+
 def export(checkpoint, processor, run_receipt, output):
     receipt = json.loads(run_receipt.read_text())
-    allowed_status = {"completed", "timeout", "running", "failed"}
-    if receipt["state"] not in allowed_status or receipt["action_semantics"] != (
+    if receipt["state"] != "completed" or receipt.get("exit_code") != 0 or receipt["action_semantics"] != (
         "verified_applied_commanded_joint_increments_rad_and_absolute_gripper"
     ):
         raise ValueError("Require a saved checkpoint from the audited increment run")

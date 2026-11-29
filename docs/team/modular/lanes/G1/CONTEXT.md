@@ -67,3 +67,23 @@ The parent switched G1 to one H100 after four-H100 v3 stayed in the capacity que
 The smoke's steady training rate is about 1.05 optimizer steps per second, or 8.4 samples per second. That gives a rough first 200-step checkpoint estimate of four minutes after allocation. A fixed 10,000-step run would take about 2h38m at this pilot rate. F's video-backed stream and production loader workers differ, so measure the production rate before using that projection. At a one-hour cap the pilot-rate estimate is approximately 3,700 updates before adjustment for checkpoints and production I/O.
 
 Both smoke checkpoints remain excluded from production. Production is awaiting F's certified 1,000 and 3,000 datasets and any trained promotion requires matched held-out and public practice outcomes.
+
+## 01:50 GMT offline proof and production status
+
+The independent network-blocked v13 probe `ap-WXrudWpdzAx2jzCWkOxnQf`, call `fc-01M8JFRP6AB5D8ZGPZY0APK2Z3`, re-exported the exact single-H100 step-5 checkpoint and successfully loaded it from local weights on CPU. Its subprocess completed with two valid 16-action chunks and an identical repeated response. Load was 21.407 seconds, first action took 1.841 seconds and the next distinct action took 1.802 seconds including the repeated-call check. CPU peak RSS was 7,611,292 KiB. Model manifest SHA-256 `572162b39f62a82a2f44b273e76d6bf71dfa8c0776372215e7b718204f22c038`.
+
+The Modal wrapper subsequently failed to decode stdout as JSON because LeRobot prepended a status line. The report was recovered from the persisted bytes and is linked below. The launcher now sends runtime metrics to a dedicated file. No second cloud run was needed. These timings measure the offline CPU smoke. Judged GPU request latency and closed-loop outcomes still require measurement.
+
+- [Recovered runtime report with raw-byte digest](evidence/offline-v13-smoke-report.json)
+- Actual trained proof output `rc-data:/smoke-proofs/g1-smolvla/single-v1b-step5-runtime-v1`
+- Four-GPU v3 was stopped after remaining unallocated. The completed single-H100 smoke holds no GPU reservation.
+- F production progress around 01:49 was 399 attempted, 54 accepted and 245 unsupported, with 200 active. The 1,000 and 3,000 READY receipts were absent.
+- Parent priority is perception, then single-H100 ACT production, then single-H100 SmolVLA. No new G1 cloud work is queued. The train pipeline, portable export, and conditional production launcher are ready. The certified F data and parent allocation order gate the full train run.
+
+## 01:53 GMT export guard and hold
+
+The release exporter checks the trainer receipt and checkpoint commit record before it starts an export worker. The receipt must describe successful single-H100 training, exit 0 and a numbered committed optimizer step for the same immutable manifest. The worker verifies the model, optimizer, RNG, scheduler and configuration files, then requires a complete offline action report for the exact staged export digest. It publishes a new directory containing READY atomically after those checks. Existing release files are preserved. Missing or invalid receipts, incomplete checkpoints, failed runtime checks and previously used destinations skip publication. A timed-out training attempt remains resumable from its committed state. It needs a successful continuation before release export.
+
+Five local tests passed with `python3 -m unittest training.modular_smolvla.test_export -v`, including empty, whitespace and failed inputs, valid checkpoint and runtime reports, and preservation of a previous READY and model. No new cloud job was launched for this guard.
+
+At 01:52:37 GMT all G1 compute was stopped with zero live tasks. Superseded four-H100 applications stopped at 01:31:05, 01:36:28 and 01:44:09, the completed single-H100 training app at 01:48:00, and the offline CPU proof app at 01:49:57. G1 made no workspace billing or plan changes. Production remains single-H100 at F's 1,000 and 3,000 accepted thresholds and follows the parent's sequence of main perception, fast v0, and single-H100 ACT.
