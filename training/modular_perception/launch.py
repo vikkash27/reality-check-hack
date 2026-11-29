@@ -1,4 +1,4 @@
-"""Local, conservative reservations for B's $350 additional Modal envelope."""
+"""Local reservations for B's $285 v1 envelope; $65 is allocated separately to v0."""
 from datetime import datetime, timezone
 import json
 import os
