@@ -122,7 +122,7 @@ def main():
     from importlib.metadata import PackageNotFoundError, version
 
     runtime = {"python": platform.python_version(), "platform": platform.platform()}
-    for name in ("numpy", "opencv-python", "opencv-python-headless", "opencv-contrib-python-headless"):
+    for name in ("numpy", "opencv-python", "opencv-python-headless", "opencv-contrib-python-headless", "onnxruntime", "onnxruntime-gpu"):
         try:
             runtime[name] = version(name)
         except PackageNotFoundError:

@@ -15,7 +15,7 @@ import modal
 
 from evaluation.modular_skills import coverage as physics
 from evaluation.modular_skills.coverage_batch import (
-    case_bank, case_path, controller_identity, import_rows, read, save, select,
+    case_bank, case_path, controller_identity, import_rows, read, save, select, trained_release,
 )
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -193,12 +193,17 @@ def build_spec(run_id, revision):
 
 @app.local_entrypoint()
 def launch(run_id: str, revision: str, max_spend_usd: float, stage: str = "full",
-           imports: str = "", receipt: str = ""):
+           imports: str = "", receipt: str = "", trained_receipt: str = ""):
     if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]{2,90}", run_id):
         raise ValueError("Use a unique alphanumeric run ID")
     if stage not in {"smoke", "priority", "held-out", "full"}:
         raise ValueError("Expected smoke, priority, held-out or full")
     spec = build_spec(run_id, revision)
+    weights = local_inputs()[2]
+    if (weights / "modular_perception.json").is_file() and not trained_receipt:
+        raise ValueError("Pass --trained-receipt to evaluate a learned perception snapshot")
+    if trained_receipt:
+        spec["trained_candidate"] = trained_release(Path(trained_receipt), spec["controller"], weights)
     imported = import_rows(spec, [Path(path) for path in imports.split(",") if path])
     requested = select([tuple(case) for case in spec["cases"]], spec["splits"], stage)
     worst_case = len(set(requested) - imported.keys()) * CASE_RESERVATION + DRIVER_RESERVATION

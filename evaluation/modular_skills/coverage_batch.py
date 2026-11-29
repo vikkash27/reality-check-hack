@@ -52,6 +52,36 @@ def controller_identity(policy, weights, sdk, revision):
     return identity
 
 
+def trained_release(receipt_path, controller, weights):
+    """Require the production export receipt and the exact bytes it certifies."""
+    receipt = read(receipt_path)
+    if (receipt["schema"] != "modular-trained-candidate-v1"
+            or receipt["observation_only"] is not True
+            or receipt["challenger_revision"] != controller["revision"]):
+        raise ValueError("Receipt does not certify this frozen observation-only source")
+    certified = {f"participant/{path}": digest for path, digest in controller["files_sha256"].items()}
+    certified.update({f"weights/{path}": digest for path, digest in controller["weight_sha256"].items()})
+    if certified != receipt["files"]:
+        raise ValueError("Current source or weights differ from the frozen export receipt")
+    manifest = read(weights / "modular_perception.json")
+    if (manifest["schema"] != "modular-perception-onnx-v1"
+            or manifest["production_eligible"] is not True
+            or manifest["snapshot_sha256"] != receipt["snapshot_sha256"]):
+        raise ValueError("Expected the certified production snapshot for both trained models")
+    training = {}
+    for kind in ("segment", "pose"):
+        descriptor = receipt["training"][kind]
+        model = manifest[kind]
+        if (descriptor["production_eligible"] is not True
+                or model["sha256"] != descriptor["onnx_sha256"]
+                or model["source_checkpoint_sha256"] != descriptor["source_checkpoint_sha256"]
+                or controller["weight_sha256"].get(model["file"]) != model["sha256"]):
+            raise ValueError(f"{kind} is not the certified frozen production checkpoint")
+        training[kind] = descriptor
+    return {"receipt_sha256": sha(receipt_path), "snapshot_sha256": receipt["snapshot_sha256"],
+            "training": training}
+
+
 def case_bank(bundle):
     manifest = read(bundle / "manifest.json")
     splits = {row["task_id"]: "train" if row["v1_split"] == "train" else "held_out"
@@ -237,7 +267,10 @@ def main():
     parser.add_argument("--compare", type=Path, help="Baseline directory with matching case journals")
     args = parser.parse_args()
     spec, records, results = summarize_directory(args.output)
-    report = {"controller": spec["controller"], "panels": results}
+    report = {"controller": spec["controller"], "panels": results,
+              "launches": [read(path) for path in sorted((args.output / "launches").glob("*.json"))]}
+    if spec.get("trained_candidate"):
+        report["trained_candidate"] = spec["trained_candidate"]
     if args.compare:
         before_spec, before, _ = summarize_directory(args.compare)
         for key in ("protocol", "manifest_sha256", "coverage_pack_sha256", "engine_identity"):

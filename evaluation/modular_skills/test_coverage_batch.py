@@ -7,6 +7,7 @@ import unittest
 from evaluation.modular_skills.coverage import ROOT, case_row
 from evaluation.modular_skills.coverage_batch import (
     LEGACY_HARNESS, case_bank, case_path, import_rows, paired, save, select, summarize_directory,
+    trained_release,
 )
 from evaluation.modular_skills.coverage_policy import read_phase_trace
 
@@ -39,6 +40,30 @@ class CoverageBatchTests(unittest.TestCase):
             self.assertEqual(len(import_rows(spec, [directory, directory])), 1)
             with self.assertRaisesRegex(ValueError, "mismatch in controller"):
                 import_rows(dict(spec, controller={"fingerprint": "candidate-b"}), [directory])
+
+    def test_trained_receipt_requires_both_production_artifacts(self):
+        descriptor = {"production_eligible": True, "onnx_sha256": "onnx", "source_checkpoint_sha256": "pt"}
+        controller = {"revision": "source", "files_sha256": {}, "weight_sha256": {
+            "modular_perception.json": "manifest", "segment.onnx": "onnx", "pose.onnx": "onnx",
+        }}
+        receipt = {"schema": "modular-trained-candidate-v1", "observation_only": True, "snapshot_sha256": "data",
+                   "challenger_revision": "source", "training": {"segment": descriptor, "pose": descriptor},
+                   "files": {f"weights/{path}": digest for path, digest in controller["weight_sha256"].items()}}
+        manifest = {"schema": "modular-perception-onnx-v1", "production_eligible": True,
+                    "snapshot_sha256": "data", **{
+                        kind: {"file": f"{kind}.onnx", "sha256": "onnx", "source_checkpoint_sha256": "pt"}
+                        for kind in ("segment", "pose")
+                    }}
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            receipt_path = directory / "receipt.json"
+            save(receipt_path, receipt)
+            save(directory / "modular_perception.json", manifest)
+            self.assertEqual(trained_release(receipt_path, controller, directory)["snapshot_sha256"], "data")
+            descriptor["production_eligible"] = False
+            save(receipt_path, receipt)
+            with self.assertRaisesRegex(ValueError, "certified frozen production checkpoint"):
+                trained_release(receipt_path, controller, directory)
 
     def test_parses_policy_watchdog_separately_from_physics_end(self):
         trace = read_phase_trace(
