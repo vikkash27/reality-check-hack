@@ -12,6 +12,8 @@ import tarfile
 import tempfile
 from pathlib import Path
 
+from .quality import is_sha256, validation_result, verify_validation_certificate
+
 BASELINE = "c11228afb56e525935cc41873a57bb8172a947c1"
 ROOT = Path(__file__).resolve().parents[3]
 PARTICIPANT_FILES = (
@@ -20,6 +22,7 @@ PARTICIPANT_FILES = (
     "safety.py",
     "reacquire.py",
     "perception.py",
+    "quality.py",
     "servo.py",
 )
 TRAINED_FILES = (
@@ -28,6 +31,7 @@ TRAINED_FILES = (
     "generic_skills.py",
     "goal_assignment.py",
     "perception.py",
+    "quality.py",
     "safety.py",
     "servo.py",
 )
@@ -44,14 +48,6 @@ def _sha(path):
         for block in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(block)
     return digest.hexdigest()
-
-
-def _digest(value):
-    return (
-        isinstance(value, str)
-        and len(value) == 64
-        and all(char in "0123456789abcdef" for char in value)
-    )
 
 
 def _anchors(fixture_spec):
@@ -96,8 +92,10 @@ def _verified_export(directory, kind):
         or not descriptor.get("heldout_inference")
         or descriptor.get("class_names") != expected_classes
         or (kind == "pose" and descriptor.get("keypoint_names") != list(KEYPOINT_NAMES))
-        or not _digest(descriptor.get("snapshot_sha256"))
-        or not _digest(descriptor.get("source_checkpoint_sha256"))
+        or not is_sha256(descriptor.get("snapshot_sha256"))
+        or not is_sha256(descriptor.get("source_checkpoint_sha256"))
+        or descriptor.get("training_manifest", {}).get("dataset_sha256")
+        != descriptor["snapshot_sha256"]
         or descriptor.get("opset") != 17
         or descriptor.get("batch") != 1
         or any(descriptor.get(key) is not False for key in ("half", "dynamic", "nms"))
@@ -114,11 +112,67 @@ def _verified_export(directory, kind):
     return descriptor, model
 
 
+def _validation_dataset(directory):
+    directory = Path(directory)
+    certificate = (directory / "production_certificate.json").read_bytes()
+    certificate_hash = hashlib.sha256(certificate).hexdigest()
+    if (
+        certificate_hash
+        != (directory / "production_certificate.sha256").read_text().strip()
+    ):
+        raise ValueError("Validation certificate SHA256 sidecar mismatch")
+    decoded = json.loads(certificate)
+    count = verify_validation_certificate(decoded)
+    snapshot = directory / "snapshot.json"
+    snapshot_hash = _sha(snapshot)
+    if (
+        decoded["snapshot_sha256"] != snapshot_hash
+        or snapshot_hash != (directory / "snapshot.sha256").read_text().strip()
+        or decoded["counts"] != json.loads(snapshot.read_text())["counts"]
+    ):
+        raise ValueError("Production validation certificate and snapshot bytes differ")
+    return (
+        decoded,
+        certificate,
+        {
+            "file": "validation-certificate.json",
+            "sha256": certificate_hash,
+            "snapshot_sha256": snapshot_hash,
+            "heldout_images": count,
+        },
+    )
+
+
+def _validation_head(kind, path, export_directory, certificate, descriptor):
+    """Verify upstream evidence and retain the exact checkpoint proof and metric bytes."""
+    raw = Path(path).read_bytes()
+    evidence = json.loads(raw)
+    filename = f"{kind}-validation.json"
+    proof_name = filename
+    proof = raw
+    if "immutable_models" in evidence:
+        proof_name = f"{kind}-training-proof.json"
+        proof = (Path(export_directory) / "wrapper_result.json").read_bytes()
+    result = validation_result(
+        kind, evidence, json.loads(proof), certificate, descriptor
+    )
+    result.update(
+        receipt_file=filename,
+        receipt_sha256=hashlib.sha256(raw).hexdigest(),
+        training_proof_file=proof_name,
+        training_proof_sha256=hashlib.sha256(proof).hexdigest(),
+    )
+    return result, {filename: raw, proof_name: proof}
+
+
 def export_trained(
     output,
     *,
     segment,
     pose,
+    segment_validation,
+    pose_validation,
+    validation_dataset,
     fixture_spec,
     repo=ROOT,
     revision="HEAD",
@@ -134,6 +188,19 @@ def export_trained(
         "segment": _verified_export(segment, "segment"),
         "pose": _verified_export(pose, "pose"),
     }
+    certificate, certificate_bytes, authorization = _validation_dataset(
+        validation_dataset
+    )
+    validation = {}
+    evidence_files = {authorization["file"]: certificate_bytes}
+    for kind, directory, path in (
+        ("segment", segment, segment_validation),
+        ("pose", pose, pose_validation),
+    ):
+        validation[kind], payloads = _validation_head(
+            kind, path, directory, certificate, exports[kind][0]
+        )
+        evidence_files.update(payloads)
     snapshots = {
         kind: descriptor["snapshot_sha256"] for kind, (descriptor, _) in exports.items()
     }
@@ -195,7 +262,11 @@ def export_trained(
             "classes": list(CLASSES),
             "keypoint_names": list(KEYPOINT_NAMES),
             "fixture_anchors_m": _anchors(fixture_spec),
+            "validation": validation,
+            "validation_certificate": authorization,
         }
+        for filename, content in evidence_files.items():
+            (weights / filename).write_bytes(content)
         training = {}
         for kind, (descriptor, model) in exports.items():
             destination = weights / f"{kind}.onnx"
@@ -207,6 +278,7 @@ def export_trained(
                 "file": destination.name,
                 "sha256": digest,
                 "source_checkpoint_sha256": descriptor["source_checkpoint_sha256"],
+                "snapshot_sha256": snapshots[kind],
             }
             training[kind] = descriptor
         _json(weights / "modular_perception.json", model_manifest)
@@ -223,6 +295,8 @@ def export_trained(
             if matched
             else "mixed_production",
             "training": training,
+            "validation": validation,
+            "validation_certificate": authorization,
             "files": {
                 path.relative_to(stage).as_posix(): _sha(path)
                 for path in sorted(stage.rglob("*"))
@@ -290,6 +364,21 @@ def main():
     )
     p.add_argument("--fixture-spec", type=Path, help="participant pack fixture_v3.json")
     p.add_argument(
+        "--segment-validation",
+        type=Path,
+        help="exact segmentation epoch wrapper or validation report",
+    )
+    p.add_argument(
+        "--pose-validation",
+        type=Path,
+        help="exact pose epoch wrapper or validation report",
+    )
+    p.add_argument(
+        "--validation-dataset",
+        type=Path,
+        help="pinned production snapshot and certificate metadata",
+    )
+    p.add_argument(
         "--revision", default="HEAD", help="exact trained entrant source commit"
     )
     p.add_argument(
@@ -298,13 +387,26 @@ def main():
         help="label a separate mixed-snapshot candidate",
     )
     a = p.parse_args()
-    if a.segment or a.pose or a.fixture_spec:
-        if not all((a.segment, a.pose, a.fixture_spec)):
-            p.error("trained export requires --segment, --pose and --fixture-spec")
+    trained_inputs = (
+        a.segment,
+        a.pose,
+        a.fixture_spec,
+        a.segment_validation,
+        a.pose_validation,
+        a.validation_dataset,
+    )
+    if any(trained_inputs):
+        if not all(trained_inputs):
+            p.error(
+                "trained export requires both heads, their validation evidence, production dataset metadata, and fixture spec"
+            )
         result = export_trained(
             a.output,
             segment=a.segment,
             pose=a.pose,
+            segment_validation=a.segment_validation,
+            pose_validation=a.pose_validation,
+            validation_dataset=a.validation_dataset,
             fixture_spec=a.fixture_spec,
             revision=a.revision,
             allow_mixed=a.allow_mixed_production,

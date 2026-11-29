@@ -14,6 +14,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+from .quality import verify_weight_validation
+
 CLASSES = (
     "bolt_m16x50",
     "bolt_m24x70",
@@ -277,6 +279,8 @@ class Perception:
             raise ValueError(
                 "Trained entrant requires production-certified model exports"
             )
+        if require_production:
+            verify_weight_validation(root, manifest)
         self.anchors = np.asarray(manifest["fixture_anchors_m"], dtype=float)
         if self.anchors.shape != (14, 3) or not np.isfinite(self.anchors).all():
             raise ValueError("Invalid canonical fixture anchors")
