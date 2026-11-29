@@ -24,16 +24,20 @@ SMOKE = Path(os.environ.get('RC_ACT_SMOKE_DATA', '/private/tmp/rc-g2-smoke-data'
 INPUT_VOLUME = os.environ.get('RC_ACT_INPUT_VOLUME', 'rc-data')
 OUTPUT_VOLUME = os.environ.get('RC_ACT_OUTPUT_VOLUME', 'rc-data')
 SOURCE_REVISION = os.environ.get('RC_ACT_SOURCE_REVISION', '')
-GPU_COUNT = 2
+SMOKE_GPUS = 2
+TRAIN_GPUS = 1
 CPUS = 16
 MEMORY_GIB = 64
-GPU_HOURLY_USD = GPU_COUNT * 3.95 + CPUS * .0473 + MEMORY_GIB * .008
 SMOKE_TIMEOUT = 120
 MODAL_SMOKE_TIMEOUT = 360
 TRAIN_TIMEOUT = 5700
 MODAL_TRAIN_TIMEOUT = 21600
 STARTUP_TIMEOUT = 600
 EXPECTED_WEIGHT_SHA = 'f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec'
+
+def hourly_usd(gpus):
+    return gpus * 3.95 + CPUS * .0473 + MEMORY_GIB * .008
+
 
 app = modal.App('rc-g2-goal-act')
 artifacts = modal.Volume.from_name(OUTPUT_VOLUME, create_if_missing=False)
@@ -100,10 +104,12 @@ def checkpoint_directory(output):
 
 
 def launch_command(dataset, repo, output, steps, batch, workers, save_freq, *, resume=None, smoke=False):
-    command = ['/opt/venv/bin/python', '-m', 'torch.distributed.run',
-               '--nnodes=1', '--nproc-per-node=2', '--node-rank=0',
-               '--master-addr=127.0.0.1', '--master-port=29500', '--module',
-               'training.modular_imitation.goal_act_cli']
+    module = 'training.modular_imitation.goal_act_cli'
+    command = ['/opt/venv/bin/python', '-m']
+    if smoke:
+        command += ['torch.distributed.run', '--nnodes=1', f'--nproc-per-node={SMOKE_GPUS}',
+                    '--node-rank=0', '--master-addr=127.0.0.1', '--master-port=29500', '--module']
+    command.append(module)
     if resume is not None:
         return command + [f'--config_path={resume}', '--resume=true', f'--steps={steps}',
                           f'--output_dir={output}']
@@ -226,6 +232,8 @@ def train_once(run_id, code_rev, dataset, manifest_sha, min_episodes, steps, bat
     from training.modular_imitation.runtime_probe import probe
 
     started = time.monotonic()
+    gpus = SMOKE_GPUS if smoke else TRAIN_GPUS
+    rate = hourly_usd(gpus)
     timeout = SMOKE_TIMEOUT if smoke else TRAIN_TIMEOUT
     reservation = (MODAL_SMOKE_TIMEOUT if smoke else TRAIN_TIMEOUT) + STARTUP_TIMEOUT
     dataset = Path(os.path.abspath(dataset))
@@ -238,27 +246,28 @@ def train_once(run_id, code_rev, dataset, manifest_sha, min_episodes, steps, bat
     run.mkdir(parents=True, exist_ok=False)
     output = run / 'fit'
     log = run / 'train.log'
-    epoch_steps = (info['total_frames'] + batch * GPU_COUNT - 1) // (batch * GPU_COUNT)
+    epoch_steps = (info['total_frames'] + batch * gpus - 1) // (batch * gpus)
     frequency = 2 if smoke else min(epoch_steps, 1000)
     resume_checkpoint = None
     if resume_run:
         prior = workspace_job(resume_run)
         receipt = json.loads((prior / 'launch.json').read_text())
         required = {'code_revision': code_rev, 'dataset_sha256': manifest_sha,
-                    'global_batch': batch * GPU_COUNT, 'workers_per_rank': workers, 'smoke_only': False}
+                    'global_batch': batch * gpus, 'gpu_count': gpus,
+                    'workers_per_rank': workers, 'smoke_only': False}
         if any(receipt[name] != value for name, value in required.items()):
             raise ValueError('Resume requires the same production code, dataset and data-loader topology')
         resume_checkpoint = checkpoint_directory(prior / 'fit') / 'pretrained_model/train_config.json'
         if int(resume_checkpoint.parents[1].name) >= steps:
             raise ValueError('Resume must advance beyond the saved optimizer step')
     command = launch_command(dataset, repo, output, steps, batch, workers, frequency, resume=resume_checkpoint, smoke=smoke)
-    record = {'run_id': run_id, 'code_revision': code_rev, 'runtime': probe(require_gpu=True),
+    record = {'run_id': run_id, 'code_revision': code_rev, 'runtime': probe(require_gpu=True, minimum_gpu_devices=gpus),
               'image': IMAGE, 'dataset_sha256': manifest_sha, 'dataset_provenance': provenance,
               'dataset_root': str(dataset), 'input_volume': INPUT_VOLUME, 'dataset_info': info,
-              'global_batch': batch * GPU_COUNT, 'workers_per_rank': workers, 'planned_steps': steps,
+              'global_batch': batch * gpus, 'workers_per_rank': workers, 'planned_steps': steps,
               'checkpoint_every_steps': frequency, 'command': command, 'smoke_only': smoke,
-              'output_volume': OUTPUT_VOLUME, 'run_path': str(run), 'gpu_hourly_usd': GPU_HOURLY_USD,
-              'max_function_usd': reservation * GPU_HOURLY_USD / 3600,
+              'output_volume': OUTPUT_VOLUME, 'run_path': str(run), 'gpu_count': gpus, 'gpu_hourly_usd': rate,
+              'max_function_usd': reservation * rate / 3600,
               'started_unix': time.time(), 'backbone_sha256': EXPECTED_WEIGHT_SHA,
               'parent_resume_checkpoint': str(resume_checkpoint) if resume_checkpoint else None}
     save(run / 'launch.json', record)
@@ -292,7 +301,7 @@ def train_once(run_id, code_rev, dataset, manifest_sha, min_episodes, steps, bat
         if smoke:
             checkpoint = checkpoint_directory(output) / 'pretrained_model/train_config.json'
             next_command = launch_command(dataset, repo, output, steps + 1, batch, workers, frequency,
-                                          resume=checkpoint)
+                                          resume=checkpoint, smoke=True)
             resume = run_process(next_command, log, deadline - time.monotonic())
         else:
             resume = None
@@ -307,7 +316,7 @@ def train_once(run_id, code_rev, dataset, manifest_sha, min_episodes, steps, bat
         result = {'status': 'partial_checkpoint' if timed_out else 'passed',
                   'fit_seconds': first, 'resume_seconds': resume, 'elapsed_seconds': elapsed,
                   'fit_steps_per_second': (steps if smoke else fit_steps - original_step) / first,
-                  'spent_function_estimate_usd': GPU_HOURLY_USD * elapsed / 3600,
+                  'spent_function_estimate_usd': rate * elapsed / 3600,
                   'deployed': deployed, 'frozen_validation': validation}
         save(run / 'result.json', result)
         return result
@@ -321,7 +330,7 @@ def train_once(run_id, code_rev, dataset, manifest_sha, min_episodes, steps, bat
         artifacts.commit()
 
 
-@app.function(image=smoke_image, gpu='H100:2', cpu=CPUS, memory=MEMORY_GIB * 1024,
+@app.function(image=smoke_image, gpu=f'H100:{SMOKE_GPUS}', cpu=CPUS, memory=MEMORY_GIB * 1024,
               volumes={'/artifacts': artifacts}, timeout=MODAL_SMOKE_TIMEOUT,
               startup_timeout=STARTUP_TIMEOUT, scaledown_window=2, retries=0, max_containers=1,
               block_network=True)
@@ -334,7 +343,7 @@ def training_budget_exhausted():
     os._exit(124)
 
 
-@app.function(image=image, gpu='H100:2', cpu=CPUS, memory=MEMORY_GIB * 1024, volumes=mounts,
+@app.function(image=image, gpu=f'H100:{TRAIN_GPUS}', cpu=CPUS, memory=MEMORY_GIB * 1024, volumes=mounts,
               timeout=MODAL_TRAIN_TIMEOUT, startup_timeout=STARTUP_TIMEOUT, scaledown_window=2,
               retries=0, max_containers=1, single_use_containers=True, block_network=True)
 def train(run_id: str, code_rev: str, dataset: str, manifest_sha: str, min_episodes: int,
@@ -368,7 +377,7 @@ def launch(run_id: str, code_rev: str, dataset: str, manifest_sha: str, min_epis
                       'dataset_sha256': manifest_sha, 'app_id': app.app_id,
                       'function_call_id': call.object_id, 'output_volume': OUTPUT_VOLUME,
                       'output_path': str(workspace_job(run_id)),
-                      'reservation_usd': round((TRAIN_TIMEOUT + STARTUP_TIMEOUT) * GPU_HOURLY_USD / 3600, 2)}))
+                      'reservation_usd': round((TRAIN_TIMEOUT + STARTUP_TIMEOUT) * hourly_usd(TRAIN_GPUS) / 3600, 2)}))
 
 
 @app.local_entrypoint()

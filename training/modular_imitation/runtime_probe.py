@@ -9,7 +9,7 @@ from dataclasses import fields
 PIN = '410c095eacc0011d998a73383eb94abed2715af0'
 
 
-def probe(require_gpu=False):
+def probe(require_gpu=False, minimum_gpu_devices=2):
     import torch
     from lerobot.configs.train import TrainPipelineConfig
     from lerobot.configs.default import DatasetConfig
@@ -44,8 +44,8 @@ def probe(require_gpu=False):
     if 'make_accelerator' not in source or 'accelerator.prepare' not in source:
         raise RuntimeError('Installed CLI does not expose audited distributed trainer')
     devices = torch.cuda.device_count()
-    if require_gpu and (devices < 2 or not torch.cuda.is_bf16_supported()):
-        raise RuntimeError('ACT recipe requires two visible bf16-capable CUDA devices')
+    if require_gpu and (devices < minimum_gpu_devices or not torch.cuda.is_bf16_supported()):
+        raise RuntimeError(f'ACT recipe requires {minimum_gpu_devices} visible bf16-capable CUDA devices')
     return {'lerobot_version': version, 'expected_source_pin': PIN, 'torch': torch.__version__,
             'cuda_devices': devices, 'train_cli': cli, 'dataset_create_signature': str(create),
             'installed_cli_sha256': __import__('hashlib').sha256(source.encode()).hexdigest()}
