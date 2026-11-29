@@ -542,6 +542,40 @@ class GenericSkill:
     def sync_command(self, target):
         self.command = np.array(target, dtype=float, copy=True)
 
+    def recover_target(self, assignment, step):
+        """Resume held-object transport after controller backoff, never re-pick it."""
+        previous = self.assignment
+        identity = lambda a: (
+            a.source_class,
+            a.seat_name,
+            a.target_pose,
+            a.support_class,
+        )
+        target = np.asarray(assignment.target_xyz, dtype=float)
+        if (
+            identity(assignment) != identity(previous)
+            or target.shape != (3,)
+            or not np.isfinite(target).all()
+            or self.held is None
+            or self.held_axis is None
+            or self.pose is None
+            or self.grip >= 0.8
+        ):
+            return False
+        self.assignment = assignment
+        self.failed = self.done = False
+        self.reason = "carried_target_retry"
+        self.seat_bias = self.place_center = self.last_evidence = None
+        self.last_error_m = self.last_held_error_m = None
+        self.last_insert_z = None
+        self.last_insert_progress_step = int(step)
+        self.insertion_yaw = None
+        self.transport_replanned = False
+        self.confirmations = 0
+        self.last_step, self.last_packet = -1, None
+        self._enter("carry", int(step))
+        return True
+
     def _enter(self, stage, step):
         self.stage, self.stage_step = stage, step
         self.missing = 0
@@ -892,7 +926,9 @@ class GenericSkill:
         closed = stage in HOLDING_STAGES and self.grip < 0.5
         if self.done or self.failed:
             return self._hold(self.grip, 16)
-        if step >= STOP_STEP or act_seconds >= 55.0:
+        if step >= getattr(self, "step_limit", STOP_STEP) or act_seconds >= getattr(
+            self, "act_limit_s", 55.0
+        ):
             return self._fail("episode_watchdog", step)
         if self.registration is None:
             self.registration = transform

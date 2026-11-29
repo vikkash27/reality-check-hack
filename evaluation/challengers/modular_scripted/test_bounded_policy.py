@@ -341,3 +341,40 @@ class BoundedRecoveryTests(unittest.TestCase):
         self.assertEqual(len(calls), 1)
         self.assertEqual(self.policy.localization_seconds, 17.0)
         self.assertIs(self.policy.perception.predict, predict)
+
+
+class CarriedSkillHookTests(unittest.TestCase):
+    def test_hook_preserves_held_pose_grip_and_rejects_changed_goal_identity(self):
+        from dataclasses import replace
+
+        from kinematics import HOME
+
+        from .generic_skills import GenericSkill, PartPose
+        from .goal_assignment import Assignment
+
+        a = Assignment(
+            "nut_m24",
+            (0.2, 0.1, 0.01),
+            "hex_m24",
+            (0.2, 0.1, 0.115),
+            "inserted",
+            0.7,
+            0,
+        )
+        skill = GenericSkill(a, 0, HOME)
+        held = np.array([0.01, 0.02, 0.11])
+        axis = np.array([0.0, 0.0, 1.0])
+        pose = PartPose(np.array([0.2, 0.1, 0.01]), axis, "flat", 0.2)
+        skill.held, skill.held_axis, skill.pose, skill.grip = held, axis, pose, 0.2
+        skill.failed = True
+        skill.stage = "failed"
+        self.assertFalse(skill.recover_target(replace(a, source_class="nut_m30"), 80))
+        self.assertTrue(
+            skill.recover_target(replace(a, target_xyz=(0.201, 0.1, 0.115)), 80)
+        )
+        self.assertIs(skill.held, held)
+        self.assertIs(skill.held_axis, axis)
+        self.assertIs(skill.pose, pose)
+        self.assertEqual(skill.grip, 0.2)
+        self.assertEqual(skill.stage, "carry")
+        self.assertFalse(skill.failed)
