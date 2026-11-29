@@ -220,6 +220,8 @@ class TrainedGenericPolicy(Policy):
         self.fixture_sequence_considered = False
         self.scan_observation_origin = None
         self.fixture_fallback_attempted = False
+        self.last_observed_parts = {}
+        self.release_observations = {}
 
     def _observe(self, obs, *, all_views):
         set_observation = getattr(self.perception, "set_observation", None)
@@ -294,7 +296,8 @@ class TrainedGenericPolicy(Policy):
             if measured is not None and image is not None:
                 self.scan_observation_origin = (np.asarray(measured).copy(), image)
         if self.scan_idx >= MAX_SCAN_POSES:
-            return self._stop(reason)
+            self.reason = "ambiguous_after_bounded_view_scan:" + reason
+            return hold(self.grip, 4)
         origin, heading = self.scan_origin
         raise_by = max(0.025, TABLE_Z + 0.30 - origin[2])
         offsets = (*VIEW_MOTION[self.scan_idx], raise_by)
@@ -414,9 +417,61 @@ class TrainedGenericPolicy(Policy):
             for assignment in plan
         ]
 
+    def _remember_parts(self, obs, current):
+        from .observation_recovery import assignment_key
+
+        for assignment in self.plan:
+            part = current.get(assignment.source_class)
+            if (
+                part is not None
+                and part.confidence >= 0.55
+                and len(getattr(part, "views", ())) >= 2
+            ):
+                self.last_observed_parts[assignment_key(self.episode, assignment)] = (
+                    obs["step"],
+                    part,
+                )
+
+    def _recover_release(self, obs, current):
+        from .observation_recovery import assignment_key, reacquire_released
+
+        if self.followup is None:
+            return
+        for assignment in self.plan:
+            if (
+                assignment.source_class != self.followup
+                or assignment.source_class in current
+            ):
+                continue
+            key = assignment_key(self.episode, assignment)
+            candidate = reacquire_released(
+                assignment,
+                self.current,
+                self.current_bgr,
+                self.last_observed_parts.get(key),
+                obs["step"],
+            )
+            if candidate is None:
+                self.release_observations.pop(key, None)
+                continue
+            prior = self.release_observations.get(key)
+            self.release_observations[key] = (obs["step"], candidate)
+            if (
+                prior is not None
+                and prior[0] < obs["step"] <= prior[0] + 16
+                and np.linalg.norm(prior[1].xyz - candidate.xyz) <= 0.001
+            ):
+                current[assignment.source_class] = candidate
+
     def _choose(self, obs):
         self._observe(obs, all_views=True)
+        if not self.plan and (self.scan_idx > 0 or self.reason is not None):
+            from .observation_recovery import resolve_duplicate_sizes
+
+            self.current = resolve_duplicate_sizes(self.current)
         current = _localize(self.current)
+        self._remember_parts(obs, current)
+        self._recover_release(obs, current)
         if self.using_fixture_supplement:
             from .locked_primitives import observed_fixture_parts
 
@@ -594,6 +649,16 @@ class TrainedGenericPolicy(Policy):
 
     def _execute(self, obs, *, already_fresh=False):
         self.last_locked = getattr(self.skill, "locked_motion", False)
+        release_view = self.last_locked and self.skill.stage in {
+            "insert",
+            "open",
+            "release",
+            "retreat",
+        }
+        if not already_fresh and release_view:
+            self._observe(obs, all_views=True)
+            self._remember_parts(obs, _localize(self.current))
+            already_fresh = True
         if not already_fresh:
             if self.skill.needs_fresh_views:
                 self._observe(obs, all_views=True)

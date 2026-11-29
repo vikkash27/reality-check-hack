@@ -434,6 +434,7 @@ class LockedSkill:
         self.bound = None
         self.motion_marker = None
         self.responses = {}
+        self.skipped_waypoints = 0
 
     @property
     def stage(self):
@@ -546,11 +547,56 @@ class LockedSkill:
             self.responses[step] = self._advance(obs, views, transform, act_seconds)
         return self.responses[step]
 
+    def _skip_settled_bore_waypoint(self, obs):
+        """Skip only a waypoint already inside the archived position/rotation tolerances."""
+        if self.operation != "bore" or self.stage not in {
+            "approach",
+            "orient",
+            "pivot",
+            "align",
+        }:
+            return
+        from fixture.bolt import pitched
+        from kinematics import TABLE_Z, arm
+
+        state = obs["proprio"]
+        joints = np.asarray(state.get("joint_pos", ()), dtype=float)
+        position = np.asarray(state.get("ee_pos", ()), dtype=float)
+        if (
+            joints.shape != (6,)
+            or position.shape != (3,)
+            or not hasattr(self.primitive, "advance")
+        ):
+            return
+        if self.stage == "approach":
+            if self.primitive.target is None or not hasattr(self.primitive, "heading"):
+                return
+            heading = self.primitive.heading
+            axis = np.array([np.cos(heading), np.sin(heading)])
+            goal = np.r_[self.primitive.target + 0.018 * axis, TABLE_Z + 0.235]
+            rotation = pitched(heading, 0.0)
+            after = "descend"
+        else:
+            if self.primitive.hole is None or not hasattr(self.primitive, "top"):
+                return
+            rotation = pitched(np.pi / 2, np.pi / 2 - 0.12)
+            goal = np.r_[
+                self.primitive.hole, self.primitive.top + 0.033
+            ] - rotation @ np.array([-0.048, 0.0, 0.133])
+            after = "insert"
+        actual_rotation = arm(joints)[1]
+        cosine = np.clip((np.trace(rotation @ actual_rotation.T) - 1) / 2, -1.0, 1.0)
+        if np.linalg.norm(position - goal) < 0.006 and np.arccos(cosine) < 0.12:
+            self.primitive.advance(after, obs["step"])
+            self.motion_marker = None
+            self.skipped_waypoints += 1
+
     def _advance(self, obs, _views, _transform, act_seconds):
         recovery = self._stalled_motion(obs, act_seconds)
         if recovery is not None:
             return recovery
         self.reason = None
+        self._skip_settled_bore_waypoint(obs)
         # The frozen bolt executor requires this legacy field to enter its
         # motion routine. Its actual routing and targets come from the bound
         # part, seat and six current/goal observations supplied above.

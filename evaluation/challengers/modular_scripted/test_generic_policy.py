@@ -361,3 +361,54 @@ class TrayRecaptureIdempotenceTests(unittest.TestCase):
         self.assertEqual(make.call_count, 1)
         np.testing.assert_array_equal(make.call_args.args[1], policy.command)
         self.assertEqual(policy.plan, (assignment,))
+
+
+class ReleasedPartMemoryTests(unittest.TestCase):
+    def test_memory_is_episode_scoped_and_requires_fresh_stereo_twice(self):
+        from .observation_recovery import assignment_key
+
+        policy = module.TrainedGenericPolicy()
+        policy._reset("first")
+        assignment = Assignment(
+            "bolt_m16x50",
+            (0, 0, 0),
+            "bore_m16",
+            (0.0072, 0.0035, 0.115),
+            "inserted",
+            0.65,
+            0,
+        )
+        policy.plan = (assignment,)
+        policy.followup = assignment.source_class
+        part = SimpleNamespace(
+            xyz=np.array([0.0072, 0.0035, 0.12]),
+            confidence=0.65,
+            views=[object(), object()],
+        )
+        policy._remember_parts({"step": 10}, {assignment.source_class: part})
+        self.assertIn(assignment_key("first", assignment), policy.last_observed_parts)
+        with patch(
+            "evaluation.challengers.modular_scripted.observation_recovery.reacquire_released",
+            return_value=part,
+        ):
+            first = {}
+            policy._recover_release({"step": 20}, first)
+            self.assertNotIn(assignment.source_class, first)
+            replay = {}
+            policy._recover_release({"step": 20}, replay)
+            self.assertNotIn(assignment.source_class, replay)
+            fresh = {}
+            policy._recover_release({"step": 24}, fresh)
+            self.assertIs(fresh[assignment.source_class], part)
+        policy._reset("second")
+        self.assertFalse(policy.last_observed_parts)
+        self.assertFalse(policy.release_observations)
+
+    def test_exhausted_ambiguity_keeps_bounded_reobservation(self):
+        policy = module.TrainedGenericPolicy()
+        policy._reset("views")
+        policy.scan_origin = (np.zeros(3), 0)
+        policy.scan_idx = module.MAX_SCAN_POSES
+        response = policy._scan({"step": 48}, "unresolved_semantic_plan")
+        self.assertIsNone(policy.stopped)
+        self.assertEqual(len(response["actions"]), 4)

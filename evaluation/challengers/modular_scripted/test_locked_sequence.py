@@ -216,3 +216,37 @@ class RecaptureCoverageTests(unittest.TestCase):
                     )
                 )
         decode.assert_not_called()
+
+
+class SettledWaypointTests(unittest.TestCase):
+    def test_alignment_skip_requires_both_existing_tolerances(self):
+        from fixture.bolt import pitched
+        from kinematics import HOME
+
+        from .locked_primitives import LockedSkill
+
+        rotation = pitched(np.pi / 2, np.pi / 2 - 0.12)
+        hole = np.array([0.5, 0.1])
+        goal = np.r_[hole, 0.1 + 0.033] - rotation @ np.array([-0.048, 0, 0.133])
+        primitive = SimpleNamespace(
+            stage="align", command=HOME.copy(), hole=hole, top=0.1
+        )
+
+        def advance(stage, step):
+            primitive.stage = stage
+
+        primitive.advance = advance
+        skill = LockedSkill(primitive, None, None, (np.eye(3), np.zeros(3)), "bore")
+        obs = {"step": 1028, "proprio": {"joint_pos": HOME, "ee_pos": goal}}
+        with patch("kinematics.arm", return_value=(goal, np.eye(3), None)):
+            skill._skip_settled_bore_waypoint(obs)
+        self.assertEqual(primitive.stage, "align")
+        obs["proprio"]["ee_pos"] = goal + [0.007, 0, 0]
+        with patch("kinematics.arm", return_value=(goal, rotation, None)):
+            skill._skip_settled_bore_waypoint(obs)
+        self.assertEqual(primitive.stage, "align")
+        obs["proprio"]["ee_pos"] = goal + [0.001, 0, 0]
+        with patch("kinematics.arm", return_value=(goal, rotation, None)):
+            skill._skip_settled_bore_waypoint(obs)
+        self.assertEqual(primitive.stage, "insert")
+        self.assertEqual(skill.skipped_waypoints, 1)
