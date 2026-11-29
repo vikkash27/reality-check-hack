@@ -34,3 +34,19 @@ python -m evaluation.modular_skills.coverage_batch /absolute/path/to/evidence/RU
 Read the public, held-out and training counts with their attempted and scheduled denominators. Precision averages use successful cases only. Physics step averages include a separate successful-case measure. The report includes clamp counts, protective stops, peak TCP force above 120 N, end reasons and zero-motion diagnostics. Candidate policy phase instrumentation is opt-in via `RC_E_TRACE=1` in the evaluator subprocess. Each `RC_PHASE ` JSON message uses the candidate's observed step and phase. The reported watchdog or stop-request step differs from the organiser terminal physics step. A policy that issues holds after its watchdog can still reach the evaluator's 1,200-step cap.
 
 Strict pairing requires identical reset state, room, instruction, target part variants and all six reset JPEG hashes. A native macOS row and a Modal OSMesa row can be valid measurements of the same frozen source while differing in rendered pixels. The report excludes their strict comparison when the reset hashes differ and preserves the result provenance in each row.
+
+## Exact-pose controller diagnostic
+
+This optional local diagnostic uses only the 20 authored held-out combinations and seed 900000. It tests controller execution with exact evaluator-supplied scene geometry. Keep its source, results and injected observations outside entrant packages. It does not qualify a learned release.
+
+Prepare a frozen repository-shaped generic source tree containing the `evaluation/challengers/modular_scripted/` package and its pinned release `kinematics.py`. Use a local environment with the organiser engine dependencies, NumPy and OpenCV.
+
+```sh
+python -m evaluation.modular_skills.exact_pose_diagnostic \
+  --pack /absolute/path/to/contestant-pack \
+  --source /absolute/path/to/frozen-generic-source \
+  --revision EXACT_SOURCE_OR_TRIAL_ID \
+  --out /absolute/path/to/exact-pose-results --workers 6
+```
+
+Each case uses exact fixture registration, signed source axis or yaw, target assignment and live projected centres in a common UR-base frame. Ordinary controller skills, guard, physical motion, force limits and organiser scorer remain active. The row includes policy stop and terminal physics step, first failure category, safety limits and measured scorer-goal errors. Add `--trace-motion` for full tool-target, actual-joint, gripper and part-motion diagnostics. Repeated `--task` selects a small matched subset for diagnosis.
