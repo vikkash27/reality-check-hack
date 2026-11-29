@@ -9,6 +9,7 @@ import cv2
 import numpy as np
 from kinematics import TABLE_Z, arm, rx, rz, wrist_camera
 
+from .flat_tilt import fit_flat_tilt
 from .goal_assignment import _localize
 from .nut_rim import SEATED_NUTS, flat_nut_rim
 from .safety import LOWER, UPPER, safe
@@ -95,6 +96,46 @@ def _placement_spiral(radius=3):
             turn += 1
         run += 1
     return np.asarray(points, dtype=float) * 0.001
+
+
+def _insertion_search(index):
+    """Four turns with 1 mm radial pitch, 12 samples per turn."""
+    theta = math.tau * min(max(index, 0), 48) / 12.0
+    radius = 0.001 * theta / math.tau
+    return radius * np.array([math.cos(theta), math.sin(theta)])
+
+
+def _insertion_command(command, measured_z, goal, rotation, count, cap, measured_q=None):
+    """Limit target travel at 20 Hz and unload measured downward tracking error."""
+    pos, actual_rotation, _ = arm(command)
+    lag = float(measured_z - pos[2])
+    joint_contact = False
+    if measured_q is not None:
+        measured_q = np.asarray(measured_q, dtype=float)
+        if measured_q.shape == (6,) and np.isfinite(measured_q).all():
+            joint_lag = float(np.max(abs(command - measured_q)))
+            measured_fk = arm(measured_q)[0]
+            joint_contact = joint_lag > 0.04 and measured_fk[2] - pos[2] > 0.001
+    unloading = (lag > 0.003 or joint_contact) and goal[2] <= measured_z
+    if unloading:
+        # Use the previous commanded pose as the origin. Keeping XY and rotation
+        # fixed avoids sweeping the held part sideways while pressure builds.
+        goal = pos + UP * min(0.002, max(0.0005, 0.5 * lag))
+        rotation = actual_rotation
+    target = _pose_command(command, goal, rotation, count, cap)
+    delta = (target - command) / count
+    for _ in range(8):
+        previous = pos
+        for step in range(1, count + 1):
+            following = arm(command + step * delta)[0]
+            travel = np.linalg.norm(following - previous)
+            if travel > 0.0025 or (unloading and following[2] < previous[2] - 1e-9):
+                break
+            previous = following
+        else:
+            return command + count * delta
+        delta *= 0.5
+    return command.copy()
 
 
 def _chunk(increment, grip, count):
@@ -555,6 +596,13 @@ class GenericSkill:
         self.confirmations = 0
         self.last_close_aperture = None
         self.table_witness = None
+        self.pick_verify_step = None
+        self.pick_verified = False
+        self.placement_redos = 0
+        self.placement_error_m = None
+        self.placement_tilt_rad = None
+        self.placement_observed = None
+        self.release_expected_axis = None
         self.grasp_contradictions = 0
         self.last_evidence = None
         self.last_error_m = None
@@ -571,6 +619,13 @@ class GenericSkill:
         self.final_counts = {"starts": 0, "cycles": 0, "releases": 0}
         self.part_release_step = None
         self.part_release_budget = None
+
+    @property
+    def contact_insertion(self):
+        """Use compliance when threading a fixture seat or an observed bolt tip."""
+        return self.seat.startswith(("bore_", "hex_")) or (
+            self.seat.startswith("on:") and self.support in BOLTS
+        )
 
     @property
     def needs_fresh_views(self):
@@ -678,6 +733,16 @@ class GenericSkill:
         self.grip = float(grip)
         return _chunk(np.zeros(6), self.grip, count)
 
+    def _release_open(self):
+        if self.kind != "bolt" or not self.contact_insertion:
+            return self._hold(1.0, 4)
+        openings = np.linspace(self.grip, min(1.0, self.grip + 0.25), 5)[1:]
+        self.grip = float(openings[-1])
+        return {"type": "action_chunk", "actions": [
+            {"type": "joint_delta", "values": [0.0] * 6, "gripper": float(opening)}
+            for opening in openings
+        ]}
+
     def _fail(self, reason, step):
         self.reason = reason
         self.failed = True
@@ -692,7 +757,10 @@ class GenericSkill:
             waypoint = goal + np.clip(planned - measured, -0.006, 0.006)
         else:
             waypoint = goal
-        target = _pose_command(self.command, waypoint, rotation, count, cap)
+        if self.stage == "insert" and self.contact_insertion:
+            target = _insertion_command(self.command, measured[2], waypoint, rotation, count, cap, proprio.get("joint_pos"))
+        else:
+            target = _pose_command(self.command, waypoint, rotation, count, cap)
         delta = (target - self.command) / count
         self.command = target
         self.grip = float(grip)
@@ -738,9 +806,9 @@ class GenericSkill:
         )
 
     def _source_still_on_table(self, obs, views):
-        """Require the same visible tabletop nut on two distinct post-lift frames."""
+        """Require the same visible tabletop flat part on two post-lift frames."""
         if (
-            self.kind != "nut"
+            self.kind not in {"nut", "washer"}
             or self.stage not in {"lift", "carry"}
             or self.pose is None
             or self.held is None
@@ -786,6 +854,28 @@ class GenericSkill:
         ):
             return None
         return seen
+
+    def _carried_pick_visible(self, obs, views):
+        """Triangulated motion must agree with the measured gripper transport."""
+        step = int(obs["step"])
+        current = {
+            role: view for role, view in views.items()
+            if view.get("observation_step") == step
+            and view.get("camera_from_fixture") is not None
+        }
+        if len(current) < 2:
+            return False
+        part = _localize(current).get(self.name)
+        if part is None or part.confidence < 0.60:
+            return False
+        rotation, translation = self.registration
+        seen = rotation @ part.xyz + translation
+        proprio = obs["proprio"]
+        predicted = np.asarray(proprio["ee_pos"]) + _rotation(proprio) @ self.held
+        return (
+            np.linalg.norm(seen - predicted) <= 0.025
+            and np.linalg.norm(seen - self.pose.center) >= 0.035
+        )
 
     def _side_view_current(self, view):
         return (
@@ -1135,6 +1225,32 @@ class GenericSkill:
         if residual.max() > 0.013 or abs(estimate[2] - center[2]) > 0.013:
             self.confirmations = 0
             return False
+        self.placement_error_m = float(np.linalg.norm(estimate - center))
+        self.placement_observed = estimate - (center - self.place_center)
+        self.placement_tilt_rad = None
+        expected_axis = self.release_expected_axis
+        if expected_axis is None and self.held_axis is not None:
+            expected_axis = self.place_rotation @ self.held_axis
+        if self.kind == "bolt" and expected_axis is not None:
+            pose = _bolt_pose(self.name, self.placement_observed, matches)
+            if pose is not None:
+                cosine = np.clip(np.dot(_unit(pose.axis), _unit(expected_axis)), -1.0, 1.0)
+                self.placement_tilt_rad = float(math.acos(cosine))
+        elif self.name in FLAT_PARTS:
+            fresh_views = {
+                role: view for role, view in views.items()
+                if view.get("observation_step") == int(obs["step"])
+                and view.get("camera_from_fixture") is not None
+            }
+            fresh_matches = _matches(fresh_views, self.registration, proprio,
+                                     self.name, center, 0.055)
+            measured_normal = fit_flat_tilt(self.name, FLAT_PARTS[self.name],
+                                            self.placement_observed, fresh_matches)
+            if measured_normal is not None:
+                self.placement_tilt_rad = float(math.acos(np.clip(abs(measured_normal[2]), 0., 1.)))
+        if self._placement_needs_redo():
+            self.confirmations = 0
+            return False
         if self.seat == "tray":
             rotation, translation = self.registration
             local = rotation.T @ (estimate - translation)
@@ -1159,6 +1275,28 @@ class GenericSkill:
         self.confirmations = self.confirmations + 1 if in_seat and still else 0
         return self.confirmations >= 3
 
+    def _placement_needs_redo(self):
+        return (
+            self.placement_error_m is not None and self.placement_error_m > 0.004
+        ) or (
+            self.placement_tilt_rad is not None
+            and self.placement_tilt_rad > math.radians(25)
+        )
+
+    def _redo_observed_placement(self, step, act_seconds):
+        if step >= 1000 or self.placement_redos >= 2 or self.placement_observed is None:
+            return None
+        if not self._placement_needs_redo():
+            return None
+        self.placement_redos += 1
+        prior = self.placement_observed.copy()
+        self.final_state = None
+        self.final_progress = None
+        self.final_pending = False
+        self.held = self.held_axis = self.held_flat_direction = None
+        return self._retry_at(step, act_seconds, "observed_placement_deviation", prior,
+                              placement_redo=True)
+
     @property
     def final_placement_active(self):
         return (
@@ -1173,6 +1311,8 @@ class GenericSkill:
             "phase": self.stage,
             "reason": state.get("event", self.reason),
             "search_index": state.get("index", 0),
+            "max_command_joint_lag_rad": state.get("max_joint_lag_rad"),
+            "joint_contact_seen": state.get("joint_contact_seen", False),
             "holding_basis": "nominal_held_geometry_and_measured_aperture",
             "contact_basis": "small_command_lead_and_low_motion_not_force",
             "opening_center_z": None if not state else float(state["release"][2]),
@@ -1273,6 +1413,7 @@ class GenericSkill:
         self.force_fresh_views = False
         self.final_state.update(
             index=0,
+            palm_contact_seen=False,
             lift=np.asarray(obs["proprio"]["ee_pos"]) + UP * 0.015,
             lift_rotation=_rotation(obs["proprio"]),
             event="lift_and_refresh",
@@ -1311,7 +1452,10 @@ class GenericSkill:
             shift *= min(1.0, 0.001 / max(1e-12, np.linalg.norm(shift)))
         waypoint = ee + shift
         waypoint[2] = max(waypoint[2], ee[2] - 0.001)
-        target = _pose_command(self.command, waypoint, rotation, count, 0.006)
+        if self.stage in ("final_align", "final_search") and self.contact_insertion:
+            target = _insertion_command(self.command, ee[2], waypoint, rotation, count, 0.006, proprio.get("joint_pos"))
+        else:
+            target = _pose_command(self.command, waypoint, rotation, count, 0.006)
         planned = arm(self.command)[0]
         down = planned[2] - arm(target)[0][2]
         if down > 0:
@@ -1390,6 +1534,8 @@ class GenericSkill:
             state.update(released=True, event=reason)
         self.release_palm = np.asarray(obs["proprio"]["ee_pos"]).copy()
         self.place_center = state["geometric"].copy()
+        if self.held_axis is not None:
+            self.release_expected_axis = state["rotation"] @ self.held_axis
         self.place_rotation = _rotation(obs["proprio"])
         self.force_fresh_views = False
         self.final_pending = False
@@ -1398,7 +1544,7 @@ class GenericSkill:
         self.held = self.held_axis = None
         self.reason = reason
         self._enter("release", int(obs["step"]))
-        return self._hold(1.0, 4)
+        return self._release_open()
 
     def _admit_part_release_budget(self, obs, palm, rotation):
         requested = self.part_release_step
@@ -1809,6 +1955,14 @@ class GenericSkill:
             and np.linalg.norm(ee[:2] - palm[:2]) < 0.0035
         ):
             return self._final_release(obs, "kinematic_settle_proxy_then_open")
+        measured_joints = np.asarray(proprio.get("joint_pos", ()), dtype=float)
+        if measured_joints.shape == (6,) and np.isfinite(measured_joints).all():
+            joint_lag = float(np.max(abs(self.command - measured_joints)))
+            state["max_joint_lag_rad"] = joint_lag
+            if joint_lag > 0.04 and arm(measured_joints)[0][2] - arm(self.command)[0][2] > 0.001:
+                state["joint_contact_seen"] = True
+        if ee[2] - arm(self.command)[0][2] > 0.003 or state.get("joint_contact_seen"):
+            state["palm_contact_seen"] = True
         pattern = _placement_spiral()
         if step - state["point_step"] >= 4:
             state["index"] += 1
@@ -1821,21 +1975,27 @@ class GenericSkill:
                 )
             self._final_enter("final_best", step)
             return None
-        offset = pattern[state["index"]]
+        index = state["index"]
+        offset = _insertion_search(index) if state.get("palm_contact_seen") and self.contact_insertion else pattern[index]
         sweep = (0, 1, 2, 3, 4, 5, 4, 3, 2, 1, 0, -1, -2, -3, -4, -5, -4, -3, -2, -1)
         yaw = (
             math.radians(sweep[state["index"] % len(sweep)])
             if abs((state["rotation"] @ self.held_axis)[2]) >= 0.95
             else 0.0
         )
+        if self.kind == "nut" and self.contact_insertion and state.get("palm_contact_seen"):
+            yaw = math.radians(10.0) * math.sin(math.tau * index / 12.0)
         rotation = rz(yaw) @ state["rotation"]
         goal = state["release"] + np.r_[offset, 0.0] - rotation @ self.held
         return self._final_motion(proprio, goal, rotation, state["grip"])
 
-    def _retry_at(self, step, act_seconds, reason, prior):
-        if not self.retry.request(step, act_seconds):
+    def _retry_at(self, step, act_seconds, reason, prior, placement_redo=False):
+        if step >= 1050 or (not placement_redo and not self.retry.request(step, act_seconds)):
             return self._fail(reason, step)
         self.attempt += 1
+        self.release_expected_axis = None
+        self.pick_verify_step = None
+        self.pick_verified = False
         self.insertion_yaw = None
         self.transport_replanned = False
         self.reason = reason
@@ -1872,11 +2032,10 @@ class GenericSkill:
             self.grasp_contradictions += 1
             self.table_witness = None
             self.held = self.held_axis = self.held_flat_direction = None
-            self.prior, self.pose = missed, None
             self.final_progress = None
-            self.reason = "multiview_source_still_on_table"
-            self._enter("localize", step)
-            return self._hold(1.0, 4)
+            return self._retry_at(
+                step, act_seconds, "multiview_source_still_on_table", missed
+            )
         if self._monitor_final_progress(obs):
             return self._advance_final_placement(obs, views, act_seconds)
         if stage == "localize":
@@ -1911,7 +2070,7 @@ class GenericSkill:
             if age >= 24 or (age >= 12 and proprio["gripper"] >= 0.95):
                 self._enter("retreat", step)
                 return None
-            return self._hold(1.0)
+            return self._release_open()
         if stage == "verify":
             if self.regrasp_target is not None:
                 self.regrasped = True
@@ -1925,6 +2084,9 @@ class GenericSkill:
                 self.reason = "released_part_stable_at_seat"
                 self._enter("done", step)
             elif age >= LIMITS[stage]:
+                redo = self._redo_observed_placement(step, act_seconds)
+                if redo is not None:
+                    return redo
                 if self.final_state is not None and self.final_state["released"]:
                     self.held = self.held_axis = None
                     self.final_pending = False
@@ -1940,6 +2102,8 @@ class GenericSkill:
             if stage == "carry" and self.insertion_yaw is not None
             else LIMITS[stage]
         )
+        if stage == "lift" and self.pick_verify_step is not None:
+            phase_limit = max(phase_limit, self.pick_verify_step - self.stage_step + 24)
         if stage == "descend":
             descent = self._record_descent(proprio, step)
             phase_limit = descent["phase_limit_steps"]
@@ -1991,6 +2155,17 @@ class GenericSkill:
                         return self._retry_at(
                             step, act_seconds, "empty_grasp", self.prior
                         )
+                    if not self.pick_verified:
+                        self.pick_verified = self._carried_pick_visible(obs, views)
+                        if not self.pick_verified:
+                            if self.pick_verify_step is None:
+                                self.pick_verify_step = step
+                            if step - self.pick_verify_step < 16:
+                                self.force_fresh_views = True
+                                return self._hold(self.grip, 4)
+                            return self._retry_at(
+                                step, act_seconds, "carried_part_not_visibly_verified", self.prior
+                            )
                     if (
                         self.kind == "bolt"
                         and self.pose.mode == "upright"
@@ -2098,7 +2273,7 @@ class GenericSkill:
                         return self._hold(0.0)
         else:
             contact = goal.copy()
-            if stage == "align":
+            if stage == "align" and self.seat != "tray":
                 goal[2] += FINAL_SERVO - 0.001
             elif stage == "insert":
                 # No force field is exposed by the observation schema. Limit
@@ -2154,6 +2329,10 @@ class GenericSkill:
                 and aligned
                 and self._near(proprio, goal, rotation, 0.006)
             ):
+                if self.seat == "tray":
+                    self.release_palm = contact
+                    self._enter("release", step)
+                    return self._release_open()
                 self.last_insert_z = None
                 self._enter("insert", step)
                 return None
@@ -2164,7 +2343,7 @@ class GenericSkill:
             ):
                 self.release_palm = contact
                 self._enter("release", step)
-                return self._hold(1.0)
+                return self._release_open()
         return self._motion(proprio, goal, rotation, 0.0, stage in ("align", "insert"))
 
     def act(self, obs, current_views, fixture_to_base_transform, act_seconds=0.0):

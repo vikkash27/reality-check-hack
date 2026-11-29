@@ -54,6 +54,24 @@ WIRE = (
 )
 
 
+# Preserve all qualifiers in the generic resolver. Only an entire ordinary tray
+# imperative may reuse the proven tray controller under a synonymous wording.
+_SINGLE_TRAY = re.compile(
+    r"(?:please )?(?:put|place|drop|move|set|carry|transfer) (?:the |a )?"
+    r"(bolt|screw|washer|ring) (?:in|into|to|inside)(?: of)? (?:the |a )?"
+    r"(?:tray|bin|box|container|dish)[.!?]?"
+)
+
+
+def execution_instruction(instruction):
+    words = " ".join(instruction.casefold().split())
+    match = _SINGLE_TRAY.fullmatch(words)
+    if match is None or ordinary_request(instruction):
+        return instruction
+    subject = {"screw": "bolt", "ring": "washer"}.get(match[1], match[1])
+    return f"place the {subject} in the tray"
+
+
 def ordinary_request(instruction):
     skills = [skill.value for skill in plan_instruction(instruction).skills]
     return skills in (["bolt_to_tray"], ["washer_to_tray"]) or (
@@ -151,6 +169,12 @@ class BoundedPolicy(TrainedGenericPolicy):
         self.part_release_horizons = {}
         self.opened_parts = set()
         self.part_transitions = []
+        self.family_complete_abstained = False
+        self.family_clauses = None
+        self.family_attempted = set()
+        self.family_confirmed = {}
+        self.family_active_clause = None
+        self.family_evidence = []
 
     def _remaining_localization(self):
         live = (
@@ -195,6 +219,8 @@ class BoundedPolicy(TrainedGenericPolicy):
                     self.current[role]["bgr"] = self.current_bgr[role]
 
     def _observe(self, obs, *, all_views):
+        if hasattr(self.perception, "set_context"):
+            self.perception.set_context(self.episode, obs["step"], self.last_phase, obs.get("instruction", ""))
         if (
             isinstance(self.skill, GenericSkill)
             and self.skill.stage == "descend"
@@ -306,7 +332,14 @@ class BoundedPolicy(TrainedGenericPolicy):
             self.perception.predict = predict
 
     def _infer(self, obs, **kwargs):
-        return self._localization_call("infer", super()._infer, obs, **kwargs)
+        # Once a partial fallback starts, only the clause controller may expand
+        # it. A new complete-plan inference must never replay a confirmed part.
+        if self.family_clauses is not None:
+            return []
+        plan = self._localization_call("infer", super()._infer, obs, **kwargs)
+        if not kwargs:
+            self.family_complete_abstained = not bool(plan)
+        return plan
 
     def _new_incident(self, obs):
         if self.incident is None:
@@ -398,6 +431,14 @@ class BoundedPolicy(TrainedGenericPolicy):
             )
 
     def _best_recovery_assignment(self, assignment):
+        if self.family_clauses is not None:
+            if self.family_active_clause is None:
+                return None
+            if assignment is not None and any(
+                self._assignment_identity(assignment) == self._assignment_identity(done)
+                for done in self.family_confirmed.values()
+            ):
+                return None
         if assignment is not None:
             key = self._assignment_identity(assignment)
             if self._assignment_goal(assignment, False) is not None:
@@ -488,6 +529,13 @@ class BoundedPolicy(TrainedGenericPolicy):
         return self._step_recovery_proposal(obs)
 
     def _resume_recovery_skill(self, obs, state, assignment):
+        if self.family_clauses is not None and (
+            self.family_active_clause is None or any(
+                self._assignment_identity(assignment) == self._assignment_identity(done)
+                for done in self.family_confirmed.values()
+            )
+        ):
+            return False
         skill = state["skill"]
         if state["carried"]:
             if skill is None:
@@ -751,6 +799,8 @@ class BoundedPolicy(TrainedGenericPolicy):
             and finished.reason != "final_released_placement_unverified"
         ):
             return False
+        if self.family_clauses is not None and self.family_active_clause is not None:
+            return self._next_family_clause(obs, finished, assignment)
         for other in sorted(self.plan, key=lambda a: (a.order, -a.confidence)):
             key = self._assignment_identity(other)
             if (
@@ -858,6 +908,12 @@ class BoundedPolicy(TrainedGenericPolicy):
                 self.opened_parts.add(self._assignment_identity(assignment))
                 if self._next_part(obs, saved, assignment):
                     return self._execute(obs)
+                if self.family_clauses is not None and self.family_active_clause is None:
+                    # The completed bounded attempt already opened and retracted.
+                    # Do not resume/re-pick it when another clause cannot resolve.
+                    self.skill = self.active = None
+                    self.route = "learned"
+                    return result
             if after.get("releases") and saved.failed and saved.grip >= 0.8:
                 # A failed verification is a new planning decision. The old
                 # held-object transform is invalid after opening the fingers.
@@ -881,6 +937,21 @@ class BoundedPolicy(TrainedGenericPolicy):
         # Move the camera laterally and slightly up; preserve grip even on a loaded retry.
         offsets = ((0.0, 0.028), (0.022, 0.0), (0.0, -0.028), (-0.022, 0.0))
         dx, dy = offsets[self.view_index % len(offsets)]
+        wrist = self.current.get("wrist", {})
+        cues = wrist.get("recovery_cues", ())
+        if (cues and self.grip >= .8 and self.active is None
+                and 0 <= int(obs["step"]) - wrist.get("observation_step", -100) <= 24):
+            from kinematics import wrist_camera
+
+            cue = max(cues, key=lambda row: row["confidence"])
+            box = np.asarray(cue["box_xyxy"], dtype=float)
+            uv = (box[:2] + box[2:]) / 2
+            _, axes, focal = wrist_camera(obs["proprio"])
+            bearing = axes[:2, 0] * (uv[0] - 320) / focal - axes[:2, 1] * (uv[1] - 180) / focal
+            length = np.linalg.norm(bearing)
+            if np.isfinite(bearing).all() and length > 1e-6:
+                dx, dy = .020 * bearing / length
+                self.selected_evidence = "yoloe_calibrated_camera_reacquisition"
         self.view_index += 1
         goal = pos + np.array([dx, dy, min(0.016, max(0.0, 0.23 - pos[2]))])
         heading = float(np.arctan2(rotation[1, 0], rotation[0, 0]))
@@ -1400,7 +1471,12 @@ class BoundedPolicy(TrainedGenericPolicy):
     def _learned_action(self, obs):
         self.stopped = None
         self.learned_passes += 1
-        result = self._execute(obs) if self.skill is not None else self._choose(obs)
+        if self.family_clauses is not None and self.skill is None:
+            result = self._ground_family_clause(obs)
+            if result is None:
+                return self._queue_step_recovery(obs, "independent_clause_unresolved")
+        else:
+            result = self._execute(obs) if self.skill is not None else self._choose(obs)
         self.last_phase = (
             str(self.skill.stage) if self.skill is not None else "localize"
         )
@@ -1567,24 +1643,9 @@ class BoundedPolicy(TrainedGenericPolicy):
         grounded = self._grounded_recovery(obs)
         if grounded is not None:
             return grounded
-        # Dispatch at most once. A true archive abstention is terminal for this
-        # incident, never an invitation to reset the learned observer deadline.
-        if (
-            not incident["archive_attempted"]
-            and self._remaining_localization()
-            > self.localization_costs.get("archive", 0.25) * 1.5
-        ):
-            self.route = "archived"
-            self.legacy_origin = None
-            incident["archive_attempted"] = True
-            try:
-                result = self._archive_action(obs)
-                if not self._archive_unresolved():
-                    _, point = self._archive_geometry()
-                    self._commit_recovery(obs, "fresh_archived_optical", point)
-                    return result
-            except LocalizationBudgetExhausted:
-                pass
+        if self.family_clauses is not None:
+            # The original archive is not clause-aware and could replay a part.
+            return self._unavailable(obs, "independent_clause_unresolved")
         if not incident["reobserved"]:
             # One finite viewpoint, never a cyclic scanner, when no usable
             # assignment exists. The next call either grounds it or fails early.
@@ -1609,10 +1670,143 @@ class BoundedPolicy(TrainedGenericPolicy):
         )
         return point if reachable(point) else None
 
+    def _family_clause_skill(self, obs, assignment):
+        """Fit the real pickup and independently solve pickup/destination IK."""
+        from .generic_skills import PAD_CENTER, PAD_TIP, BLOCK_HEIGHT, UP, _pose_solution
+
+        if self._assignment_goal(assignment, False) is None:
+            return None
+        rotation, translation = self.transform
+        source_prior = rotation @ np.asarray(assignment.source_xyz) + translation
+        if (not np.isfinite(source_prior).all() or source_prior[2] < TABLE_Z - 0.035
+                or not reachable(source_prior + [0.0, 0.0, 0.035])):
+            return None
+        skill = GenericSkill(assignment, obs["step"], self.command.copy())
+        skill.registration = self.transform
+        skill.prior = source_prior
+        if not skill._source(self.current, obs["proprio"]):
+            return None
+        # Flat-part fitting already validates actual masks at the supported
+        # table height. Check its measured fitted pickup, not a biased centroid
+        # below the table, without relaxing the execution workspace boundary.
+        if skill.pose is None or not reachable(skill.pose.center):
+            return None
+        skill.assignment = replace(assignment, source_xyz=tuple(
+            rotation.T @ (skill.pose.center - translation)
+        ))
+        reach = PAD_TIP - 0.002 if skill.kind == "washer" else PAD_CENTER
+        pickup = skill.grasp - skill.grasp_rotation @ np.array([0., 0., reach]) + UP * 0.065
+        pickup[2] = max(pickup[2], self.transform[1][2] + BLOCK_HEIGHT + PAD_TIP + 0.022)
+        destination = self._assignment_goal(assignment, False) + UP * (PAD_TIP + 0.08)
+        source_q = _pose_solution(self.command, pickup, skill.grasp_rotation)
+        if source_q is None or _pose_solution(source_q, destination, skill.grasp_rotation) is None:
+            return None
+        return skill
+
+    def _ground_family_clause(self, obs):
+        """Use only a fresh, uniquely resolved independent family after abstention."""
+        from .family_clause import independent_family_clauses, resolve_independent_clauses
+
+        if (self.transform is None or self.goals is None or self.grip < 0.8
+                or float(obs["proprio"].get("gripper", 0.0)) < 0.8
+                or self.act_seconds >= 80.0):
+            return None
+        if self.family_clauses is None:
+            if self.plan or not self.family_complete_abstained or ordinary_request(obs["instruction"]):
+                return None
+            spec = independent_family_clauses(obs["instruction"])
+        else:
+            spec = self.family_clauses
+        if spec is None or any(
+            self.current.get(role, {}).get("observation_step") != int(obs["step"])
+            or self.current.get(role, {}).get("camera_from_fixture") is None
+            for role in ("wrist", "left", "right")
+        ):
+            return None
+        current = _localize(self.current)
+        for index, assignment in resolve_independent_clauses(
+            spec, self.current, self.goals,
+            attempted=self.family_attempted, confirmed=self.family_confirmed,
+        ):
+            source = current.get(assignment.source_class)
+            if source is None or source.confidence < 0.60 or len(source.views) < 2:
+                continue
+            if placement_state(assignment, current, self.goal_parts or {}) == "satisfied":
+                # A newly observed already-seated part needs no manipulation.
+                self.family_confirmed[index] = assignment
+                continue
+            skill = self._family_clause_skill(obs, assignment)
+            if skill is None:
+                if spec.ordered:
+                    return None
+                continue
+            assignment = skill.assignment
+            self.family_clauses = spec
+            self.family_attempted.add(index)
+            self.family_active_clause = index
+            self.plan = tuple(self.family_confirmed.values()) + (assignment,)
+            self.active, self.skill = assignment, skill
+            self.skill.retry = self.retry
+            pending_count = len(spec.clauses) - len(self.family_confirmed) - len(self.family_attempted) + 1
+            self.part_release_horizons[self._assignment_identity(assignment)] = (
+                int(obs["step"]) + max(0, 1200 - int(obs["step"])) // max(1, pending_count)
+            )
+            self.family_evidence.append({"clause_index": index, "source": assignment.source_class,
+                "seat": assignment.seat_name, "step": int(obs["step"]),
+                "source_views": len(source.views), "ik_standoffs_verified": True})
+            self._remember_assignment(assignment)
+            self.route = "learned"
+            self._commit_recovery(obs, "independent_family_clause", skill.prior)
+            return self._execute_recovery(obs)
+        return None
+
+    def _next_family_clause(self, obs, finished, assignment):
+        """Reobserve a synchronized triplet after release, then resolve remaining text."""
+        index = self.family_active_clause
+        self.family_active_clause = None
+        self.active = self.skill = None
+        self.followup = self.stopped = self.pending = self.incident = None
+        self.followup_misses = 0
+        self.localizing_since = None
+        if self.act_seconds >= 80.0:
+            return False
+        start = self.localization_clock()
+        try:
+            # A single post-release tracking observation per attempted clause.
+            # It still spends the real /act budget after semantic localization.
+            TrainedGenericPolicy._observe(self, obs, all_views=True)
+            self._stamp_current_views(obs, all_views=True)
+            self.last_observation_step = int(obs["step"])
+            self.tracking_side_step = int(obs["step"])
+        finally:
+            self.tracking_seconds += self.localization_clock() - start
+        current = _localize(self.current)
+        if finished is not None and finished.done and placement_state(
+            assignment, current, self.goal_parts or {}
+        ) == "satisfied":
+            self.family_confirmed[index] = assignment
+        self.plan = tuple(self.family_confirmed.values())
+        self.family_evidence.append({"released_clause": index, "step": int(obs["step"]),
+            "visually_confirmed": index in self.family_confirmed, "all_three_reobserved": True})
+        result = self._ground_family_clause(obs)
+        if result is None:
+            return False
+        # _execute's caller will emit the new skill's idempotently cached action.
+        self.part_transitions.append({"step": int(obs["step"]),
+            "from": assignment.source_class, "to": self.active.source_class,
+            "verified_visually": index in self.family_confirmed,
+            "independent_family_clause": True})
+        return True
+
     def _grounded_recovery(self, obs):
         from .locked_primitives import fixture_sequence, locked_skill, tray_sequence
 
         if self.transform is None:
+            return None
+        independent = self._ground_family_clause(obs)
+        if independent is not None:
+            return independent
+        if self.family_clauses is not None:
             return None
         current = _localize(self.current)
         completed = tuple(
@@ -1647,7 +1841,7 @@ class BoundedPolicy(TrainedGenericPolicy):
                 )
             except LocalizationBudgetExhausted:
                 sequence = None
-            if sequence is None:
+            if not self._sequence_matches_goal(sequence, obs):
                 continue
             if (
                 required is not None
@@ -1834,9 +2028,7 @@ class BoundedPolicy(TrainedGenericPolicy):
 
     def _propose(self, obs):
         if self.route is None:
-            self.route = (
-                "archived" if ordinary_request(obs["instruction"]) else "learned"
-            )
+            self.route = "learned"
         if (
             self.localizing_since is not None
             and obs["step"] - self.localizing_since >= LOCALIZATION_STEPS
@@ -1915,6 +2107,7 @@ class BoundedPolicy(TrainedGenericPolicy):
         obs = {key: observation[key] for key in WIRE if key in observation}
         if self.episode != obs["episode_id"]:
             self._reset(obs["episode_id"])
+        obs["instruction"] = execution_instruction(obs["instruction"])
         step = int(obs["step"])
         if step in self.history:
             return self.history[step]
@@ -2032,9 +2225,11 @@ class BoundedPolicy(TrainedGenericPolicy):
         return {
             "phase": self.last_phase,
             "route": self.route,
+            "text_plan": self.text_plan.as_dict() if getattr(self, "text_plan", None) else None,
             "reason": self.reason,
             "motion_guard": self.last_guard,
             "guard_reobservations": self.recovery_count,
+            "goal_seats": getattr(self, "goal_seats", {}),
             "localization_fallbacks": self.fallback_count,
             "localization_start": self.localizing_since,
             "learned_calls": self.learned_passes,
@@ -2061,4 +2256,8 @@ class BoundedPolicy(TrainedGenericPolicy):
             "grasp_contradictions": self.grasp_contradictions,
             "part_transitions": list(self.part_transitions),
             "nut_refinement": self.nut_refinement,
+            "family_clause": {"active": self.family_active_clause,
+                "attempted": sorted(self.family_attempted),
+                "confirmed": sorted(self.family_confirmed), "evidence": list(self.family_evidence)}
+                if self.family_clauses is not None else None,
         }

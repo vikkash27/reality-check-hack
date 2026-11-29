@@ -117,7 +117,7 @@ def _fit_rays(rows):
     return xyz, errors
 
 
-def _triangulate(rows):
+def _registered_mask_fit(rows):
     fit = _fit_rays(rows)
     if fit is None:
         return None
@@ -146,6 +146,20 @@ def _triangulate(rows):
         penalty * np.mean([r[2] for r in rows]) * np.exp(-errors.mean() / 0.045)
     )
     return Part(xyz, float(confidence), rows)
+
+
+def _triangulate(rows):
+    calibrated = _registered_mask_fit(rows)
+    if calibrated is not None:
+        return calibrated
+    from .mask_geometry import consensus_rays
+
+    fit = consensus_rays(rows)
+    if fit is None:
+        return None
+    xyz, errors, inliers = fit
+    confidence = np.mean([row[2] for row in inliers]) * np.exp(-errors.mean() / 0.045)
+    return Part(xyz, float(confidence), inliers)
 
 
 def _standing_supported(goal, length):
@@ -255,6 +269,9 @@ def _candidates(family, clause, current, observed):
     if explicit:
         diameter = int(explicit[1] or explicit[2])
         return [n for n in members if SIZE[n] == diameter]
+    if re.search(r"\bmiddle\s+" + family, clause):
+        ordered = sorted(members, key=SIZE.get)
+        return [ordered[len(ordered) // 2]] if len(ordered) % 2 else []
     if re.search(r"\b(smaller|smallest|larger|largest|bigger)\s+" + family, clause):
         if len(members) < 2:
             return []
@@ -272,12 +289,39 @@ def _candidates(family, clause, current, observed):
 
 def _visual_destination(name, goal, goals):
     """Classify the geometric relation even when the text only names the item."""
-    poses = [
-        _destination(name, goal, goals, phrase)
-        for phrase in ("tray", "hole", "pocket", "over shank")
-    ]
-    poses = [p for p in poses if p is not None]
-    return poses[0] if len(poses) == 1 else None
+    if name.startswith(("washer_", "nut_")):
+        support = _destination(name, goal, goals, "over shank")
+        if support is not None:
+            return support
+    for phrase in ("tray", "hole", "pocket"):
+        relation = _destination(name, goal, goals, phrase)
+        if relation is not None:
+            return relation
+    return None
+
+
+def goal_seat_map(goals):
+    """Seat and object identities derived from registered goal masks only."""
+    result = {}
+    for name, goal in goals.items():
+        if goal.confidence < 0.4:
+            continue
+        relation = _visual_destination(name, goal, goals)
+        if relation is not None:
+            result.setdefault(relation[0], []).append(name)
+    return result
+
+
+def consistent_mate(name, relation):
+    seat = relation[0]
+    if seat == "tray" or seat.startswith("on:"):
+        return True
+    family = name.split("_")[0]
+    if family == "washer":
+        return seat.startswith("bore_")
+    prefix = "hex" if family == "nut" else "bore"
+    return seat == f"{prefix}_m{SIZE[name]}"
+
 
 
 def _assignment(name, start, goal, dest, order):
@@ -905,7 +949,7 @@ def _text_destination(name, clause, current, views, prior):
     """Return an action target only if the named source and destination are visible."""
     family = name.split("_")[0]
     if re.search(
-        r"\b(leftmost|rightmost|second|third|left|right|middle|red|green|blue)\b",
+        r"\b(leftmost|rightmost|second|third|left|right|red|green|blue)\b",
         clause,
     ):
         return None
@@ -1030,6 +1074,21 @@ def _text_destination(name, clause, current, views, prior):
     )
 
 
+def normalize_pick_place(instruction):
+    """Keep one explicitly named subject bound across a pick-and-place clause."""
+    instruction = METRIC.sub(
+        lambda m: "m" + m[1] + ("x" + m[2] if m[2] else ""), instruction.lower()
+    )
+    return re.sub(
+        r"\b(?:pick up|grasp|take) (?:the |a )?"
+        r"((?:(?:smaller|smallest|larger|largest|bigger) )?"
+        r"(?:m\d+(?:x\d+)? )?(?:hex )?(?:bolt|washer|nut))"
+        r" and (?:put|place|drop|set|insert|seat|move) it\b",
+        r"place the \1",
+        instruction.lower(),
+    )
+
+
 def infer_assignments(
     instruction,
     current_views,
@@ -1041,7 +1100,8 @@ def infer_assignments(
     proprio=None,
     supplemental_current=None,
     supplemental_goals=None,
-) -> list[Assignment]:
+    plan_only=False,
+):
     """Return a complete ordered plan; [] means abstain and reobserve.
 
     source_xyz is the triangulated visible centre, not a grasp TCP. order is
@@ -1054,13 +1114,20 @@ def infer_assignments(
     """
     if not isinstance(instruction, str) or not instruction.strip():
         return []
+    from .task_parser import parse_task_plan
+    text_plan = parse_task_plan(instruction)
+    if plan_only:
+        return text_plan
+    instruction = text_plan.normalized_instruction
+    if not instruction.strip():
+        return []
     if re.search(r"\b(not|never|avoid|except)\b", instruction.lower()):
         return []
     instruction = METRIC.sub(
         lambda m: "m" + m[1] + ("x" + m[2] if m[2] else ""), instruction.lower()
     )
     if re.search(
-        r"\b(leftmost|rightmost|second|third|left|right|middle|red|green|blue)\b",
+        r"\b(leftmost|rightmost|second|third|left|right|red|green|blue)\b",
         instruction,
     ):
         return []
@@ -1098,148 +1165,32 @@ def infer_assignments(
         if d.get("confidence", 0) >= 0.35
     }
     observed.update(supplemental_current or {})
-    moved = {
-        n
-        for n in current.keys() & goals.keys()
-        if np.linalg.norm(current[n].xyz - goals[n].xyz) >= 0.014
-    }
-    completed = tuple(completed)
-    observed.update(a.source_class for a in completed)
-    done = {
-        (a.source_class, a.seat_name, a.target_pose, a.support_class) for a in completed
-    }
-    assignments = []
-    used = set()
-    if not PART_PATTERN.search(instruction.lower()):
-        if METRIC.search(instruction.lower()) or not re.search(
-            r"\b(match|shown|pictured|recreate)\b", instruction.lower()
-        ):
-            return []
-        # The instruction gives no order. A shared support without explicit
-        # sequencing cannot be dispatched safely, so abstain on shared seats.
-        for name in sorted(moved):
-            dest = _visual_destination(name, goals[name], goals)
-            if (
-                dest is None
-                or min(current[name].confidence, goals[name].confidence) < 0.4
-            ):
-                return []
-            if any(a.seat_name == dest[0] for a in assignments):
-                return []
-            assignments.append(
-                _assignment(name, current[name], goals[name], dest, len(assignments))
-            )
-        return [
-            a
-            for a in assignments
-            if (a.source_class, a.seat_name, a.target_pose, a.support_class) not in done
-        ]
-    text = re.sub(
-        r"\b(?:pick up|grasp|take) (?:the |a )?((?:(?:smaller|larger) )?(?:bolt|washer|nut)) and (?:put|place|drop|set) it\b",
-        r"place the \1",
-        instruction.lower(),
-    )
-    clauses = re.split(r"\s*,?\s*\b(?:and then|then|and)\b\s*", text)
-    for order, clause in enumerate(clauses):
-        # Qualifying the supporting bolt requires a relative ranking of support
-        # instances. This matcher only ranks the movable subject.
-        if re.search(
-            r"\b(?:post|shank|on|onto|over|around)\b.*\b(?:smaller|smallest|larger|largest|nearer|nearest) bolt",
-            clause,
-        ):
-            return []
-        match = PART_PATTERN.search(clause)
-        if not match:
-            return []
-        receipt = next(
-            (
-                a
-                for a in completed
-                if a.order == order and a.instruction_clause == clause
-            ),
-            None,
-        )
-        if receipt is not None:
-            used.add(receipt.source_class)
-            continue
-        candidates = []
-        names = _candidates(match[1], clause, current, observed)
-        for name in names:
-            if name in used or name not in moved:
+    excluded = set()
+    for exclusion in text_plan.exclusions:
+        noun = PART_PATTERN.search(exclusion)
+        if noun:
+            excluded.update(_candidates(noun[1], exclusion, current, observed))
+    observed.difference_update(excluded)
+    current = {n: p for n, p in current.items() if n not in excluded}
+    goals = {n: p for n, p in goals.items() if n not in excluded}
+    from .seat_occupancy import slots_to_fill
+    from .goal_matching import build_goal_matching
+    slots = slots_to_fill(current_views, goal_views, current, goals)
+    finished = tuple(completed)
+    blocked = excluded | {a.source_class for a in finished}
+    clauses = []
+    for clause in text_plan.clauses:
+        already = sum(a.instruction_clause == clause.text for a in finished)
+        if clause.count is not None and already:
+            if already >= clause.count:
                 continue
-            start, goal = current[name], goals[name]
-            destination = _destination(name, goal, goals, clause)
-            generic_goal = re.search(r"\b(shown|pictured|goal|fixture)\b", clause)
-            named_seat = re.search(
-                r"\b(tray|pocket|bore|hole|shank|post|peg|bolt)\b",
-                clause[match.end() :],
-            )
-            if destination is None and generic_goal and not named_seat:
-                destination = _visual_destination(name, goal, goals)
-            confidence = min(start.confidence, goal.confidence)
-            if (
-                destination
-                and confidence >= 0.4
-                and _selectors_match(clause, name, destination)
-            ):
-                candidates.append(_assignment(name, start, goal, destination, order))
-        if not candidates and len(names) == 1 and names[0] not in used:
-            name = names[0]
-            if name in current:
-                dest = _text_destination(
-                    name, clause, current, current_views, (*completed, *assignments)
-                )
-                if dest and _selectors_match(clause, name, dest):
-                    # Do not override a different same-family part visibly moving
-                    # to this exact target while the requested source vanishes.
-                    if any(
-                        other != name
-                        and other.startswith(match[1] + "_")
-                        and goals[other].confidence >= 0.60
-                        and (
-                            relation := _destination(other, goals[other], goals, clause)
-                        )
-                        and relation[0] == dest[0]
-                        for other in moved
-                    ):
-                        return []
-                    visible_goal = goals.get(name)
-                    # Reliable, contradictory image evidence vetoes text fallback.
-                    if visible_goal is not None and visible_goal.confidence >= 0.6:
-                        return []
-                    already_there = _destination(name, current[name], current, clause)
-                    if already_there and already_there[0] == dest[0]:
-                        # A centroid alone cannot certify a precision insertion;
-                        # reobserve instead of issuing the same manipulation.
-                        return []
-                    seat, xyz, pose, support = dest
-                    candidates.append(
-                        Assignment(
-                            name,
-                            tuple(current[name].xyz),
-                            seat,
-                            xyz,
-                            pose,
-                            min(0.69, 0.8 * current[name].confidence),
-                            order,
-                            support,
-                            "instruction",
-                        )
-                    )
-        if len(candidates) != 1:
-            return []
-        support = candidates[0].support_class
-        if support and (
-            support not in current or (support in moved and support not in used)
-        ):
-            return []
-        chosen = replace(candidates[0], instruction_clause=clause)
-        if (
-            chosen.source_class,
-            chosen.seat_name,
-            chosen.target_pose,
-            chosen.support_class,
-        ) not in done:
-            assignments.append(chosen)
-        used.add(chosen.source_class)
-    return assignments
+            clause = replace(clause, count=clause.count - already)
+        clauses.append(clause)
+    # A localized object that is unchanged between current and goal scenes
+    # must not be chosen to fill a different object's slot.
+    for name in current.keys() & goals.keys():
+        if np.linalg.norm(current[name].xyz - goals[name].xyz) < .004:
+            blocked.add(name)
+    plan, _ = build_goal_matching(replace(text_plan, clauses=tuple(clauses)), current,
+                                  slots, excluded=blocked)
+    return plan if len(plan) + len(finished) <= 4 else []

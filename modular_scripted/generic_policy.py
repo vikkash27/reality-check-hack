@@ -190,8 +190,10 @@ class TrainedGenericPolicy(Policy):
         self.goal_bgr = {}
         self.goals = None
         self.goal_parts = None
+        self.goal_seats = {}
         self.side_registrations = {}
         self.plan = ()
+        self.text_plan = None
         self.transform = None
         self.transform_quality = None
         self.skill = None
@@ -233,6 +235,7 @@ class TrainedGenericPolicy(Policy):
                 }
             )
         if self.goals is None:
+            self.perception.frame_kind = "goal"
             self.goal_bgr = {role: decode(obs["goal"][role]) for role in ROLES}
             self.goals = {
                 role: self.perception.predict(self.goal_bgr[role], role)
@@ -241,6 +244,7 @@ class TrainedGenericPolicy(Policy):
             self.side_registrations = {
                 role: self.goals[role]["camera_from_fixture"] for role in ROLES[1:]
             }
+        self.perception.frame_kind = "current"
         active_roles = ROLES if all_views else ("wrist",)
         for role in active_roles:
             self.current_bgr[role] = decode(obs["images"][role])
@@ -256,8 +260,15 @@ class TrainedGenericPolicy(Policy):
                 self.goals[role]["camera_from_fixture"] = candidate
                 self.goal_parts = None
             self.current[role]["camera_from_fixture"] = self.side_registrations[role]
+        if all_views and "nut" in obs.get("instruction", "").lower():
+            from .goal_identity import correct_singleton_nut
+            self.current, self.nut_identity_receipt = correct_singleton_nut(
+                obs["instruction"], self.current, self.goals
+            )
         if self.goal_parts is None:
+            from .goal_assignment import goal_seat_map
             self.goal_parts = _localize(self.goals)
+            self.goal_seats = goal_seat_map(self.goal_parts)
         wrist = self.current["wrist"]
         transform = fixture_to_base(wrist, obs["proprio"])
         if transform is None:
@@ -326,6 +337,15 @@ class TrainedGenericPolicy(Policy):
         self.scan_idx = 0
         self.scan_observation_origin = None
 
+    def _sequence_matches_goal(self, sequence, obs):
+        if sequence is None:
+            return False
+        planned = infer_assignments(obs["instruction"], self.current, self.goals)
+        allowed = [(a.source_class, a.seat_name) for a in planned]
+        requested = [(a.source_class, a.seat_name) for a in sequence.assignments]
+        return bool(requested) and requested == [pair for pair in allowed if pair in requested]
+
+
     def _maybe_fixture_fallback(self, obs, current, completed=()):
         """Retry supported operations after a measured alternate view supplied fresh RGB."""
         if (
@@ -360,7 +380,7 @@ class TrainedGenericPolicy(Policy):
             sequence = tray_sequence(
                 obs, self.command, self.transform, current, completed=completed
             )
-        if sequence is None:
+        if not self._sequence_matches_goal(sequence, obs):
             return None
         pending = {a.source_class for a in sequence.assignments}
         retained = tuple(a for a in self.plan if a.source_class not in pending)
@@ -375,6 +395,8 @@ class TrainedGenericPolicy(Policy):
         return self._execute(obs, already_fresh=True)
 
     def _infer(self, obs, **kwargs):
+        from .task_parser import parse_task_plan
+        self.text_plan = parse_task_plan(obs["instruction"])
         plan = infer_assignments(obs["instruction"], self.current, self.goals, **kwargs)
         if plan or not self.current_bgr:
             return plan
@@ -496,7 +518,7 @@ class TrainedGenericPolicy(Policy):
 
             self.fixture_sequence_considered = True
             sequence = fixture_sequence(obs, self.command, self.transform, current)
-            if sequence is not None:
+            if self._sequence_matches_goal(sequence, obs):
                 self.plan = sequence.assignments
                 self.active = sequence.assignment
                 self.skill = sequence
