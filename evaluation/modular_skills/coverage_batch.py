@@ -72,7 +72,8 @@ def trained_release(receipt_path, controller, weights):
             or manifest["production_eligible"] is not True
             or manifest["snapshot_sha256"] != receipt["snapshot_sha256"]
             or manifest["snapshot_sha256_by_kind"] != snapshots
-            or manifest["validation"] != validation):
+            or manifest["validation"] != validation
+            or manifest["validation_certificate"] != certificate):
         raise ValueError("Expected verified validation for both exact production snapshots")
     def certified_asset(path, digest):
         return (isinstance(path, str) and isinstance(digest, str)
@@ -89,6 +90,7 @@ def trained_release(receipt_path, controller, weights):
         model = manifest[kind]
         if (descriptor["production_eligible"] is not True
                 or descriptor["snapshot_sha256"] != snapshots[kind]
+                or model["snapshot_sha256"] != snapshots[kind]
                 or model["sha256"] != descriptor["onnx_sha256"]
                 or model["source_checkpoint_sha256"] != descriptor["source_checkpoint_sha256"]
                 or controller["weight_sha256"].get(model["file"]) != model["sha256"]):

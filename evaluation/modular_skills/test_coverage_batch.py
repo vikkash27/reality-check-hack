@@ -110,7 +110,9 @@ class CoverageBatchTests(unittest.TestCase):
                    "files": {f"weights/{path}": digest for path, digest in controller["weight_sha256"].items()}}
         manifest = {"schema": "modular-perception-onnx-v1", "production_eligible": True,
                     "snapshot_sha256": "data", "snapshot_sha256_by_kind": snapshots, "validation": validation,
-                    **{kind: {"file": f"{kind}.onnx", "sha256": "onnx", "source_checkpoint_sha256": "pt"}
+                    "validation_certificate": receipt["validation_certificate"],
+                    **{kind: {"file": f"{kind}.onnx", "sha256": "onnx", "source_checkpoint_sha256": "pt",
+                              "snapshot_sha256": "data"}
                        for kind in ("segment", "pose")}}
         with tempfile.TemporaryDirectory() as temporary:
             directory = Path(temporary)
@@ -121,9 +123,11 @@ class CoverageBatchTests(unittest.TestCase):
             self.assertEqual(trained_release(receipt_path, controller, directory)["snapshot_sha256"], "data")
             receipt["validation_certificate"]["sha256"] = "d" * 64
             save(receipt_path, receipt)
+            save(manifest_path, manifest)
             with self.assertRaisesRegex(ValueError, "Validation certificate is missing"):
                 trained_release(receipt_path, controller, directory)
             receipt["validation_certificate"]["sha256"] = "c" * 64
+            save(manifest_path, manifest)
             descriptor["production_eligible"] = False
             save(receipt_path, receipt)
             with self.assertRaisesRegex(ValueError, "certified frozen production checkpoint"):
