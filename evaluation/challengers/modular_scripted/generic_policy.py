@@ -241,6 +241,8 @@ class TrainedGenericPolicy(Policy):
         self.supplemented_goals = {}
         self.using_fixture_supplement = False
         self.fixture_sequence_considered = False
+        self.fresh_free_space_registration = False
+        self.free_space_obstacles = None
         self.motion_guard = ObservableMotionGuard()
         self.last_pickup = None
         self.pending_pickup = None
@@ -268,9 +270,12 @@ class TrainedGenericPolicy(Policy):
                 role: self.goals[role]["camera_from_fixture"] for role in ROLES[1:]
             }
         active_roles = ROLES if all_views else ("wrist",)
+        self.fresh_free_space_registration = False
+        current_registrations = {}
         for role in active_roles:
             self.current_bgr[role] = decode(obs["images"][role])
             self.current[role] = self.perception.predict(self.current_bgr[role], role)
+            current_registrations[role] = self.current[role]["camera_from_fixture"]
             if role == "wrist":
                 continue
             # Side cameras and fixture share a fixed pose across current and goal
@@ -300,6 +305,85 @@ class TrainedGenericPolicy(Policy):
         if self.transform_quality is None or quality > self.transform_quality:
             self.transform = transform
             self.transform_quality = quality
+
+        # Fast travel requires current calibrations for all three cameras,
+        # independently consistent with the transforms used to localize the parts.
+        self.fresh_free_space_registration = (
+            all_views
+            and all(
+                actual is not None
+                and actual["inliers"] >= 6
+                and actual["reprojection_rmse_px"] <= 2.0
+                and np.linalg.norm(
+                    actual["translation"]
+                    - self.current[role]["camera_from_fixture"]["translation"]
+                )
+                <= 0.01
+                and np.linalg.norm(
+                    actual["rotation"]
+                    - self.current[role]["camera_from_fixture"]["rotation"]
+                )
+                <= 0.025
+                for role, actual in current_registrations.items()
+            )
+            and (
+                np.linalg.norm(self.transform[1] - translation) <= 0.01
+                and np.linalg.norm(self.transform[0] - rotation) <= 0.025
+            )
+        )
+
+    def _observed_obstacles(self, parts, assignment):
+        """Bound every visible part only with current, unambiguous multi-view geometry."""
+        if not self.fresh_free_space_registration or self.proposal_stage not in (
+            "approach",
+            "head_approach",
+            "retreat",
+        ):
+            return None
+        if (
+            self.proposal_stage == "retreat"
+            and placement_state(assignment, parts, self.goal_parts or {}) != "satisfied"
+        ):
+            return None
+        if _ambiguous_classes(self.current) or not parts:
+            return None
+        expected = {
+            d["class_name"]
+            for v in (self.goals or {}).values()
+            for d in v["detections"]
+            if d["class_name"] != "fixture"
+        }
+        if expected != set(parts):
+            return None
+        for view in self.current.values():
+            for det in view["detections"]:
+                name = det["class_name"]
+                if name != "fixture" and (
+                    name not in parts
+                    or not 0.5 <= det["confidence"] <= 1.0
+                    or np.count_nonzero(det["mask"]) < 12
+                ):
+                    return None
+        rotation, translation = self.transform
+        obstacles = []
+        for name, part in parts.items():
+            fit = _fit_rays(part.views)
+            if len(part.views) < 2 or fit is None or fit[1].max() > 0.010:
+                return None
+            # Use the full part diagonal, even if the mask centroid is on an end.
+            if name in BOLTS:
+                length, _, _, head = BOLTS[name]
+                radius = np.hypot(length, 2 * head)
+            elif name in FLAT_PARTS:
+                height, radius, _ = FLAT_PARTS[name]
+                radius = np.hypot(height, 2.4 * radius)
+            else:
+                return None
+            center = rotation @ part.xyz + translation
+            if not target_in_workspace(center):
+                return None
+            obstacles.append((center, radius))
+        return obstacles
 
     def _stop(self, reason):
         self.stopped = reason
@@ -676,6 +760,7 @@ class TrainedGenericPolicy(Policy):
             if np.linalg.norm(planned - observed) > self.motion_guard.jump_m:
                 return "pickup_identity_disagrees_reobserve"
             self.pending_pickup = (key, observed.copy())
+        self.free_space_obstacles = self._observed_obstacles(parts, assignment)
         return None
 
     def act(self, obs):
@@ -689,6 +774,7 @@ class TrainedGenericPolicy(Policy):
         self.proposal_assignment = None
         self.proposal_snapshot = None
         self.pending_pickup = None
+        self.free_space_obstacles = None
         try:
             if self.stopped:
                 proposal = hold(self.grip)
@@ -721,6 +807,7 @@ class TrainedGenericPolicy(Policy):
                 transform=self.transform,
                 evidence=self._motion_evidence,
                 approach_point=approach_point,
+                free_space_evidence=lambda: self.free_space_obstacles,
             )
             self.motion_guard_reason = guard_reason
             if guard_reason is None:
@@ -845,6 +932,8 @@ class TrainedGenericPolicy(Policy):
             "replans": self.replans,
             "safety_modified_steps": self.safety_modified,
             "motion_guard": self.motion_guard_reason,
+            "command_speed_limit_m_s": self.motion_guard.applied_speed_limit,
+            "observed_tool_speed_m_s": self.motion_guard.observed_tool_speed,
             "tracking_error_proxy_m": self.motion_guard.tracking_error_m,
             "command_target_braking": self.motion_guard.braking,
             "force_contact_signal": "unavailable_in_stock_schema3",

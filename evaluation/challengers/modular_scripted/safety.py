@@ -136,7 +136,10 @@ def target_in_workspace(point):
     """Test a metric target in the robot base frame against the public cell."""
     from kinematics import TABLE_Z
 
-    point = np.asarray(point, dtype=float)
+    try:
+        point = np.asarray(point, dtype=float)
+    except (ValueError, TypeError):
+        return False
     return (
         point.shape == (3,)
         and np.isfinite(point).all()
@@ -147,15 +150,147 @@ def target_in_workspace(point):
     )
 
 
+# Residual travel allowance at the greater of measured and proposed joint rates.
+# This is a geometric screen, not an actuator stopping-time guarantee.
+CONTROL_DT = 0.05
+BRAKING_WINDOW_S = 0.55
+CLEARANCE_MARGIN_M = 0.015
+MAX_TOOL_CHAIN_M = sum(np.linalg.norm(link) for link in LINKS) + 0.35
+
+
+# Public embodiment collision primitives, expressed in their actual link frames.
+# Each box/cylinder in the distal assembly is enclosed by its listed capsule.
+CAPSULE_LINKS = np.array([0, 1, 1, 2, 3, 4, 5, 5, 5])
+CAPSULE_START = np.array(
+    [
+        [0, 0, -0.07],
+        [0, 0, 0.01],
+        [-0.08, 0, 0.1762],
+        [-0.08, 0, 0.04],
+        [0, -0.02, 0],
+        [0, 0.02, 0],
+        [0, 0, -0.05],
+        [0, 0, 0],
+        [0, 0, 0],
+    ]
+)
+CAPSULE_END = np.array(
+    [
+        [0, 0, 0.07],
+        [0, 0, 0.15],
+        [-0.54, 0, 0.1762],
+        [-0.48, 0, 0.04],
+        [0, -0.10, 0],
+        [0, 0.08, 0],
+        [0, 0, 0],
+        [0, 0, 0.2644],
+        rz(7 * np.pi / 8) @ [0, 0.126, 0.032],
+    ]
+)
+CAPSULE_RADII = np.array([0.078, 0.075, 0.065, 0.048, 0.045, 0.042, 0.045, 0.12, 0.075])
+
+
+def _clear_fast_corridor(
+    measured, commanded, target, velocity, transform, surface, obstacles
+):
+    """Prove clearance for the measured pose, queued target, next row and residual travel."""
+    from kinematics import TABLE_Z
+
+    if not isinstance(obstacles, (tuple, list)) or not obstacles:
+        return False
+    angles = abs(commanded - measured) + abs(target - commanded)
+    angles += BRAKING_WINDOW_S * np.maximum(
+        abs(velocity), abs(target - commanded) / CONTROL_DT
+    )
+    if np.any(measured - angles < LOWER) or np.any(measured + angles > UPPER):
+        return False
+    # A conservative displacement bound for the rotating wrist/gripper cylinders.
+    if _forearm_margin(measured, measured, 1) <= CLEARANCE_MARGIN_M + 0.5 * sum(
+        angles[3:5]
+    ):
+        return False
+
+    position, rotation = np.zeros(3), rz(math.pi)
+    joints, frames = [], []
+    for offset, turn, joint in zip(LINKS, X_TURNS, measured):
+        position = position + rotation @ offset
+        rotation = rotation @ rx(turn * math.pi / 2) @ rz(joint)
+        joints.append(position)
+        frames.append(rotation)
+    joints, frames = np.array(joints), np.array(frames)
+    axes = frames[:, :, 2]
+    bodies = frames[CAPSULE_LINKS]
+    starts = joints[CAPSULE_LINKS] + np.einsum("nij,nj->ni", bodies, CAPSULE_START)
+    spans = np.einsum("nij,nj->ni", bodies, CAPSULE_END - CAPSULE_START)
+    radii = CAPSULE_RADII + np.linalg.norm(spans, axis=1) / 32 + CLEARANCE_MARGIN_M
+    samples = (
+        starts[:, None, :] + np.linspace(0, 1, 17)[None, :, None] * spans[:, None, :]
+    )
+    # Rotate joints in proximal-to-distal order. Earlier rotations rigidly
+    # co-rotate the later axis and the sampled point, preserving their lever arm.
+    lever = np.linalg.norm(np.cross(samples[:, :, None, :] - joints, axes), axis=-1)
+    lever *= (np.arange(6) <= CAPSULE_LINKS[:, None])[:, None, :]
+    travel = lever @ angles
+    clearance = radii[:, None] + travel
+    x, y, z = samples.transpose(2, 0, 1)
+    if np.any(
+        np.minimum.reduce([x + 0.49, 0.94 - x, y + 0.59, 0.44 - y, z - TABLE_Z])
+        <= clearance
+    ):
+        return False
+    distal = CAPSULE_LINKS == 5
+    if np.any(z[distal] - clearance[distal] <= surface[2] + 0.05):
+        return False
+
+    # Check separated chain bodies in relative coordinates. Rotations at shared
+    # proximal joints cannot create new self-contact between these two bodies.
+    for first, link in enumerate(CAPSULE_LINKS):
+        for second in np.flatnonzero(CAPSULE_LINKS >= link + 3):
+            relative_travel = lever[second, :, link + 1 :] @ angles[link + 1 :]
+            dist = np.linalg.norm(
+                samples[first, :, None, :] - samples[second, None, :, :], axis=-1
+            )
+            if np.any(dist <= radii[first] + radii[second] + relative_travel):
+                return False
+
+    rotation, translation = transform
+    local = (samples - translation) @ rotation
+    # Inflating the entire fixture bounding box also protects its internal openings.
+    outside = np.maximum(
+        np.maximum([-0.125, -0.115, 0.0] - local, local - [0.125, 0.115, 0.115]), 0
+    )
+    if np.any(np.linalg.norm(outside, axis=-1) <= clearance):
+        return False
+    for obstacle in obstacles:
+        if not isinstance(obstacle, (tuple, list)) or len(obstacle) != 2:
+            return False
+        center, radius = obstacle
+        if (
+            not target_in_workspace(center)
+            or not isinstance(radius, (int, float, np.floating))
+            or not 0 < radius < 1
+        ):
+            return False
+        if np.any(
+            np.linalg.norm(samples - np.asarray(center, dtype=float), axis=-1)
+            <= clearance + radius
+        ):
+            return False
+    return True
+
+
 class ObservableMotionGuard:
     """Stock-sensor guards. Tracking error is a proxy, never force/contact."""
 
     speed_m_s = 0.10
+    free_speed_m_s = 0.45
     jump_m = 0.05
     tracking_m = 0.025
     tracking_rad = 0.12
 
     def __init__(self):
+        self.applied_speed_limit = self.speed_m_s
+        self.observed_tool_speed = None
         self.last_valid_ee = None
         self.last_targets = {}
         self.last_transform = None
@@ -175,6 +310,7 @@ class ObservableMotionGuard:
             if measured is None
             else np.clip(measured - initial, -0.04, 0.04)
         )
+        self.applied_speed_limit = self.speed_m_s
         transform = self.last_transform if transform is None else transform
         response, target, modified = self._feedback(self._one(delta, grip), initial)
         # Never emit an unchecked recovery. If the commanded envelope already
@@ -207,25 +343,57 @@ class ObservableMotionGuard:
             ]
         )
 
-    def _feedback(self, action, initial):
-        response, target, modified = guard(
-            action, initial, max_flange_speed=self.speed_m_s
+    @classmethod
+    def _speed_points(cls, q):
+        # Stock tool0 is at wrist3. The legacy guard also checks the +24.4 mm proxy.
+        return np.vstack((origins(q)[-2:], cls._tool(q)))
+
+    @classmethod
+    def _tool_rate(cls, q, velocity):
+        from kinematics import arm
+
+        palm, _, jacobian = arm(q)
+        linear, angular = jacobian[:3] @ velocity, jacobian[3:] @ velocity
+        offsets = cls._speed_points(q) - palm
+        return float(np.linalg.norm(linear + np.cross(angular, offsets), axis=1).max())
+
+    @classmethod
+    def _fast_row_speed_bound(cls, q, delta):
+        # For linear joint interpolation, the norm of each point's second
+        # derivative w.r.t. row fraction is bounded by L*(sum abs(delta))^2:
+        # differentiate the chain's products of rotations twice. Each instant
+        # is at most 1/4 row from one of these two velocity measurements.
+        measured = max(
+            cls._tool_rate(q + f * delta, delta / CONTROL_DT) for f in (0.25, 0.75)
         )
+        curvature = MAX_TOOL_CHAIN_M * np.abs(delta).sum() ** 2 / CONTROL_DT
+        return measured + 0.25 * curvature
+
+    def _feedback(self, action, initial, limit=None):
+        limit = self.speed_m_s if limit is None else limit
+        response, target, modified = guard(action, initial, max_flange_speed=limit)
         delta = target - initial
         # SDK palm/TCP and fingertip speeds include the rotational lever arm.
-        start = self._tool(initial)
+        start = self._speed_points(initial)
         scale = 1.0
         while (
-            np.max(np.linalg.norm(self._tool(initial + scale * delta) - start, axis=1))
+            np.max(
+                np.linalg.norm(
+                    self._speed_points(initial + scale * delta) - start, axis=1
+                )
+            )
             / 0.05
-            > self.speed_m_s
+            > limit
         ):
             scale *= 0.5
+        if limit == self.free_speed_m_s:
+            while self._fast_row_speed_bound(initial, scale * delta) > limit:
+                scale *= 0.5
         if scale < 1.0:
             response, target, extra = guard(
                 self._one(scale * delta, action["gripper"]),
                 initial,
-                max_flange_speed=self.speed_m_s,
+                max_flange_speed=limit,
             )
             modified += extra + 1
         return response, target, modified
@@ -322,9 +490,12 @@ class ObservableMotionGuard:
         transform=None,
         evidence=None,
         approach_point=None,
+        free_space_evidence=None,
     ):
         from kinematics import arm
 
+        self.applied_speed_limit = self.speed_m_s
+        self.observed_tool_speed = None
         self.reason, self.braking = None, False
         initial = np.asarray(initial, dtype=float)
         actions = (
@@ -404,13 +575,9 @@ class ObservableMotionGuard:
                     transform,
                 )
         else:
-            _, _, jacobian = arm(measured)
-            linear, angular = jacobian[:3] @ velocity, jacobian[3:] @ velocity
-            offsets = self._tool(measured) - measured_palm
-            observed_speed = float(
-                np.linalg.norm(linear + np.cross(angular, offsets), axis=1).max()
-            )
-            if observed_speed > 0.12:
+            observed_speed = self._tool_rate(measured, velocity)
+            self.observed_tool_speed = observed_speed
+            if observed_speed > self.free_speed_m_s:
                 return self._brake(
                     initial,
                     measured,
@@ -494,17 +661,12 @@ class ObservableMotionGuard:
             if reason:
                 return self._brake(initial, measured, grip, reason, False, transform)
             # Invalid/weak estimates never replace this fixed-fixture baseline.
-        result, target, modified = self._feedback(first, initial)
-        if assignment is None and (moving or closing):
-            return self._brake(
-                initial, measured, grip, "unassigned_motion_reobserve", False, transform
-            )
-        if assignment is not None and moving and approach_point is not None:
-            before, after = self._tool(initial), self._tool(target)
-            vertical = after - before
-            descending = bool(np.any(vertical[:, 2] < -1e-6))
-            surface = np.asarray(approach_point)
-            if surface.shape != (3,) or not np.isfinite(surface).all():
+        if approach_point is not None:
+            try:
+                approach_point = np.asarray(approach_point, dtype=float)
+            except (TypeError, ValueError):
+                approach_point = np.array([])
+            if approach_point.shape != (3,) or not np.isfinite(approach_point).all():
                 return self._brake(
                     initial,
                     measured,
@@ -513,7 +675,51 @@ class ObservableMotionGuard:
                     False,
                     transform,
                 )
-            if descending and float(before[:, 2].min() - surface[2]) <= 0.05:
+        limit = self.speed_m_s
+        if (
+            moving
+            and not closing
+            and assignment is not None
+            and transform is not None
+            and approach_point is not None
+            and free_space_evidence is not None
+            and grip >= 0.95
+            and 0.95 <= proprio.get("gripper", -1.0) <= 1.0
+        ):
+            obstacles = free_space_evidence()
+            if obstacles is not None:
+                fast = self._feedback(first, initial, self.free_speed_m_s)
+                if _clear_fast_corridor(
+                    measured,
+                    initial,
+                    fast[1],
+                    velocity,
+                    transform,
+                    approach_point,
+                    obstacles,
+                ):
+                    limit = self.free_speed_m_s
+        if self.observed_tool_speed is not None and self.observed_tool_speed > limit:
+            return self._brake(
+                initial, measured, grip, "measured_tool_speed_proxy", True, transform
+            )
+        self.applied_speed_limit = limit
+        result, target, modified = (
+            fast if limit == self.free_speed_m_s else self._feedback(first, initial)
+        )
+        if assignment is None and (moving or closing):
+            return self._brake(
+                initial, measured, grip, "unassigned_motion_reobserve", False, transform
+            )
+        if assignment is not None and moving and approach_point is not None:
+            before, after = self._tool(initial), self._tool(target)
+            vertical = after - before
+            descending = bool(np.any(vertical[:, 2] < -1e-6))
+            surface = approach_point
+            if (
+                descending
+                and min(before[:, 2].min(), after[:, 2].min()) - surface[2] <= 0.05
+            ):
                 _, orientation, _ = arm(initial)
                 lateral = np.linalg.norm(vertical[:, :2], axis=1).max()
                 drop = max(0.0, float(-vertical[:, 2].min()))
