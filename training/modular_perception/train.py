@@ -56,6 +56,7 @@ def train(dataset, output, weights, *, kind="segment", epochs=20, batch=256, img
     if not snapshot["counts"]["train"] or not snapshot["counts"]["val"]:
         raise ValueError("Train and validation partitions must be nonempty")
     metadata = dict(schema="modular-perception-training-v1", dataset_sha256=snapshot_hash,
+                    training_source_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
                     kind=kind, initial_weights_sha256=sha256(weights.read_bytes()).hexdigest(),
                     ultralytics=ultralytics.__version__, torch=torch.__version__,
                     world_size=world, epochs=epochs, batch=batch, imgsz=imgsz,
@@ -81,7 +82,7 @@ def train(dataset, output, weights, *, kind="segment", epochs=20, batch=256, img
     saved_epoch_times = []
     rank = int(os.environ.get("RANK", "0"))
     proof = dict(rank=rank, local_rank=int(os.environ.get("LOCAL_RANK", "0")),
-                 world_size=world, backward_observed=False, optimizer_updates=0)
+                 world_size=world, backward_observed=False, optimizer_updates=0, scaled_gradient_overflows=0)
     proof_path = output / f"rank{rank}_training_proof.json"
     volume = None
     if volume_name and rank_zero():
@@ -97,14 +98,18 @@ def train(dataset, output, weights, *, kind="segment", epochs=20, batch=256, img
                 finite = bool(torch.isfinite(gradient).all().item())
                 magnitude = float(gradient.detach().float().abs().max().item())
                 if not finite:
-                    raise RuntimeError(f"Nonfinite gradient on rank {rank}")
+                    # AMP GradScaler legitimately skips early overflowing scaled passes.
+                    # Require a later finite backward and real update before acceptance.
+                    proof["scaled_gradient_overflows"] += 1
+                    return gradient
                 proof.update(backward_observed=True, gradient_abs_max=magnitude)
             return gradient
         parameter.register_hook(gradient_seen)
-        original_step = trainer.optimizer.step
-        def measured_step(*args, **kwargs):
-            before = parameter.detach().clone() if proof["optimizer_updates"] == 0 else None
-            result = original_step(*args, **kwargs)
+        before_update = [None]
+        def before_step(optimizer, args, kwargs):
+            before_update[0] = parameter.detach().clone() if proof["optimizer_updates"] == 0 else None
+        def after_step(optimizer, args, kwargs):
+            before = before_update[0]
             if before is not None:
                 delta = float((parameter.detach() - before).float().abs().max().item())
                 loss = float(trainer.loss.detach().item())
@@ -116,8 +121,8 @@ def train(dataset, output, weights, *, kind="segment", epochs=20, batch=256, img
                                  gpu=torch.cuda.get_device_name(trainer.device),
                                  elapsed_seconds=time.monotonic() - started)
                     write_json(proof_path, proof)
-            return result
-        trainer.optimizer.step = measured_step
+        trainer.optimizer.register_step_pre_hook(before_step)
+        trainer.optimizer.register_step_post_hook(after_step)
         # Assert the pinned trainer kept explicit resume overrides.
         if int(trainer.args.imgsz) != imgsz or int(trainer.args.batch) != batch:
             raise RuntimeError("Trainer silently reset requested imgsz/batch on resume")
@@ -146,13 +151,20 @@ def train(dataset, output, weights, *, kind="segment", epochs=20, batch=256, img
             return
         elapsed = time.monotonic() - epoch_started[0]
         saved_epoch_times.append(elapsed)
+        invalid_metrics = {key: str(value) for key, value in trainer.metrics.items()
+                           if not math.isfinite(float(value))}
+        metrics = {key: (float(value) if key not in invalid_metrics else None)
+                   for key, value in trainer.metrics.items()}
         row = dict(epoch=int(trainer.epoch) + 1, epoch_seconds=elapsed,
                    eta_seconds=sum(saved_epoch_times) / len(saved_epoch_times) * max(0, epochs - int(trainer.epoch) - 1),
                    peak_gpu_allocated_gib=epoch_gpu_peak[0], global_batch=int(trainer.args.batch),
                    per_rank_batch=int(trainer.args.batch) // world, world_size=world,
                    imgsz=int(trainer.args.imgsz), workers_per_rank=workers,
-                   elapsed_seconds=time.monotonic() - started, metrics=dict(trainer.metrics),
+                   elapsed_seconds=time.monotonic() - started, metrics=metrics,
+                   nonfinite_metrics=invalid_metrics,
                    last=str(trainer.last), dataset_sha256=snapshot_hash)
+        if smoke_seconds:
+            row["eta_seconds"] = max(0., smoke_seconds - (time.monotonic() - training_started[0]))
         # Callback is after save_model; do not expose a checksum of an in-progress save.
         if Path(trainer.last).is_file():
             row["checkpoint_sha256"] = sha256(Path(trainer.last).read_bytes()).hexdigest()

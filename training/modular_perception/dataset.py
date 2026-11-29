@@ -40,7 +40,8 @@ def verify_shard(root):
 
 def build_snapshot(shards, output, *, require_validation=True):
     """Copy verified shards into an immutable fixed dataset; no training sees live appends."""
-    output = Path(output).resolve()
+    # Keep the stable logical mount path in data.yaml across Modal containers.
+    output = Path(os.path.abspath(str(output)))
     output.parent.mkdir(parents=True, exist_ok=True)
     lock = Path(str(output) + ".lock")
     lock.mkdir()

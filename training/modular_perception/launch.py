@@ -10,6 +10,8 @@ H100_SECOND = .001097
 CPU_SECOND = .0000131
 GIB_SECOND = .00000222
 PROFILES = {
+    'watch': dict(gpus=0, cpus=1, gib=2, timeout=10800),
+    'export': dict(gpus=0, cpus=4, gib=8, timeout=600),
     'prepare': dict(gpus=0, cpus=2, gib=4, timeout=600),
     'freeze': dict(gpus=0, cpus=2, gib=16, timeout=1800),
     'segment-smoke': dict(gpus=4, cpus=16, gib=128, timeout=900),
@@ -57,3 +59,13 @@ def reserve(path, job_id, profile, *, deadline_utc):
         return ledger
     finally:
         lock.rmdir()
+
+
+def artifact_path(path, *, root=Path('/data')):
+    """Retain stable mount spelling while rejecting traversal and symlink escape."""
+    path = Path(os.path.abspath(str(path)))
+    root = Path(root).absolute()
+    if (not path.is_relative_to(root) or path == root or
+            not path.resolve().is_relative_to(root.resolve())):
+        raise ValueError('All immutable artifacts must live below the assigned Volume root')
+    return path
