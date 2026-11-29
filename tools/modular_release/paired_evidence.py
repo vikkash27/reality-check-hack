@@ -16,7 +16,8 @@ else:
 # SHA-256 of canonical path-to-SHA256 maps from git archive and the public HF snapshot.
 BASELINE_SOURCE_DIGEST = "68b665314a2992afa439ae7e5a23c744032319fa726467608a833917d72329d1"
 BASELINE_WEIGHT_DIGEST = "b74f25adb8fab93502196f8fa30482f29f3b7417a860cab5a8975cf6efd59ac6"
-FROZEN_BANK_SHA256 = "f41341ad31c7dd530fa7b6fae1a63d7a6e06733787af1924e3cb493fd7660217"
+SUPERSEDED_BANK_SHA256 = "f41341ad31c7dd530fa7b6fae1a63d7a6e06733787af1924e3cb493fd7660217"
+FROZEN_BANK_SHA256 = "bab7b5fd146ea4a50f03cdc6cba4346db8800bd5a518b4e061fd02d8986c49d6"
 BASELINE = "753637115dd28c9a50d810723d1a7d83cf37e991"
 BASELINE_HF = "3aa6a607cc642162ffb4c6c0946070bb4abf1fed"
 
@@ -26,6 +27,7 @@ def validate_bank(bank_path, manifest_path, motion_path, pack_revision):
     require = sensor.require
     require(
         bank["schema"] == "modular-fixed-paired-benchmark-v1"
+        and bank.get("supersedes_unused_manifest_sha256") == SUPERSEDED_BANK_SHA256
         and bank["baseline_revision"] == BASELINE
         and bank["baseline_hf_snapshot"] == BASELINE_HF
         and bank["pack_published_from"] == pack_revision
@@ -65,6 +67,14 @@ def validate_bank(bank_path, manifest_path, motion_path, pack_revision):
             len(cases) == 3 and {case["repeat"] for case in cases} == {0, 1, 2},
             "Fixed paired bank requires three different seeds in every case group",
         )
+    anchors = {(row["task"], row["seed"]) for row in bank["cases"] if row["panel"] == "public" and row["repeat"] == 0}
+    require(anchors == sensor.PUBLIC, "Fixed benchmark is missing an original public anchor")
+    for (panel, task, _), cases in groups.items():
+        if panel == "public" and task == "bolt_to_tray":
+            require(
+                len({case["seed"] % 2 for case in cases}) == 1,
+                "Tray repeats must preserve the anchor's even-bolt or odd-washer variant",
+            )
     public_groups = Counter(task for panel, task, _ in groups if panel == "public")
     held_groups = sum(panel == "authored_held_out" for panel, _, _ in groups)
     require(
