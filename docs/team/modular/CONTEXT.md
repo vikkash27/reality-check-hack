@@ -3,6 +3,36 @@
 ## Current decision — trained policies and held-out coverage
 
 
+### 02:14 GMT status
+
+| Work | Evidence |
+|---|---|
+| Production GPU work | Main segmentation on NVIDIA H100 80 GB, `fc-01M8JGSS3XWX18N7DHQ0JP810G`. At 02:13:53 its local SSD staging had copied 15,000/38,580 selected images, averaging 14.30 MB/s. Pose and fast segmentation share one NVIDIA A10G, `fc-01M8JH0KEG1TMGK4TNP91E2MSQ`, 31,500/38,580 staged at 45.48 MB/s. Both device names come from CUDA. No production loss or epoch/checkpoint at this snapshot. Seg staging continues undisturbed. |
+| Fresh sensor-only results | On 28 cases with identical reset RGB and physics, initial optical source `a534aeb` was **public 1/8, held-out 0/20, 0/28 protective stops**. Archived `7536371` was **public 6/8, held-out 0/20, 0/28 protective stops**. Three-camera `ddcae0d` improved assignment on a rotating 60-case training reset set to 38 correct, one wrong, 21 abstentions. Its sensor-only physics gate is pending. No slot used. |
+| Rotating oracle experiment | 27/60 successes. Remaining first failures place 16, transport 12, grasp 4, verify 1. Mean precision 74.87% and 359.33 steps over successes. Across all 60, mean steps 764.45, three protective stops and 30 step limits. Earlier 9/20 and 15/20 tuned sources both fell to 4/20 in independent fresh oracle tests and failed the public gate. |
+| Demos / learned | The first 500 raw accepted source rows were frozen at 02:11:40, exact membership SHA-256 `87769a3f3c2e89780d15332f88b6326974ca6238cf10517a310f0a6ecce2b6d7`. They span 21 training combinations without reused scoring seeds, stops or clamps. Demo recorders capped at 100. The 500-episode LeRobot aggregate was pending; ACT has no production GPU call yet and will use a single H100. SmolVLA production follows ACT. |
+| Billing | November workspace meter $54.5701 gross, $54.36 compute credits applied, $0 billed. Conservative $1,040 gross allocations plus the current meter total $1,094.57 against $1,200, intentionally double-counting already used allocation for this upper bound. Starter and billing settings unchanged. |
+
+Latest red calls: L4 `train_pose_and_fast_l4` `fc-01M8JGSSB0TPVGTX6DGFV6Y5QG` ended by intentional cancellation, as confirmed by the Modal client. Separate `expand_compact` `fc-01M8JH5R355RGR4CDMXMF41D9Q` failed with `KeyError: 'source_manifest_sha256'`. The 500-demo publisher `fc-01M8JG5F2BFATDYHZMTG3J8GAA` failed when reading `object_id` from an unhydrated restored child handle. Source membership was already preserved. Each owner is reconciling superseding receipts before retrying missing work. [Label tail](/private/tmp/rc-lead-expand_compact-tail20.log) · [L4 tail](/private/tmp/rc-0213-train_pose_and_fast_l4-tail20.log) · [Publisher tail](/private/tmp/rc-lead-starter-publish-tail20.log).
+
+### Current release and tuning rules, 02:08 GMT
+
+Use rotating panels of at least 60 authored cases with fresh seeds for every tuning iteration. A separate frozen 20-case gate stays out of tuning, demos and DAgger. Preserve the original 7536371 grasp, carry and place primitives for the public part and seat operations, selected by observations and semantic operation rather than task name. A public result below 6/8 or any protective stop rejects the change. Keep the prior passing version available.
+
+Use joint-feasible grasps and carry poses, testing J1/J3 limits, the safety box and the 0.45 m/s flange-speed bound before movement. Nut/washer verification requires tilt <10° and seat-height error within 1 mm. Uncertain visual measurements cannot confirm seating. On failure re-grasp and re-place at most twice. Report residuals, failed phases, steps and protective stops.
+
+Submit the first exact runtime-observation build scoring **public ≥6/8, zero protective stops, and fresh held-out ≥4/20**. Use the next team slot. Report the weighted score estimate separately from the official leaderboard. This gate supersedes earlier numerical thresholds and allows the explicit optical provider for the first submission. Retain 11:30 GMT freeze, 12:00 final submission, 12:30 cutoff.
+
+The frozen 9/20 development version yielded 4/20 fresh and 2/8 public (two public protective stops). The frozen 15/20 version yielded 4/20 fresh and 3/8 public (one protective stop). Neither qualified. On 14/16 and 15/16 held-out misses respectively, the vertical transport selector rejected all candidates. Package `a534aeb` supplies the runtime RGB optical provider, now available for a closed-loop trial. No trained or optical submission has been promoted.
+
+### Historical release decision, 02:01 GMT
+
+An explicit optical policy using only permitted observations can now qualify if v0 is late. Preserve each model's validation thresholds when choosing trained weights. Freeze the 9/20 oracle controller, confirm at least 9/20 on 20 fresh case seeds and at least 6/8 public, then test the exact sensor-only entrant and use the next slot if it beats 17.03 and has a held-out success. Both fresh oracle and actual sensor-only numbers must identify their observation sources. The earlier 11/20 threshold still governs broad demo expansion. Feature freeze 11:30 and final submission by 12:00 GMT.
+
+Fixed oracle panel on the first alternate transport strategy reached 9/20 after 5/20 on the preceding revision and 0/20 initially. The 9 successful cases averaged 77.465% precision and 724 steps. The 11 failures were place 4, verify 3, grasp 2 and transport 2. Deeper trace review classified three baseline timeouts as false verification: M24 nuts were left on edge. Add wrist/pose tilt and position checks with at most two regrasp/replacement retries. An alternative triggering three protective stops was rejected. An independent worker is preparing an explicit optical perception mode, while C and E evaluate fresh cases without waiting for the GPU runs.
+
+The slow perception scans used the source Volume. Superseded independent fast call `fc-01M8JG07V8S4R2GFGVQRGC2XES` was cancelled intentionally for main priority, while `fc-01M8JG07ZC0QPNWBNXSPB2PBPA` was pose. B is replacing these input paths with local SSD staging, reusable per-head Ultralytics cache and per-file audit logs. At 01:59:47 before replacement the original verifier counted zero corrupt through 8,457 pose / 11,232 seg records; representative pinned verifier sample passed 20/20 image/head pairs. Final complete local scan determines exclusions; no blanket coordinate changes.
+
 ### 01:54 GMT live checkpoint
 
 | Work | Measured result |
@@ -29,9 +59,9 @@ Run the merged generic controller with exact poses and target assignments throug
 
 The 0/129 held-out result was recorded for the previous submitted `7536371` fallback. The older `c11228af` comparator had 0/142. The 160/160 correct goal assignments were measurements with exact image labels. There is no measured closed-loop score for the new generic controller in those figures. Keep productive demos running. Expand the repaired expert across packs after 11/20 oracle successes, preserving evaluation splits.
 
-Release the first deployable trained build whose harness estimate exceeds 17.03, public panel reaches 6/8 and at least one held-out case succeeds, at the next open team slot. Feature freeze is 11:30 GMT, final submission 12:00 GMT. Vikkash coordinates the slot. Record split success, precision and steps from the exact non-oracle candidate before submitting.
+Release the first deployable runtime-observation build whose harness estimate exceeds 17.03, public panel reaches 6/8 and at least one held-out case succeeds, at the next open team slot. Feature freeze is 11:30 GMT, final submission 12:00 GMT. Vikkash coordinates the slot. Record split success, precision and steps from the exact non-oracle candidate before submitting.
 
-Run 205 used the exact 7536371 public fallback with HF 3aa6a60. Official score 16.85, compared with 17.03 on run 166. All eight success flags and seven public rows were identical. Tray repetition 3 retained full precision but rose from 205 to 309 steps. The public means were 74.71 and 60.08. All four hidden tasks scored zero. Keep 7536371 as the public fallback. The current submission gate supersedes every earlier time-based submission proposal below: only a **trained** build with **at least one held-out harness success** and **at least 6/8 public successes** is eligible. Aim for at least 50% on held-out combinations. Show the public and held-out success, precision, step denominators and reasons first. No hidden-task or evaluation-infrastructure probing. The 4am fallback submission is superseded; run 205 already consumed its slot.
+Run 205 used the exact 7536371 public fallback with HF 3aa6a60. Official score 16.85, compared with 17.03 on run 166. All eight success flags and seven public rows were identical. Tray repetition 3 retained full precision but rose from 205 to 309 steps. The public means were 74.71 and 60.08. All four hidden tasks scored zero. Keep 7536371 as the public fallback. The current submission gate supersedes every earlier time-based submission proposal below: a trained or explicitly optical build with **at least one held-out harness success** and **at least 6/8 public successes** is eligible. Aim for at least 50% on held-out combinations. Show the public and held-out success, precision, step denominators and reasons first. No hidden-task or evaluation-infrastructure probing. The 4am fallback submission is superseded; run 205 already consumed its slot.
 
 The v0 source cutoff has 68,400 certified images from 456 shards. The approval SHA-256 is `9fbdeafd07f2a88e18de41bae24dcdf1ab910a7e922ce6f539c06f00c673c4bd`. The revised active split uses 36,060 training images and 2,520 validation images in complete six-view scenes. Every original validation scene belongs to the held-out office, a held-out task combination or both. The unused 29,820 validation images remain reserved. A has independently certified 73,200 images for a subsequent cutoff.
 
@@ -45,7 +75,7 @@ Use 20-minute entries in this file. The user cancelled 30-minute chat summaries.
 
 ## Score checklist — evidence required
 
-Each box refers to the exact production source and model revision. Later-stage development may run in parallel. Submission requires a trained policy, at least 6/8 public successes, positive held-out success and an improvement over the previous paired entrant. Higher stage gates determine promotion strength. An available hourly slot alone never triggers submission. Official fallback is 7536371 with HF 3aa6a60. The best official comparator remains run 166 at 17.03. Scores on authored packs are estimates of generalisation.
+Each box refers to the exact production source and model revision. Later-stage development may run in parallel. Submission allows trained or explicitly optical perception and requires at least 6/8 public successes, positive held-out success and an improvement over the previous paired entrant. Higher stage gates determine promotion strength. An available hourly slot alone never triggers submission. Official fallback is 7536371 with HF 3aa6a60. The best official comparator remains run 166 at 17.03. Scores on authored packs are estimates of generalisation.
 
 ### Stage 1 — Unblock hidden combinations
 
