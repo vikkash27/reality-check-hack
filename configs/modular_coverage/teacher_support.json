@@ -1,0 +1,748 @@
+{
+  "status": "STATIC_AUDIT_ONLY",
+  "task_count": 71,
+  "potential_routes": 21,
+  "train_v1_potential_routes": 15,
+  "new_pack_physics_rollouts": 0,
+  "new_pack_successes": 0,
+  "tasks": [
+    {
+      "task_id": "ours_tray_b16",
+      "v1_split": "train",
+      "potential_route": true,
+      "teachers": [
+        "BoltToTrayTeacher"
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_tray_b24",
+      "v1_split": "train",
+      "potential_route": true,
+      "teachers": [
+        "BoltToTrayTeacher"
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_tray_b30",
+      "v1_split": "train",
+      "potential_route": true,
+      "teachers": [
+        "BoltToTrayTeacher"
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_tray_n24",
+      "v1_split": "train",
+      "potential_route": false,
+      "teachers": [
+        null
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_tray_n30",
+      "v1_split": "train",
+      "potential_route": false,
+      "teachers": [
+        null
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_tray_n36",
+      "v1_split": "train",
+      "potential_route": false,
+      "teachers": [
+        null
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_tray_w33",
+      "v1_split": "train",
+      "potential_route": false,
+      "teachers": [
+        null
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_hole_b16",
+      "v1_split": "train",
+      "potential_route": true,
+      "teachers": [
+        "FixtureBoltTeacher"
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_stand_b16",
+      "v1_split": "held_out",
+      "potential_route": false,
+      "teachers": [
+        null
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_hole_b24",
+      "v1_split": "train",
+      "potential_route": false,
+      "teachers": [
+        null
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_stand_b24",
+      "v1_split": "train",
+      "potential_route": false,
+      "teachers": [
+        null
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_hole_b30",
+      "v1_split": "train",
+      "potential_route": false,
+      "teachers": [
+        null
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_stand_b30",
+      "v1_split": "train",
+      "potential_route": false,
+      "teachers": [
+        null
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_pocket_n24",
+      "v1_split": "held_out",
+      "potential_route": true,
+      "teachers": [
+        "NutToPocketTeacher"
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_pocket_n30",
+      "v1_split": "train",
+      "potential_route": true,
+      "teachers": [
+        "NutToPocketTeacher"
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_pocket_n36",
+      "v1_split": "train",
+      "potential_route": true,
+      "teachers": [
+        "NutToPocketTeacher"
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_washer_hole",
+      "v1_split": "train",
+      "potential_route": false,
+      "teachers": [
+        null
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_b16_n24_any_b",
+      "v1_split": "held_out",
+      "potential_route": true,
+      "teachers": [
+        "FixtureBoltTeacher",
+        "NutToPocketTeacher"
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_b16_n24_ord_b",
+      "v1_split": "held_out",
+      "potential_route": true,
+      "teachers": [
+        "FixtureBoltTeacher",
+        "NutToPocketTeacher"
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_b16_n24_ord_n",
+      "v1_split": "held_out",
+      "potential_route": true,
+      "teachers": [
+        "NutToPocketTeacher",
+        "FixtureBoltTeacher"
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_b16_n30_any_b",
+      "v1_split": "train",
+      "potential_route": true,
+      "teachers": [
+        "FixtureBoltTeacher",
+        "NutToPocketTeacher"
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_b16_n30_ord_b",
+      "v1_split": "train",
+      "potential_route": true,
+      "teachers": [
+        "FixtureBoltTeacher",
+        "NutToPocketTeacher"
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_b16_n30_ord_n",
+      "v1_split": "train",
+      "potential_route": true,
+      "teachers": [
+        "NutToPocketTeacher",
+        "FixtureBoltTeacher"
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_b16_n36_any_b",
+      "v1_split": "train",
+      "potential_route": true,
+      "teachers": [
+        "FixtureBoltTeacher",
+        "NutToPocketTeacher"
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_b16_n36_ord_b",
+      "v1_split": "train",
+      "potential_route": true,
+      "teachers": [
+        "FixtureBoltTeacher",
+        "NutToPocketTeacher"
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_b16_n36_ord_n",
+      "v1_split": "train",
+      "potential_route": true,
+      "teachers": [
+        "NutToPocketTeacher",
+        "FixtureBoltTeacher"
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_b24_n24_any_b",
+      "v1_split": "held_out",
+      "potential_route": false,
+      "teachers": [
+        null,
+        "NutToPocketTeacher"
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_b24_n24_ord_b",
+      "v1_split": "held_out",
+      "potential_route": false,
+      "teachers": [
+        null,
+        "NutToPocketTeacher"
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_b24_n24_ord_n",
+      "v1_split": "held_out",
+      "potential_route": false,
+      "teachers": [
+        "NutToPocketTeacher",
+        null
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_b24_n30_any_b",
+      "v1_split": "train",
+      "potential_route": false,
+      "teachers": [
+        null,
+        "NutToPocketTeacher"
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_b24_n30_ord_b",
+      "v1_split": "train",
+      "potential_route": false,
+      "teachers": [
+        null,
+        "NutToPocketTeacher"
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_b24_n30_ord_n",
+      "v1_split": "train",
+      "potential_route": false,
+      "teachers": [
+        "NutToPocketTeacher",
+        null
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_b24_n36_any_b",
+      "v1_split": "held_out",
+      "potential_route": false,
+      "teachers": [
+        null,
+        "NutToPocketTeacher"
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_b24_n36_ord_b",
+      "v1_split": "held_out",
+      "potential_route": false,
+      "teachers": [
+        null,
+        "NutToPocketTeacher"
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_b24_n36_ord_n",
+      "v1_split": "held_out",
+      "potential_route": false,
+      "teachers": [
+        "NutToPocketTeacher",
+        null
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_b30_n24_any_b",
+      "v1_split": "held_out",
+      "potential_route": false,
+      "teachers": [
+        null,
+        "NutToPocketTeacher"
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_b30_n24_ord_b",
+      "v1_split": "held_out",
+      "potential_route": false,
+      "teachers": [
+        null,
+        "NutToPocketTeacher"
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_b30_n24_ord_n",
+      "v1_split": "held_out",
+      "potential_route": false,
+      "teachers": [
+        "NutToPocketTeacher",
+        null
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_b30_n30_any_b",
+      "v1_split": "train",
+      "potential_route": false,
+      "teachers": [
+        null,
+        "NutToPocketTeacher"
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_b30_n30_ord_b",
+      "v1_split": "train",
+      "potential_route": false,
+      "teachers": [
+        null,
+        "NutToPocketTeacher"
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_b30_n30_ord_n",
+      "v1_split": "train",
+      "potential_route": false,
+      "teachers": [
+        "NutToPocketTeacher",
+        null
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_b30_n36_any_b",
+      "v1_split": "train",
+      "potential_route": false,
+      "teachers": [
+        null,
+        "NutToPocketTeacher"
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_b30_n36_ord_b",
+      "v1_split": "held_out",
+      "potential_route": false,
+      "teachers": [
+        null,
+        "NutToPocketTeacher"
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_b30_n36_ord_n",
+      "v1_split": "held_out",
+      "potential_route": false,
+      "teachers": [
+        "NutToPocketTeacher",
+        null
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_b16_b24",
+      "v1_split": "train",
+      "potential_route": false,
+      "teachers": [
+        "FixtureBoltTeacher",
+        null
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_b16_b30",
+      "v1_split": "train",
+      "potential_route": false,
+      "teachers": [
+        "FixtureBoltTeacher",
+        null
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_b24_b30",
+      "v1_split": "train",
+      "potential_route": false,
+      "teachers": [
+        null,
+        null
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_n24_n30",
+      "v1_split": "held_out",
+      "potential_route": true,
+      "teachers": [
+        "NutToPocketTeacher",
+        "NutToPocketTeacher"
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_n24_n36",
+      "v1_split": "held_out",
+      "potential_route": true,
+      "teachers": [
+        "NutToPocketTeacher",
+        "NutToPocketTeacher"
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_n30_n36",
+      "v1_split": "train",
+      "potential_route": true,
+      "teachers": [
+        "NutToPocketTeacher",
+        "NutToPocketTeacher"
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_tray_b16_hole_b24",
+      "v1_split": "train",
+      "potential_route": false,
+      "teachers": [
+        "BoltToTrayTeacher",
+        null
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_tray_b16_hole_b30",
+      "v1_split": "train",
+      "potential_route": false,
+      "teachers": [
+        "BoltToTrayTeacher",
+        null
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_tray_b24_hole_b16",
+      "v1_split": "train",
+      "potential_route": true,
+      "teachers": [
+        "BoltToTrayTeacher",
+        "FixtureBoltTeacher"
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_tray_b24_hole_b30",
+      "v1_split": "train",
+      "potential_route": false,
+      "teachers": [
+        "BoltToTrayTeacher",
+        null
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_tray_b30_hole_b16",
+      "v1_split": "train",
+      "potential_route": true,
+      "teachers": [
+        "BoltToTrayTeacher",
+        "FixtureBoltTeacher"
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_tray_b30_hole_b24",
+      "v1_split": "train",
+      "potential_route": false,
+      "teachers": [
+        "BoltToTrayTeacher",
+        null
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_tray_n24_hole_b16",
+      "v1_split": "train",
+      "potential_route": false,
+      "teachers": [
+        null,
+        "FixtureBoltTeacher"
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_tray_n24_hole_b24",
+      "v1_split": "train",
+      "potential_route": false,
+      "teachers": [
+        null,
+        null
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_tray_n24_hole_b30",
+      "v1_split": "train",
+      "potential_route": false,
+      "teachers": [
+        null,
+        null
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_tray_n30_hole_b16",
+      "v1_split": "train",
+      "potential_route": false,
+      "teachers": [
+        null,
+        "FixtureBoltTeacher"
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_tray_n30_hole_b24",
+      "v1_split": "train",
+      "potential_route": false,
+      "teachers": [
+        null,
+        null
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_tray_n30_hole_b30",
+      "v1_split": "train",
+      "potential_route": false,
+      "teachers": [
+        null,
+        null
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_tray_n36_hole_b16",
+      "v1_split": "train",
+      "potential_route": false,
+      "teachers": [
+        null,
+        "FixtureBoltTeacher"
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_tray_n36_hole_b24",
+      "v1_split": "held_out",
+      "potential_route": false,
+      "teachers": [
+        null,
+        null
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_tray_n36_hole_b30",
+      "v1_split": "train",
+      "potential_route": false,
+      "teachers": [
+        null,
+        null
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_tray_w33_hole_b16",
+      "v1_split": "train",
+      "potential_route": false,
+      "teachers": [
+        null,
+        "FixtureBoltTeacher"
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_tray_w33_hole_b24",
+      "v1_split": "train",
+      "potential_route": false,
+      "teachers": [
+        null,
+        null
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_tray_w33_hole_b30",
+      "v1_split": "train",
+      "potential_route": false,
+      "teachers": [
+        null,
+        null
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_washer_then_m30",
+      "v1_split": "train",
+      "potential_route": false,
+      "teachers": [
+        null,
+        null
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_washer_on_b24",
+      "v1_split": "held_out",
+      "potential_route": false,
+      "teachers": [
+        null
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    },
+    {
+      "task_id": "ours_washer_on_b30",
+      "v1_split": "train",
+      "potential_route": false,
+      "teachers": [
+        null
+      ],
+      "restriction": "lying bolts / flat nuts only; unmeasured on generated pack"
+    }
+  ],
+  "historical_public_teacher": {
+    "bolt_to_tray": {
+      "parents": 24,
+      "success": 16,
+      "windows": 590
+    },
+    "fixture": {
+      "parents": 48,
+      "success": 44,
+      "windows": 5445
+    },
+    "washer_to_tray": {
+      "parents": 24,
+      "success": 11,
+      "windows": 527
+    }
+  },
+  "historical_nut_teacher": {
+    "m24": {
+      "attempts": 24,
+      "admitted": 14,
+      "admitted_postures": {
+        "lying": 14
+      }
+    },
+    "m36": {
+      "attempts": 24,
+      "admitted": 14,
+      "admitted_postures": {
+        "lying": 13,
+        "on_edge": 1
+      }
+    }
+  },
+  "primary_gaps": [
+    "M24/M30 bolt insertion",
+    "leaning/standing privileged bolt starts",
+    "nut edge starts in generic privileged teacher",
+    "washer to tray/hole/stack",
+    "standing tray placements",
+    "new-pack pair/order generalisation",
+    "recovery skills"
+  ],
+  "recording_contract_tests": {
+    "synthetic_only": true,
+    "passed": 3
+  }
+}

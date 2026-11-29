@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "check": "native_structural_and_reset_no_render",
+  "input_code_revision": "f9b931eecc4407231d894b8780c8025e2bca1522",
+  "generator_sha256": "9a6e9797e2013dde5c271b14f386e1e609f1eb9d2ef3ff083417810372d737ca",
+  "validator_sha256": "65b79896832448b2b1522eb9cdcde611e4dbeea69b2547796207414734c41e65",
+  "source_archive_sha256": "95d3234b8f72976a1f053ce317825b7287c0b8b4e396b1dcb039481489506244",
+  "engine_path": "/Users/vikkash/.codex/worktrees/modular-integration/reality-check-hack/.local/contestant-pack/engine",
+  "pack_published_from": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+  "engine_files_sha256": {
+    "rc_engine/tasks/tabletop.py": "b5918ec7241f84ee1de0040b4545984ee46cc8664e31ae70bb84c11bca735231",
+    "rc_engine/tasks/variation.py": "c0a06bb448065385840b6b00eb0e1cbbe3acac3a2b52f02fca71406c59bfa301",
+    "rc_engine/packs.py": "76e9366f75f26b456843ab69a0ce499a9fa4123b378d199d31f9afe7c5bf6944"
+  },
+  "python": "3.11.15 (main, Jun 11 2026, 04:04:09) [Clang 22.1.3 ]",
+  "hardware": "macOS-27.0-arm64-arm-64bit",
+  "mujoco": "4.0.1",
+  "coverage_pack_sha256": "0daa987d426d2d71b0ddbc1daae47c157c791cbb0bb406ab45d48b66afdf1ca6",
+  "profile_sha256": "b2070b2c960ba98a0e594474ec4b3999cde2cc816f417febc1a829515b19cf36",
+  "profile": "eval",
+  "render": false,
+  "tasks": [
+    {
+      "task_id": "ours_tray_b16",
+      "structural_pass": true,
+      "reset_pass": false,
+      "error": "AttributeError: 'RawObs' object has no attribute 'instruction'",
+      "traceback": "Traceback (most recent call last):\n  File \"/private/tmp/rc-coverage-v2/data_pipeline/modular_coverage/validate.py\", line 58, in validate_bundle\n    row.update(reset_pass=True,seed=seed,instruction=obs.instruction,\n                                                     ^^^^^^^^^^^^^^^\nAttributeError: 'RawObs' object has no attribute 'instruction'\n",
+      "elapsed_seconds": 0.4072044159984216
+    }
+  ],
+  "started_unix": 1795912934.583062,
+  "reserved_seeds_consumed": [],
+  "scope": "Definitions and native resets only; no policy performance or rendered label validation.",
+  "coverage_load_packs_count": 71,
+  "train_v1_load_packs_count": 51,
+  "task_count": 71,
+  "structural_pass_count": 71,
+  "reset_pass_count": 0,
+  "failure_count": 71,
+  "elapsed_seconds": 5.1242382526397705,
+  "affected_task_count": 71,
+  "note": "Harness-only reporting bug after reset: RawObs does not carry instruction. Replaced with env.spec.instruction, rerun ALL71 passed. Representative exact traceback retained."
+}

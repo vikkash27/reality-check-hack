@@ -1,0 +1,745 @@
+{
+  "schema_version": 1,
+  "check": "native_structural_and_reset_no_render",
+  "input_code_revision": "f9b931eecc4407231d894b8780c8025e2bca1522",
+  "generator_sha256": "52eaa32dbb6308c69a8cdecc503a426477897c38f522e3bf55cd6b0f2aa1be30",
+  "validator_sha256": "e3790e23fed2d70e8a48ef5a77557e08fe7e6d5e7de4663b5e3cff4d1e31a8dd",
+  "source_archive_sha256": "95d3234b8f72976a1f053ce317825b7287c0b8b4e396b1dcb039481489506244",
+  "engine_path": "/Users/vikkash/.codex/worktrees/modular-integration/reality-check-hack/.local/contestant-pack/engine",
+  "pack_published_from": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+  "engine_files_sha256": {
+    "rc_engine/tasks/tabletop.py": "b5918ec7241f84ee1de0040b4545984ee46cc8664e31ae70bb84c11bca735231",
+    "rc_engine/tasks/variation.py": "c0a06bb448065385840b6b00eb0e1cbbe3acac3a2b52f02fca71406c59bfa301",
+    "rc_engine/packs.py": "76e9366f75f26b456843ab69a0ce499a9fa4123b378d199d31f9afe7c5bf6944"
+  },
+  "python": "3.11.15 (main, Jun 11 2026, 04:04:09) [Clang 22.1.3 ]",
+  "hardware": "macOS-27.0-arm64-arm-64bit",
+  "mujoco": "4.0.1",
+  "coverage_pack_sha256": "faadf7b0b495f31727b28456375a070b76fab1bf0fab93d65ec35949d5e09aef",
+  "train_pack_sha256": "7967b282e833913e137c753b6094d49acd36349218ed3a14bc43bc474448378e",
+  "profile_sha256": "f5f8b1adbc438c780d21c262eb938630605f5db8459452f5ca24a341c93201a6",
+  "profile": "eval",
+  "render": false,
+  "tasks": [
+    {
+      "task_id": "ours_tray_b16",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000000,
+      "instruction": "For this task, put the bolt in the tray.",
+      "room": "workshop",
+      "qpos_sha256": "dde4109f25af2678b2d3f395e293e897f1c10033cb24326fe6da3363a2634f5c",
+      "elapsed_seconds": 0.39402999999947497
+    },
+    {
+      "task_id": "ours_tray_b24",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000001,
+      "instruction": "For this task, put the bolt in the tray.",
+      "room": "industrial_bay",
+      "qpos_sha256": "e228e742209ab3650139e9b2452a5b33e72c5deb576ef5912fad0505712dcfe8",
+      "elapsed_seconds": 0.07392083299964725
+    },
+    {
+      "task_id": "ours_tray_b30",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000002,
+      "instruction": "Carefully put the bolt in the tray.",
+      "room": "workshop",
+      "qpos_sha256": "f59ef90bea4ff14b4299dac7b7a181550489c1dbc5b249d3190c707c5f0df618",
+      "elapsed_seconds": 0.06764595800086681
+    },
+    {
+      "task_id": "ours_tray_n24",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000003,
+      "instruction": "For this task, put the nut in the tray.",
+      "room": "industrial_bay",
+      "qpos_sha256": "e826dcc35c9eeb63db2c3ad89669664df54a1609e6b7ed304694134ae7874a85",
+      "elapsed_seconds": 0.054354208999939146
+    },
+    {
+      "task_id": "ours_tray_n30",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000004,
+      "instruction": "Your task is to put the nut in the tray.",
+      "room": "industrial_bay",
+      "qpos_sha256": "7068a9534f99929863391fd7995492c94040a358b70eb9203cf8946f48cd9e4a",
+      "elapsed_seconds": 0.06088287500097067
+    },
+    {
+      "task_id": "ours_tray_n36",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000005,
+      "instruction": "Please put the nut in the tray.",
+      "room": "real_cell",
+      "qpos_sha256": "8ac609d00e0aef482697dc740406edb3dcee2318391aa24aeefa072bae40b493",
+      "elapsed_seconds": 0.05661129200052528
+    },
+    {
+      "task_id": "ours_tray_w33",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000006,
+      "instruction": "Your task is to put the washer in the tray.",
+      "room": "office",
+      "qpos_sha256": "f935028dd50c66f852a2cbc9b2f9e0424a86684ad0a5c446a71f9a75f714c3f2",
+      "elapsed_seconds": 0.05664249999972526
+    },
+    {
+      "task_id": "ours_hole_b16",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000007,
+      "instruction": "Your task is to put the smaller bolt in the hole that matches its size.",
+      "room": "workshop",
+      "qpos_sha256": "f6393931892787b5566ebfdd38e38e83c535457f74174f9d30494ea12e0d9e94",
+      "elapsed_seconds": 0.07040320899977814
+    },
+    {
+      "task_id": "ours_stand_b16",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000008,
+      "instruction": "Put the bolt standing on its head in the tray.",
+      "room": "workshop",
+      "qpos_sha256": "4a79d517c491227af54ed2fc4545c426c4430f57fef8c204e95727911df9cee6",
+      "elapsed_seconds": 0.061852374999944004
+    },
+    {
+      "task_id": "ours_hole_b24",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000009,
+      "instruction": "Complete the task: put the larger bolt in the hole that matches its size.",
+      "room": "workshop",
+      "qpos_sha256": "aac4f72ead51d417426d5c79657b4ecc76deb587d24022ae247d6bf2dbaab71d",
+      "elapsed_seconds": 0.0692869590002374
+    },
+    {
+      "task_id": "ours_stand_b24",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000010,
+      "instruction": "Please put the bolt standing on its head in the tray.",
+      "room": "workshop",
+      "qpos_sha256": "bb1fda68f00eebcd0d31d706a1b456cfda072e7a9b6a60f301e6dd1724a867db",
+      "elapsed_seconds": 0.050541374999738764
+    },
+    {
+      "task_id": "ours_hole_b30",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000011,
+      "instruction": "Follow this instruction: put the larger bolt in the hole that matches its size.",
+      "room": "workshop",
+      "qpos_sha256": "96f4a094b21bf886d8f07b0895e75e3cdaccfb14aab63537a2c8caad309c12b1",
+      "elapsed_seconds": 0.07432145799975842
+    },
+    {
+      "task_id": "ours_stand_b30",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000012,
+      "instruction": "For this task, put the bolt standing on its head in the tray.",
+      "room": "real_cell",
+      "qpos_sha256": "45ba82a8d65bcad44a94420a42708237919aff9fca4f7b7c4370cc24da44dea2",
+      "elapsed_seconds": 0.06751941699985764
+    },
+    {
+      "task_id": "ours_pocket_n24",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000013,
+      "instruction": "Put the nut nearer the tray in the hex pocket that matches its size.",
+      "room": "industrial_bay",
+      "qpos_sha256": "c69eb0496be0abb96c81213dfaa3fa8975d8fe6ce9b1b2e49e8e35b262e18e2a",
+      "elapsed_seconds": 0.07152466700063087
+    },
+    {
+      "task_id": "ours_pocket_n30",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000014,
+      "instruction": "Your task is to put the larger nut in the hex pocket that matches its size.",
+      "room": "industrial_bay",
+      "qpos_sha256": "969f8c8e0f7900d724487cbccb00b36d9fdabe4650da14abc75bf97cd8a2e87a",
+      "elapsed_seconds": 0.07193245899907197
+    },
+    {
+      "task_id": "ours_pocket_n36",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000015,
+      "instruction": "Put the nut nearer the tray in the hex pocket that matches its size.",
+      "room": "industrial_bay",
+      "qpos_sha256": "1ea15c0e415a2381f5d024675e2f658058f5fe9df3b7427ea0d5f2cfe4d03069",
+      "elapsed_seconds": 0.050002457999653416
+    },
+    {
+      "task_id": "ours_washer_hole",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000016,
+      "instruction": "Your task is to put the washer flat over the largest hole.",
+      "room": "industrial_bay",
+      "qpos_sha256": "df9223884adb1fb0bbe9567435aa4bf2d9cdf519900c6f94877d76512564947f",
+      "elapsed_seconds": 0.0607914170013828
+    },
+    {
+      "task_id": "ours_b16_n24_any_b",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000017,
+      "instruction": "Put the bolt in the hole that matches its size and put the nut in the hex pocket that matches its size.",
+      "room": "industrial_bay",
+      "qpos_sha256": "2aa314f5a2a82901488ddf7543f990edfdf31d848110f364f276cbc433487174",
+      "elapsed_seconds": 0.11492791599994234
+    },
+    {
+      "task_id": "ours_b16_n24_ord_b",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000018,
+      "instruction": "For this task, put the bolt in the hole that matches its size, then put the nut in the hex pocket that matches its size.",
+      "room": "industrial_bay",
+      "qpos_sha256": "fc9603013223291b14cf12dd366499de1486b7d69c793da760ba309169fff277",
+      "elapsed_seconds": 0.07423250000101689
+    },
+    {
+      "task_id": "ours_b16_n24_ord_n",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000019,
+      "instruction": "For this task, put the nut in the hex pocket that matches its size, then put the bolt in the hole that matches its size.",
+      "room": "office",
+      "qpos_sha256": "98a556dc0b52b9d074d304057a934f5c7b4ac448d133e9cc72ffdbf7cf648b36",
+      "elapsed_seconds": 0.061552042001494556
+    },
+    {
+      "task_id": "ours_b16_n30_any_b",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000020,
+      "instruction": "Carefully put the bolt in the hole that matches its size and put the nut in the hex pocket that matches its size.",
+      "room": "office",
+      "qpos_sha256": "50580b51c409fdabd597a6b43fe276acbe7b9883b51b3188e7c35b0d34293b59",
+      "elapsed_seconds": 0.07053620800070348
+    },
+    {
+      "task_id": "ours_b16_n30_ord_b",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000021,
+      "instruction": "Please put the bolt in the hole that matches its size, then put the nut in the hex pocket that matches its size.",
+      "room": "workshop",
+      "qpos_sha256": "4d30162e2efea3431c4adc312486114e05a965b2bd0eb2b2d76d8ab5cf2eaf88",
+      "elapsed_seconds": 0.05945479199908732
+    },
+    {
+      "task_id": "ours_b16_n30_ord_n",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000022,
+      "instruction": "Put the nut in the hex pocket that matches its size, then put the bolt in the hole that matches its size.",
+      "room": "workshop",
+      "qpos_sha256": "b5b72e7a0756a8da23bd744f1e637b8ba29f7810f0f9b1d167b7325384f0619e",
+      "elapsed_seconds": 0.0696773330000724
+    },
+    {
+      "task_id": "ours_b16_n36_any_b",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000023,
+      "instruction": "Please put the bolt in the hole that matches its size and put the nut in the hex pocket that matches its size.",
+      "room": "workshop",
+      "qpos_sha256": "928fefd4abf63a6bf2e14fa766bae7ced0de84cfbe86bf597fd0be95b5b6906f",
+      "elapsed_seconds": 0.0606639580000774
+    },
+    {
+      "task_id": "ours_b16_n36_ord_b",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000024,
+      "instruction": "Put the bolt in the hole that matches its size, then put the nut in the hex pocket that matches its size.",
+      "room": "real_cell",
+      "qpos_sha256": "81a4efd222ca3ba252011da2b09fa69c4d54e26942f51cfa7e1eee1d9ce2a25e",
+      "elapsed_seconds": 0.06983620800019708
+    },
+    {
+      "task_id": "ours_b16_n36_ord_n",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000025,
+      "instruction": "For this task, put the nut in the hex pocket that matches its size, then put the bolt in the hole that matches its size.",
+      "room": "workshop",
+      "qpos_sha256": "bb2f16ada107d80e2d49da7f30e22ae675edef251cc153f1cd7a590888fb204f",
+      "elapsed_seconds": 0.06196208399887837
+    },
+    {
+      "task_id": "ours_b24_n24_any_b",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000026,
+      "instruction": "For this task, put the bolt in the hole that matches its size and put the nut in the hex pocket that matches its size.",
+      "room": "workshop",
+      "qpos_sha256": "7ecc811b75ec00928e93e8d73db5ef3eec10f57bcc43d87918f7921dbfba4317",
+      "elapsed_seconds": 0.06953837499895599
+    },
+    {
+      "task_id": "ours_b24_n24_ord_b",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000027,
+      "instruction": "For this task, put the bolt in the hole that matches its size, then put the nut in the hex pocket that matches its size.",
+      "room": "office",
+      "qpos_sha256": "b14ad4a7387814dedac9414674a7a95361fea0422495caf19412897d3ddaed7c",
+      "elapsed_seconds": 0.059654124999724445
+    },
+    {
+      "task_id": "ours_b24_n24_ord_n",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000028,
+      "instruction": "Carefully put the nut in the hex pocket that matches its size, then put the bolt in the hole that matches its size.",
+      "room": "office",
+      "qpos_sha256": "5f99f3bffc409b7e0e97acc90978d8ea5998fdc42751d53e15dd2ba22cd6544f",
+      "elapsed_seconds": 0.0693554999998014
+    },
+    {
+      "task_id": "ours_b24_n30_any_b",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000029,
+      "instruction": "Put the bolt in the hole that matches its size and put the nut in the hex pocket that matches its size.",
+      "room": "workshop",
+      "qpos_sha256": "3ec395212ee272ad93a8ef619a043fd8f81d720bf07651a105fb219fd8e5cd9a",
+      "elapsed_seconds": 0.059460624999701395
+    },
+    {
+      "task_id": "ours_b24_n30_ord_b",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000030,
+      "instruction": "Carefully put the bolt in the hole that matches its size, then put the nut in the hex pocket that matches its size.",
+      "room": "industrial_bay",
+      "qpos_sha256": "e7996cc3db403a5b80f64b1073b2311f17296993d7655938be2e0b841999c53c",
+      "elapsed_seconds": 0.06852933300069708
+    },
+    {
+      "task_id": "ours_b24_n30_ord_n",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000031,
+      "instruction": "For this task, put the nut in the hex pocket that matches its size, then put the bolt in the hole that matches its size.",
+      "room": "workshop",
+      "qpos_sha256": "a75664c1260e83bf4857f6b0335341c4222f0f03ec970d789eb471189edf7410",
+      "elapsed_seconds": 0.05341962500096997
+    },
+    {
+      "task_id": "ours_b24_n36_any_b",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000032,
+      "instruction": "For this task, put the bolt in the hole that matches its size and put the nut in the hex pocket that matches its size.",
+      "room": "industrial_bay",
+      "qpos_sha256": "eee512b45be8f948959b557f1ef2a8015cc0cc544739b5548df18740494dedc3",
+      "elapsed_seconds": 0.06823770799928752
+    },
+    {
+      "task_id": "ours_b24_n36_ord_b",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000033,
+      "instruction": "Put the bolt in the hole that matches its size, then put the nut in the hex pocket that matches its size.",
+      "room": "office",
+      "qpos_sha256": "95ab8377f833698d6b5d3fc7746fcd5309cdd7503b0efa355278359d372e10c8",
+      "elapsed_seconds": 0.05861995799932629
+    },
+    {
+      "task_id": "ours_b24_n36_ord_n",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000034,
+      "instruction": "Carefully put the nut in the hex pocket that matches its size, then put the bolt in the hole that matches its size.",
+      "room": "industrial_bay",
+      "qpos_sha256": "502cbcec3e872af3df53b5527c262717065941dc91d86c6edc34c6121c29e8b2",
+      "elapsed_seconds": 0.06860945799962792
+    },
+    {
+      "task_id": "ours_b30_n24_any_b",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000035,
+      "instruction": "Please put the bolt in the hole that matches its size and put the nut in the hex pocket that matches its size.",
+      "room": "industrial_bay",
+      "qpos_sha256": "167ab2ee00bbcb798db107853e0cdf3091c861144abb9d89457f5dd636eaff67",
+      "elapsed_seconds": 0.058769416998984525
+    },
+    {
+      "task_id": "ours_b30_n24_ord_b",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000036,
+      "instruction": "For this task, put the bolt in the hole that matches its size, then put the nut in the hex pocket that matches its size.",
+      "room": "workshop",
+      "qpos_sha256": "940237675b5c9b7c4e3661f15721bf8d0a7d8727f943a41ef685f9a99220cdac",
+      "elapsed_seconds": 0.07577370800026983
+    },
+    {
+      "task_id": "ours_b30_n24_ord_n",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000037,
+      "instruction": "Your task is to put the nut in the hex pocket that matches its size, then put the bolt in the hole that matches its size.",
+      "room": "workshop",
+      "qpos_sha256": "1fa3a1d6d07915b22ec7771581aa22e572cdc2f8f092acd4c6415c50e8dc6384",
+      "elapsed_seconds": 0.05305354200027068
+    },
+    {
+      "task_id": "ours_b30_n30_any_b",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000038,
+      "instruction": "Carefully put the bolt in the hole that matches its size and put the nut in the hex pocket that matches its size.",
+      "room": "industrial_bay",
+      "qpos_sha256": "79ddecb77aa912bac16f4f72edf1b5d5586c2fb05b2557aa0be77ad7d023708e",
+      "elapsed_seconds": 0.09126379199915391
+    },
+    {
+      "task_id": "ours_b30_n30_ord_b",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000039,
+      "instruction": "Put the bolt in the hole that matches its size, then put the nut in the hex pocket that matches its size.",
+      "room": "office",
+      "qpos_sha256": "5d129148f6ffdb73dae3a1393170601458ea6bc60d3ce50ddc2b02d1a95409bc",
+      "elapsed_seconds": 0.05279129200062016
+    },
+    {
+      "task_id": "ours_b30_n30_ord_n",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000040,
+      "instruction": "Your task is to put the nut in the hex pocket that matches its size, then put the bolt in the hole that matches its size.",
+      "room": "real_cell",
+      "qpos_sha256": "7cc91edd828d573c45abf5bc7fb2c8efc28f40e84ae010586978832c6926abbf",
+      "elapsed_seconds": 0.08529895799983933
+    },
+    {
+      "task_id": "ours_b30_n36_any_b",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000041,
+      "instruction": "Put the bolt in the hole that matches its size and put the nut in the hex pocket that matches its size.",
+      "room": "industrial_bay",
+      "qpos_sha256": "356ebf93eb5fed390e36377534f1dff87638d67bf5691fb4e30e77d89dfb0865",
+      "elapsed_seconds": 0.07331824999891978
+    },
+    {
+      "task_id": "ours_b30_n36_ord_b",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000042,
+      "instruction": "For this task, put the bolt in the hole that matches its size, then put the nut in the hex pocket that matches its size.",
+      "room": "real_cell",
+      "qpos_sha256": "c8845d63fdf8a42eb3921cd8c33fd8dd52de0adc3de9a1d288bc85e80ec1941d",
+      "elapsed_seconds": 0.06079412500002945
+    },
+    {
+      "task_id": "ours_b30_n36_ord_n",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000043,
+      "instruction": "Carefully put the nut in the hex pocket that matches its size, then put the bolt in the hole that matches its size.",
+      "room": "industrial_bay",
+      "qpos_sha256": "b74280f367605deea458a7f398e902591675d83b38bb72b5f2e21b4dd0e49712",
+      "elapsed_seconds": 0.06498429200109967
+    },
+    {
+      "task_id": "ours_b16_b24",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000044,
+      "instruction": "Follow this instruction: put the smaller bolt in the hole that matches its size and put the larger bolt in the hole that matches its size.",
+      "room": "real_cell",
+      "qpos_sha256": "d07161de40c671436ab2b04d2b9a11bb77e6f185a6c6f756650dd54289151e6b",
+      "elapsed_seconds": 0.06133966699962912
+    },
+    {
+      "task_id": "ours_b16_b30",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000045,
+      "instruction": "Carefully put the smaller bolt in the hole that matches its size and put the larger bolt in the hole that matches its size.",
+      "room": "real_cell",
+      "qpos_sha256": "3de079ef01f8db61961e9c161ba4eb147a09b2f92e2d9f1f99ca4fff222f572c",
+      "elapsed_seconds": 0.06222170799992455
+    },
+    {
+      "task_id": "ours_b24_b30",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000046,
+      "instruction": "Put the bolt nearer the tray in the hole that matches its size and put the larger bolt in the hole that matches its size.",
+      "room": "industrial_bay",
+      "qpos_sha256": "9122c68e8b7277075e1ff11cf60402238726b6d9b51e196b01770a0621657ad4",
+      "elapsed_seconds": 0.06979404099911335
+    },
+    {
+      "task_id": "ours_n24_n30",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000047,
+      "instruction": "Carefully put the smaller nut in the hex pocket that matches its size and put the larger nut in the hex pocket that matches its size.",
+      "room": "office",
+      "qpos_sha256": "9e4c03e420bb8526aa02a53ddac92e89e15e8a8791fd6cad37e8fc6c19b4d7c2",
+      "elapsed_seconds": 0.058370832999571576
+    },
+    {
+      "task_id": "ours_n24_n36",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000048,
+      "instruction": "Your task is to put the smaller nut in the hex pocket that matches its size and put the larger nut in the hex pocket that matches its size.",
+      "room": "industrial_bay",
+      "qpos_sha256": "adb55eee1c21be4eaaff6737d5b2863283001da587c2cb48af4eca7daa39ae63",
+      "elapsed_seconds": 0.05914354199921945
+    },
+    {
+      "task_id": "ours_n30_n36",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000049,
+      "instruction": "Put the nut nearer the tray in the hex pocket that matches its size and put the larger nut in the hex pocket that matches its size.",
+      "room": "real_cell",
+      "qpos_sha256": "688637cdbf3f8c69d67e8c5e08f06e9f880f08782a761d0a0596bca7f7fdd177",
+      "elapsed_seconds": 0.05341516699991189
+    },
+    {
+      "task_id": "ours_tray_b16_hole_b24",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000050,
+      "instruction": "Put the bolt nearer the tray in the tray and put the larger bolt in the hole that matches its size.",
+      "room": "industrial_bay",
+      "qpos_sha256": "d5d9edc2962470a6904edea4d555f277b592257fe369d2b2abeb01422cca339e",
+      "elapsed_seconds": 0.06527216599897656
+    },
+    {
+      "task_id": "ours_tray_b16_hole_b30",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000051,
+      "instruction": "In this scene, put the smaller bolt in the tray and put the larger bolt in the hole that matches its size.",
+      "room": "real_cell",
+      "qpos_sha256": "e883f4c5ad6d954a7fe3c14a9c30b435d4f6db516a11cf8292450c4138231b14",
+      "elapsed_seconds": 0.05493966699941666
+    },
+    {
+      "task_id": "ours_tray_b24_hole_b16",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000052,
+      "instruction": "Carefully put the larger bolt in the tray and put the smaller bolt in the hole that matches its size.",
+      "room": "industrial_bay",
+      "qpos_sha256": "23196edc62c82d11249e1e0d61c63a5df378b2cd58943027d2eb6f16ba376205",
+      "elapsed_seconds": 0.18873329199959699
+    },
+    {
+      "task_id": "ours_tray_b24_hole_b30",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000053,
+      "instruction": "Put the shorter bolt in the tray and put the larger bolt in the hole that matches its size.",
+      "room": "office",
+      "qpos_sha256": "be4cca6b8de71d4fc40695c498e7fb09a43fd51bccf85dca237e3f35b3174b2a",
+      "elapsed_seconds": 0.07425374999911583
+    },
+    {
+      "task_id": "ours_tray_b30_hole_b16",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000054,
+      "instruction": "Put the longer bolt in the tray and put the smaller bolt in the hole that matches its size.",
+      "room": "workshop",
+      "qpos_sha256": "a9de0ae15ae6fe1f196951fc945947a3888f7d4e790b17ba6799a32cc0fd6cdb",
+      "elapsed_seconds": 0.13873249999960535
+    },
+    {
+      "task_id": "ours_tray_b30_hole_b24",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000055,
+      "instruction": "To finish, put the larger bolt in the tray and put the smaller bolt in the hole that matches its size.",
+      "room": "office",
+      "qpos_sha256": "ea2810dade38a039c96f9e3580cc545eafc724f4ea6be677bfc9ba8139f25ecc",
+      "elapsed_seconds": 0.06110504099888203
+    },
+    {
+      "task_id": "ours_tray_n24_hole_b16",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000056,
+      "instruction": "Your task is to put the nut in the tray and put the bolt in the hole that matches its size.",
+      "room": "industrial_bay",
+      "qpos_sha256": "cb9025b38b093cc64adbdded99eb6693190a9153eafe712e674d7bd6a6e17cc4",
+      "elapsed_seconds": 0.0622500419995049
+    },
+    {
+      "task_id": "ours_tray_n24_hole_b24",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000057,
+      "instruction": "Put the nut in the tray and put the bolt in the hole that matches its size.",
+      "room": "industrial_bay",
+      "qpos_sha256": "4c62f92edc30c60c530e0dd6a8bb9749cf2ecf8b6a95658a7f9838c520413df2",
+      "elapsed_seconds": 0.05759370899977512
+    },
+    {
+      "task_id": "ours_tray_n24_hole_b30",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000058,
+      "instruction": "Carefully put the nut in the tray and put the bolt in the hole that matches its size.",
+      "room": "real_cell",
+      "qpos_sha256": "e0f9282a499d963242cd0e425af4c3a3247d0c501b7e1f4cf26e681c067a0099",
+      "elapsed_seconds": 0.0975041660003626
+    },
+    {
+      "task_id": "ours_tray_n30_hole_b16",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000059,
+      "instruction": "For this task, put the nut in the tray and put the bolt in the hole that matches its size.",
+      "room": "office",
+      "qpos_sha256": "52bbced443692abb01312f2401328ad4805bf7c39b1b1eaeea1c54f8e7b8ef5c",
+      "elapsed_seconds": 0.05969258299955982
+    },
+    {
+      "task_id": "ours_tray_n30_hole_b24",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000060,
+      "instruction": "For this task, put the nut in the tray and put the bolt in the hole that matches its size.",
+      "room": "industrial_bay",
+      "qpos_sha256": "636d25c05cc5778e67a52e3249234d3971c5936e7a0c0ef39375e823d78fe18a",
+      "elapsed_seconds": 0.09602637500029232
+    },
+    {
+      "task_id": "ours_tray_n30_hole_b30",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000061,
+      "instruction": "Your task is to put the nut in the tray and put the bolt in the hole that matches its size.",
+      "room": "workshop",
+      "qpos_sha256": "98872fdfb86165f898c9039144bb22e98e530d1892128d2cb7f070cd7b5af43e",
+      "elapsed_seconds": 0.06012974999975995
+    },
+    {
+      "task_id": "ours_tray_n36_hole_b16",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000062,
+      "instruction": "Your task is to put the nut in the tray and put the bolt in the hole that matches its size.",
+      "room": "workshop",
+      "qpos_sha256": "6e2e77dfd770ea494a19de5dc80eb46e1ec1068fbf81ce1da00b7d50e16cba15",
+      "elapsed_seconds": 0.08513099999981932
+    },
+    {
+      "task_id": "ours_tray_n36_hole_b24",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000063,
+      "instruction": "For this task, put the nut in the tray and put the bolt in the hole that matches its size.",
+      "room": "industrial_bay",
+      "qpos_sha256": "31be0fead0e8d8ce1072b4b4dbdd50f08c3f43a5ef4f51ab0b7013ccf0f882a7",
+      "elapsed_seconds": 0.05383783299839706
+    },
+    {
+      "task_id": "ours_tray_n36_hole_b30",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000064,
+      "instruction": "Please put the nut in the tray and put the bolt in the hole that matches its size.",
+      "room": "office",
+      "qpos_sha256": "6543b3031084f6dee003d2cceea42f85f2f9fb76d258adc5749b616ae5805aef",
+      "elapsed_seconds": 0.09146608300034131
+    },
+    {
+      "task_id": "ours_tray_w33_hole_b16",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000065,
+      "instruction": "Carefully put the washer in the tray and put the bolt in the hole that matches its size.",
+      "room": "real_cell",
+      "qpos_sha256": "6eae8cd234b086de088e23ae654f61fbe4e8066e7e9430f3c9370e25c1732fb9",
+      "elapsed_seconds": 0.06872712500080524
+    },
+    {
+      "task_id": "ours_tray_w33_hole_b24",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000066,
+      "instruction": "For this task, put the washer in the tray and put the bolt in the hole that matches its size.",
+      "room": "real_cell",
+      "qpos_sha256": "b57d1445e9762b6bc96471b229195fa87750e00a450ecab5a84bfc591ae9e44a",
+      "elapsed_seconds": 0.049046957999962615
+    },
+    {
+      "task_id": "ours_tray_w33_hole_b30",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000067,
+      "instruction": "Please put the washer in the tray and put the bolt in the hole that matches its size.",
+      "room": "office",
+      "qpos_sha256": "653b60b0936afdc15b6cb7aa92e8bfea564f2c4f79d817f09721d1a99316fe73",
+      "elapsed_seconds": 0.04843233300016436
+    },
+    {
+      "task_id": "ours_washer_then_m30",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000068,
+      "instruction": "For this task, put the washer flat over the largest hole, then put the bolt in the hole that matches its size through the washer.",
+      "room": "real_cell",
+      "qpos_sha256": "df85a2d470cf49d99c03530d61b728015caa9109a2bd2b99002d1c7fdc529259",
+      "elapsed_seconds": 0.07964008300041314
+    },
+    {
+      "task_id": "ours_washer_on_b24",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000069,
+      "instruction": "Please put the washer over the shank of the standing bolt.",
+      "room": "workshop",
+      "qpos_sha256": "9ff41a4cadfda70c81c806007c016c62b68e68ca5101de0d6bad0327f8fbfdee",
+      "elapsed_seconds": 0.04675904199939396
+    },
+    {
+      "task_id": "ours_washer_on_b30",
+      "structural_pass": true,
+      "reset_pass": true,
+      "seed": 8000070,
+      "instruction": "Carefully put the washer over the shank of the standing bolt.",
+      "room": "industrial_bay",
+      "qpos_sha256": "2d8ea13fbdf689b61fcaf2871be8f4b18e68e9b4bf2ec4a35ceacd1f6a42b7d9",
+      "elapsed_seconds": 0.06164791700030037
+    }
+  ],
+  "started_unix": 1795913074.231827,
+  "reserved_seeds_consumed": [],
+  "scope": "Definitions and native resets only; no policy performance or rendered label validation.",
+  "coverage_load_packs_count": 71,
+  "train_v1_load_packs_count": 51,
+  "task_count": 71,
+  "structural_pass_count": 71,
+  "reset_pass_count": 71,
+  "failure_count": 0,
+  "elapsed_seconds": 5.251549005508423
+}

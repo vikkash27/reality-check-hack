@@ -1,0 +1,43 @@
+{
+  "task_id": "EVAL-MOD-01",
+  "input_team_revision": "f9b931eecc4407231d894b8780c8025e2bca1522",
+  "baseline_code_revision": "c11228afb56e525935cc41873a57bb8172a947c1",
+  "prior_code_revision": "7dc723c6ce81fac35d72a179f6be42bc5663d0c3",
+  "changed_participant_files": [
+    "washer.py"
+  ],
+  "source_compatibility": {
+    "washer_py_sha256_before": "67f6b8ead1302f59ee2f8e904fd97baf61220230cfc6ed9fd2dde4b85e2c7279",
+    "washer_py_sha256_after": "47dd03b679e81f347d81bf63c40ea074d4387ebf48e7750a8f89367ce50fc37c",
+    "identical_between_prior_and_latest": [
+      "washer.py",
+      "washer_rim.py",
+      "hybrid/policy.py",
+      "bolt_transport/entrypoint.py"
+    ],
+    "upstream_changed_paths": [
+      "fastener_goals/policy.py",
+      "spatial_tray.py",
+      "tray_choice.py"
+    ]
+  },
+  "numeric_assets_identical_to_prior": {
+    "calibration.npz": "a52fd0e9b106abe1fd365b623806644de684725c87555915fe491c435ce78060",
+    "config.json": "1b26003df8de81bf0759dc4ce33142e23464eaf5350ada084bf5274695da6ef5"
+  },
+  "tested": {
+    "focused_tests": 7,
+    "result": "PASS",
+    "python": "3.11.15",
+    "fresh_physics_result": null,
+    "native_reset_blocker": "mujoco.cgl.cgl.CGLError: invalid CoreGraphics connection"
+  },
+  "inherited_result": {
+    "source": "../challengers/washer_tray/release_height_evidence.json",
+    "baseline_completions": 10,
+    "candidate_completions": 12,
+    "episodes": 13,
+    "scope": "Prior 7dc native diagnostic public starts only"
+  },
+  "promotion": "Pending parent cloud paired full-physics and actual deployment gates"
+}

@@ -1,0 +1,32 @@
+Task ID: EVAL-MOD-01
+Human owner: Teammate 4 evaluation, integration through Vikkash
+Agent / provider: Codex skills_v2
+Lane: CORE
+Status: VERIFY
+
+Input code revision: f9b931eecc4407231d894b8780c8025e2bca1522
+Owned paths: evaluation/modular_skills/; evaluation/challengers/washer_tray/
+Output commit / patch: Shadow files under /private/tmp/rc-skills-v2; parent copies only owned changed files. No Git mutation, push or submission.
+Artifacts: /private/tmp/rc-skills-v2-candidate; /private/tmp/rc-skills-v2-candidate.manifest.json; /private/tmp/rc-skills-v2-baseline; sibling baseline manifest
+
+What changed and why:
+Recover prior measured washer release-height installer/evidence unchanged.
+Freeze latest executable c11228af + supported height patch; no unrelated participant code edits.
+Add evaluator-only capabilities, immutable artifact manifest and public/custom-pack full-physics runner.
+Hash initial physics, each reset camera, requested actions, applied actions and every physics state.
+Keep phase/score summaries and optional private pose annotations outside participant.
+
+Verification command(s):
+PYTHONPATH=/private/tmp/rc-skills-v2/rc_sdk:/Users/vikkash/.cache/uv/archive-v0/xwvmz3jdqftkQW-q /Users/vikkash/Downloads/reality-check-practice/engine/.venv/bin/python -m unittest evaluation.modular_skills.test_export evaluation.modular_skills.test_benchmark evaluation.challengers.washer_tray.test_release_height -v
+Observed result(s): Seven tests passed. Exact c112 baseline export and composed candidate differ only in washer.py. Washer before 67f6b8ea..., after 47dd03b6.... Prior/latest washer/rim/hybrid/tray executor bytes identical. Required calibration assets match newer pinned snapshot.
+Not tested / remaining limitation: Fresh c112 full-physics paired outcomes; official offline AMD64 self-test; HTTP/startup/memory; hidden tasks and real arm. Native renderer failed CoreGraphics connection in sandbox. Parent runs cloud evidence.
+
+For experiments:
+  Hypothesis: Prior washer-height benefit composes with the latest unchanged tray skills.
+  Model/export revision: c11228afb56e525935cc41873a57bb8172a947c1 + checksum-guarded height patch; calibration 3aa6a607cc642162ffb4c6c0946070bb4abf1fed.
+  Prior evidence: 7dc native matched public tray starts 10/13 -> 12/13; retained every baseline success. This is inherited evidence, not new c112 performance.
+  Continue / stop / promote recommendation: Continue cloud paired public/custom tests. Do not promote based on source compatibility alone.
+
+Dependencies changed: None.
+Exact blocker, if any: Native MuJoCo CGL reset raises invalid CoreGraphics connection; no local rendering permission requested.
+Next ready task: Parent copies module/recovered washer files, runs frozen baseline/candidate on same public and authored resets in cloud, then actual export self-test.

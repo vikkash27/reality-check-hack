@@ -1,0 +1,21 @@
+{
+  "meaning": "Implemented routes with constrained camera/phrase coverage; no claim of universal completion or hidden-task success.",
+  "implemented": [
+    {"goal": "part_in_tray", "parts": ["public M30 bolt", "M33 washer"], "route": "existing public instruction parser -> tray executors", "evidence": "public native paired episodes; washer height patch measured on prior identical skill"},
+    {"goal": "nut_in_matching_hex_pocket", "parts": ["M24", "M30", "M36"], "route": "kit_choice and goal-image pocket confirmation", "limits": "explicit size/smaller/larger/nearer/farther phrases accepted by existing regex; unresolved visual evidence abstains; each size requires fresh closed-loop coverage"},
+    {"goal": "nut_in_tray", "parts": ["M30 (general goal reader)", "M24/M30/M36 nearer/farther (spatial_tray)"], "limits": "tray_choice.py size-selection helper exists but is not wired into FastenerPolicy; explicit size/larger/smaller tray requests do not gain a new executable route here"},
+    {"goal": "bolt_in_matching_bore", "parts": ["M16"], "route": "existing clearance and wrist-refined insertion"},
+    {"goal": "ordered_or_unordered_two_placements", "parts": ["existing supported tray / M16 bore / M30 pocket combinations"], "limits": "only plans accepted by frozen router; no new goal-family composition added"},
+    {"goal": "colour_relocation", "parts": ["existing coloured block/brick/puck"], "route": "TransferDispatchPolicy existing constraints", "limits": "limited supported phrases; outside fastener-schema coverage; retained byte-identically"}
+  ],
+  "unsupported": [
+    "M24/M30 bolt insertion into bore_m24/bore_m30",
+    "washer over bore_m30",
+    "bolt standing in tray (pose constraint)",
+    "bolt through washer into bore",
+    "washer onto standing bolt",
+    "arbitrary task parts, seats, start poses, synonyms or order combinations outside frozen router and visual confidence gates"
+  ],
+  "unsupported_behavior": "Inherited router abstention/hold where recognized as unsupported. Pose/on relations are not validated by an added guard; some unsupported instructions may fall through an existing generic route and execute an unsuitable skill. Do not infer support from nonzero motion.",
+  "ground_truth_boundary": "Participant source receives instruction, current RGB, goal RGB and proprio only. Task pack, seed, scorer, pose and physics annotations belong solely to the evaluator."
+}
