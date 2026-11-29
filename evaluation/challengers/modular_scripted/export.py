@@ -339,6 +339,7 @@ def export_optical(
     main_class_report=None,
     bolt_mask=None,
     bolt_class_report=None,
+    fast_classes=None,
     repo=ROOT,
     revision="HEAD",
 ):
@@ -387,13 +388,14 @@ def export_optical(
             )
             if v
         }
-        if (candidates or reports) and not fast_mask:
+        if (candidates or reports or fast_classes is not None) and not fast_mask:
             raise ValueError("Learned optical mode requires a primary fast mask head")
         if fast_mask:
             from .mask_routing import freeze_masks
 
             _json(
-                weights / "fast_mask.json", freeze_masks(weights, candidates, reports)
+                weights / "fast_mask.json",
+                freeze_masks(weights, candidates, reports, fast_classes),
             )
         receipt = {
             "schema": "modular-optical-candidate-v1",
@@ -475,6 +477,11 @@ def main():
         help="frozen fast segment candidate directory for optical registration",
     )
     p.add_argument("--main-mask", type=Path)
+    p.add_argument(
+        "--fast-classes",
+        nargs="+",
+        help="fix these classes to fast and the remainder to main",
+    )
     p.add_argument("--bolt-mask", type=Path)
     for head in ("fast", "main", "bolt"):
         p.add_argument(f"--{head}-class-report", type=Path)
@@ -520,6 +527,7 @@ def main():
             a.optical,
             a.optical_weights,
             a.fast_mask,
+            a.fast_classes,
             a.main_mask,
             a.bolt_mask,
             a.fast_class_report,
@@ -535,6 +543,7 @@ def main():
             a.output,
             optical_weights=a.optical_weights,
             fast_mask=a.fast_mask,
+            fast_classes=a.fast_classes,
             main_mask=a.main_mask,
             bolt_mask=a.bolt_mask,
             fast_class_report=a.fast_class_report,

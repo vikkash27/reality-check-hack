@@ -70,11 +70,11 @@ def verified_scores(path, model):
     return identity, {r["name"]: r["mask_ap50_95"] for r in rows}
 
 
-def freeze_masks(weights, candidates, reports):
+def freeze_masks(weights, candidates, reports, fast_classes=None):
     sources = {
         name: load_candidate(directory, name) for name, directory in candidates.items()
     }
-    if not reports and list(sources) == ["fast"]:
+    if not reports and list(sources) == ["fast"] and fast_classes is None:
         path, model = sources["fast"]
         manifest = dict(
             model, schema="modular-fast-mask-optical-v1", classes=list(CLASSES)
@@ -92,6 +92,17 @@ def freeze_masks(weights, candidates, reports):
     if len(panels) != 1:
         raise ValueError("Cannot compare different validation panels or protocols")
     routes = {obj: max(sources, key=lambda name: scores[name][obj]) for obj in CLASSES}
+    if fast_classes is not None:
+        fast_classes = set(fast_classes)
+        if (
+            set(sources) != {"fast", "main"}
+            or not fast_classes
+            or fast_classes - set(CLASSES)
+        ):
+            raise ValueError(
+                "Fixed fast/main routing requires known classes and two validated heads"
+            )
+        routes = {obj: "fast" if obj in fast_classes else "main" for obj in CLASSES}
     models = {}
     for name in sorted(set(routes.values())):
         path, models[name] = sources[name]
@@ -103,8 +114,13 @@ def freeze_masks(weights, candidates, reports):
         "schema": "modular-class-routed-masks-v2",
         "classes": list(CLASSES),
         "routes": routes,
+        "selection": "specified_class_routes"
+        if fast_classes is not None
+        else "highest_class_mask_ap",
         "models": models,
         "validation_parent_sha256": panels.pop()[0],
         "mask_ap50_95": scores,
-        "validation_reports_sha256": {name: sha(path) for name, path in reports.items()},
+        "validation_reports_sha256": {
+            name: sha(path) for name, path in reports.items()
+        },
     }
