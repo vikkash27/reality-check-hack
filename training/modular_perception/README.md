@@ -101,3 +101,16 @@ Promotion requires a measured paired gain; segmentation loss alone is insufficie
 The existing reproduction path is `training.fastener_detector.score` and
 `training.fastener_detector.terminal` on branch `learning/fastener-detector`.
 Do not silently replace the learned control or claim a40kimage dataset exists.
+
+
+## B production-only Modal launch
+
+`rc-modal/rc_training.py` owns GPU/snapshot launch independently of the CPU render orchestrator. Launch `--stage prepare` to build pinned torch2.9.1/cu128,torchvision0.24.1,Ultralytics8.4.216 and official pretrained assets onCPU. NoGPU result follows from this preflight. B records actual assets hashes in the durable runtime report.
+
+A publishes `modular-production-approval-v1` only for its newly corrected production run; see laneB CONTEXT.md for the exact interface. `--stage freeze --approval /data/frames/RUN/production_approval.json --dataset /data/datasets/RUN-first10k` independently verifies all selected manifests, file hashes, masks/projections, writer revision and office holdout. Approval order selects whole completed shards until >=10k images and nonemptytrain/val; later shards cannot append to this snapshot. This deliberately excludes every oldpilot.
+
+Every launch needs `--job-id UNIQUE --deadline-utc ISO_WITH_OFFSET`. Local `.local/mod-training-b/budget.json` reserves worst-case timeout +900s startup +120s drain,25% overhead and25USD build/storage allowance against B350USD envelope. Noautomatic retries; retries require a uniquejobID/reservation. Reservation remains charged pessimistically when jobsfinish, so measured savings cannot accidentally expand the envelope. CPU/RAM limits are explicit. Pricing source: https://modal.com/pricing,2026-11-29.
+
+For eachkind, run detached `--stage smoke --kind segment|pose --dataset DATASET`, then `--stage train --kind KIND --dataset DATASET --smoke-output /data/training/SMOKE_JOB_ID`. Fulltrain fails unless the same snapshot's real120s smoke produced finiteforward/backward and nonzerooptimizer parameter update on everyrank, plus saved metrics and checkpoint. Segment uses torchrun4,H100:4,globalbatch256,workers4/rank,16CPUs/128GiB. Pose uses direct Python,H100,globalbatch64,16CPUs/64GiB; singleGPU is not launched through torchrun because Ultralytics does not initialise a1-rank processgroup.
+
+Bothsmokes have900s outertimeout for cache/setup/finalvalidation, while actualtrain time budget is120s. Fulljobs have5400s bound. Segmentation automatically resumes the optimizer-bearing checkpoint at512px after a>180s epoch, within the sameoriginal timeout/costreservation. Everyepoch retains resumable `weights/resume.pt`, immutable epochcheckpoints, hashes, metrics, per-rankproofs andVolumecommit. Reportclass-aware validation separately from pairedclosed-loop harnessscores.

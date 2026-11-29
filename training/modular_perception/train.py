@@ -7,6 +7,7 @@ from __future__ import annotations
 import argparse
 from hashlib import sha256
 import json
+import math
 import os
 import shutil
 from pathlib import Path
@@ -75,14 +76,48 @@ def train(dataset, output, weights, *, kind="segment", epochs=20, batch=256, img
         raise ValueError(f"Checkpoint task {model.task} != {kind}")
     started = time.monotonic()
     epoch_started = [started]
+    training_started = [None]
     epoch_gpu_peak = [0.]
     saved_epoch_times = []
+    rank = int(os.environ.get("RANK", "0"))
+    proof = dict(rank=rank, local_rank=int(os.environ.get("LOCAL_RANK", "0")),
+                 world_size=world, backward_observed=False, optimizer_updates=0)
+    proof_path = output / f"rank{rank}_training_proof.json"
     volume = None
     if volume_name and rank_zero():
         import modal
         volume = modal.Volume.from_name(volume_name)
 
     def train_started(trainer):
+        training_started[0] = time.monotonic()
+        output.mkdir(parents=True, exist_ok=True)
+        parameter = next(p for p in trainer.model.parameters() if p.requires_grad)
+        def gradient_seen(gradient):
+            if not proof["backward_observed"]:
+                finite = bool(torch.isfinite(gradient).all().item())
+                magnitude = float(gradient.detach().float().abs().max().item())
+                if not finite:
+                    raise RuntimeError(f"Nonfinite gradient on rank {rank}")
+                proof.update(backward_observed=True, gradient_abs_max=magnitude)
+            return gradient
+        parameter.register_hook(gradient_seen)
+        original_step = trainer.optimizer.step
+        def measured_step(*args, **kwargs):
+            before = parameter.detach().clone() if proof["optimizer_updates"] == 0 else None
+            result = original_step(*args, **kwargs)
+            if before is not None:
+                delta = float((parameter.detach() - before).float().abs().max().item())
+                loss = float(trainer.loss.detach().item())
+                if not math.isfinite(loss) or not math.isfinite(delta):
+                    raise RuntimeError(f"Nonfinite update on rank {rank}")
+                if delta > 0 and proof["backward_observed"]:
+                    proof.update(optimizer_updates=1, parameter_delta_abs_max=delta,
+                                 loss=loss, device=str(trainer.device),
+                                 gpu=torch.cuda.get_device_name(trainer.device),
+                                 elapsed_seconds=time.monotonic() - started)
+                    write_json(proof_path, proof)
+            return result
+        trainer.optimizer.step = measured_step
         # Assert the pinned trainer kept explicit resume overrides.
         if int(trainer.args.imgsz) != imgsz or int(trainer.args.batch) != batch:
             raise RuntimeError("Trainer silently reset requested imgsz/batch on resume")
@@ -103,7 +138,7 @@ def train(dataset, output, weights, *, kind="segment", epochs=20, batch=256, img
         epoch_gpu_peak[0] = peak
 
     def batch_end(trainer):
-        if smoke_seconds and time.monotonic() - started >= smoke_seconds:
+        if smoke_seconds and training_started[0] is not None and time.monotonic() - training_started[0] >= smoke_seconds:
             trainer.stop = True
 
     def model_saved(trainer):
@@ -135,6 +170,9 @@ def train(dataset, output, weights, *, kind="segment", epochs=20, batch=256, img
             write_json(output / "reduce_imgsz.request.json", dict(epoch=row["epoch"],
                        epoch_seconds=elapsed, requested_imgsz=512, resume=str(checkpoint)))
             trainer.stop = True  # trainer broadcasts rank0 stop after epoch callbacks
+        # Freeze an optimiser-bearing checkpoint before final_eval can strip last.pt.
+        resumable = output / "weights" / "resume.pt"
+        shutil.copyfile(trainer.last, resumable)
         if commit:
             commit()
         if volume:
@@ -155,6 +193,9 @@ def train(dataset, output, weights, *, kind="segment", epochs=20, batch=256, img
                 close_mosaic=5, fliplr=0. if kind == "pose" else .5,
                 flipud=0., degrees=0., deterministic=True)
     if rank_zero():
+        missing = [i for i in range(world) if not (output / f"rank{i}_training_proof.json").is_file()]
+        if missing:
+            raise RuntimeError(f"No actual forward/backward/update evidence for ranks {missing}")
         write_json(output / "completed.json", dict(dataset_sha256=snapshot_hash,
                    elapsed_seconds=time.monotonic() - started,
                    smoke=bool(smoke_seconds), last=str(output / "weights" / "last.pt")))
