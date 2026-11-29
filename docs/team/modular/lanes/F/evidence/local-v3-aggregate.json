@@ -1,0 +1,42 @@
+{
+  "schema_version": "rc-imitation-v1",
+  "test_fixture": false,
+  "counts": {
+    "attempted": 1,
+    "successful": 1,
+    "accepted": 1,
+    "excluded": 0,
+    "unsupported": 0
+  },
+  "action_semantics": "post_action_absolute_commanded_joint_targets_rad_and_absolute_gripper",
+  "observation_alignment": "measured_state_and_current_images_before_action",
+  "fps": 20,
+  "camera_order": [
+    "wrist",
+    "left",
+    "right"
+  ],
+  "partitions": {
+    "train": {
+      "root": "/private/tmp/f-aggregate-local2/train",
+      "repo_id": "vikkash27/f-aggregate-local2-train",
+      "episodes": 1,
+      "frames": 358,
+      "manifest_sha256": "0a299748cc793308cea1c316aa83aea0cdb14741830706e6d69a4da3935f5e23"
+    }
+  },
+  "image_storage": "h264_crf18_gop20",
+  "split_certification": {
+    "held_out_combinations": 0,
+    "reserved_evaluation_seeds": 0,
+    "office_rooms": 0,
+    "source_manifest_sha256": "504ee00fbab9a76861dd956774d5db77c66c2e7db16fa19d90b41ff7f5339d08"
+  },
+  "export_seconds": 26.713074499999493,
+  "bytes": 11425429,
+  "reload_verified": true,
+  "source_shards": [
+    "/private/tmp/f-export-shard2"
+  ],
+  "aggregate_seconds": 0.11227516700091655
+}

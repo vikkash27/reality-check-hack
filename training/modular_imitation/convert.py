@@ -6,7 +6,7 @@ from pathlib import Path
 from .records import CAMERAS, STATE_NAMES, audit, image_path, sha256
 
 
-def convert(paths, output, repo_id, *, fixture=False):
+def convert(paths, output, repo_id, *, fixture=False, videos=False):
     rows, counts = audit(paths)
     if not fixture and any(e.get('test_fixture') is True for _, e, ok in rows if ok):
         raise ValueError('Synthetic test fixtures cannot enter a real training dataset')
@@ -36,12 +36,15 @@ def convert(paths, output, repo_id, *, fixture=False):
     }
     for prefix in ('', 'goal_'):
         for camera in CAMERAS:
-            features[f'observation.images.{prefix}{camera}'] = {'dtype': 'image', 'shape': shape, 'names': ['height', 'width', 'channels']}
+            features[f'observation.images.{prefix}{camera}'] = {'dtype': 'video' if videos else 'image', 'shape': shape, 'names': ['height', 'width', 'channels']}
+    from lerobot.configs.video import RGBEncoderConfig
+    encoder = RGBEncoderConfig(vcodec='h264', crf=18, g=20, preset='fast') if videos else None
     output.mkdir(parents=True)
     summary = {'schema_version': 'rc-imitation-v1', 'test_fixture': fixture, 'counts': counts,
                'action_semantics': 'post_action_absolute_commanded_joint_targets_rad_and_absolute_gripper',
                'observation_alignment': 'measured_state_and_current_images_before_action',
-               'fps': 20, 'camera_order': list(CAMERAS), 'partitions': {}}
+               'fps': 20, 'camera_order': list(CAMERAS), 'partitions': {},
+               'image_storage': 'h264_crf18_gop20' if videos else 'lossless_parquet_png'}
     for split in ('train', 'val', 'test'):
         episodes = [(p, e) for p, e in selected if e['split'] == split]
         if not episodes:
@@ -49,7 +52,8 @@ def convert(paths, output, repo_id, *, fixture=False):
         root = output / split
         dataset = LeRobotDataset.create(repo_id=f'{repo_id}-{split}', root=root, fps=20,
                                         robot_type='ur12e_robotiq_2f140', features=features,
-                                        use_videos=False, image_writer_threads=4)
+                                        use_videos=videos, image_writer_threads=4,
+                                        video_backend='pyav' if videos else None, rgb_encoder=encoder)
         provenance = root / 'provenance'
         provenance.mkdir()
         manifest = []
@@ -96,9 +100,10 @@ def main():
     parser.add_argument('--repo-id', required=True)
     parser.add_argument('--test-fixture', action='store_true')
     parser.add_argument('--audit-only', action='store_true')
+    parser.add_argument('--videos', action='store_true')
     args = parser.parse_args()
     paths = list(args.episodes.rglob('episode.json'))
-    result = audit(paths)[1] if args.audit_only else convert(paths, args.output, args.repo_id, fixture=args.test_fixture)
+    result = audit(paths)[1] if args.audit_only else convert(paths, args.output, args.repo_id, fixture=args.test_fixture, videos=args.videos)
     print(json.dumps(result, indent=2))
 
 if __name__ == '__main__':

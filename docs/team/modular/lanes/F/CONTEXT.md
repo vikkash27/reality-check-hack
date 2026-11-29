@@ -1,0 +1,23 @@
+# F demonstration collection
+
+Task ID MOD-F-DEMO-DAGGER. Human owner Vikkash. Agent core Codex worker. Input e1648d03cbc4a7f2064ee17f354805fed6b4633a. Branch data/mod-demo-dagger. Owned paths data_pipeline/modular_coverage/modal_demos.py and this lane. Acceptance uses exact recorder replay, training.modular_imitation.records.validate_episode, LeRobot v3 reload and disjoint parent/seed/room/phrase splits.
+
+At 01:27 GMT, bounded single-parent pilot ap-7l9koBKdPOG1Fh9yErePpo is running. Receipt path rc-data:/demos/f-demo-pilot-20261129-0126/progress.json. App ap-y3LwHAudjH21A5IgPlbDoW failed in local selection before execution due CLI NumPy absence. App ap-mV7fnqGRS3SASYPnxHZIGP failed during remote module import. Both defects are corrected. The current cloud launch moves selection into pinned image and handles Modal remote module paths.
+
+Production will use dedicated Volume rc-modular-demos-20261129-f1. Raw replay PNGs stay ephemeral. Each successful replay archive is one immutable tar with SHA256, plus episode metadata and receipts. Every attempted scene records success, unsupported, steps, rejection, protective stop and requested/applied clamp row counts. Authoritative commands are actual post-action commanded targets in radians plus absolute gripper. Three current and three goal RGB views are aligned before the action at 20Hz.
+
+Budget cap $125 including retries. Rate for 2CPU/4GiB recorder is $0.1266 per worker hour. Production spend and 1k ETA await measured accepted throughput and converter fps. No 1k or 3k snapshot exists yet.
+
+Real source audit from C is verified at /private/tmp/c-expert-real-audit-v1.json. Official v3.0 revision39a058fa has59human plus31policy recordings, zero in-episode J6 jumps over pi, and arm actions equal next measured joint state. Those have achieved-state label provenance. No unconditional wrap correction is valid. Goal views and equivalence calibration must be resolved before combining with sim commanded targets.
+
+## First accepted cloud episode, 01:30 GMT
+
+App ap-I10kS6Lpnx9eGkrORcNqaY completed. Dedicated volume rc-modular-demos-20261129-f1 has /demos/f-demo-fullpilot-20261129-0128/progress.json and episodes/modular-38c09f457ce0ce2e39a2fb3f.receipt.json. It admitted 1/1, seed2000200, public-profile ours_tray_b16, real_cell,258steps,zero clamp rows or protective stops. Physical rollout1.485s, full recorder165.002s, controller wall178.994s. Exact replay and12recorder/records tests passed. Raw pilot TAR223621120bytes SHA256ff8004b6e0d64e436974010be81110b7a0de39ae9285062caf441e30fad76903. Measured recorder cost about$0.0058 plus controller overhead. The120s smoke failure was RGB replay time.
+
+At01:30, capped compact pilot ap-CgMGHub4opcOzUjDnpjSyJ is active, run f-demo-cappedcompact-20261129-0129b. Function handles are saved in calls.json. The preceding0129 launch failed its image build because pip installation followed local mounts. The replacement builds dependencies before mounts. There was no healthy duplicate. CPU threads are LP2,OMP1,OPENBLAS1. Recorders timeout1800s,retries2 with checksum-verified immutable receipt resume. Controllers run detached, commit each attempt and batches of20progress updates. A next wave must fit the worst-case retry reservation within$115, leaving$10for export/overheads.
+
+Local exact compact source verification passed for358frames. Three libx264rgb CRF0 streams plus3goalPNGs and metadata use82039615bytes. Compaction19.197s, rematerialisation17.017s. All1074decoded RGB frames have identical pixel SHA256 to the replay images. LeRobot H264CRF18GOP20sixview export uses11MiB and took14.73s locally,24.3trajectory frames/s. LeRobot v3 preserves numeric action/state/timestamps and instruction. Earlier GOP2 readback at3timestamps across6views gavePSNR35.93–38.27dB. GOP20 readback and cloud export timing remain pending.
+
+Projection from the single uncapped recorder assumes200productive workers and70%admission, giving roughly20minutes to1k and60minutes to3k before export. This is a planning bound from one success. A real200worker wave and accepted throughput remain unmeasured. Cost at165s per accepted recorder plus failed attempts is approximately$25for3k/70%,with export and retries additional.
+
+Training parent banks are generated once per task/profile and consumed without raw-offset guessing. IDs and seeds must be unique before spawn. Breadth starts with51training combinations acrosspublic/eval profiles. Productive routes then receive extra parents. All20held combinations remain excluded. Eval-only collection, real-data equivalence calibration and learner-stateDAgger remain pending.

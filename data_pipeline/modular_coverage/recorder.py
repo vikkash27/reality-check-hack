@@ -107,6 +107,8 @@ def verify_render(env, raw, rows, initial_hash, schema, output):
         goals[role] = str(path.relative_to(output))
     result = None
     for step, row in enumerate(rows):
+        if step % 100 == 0:
+            print(json.dumps(dict(stage="render_replay", frame=step, total_frames=len(rows))), flush=True)
         images = {}
         if set(raw.images) != set(ROLES):
             raise ValueError("missing current camera views")
@@ -260,9 +262,12 @@ def record_parent(
             teacher_policy = SimulatorTruthExpert(env, mujoco)
         else:
             teacher_policy = ExistingTeachers(env, mujoco)
+        stage_start = time.monotonic()
         rows, result, initial_target, initial_hash = record_trace(
             env, raw, teacher_policy, schema, max_steps, metadata["frames"]
         )
+        metadata["physics_seconds"] = time.monotonic() - stage_start
+        print(json.dumps(dict(stage="physics_complete", seconds=metadata["physics_seconds"], steps=len(rows), success=bool(result and result.success))), flush=True)
         metadata.update(
             initial_command_target=initial_target,
             initial_hash=initial_hash,
@@ -282,9 +287,11 @@ def record_parent(
             env.render = True
             env.configure_episode("three_view", max_steps, None)
             raw = env.reset(parent["seed"], {"profile": parent["profile"]})
+            stage_start = time.monotonic()
             metadata["goal_images"] = verify_render(
                 env, raw, rows, initial_hash, schema, output
             )
+            metadata["replay_render_seconds"] = time.monotonic() - stage_start
             metadata["replay_verified"] = True
         metadata["accepted"] = admission(
             metadata["success"],

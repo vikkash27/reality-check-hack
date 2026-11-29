@@ -1,0 +1,11 @@
+# DAgger intake and collection
+
+Learner checkpoint export and inference are required before collection. Freeze the learner source/model/runtime revisions, dataset revision and normalisation. The learner controls every applied action until a declared intervention. Every visited state retains its three current views, three goal views, instruction, measured joints, commanded-target history, parent identity and timestamp. Simulator truth is confined to the expert label side.
+
+At sampled learner-owned states, query the expert using that actual live state and current command target. Preserve the requested expert increment and absolute gripper command, expert goal/phase and label eligibility. To label the exact applied target, fork the recorded learner trajectory at the same state through deterministic reset and replay, apply the expert command through the unchanged engine step, and save its actual target. A label rejected for unsupported geometry, invalid expert history or protective stop remains recorded with rejection and never enters training.
+
+Corrective continuation starts from the visited state and follows expert actions until success, failure or the declared step budget. Keep its separate trajectory ID and the learner-prefix state identity. Count immediate expert-label eligibility, corrective continuation success, rejection, clamps and steps independently. Redemonstrations reset the same parent and receive a separate source field. Their actions belong to the expert-driven rollout and retain that provenance.
+
+Freeze validation parent IDs, rooms, phrases and seeds before the learner rollout. Training rows, prefixes, corrections, redemonstrations, windows and augmentations inherit the parent partition. The20held combinations and all reserved evaluation seeds stay eval-only. Keep DAgger revisions separate from immutable accepted-1000 and accepted-3000 expert snapshots. Retraining starts from a declared source snapshot and reports counts by source and intervention.
+
+No DAgger states have been collected. A learner checkpoint is currently unavailable to this lane. The simulator expert has measured support gaps, so failed/unsupported continuation cannot be relabelled as success. The staged controller currently generates expert-owned demonstration states only.
