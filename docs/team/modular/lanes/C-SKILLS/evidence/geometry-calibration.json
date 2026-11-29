@@ -1,0 +1,2476 @@
+{
+  "initial": {
+    "counts": {
+      "bolt_multiview_instances": 54,
+      "bolt_pose_fit_abstained": 1,
+      "bolt_visible_frames": 142,
+      "frames": 174,
+      "nut_multiview_instances": 4,
+      "nut_visible_frames": 12,
+      "parents": 29,
+      "washer_multiview_instances": 58,
+      "washer_visible_frames": 148
+    },
+    "measurement": "exact_render_raster_masks_and_camera",
+    "schema": "generic-role-uncertainty-v1",
+    "shards": [
+      {
+        "name": "mod-label-pilot-d-shard",
+        "records_sha256": "7f5d85842f674427a94c8a56d2270425088458fb3c9350d00f81982514350557"
+      },
+      {
+        "name": "rc-perception-smoke24-v4",
+        "records_sha256": "8816b3a719540aa516d774c89edf10b359d06bfe1d5c05afa8b6775423233b09"
+      }
+    ],
+    "statistics": {
+      "bolt_axis_angle_error_deg": {
+        "max": 179.93688078116628,
+        "median": 172.108337975754,
+        "n": 53,
+        "over_1": 49,
+        "over_6": 47,
+        "p90": 175.34929818186106,
+        "p95": 175.4009397363162
+      },
+      "bolt_fit_xy_error_mm": {
+        "max": 12.936009926339251,
+        "median": 5.46176868837314,
+        "n": 53,
+        "over_1": 47,
+        "over_6": 11,
+        "p90": 8.135984947274219,
+        "p95": 10.421496483207124
+      },
+      "bolt_simultaneous_role_disagreement_mm": {
+        "max": 488.0041346499188,
+        "median": 5.5756502113480115,
+        "n": 122,
+        "over_1": 120,
+        "over_6": 59,
+        "p90": 15.264003508351685,
+        "p95": 28.35623244259571
+      },
+      "bolt_single_left_model_residual_mm": {
+        "max": 481.9809307407099,
+        "median": 5.042173567284763,
+        "n": 46,
+        "over_1": 46,
+        "over_6": 17,
+        "p90": 14.91357332699879,
+        "p95": 22.895007802393156
+      },
+      "bolt_single_right_model_residual_mm": {
+        "max": 44.16681897934931,
+        "median": 4.121127809003125,
+        "n": 43,
+        "over_1": 43,
+        "over_6": 9,
+        "p90": 15.376655446730126,
+        "p95": 21.658243949611645
+      },
+      "bolt_single_wrist_model_residual_mm": {
+        "max": 7.203532474605139,
+        "median": 3.056579504297637,
+        "n": 53,
+        "over_1": 53,
+        "over_6": 3,
+        "p90": 5.439801930009719,
+        "p95": 5.9446545806900986
+      },
+      "bolt_triangulated_vertical_error_mm": {
+        "max": 32.65945683564174,
+        "median": 1.2568878205052174,
+        "n": 54,
+        "over_1": 32,
+        "over_6": 5,
+        "p90": 4.538613650170648,
+        "p95": 9.731123415749385
+      },
+      "bolt_triangulated_xy_error_mm": {
+        "max": 28.919840744687985,
+        "median": 5.573853453229733,
+        "n": 54,
+        "over_1": 48,
+        "over_6": 15,
+        "p90": 11.097165356496609,
+        "p95": 12.881367325298212
+      },
+      "bolt_triangulation_switch_false_slip_mm": {
+        "max": 51.66703081870191,
+        "median": 3.0648879991166553,
+        "n": 96,
+        "over_1": 89,
+        "over_6": 23,
+        "p90": 13.366893154966824,
+        "p95": 18.88439582757091
+      },
+      "nut_simultaneous_role_disagreement_mm": {
+        "max": 1.2832145637616792,
+        "median": 0.6877425019567697,
+        "n": 8,
+        "over_1": 4,
+        "over_6": 0,
+        "p90": 1.2831343551179035,
+        "p95": 1.2831744594397914
+      },
+      "nut_single_left_model_residual_mm": {
+        "max": 0.9251151487019256,
+        "median": 0.9125065904920455,
+        "n": 4,
+        "over_1": 0,
+        "over_6": 0,
+        "p90": 0.9250852517975287,
+        "p95": 0.9251002002497272
+      },
+      "nut_single_right_model_residual_mm": {
+        "max": 0.32691093436201885,
+        "median": 0.24139592032525828,
+        "n": 4,
+        "over_1": 0,
+        "over_6": 0,
+        "p90": 0.3269108821915941,
+        "p95": 0.32691090827680647
+      },
+      "nut_single_wrist_model_residual_mm": {
+        "max": 0.6442958931746258,
+        "median": 0.48790646901991835,
+        "n": 4,
+        "over_1": 0,
+        "over_6": 0,
+        "p90": 0.644136472206953,
+        "p95": 0.6442161826907894
+      },
+      "nut_stable_same_left_false_slip_mm": {
+        "max": 0.00013705985116143658,
+        "median": 0.00013649068848204743,
+        "n": 2,
+        "over_1": 0,
+        "over_6": 0,
+        "p90": 0.00013694601862555876,
+        "p95": 0.00013700293489349766
+      },
+      "nut_stable_same_right_false_slip_mm": {
+        "max": 3.100732439171028e-05,
+        "median": 2.938994694330037e-05,
+        "n": 2,
+        "over_1": 0,
+        "over_6": 0,
+        "p90": 3.06838489020283e-05,
+        "p95": 3.084558664686929e-05
+      },
+      "nut_stable_same_wrist_false_slip_mm": {
+        "max": 0.0005905914400236533,
+        "median": 0.0005013716148852581,
+        "n": 2,
+        "over_1": 0,
+        "over_6": 0,
+        "p90": 0.0005727474749959743,
+        "p95": 0.0005816694575098137
+      },
+      "nut_triangulated_vertical_error_mm": {
+        "max": 0.212601144473204,
+        "median": 0.16752351346967925,
+        "n": 4,
+        "over_1": 0,
+        "over_6": 0,
+        "p90": 0.2124641916071781,
+        "p95": 0.21253266804019105
+      },
+      "nut_triangulated_xy_error_mm": {
+        "max": 0.4206122334292119,
+        "median": 0.34374054954338845,
+        "n": 4,
+        "over_1": 0,
+        "over_6": 0,
+        "p90": 0.42060268011015833,
+        "p95": 0.42060745676968514
+      },
+      "nut_triangulation_switch_false_slip_mm": {
+        "max": 0.44716285916069104,
+        "median": 0.32843616915543694,
+        "n": 6,
+        "over_1": 0,
+        "over_6": 0,
+        "p90": 0.4468844248443854,
+        "p95": 0.4470236420025382
+      },
+      "washer_simultaneous_role_disagreement_mm": {
+        "max": 27.119184856007358,
+        "median": 0.7865632038970627,
+        "n": 110,
+        "over_1": 38,
+        "over_6": 12,
+        "p90": 6.163934574393088,
+        "p95": 11.506946965516368
+      },
+      "washer_single_left_model_residual_mm": {
+        "max": 14.619768976464655,
+        "median": 0.9303917937826304,
+        "n": 44,
+        "over_1": 18,
+        "over_6": 6,
+        "p90": 6.082610128044745,
+        "p95": 6.418090963558319
+      },
+      "washer_single_right_model_residual_mm": {
+        "max": 27.168303721893672,
+        "median": 0.5352073220461026,
+        "n": 58,
+        "over_1": 10,
+        "over_6": 7,
+        "p90": 6.1613289222778125,
+        "p95": 14.05470878778593
+      },
+      "washer_single_wrist_model_residual_mm": {
+        "max": 5.812233572979748,
+        "median": 0.34724546034584325,
+        "n": 46,
+        "over_1": 2,
+        "over_6": 0,
+        "p90": 0.7320654951461192,
+        "p95": 0.9170295356785793
+      },
+      "washer_stable_same_left_false_slip_mm": {
+        "max": 0.0013645521144049024,
+        "median": 0.0009148141213324832,
+        "n": 20,
+        "over_1": 0,
+        "over_6": 0,
+        "p90": 0.0012183695233855475,
+        "p95": 0.0012289905822224576
+      },
+      "washer_stable_same_right_false_slip_mm": {
+        "max": 0.07129366038113952,
+        "median": 0.00024297527455585725,
+        "n": 27,
+        "over_1": 0,
+        "over_6": 0,
+        "p90": 0.000347220753531381,
+        "p95": 0.00036557740452622715
+      },
+      "washer_stable_same_wrist_false_slip_mm": {
+        "max": 0.0005410476061230603,
+        "median": 0.00046787098105609926,
+        "n": 21,
+        "over_1": 0,
+        "over_6": 0,
+        "p90": 0.0005194275144484308,
+        "p95": 0.0005223237506483382
+      },
+      "washer_triangulated_vertical_error_mm": {
+        "max": 7.260415013645376,
+        "median": 0.28604774067598915,
+        "n": 58,
+        "over_1": 10,
+        "over_6": 1,
+        "p90": 1.9154976197208762,
+        "p95": 4.2457742524214686
+      },
+      "washer_triangulated_xy_error_mm": {
+        "max": 11.11814575577618,
+        "median": 0.3707434333932632,
+        "n": 58,
+        "over_1": 15,
+        "over_6": 7,
+        "p90": 7.8165953281384715,
+        "p95": 9.65653742538943
+      },
+      "washer_triangulation_switch_false_slip_mm": {
+        "max": 19.372770878884253,
+        "median": 0.37309477960474446,
+        "n": 78,
+        "over_1": 18,
+        "over_6": 3,
+        "p90": 4.3786956445849325,
+        "p95": 5.789339704871348
+      },
+      "wrist_depth_mm": {
+        "max": 701.1809699166887,
+        "median": 602.374266059649,
+        "n": 103,
+        "over_1": 103,
+        "over_6": 103,
+        "p90": 683.2939719511526,
+        "p95": 686.1130940339325
+      },
+      "wrist_keypoint_integer_quantization_error_mm": {
+        "max": 1.1668797109399227,
+        "median": 0.6882442493282257,
+        "n": 422,
+        "over_1": 22,
+        "over_6": 0,
+        "p90": 0.9198233257484062,
+        "p95": 1.0022825955442103
+      },
+      "wrist_mm_per_px_least_sensitive_direction": {
+        "max": 2.7117839914088666,
+        "median": 2.0532716355208964,
+        "n": 103,
+        "over_1": 103,
+        "over_6": 0,
+        "p90": 2.5036657187776097,
+        "p95": 2.631872148391662
+      }
+    },
+    "weights_manifest_sha256": null
+  },
+  "initial_code": "483145d761d376baa24825deba81744638d3706c",
+  "taper_and_centroid_revision": {
+    "counts": {
+      "bolt_current_right_head_sign": 26,
+      "bolt_goal_right_head_sign": 27,
+      "bolt_multiview_instances": 54,
+      "bolt_pose_fit_abstained": 1,
+      "bolt_visible_frames": 142,
+      "frames": 174,
+      "nut_multiview_instances": 4,
+      "nut_visible_frames": 12,
+      "parents": 29,
+      "washer_multiview_instances": 58,
+      "washer_visible_frames": 148
+    },
+    "measurement": "exact_render_raster_masks_and_camera",
+    "sample_rows": [
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "1c49988683b9f2d784a545b9",
+        "phase": "current",
+        "reprojection_error_mm": 0.892638385040198,
+        "role_disagreement_mm": {
+          "left-right": 10.9849782666622,
+          "wrist-left": 10.975042291939944,
+          "wrist-right": 4.288212937648196
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m12",
+        "instance": 2,
+        "parent_id": "1c49988683b9f2d784a545b9",
+        "phase": "current",
+        "reprojection_error_mm": 0.23567541939219774,
+        "role_disagreement_mm": {
+          "wrist-right": 0.7378757345560019
+        },
+        "views": [
+          "wrist",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m20",
+        "instance": 3,
+        "parent_id": "1c49988683b9f2d784a545b9",
+        "phase": "current",
+        "reprojection_error_mm": 3.4762539184734234,
+        "role_disagreement_mm": {
+          "left-right": 5.505321589519129,
+          "wrist-left": 5.7156918587609225,
+          "wrist-right": 0.22928230283195603
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "1c49988683b9f2d784a545b9",
+        "phase": "goal",
+        "reprojection_error_mm": 1.6461154794023871,
+        "role_disagreement_mm": {
+          "left-right": 4.991475507249139,
+          "wrist-left": 7.252418126477583,
+          "wrist-right": 3.834890289615646
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m12",
+        "instance": 2,
+        "parent_id": "1c49988683b9f2d784a545b9",
+        "phase": "goal",
+        "reprojection_error_mm": 0.23573523415283798,
+        "role_disagreement_mm": {
+          "wrist-right": 0.7378395554746203
+        },
+        "views": [
+          "wrist",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m20",
+        "instance": 3,
+        "parent_id": "1c49988683b9f2d784a545b9",
+        "phase": "goal",
+        "reprojection_error_mm": 3.4760997992920526,
+        "role_disagreement_mm": {
+          "left-right": 5.505225228022863,
+          "wrist-left": 5.7154319154745234,
+          "wrist-right": 0.2290518885476713
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m12",
+        "instance": 2,
+        "parent_id": "183e999252f9abf5d3bff5f2",
+        "phase": "current",
+        "reprojection_error_mm": 0.04031145932052658,
+        "role_disagreement_mm": {
+          "wrist-right": 0.8015102102019647
+        },
+        "views": [
+          "wrist",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m16",
+        "instance": 3,
+        "parent_id": "183e999252f9abf5d3bff5f2",
+        "phase": "current",
+        "reprojection_error_mm": 0.32198105810484234,
+        "role_disagreement_mm": {
+          "left-right": 0.9052905218669447,
+          "wrist-left": 0.963776561733661,
+          "wrist-right": 0.08670130172023109
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "183e999252f9abf5d3bff5f2",
+        "phase": "current",
+        "reprojection_error_mm": 4.5827050271871785,
+        "role_disagreement_mm": {
+          "left-right": 30.360031978668776
+        },
+        "views": [
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "183e999252f9abf5d3bff5f2",
+        "phase": "goal",
+        "reprojection_error_mm": 0.47797450596218594,
+        "role_disagreement_mm": {
+          "wrist-left": 3.07058793617838
+        },
+        "views": [
+          "wrist",
+          "left"
+        ]
+      },
+      {
+        "class": "washer_m12",
+        "instance": 2,
+        "parent_id": "183e999252f9abf5d3bff5f2",
+        "phase": "goal",
+        "reprojection_error_mm": 0.040317682038863836,
+        "role_disagreement_mm": {
+          "wrist-right": 0.801354790453863
+        },
+        "views": [
+          "wrist",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m16",
+        "instance": 3,
+        "parent_id": "183e999252f9abf5d3bff5f2",
+        "phase": "goal",
+        "reprojection_error_mm": 0.32216499649870667,
+        "role_disagreement_mm": {
+          "left-right": 0.9045183647674615,
+          "wrist-left": 0.9632585153979606,
+          "wrist-right": 0.08705154836483185
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "db3eaf3c01d8e6624a157b86",
+        "phase": "current",
+        "reprojection_error_mm": 1.6888824898956822,
+        "role_disagreement_mm": {
+          "left-right": 6.913520379157599,
+          "wrist-left": 7.859330120638232,
+          "wrist-right": 1.1974793186965076
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "db3eaf3c01d8e6624a157b86",
+        "phase": "goal",
+        "reprojection_error_mm": 1.9253491517220038,
+        "role_disagreement_mm": {
+          "wrist-left": 1.5473687221587358
+        },
+        "views": [
+          "wrist",
+          "left"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "ff2e7b0b4f462cc7653ce76f",
+        "phase": "current",
+        "reprojection_error_mm": 3.37851014691446,
+        "role_disagreement_mm": {
+          "wrist-right": 14.091516800768558
+        },
+        "views": [
+          "wrist",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m12",
+        "instance": 2,
+        "parent_id": "ff2e7b0b4f462cc7653ce76f",
+        "phase": "current",
+        "reprojection_error_mm": 0.08276768706776302,
+        "role_disagreement_mm": {
+          "wrist-right": 0.17319653175918043
+        },
+        "views": [
+          "wrist",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "ff2e7b0b4f462cc7653ce76f",
+        "phase": "goal",
+        "reprojection_error_mm": 1.8263484497736215,
+        "role_disagreement_mm": {
+          "left-right": 5.203577594460006,
+          "wrist-left": 7.19960781374241,
+          "wrist-right": 4.883240145221241
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m12",
+        "instance": 2,
+        "parent_id": "ff2e7b0b4f462cc7653ce76f",
+        "phase": "goal",
+        "reprojection_error_mm": 0.08273050536607543,
+        "role_disagreement_mm": {
+          "wrist-right": 0.173169504044694
+        },
+        "views": [
+          "wrist",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "27a91bae19fe54d783fe0c88",
+        "phase": "current",
+        "reprojection_error_mm": 1.1250935513141023,
+        "role_disagreement_mm": {
+          "left-right": 7.0679131871263206,
+          "wrist-left": 6.686078306373295,
+          "wrist-right": 2.758927804614282
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m12",
+        "instance": 2,
+        "parent_id": "27a91bae19fe54d783fe0c88",
+        "phase": "current",
+        "reprojection_error_mm": 0.2715790950330285,
+        "role_disagreement_mm": {
+          "left-right": 2.1154628562204882,
+          "wrist-left": 2.419500109153938,
+          "wrist-right": 0.9849031709890995
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m20",
+        "instance": 4,
+        "parent_id": "27a91bae19fe54d783fe0c88",
+        "phase": "current",
+        "reprojection_error_mm": 0.06984944496068206,
+        "role_disagreement_mm": {
+          "wrist-right": 0.5041926673425287
+        },
+        "views": [
+          "wrist",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "27a91bae19fe54d783fe0c88",
+        "phase": "goal",
+        "reprojection_error_mm": 1.4432740494937482,
+        "role_disagreement_mm": {
+          "left-right": 4.291432289497696,
+          "wrist-left": 6.138799255900634,
+          "wrist-right": 3.5682344845841913
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m12",
+        "instance": 2,
+        "parent_id": "27a91bae19fe54d783fe0c88",
+        "phase": "goal",
+        "reprojection_error_mm": 0.266256938364161,
+        "role_disagreement_mm": {
+          "left-right": 2.0545415951108996,
+          "wrist-left": 2.420096905685247,
+          "wrist-right": 1.0269359179355249
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m20",
+        "instance": 4,
+        "parent_id": "27a91bae19fe54d783fe0c88",
+        "phase": "goal",
+        "reprojection_error_mm": 0.06983962969504973,
+        "role_disagreement_mm": {
+          "wrist-right": 0.5040678048793826
+        },
+        "views": [
+          "wrist",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "7cc9b18baa6975a278ecad50",
+        "phase": "current",
+        "reprojection_error_mm": 0.4557959158066448,
+        "role_disagreement_mm": {
+          "wrist-right": 3.742331191460851
+        },
+        "views": [
+          "wrist",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "7cc9b18baa6975a278ecad50",
+        "phase": "goal",
+        "reprojection_error_mm": 1.8848729682241034,
+        "role_disagreement_mm": {
+          "left-right": 5.549796550084512,
+          "wrist-left": 7.410008577334458,
+          "wrist-right": 2.74358585352019
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "6a5c4aedc4e7557699484c03",
+        "phase": "current",
+        "reprojection_error_mm": 12.1598312191375,
+        "role_disagreement_mm": {
+          "left-right": 22.861201364409187,
+          "wrist-left": 24.223559719389208,
+          "wrist-right": 2.2509511052334914
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "6a5c4aedc4e7557699484c03",
+        "phase": "goal",
+        "reprojection_error_mm": 3.5441092426397747,
+        "role_disagreement_mm": {
+          "left-right": 7.536047107229379,
+          "wrist-left": 3.1125430266278795,
+          "wrist-right": 6.269748613020551
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "8432503b0d3269c976c5d588",
+        "phase": "current",
+        "reprojection_error_mm": 1.7912997376038347,
+        "role_disagreement_mm": {
+          "left-right": 11.672036614872358,
+          "wrist-left": 11.462068318713705,
+          "wrist-right": 1.9466267112100633
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "8432503b0d3269c976c5d588",
+        "phase": "goal",
+        "reprojection_error_mm": 0.8266620142635114,
+        "role_disagreement_mm": {
+          "wrist-left": 2.8442669448273405
+        },
+        "views": [
+          "wrist",
+          "left"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "479b0b870e1b20be748ed60d",
+        "phase": "current",
+        "reprojection_error_mm": 2.20241413631712,
+        "role_disagreement_mm": {
+          "wrist-right": 5.780681927673059
+        },
+        "views": [
+          "wrist",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m12",
+        "instance": 2,
+        "parent_id": "479b0b870e1b20be748ed60d",
+        "phase": "current",
+        "reprojection_error_mm": 0.10719294591891872,
+        "role_disagreement_mm": {
+          "wrist-right": 0.3556756794385294
+        },
+        "views": [
+          "wrist",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "479b0b870e1b20be748ed60d",
+        "phase": "goal",
+        "reprojection_error_mm": 1.642203502877321,
+        "role_disagreement_mm": {
+          "wrist-left": 1.1067251176679378
+        },
+        "views": [
+          "wrist",
+          "left"
+        ]
+      },
+      {
+        "class": "washer_m12",
+        "instance": 2,
+        "parent_id": "479b0b870e1b20be748ed60d",
+        "phase": "goal",
+        "reprojection_error_mm": 0.10715363536110617,
+        "role_disagreement_mm": {
+          "wrist-right": 0.3555102793182571
+        },
+        "views": [
+          "wrist",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "66018b46da6e15c391d20658",
+        "phase": "current",
+        "reprojection_error_mm": 1.3116463659955726,
+        "role_disagreement_mm": {
+          "left-right": 12.663025731060674,
+          "wrist-left": 11.485459387727289,
+          "wrist-right": 2.8923089005664036
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m12",
+        "instance": 2,
+        "parent_id": "66018b46da6e15c391d20658",
+        "phase": "current",
+        "reprojection_error_mm": 0.29961588732221867,
+        "role_disagreement_mm": {
+          "left-right": 1.0153173959477024,
+          "wrist-left": 0.8566315659511198,
+          "wrist-right": 0.26726065487461553
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m20",
+        "instance": 3,
+        "parent_id": "66018b46da6e15c391d20658",
+        "phase": "current",
+        "reprojection_error_mm": 0.08704860220178125,
+        "role_disagreement_mm": {
+          "left-right": 0.4530294633715785,
+          "wrist-left": 0.513722832771318,
+          "wrist-right": 0.08310520484033761
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "66018b46da6e15c391d20658",
+        "phase": "goal",
+        "reprojection_error_mm": 0.2105726700726146,
+        "role_disagreement_mm": {
+          "wrist-left": 2.0405130970796073
+        },
+        "views": [
+          "wrist",
+          "left"
+        ]
+      },
+      {
+        "class": "washer_m12",
+        "instance": 2,
+        "parent_id": "66018b46da6e15c391d20658",
+        "phase": "goal",
+        "reprojection_error_mm": 0.2997306370537764,
+        "role_disagreement_mm": {
+          "left-right": 1.0145235873450342,
+          "wrist-left": 0.8558069642985355,
+          "wrist-right": 0.266923042194382
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m20",
+        "instance": 3,
+        "parent_id": "66018b46da6e15c391d20658",
+        "phase": "goal",
+        "reprojection_error_mm": 0.0868406293364594,
+        "role_disagreement_mm": {
+          "left-right": 0.45200471553864546,
+          "wrist-left": 0.512725870223688,
+          "wrist-right": 0.08297721389199501
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "11bc6a00ed6d65d3ee78f0ee",
+        "phase": "current",
+        "reprojection_error_mm": 1.0373095036442115,
+        "role_disagreement_mm": {
+          "left-right": 7.773600823440127,
+          "wrist-left": 7.0056833090235795,
+          "wrist-right": 3.2258544750630738
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "11bc6a00ed6d65d3ee78f0ee",
+        "phase": "goal",
+        "reprojection_error_mm": 1.6877768658482464,
+        "role_disagreement_mm": {
+          "left-right": 3.3426937852189416,
+          "wrist-left": 3.3202996169467416,
+          "wrist-right": 1.0899365616907133
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "51f09c7152b967ca38602462",
+        "phase": "current",
+        "reprojection_error_mm": 0.24132536182375064,
+        "role_disagreement_mm": {
+          "wrist-right": 1.8670738388158319
+        },
+        "views": [
+          "wrist",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m16",
+        "instance": 3,
+        "parent_id": "51f09c7152b967ca38602462",
+        "phase": "current",
+        "reprojection_error_mm": 0.8067886862177227,
+        "role_disagreement_mm": {
+          "left-right": 1.9004343082453377
+        },
+        "views": [
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m20",
+        "instance": 4,
+        "parent_id": "51f09c7152b967ca38602462",
+        "phase": "current",
+        "reprojection_error_mm": 6.213016133097595,
+        "role_disagreement_mm": {
+          "left-right": 13.875910979647056
+        },
+        "views": [
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "51f09c7152b967ca38602462",
+        "phase": "goal",
+        "reprojection_error_mm": 1.181632983928169,
+        "role_disagreement_mm": {
+          "wrist-left": 3.0904386446275156
+        },
+        "views": [
+          "wrist",
+          "left"
+        ]
+      },
+      {
+        "class": "washer_m16",
+        "instance": 3,
+        "parent_id": "51f09c7152b967ca38602462",
+        "phase": "goal",
+        "reprojection_error_mm": 0.8067886862177227,
+        "role_disagreement_mm": {
+          "left-right": 1.9005939416337225
+        },
+        "views": [
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m20",
+        "instance": 4,
+        "parent_id": "51f09c7152b967ca38602462",
+        "phase": "goal",
+        "reprojection_error_mm": 6.213016133097595,
+        "role_disagreement_mm": {
+          "left-right": 13.875758096748141
+        },
+        "views": [
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "6fd179a262776c68e37c1555",
+        "phase": "current",
+        "reprojection_error_mm": 0.6964002128439543,
+        "role_disagreement_mm": {
+          "left-right": 14.451628843737316,
+          "wrist-left": 15.354267359975498,
+          "wrist-right": 4.336486307300019
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m12",
+        "instance": 2,
+        "parent_id": "6fd179a262776c68e37c1555",
+        "phase": "current",
+        "reprojection_error_mm": 0.1044983195433534,
+        "role_disagreement_mm": {
+          "wrist-right": 0.26480067989696543
+        },
+        "views": [
+          "wrist",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m16",
+        "instance": 3,
+        "parent_id": "6fd179a262776c68e37c1555",
+        "phase": "current",
+        "reprojection_error_mm": 0.45290061259260034,
+        "role_disagreement_mm": {
+          "left-right": 1.1542555146412208,
+          "wrist-left": 1.246705674006804,
+          "wrist-right": 0.8689281505208459
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "6fd179a262776c68e37c1555",
+        "phase": "goal",
+        "reprojection_error_mm": 5.78221128655109,
+        "role_disagreement_mm": {
+          "left-right": 13.461565246590627,
+          "wrist-left": 4.715781551865462,
+          "wrist-right": 8.868066277476334
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m12",
+        "instance": 2,
+        "parent_id": "6fd179a262776c68e37c1555",
+        "phase": "goal",
+        "reprojection_error_mm": 0.10447389395073152,
+        "role_disagreement_mm": {
+          "wrist-right": 0.2647946058750483
+        },
+        "views": [
+          "wrist",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m16",
+        "instance": 3,
+        "parent_id": "6fd179a262776c68e37c1555",
+        "phase": "goal",
+        "reprojection_error_mm": 0.45276527317471327,
+        "role_disagreement_mm": {
+          "left-right": 1.1553368669876045,
+          "wrist-left": 1.2473489685543384,
+          "wrist-right": 0.8688409692829563
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "ee52f5fa0a3b15359984ebe8",
+        "phase": "current",
+        "reprojection_error_mm": 2.084790619201686,
+        "role_disagreement_mm": {
+          "wrist-right": 4.7387448986118
+        },
+        "views": [
+          "wrist",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m12",
+        "instance": 2,
+        "parent_id": "ee52f5fa0a3b15359984ebe8",
+        "phase": "current",
+        "reprojection_error_mm": 0.05033275007310307,
+        "role_disagreement_mm": {
+          "wrist-right": 0.2986240802718458
+        },
+        "views": [
+          "wrist",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m16",
+        "instance": 3,
+        "parent_id": "ee52f5fa0a3b15359984ebe8",
+        "phase": "current",
+        "reprojection_error_mm": 3.283226528282391,
+        "role_disagreement_mm": {
+          "left-right": 0.8102730924163833,
+          "wrist-left": 6.931802004435446,
+          "wrist-right": 6.164261374657548
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m20",
+        "instance": 4,
+        "parent_id": "ee52f5fa0a3b15359984ebe8",
+        "phase": "current",
+        "reprojection_error_mm": 3.979914823700882,
+        "role_disagreement_mm": {
+          "left-right": 8.611689724688727
+        },
+        "views": [
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "ee52f5fa0a3b15359984ebe8",
+        "phase": "goal",
+        "reprojection_error_mm": 2.076437005596532,
+        "role_disagreement_mm": {
+          "left-right": 5.2085442537041375,
+          "wrist-left": 7.63868640369356,
+          "wrist-right": 3.743798123745156
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m12",
+        "instance": 2,
+        "parent_id": "ee52f5fa0a3b15359984ebe8",
+        "phase": "goal",
+        "reprojection_error_mm": 0.05031597639992588,
+        "role_disagreement_mm": {
+          "wrist-right": 0.29841688769565466
+        },
+        "views": [
+          "wrist",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m16",
+        "instance": 3,
+        "parent_id": "ee52f5fa0a3b15359984ebe8",
+        "phase": "goal",
+        "reprojection_error_mm": 3.282943262943515,
+        "role_disagreement_mm": {
+          "left-right": 0.8101977002903972,
+          "wrist-left": 6.931601814783614,
+          "wrist-right": 6.163898263252593
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m20",
+        "instance": 4,
+        "parent_id": "ee52f5fa0a3b15359984ebe8",
+        "phase": "goal",
+        "reprojection_error_mm": 3.979914823700882,
+        "role_disagreement_mm": {
+          "left-right": 8.611733360677567
+        },
+        "views": [
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "25522ee962ca69fd4072a5e1",
+        "phase": "current",
+        "reprojection_error_mm": 2.0016959383664026,
+        "role_disagreement_mm": {
+          "left-right": 7.881928468506582,
+          "wrist-left": 5.353983316573745,
+          "wrist-right": 2.67319906825656
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "25522ee962ca69fd4072a5e1",
+        "phase": "goal",
+        "reprojection_error_mm": 1.5150654999902533,
+        "role_disagreement_mm": {
+          "wrist-left": 2.9887581992336356
+        },
+        "views": [
+          "wrist",
+          "left"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "2fd0617f350650b83c259365",
+        "phase": "current",
+        "reprojection_error_mm": 0.568497114052336,
+        "role_disagreement_mm": {
+          "wrist-right": 2.558324464980861
+        },
+        "views": [
+          "wrist",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m12",
+        "instance": 2,
+        "parent_id": "2fd0617f350650b83c259365",
+        "phase": "current",
+        "reprojection_error_mm": 0.219366053312372,
+        "role_disagreement_mm": {
+          "left-right": 0.4095085058599669,
+          "wrist-left": 0.5922300041858133,
+          "wrist-right": 0.40182176386693497
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m20",
+        "instance": 4,
+        "parent_id": "2fd0617f350650b83c259365",
+        "phase": "current",
+        "reprojection_error_mm": 0.06466634131646108,
+        "role_disagreement_mm": {
+          "wrist-right": 0.2760842763591518
+        },
+        "views": [
+          "wrist",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m16",
+        "instance": 3,
+        "parent_id": "2fd0617f350650b83c259365",
+        "phase": "current",
+        "reprojection_error_mm": 0.07454172581574298,
+        "role_disagreement_mm": {
+          "left-right": 0.6155545131694389
+        },
+        "views": [
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "2fd0617f350650b83c259365",
+        "phase": "goal",
+        "reprojection_error_mm": 5.000844014415113,
+        "role_disagreement_mm": {
+          "left-right": 9.036355761945611,
+          "wrist-left": 2.408336127979482,
+          "wrist-right": 6.638221987304539
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m12",
+        "instance": 2,
+        "parent_id": "2fd0617f350650b83c259365",
+        "phase": "goal",
+        "reprojection_error_mm": 0.21941981880770084,
+        "role_disagreement_mm": {
+          "left-right": 0.40980622864568017,
+          "wrist-left": 0.5929441531419529,
+          "wrist-right": 0.4020496564032845
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m20",
+        "instance": 4,
+        "parent_id": "2fd0617f350650b83c259365",
+        "phase": "goal",
+        "reprojection_error_mm": 0.0645993241791509,
+        "role_disagreement_mm": {
+          "wrist-right": 0.2761818063139427
+        },
+        "views": [
+          "wrist",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m16",
+        "instance": 3,
+        "parent_id": "2fd0617f350650b83c259365",
+        "phase": "goal",
+        "reprojection_error_mm": 0.07454172581574298,
+        "role_disagreement_mm": {
+          "left-right": 0.6161401017263836
+        },
+        "views": [
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "aa3fb332d7675acafa1cfbb4",
+        "phase": "current",
+        "reprojection_error_mm": 0.38754615318617214,
+        "role_disagreement_mm": {
+          "wrist-right": 2.2011398762236967
+        },
+        "views": [
+          "wrist",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "aa3fb332d7675acafa1cfbb4",
+        "phase": "goal",
+        "reprojection_error_mm": 2.7226470638018774,
+        "role_disagreement_mm": {
+          "left-right": 4.885815077246119,
+          "wrist-left": 1.6532593165665423,
+          "wrist-right": 5.221604958721759
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "1edb6a4e1220ff1f3d99ae0b",
+        "phase": "current",
+        "reprojection_error_mm": 0.9610985965911559,
+        "role_disagreement_mm": {
+          "left-right": 9.580406016943233,
+          "wrist-left": 9.349736878483759,
+          "wrist-right": 3.667996310303502
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m12",
+        "instance": 2,
+        "parent_id": "1edb6a4e1220ff1f3d99ae0b",
+        "phase": "current",
+        "reprojection_error_mm": 0.1768867071410118,
+        "role_disagreement_mm": {
+          "wrist-right": 0.5447383791370176
+        },
+        "views": [
+          "wrist",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m16",
+        "instance": 3,
+        "parent_id": "1edb6a4e1220ff1f3d99ae0b",
+        "phase": "current",
+        "reprojection_error_mm": 0.002905795363566606,
+        "role_disagreement_mm": {
+          "wrist-right": 0.221338024939394
+        },
+        "views": [
+          "wrist",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m20",
+        "instance": 4,
+        "parent_id": "1edb6a4e1220ff1f3d99ae0b",
+        "phase": "current",
+        "reprojection_error_mm": 7.294010895444876,
+        "role_disagreement_mm": {
+          "left-right": 17.050489884622706
+        },
+        "views": [
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "1edb6a4e1220ff1f3d99ae0b",
+        "phase": "goal",
+        "reprojection_error_mm": 2.0114943505749348,
+        "role_disagreement_mm": {
+          "left-right": 5.174143561168984,
+          "wrist-left": 7.463976641578282,
+          "wrist-right": 3.6806371686767734
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m12",
+        "instance": 2,
+        "parent_id": "1edb6a4e1220ff1f3d99ae0b",
+        "phase": "goal",
+        "reprojection_error_mm": 0.17687154011065298,
+        "role_disagreement_mm": {
+          "wrist-right": 0.5446017892762017
+        },
+        "views": [
+          "wrist",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m16",
+        "instance": 3,
+        "parent_id": "1edb6a4e1220ff1f3d99ae0b",
+        "phase": "goal",
+        "reprojection_error_mm": 0.0029303555541607975,
+        "role_disagreement_mm": {
+          "wrist-right": 0.22118174817432057
+        },
+        "views": [
+          "wrist",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m20",
+        "instance": 4,
+        "parent_id": "1edb6a4e1220ff1f3d99ae0b",
+        "phase": "goal",
+        "reprojection_error_mm": 7.294010895444876,
+        "role_disagreement_mm": {
+          "left-right": 17.050240232984045
+        },
+        "views": [
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "cb2d2dfba7d59a91c4903058",
+        "phase": "current",
+        "reprojection_error_mm": 1.741162591559183,
+        "role_disagreement_mm": {
+          "left-right": 6.177418244744387,
+          "wrist-left": 5.601503872611511,
+          "wrist-right": 0.5762061306298415
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "cb2d2dfba7d59a91c4903058",
+        "phase": "goal",
+        "reprojection_error_mm": 1.7575913152074316,
+        "role_disagreement_mm": {
+          "wrist-left": 2.010233284771224
+        },
+        "views": [
+          "wrist",
+          "left"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "eaf75de0dd5fdc1c6de46974",
+        "phase": "current",
+        "reprojection_error_mm": 9.396264134456796,
+        "role_disagreement_mm": {
+          "left-right": 13.660913724107942,
+          "wrist-left": 13.080287273731729,
+          "wrist-right": 0.7438172035164461
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "eaf75de0dd5fdc1c6de46974",
+        "phase": "goal",
+        "reprojection_error_mm": 0.8989632693045955,
+        "role_disagreement_mm": {
+          "wrist-left": 3.141972035192697
+        },
+        "views": [
+          "wrist",
+          "left"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "ac043523e471fc9c5499d957",
+        "phase": "current",
+        "reprojection_error_mm": 0.5332603336729428,
+        "role_disagreement_mm": {
+          "wrist-right": 9.279646513634974
+        },
+        "views": [
+          "wrist",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "ac043523e471fc9c5499d957",
+        "phase": "goal",
+        "reprojection_error_mm": 1.5951832938420911,
+        "role_disagreement_mm": {
+          "left-right": 4.685118211951983,
+          "wrist-left": 6.387507703565451,
+          "wrist-right": 3.9739894170665626
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "111303adba491d2dfa122f31",
+        "phase": "current",
+        "reprojection_error_mm": 1.0645689791362045,
+        "role_disagreement_mm": {
+          "left-right": 11.608870320547117,
+          "wrist-left": 10.429909931041818,
+          "wrist-right": 2.614155448373867
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "111303adba491d2dfa122f31",
+        "phase": "goal",
+        "reprojection_error_mm": 0.32448483289242125,
+        "role_disagreement_mm": {
+          "wrist-left": 3.9529838642275683
+        },
+        "views": [
+          "wrist",
+          "left"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "c51717c20a0235af396aed23",
+        "phase": "current",
+        "reprojection_error_mm": 0.9683761693389324,
+        "role_disagreement_mm": {
+          "left-right": 7.9746945082877145,
+          "wrist-left": 7.96813806469158,
+          "wrist-right": 4.229233597606918
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m16",
+        "instance": 3,
+        "parent_id": "c51717c20a0235af396aed23",
+        "phase": "current",
+        "reprojection_error_mm": 0.1609307525738269,
+        "role_disagreement_mm": {
+          "left-right": 0.5509168640134849,
+          "wrist-left": 0.8150843483373074,
+          "wrist-right": 0.28758321605033715
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m12",
+        "instance": 2,
+        "parent_id": "c51717c20a0235af396aed23",
+        "phase": "current",
+        "reprojection_error_mm": 0.12718123706165527,
+        "role_disagreement_mm": {
+          "left-right": 0.3183706964440313
+        },
+        "views": [
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "c51717c20a0235af396aed23",
+        "phase": "goal",
+        "reprojection_error_mm": 1.5951081834484668,
+        "role_disagreement_mm": {
+          "wrist-left": 2.1442800931858046
+        },
+        "views": [
+          "wrist",
+          "left"
+        ]
+      },
+      {
+        "class": "washer_m16",
+        "instance": 3,
+        "parent_id": "c51717c20a0235af396aed23",
+        "phase": "goal",
+        "reprojection_error_mm": 0.1607386482423917,
+        "role_disagreement_mm": {
+          "left-right": 0.5515609997369848,
+          "wrist-left": 0.8155202512093037,
+          "wrist-right": 0.2873538202507129
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m12",
+        "instance": 2,
+        "parent_id": "c51717c20a0235af396aed23",
+        "phase": "goal",
+        "reprojection_error_mm": 0.12718123706165527,
+        "role_disagreement_mm": {
+          "left-right": 0.3185614249553197
+        },
+        "views": [
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "be6cf123bfbc28a04049db81",
+        "phase": "current",
+        "reprojection_error_mm": 1.7906984616926511,
+        "role_disagreement_mm": {
+          "left-right": 8.226831429395336,
+          "wrist-left": 11.55357663964258,
+          "wrist-right": 3.918791781240872
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "be6cf123bfbc28a04049db81",
+        "phase": "goal",
+        "reprojection_error_mm": 8.106024029274865,
+        "role_disagreement_mm": {
+          "left-right": 17.679811439099563,
+          "wrist-left": 4.311666168233399,
+          "wrist-right": 13.560404864375968
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "f8c9a0d49d94fcd77aa0c809",
+        "phase": "current",
+        "reprojection_error_mm": 1.2833808745735953,
+        "role_disagreement_mm": {
+          "left-right": 10.354711081943927,
+          "wrist-left": 9.592066979947909,
+          "wrist-right": 3.0688977345078636
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m16",
+        "instance": 2,
+        "parent_id": "f8c9a0d49d94fcd77aa0c809",
+        "phase": "current",
+        "reprojection_error_mm": 0.18136171859068972,
+        "role_disagreement_mm": {
+          "left-right": 0.9998210297915329,
+          "wrist-left": 0.7860947695605989,
+          "wrist-right": 0.21691988133370393
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m20",
+        "instance": 3,
+        "parent_id": "f8c9a0d49d94fcd77aa0c809",
+        "phase": "current",
+        "reprojection_error_mm": 0.28977148550053794,
+        "role_disagreement_mm": {
+          "left-right": 0.46297777628493103,
+          "wrist-left": 0.5600496193112077,
+          "wrist-right": 0.17727575007952653
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m16x50",
+        "instance": 1,
+        "parent_id": "f8c9a0d49d94fcd77aa0c809",
+        "phase": "goal",
+        "reprojection_error_mm": 10.987648023305546,
+        "role_disagreement_mm": {
+          "left-right": 21.147258696763927,
+          "wrist-left": 1.6343381552305654,
+          "wrist-right": 20.007702818220533
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m16",
+        "instance": 2,
+        "parent_id": "f8c9a0d49d94fcd77aa0c809",
+        "phase": "goal",
+        "reprojection_error_mm": 0.1816088636306728,
+        "role_disagreement_mm": {
+          "left-right": 1.0005964267271488,
+          "wrist-left": 0.7870316382335265,
+          "wrist-right": 0.21681997994376304
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m20",
+        "instance": 3,
+        "parent_id": "f8c9a0d49d94fcd77aa0c809",
+        "phase": "goal",
+        "reprojection_error_mm": 0.2899699865715328,
+        "role_disagreement_mm": {
+          "left-right": 0.46325470285760273,
+          "wrist-left": 0.5607594259315106,
+          "wrist-right": 0.1773266820082855
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m30x100",
+        "instance": 1,
+        "parent_id": "1afbb9136596005c09c329fd",
+        "phase": "current",
+        "reprojection_error_mm": 28.15076402573007,
+        "role_disagreement_mm": {
+          "left-right": 488.0041346499188,
+          "wrist-left": 481.73303537609286,
+          "wrist-right": 7.106607498509203
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m30x100",
+        "instance": 1,
+        "parent_id": "1afbb9136596005c09c329fd",
+        "phase": "goal",
+        "reprojection_error_mm": 23.83357605830059,
+        "role_disagreement_mm": {
+          "left-right": 41.30903614476247,
+          "wrist-left": 4.1827372867798855,
+          "wrist-right": 42.90975510065926
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m33",
+        "instance": 1,
+        "parent_id": "16d2b5ed6e856a9077637119",
+        "phase": "current",
+        "reprojection_error_mm": 0.13251110970717578,
+        "role_disagreement_mm": {
+          "left-right": 2.1966712401525177,
+          "wrist-left": 2.2332276845754957,
+          "wrist-right": 0.32472827065890186
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "nut_m24",
+        "instance": 3,
+        "parent_id": "16d2b5ed6e856a9077637119",
+        "phase": "current",
+        "reprojection_error_mm": 0.2824474374883936,
+        "role_disagreement_mm": {
+          "left-right": 1.058065607007204,
+          "wrist-left": 1.2830999799848568,
+          "wrist-right": 0.31700172573965546
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m33",
+        "instance": 1,
+        "parent_id": "16d2b5ed6e856a9077637119",
+        "phase": "goal",
+        "reprojection_error_mm": 13.17918777600718,
+        "role_disagreement_mm": {
+          "left-right": 26.686966921620552,
+          "wrist-left": 1.6053820464994684,
+          "wrist-right": 27.119184856007358
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "nut_m24",
+        "instance": 3,
+        "parent_id": "16d2b5ed6e856a9077637119",
+        "phase": "goal",
+        "reprojection_error_mm": 0.2827531411270042,
+        "role_disagreement_mm": {
+          "left-right": 1.0579587476581562,
+          "wrist-left": 1.2832145637616792,
+          "wrist-right": 0.31752625625538317
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m30x100",
+        "instance": 1,
+        "parent_id": "ce572d00f045574c9b8eccfe",
+        "phase": "current",
+        "reprojection_error_mm": 3.4267811997140036,
+        "role_disagreement_mm": {
+          "left-right": 12.183745319795955,
+          "wrist-left": 9.579039676366257,
+          "wrist-right": 4.720287358510725
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "nut_m24",
+        "instance": 2,
+        "parent_id": "ce572d00f045574c9b8eccfe",
+        "phase": "current",
+        "reprojection_error_mm": 0.05591547670150456,
+        "role_disagreement_mm": {
+          "wrist-right": 0.21523761467288266
+        },
+        "views": [
+          "wrist",
+          "right"
+        ]
+      },
+      {
+        "class": "bolt_m30x100",
+        "instance": 1,
+        "parent_id": "ce572d00f045574c9b8eccfe",
+        "phase": "goal",
+        "reprojection_error_mm": 16.18056359767884,
+        "role_disagreement_mm": {
+          "left-right": 28.573741533290843,
+          "wrist-left": 2.8828233008899815,
+          "wrist-right": 28.932857348149984
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "nut_m24",
+        "instance": 2,
+        "parent_id": "ce572d00f045574c9b8eccfe",
+        "phase": "goal",
+        "reprojection_error_mm": 0.055878086891219154,
+        "role_disagreement_mm": {
+          "wrist-right": 0.21556762816546232
+        },
+        "views": [
+          "wrist",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m33",
+        "instance": 1,
+        "parent_id": "f062ded76ad1ac13964d09ca",
+        "phase": "current",
+        "reprojection_error_mm": 0.2048953397855822,
+        "role_disagreement_mm": {
+          "left-right": 2.236918843393538,
+          "wrist-left": 2.040333438413819,
+          "wrist-right": 0.5614012224255348
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      },
+      {
+        "class": "washer_m33",
+        "instance": 1,
+        "parent_id": "f062ded76ad1ac13964d09ca",
+        "phase": "goal",
+        "reprojection_error_mm": 1.8983280577013415,
+        "role_disagreement_mm": {
+          "left-right": 5.881429684673577,
+          "wrist-left": 4.686354691444397,
+          "wrist-right": 1.2049070300424292
+        },
+        "views": [
+          "wrist",
+          "left",
+          "right"
+        ]
+      }
+    ],
+    "schema": "generic-role-uncertainty-v1",
+    "shards": [
+      {
+        "name": "mod-label-pilot-d-shard",
+        "records_sha256": "7f5d85842f674427a94c8a56d2270425088458fb3c9350d00f81982514350557"
+      },
+      {
+        "name": "rc-perception-smoke24-v4",
+        "records_sha256": "8816b3a719540aa516d774c89edf10b359d06bfe1d5c05afa8b6775423233b09"
+      }
+    ],
+    "statistics": {
+      "bolt_axis_angle_error_deg": {
+        "max": 25.061108071523034,
+        "median": 6.767786970956125,
+        "n": 53,
+        "over_1": 47,
+        "over_6": 31,
+        "p90": 11.604219137914455,
+        "p95": 14.276710785536908
+      },
+      "bolt_current_axis_angle_error_deg": {
+        "max": 25.061108071523034,
+        "median": 5.68213584334922,
+        "n": 26,
+        "over_1": 20,
+        "over_6": 12,
+        "p90": 11.547971641333103,
+        "p95": 15.860524640658145
+      },
+      "bolt_fit_xy_error_mm": {
+        "max": 9.00878497314352,
+        "median": 2.0881748829173667,
+        "n": 53,
+        "over_1": 45,
+        "over_6": 3,
+        "p90": 4.627341838610822,
+        "p95": 6.328876648235888
+      },
+      "bolt_goal_axis_angle_error_deg": {
+        "max": 16.396987499048286,
+        "median": 7.721879462034544,
+        "n": 27,
+        "over_1": 27,
+        "over_6": 19,
+        "p90": 11.434302789949793,
+        "p95": 12.11081230760441
+      },
+      "bolt_simultaneous_role_disagreement_mm": {
+        "max": 488.0041346499188,
+        "median": 5.5756502113480115,
+        "n": 122,
+        "over_1": 120,
+        "over_6": 59,
+        "p90": 15.264003508351685,
+        "p95": 28.35623244259571
+      },
+      "bolt_single_left_model_residual_mm": {
+        "max": 481.9809307407099,
+        "median": 5.042173567284763,
+        "n": 46,
+        "over_1": 46,
+        "over_6": 17,
+        "p90": 14.91357332699879,
+        "p95": 22.895007802393156
+      },
+      "bolt_single_right_model_residual_mm": {
+        "max": 44.16681897934931,
+        "median": 4.121127809003125,
+        "n": 43,
+        "over_1": 43,
+        "over_6": 9,
+        "p90": 15.376655446730126,
+        "p95": 21.658243949611645
+      },
+      "bolt_single_wrist_model_residual_mm": {
+        "max": 7.203532474605139,
+        "median": 3.056579504297637,
+        "n": 53,
+        "over_1": 53,
+        "over_6": 3,
+        "p90": 5.439801930009719,
+        "p95": 5.9446545806900986
+      },
+      "bolt_single_wrist_silhouette_model_residual_mm": {
+        "max": 4.799546692234835,
+        "median": 0.996144169353472,
+        "n": 53,
+        "over_1": 26,
+        "over_6": 0,
+        "p90": 2.3383161285079215,
+        "p95": 4.210772117166048
+      },
+      "bolt_triangulated_vertical_error_mm": {
+        "max": 32.65945683564174,
+        "median": 1.2568878205052174,
+        "n": 54,
+        "over_1": 32,
+        "over_6": 5,
+        "p90": 4.538613650170648,
+        "p95": 9.731123415749385
+      },
+      "bolt_triangulated_xy_error_mm": {
+        "max": 28.919840744687985,
+        "median": 5.573853453229733,
+        "n": 54,
+        "over_1": 48,
+        "over_6": 15,
+        "p90": 11.097165356496609,
+        "p95": 12.881367325298212
+      },
+      "bolt_triangulation_switch_false_slip_mm": {
+        "max": 51.66703081870191,
+        "median": 3.0648879991166553,
+        "n": 96,
+        "over_1": 89,
+        "over_6": 23,
+        "p90": 13.366893154966824,
+        "p95": 18.88439582757091
+      },
+      "nut_simultaneous_role_disagreement_mm": {
+        "max": 1.2832145637616792,
+        "median": 0.6877425019567697,
+        "n": 8,
+        "over_1": 4,
+        "over_6": 0,
+        "p90": 1.2831343551179035,
+        "p95": 1.2831744594397914
+      },
+      "nut_single_left_model_residual_mm": {
+        "max": 0.9251151487019256,
+        "median": 0.9125065904920455,
+        "n": 4,
+        "over_1": 0,
+        "over_6": 0,
+        "p90": 0.9250852517975287,
+        "p95": 0.9251002002497272
+      },
+      "nut_single_right_model_residual_mm": {
+        "max": 0.32691093436201885,
+        "median": 0.24139592032525828,
+        "n": 4,
+        "over_1": 0,
+        "over_6": 0,
+        "p90": 0.3269108821915941,
+        "p95": 0.32691090827680647
+      },
+      "nut_single_wrist_model_residual_mm": {
+        "max": 0.6442958931746258,
+        "median": 0.48790646901991835,
+        "n": 4,
+        "over_1": 0,
+        "over_6": 0,
+        "p90": 0.644136472206953,
+        "p95": 0.6442161826907894
+      },
+      "nut_stable_same_left_false_slip_mm": {
+        "max": 0.00013705985116143658,
+        "median": 0.00013649068848204743,
+        "n": 2,
+        "over_1": 0,
+        "over_6": 0,
+        "p90": 0.00013694601862555876,
+        "p95": 0.00013700293489349766
+      },
+      "nut_stable_same_right_false_slip_mm": {
+        "max": 3.100732439171028e-05,
+        "median": 2.938994694330037e-05,
+        "n": 2,
+        "over_1": 0,
+        "over_6": 0,
+        "p90": 3.06838489020283e-05,
+        "p95": 3.084558664686929e-05
+      },
+      "nut_stable_same_wrist_false_slip_mm": {
+        "max": 0.0005905914400236533,
+        "median": 0.0005013716148852581,
+        "n": 2,
+        "over_1": 0,
+        "over_6": 0,
+        "p90": 0.0005727474749959743,
+        "p95": 0.0005816694575098137
+      },
+      "nut_triangulated_vertical_error_mm": {
+        "max": 0.212601144473204,
+        "median": 0.16752351346967925,
+        "n": 4,
+        "over_1": 0,
+        "over_6": 0,
+        "p90": 0.2124641916071781,
+        "p95": 0.21253266804019105
+      },
+      "nut_triangulated_xy_error_mm": {
+        "max": 0.4206122334292119,
+        "median": 0.34374054954338845,
+        "n": 4,
+        "over_1": 0,
+        "over_6": 0,
+        "p90": 0.42060268011015833,
+        "p95": 0.42060745676968514
+      },
+      "nut_triangulation_switch_false_slip_mm": {
+        "max": 0.44716285916069104,
+        "median": 0.32843616915543694,
+        "n": 6,
+        "over_1": 0,
+        "over_6": 0,
+        "p90": 0.4468844248443854,
+        "p95": 0.4470236420025382
+      },
+      "washer_simultaneous_role_disagreement_mm": {
+        "max": 27.119184856007358,
+        "median": 0.7865632038970627,
+        "n": 110,
+        "over_1": 38,
+        "over_6": 12,
+        "p90": 6.163934574393088,
+        "p95": 11.506946965516368
+      },
+      "washer_single_left_model_residual_mm": {
+        "max": 14.619768976464655,
+        "median": 0.9303917937826304,
+        "n": 44,
+        "over_1": 18,
+        "over_6": 6,
+        "p90": 6.082610128044745,
+        "p95": 6.418090963558319
+      },
+      "washer_single_right_model_residual_mm": {
+        "max": 27.168303721893672,
+        "median": 0.5352073220461026,
+        "n": 58,
+        "over_1": 10,
+        "over_6": 7,
+        "p90": 6.1613289222778125,
+        "p95": 14.05470878778593
+      },
+      "washer_single_wrist_model_residual_mm": {
+        "max": 5.812233572979748,
+        "median": 0.34724546034584325,
+        "n": 46,
+        "over_1": 2,
+        "over_6": 0,
+        "p90": 0.7320654951461192,
+        "p95": 0.9170295356785793
+      },
+      "washer_stable_same_left_false_slip_mm": {
+        "max": 0.0013645521144049024,
+        "median": 0.0009148141213324832,
+        "n": 20,
+        "over_1": 0,
+        "over_6": 0,
+        "p90": 0.0012183695233855475,
+        "p95": 0.0012289905822224576
+      },
+      "washer_stable_same_right_false_slip_mm": {
+        "max": 0.07129366038113952,
+        "median": 0.00024297527455585725,
+        "n": 27,
+        "over_1": 0,
+        "over_6": 0,
+        "p90": 0.000347220753531381,
+        "p95": 0.00036557740452622715
+      },
+      "washer_stable_same_wrist_false_slip_mm": {
+        "max": 0.0005410476061230603,
+        "median": 0.00046787098105609926,
+        "n": 21,
+        "over_1": 0,
+        "over_6": 0,
+        "p90": 0.0005194275144484308,
+        "p95": 0.0005223237506483382
+      },
+      "washer_triangulated_vertical_error_mm": {
+        "max": 7.260415013645376,
+        "median": 0.28604774067598915,
+        "n": 58,
+        "over_1": 10,
+        "over_6": 1,
+        "p90": 1.9154976197208762,
+        "p95": 4.2457742524214686
+      },
+      "washer_triangulated_xy_error_mm": {
+        "max": 11.11814575577618,
+        "median": 0.3707434333932632,
+        "n": 58,
+        "over_1": 15,
+        "over_6": 7,
+        "p90": 7.8165953281384715,
+        "p95": 9.65653742538943
+      },
+      "washer_triangulation_switch_false_slip_mm": {
+        "max": 19.372770878884253,
+        "median": 0.37309477960474446,
+        "n": 78,
+        "over_1": 18,
+        "over_6": 3,
+        "p90": 4.3786956445849325,
+        "p95": 5.789339704871348
+      },
+      "wrist_depth_mm": {
+        "max": 701.1809699166887,
+        "median": 602.374266059649,
+        "n": 103,
+        "over_1": 103,
+        "over_6": 103,
+        "p90": 683.2939719511526,
+        "p95": 686.1130940339325
+      },
+      "wrist_keypoint_integer_quantization_error_mm": {
+        "max": 1.1668797109399227,
+        "median": 0.6882442493282257,
+        "n": 422,
+        "over_1": 22,
+        "over_6": 0,
+        "p90": 0.9198233257484062,
+        "p95": 1.0022825955442103
+      },
+      "wrist_mm_per_px_least_sensitive_direction": {
+        "max": 2.7117839914088666,
+        "median": 2.0532716355208964,
+        "n": 103,
+        "over_1": 103,
+        "over_6": 0,
+        "p90": 2.5036657187776097,
+        "p95": 2.631872148391662
+      }
+    },
+    "weights_manifest_sha256": null
+  }
+}

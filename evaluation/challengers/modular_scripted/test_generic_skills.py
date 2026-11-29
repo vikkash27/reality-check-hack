@@ -86,6 +86,16 @@ class GenericSkillsContract(unittest.TestCase):
                 self.assertGreater(fit.axis @ axis, 0.90)
                 self.assertIsNone(_bolt_pose(name, center.copy(), matches[:1]))
 
+    def test_head_sign_ignores_silhouette_centroid_bias(self):
+        name = "bolt_m16x50"
+        center = np.array([0.59, 0.12, TABLE_Z + 0.013])
+        axis = np.array([1.0, 0.0, 0.0])
+        matches = matching_bolt(name, center, axis)
+        fit = _bolt_pose(name, center + axis * 0.005, matches)
+        self.assertIsNotNone(fit)
+        self.assertGreater(fit.axis @ axis, 0.90)
+        self.assertLess(np.linalg.norm(fit.center - center), 0.007)
+
     def test_grasp_termpoints_and_held_axis_mapping(self):
         center = np.array([0.59, 0.12, -0.158])
         upright = PartPose(center, np.array([0.0, 0.0, -1.0]), "upright")

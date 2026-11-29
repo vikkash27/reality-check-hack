@@ -255,6 +255,54 @@ def _bolt_points(shape, axes):
     ).reshape(-1, 32, 3)
 
 
+def _head_taper(shape, center, axis, matches):
+    """Use the wider head-end mask, with foreshortened views downweighted."""
+    votes = []
+    for camera, _, detection in matches:
+        ends = camera.pixels(center + np.array([-0.5, 0.5])[:, None] * shape[0] * axis)
+        direction = ends[1] - ends[0]
+        length = np.linalg.norm(direction)
+        if length < 12.0:
+            continue
+        direction /= length
+        y, x = np.nonzero(detection["mask"])
+        x, y = x.astype(float), y.astype(float)
+        longitudinal = (x - ends[0, 0]) * direction[0] + (y - ends[0, 1]) * direction[1]
+        transverse = -x * direction[1] + y * direction[0]
+        indices = np.argsort(longitudinal)
+        start, end = int(len(indices) * 0.02), int(len(indices) * 0.98)
+        lo, hi = longitudinal[indices[[start, end]]]
+        norm = (longitudinal - lo) / max(hi - lo, 1.0)
+        widths = []
+        for low, high in ((0.06, 0.31), (0.69, 0.94)):
+            edge = transverse[(norm > low) & (norm < high)]
+            if len(edge) < 6:
+                break
+            widths.append(np.percentile(edge, 96) - np.percentile(edge, 4))
+        if len(widths) == 2 and max(widths) > 1.0:
+            vote = (widths[1] - widths[0]) / max(widths)
+            votes.append(vote)
+    return float(np.median(votes)) if votes else 0.0
+
+
+def _bolt_silhouette_center(camera, shape, center, axis):
+    """Centroid of the projected union of the conservative shaft and head."""
+    pixels = camera.pixels(_bolt_points(shape, [axis])[0] + center)
+    shaft = cv2.convexHull(np.asarray(pixels[:16], dtype=np.float32))
+    head = cv2.convexHull(np.asarray(pixels[16:], dtype=np.float32))
+    _, overlap = cv2.intersectConvexConvex(shaft, head)
+    shaft_moments = cv2.moments(shaft)
+    head_moments = cv2.moments(head)
+    overlap_moments = cv2.moments(overlap) if overlap is not None else {}
+    moments = np.array(
+        [
+            shaft_moments[k] + head_moments[k] - overlap_moments.get(k, 0.0)
+            for k in ("m00", "m10", "m01")
+        ]
+    )
+    return moments[1:] / moments[0] if moments[0] > 1.0 else camera.pixels(center)
+
+
 def _bolt_pose(name, prior, matches):
     shape = BOLTS[name]
     features = []
@@ -315,6 +363,19 @@ def _bolt_pose(name, prior, matches):
     if errors[i] > 0.17:
         return None
     center, axis = positions[i], axes[i]
+    # Extents locate an unoriented line. Area along the learned silhouette
+    # disambiguates the signed head end even when those extents are symmetric.
+    taper = _head_taper(shape, center, axis, matches)
+    if taper < -0.08:
+        axis = -axis
+    offsets = (
+        np.array(np.meshgrid(*[[-0.009, -0.0045, 0.0, 0.0045, 0.009]] * 3))
+        .reshape(3, -1)
+        .T
+    )
+    refined = center + offsets
+    refine_scores = score(refined, np.broadcast_to(axis, refined.shape))
+    center = refined[int(refine_scores.argmin())]
     mode = "side" if abs(axis[2]) < 0.32 else "leaning"
     if abs(axis[2]) > 0.96:
         mode = "upright"
@@ -478,8 +539,9 @@ class GenericSkill:
         expected_uv = camera.pixels(expected)
         if self.kind == "bolt":
             axis = rotation @ self.held_axis
-            points = camera.pixels(_bolt_points(BOLTS[self.name], [axis])[0] + expected)
-            expected_uv = (points.min(0) + points.max(0)) / 2
+            expected_uv = _bolt_silhouette_center(
+                camera, BOLTS[self.name], expected, axis
+            )
         # Compare two points on the same plane. Perspective bias from looking
         # obliquely at the held object cancels to first order.
         observed = camera.unproject(uv, expected[2])
