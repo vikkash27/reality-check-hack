@@ -120,12 +120,15 @@ def build_goal_matching(text_plan, sources, goal_slots, *, excluded=()):
         noun = re.search(r'\b(bolt|nut|washer)\b', phrase)
         if noun:
             blocked.update(_candidates(noun[1], phrase, sources, sources))
+    # A stationary decoy can establish which object is smaller or larger.
+    # Preserve it for comparison and exclude it from the actuator assignments.
+    rank_context = sources
     sources = {n: p for n, p in sources.items() if n not in blocked}
     choices = []
     for clause_index, clause in enumerate(text_plan.clauses):
         if clause.source not in ('bolt', 'nut', 'washer'):
             continue
-        allowed = set(_candidates(clause.source, clause.text, sources, sources))
+        allowed = set(_candidates(clause.source, clause.text, rank_context, rank_context)) - blocked
         candidates = []
         for slot_index, slot in enumerate(goal_slots):
             if slot.get('current_occupied') or slot.get('confidence', 0) < .4:

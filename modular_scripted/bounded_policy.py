@@ -15,7 +15,7 @@ from kinematics import HOME, TABLE_Z, arm, servo
 from transfer_dispatch.policy import TransferDispatchPolicy
 
 from .bounded_motion import guard_chunk, jaws_above_block, limit_archived_contact, limit_carry_speed
-from .generic_policy import TrainedGenericPolicy, hold, placement_state
+from .generic_policy import ACT_LIMIT_S, TRANSPORT_ALLOWANCE_S, TrainedGenericPolicy, hold, placement_state
 from .generic_skills import GenericSkill, _pose_command, _rotation
 from .goal_assignment import _localize
 
@@ -143,7 +143,7 @@ class BoundedPolicy(TrainedGenericPolicy):
         self.last_observation_step = None
         self.retry.step_limit, self.retry.act_limit_s, self.retry.reserve_steps = (
             1200,
-            85.0,
+            ACT_LIMIT_S,
             0,
         )
         self.first_pass_keys = set()
@@ -239,7 +239,7 @@ class BoundedPolicy(TrainedGenericPolicy):
             # A single synchronized triplet per recovery cycle. This is the
             # same vision stack used for servoing, at a different wrist pose.
             step = int(obs["step"])
-            if self.tracking_side_step != step and self.act_seconds < 83.0:
+            if self.tracking_side_step != step and self.act_seconds < ACT_LIMIT_S - 2:
                 started = self.localization_clock()
                 super()._observe(obs, all_views=True)
                 self._stamp_current_views(obs, all_views=True)
@@ -286,7 +286,7 @@ class BoundedPolicy(TrainedGenericPolicy):
             step = int(obs["step"])
             if (
                 self.tracking_step is None or step - self.tracking_step >= 8
-            ) and self.act_seconds < 83.0:
+            ) and self.act_seconds < ACT_LIMIT_S - 2:
                 sides = (
                     self.tracking_side_step is None
                     or step - self.tracking_side_step >= 24
@@ -598,7 +598,7 @@ class BoundedPolicy(TrainedGenericPolicy):
                 return False
             assignment = replace(assignment, source_xyz=tuple(current.xyz))
             skill = GenericSkill(assignment, obs["step"], self.command.copy())
-        skill.step_limit, skill.act_limit_s = 1200, 85.0
+        skill.step_limit, skill.act_limit_s = 1200, ACT_LIMIT_S
         skill.retry = self.retry
         skill.sync_command(self.command)
         self.skill, self.active = skill, assignment
@@ -840,7 +840,7 @@ class BoundedPolicy(TrainedGenericPolicy):
         saved, assignment = self.skill, self.active
         if saved is None:
             return self._queue_step_recovery(obs, "missing_active_skill")
-        saved.step_limit, saved.act_limit_s = 1200, 85.0
+        saved.step_limit, saved.act_limit_s = 1200, ACT_LIMIT_S
         stage = str(saved.stage)
         if assignment is not None and self._assignment_goal(assignment, False) is None:
             return self._queue_step_recovery(
@@ -1094,7 +1094,7 @@ class BoundedPolicy(TrainedGenericPolicy):
         # Observe only after a settling interval, or a closed, empty grasp.
         completed = phase == "finished" and self.legacy_tick - leaf.stage_step >= 12
         lost_grip = phase == "transfer" and float(pose["gripper"]) < 0.18
-        if not (completed or lost_grip) or self.act_seconds > 80.0:
+        if not (completed or lost_grip) or self.act_seconds > ACT_LIMIT_S - 5:
             return
         if getattr(leaf, "ring_retry_episode", None) != self.episode:
             leaf.ring_retry_episode = self.episode
@@ -1183,7 +1183,7 @@ class BoundedPolicy(TrainedGenericPolicy):
             or type(leaf).__name__ != "NutSkill"
             or leaf.stage != "lower"
             or self.grip >= 0.8
-            or self.act_seconds >= 75.0
+            or self.act_seconds >= ACT_LIMIT_S - 10
         ):
             return
         release_z = leaf.top_z + leaf.held[2] + 0.0128 + 0.005
@@ -1709,7 +1709,7 @@ class BoundedPolicy(TrainedGenericPolicy):
 
         if (self.transform is None or self.goals is None or self.grip < 0.8
                 or float(obs["proprio"].get("gripper", 0.0)) < 0.8
-                or self.act_seconds >= 80.0):
+                or self.act_seconds >= ACT_LIMIT_S - 5):
             return None
         if self.family_clauses is None:
             if self.plan or not self.family_complete_abstained or ordinary_request(obs["instruction"]):
@@ -1768,7 +1768,7 @@ class BoundedPolicy(TrainedGenericPolicy):
         self.followup = self.stopped = self.pending = self.incident = None
         self.followup_misses = 0
         self.localizing_since = None
-        if self.act_seconds >= 80.0:
+        if self.act_seconds >= ACT_LIMIT_S - 5:
             return False
         start = self.localization_clock()
         try:
@@ -2113,6 +2113,12 @@ class BoundedPolicy(TrainedGenericPolicy):
             return self.history[step]
         self.last_guard = None
         start = monotonic()
+        if self.act_seconds >= ACT_LIMIT_S:
+            # Continue responding within the 60-second portal budget. Do not
+            # start a new detection, descent or unverified drop in the reserve.
+            self.last_phase = "budget_reserve"
+            self.history[step] = hold(self.grip, min(16, max(1, 1200 - step)))
+            return self.history[step]
         previous_phase = self.last_phase
         proposal = self._proposal(obs)
         if self.incident is not None:
@@ -2196,7 +2202,7 @@ class BoundedPolicy(TrainedGenericPolicy):
         elif self.skill is not None:
             self.skill.sync_command(self.command)
         self.history[step] = response
-        self.act_seconds += monotonic() - start
+        self.act_seconds += monotonic() - start + TRANSPORT_ALLOWANCE_S
         diag = self.diagnostics()
         signature = (
             self.route,
