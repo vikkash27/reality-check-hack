@@ -22,7 +22,7 @@ from evaluation.modular_skills.coverage_batch import (
 
 ROOT = Path(__file__).resolve().parents[2]
 BUNDLE = "configs/modular_coverage"
-VOLUME = "rc-data"
+VOLUME = os.environ.get("RC_E_RESULTS_VOLUME", "rc-eval-coverage")
 PREFIX = "evaluation/modular-skills"
 TIMEOUT = 300
 CASE_RETRIES = 2
@@ -61,7 +61,8 @@ def evaluation_image():
         .pip_install("opencv-contrib-python-headless==4.13.0.92", "onnxruntime==1.32.0")
         .env({"PYTHONPATH": "/evaluator", "MUJOCO_GL": "osmesa", "PYOPENGL_PLATFORM": "osmesa",
               "RC_SAFETY_STOP": "enforce", "RC_RENDER_OFFSAMPLES": "0", "LP_NUM_THREADS": "2",
-              "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "PYTHONDONTWRITEBYTECODE": "1"})
+              "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "PYTHONDONTWRITEBYTECODE": "1",
+              "RC_E_RESULTS_VOLUME": VOLUME})
         .add_local_dir(pack / "engine", "/pack/engine", ignore=exclude)
         .add_local_dir(pack / "runner/rc_runner", "/pack/runner/rc_runner", ignore=exclude)
         .add_local_dir(pack / "starter/rc_sdk", "/pack/starter/rc_sdk", ignore=exclude)
@@ -225,6 +226,8 @@ def launch(run_id: str, revision: str, max_spend_usd: float, stage: str = "full"
     weights = local_inputs()[2]
     if (weights / "modular_perception.json").is_file() and not trained_receipt:
         raise ValueError("Pass --trained-receipt to evaluate a learned perception snapshot")
+    if trained_receipt and VOLUME == "rc-data":
+        raise ValueError("Use the dedicated evaluation Volume for trained result writes")
     if trained_receipt:
         spec["trained_candidate"] = trained_release(Path(trained_receipt), spec["controller"], weights)
     imported = import_rows(spec, [Path(path) for path in imports.split(",") if path])

@@ -20,10 +20,12 @@ Record the printed app ID, function call ID and Volume prefix. The detached coor
 
 `full` queues public 2×4 and the five priority held-out combinations ×4 before the rest of the 20 held-out ×8. The 51 training combinations ×8 follow. Use `priority` or `held-out` for a staged launch if needed. Resume with the same run ID and immutable inputs after the previous call has ended. The coordinator skips committed cases. A changed queue or retry wrapper is recorded on the attempt receipt without rewriting the original run identity. New policy, scoring harness, assets or case identities require a new run ID. Optional `--imports` accepts comma-separated local harness result directories. It validates controller, exact weight files, pack, protocol, cap, and case selection. Imported rows retain their native provenance.
 
-Every case commits its own result under `rc-data:/evaluation/modular-skills/RUN_ID/episodes/PANEL/TASK/SEED.json`. The coordinator writes its own receipt under `launches/FUNCTION_CALL_ID.json`, including infrastructure failures. An absent case file remains a missing result. For a snapshot or comparison:
+New trained jobs write exclusively to the dedicated `rc-eval-coverage` Volume. The two historical reference launches keep their existing `rc-data` records.
+
+Every case commits its own result under `rc-eval-coverage:/evaluation/modular-skills/RUN_ID/episodes/PANEL/TASK/SEED.json`. The coordinator writes its own receipt under `launches/FUNCTION_CALL_ID.json`, including infrastructure failures. An absent case file remains a missing result. For a snapshot or comparison:
 
 ```sh
-modal volume get --profile vikkash27 --env main rc-data \
+modal volume get --profile vikkash27 --env main rc-eval-coverage \
   /evaluation/modular-skills/RUN_ID /absolute/path/to/evidence
 python -m evaluation.modular_skills.coverage_batch /absolute/path/to/evidence/RUN_ID \
   --compare /absolute/path/to/evidence/BASELINE_ID
