@@ -1,0 +1,613 @@
+{
+  "schema": "fixture-production-visual-audit-v1",
+  "certificate_sha256": "9fbdeafd07f2a88e18de41bae24dcdf1ab910a7e922ce6f539c06f00c673c4bd",
+  "run": "labels-corrected-wave-20261129a",
+  "certified_shards": 456,
+  "certified_images": 68400,
+  "participant_revision": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+  "spec_sha256": "14e668507c68a6ae8d18ebea1c829b699db37c90c32d09b12749ec8e22b3da65",
+  "keypoint_names": [
+    "block_top_0",
+    "block_top_1",
+    "block_top_2",
+    "block_top_3",
+    "bore_m16",
+    "bore_m24",
+    "bore_m30",
+    "hex_m24",
+    "hex_m30",
+    "hex_m36",
+    "tray_inner_0",
+    "tray_inner_1",
+    "tray_inner_2",
+    "tray_inner_3"
+  ],
+  "sampling": "Ten equally spaced indices across the sorted certified shard paths (round(i*455/9)). Within each, lowest seed in room cycling office/workshop/industrial_bay/real_cell. Cameras cycle wrist/left/right; roles alternate current/goal. Selected before opening RGB.",
+  "counts": {
+    "2": 107,
+    "0": 15,
+    "1": 18
+  },
+  "anchor_residual_definition": "Euclidean pixel distance from decoded YOLO coordinate to official fixture_v3.json geometry transformed by episode fixture yaw and translation, recorded camera centre and orientation and K. Independent of writer local/world/projected point arrays.",
+  "visibility_check": "Out-of-frame flags recomputed, in-frame tags compared with record and reviewed visually. No independent depth rerender.",
+  "images": [
+    {
+      "index": 0,
+      "task": "ours_b16_b24",
+      "seed": 540000,
+      "room": "office",
+      "role": "current",
+      "view": "wrist",
+      "split": "val",
+      "shard": {
+        "path": "/data/frames/labels-corrected-wave-20261129a/eval/ours_b16_b24/0540000",
+        "manifest_sha256": "6521b1dd33a49ee97c707053cca9da805e49d12d56e98236ee4e3f23f60fc1ec",
+        "images": 150,
+        "counts": {
+          "val": 30,
+          "train": 120
+        }
+      },
+      "files": {
+        "pose/images/val/e83ceb21b7dbe449f2e5dcb5-eval-current-wrist.png": "443d775ebd49e894bbdb110a909f7ec35a8fc1c6e31550955ab57805e6a87b18",
+        "pose/labels/val/e83ceb21b7dbe449f2e5dcb5-eval-current-wrist.txt": "1c0905fbd6fa6208684ede5b1af7430fbf62e290277afcf08fc32a7cc3d0b636",
+        "masks/e83ceb21b7dbe449f2e5dcb5-eval-current-wrist.png": "4c1c7c28ab75c13711d9eaf3100d3cedd7f5fd9b5655870aedf13db1d7612184",
+        "records.json": "629ab091f6a4bea6275154b6f668203f4bee142b0c7f4f9ca73418c1c5fc4a08",
+        "pose/data.yaml": "f280c6b69dff7092df391ee46293f2499188a7068fc7699139a41fc5a9044e18"
+      },
+      "parent_id": "e83ceb21b7dbe449f2e5dcb5",
+      "visibility": [
+        2,
+        2,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2
+      ],
+      "visible": 11,
+      "occluded": 2,
+      "outside": 1,
+      "max_reprojection_px": 6.355287432313019e-14,
+      "bbox_max_abs_error_px": 0.0,
+      "bbox_xyxy": [
+        180,
+        0,
+        344,
+        153
+      ],
+      "sorted_shard_index": 0,
+      "visual_observation": "Round and hex mouths are distinct. Far block corner 2 is above frame; rear tray corners project behind raised block.",
+      "verdict": "PASS"
+    },
+    {
+      "index": 1,
+      "task": "ours_b16_n30_ord_n",
+      "seed": 320053,
+      "room": "workshop",
+      "role": "goal",
+      "view": "left",
+      "split": "train",
+      "shard": {
+        "path": "/data/frames/labels-corrected-wave-20261129a/eval/ours_b16_n30_ord_n/0320050",
+        "manifest_sha256": "dfcfdac769f23e8b1058b70b831d21a4c17b6db9023084a886bdcde0b9d81aec",
+        "images": 150,
+        "counts": {
+          "train": 120,
+          "val": 30
+        }
+      },
+      "files": {
+        "pose/images/train/cdcfbd5531cde7e8966039d9-eval-goal-left.png": "9edb62495d55cbc19f0d063c680c590eb0f9d759d6416226e2689d7d08f81bb1",
+        "pose/labels/train/cdcfbd5531cde7e8966039d9-eval-goal-left.txt": "f63b6035448c67ee5d333d5b61cd1d4a2ebc98b15978413ebe84b3e041b0fd11",
+        "masks/cdcfbd5531cde7e8966039d9-eval-goal-left.png": "1b873d2255cf647f0cf1d7d53c63ce2e20a44cc2d5ca4226c8fc591097a26e14",
+        "records.json": "3d4e5caa8db34a2ba3ec47d586b1ca361454bbc5ce0b1a2d044a5ab1472450a5",
+        "pose/data.yaml": "574ac5519abff9fb3a4f2f6886a03cfbbe41af9da086eadb480cfcfc0eab9e98"
+      },
+      "parent_id": "cdcfbd5531cde7e8966039d9",
+      "visibility": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "visible": 12,
+      "occluded": 2,
+      "outside": 0,
+      "max_reprojection_px": 6.355287432313019e-14,
+      "bbox_max_abs_error_px": 2.842170943040401e-14,
+      "bbox_xyxy": [
+        172,
+        183,
+        390,
+        322
+      ],
+      "sorted_shard_index": 51,
+      "visual_observation": "Low oblique view crowds the top-face features. Hardware occupies bore 4 and hex 8; both are flagged occluded. Tray rim is clear.",
+      "verdict": "PASS"
+    },
+    {
+      "index": 2,
+      "task": "ours_b24_n24_ord_n",
+      "seed": 380100,
+      "room": "industrial_bay",
+      "role": "current",
+      "view": "right",
+      "split": "val",
+      "shard": {
+        "path": "/data/frames/labels-corrected-wave-20261129a/eval/ours_b24_n24_ord_n/0380100",
+        "manifest_sha256": "56f2f7a7219e2cb8beaaf20e74f00b3786443a84d8ba7430e68926efe3a8756c",
+        "images": 150,
+        "counts": {
+          "val": 150
+        }
+      },
+      "files": {
+        "pose/images/val/52674f6644420f0a0fdccbeb-eval-current-right.png": "cca92256e18166f8973de9e829ccb5c04c3bd9437c4ff669661b0d536d894e96",
+        "pose/labels/val/52674f6644420f0a0fdccbeb-eval-current-right.txt": "de87e6dfc8af35beeabb350f5afbeef5d38056f3b1e2c310c717c007b1e2e2d2",
+        "masks/52674f6644420f0a0fdccbeb-eval-current-right.png": "f3e39efdf089a06297213dd1b0eba5eb29fa6bbc328b424db186e68d51817b54",
+        "records.json": "ffb977450ca30686dd839335a03afc730c5476c2eed64f1473f4277415e0b606",
+        "pose/data.yaml": "dc8b83b830ba09ba6f62a3726e17fdc5babe8f69dfa8fccc0ee0bcd9f288edb7"
+      },
+      "parent_id": "52674f6644420f0a0fdccbeb",
+      "visibility": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2
+      ],
+      "visible": 13,
+      "occluded": 1,
+      "outside": 0,
+      "max_reprojection_px": 8.526512829121202e-14,
+      "bbox_max_abs_error_px": 0.0,
+      "bbox_xyxy": [
+        258,
+        125,
+        383,
+        235
+      ],
+      "sorted_shard_index": 101,
+      "visual_observation": "Three circular mouths and three hexagons align in reversed screen order relative to wrist. Back tray corner 11 is hidden.",
+      "verdict": "PASS"
+    },
+    {
+      "index": 3,
+      "task": "ours_b30_n24_ord_b",
+      "seed": 460000,
+      "room": "real_cell",
+      "role": "goal",
+      "view": "wrist",
+      "split": "val",
+      "shard": {
+        "path": "/data/frames/labels-corrected-wave-20261129a/eval/ours_b30_n24_ord_b/0460000",
+        "manifest_sha256": "b9d8eafaa36cee55cc0bce247db57214caba95ca7ec90eee445016682755654d",
+        "images": 150,
+        "counts": {
+          "val": 150
+        }
+      },
+      "files": {
+        "pose/images/val/6ac1de9d9c65d5511d6da580-eval-goal-wrist.png": "0a0aaecc7d42531b50b84da3a5cd5d75acec6863faa832c6af51419063a98980",
+        "pose/labels/val/6ac1de9d9c65d5511d6da580-eval-goal-wrist.txt": "7a8519a7eebe956450c8eb413c8b4266750abee13f97b65bd27dd36a71a074d7",
+        "masks/6ac1de9d9c65d5511d6da580-eval-goal-wrist.png": "f13c1a56fd6844abefe75d389ecb89d8ee990874d044229f01dc689de2265d8b",
+        "records.json": "01a58f82f0f84d368ff01939ba44e6665aa181a20a938e7ec85785844e7d3d5f",
+        "pose/data.yaml": "ec2b3d560094991b82df439c4b4d9c4fcc15f2670e6a848f87a6c0b96341bfce"
+      },
+      "parent_id": "6ac1de9d9c65d5511d6da580",
+      "visibility": [
+        2,
+        2,
+        0,
+        0,
+        2,
+        0,
+        1,
+        2,
+        0,
+        2,
+        2,
+        1,
+        0,
+        0
+      ],
+      "visible": 6,
+      "occluded": 2,
+      "outside": 6,
+      "max_reprojection_px": 6.703246762680666e-14,
+      "bbox_max_abs_error_px": 1.4210854715202004e-14,
+      "bbox_xyxy": [
+        216,
+        0,
+        364,
+        127
+      ],
+      "sorted_shard_index": 152,
+      "visual_observation": "Wrist clips six anchors. Bolt head covers bore 6. Hex 7 projects into the central opening of the seated nut, consistent with visible virtual mouth centre.",
+      "verdict": "PASS"
+    },
+    {
+      "index": 4,
+      "task": "ours_b30_n36_ord_n",
+      "seed": 530033,
+      "room": "office",
+      "role": "current",
+      "view": "left",
+      "split": "val",
+      "shard": {
+        "path": "/data/frames/labels-corrected-wave-20261129a/eval/ours_b30_n36_ord_n/0530025",
+        "manifest_sha256": "5972dbe6e7330a5c9b3d2849f9c33eec968e535c8f934d8ccaf5de03cb9e5ec0",
+        "images": 150,
+        "counts": {
+          "val": 150
+        }
+      },
+      "files": {
+        "pose/images/val/8119d5b154e8f65582b47dd3-eval-current-left.png": "53e2cbe139a1267f34816290e46f747832a7750a49e6199bd835fd118b711053",
+        "pose/labels/val/8119d5b154e8f65582b47dd3-eval-current-left.txt": "530e90e16fdf14311207548e567f323ebe82ec2dbad53f8e13ddf7e1f771e1e4",
+        "masks/8119d5b154e8f65582b47dd3-eval-current-left.png": "e0f87e6c75ada0c7b577c2a5bf6ed15f757753108b13af0329fbd9715ac0f122",
+        "records.json": "36695a19399bc3d629317414fec5236eab934f4f463612f211773379884572b2",
+        "pose/data.yaml": "905caca3bc16efe9ce1a07dbcdb12d73d72ee512404e036259fea8cdedf986b0"
+      },
+      "parent_id": "8119d5b154e8f65582b47dd3",
+      "visibility": [
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "visible": 13,
+      "occluded": 1,
+      "outside": 0,
+      "max_reprojection_px": 8.987733679556355e-14,
+      "bbox_max_abs_error_px": 0.0,
+      "bbox_xyxy": [
+        213,
+        175,
+        397,
+        276
+      ],
+      "sorted_shard_index": 202,
+      "visual_observation": "Grazing angle compresses the top face; far block corner 1 is flagged occluded. Screen ordering and the four tray corners agree.",
+      "verdict": "PASS"
+    },
+    {
+      "index": 5,
+      "task": "ours_pocket_n24",
+      "seed": 230128,
+      "room": "workshop",
+      "role": "goal",
+      "view": "right",
+      "split": "val",
+      "shard": {
+        "path": "/data/frames/labels-corrected-wave-20261129a/eval/ours_pocket_n24/0230125",
+        "manifest_sha256": "cc9ec1b69c0f54fb58b4e52792f36a52141310edaec04bf0b88da3cd63e82912",
+        "images": 150,
+        "counts": {
+          "val": 150
+        }
+      },
+      "files": {
+        "pose/images/val/d12f6ccc9f84648e2ae3b7b6-eval-goal-right.png": "3ea8b3098d330e2e712b64b0ba4cb75bbc3d4d0e9b2e42504fd6b017b49aa56b",
+        "pose/labels/val/d12f6ccc9f84648e2ae3b7b6-eval-goal-right.txt": "deaf6be1ecc790c4f0ff56d4f9fe515fb3eb674efd77fb2e84d9482419692098",
+        "masks/d12f6ccc9f84648e2ae3b7b6-eval-goal-right.png": "5c1dac05d4fb202d7798e5b90a5f3c1007f39980ee6ac5ba31a73b3c147e1042",
+        "records.json": "c8df1d5cefecda2c827892ceb1af570de09c9b20e721a044a54f40f27876bad5",
+        "pose/data.yaml": "9330d25a04995ffcd50bdc2e65ca716c0abc00093c3f76465264303fadf6dee8"
+      },
+      "parent_id": "d12f6ccc9f84648e2ae3b7b6",
+      "visibility": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2
+      ],
+      "visible": 11,
+      "occluded": 3,
+      "outside": 0,
+      "max_reprojection_px": 1.2710574864626038e-13,
+      "bbox_max_abs_error_px": 2.842170943040401e-14,
+      "bbox_xyxy": [
+        216,
+        118,
+        370,
+        251
+      ],
+      "sorted_shard_index": 253,
+      "visual_observation": "Nut occupies hex pocket 7 and hides its projected centre at this angle. Raised block hides two tray corners.",
+      "verdict": "PASS"
+    },
+    {
+      "index": 6,
+      "task": "ours_tray_b16_hole_b30",
+      "seed": 610051,
+      "room": "industrial_bay",
+      "role": "current",
+      "view": "wrist",
+      "split": "train",
+      "shard": {
+        "path": "/data/frames/labels-corrected-wave-20261129a/eval/ours_tray_b16_hole_b30/0610050",
+        "manifest_sha256": "af218bfea3c53fde9b88eb5ae955755467863f41291a8d41f1fa1c8149cecaef",
+        "images": 150,
+        "counts": {
+          "train": 96,
+          "val": 54
+        }
+      },
+      "files": {
+        "pose/images/train/a9398d2cfd4b5462412e1dd8-eval-current-wrist.png": "4b5fe5b8052f38453f7d1a92bedc98ac92137e832983c6e12570b12340065b47",
+        "pose/labels/train/a9398d2cfd4b5462412e1dd8-eval-current-wrist.txt": "288ae178210263e4fc0b5259bcfef45197ad37aa4d65a3e57c36ade20c3cc449",
+        "masks/a9398d2cfd4b5462412e1dd8-eval-current-wrist.png": "ce520da0b4962440cf9451c22ef4d499dd4b08adf10c8bae8b427694a7dbc058",
+        "records.json": "031ed0634d7b43e99a74f698a16e3c1465335ab6b096572470498aebe1275fdd",
+        "pose/data.yaml": "c3c2c644cbd312d7611913b566e86a3f9eb29cc53f1d60fe43163594d27dc049"
+      },
+      "parent_id": "a9398d2cfd4b5462412e1dd8",
+      "visibility": [
+        2,
+        2,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2
+      ],
+      "visible": 10,
+      "occluded": 2,
+      "outside": 2,
+      "max_reprojection_px": 7.815970093361102e-14,
+      "bbox_max_abs_error_px": 0.0,
+      "bbox_xyxy": [
+        217,
+        0,
+        365,
+        140
+      ],
+      "sorted_shard_index": 303,
+      "visual_observation": "Wrist clips block corners 2 and 3. All six bore/pocket centres are distinguishable. Back tray corners 11 and 12 project behind block.",
+      "verdict": "PASS"
+    },
+    {
+      "index": 7,
+      "task": "ours_tray_n24_hole_b16",
+      "seed": 660105,
+      "room": "real_cell",
+      "role": "goal",
+      "view": "left",
+      "split": "train",
+      "shard": {
+        "path": "/data/frames/labels-corrected-wave-20261129a/eval/ours_tray_n24_hole_b16/0660100",
+        "manifest_sha256": "e8a5cf6d06c72a540eb88f24854656b44c386d7452dc46b3477b603d17bb6d53",
+        "images": 150,
+        "counts": {
+          "val": 42,
+          "train": 108
+        }
+      },
+      "files": {
+        "pose/images/train/fc2c61d73ac9a1f352a97664-eval-goal-left.png": "891e9f8d81a07734a08d8821846eab90641067e4e500f32cb53c20fc315c6769",
+        "pose/labels/train/fc2c61d73ac9a1f352a97664-eval-goal-left.txt": "a61737e611bb5242794ee59a2edc827feafaa17b8ef8df713866aea4b89a0d01",
+        "masks/fc2c61d73ac9a1f352a97664-eval-goal-left.png": "55242a96692100b7453400d3c9b0b0e4a5b62aa0b8a4214d15e3c506fa769ed3",
+        "records.json": "fca859c6999d8ba6f4a35cd6460ca0461abe66c168ea6ce3119709a15ac6feea",
+        "pose/data.yaml": "70b4b09eae9bcf14e67b2cf5257eea609b360ae9891ba3deaaace3694369e529"
+      },
+      "parent_id": "fc2c61d73ac9a1f352a97664",
+      "visibility": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "visible": 13,
+      "occluded": 1,
+      "outside": 0,
+      "max_reprojection_px": 1.2710574864626038e-13,
+      "bbox_max_abs_error_px": 0.0,
+      "bbox_xyxy": [
+        255,
+        203,
+        506,
+        360
+      ],
+      "sorted_shard_index": 354,
+      "visual_observation": "Bore 4 is covered by goal hardware. The nut in the tray remains a separate object; tray-corner targets follow the rim.",
+      "verdict": "PASS"
+    },
+    {
+      "index": 8,
+      "task": "ours_tray_n36_hole_b24",
+      "seed": 730027,
+      "room": "office",
+      "role": "current",
+      "view": "right",
+      "split": "val",
+      "shard": {
+        "path": "/data/frames/labels-corrected-wave-20261129a/eval/ours_tray_n36_hole_b24/0730025",
+        "manifest_sha256": "c5bda786f4fe4b61a16d58bc483794635d9f7c24c173fb5897d374d09f95de38",
+        "images": 150,
+        "counts": {
+          "val": 150
+        }
+      },
+      "files": {
+        "pose/images/val/0dbcdef376606dc48c0677ef-eval-current-right.png": "c75afb8a3dd2def029c1cdefb10d1cc51487ebbc9f6d212c85d8d11eb2b23fbe",
+        "pose/labels/val/0dbcdef376606dc48c0677ef-eval-current-right.txt": "22c87d1b1d2868485c56451eda3822d675e8d807cdcd0f33a8b5301ed952034c",
+        "masks/0dbcdef376606dc48c0677ef-eval-current-right.png": "0881ad2743be6aec02c66f88265962cc3b8a73d5e5d9dcdd582f02d69673c16b",
+        "records.json": "2495331892f4f6b3b0ef9a761c372fc5567ea1e438244e0ba1f34621f711fc22",
+        "pose/data.yaml": "b2d6219e6ba8dff9acc1d838455a16b469b77ae5c230e1c8d4f668cf1592c9ca"
+      },
+      "parent_id": "0dbcdef376606dc48c0677ef",
+      "visibility": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2
+      ],
+      "visible": 12,
+      "occluded": 2,
+      "outside": 0,
+      "max_reprojection_px": 6.355287432313019e-14,
+      "bbox_max_abs_error_px": 0.0,
+      "bbox_xyxy": [
+        261,
+        117,
+        407,
+        239
+      ],
+      "sorted_shard_index": 404,
+      "visual_observation": "Hard shadows cross the cyan top; markers still separate the near row of hex pockets and three round bores. Rear tray corners are hidden.",
+      "verdict": "PASS"
+    },
+    {
+      "index": 9,
+      "task": "ours_washer_then_m30",
+      "seed": 780127,
+      "room": "workshop",
+      "role": "goal",
+      "view": "wrist",
+      "split": "train",
+      "shard": {
+        "path": "/data/frames/labels-corrected-wave-20261129a/eval/ours_washer_then_m30/0780125",
+        "manifest_sha256": "7076fa26cdd760c7d2801cd9430981d40432b1519160966aa35231cf584cdfdc",
+        "images": 150,
+        "counts": {
+          "train": 84,
+          "val": 66
+        }
+      },
+      "files": {
+        "pose/images/train/369334cd8ec3335848ad324b-eval-goal-wrist.png": "a99ee6157b2cd1843b619e417b0f0389e12b4892beae175f34113b31f6b3c93b",
+        "pose/labels/train/369334cd8ec3335848ad324b-eval-goal-wrist.txt": "e7ecbd580d7fba585f7120ad6f4c423d59bd4d853bd488a96f103d9b4d18c375",
+        "masks/369334cd8ec3335848ad324b-eval-goal-wrist.png": "40f9bf1c8d6d9f65edfa156f194cd2cf88905145be516659042e5d8bac94aa81",
+        "records.json": "f013f6cb7aa83fd8aa4312ba80df0cbba303502c5ca88c0331e46628e4542dbd",
+        "pose/data.yaml": "f3f0023e38afb01e2e5ce8eb4598a0ee7d6a72f3255ba9c084c474701b862615"
+      },
+      "parent_id": "369334cd8ec3335848ad324b",
+      "visibility": [
+        2,
+        2,
+        0,
+        0,
+        2,
+        0,
+        1,
+        2,
+        0,
+        2,
+        2,
+        1,
+        0,
+        0
+      ],
+      "visible": 6,
+      "occluded": 2,
+      "outside": 6,
+      "max_reprojection_px": 9.099386826154683e-14,
+      "bbox_max_abs_error_px": 0.0,
+      "bbox_xyxy": [
+        233,
+        0,
+        392,
+        124
+      ],
+      "sorted_shard_index": 455,
+      "visual_observation": "Wrist clips six points; bolt head covers bore 6. Remaining empty bore and hex targets align with the coloured fixture.",
+      "verdict": "PASS"
+    }
+  ],
+  "verdict": "PASS",
+  "scope": "Ten deterministic production frames only. Coordinate agreement assesses serialization and semantic geometry. Calibrations are recorded production extrinsics; RGB overlays provide a separate visual check of their alignment.",
+  "occlusion_rule": "Virtual point visible if line of sight to its design position is clear under production depth tolerance of 3 mm. A v2 pocket-mouth centre can project through the opening in a seated nut. V1 coordinates are retained; v0 coordinates must be 0,0.",
+  "geometry_semantics": "0\u20133 nominal unchamfered block-top corners (115 mm); 4\u20136 bore M16/M24/M30 and 7\u20139 hex M24/M30/M36 are mouth centres at z = 115 mm; 10\u201313 are the inner tray rim at z = 22 mm. Tray floor is 4 mm. Both corner sequences take (min,min), (max,min), (max,max), (min,max). No fixed posts exist in fixture v3; an upstanding bolt is a separate part.",
+  "image_dimensions": [
+    640,
+    360
+  ],
+  "pose_class": {
+    "0": "fixture"
+  },
+  "max_box_edge_error_px": 2.842170943040401e-14,
+  "max_reprojection_px": 1.2710574864626038e-13,
+  "gate": {
+    "max_in_frame_residual_px": 0.01,
+    "max_bbox_edge_error_px": 0.01,
+    "off_frame_must_be_zero": true,
+    "row_length": 47
+  },
+  "contact_sheet_sha256": {
+    "sheet-1.jpg": "079e1bceefad97691429c6ecad9e7e96bf41a90a7d9c5df46b2dd807e5437877",
+    "sheet-2.jpg": "8ae85fc1c73fa35cd614d13568e28746c1547c2f782c95042a9a02c63c2105ff"
+  }
+}
