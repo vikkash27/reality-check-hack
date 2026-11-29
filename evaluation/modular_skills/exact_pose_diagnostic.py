@@ -297,18 +297,19 @@ def phase(reason, stage):
     }.get(stage, "unknown")
 
 
-def run_case(task, source, pack, bundle, trace_motion):
+def run_case(task, source, pack, bundle, trace_motion, seed=SEED, panel="held_out"):
     setup(source, pack)
     from evaluation.challengers.modular_scripted import generic_policy as policy
     from evaluation.challengers.modular_scripted import generic_skills as skills
     from evaluation.challengers.modular_scripted import goal_assignment as assignment
     from rc_engine import schema
     from rc_engine.packs import load_packs
-    from rc_engine.tasks import Catalog
+    from rc_engine.tasks import Catalog, builtin_catalog
     from rc_runner import motion
 
-    catalog = Catalog()
-    load_packs(bundle / "packs/coverage", catalog)
+    catalog = builtin_catalog() if panel == "public" else Catalog()
+    if panel != "public":
+        load_packs(bundle / "packs/coverage", catalog)
     env = catalog.make(task)
     env.configure_episode("three_view", 1200, None)
     env.render = False
@@ -317,7 +318,8 @@ def run_case(task, source, pack, bundle, trace_motion):
     result = None
     row = {
         "task": task,
-        "seed": SEED,
+        "seed": seed,
+        "panel": panel,
         "success": False,
         "precision": None,
         "score": None,
@@ -326,7 +328,9 @@ def run_case(task, source, pack, bundle, trace_motion):
         "end_reason": "runtime_error",
     }
     try:
-        obs = env.reset(SEED, options={"profile": "eval"})
+        obs = env.reset(
+            seed, options={"profile": "public" if panel == "public" else "eval"}
+        )
         scene, driver = (
             ExactScene(env, skills, assignment),
             ExactObservationController(policy),
@@ -636,6 +640,9 @@ def main():
     cli.add_argument("--out", type=Path, required=True)
     cli.add_argument("--workers", type=int, default=4)
     cli.add_argument("--task", action="append")
+    cli.add_argument(
+        "--gate-manifest", type=Path, help="Preregistered fresh 20 and public 8"
+    )
     args = cli.parse_args()
     args.source, args.pack, args.bundle = (
         path.resolve() for path in (args.source, args.pack, args.bundle)
@@ -656,8 +663,39 @@ def main():
     if args.task:
         assert set(args.task) <= set(tasks)
         tasks = args.task
-    args.out.mkdir(parents=True, exist_ok=False)
     verify_pack(args.pack / "engine", args.bundle)
+    gate = None
+    cases = [("held_out", task, SEED) for task in tasks]
+    if args.gate_manifest:
+        if args.task:
+            cli.error(
+                "--gate-manifest fixes the cases and cannot be combined with --task"
+            )
+        gate = json.loads(args.gate_manifest.read_text())
+        source_hashes = file_hashes(args.source, "*.py")
+        frozen_hashes = gate["preexisting_candidate_sources"][
+            gate["candidate_under_test"]
+        ]["source_files_sha256"]
+        if (
+            gate["schema"] != "modular-preregistered-oracle-gate-v1"
+            or sha(args.bundle / "manifest.json") != gate["manifest_sha256"]
+            or source_hashes != frozen_hashes
+        ):
+            cli.error("Source or coverage manifest differs from preregistered inputs")
+        cases = [
+            (entry["panel"], entry["task"], entry["seed"]) for entry in gate["cases"]
+        ]
+        public = {
+            ("public", task, seed)
+            for task in ("bolt_to_tray", "bolt_and_nut_to_fixture")
+            for seed in range(900000, 900004)
+        }
+        fresh = {("held_out", task, gate["one_unseen_seed"]) for task in tasks}
+        if len(cases) != 28 or set(cases) != public | fresh:
+            cli.error(
+                "Preregistered case bank must be exactly 20 fresh held-out and eight public"
+            )
+    args.out.mkdir(parents=True, exist_ok=False)
     save(
         args.out / "run.json",
         {
@@ -665,6 +703,10 @@ def main():
             "revision": args.revision,
             "seed": SEED,
             "tasks": tasks,
+            "cases": cases,
+            "gate_manifest_sha256": sha(args.gate_manifest)
+            if args.gate_manifest
+            else None,
             "coverage_manifest": sha(args.bundle / "manifest.json"),
             "evaluator_sha256": sha(Path(__file__)),
             "trace_motion": args.trace_motion,
@@ -684,30 +726,56 @@ def main():
             ],
         },
     )
+
+    def panel_summary(rows):
+        summary = summarize(rows, len(cases))
+        if gate:
+            summary["panels"] = {
+                panel: summarize([row for row in rows if row["panel"] == panel], count)
+                for panel, count in (("held_out", 20), ("public", 8))
+            }
+        return summary
+
     rows = []
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         jobs = {
             pool.submit(
-                run_case, task, args.source, args.pack, args.bundle, args.trace_motion
-            ): task
-            for task in tasks
+                run_case,
+                task,
+                args.source,
+                args.pack,
+                args.bundle,
+                args.trace_motion,
+                seed,
+                panel,
+            ): (panel, task, seed)
+            for panel, task, seed in cases
         }
         for future in as_completed(jobs):
             row = future.result()
             rows.append(row)
-            save(args.out / (row["task"] + ".json"), row)
-            save(args.out / "summary.json", summarize(rows, len(tasks)))
+            panel, task, seed = jobs[future]
+            name = f"{panel}-{task}-{seed}" if gate else task
+            save(args.out / (name + ".json"), row)
+            save(args.out / "summary.json", panel_summary(rows))
             print(
                 json.dumps(
                     {
-                        k: row[k]
-                        for k in ("task", "steps", "failure_category", "end_reason")
+                        key: row[key]
+                        for key in (
+                            "panel",
+                            "task",
+                            "seed",
+                            "steps",
+                            "failure_category",
+                            "end_reason",
+                        )
                     }
                     | {"error": row.get("error")}
                 ),
                 flush=True,
             )
-    print(json.dumps(summarize(rows, len(tasks))), flush=True)
+    print(json.dumps(panel_summary(rows)), flush=True)
 
 
 if __name__ == "__main__":
