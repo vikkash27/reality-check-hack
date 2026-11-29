@@ -46,3 +46,9 @@ Fifteen episodes lost visual feedback during final placement alignment. The cont
 The controller succeeded on seeds 900000, 900001 and 900002 for both public tasks. On seed 900003, bolt-to-tray reached the step limit and bolt-and-nut-to-fixture exited when the controller could not verify a reachable target. Public peak TCP force was 87.83 N.
 
 The [case records](heldout-cases.csv) include per-case timings, engine scores and raw record hashes for both builds. The [run summary](run-summary.json) includes the exact revisions, ONNX hashes and eight public results.
+
+## Paired 84-case score
+
+Across three seeds per case, `840d303` scored **18.80** against **17.62** for `7536371`, a gain of 1.18 local points. It completed 20/24 public attempts and 0/60 team-authored held-out attempts. Held-out episodes ended with 58 policy errors and two protective stops. The two force stops reached 171.83 N on the tray-and-hole task and 163.72 N on the standing-bolt task. The local score includes partial credit from the last applied simulator state on failed attempts.
+
+See the [84 paired case records](paired84-cases.csv) and [weighted score calculation](paired84-summary.json).
