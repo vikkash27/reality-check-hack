@@ -209,6 +209,22 @@ class GenericEpisodeContract(unittest.TestCase):
         with self.assertRaises(ValueError):
             guard(proposal, module.HOME)
 
+    def test_tray_wall_occlusion_allows_physical_visible_nut_centroid(self):
+        assignment = Assignment(
+            "nut_m36",
+            (0.16, -0.15, 0.02),
+            "tray",
+            (-0.0735, 0, 0.004),
+            "any",
+            0.68,
+            0,
+            evidence="instruction",
+        )
+        tray = {"nut_m36": self.part([-0.082, 0.016, 0.0347])}
+        self.assertEqual(module.placement_state(assignment, tray, {}), "satisfied")
+        tray["nut_m36"] = self.part([-0.082, 0.016, 0.045])
+        self.assertEqual(module.placement_state(assignment, tray, {}), "unsatisfied")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -128,7 +128,11 @@ def instruction_placement_state(assignment, current):
                 expected_z += head_radius
                 tolerance_z = 0.016
         else:
-            expected_z += FLAT_PARTS[name][0] / 2
+            half_thickness = FLAT_PARTS[name][0] / 2
+            expected_z += half_thickness
+            # The tray wall can hide the bottom of a thick nut. Its visible
+            # centroid may approach either face even when the nut is seated.
+            tolerance_z = max(tolerance_z, half_thickness)
         return (
             "satisfied"
             if abs(part.xyz[2] - expected_z) <= tolerance_z
