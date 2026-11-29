@@ -1,0 +1,15 @@
+# Physical support pose v1
+
+Task DATA-POSE-V1, Vikkash owner. Input a24ce204e569366897d6d7cb15fb26e77d23b10f. Owned files are optional support pose capture, its validation, single bounded CPU batch entrypoint and this lane. The original 14-landmark path remains the default. This work adds a separate `pose_support` dataset.
+
+The fixed keypoint order is the original fourteen fixture landmarks followed by `bolt_tip`, `bolt_under_head`, `nut_top_center`, `washer_top_center`. Shape is `[18, 3]`. Classes are `fixture`, `bolt_post`, `nut_support`, `washer_support`. A row belongs to one visible physical host bounding box. Unused keypoints have visibility zero. Host identity, role, asset, body rotation/position, local/world point and surface normal are retained in every sidecar. Bolt body +X points toward its head, so the tip and under-head faces use outward -X. Nut and washer top annuli use the body face whose normal has positive world Z. These labels retain the host's actual orientation. A standing bolt is the physical post in the present pack.
+
+A visible physical support requires the outward face normal toward the camera and at least two solid annulus probes matching that host's instance mask and rendered depth within 3 mm. A directly visible bolt tip additionally requires its centre pixel on the same host surface. Centres over holes can label a visible surrounding annulus only when these physical probes pass. All labels use their own per-role `MjData`, calibration and depth.
+
+The production batch is `support-pose-v1-20261129a`, single function `render_batch`, call `fc-01M8JFZQEQ63AR99B5PEHER1J3`, app `ap-XfXt2Jwi0PgKkKLY60sWm3`. It uses 2 CPU, 4 GiB, one container maximum, 1,800-second timeout, two retries and a prebooked $1 inclusive ceiling. No GPU is used. The source Volume rc-data is read-only. Output Volume rc-pose-support-v1 is v2 and mounted at /pose-data. Completed immutable shards are reused on retry.
+
+Twenty previously certified parents yield 120 images, with 9 training and 11 active validation parents. All six views/roles stay together. Selection is from revised split `562425888889dda8fe05c43efe29d0d993a473ac02b19f54cb1a9299649c801f`. The four task families are washer_on_b30, washer_on_b24, pocket_n30 and washer_then_m30. The M24 washer-on-bolt family has validation parents only because it is a held-out combination.
+
+The batch checks every regenerated physical object pose against its certified source within 1e-7 and writes source and regenerated RGB SHA256 for all frames. Any changed RGB is a new rendering revision bound only to its exact labels. Source geometry, split and old files are preserved. Representative visible-case images, host counts, projection error and per-split visibility counts are produced before admission.
+
+Local checks have passed 11 focused tests, including upright/inverted host axes and YOLO rows. Full batch and visual verification are pending. This is a new class-aware 18-point dataset and requires B to explicitly change the training configuration and decoder from the existing single-class 14-point fixture model. No model is trained by this lane.

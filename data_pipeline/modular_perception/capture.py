@@ -205,7 +205,7 @@ def task_environment(task, packdir):
     return env, task_doc
 
 
-def capture_frame(env, data, view, registry, geom_map, anchors, names, root, stem, split):
+def capture_frame(env, data, view, registry, geom_map, anchors, names, root, stem, split, *, support_labels=False):
     import mujoco
     renderer = env._renderer(WIDTH, HEIGHT)
     renderer.update_scene(data, camera=view)
@@ -260,13 +260,24 @@ def capture_frame(env, data, view, registry, geom_map, anchors, names, root, ste
         objects.append(annotation)
     for kind, lines in (("segment", seg_lines), ("pose", pose_lines)):
         (root / kind / "labels" / split / f"{stem}.txt").write_text("\n".join(lines) + ("\n" if lines else ""))
-    return dict(image="segment/" + image_path, instance_mask=mask_path,
+    fixture_kp = dict(names=names, fixture_local_m=anchors.tolist(), world_m=world.tolist(),
+                      xy=pixels.tolist(), camera_depth_m=distance.tolist(), visibility=visibility)
+    support = []
+    if support_labels:
+        from .support_labels import support_annotations, yolo_support_rows
+        support = support_annotations(env, data, view, registry, instance, depth, fixture_kp)
+        shutil.copyfile(root / "segment" / image_path, root / "pose_support" / image_path)
+        (root / "pose_support" / "labels" / split / f"{stem}.txt").write_text("\n".join(yolo_support_rows(support)) + "\n")
+    annotation = dict(image="segment/" + image_path, instance_mask=mask_path,
                 timestamp_sim_s=float(data.time), camera=calibration, objects=objects,
                 keypoints=dict(names=names, fixture_local_m=anchors.tolist(), world_m=world.tolist(),
                                xy=pixels.tolist(), camera_depth_m=distance.tolist(), visibility=visibility))
+    if support_labels:
+        annotation["support_instances"] = support
+    return annotation
 
 
-def render_shard(task, seeds, profile, packdir, output, *, split=None, heldout_rooms=("office",), room=None):
+def render_shard(task, seeds, profile, packdir, output, *, split=None, heldout_rooms=("office",), room=None, support_labels=False, parent_splits=None):
     """Render an atomic, immutable shard; packdir is a custom task-pack root.
 
     The organiser engine itself must be installed/on PYTHONPATH. profile accepts
@@ -295,6 +306,10 @@ def render_shard(task, seeds, profile, packdir, output, *, split=None, heldout_r
             for folder_split in ("train", "val", "test"):
                 for folder in ("images", "labels"):
                     (temporary / kind / folder / folder_split).mkdir(parents=True)
+        if support_labels:
+            for subset in ("train", "val", "test"):
+                for folder in ("images", "labels"):
+                    (temporary / "pose_support" / folder / subset).mkdir(parents=True)
         (temporary / "masks").mkdir()
         env, task_doc = task_environment(task, packdir)
         env.configure_episode("three_view", 1200, None)
@@ -313,12 +328,16 @@ def render_shard(task, seeds, profile, packdir, output, *, split=None, heldout_r
             assigned_split = ("test" if 900000 <= seed <= 900199 else
                               "val" if env.episode.room in heldout_rooms else
                               split or parent_split(task_hash, seed))
+            if parent_splits is not None:
+                assigned_split = parent_splits[parent]
+                if env.episode.room in heldout_rooms and assigned_split == "train":
+                    raise ValueError("Office parent cannot move to train")
             frames = []
             for role, data in (("current", env.data), ("goal", env._goal_data)):
                 for view in CAMERAS:
                     stem = f"{parent}-{profile}-{role}-{view}"
                     frame = capture_frame(env, data, view, registry, geom_map, anchors, names,
-                                          temporary, stem, assigned_split)
+                                          temporary, stem, assigned_split, support_labels=support_labels)
                     frames.append(dict(frame, role=role, view=view, parent_id=parent, split=assigned_split))
             records.append(dict(parent_id=parent, seed=seed, task_id=env.task.task_id,
                                 profile=profile, split=assigned_split, variant=env.variant,
@@ -333,6 +352,11 @@ def render_shard(task, seeds, profile, packdir, output, *, split=None, heldout_r
             # JSON is valid YAML. Absolute path avoids Ultralytics datasets_dir relocation.
             config["path"] = str(output / kind)
             write_json(temporary / kind / "data.yaml", config)
+        if support_labels:
+            from .support_labels import SUPPORT_CLASSES, EXTRA_KEYPOINT_NAMES
+            write_json(temporary / "pose_support" / "data.yaml", dict(path=str(output / "pose_support"),
+                train="images/train", val="images/val", test="images/test", names=list(SUPPORT_CLASSES),
+                kpt_shape=[18, 3], flip_idx=list(range(18))))
         engine_root = Path(rc_engine.__file__).resolve().parent
         marker = engine_root.parent.parent / "PUBLISHED_FROM"
         participant_revision = marker.read_text().strip() if marker.is_file() else None
@@ -359,6 +383,11 @@ def render_shard(task, seeds, profile, packdir, output, *, split=None, heldout_r
                         visibility_convention="0 off-frame/behind,1 occluded,2 visible; rendered depth +3mm tolerance",
                         parent_split="heldout room=>val;explicit split overrides hash;sha256(canonical([task_hash,seed])) mod100:80/10/10;900000:900200 test; profiles share split",
                         elapsed_s=time.monotonic() - started)
+        if support_labels:
+            manifest["support_pose"] = dict(schema="physical-support-pose-v1", classes=list(SUPPORT_CLASSES),
+                keypoint_names=[*names, *EXTRA_KEYPOINT_NAMES], kpt_shape=[18, 3],
+                source_sha256=sha256((Path(__file__).parent / "support_labels.py").read_bytes()).hexdigest(),
+                visibility="physical outward normal faces camera and >=2 solid annulus probes match host instance and depth within 3mm")
         manifest["files"] = {str(p.relative_to(temporary)): sha256(p.read_bytes()).hexdigest()
                              for p in sorted(temporary.rglob("*")) if p.is_file()}
         write_json(temporary / "manifest.json", manifest)
