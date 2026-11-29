@@ -10,7 +10,8 @@ H100_SECOND = .001097
 CPU_SECOND = .0000131
 GIB_SECOND = .00000222
 PROFILES = {
-    'watch': dict(gpus=0, cpus=1, gib=2, timeout=10800),
+    'watch': dict(gpus=0, cpus=1, gib=2, timeout=28800),
+    'direct': dict(gpus=1,cpus=16,gib=128,timeout=21600),
     'export': dict(gpus=0, cpus=4, gib=8, timeout=600),
     'prepare': dict(gpus=0, cpus=2, gib=4, timeout=600),
     'freeze': dict(gpus=0, cpus=16, gib=16, timeout=1800, retries=2),
@@ -69,3 +70,33 @@ def artifact_path(path, *, root=Path('/data')):
             not path.resolve().is_relative_to(root.resolve())):
         raise ValueError('All immutable artifacts must live below the assigned Volume root')
     return path
+
+
+def reserve_runtime_extension(path, job_id, funded_seconds):
+    """Extend an existing productive job; never starts a fresh optimizer/process."""
+    if not 5400 <= funded_seconds <= 21600:
+        raise ValueError('Funded runtime must be90minutes through6hours')
+    path=Path(path);lock=Path(str(path)+'.lock');lock.mkdir()
+    try:
+        ledger=json.loads(path.read_text())
+        row=next(item for item in ledger['jobs'] if item['job_id']==job_id)
+        profile=PROFILES[row['profile']]
+        if row['profile'] not in ('segment','pose'):
+            raise ValueError('Only existing full training jobs can be extended')
+        previous=row.get('funded_seconds',5400)
+        if funded_seconds<=previous:
+            raise ValueError('Extension must increase previously funded runtime')
+        extra=(funded_seconds-previous)*(profile['gpus']*H100_SECOND+
+                profile['cpus']*CPU_SECOND+profile['gib']*GIB_SECOND)*1.25
+        total=ledger['reserved_total_usd']+extra
+        if total>min(LIMIT_USD,ledger['allocation_usd']):
+            raise ValueError(f'Extension requires allocation increase: ${total:.4f} > ${LIMIT_USD}')
+        row['funded_seconds']=funded_seconds
+        row['reservation_usd']+=extra
+        ledger['reserved_total_usd']=round(total,4)
+        temporary=path.with_suffix('.partial');temporary.write_text(json.dumps(ledger,indent=2)+'\n');temporary.replace(path)
+        return ledger,dict(job_id=job_id,funded_seconds=funded_seconds,
+                          cumulative_reserved_usd=ledger['reserved_total_usd'],allocation_usd=LIMIT_USD,
+                          incremental_reservation_usd=round(extra,4))
+    finally:
+        lock.rmdir()

@@ -25,7 +25,7 @@ def rank_zero():
 
 def train(dataset, output, weights, *, kind="segment", epochs=20, batch=256, imgsz=640,
           device="0", workers=None, resume=None, volume_name=None, smoke_seconds=None,
-          slow_epoch_seconds=180., commit=None):
+          slow_epoch_seconds=180., commit=None, initial_loss_scale=64., patience=10, require_update_proof=True, val_every=1, epoch_callback=None, image_cache="ram", gpu_memory_fraction=None):
     """Callable training API. Optional commit() runs only on rank zero every saved epoch.
 
     `weights` and `resume` are local .pt paths. No automatic model downloads.
@@ -37,6 +37,8 @@ def train(dataset, output, weights, *, kind="segment", epochs=20, batch=256, img
     import ultralytics
     from ultralytics import YOLO
     import torch
+    if gpu_memory_fraction is not None:
+        torch.cuda.set_per_process_memory_fraction(gpu_memory_fraction,0)
     if ultralytics.__version__ != ULTRALYTICS_VERSION:
         raise RuntimeError(f"Expected ultralytics{ULTRALYTICS_VERSION}, got {ultralytics.__version__}")
     if kind not in ("segment", "pose"):
@@ -52,7 +54,11 @@ def train(dataset, output, weights, *, kind="segment", epochs=20, batch=256, img
         raise ValueError("DDP dataloader workers exceed32CPU budget")
     if "," in str(device) and world == 1:
         raise ValueError("MultiGPU requires torchrun --nproc_per_node; callbacks must run on all ranks")
-    snapshot_hash, snapshot = verify_snapshot(dataset)
+    if (dataset/'index.json').exists():
+        from .image_index import verify_index
+        snapshot_hash,snapshot=verify_index(dataset)
+    else:
+        snapshot_hash, snapshot = verify_snapshot(dataset)
     if not snapshot["counts"]["train"] or not snapshot["counts"]["val"]:
         raise ValueError("Train and validation partitions must be nonempty")
     metadata = dict(schema="modular-perception-training-v1", dataset_sha256=snapshot_hash,
@@ -80,6 +86,8 @@ def train(dataset, output, weights, *, kind="segment", epochs=20, batch=256, img
     training_started = [None]
     epoch_gpu_peak = [0.]
     saved_epoch_times = []
+    current_epoch=[0]
+    last_validation_epoch=[0]
     rank = int(os.environ.get("RANK", "0"))
     proof = dict(rank=rank, local_rank=int(os.environ.get("LOCAL_RANK", "0")),
                  world_size=world, backward_observed=False, optimizer_updates=0, scaled_gradient_overflows=0)
@@ -91,6 +99,8 @@ def train(dataset, output, weights, *, kind="segment", epochs=20, batch=256, img
 
     def train_started(trainer):
         training_started[0] = time.monotonic()
+        if initial_loss_scale is not None and trainer.amp:
+            trainer.scaler=torch.amp.GradScaler('cuda',init_scale=initial_loss_scale,enabled=True)
         output.mkdir(parents=True, exist_ok=True)
         parameter = next(p for p in trainer.model.parameters() if p.requires_grad)
         def gradient_seen(gradient):
@@ -124,17 +134,19 @@ def train(dataset, output, weights, *, kind="segment", epochs=20, batch=256, img
         trainer.optimizer.register_step_pre_hook(before_step)
         trainer.optimizer.register_step_post_hook(after_step)
         # Assert the pinned trainer kept explicit resume overrides.
-        if int(trainer.args.imgsz) != imgsz or int(trainer.args.batch) != batch:
+        if int(trainer.args.imgsz) != imgsz or (batch >= 1 and int(trainer.args.batch) != batch):
             raise RuntimeError("Trainer silently reset requested imgsz/batch on resume")
         if Path(trainer.args.data).resolve() != dataset / kind / "data.yaml":
             raise RuntimeError("Resume changed frozen dataset")
 
     def epoch_begin(trainer):
+        current_epoch[0]=int(trainer.epoch)+1
         epoch_started[0] = time.monotonic()
         if torch.cuda.is_available():
             torch.cuda.reset_peak_memory_stats(trainer.device)
 
     def epoch_end(trainer):
+        trainer.args.val=((int(trainer.epoch)+1)%val_every==0 or int(trainer.epoch)+1>=epochs)
         peak = torch.cuda.max_memory_allocated(trainer.device) / 2**30 if torch.cuda.is_available() else 0.
         if torch.distributed.is_available() and torch.distributed.is_initialized():
             value = torch.tensor(peak, device=trainer.device)
@@ -165,6 +177,11 @@ def train(dataset, output, weights, *, kind="segment", epochs=20, batch=256, img
                    last=str(trainer.last), dataset_sha256=snapshot_hash)
         if smoke_seconds:
             row["eta_seconds"] = max(0., smoke_seconds - (time.monotonic() - training_started[0]))
+        row['validation_ran']=last_validation_epoch[0]==int(trainer.epoch)+1
+        row['validation_epoch']=last_validation_epoch[0] or None
+        row['training_losses']={key:float(value) for key,value in trainer.tloss.items()}
+        row['workers_per_rank']=int(trainer.train_loader.num_workers)
+        if not last_validation_epoch[0]:row['metrics']={}
         # Callback is after save_model; do not expose a checksum of an in-progress save.
         if Path(trainer.last).is_file():
             row["checkpoint_sha256"] = sha256(Path(trainer.last).read_bytes()).hexdigest()
@@ -189,7 +206,10 @@ def train(dataset, output, weights, *, kind="segment", epochs=20, batch=256, img
             commit()
         if volume:
             volume.commit()
+        if epoch_callback:
+            epoch_callback(row)
 
+    model.add_callback("on_val_start",lambda validator:last_validation_epoch.__setitem__(0,current_epoch[0]))
     model.add_callback("on_train_start", train_started)
     model.add_callback("on_train_epoch_start", epoch_begin)
     model.add_callback("on_train_epoch_end", epoch_end)
@@ -200,13 +220,13 @@ def train(dataset, output, weights, *, kind="segment", epochs=20, batch=256, img
     model.train(data=str(dataset / kind / "data.yaml"), epochs=epochs, imgsz=imgsz,
                 batch=batch, device=device, workers=workers, project=str(output.parent),
                 name=output.name, exist_ok=True, resume=bool(resume), save=True,
-                save_period=1, val=True, plots=False, seed=2711, cos_lr=True, cache="ram", amp=True,
+                save_period=1, val=True, plots=False, seed=2711, cos_lr=True, cache=image_cache, amp=True,
                 time=smoke_seconds / 3600 if smoke_seconds else None,
                 close_mosaic=5, fliplr=0. if kind == "pose" else .5,
-                flipud=0., degrees=0., deterministic=True)
+                flipud=0., degrees=0., deterministic=True, patience=patience)
     if rank_zero():
         missing = [i for i in range(world) if not (output / f"rank{i}_training_proof.json").is_file()]
-        if missing:
+        if missing and require_update_proof:
             raise RuntimeError(f"No actual forward/backward/update evidence for ranks {missing}")
         write_json(output / "completed.json", dict(dataset_sha256=snapshot_hash,
                    elapsed_seconds=time.monotonic() - started,

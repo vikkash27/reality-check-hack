@@ -1,0 +1,36 @@
+{
+  "spawned_at": "2026-11-29T02:05:31.946261+00:00",
+  "app": "rc-modular-perception-training-b",
+  "output_volume": "rc-perception-models",
+  "handles": {
+    "main_segment": "fc-01M8JGSS3XWX18N7DHQ0JP810G",
+    "main_pose_and_fast_segment": "fc-01M8JH0KEG1TMGK4TNP91E2MSQ"
+  },
+  "requested_gpu": {
+    "main_segment": "H100:1",
+    "main_pose_and_fast_segment": "A10:1"
+  },
+  "jobs": {
+    "main_segment": "ssd-active2520-main-yolo11s-seg-16ep",
+    "main_pose": "ssd-active2520-main-yolo11s-pose-16ep",
+    "fast_segment": "ssd-active2520-fast-yolo11n-seg-8ep"
+  },
+  "batches": {
+    "H100_main_segment": 64,
+    "L4_main_pose": 16,
+    "L4_fast_segment": 4
+  },
+  "source_images": 68400,
+  "main_train": 36060,
+  "fast_train": 6000,
+  "validation": 2520,
+  "protected_reserve": 29820,
+  "runtime_seconds": 21600,
+  "reserved_total_usd": 228.0108,
+  "allocation_usd": 285,
+  "fast_fallback_reason": "Useful fast pending since01:51:35 exceeds5min; queued separateGPU cancelled before authorizedL4 shared process fallback",
+  "staging": "32boundedcopythreads; oneRGBcopy with head hardlinks; local official caches/rejection receipts before train; noRAMimagecache",
+  "cancelled_l4_call": "fc-01M8JGSSB0TPVGTX6DGFV6Y5QG",
+  "fallback_rechecked_at": "2026-11-29T02:08Z",
+  "fallback_reason": "Old useful pending exceeds5min;L4backlog1/noallocatedrunners, cancelled before A10 fallback; no new5minwait"
+}

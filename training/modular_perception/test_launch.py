@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 from data_pipeline.modular_perception.capture import PACK_REVISION
 from training.modular_perception.certify import approved_shards, freeze
-from training.modular_perception.launch import PROFILES, reserve, reservation, artifact_path
+from training.modular_perception.launch import PROFILES, reserve, reservation, artifact_path, reserve_runtime_extension
 
 
 class Admission(unittest.TestCase):
@@ -74,6 +74,23 @@ class Allocation(unittest.TestCase):
             path.write_text(json.dumps(ledger))
             with self.assertRaisesRegex(ValueError, 'exceed'):
                 reserve(path, 'second', 'segment', deadline_utc=deadline)
+
+    def test_productive_runtime_extension_is_funded_before_publication(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/'ledger.json'
+            deadline=(datetime.now(timezone.utc)+timedelta(hours=12)).isoformat()
+            original=reserve(path,'seg','segment',deadline_utc=deadline)
+            extended,authorization=reserve_runtime_extension(path,'seg',7200)
+            self.assertGreater(extended['reserved_total_usd'],original['reserved_total_usd'])
+            self.assertEqual(authorization['funded_seconds'],7200)
+            unchanged=path.read_bytes()
+            with self.assertRaisesRegex(ValueError,'increase previously funded'):
+                reserve_runtime_extension(path,'seg',7200)
+            self.assertEqual(path.read_bytes(),unchanged)
+            ledger=json.loads(path.read_text());ledger['allocation_usd']=extended['reserved_total_usd']
+            path.write_text(json.dumps(ledger))
+            with self.assertRaisesRegex(ValueError,'allocation increase'):
+                reserve_runtime_extension(path,'seg',21600)
 
     def test_deadline_is_real_guard(self):
         with self.assertRaisesRegex(ValueError, 'deadline headroom'):
