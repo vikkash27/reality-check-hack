@@ -40,6 +40,7 @@ TRAINED_FILES = (
 TRAINED_ENTRY = "modular_scripted.generic_policy:TrainedGenericPolicy"
 OPTICAL_ENTRY = "modular_scripted.optical_policy:OpticalGenericPolicy"
 OPTICAL_FILES = (*TRAINED_FILES, "optical_perception.py", "optical_policy.py")
+FAST_MASK_ENTRY = "modular_scripted.fast_mask_policy:FastMaskOpticalPolicy"
 
 
 def _json(path, payload):
@@ -326,7 +327,13 @@ def export_trained(
 
 
 def export_optical(
-    output, *, locked_assets, optical_weights=None, repo=ROOT, revision="HEAD"
+    output,
+    *,
+    locked_assets,
+    optical_weights=None,
+    fast_mask=None,
+    repo=ROOT,
+    revision="HEAD",
 ):
     """Freeze a separate optical entrant and its explicit geometry assets."""
     output = Path(output).resolve()
@@ -346,15 +353,53 @@ def export_optical(
         participant.mkdir(parents=True)
         weights = stage / "weights"
         weights.mkdir()
-        _stage_participant(participant, repo, commit, OPTICAL_FILES, OPTICAL_ENTRY)
+        files = (*OPTICAL_FILES, "fast_mask_policy.py") if fast_mask else OPTICAL_FILES
+        _stage_participant(
+            participant,
+            repo,
+            commit,
+            files,
+            FAST_MASK_ENTRY if fast_mask else OPTICAL_ENTRY,
+        )
         for asset in (p for p in asset_paths if p.is_file()):
             destination = weights / asset.relative_to(assets)
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(asset, destination)
         _copy_locked_assets(locked_assets, weights)
+        if fast_mask:
+            from .perception import CLASSES
+
+            source = Path(fast_mask)
+            model = source / "model.onnx"
+            descriptor = json.loads((source / "candidate.json").read_text())
+            info = descriptor["export"]
+            if (
+                descriptor.get("kind") != "segment"
+                or descriptor.get("status") != "RUNNABLE_CANDIDATE"
+                or tuple(info["class_names"]) != CLASSES
+                or not is_sha256(descriptor.get("checkpoint_sha256"))
+                or info.get("source_checkpoint_sha256")
+                != descriptor["checkpoint_sha256"]
+                or _sha(model) != descriptor["onnx_sha256"]
+            ):
+                raise ValueError(
+                    "Segmentation export does not match its frozen checkpoint receipt"
+                )
+            shutil.copyfile(model, weights / "fast_mask.onnx")
+            _json(
+                weights / "fast_mask.json",
+                {
+                    "schema": "modular-fast-mask-optical-v1",
+                    "classes": list(CLASSES),
+                    "checkpoint_sha256": descriptor["checkpoint_sha256"],
+                    "onnx_sha256": descriptor["onnx_sha256"],
+                    "confidence": descriptor["thresholds"]["object_confidence"],
+                    "iou": descriptor["thresholds"]["nms_iou"],
+                },
+            )
         receipt = {
             "schema": "modular-optical-candidate-v1",
-            "mode": "optical",
+            "mode": "fast_mask_optical" if fast_mask else "optical",
             "observation_only": True,
             "challenger_revision": commit,
             "support_source_revision": LOCKED_MOTION,
@@ -425,6 +470,11 @@ def main():
         "--optical-weights", type=Path, help="explicit optical provider asset directory"
     )
     p.add_argument(
+        "--fast-mask",
+        type=Path,
+        help="frozen fast segment candidate directory for optical registration",
+    )
+    p.add_argument(
         "--segment", type=Path, help="verified production segment export directory"
     )
     p.add_argument(
@@ -461,7 +511,7 @@ def main():
         a.pose_validation,
         a.validation_dataset,
     )
-    if a.optical or a.optical_weights:
+    if a.optical or a.optical_weights or a.fast_mask:
         if any(trained_inputs) or a.allow_mixed_production:
             p.error("choose one optical or trained mode for each immutable export")
         if not a.locked_assets:
@@ -469,6 +519,7 @@ def main():
         result = export_optical(
             a.output,
             optical_weights=a.optical_weights,
+            fast_mask=a.fast_mask,
             locked_assets=a.locked_assets,
             revision=a.revision,
         )
