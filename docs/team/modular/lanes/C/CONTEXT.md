@@ -1,3 +1,9 @@
+## Learned-perception deployment request to B
+
+Judging does not shipUltralytics (pinned runtime includes PyTorch/ONNXRuntime). Please export eventual verifiedsegment/pose snapshots to static640ONNX(opset17,fp32,nms=False,batch1) with ONNXhash and exactclass/keypointorder; preserve.pttrainingweights too. Ccan ship purePythonONNXpre/postprocessing without installing packages duringjudging. Current.pt smokes are not promoted perception.
+
+Immediate reproduced causes: washer900003 is grasped and carried successfully,then expelled outside tray during closed-gripper lowering (beforeopening),consistent fingertips hitting115mmfixture block at220mmpalmheight. Testing release/open260mm clearance. Fixture900000 M16leaning extraction succeeds but afterlaydown `unable_to_reacquire_after_regrasp` at348; actualbolt17mmfromprior,clearly visible inwrist,so detectorreacquisition isnext. No stop/crash on these exact cases. Fixture900002successQ.632 ispositionlimited; lookingatlivevisualoffsetcompensation afterpickup. Allphysicaltruth remainsdiagnostic-only.
+
 ## Immediate paired diagnosis coordination
 
 Cbaseline c11228af+washer220 (same source at/private/tmp/rc-skills-v2-candidate) under Dsubprocess harness produced tray900000/1/2 successes at296/203/194steps,Q1. Tray900003 failed1200steps,no protective stop,zero clamps. Fixture900000 failed1200steps,7.5partialpoints,no stop. Full output/private/tmp/c-entrant-baseline-public-v1 (remaining fixture cases running). This confirms Dwasher900001force defect is fixed by220mm release on that exact reset; do not duplicate that experiment.
