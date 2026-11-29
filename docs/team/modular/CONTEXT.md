@@ -10,6 +10,54 @@ Demo recording starts now on supported public and authored scenes, with separate
 
 Use milestone entries only. The user cancelled 30-minute summaries. The explicitly requested near-term items are the measured five-pack audit and generic build ETA, and the training app IDs/ETAs within 15 minutes of the latest training request. A pilot validation metric is not a production validation metric. Core/harness, perception, and demonstration/learner work now have separate coordination chats with isolated worker files. The parent owns budget reconciliation and release.
 
+## Score checklist — evidence required
+
+Each box refers to the exact production source and model revision. Later-stage development may run in parallel. Submission requires a trained policy, at least 6/8 public successes, positive held-out success and an improvement over the previous paired entrant. Higher stage gates determine promotion strength. An available hourly slot alone never triggers submission. Official fallback is 7536371 with HF 3aa6a60. The best official comparator remains run 166 at 17.03. Scores on authored packs are estimates of generalisation.
+
+### Stage 1 — Unblock hidden combinations
+
+- [x] Audit exact fallback branches, selectors, poses and unknown instructions. [Route audit and traces](../../../evaluation/modular_skills/evidence/route-audit-20261129/README.md), commit 1b964e8. Five team-authored held-out packs across four seeds yielded 20/20 full-horizon holds, no joint deltas and unchanged gripper. Three distinct seed-900000 instructions failed parsing and two failed nut grounding. Explicit M42 was demonstrably dropped for M30 on a separate probe. Official hidden behaviour beyond the four zero scores is unknown.
+- [ ] Remove task-name and public-phrase routing from the production entrant. Verify using an exact packaged entrant with unfamiliar inputs; inspection of isolated helpers is insufficient.
+- [ ] Train the production segmentation and fixture models on all 10,050 approved images. Report training/validation counts, checksums, per-part AP and each seat's reference counts and localization AP/PCK. The early 3k bootstrap is additional. [First10k source certificate](lanes/A/evidence/production-approval-first10k.json). [GPU and model evidence](lanes/B/CONTEXT.md). Pilot keypoint mAP50 was zero even though its box mAP50 reached 0.61165.
+- [ ] Infer part→seat with the current/goal observations and semantic cross-check/fallback on actual production predictions. [Matcher evidence](lanes/GOAL/CONTEXT.md) at 033a974 gives complete plans on 160/160 authored held-out cases and 40/40 confirmation cases using exact visible masks/keypoints. Predicted masks/keypoints and degraded-view language fallback remain separate acceptance checks.
+- [ ] Package and exercise the single perceive→infer→order→pick→place→verify→repeat loop on all supported part and seat families, including multi-part orders and task-agnostic clutter handling.
+- [ ] Submit first trained build with held-out success >0 (aim ≥50%), public ≥6/8, matched improvement, selftest and practice evidence. Include both panels with denominators before using a slot.
+
+### Stage 2 — Make held-out performance reliable
+
+- [ ] Rank the top three *measured* failure reasons using public and authored cases and compare with organiser-disclosed aggregate results. Repeated holds are the leading measured fallback failure in the five-pack audit.
+- [ ] Demonstrate pose-specific grasp and regrasp after slip on upright, side and leaning bolts, nuts and washers.
+- [ ] Demonstrate wrist-based in-hand offset compensation.
+- [ ] Demonstrate phase watchdog and bounded replanning; count full-horizon episodes on held-out tasks.
+- [ ] Train v1 with ≥10k images including rare parts, failure cases and lineage-verified teammate restyles. [Restyle admission](../../../data_pipeline/modular_perception/V2_PLAN.md).
+- [ ] Promote after ≥70% held-out success and paired improvement over the last submission.
+
+### Stage 3 — Precision and safety
+
+- [ ] Close-loop wrist servo to inner-quarter tolerance before release.
+- [ ] Demonstrate compliant final 2–3 cm, 60 N stop/recentre/retry using an available calibrated signal or document the runtime limitation. Demonstrate zero repetitions above 120 N on the measured evaluation panel. Run 205's public advisory exceeded 150 N in 1/8.
+- [ ] Verify the placed part after release and correct displacement above 1 mm; quantify measurement error before accepting that threshold.
+- [ ] Promote after ≥85% held-out success and ≥90% mean precision; preserve public floor and paired improvement.
+
+### Stage 4 — Speed
+
+- [ ] Profile steps per phase, trim waits and approaches, preserve 0.45 m/s speed guard.
+- [ ] Demonstrate <400 steps per repetition, counting failures.
+- [ ] Promote only with a paired harness improvement.
+
+### Stage 5 — Learned alternatives
+
+- [ ] 3,000 distinct accepted, replay-verified training episodes, with public/coverage mix and held-out records isolated. Start eligible learner jobs at 1,000 and retrain at 3,000.
+- [ ] Train goal-conditioned ACT and SmolVLA and run expert relabelling of learner-visited states. Audit real J6 wraps and distinguish real estimated actions from simulator commands. FLUX 3 Action remains licence-locked.
+- [ ] Switch a skill only if the learned version wins the matched held-out comparison. This work does not block earlier stages.
+
+### Release and budget
+
+- [ ] For each submission, archive Git/HF pins, exact selftest and practice logs, paired public/held-out table and verified cooldown. Run 205 is already scored; do not resubmit it.
+- [ ] Preserve the 10:30 GMT feature freeze and 11:15 accepted-final target ahead of the 12:30 deadline, unless the user or organiser changes them.
+- [x] Record active financing limits. Aggregate gross team allocation $1,040 plus opening workspace metering $21.8629. Latest independently observed workspace metering $26.56, $0 billed after credits; billing updates may lag or be revised. Stop above $1,200 projected; retain per-job timeout reservations in lane ledgers. New jobs require budget headroom before launch.
+- [ ] Measure 71×8 fan-out turnaround <15 minutes per merged entrant, cache exact duplicate case outputs, keep immutable candidate/weights/config fingerprints and report slow or missing cases.
+
 ## Earlier decisions and run history
 
 This file replaces the earlier working plan. Follow the user's latest data-first instructions and the supplied rc-modal.zip. Historical experiment results may be reused as evidence after verification, but do not set the current priorities.
