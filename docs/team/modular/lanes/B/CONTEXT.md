@@ -1,78 +1,84 @@
 # B — MOD-TRAIN
 
-Task: MOD-TRAIN. Input: a5d812c247e9dd159aba339d7578d69693b02e86. Branch: learning/mod-training-launch.
-Owned: training/modular_perception/, rc-modal/rc_training.py, this lane status.
-Artifact: certified immutable first-valid-10k snapshot, bounded real training smokes, detached segmentation/keypoint jobs if gates pass.
-Acceptance: python -m unittest discover -s training/modular_perception -p 'test_*.py'; cloud smoke must prove forward/backward on each rank and durable metrics/checkpoints. Losses are perception metrics, never harness scores.
+Updated 2026-11-29T01:21:40.926742+00:00. Interim source milestone; cloud work continues.
 
-## Current status
-Pinned CPU runtime and real child-process Volume commit PASS. Corrected pilot d is explicitly user-approved for separate runtime smokes only. Latest segmentation and pose smoke attempts c are submitted; actual per-rank forward/backward evidence pending. Production approval for first10k remains pending from A. Old buggy pilotb is excluded. ETA pending measured realGPU throughput.
+Task: MOD-TRAIN. Owner: Vikkash / B. Input: a5d812c247e9dd159aba339d7578d69693b02e86.
+Branch: learning/mod-training-launch. Owns training/modular_perception/, rc-modal/rc_training.py and this lane.
+Acceptance: focused tests; actual finite forward/backward and nonzero update on every required GPU rank; certified immutable production snapshot; durable epoch checkpoints and metrics. Perception metrics never count as harness scores.
 
-## Budget ledger
-Additional allocation maximum: $350 total including GPU, CPU, RAM, retries, storage. Pessimistically reserved about70.72USD after preparation and three smoke attempts perkind (cancelled/failed reservations retained); fullpair+freeze forecast stays below122USD. Actual cloud spend is not isolated by provider billing; successful runtimeCPU work and failed earlyGPU starts exist. No implicit retries. Guard timeout worst-case reservation before each launch and report any unexpected escalation. Coordinator tracks other lanes/workspace.
+## Current result and blockers
 
-## Decisions and gates
-- Use external torchrun on 4 H100 for segment, global batch256,20 epochs,AMP,cache=ram,640px. Pose:1 H100,30 epochs. At least16CPUs.
-- Every epoch durable checkpoint/hash/metrics/ETA. Segment epoch >180s requests resumable512px fallback. Resume requires frozen dataset/kind match.
-- Wait for A explicit new production approval and verify all shard hashes/splits; freeze only completed shards from that one run. Nonempty train and held-out validation required. Freeze once and keep later data for v2.
-- Run real bounded120s training smokes before full launches; inspect actual backward evidence for all4segment ranks and1pose rank.
-- Evaluate newYOLO versus existing learned detector and classical baseline on identical untouchedRGB/held-out rooms/combinations, then paired executor seeds; checkpoint losses alone cannot promote.
+- **Pose real two-minute runtime smoke PASS.** App ap-Ge0JK4a1XZYHCAMsyixjIJ, job b-pose-pilotd-smoke-20261129f. Actual H100 training, 20 epochs, 141.6508s wrapper wall time; native training budget 120s. This uses only the explicitly approved corrected pilot d: 108 train / 42 validation images. It is smoke-only, never production training data.
+- **Actual final pilot validation:** metrics/mAP50(B)=0.61165; metrics/mAP50-95(B)=0.26563; metrics/mAP50(P)=0; metrics/mAP50-95(P)=0. These are fixture box and keypoint AP on 42 held-out pilot frames, respectively. No task-completion/harness claim. Final validation losses are finite; early FP16 validation NaNs are explicitly retained in epoch history.
+- **Segmentation H100:4 scheduling not established.** Live smoke app ap-LHI2hvr1ArcAulSSuNO4HD, job b-seg-pilotd-smoke-20261129f. No four-rank logs/proofs yet. Full segmentation cannot pass its gate until actual finite updates on all four ranks exist. A read-only private metadata query returned UnimplementedError; no silent hardware fallback.
+- **First production snapshot freeze detached and running.** A approved >=10k images from labels-corrected-wave-20261129a. Independent CPU freeze app ap-s8frv2OFF2MA0P9NlnwIb5, job b-first10k-freeze-now. No GPU smoke dependency delays disk work. Certificate completion is required before full training.
+- **Independent durable v1 watcher live.** It launches each full trainer on its own gate; a pending sibling does not delay a ready trainer. Details below.
 
-## Next actions
-Implement wrapper/certification, run existing baseline tests, poll A status. Prepare launch commands and measure resource envelope. Cloud credentials/runtime/data readiness remain unverified.
+## Actual smoke evidence
 
-## A → B approval interface requested
-A should publish a small production approval JSON on rc-data at `/frames/RUN/production_approval.json` (cloud `/data/frames/RUN/production_approval.json`) and name it in lane A status. Required: `schema: modular-production-approval-v1`, `status: APPROVED`, `production_run_id: RUN`, `run_root: /data/frames/RUN`, `label_writer_sha256: HASH`, `participant_revision: 60b22acaa2deda6b93b18d8af04e178f62a7c561`, `shards: [{path: /data/frames/RUN/.../SHARD, manifest_sha256: HASH}]`. Include only corrected pilot-certified production shards. B independently verifies hashes, geometry, parent/split integrity and label writer identity, freezes whole shards to >=10k images (small overshoot preserves current/goal parents). Approval may list more than10k; remaining shards stay outsidev1. Please notify lead through lane status when ready.
+Pose rank0: NVIDIA H100 80GB HBM3; finite forward loss 288.42627; finite scaled gradient max 52224; nonzero parameter delta 0.00166034698. Ten initial scaled overflows were legitimately skipped by AMP before a finite real update. Peak allocated memory at last saved epoch: 7.4544GiB. Actual epoch20 duration: 1.048s before Volume commit/drain. Global smoke batch32; actual 108 unique train images, repeated only through epoch cycling.
 
-Baseline:4 existing label tests PASS. Modal credentials/profile verified: workspacevikkash27. No B cloud function launched. Runtime pinned Ultralytics8.4.216 wheel fetched to /private/tmp for source inspection (actual backward hook and resume allowance checked). Pricing source https://modal.com/pricing inspected2026-11-29: H100$0.001097/s,CPU$0.0000131/core/s,RAM$0.00000222/GiB/s,Volume$0.09/GiB/month. Wrapper will reserve conservative timeout cost,16physical cores and128GiB max forseg,16cores64GiB forpose; no implicit retries or premium region.
+Pilot snapshot SHA: d89d7465ad6e20269106b6889b89f0985553f4f34a717d2d3e7f50d8982f1543.
+Training source SHA: 231a72a6ccc6dd37a052e17c9b0a4c3407a090023e010dc7111dc095c92331f6.
+Pre-strip epoch20 checkpoint SHA: aa6085c04ea0a94281ce3deb2839f495bee7df136fab5541dd582ab8a5ca0fcb. Use immutable epoch19.pt for this hash; last.pt/best.pt are stripped after final evaluation and have their own hashes.
 
-## Preparation milestone
-Implemented production approval certification and whole-shard >=10k immutable freeze; independent geometry/hash verification and office validation gates; isolated `rc-modal/rc_training.py` leaves A orchestrator untouched. Added per-rank real backward plus finite nonzero optimizer-update proof, preserving resumable checkpoints each epoch. SingleGPU uses direct Python; only segmentation uses torchrun. Added CPU-only pinned-runtime/assets preflight to build/check environment while A data is pending.
-Planned conservative reservations include900s startup+120s drain and25% overhead: all GPU smokes/full jobs combined well below350;25USD retained for imagebuild/storage. These are reservations, not measured spend. No GPU launch until A production certificate and real smoke pass.
+CPU inspection of immutable epoch11: every state tensor finite; actual held-out RGB raw forward finite with shape [1,47,8400]. CPU child-process Modal import and actual Volume commit also PASS.
+Runtime: Ultralytics8.4.216, torch2.9.1+cu128, torchvision0.24.1+cu128. Initial asset hashes are in evidence/runtime-preflight.json.
 
-## Verification milestone
-12 focused tests PASS: original4 geometry plus8 admission/budget/deadline guards. AST compilation PASS and Modal wrapper import PASS. Reserved CPU-only runtimepreflight launched with log `/private/tmp/b-training-preflight.log`; image currentlybuilding, appID tofollow. GPU jobs0; modelmetrics unavailable; no10k snapshot yet. Full conservative envelope: prepare,freeze,bothsmokes,bothfullruns plus25USDbuild/storage is below100USD (well within350). Worst-case reservations include900sstartup+120sdrain and25%overhead; actualelapsed spendstill pending.
+Actual JSON evidence: evidence/pose-smoke-f-result.json, runtime-preflight.json, checkpoint-inspection.json, pilot-pose-onnx.json and reservation-ledger.json.
 
-CPU runtime preflight app `ap-Ma7auHEtUTi726W1V4qCZV` ([Modal](https://modal.com/apps/vikkash27/main/ap-Ma7auHEtUTi726W1V4qCZV)) is building pinned CUDA runtime onCPU; zeroGPU jobs. Initial implementation milestone commit2f91d72. A corrected pilotPASS and production run `labels-corrected-wave-20261129a` is active; only `/data/frames/labels-corrected-wave-20261129a/production_approval.json` may admit v1. Its approval is pending.
+## Live handles and limits
 
-Updated 2026-11-29T01:00:01.062352+00:00: isolated source pushed at4fc5674; runtimeCPU imagebuild has installed pinned torch/Ultralytics and is fetching packaged pretrainedassets. NoGPU has been allocated. Production remains pending A approval; next action freeze immediately when published.
+Volume: rc-data. Sole production source: /data/frames/labels-corrected-wave-20261129a/production_approval.json. Expected writer SHA: 88bca495bb5c63815d0932ea5275ac85b7bea18cefd7f6395cc52392c2f19b6a. Participant revision: 60b22acaa2deda6b93b18d8af04e178f62a7c561.
 
-2026-11-29T01:00:56.099462+00:00: runtime imagebuild complete, CPUpreflight queued (Bapp tasks0; Aproduction tasks250, observed workspace container pressure). Actual localledger reserved25.071USD including25USD build/storage. Last downloaded Aprogress:600 verifiedimages,516train/84val,100parents,0failures; approvalnotyetpublished. NoGPUjob. Next freeze at Aapproved10k.
+Frozen target: /data/datasets/labels-corrected-wave-20261129a-first10k-b1. Freeze verifies approval, every selected hash, exact masks/projections, unique parents and office holdout, then copies whole completed shards to >=10k images. Later shards never append. All old pilots are excluded from production.
 
-## User adjustment 2026-11-29T01:02:31.632866+00:00
-Immediately smoke on the exact corrected pilot d only, while A production reaches10k. Exactpilot manifest c7598b09b985fd1887d71899321884d95bb937e23787731fd42299d67fc3e314, writer88bca495bb5c63815d0932ea5275ac85b7bea18cefd7f6395cc52392c2f19b6a,108train/42val. Eachkind gets separate immutable smoke-only snapshot `/data/datasets/pilotd-smoke-only-segment` or `-pose`. No pilot record can receive productioncertificate or enter first10k.
-Segment smoke uses globalbatch64 (16/rank,108train divided exactly27/rank, nonzero forward/backward), posebatch32. Epochcycling during120s smoke, no duplicatedimagefiles. Fulltraining remains256segment/64pose and10kproductiononly. Pilot runtime smoke is explicitly allowed to gate fullproduction launch despite different datasetsha; exactsource match and actualeveryrank updateproof stillrequired.
+Watcher app: ap-wnxcOmF6qeMZT4abxIA0UT. FunctionCall: fc-01M8JE1M9MNDAAT516AFPHGCSR.
+State: /data/training-watchers/b-production-watch-20261129b/state.json. Every spawned call ID and completed result is persisted there.
 
-2026-11-29T01:03:08.806179+00:00 — immediate pilot smokes submitted. Segment app `ap-QbNbXcQcYjomNBSSzFNkSf`,local session9549,log`/private/tmp/b-seg-pilot-smoke.log`; pose local session36968,log`/private/tmp/b-pose-pilot-smoke.log` (appIDpending). Bothrun with120s actual trainingbudget and900soutertimeout, noimplicitretries. Seg64global,pose32,epochcycling untilbudget; fullproduction retains256/64. Sourceproofs distinguish smoke metrics from harnessscores.
+- v1 segment job: b-production-watch-20261129b-segment. H100:4 external torchrun, global batch256, 20 epochs, AMP, RAM cache, 640px; 16 physical CPUs/128GiB; 90-minute hard timeout.
+- v1 pose job: b-production-watch-20261129b-pose. H100, batch64, 30 epochs, AMP, RAM cache, 640px; 16 physical CPUs/64GiB; 90-minute hard timeout.
+- Full trainer gate: that kind's actual pilot runtime PASS plus matching training source and immutable production certificate. Segmentation >180s/epoch saves optimizer state and resumes at512 within the original timeout/reservation.
+- Watcher: 30-minute bounded gate wait per unlaunched kind, 3-hour hard timeout, absolute deadline2026-11-29T05:00Z. No automatic retry. CPU freeze is separately detached. Failed/blocked kinds do not prevent a ready sibling from launching.
+- Exports: b-production-watch-20261129b-segment-onnx and -pose-onnx, separately spawned CPU jobs after each full run succeeds.
 
-## Checkpoint interface for C
-Volume`rc-data`,cloud`/data/training/JOB/weights/{best.pt,last.pt,resume.pt,epochN.pt}`. YOLO11s segment14classes (13parts+fixture), pose1fixtureclass with14keypoints. Actual durable availability requires `metrics.json` plus `wrapper_result.json` PASS andcheckpoint hash; `last.pt` may be optimizer-stripped afterfinaleval,`resume.pt` retainsoptimizer. Initialpilot paths `/data/training/b-seg-pilotd-smoke-20261129a` and `/data/training/b-pose-pilotd-smoke-20261129a`. These are runtime-smoke weights only, never promoted performance evidence. C can instantiate Ultralytics8.4.216 YOLO(path) and consume class-aware masks or fixture keypoints; same held-outRGB/pairedexecutor criteria remainmandatory. ProductionjobIDs will be published here onlaunch.
+Monitoring:
+```
+modal volume get rc-data /training-watchers/b-production-watch-20261129b/state.json /private/tmp/b-watch-b-state.json --force
+tail -20 /private/tmp/b-production-watch-b.log
+tail -20 /private/tmp/b-first10k-freeze.log
+tail -20 /private/tmp/b-seg-pilot-smoke-f.log
+```
+A full-job ETA remains pending its first measured production epoch; each is bounded to90minutes. No production validation mAP exists yet.
 
-2026-11-29T01:03:47.794463+00:00: posepilot smoke app`ap-SLXgu7KgiMadKmoVr2fTGA`. Bothsmokes submitted/queued; noactualGPUforward resultyet. Ledgerreserved40.264USD including25build/storage,11.7162segsmoke,3.4768posesmoke,.071CPUpreflight. Fullproduction pair would add50.8018USD; envelope remains<92USD versus350cap. Queue/coldstart time may delay immediateexecution; noallocationescalation requested.
+## Checkpoint and C loader interface
 
-## Runtime failure and fix 2026-11-29T01:04:21.486376+00:00
-CPUpreflight and posepilot smoke failed beforemodeltraining: safe_data incorrectly compared resolved Modal symlinkmount to literal `/data`. This is a wrapperpathguard bug, not a data/model failure. Fixed guard to validate logicalpath under/data and resolvedpath underresolved/data; snapshots preserve logical/data in YOLOyaml for crosscontainer portability. Segment a queuedcall beingstopped toavoidknownfailure; fresh Bsmokes b will retain previous reservations and each get newledgerentry. No successfulbackward hasbeenclaimed.
+/data/training/JOB/weights/{best.pt,last.pt,resume.pt,epochN.pt}, metrics.json and epoch_metrics.jsonl. Every saved epoch has checkpoint SHA, ETA and GPU memory; resume.pt retains optimizer state. Full results require wrapper_result.json PASS. This is not a promotion gate; paired observation-only harness evidence remains necessary.
 
-2026-11-29T01:05:30.646069+00:00 — Mountfix retries submitted: segmentation b app`ap-xrY6KZYookYD9zRX4shBX6`,pose b app`ap-XjJGlKTIpDyOnfsI4jjvD2`; logs`/private/tmp/b-{seg,pose}-pilot-smoke-b.log`. Priorseg a explicitlystopped,priorpose a/runtimepreflight failedbeforetraining. Aactualapproval stillabsent; lastparent watermark2850 at01:04. 13focused testsPASS, including symlinkmount retainedlogicalpath,symlinkescape rejected and../traversal rejected. Fullproductiondatasetlogic nowpreserves stablelogical/data YAMLpath acrosscontainers. No fulltraining launched; actual backwardevidence stillpending. Additionalreserved inclbothretrycalls55.457USD,fullpair+freeze would remain<107USD.
+C requested static640 ONNX, opset17, FP32, batch1, nms=False, dynamic=False. CPU export and actual held-out RGB ONNX Runtime forwards PASS for pilot pose: /data/exports/perception/b-pose-pilotf-onnx/model.onnx. ONNX SHA72c78a7a3f4837c8607f3eff92883b7cfd8b8acd25111f906e7d1a2db6bd9d92; source best.pt SHAacdd85944ac61aa371a3bf429d358f3a2d6c2494b3a49d0dd324001b11730b4d. Raw output [1,47,8400]. This artifact has production_eligible=False. export.json includes exact class/keypoint order, input/output layout and training revision. C has been notified.
 
-## Child runtime failure 2026-11-29T01:06:12.803368+00:00
-Pose b reached verified immutablepilot snapshot and real model loading, then failedbeforetraining because subprocess PYTHONPATH overrode Modal injected `/pkg`, so `import modal` was unavailable. Fixed subprocess PYTHONPATH to preserve `/pkg:/app` and inheritedpaths. Added CPUpreflight that actually imports Modal and commitsVolume from a childprocess beforeGPUscale. Segment b queuedcall stopped toavoidknownfailure; no actualbackward successclaimed. Existingpilot immutablecopies remainhashverified and reused; freshjobIDs/reservationsrequired.
+Production exports use /data/exports/perception/b-production-watch-20261129b-{segment,pose}-onnx/ with model.pt, model.onnx and export.json. Segment has14 classes:13 parts plus fixture. Pose has1 fixture class and14 landmarks.
 
-## CPU runtime PASS 2026-11-29T01:07:44.049177+00:00
-Durable `/data/training/b-runtime-preflight-20261129b/runtime_preflight.json`: actual childprocess importedModal and committedrc-data, then bothofficialpretrainedassets loaded. torch2.9.1+cu128,torchvision0.24.1+cu128,Ultralytics8.4.216. Segassetsha1caa81c0195412efa411b632bcfb8c184939dddb6ae41f6a80c41b211ff257c3 (20,669,228bytes),poseassetsha1060bda4a27012060eca246f9b2adeea22eabb045a1e58f8d229be29b7ebc2ba (20,373,161bytes). Remote preflightPASS; localclient reporting hitTorchVersion-deserialization becausePyTorch isabsentlocally. Converted runtimeversions toplainstrings tofix reporting. ActualGPU smokes c nowlaunched, `/private/tmp/b-{seg,pose}-pilot-smoke-c.log`; priorGPU failures allbeforebackward.
+## Coverage and remaining measurements
 
-## RealGPU smoke finding 2026-11-29T01:08:23.086694+00:00
-Pose c reached actual H100AMP backward, then our instrumentation aborted on an initial nonfinite *scaled*gradient. AMP GradScaler is designed to skip overflowed earlypasses and reduce thelossscale; aborting insidegradienthook prevented that recovery. Fixed instrumentation to count scaledoverflows and letGradScaler skip them; acceptance stillrequires laterfinitegradient,finiteforwardloss and actualnonzerooptimizerupdate. This is not a successfulsmoke; d retriesrequired withnewtrainingsourcehash. Segc queued0tasks isstopped toavoidrunningoutdatedinstrumentation.
+Label vocabulary explicitly covers bolts M16x50/M24x70/M30x100; nuts M12/M16/M20/M24/M30/M36; washers M12/M16/M20/M33; fixture. Landmark order covers block top4, bores M16/M24/M30, hex pockets M24/M30/M36, tray inner4. Current/goal wrist/left/right views preserve common parent IDs. Office is held out.
 
-## Timed-scheduler compatibility finding 2026-11-29T01:10:11.488719+00:00
-Pose d performed actualforward/backward/updates and saved its firstepoch, then Ultralytics timedmode rebuilt LambdaLR and rejected our plainfunction optimizer.step wrapper (`__func__` missing). Replaced monkeypatch with PyTorch-native optimizer pre/post step hooks, which preserve scheduler behavior and still observe onlyactualsteps after AMPskipchecks. Next e smoke uses newsourcehash. Segd queuedcall stopped beforework toavoidsameknownbug. Budget remainsguarded withallfailed/cancelledreservations retained.
+Observed production class/split counts, seat/clutter/layout/goal coverage and per-class held-out AP are **not yet reported**. The freeze certificate includes per-source geometry audits and visible-instance counts; use these plus source records to report omissions. A declared class vocabulary does not establish actual coverage. Per-class model AP and office/held-combination subsets still require validation of trained checkpoints. Generic scene parsing remains the objective; pose smoke AP0 is not a useful keypoint model.
 
-Newleadcontrols: globalcap1200USD, Blane unchanged350USDallin. Keep11schampion, then evaluate11m-seg challenger onlyafter bothreal11sseg/pose aretrained; larger/l onlyifmeasuredjustified. SelectbyvalidationmAP ANDmatchedobservation-only harnesscompletion, nevermAPalone. ONNXexport requestedbyC: static640,opset17,FP32,nms=False,batch1 withsha,class/keypointorder andexacttrainingrevision; prepare CPUexport/ORTvalidation afterfirstsuccessfulsmoke.
+After real11s segmentation and pose finish, keep11s as champion and evaluate11m-seg on the exact same split. Consider11l only if measured headroom justifies it. Selection requires validation mAP and matched observation-only harness completion; no classifier-only promotion. No FLUX launch.
 
-## Metric serialization finding 2026-11-29T01:11:51.458558+00:00
-Pose e trained4epochs withfiniteprinted trainloss, actualoptimizerupdates andsavedcheckpoints; an earlyvalidationmetric becameNaN and strictJSON serialization aborted instead ofrecordingthefinding. Changed metricsreporting toexplicitnull plus `nonfinite_metrics` mapping withoriginalNaN/Infstrings. No nonfinitevalue isreported asvalidscore; thisonlyallows boundedruntime smoke tofinish and surfaces theissue forfullvalidation. SmokeETA nowreflects remaining120s, not nominal1000epochceiling. Seg e queuedcall stopped beforeoutdatedcode runs. FurtherGPUrun f usesnewsource; reservations remainallcounted.
-C staticONNXexport path prepared at `/data/exports/perception/EXPORT_JOB/{model.pt,model.onnx,export.json}`. Export requireswrapperPASS andmatchingdataset,includes actualheld-outRGB ORTforward, class/keypointorder, exacttrainingsourcehash andSHA256; nmsFalse/static640/opset17/FP32/batch1.
+## Budget and latest user adjustment
 
-## Durable continuation 2026-11-29T01:13:57.887286+00:00
-Prepared andsubmitted bounded cloudmanager `b-production-watch-20261129a`,log`/private/tmp/b-production-watch.log`. Itwaits atmost30minutes forboth f pilotruntimePASS gates andAproductionapproval, then separatelyspawns andrecords freeze,11ssegment20epochsH100:4,pose30epochsH100 andCPUONNXexports. Everypotentialdownstream job isreservedupfront inlocalledger; noautomaticretry. Allfulloutputs useimmutableproductionfirst10k, neverpilotdata. Managerhardtimeout3hours andabsoluteUTCdeadline05:00; individualGPUhardtimeouts90minutes,smoke120sactual/900souter.
-State: `/data/training-watchers/b-production-watch-20261129a/state.json` (VolumeCLI path `/training-watchers/...`). ExactspawnedFunctionCallIDs andcompletedresults arepersistedthere. FulljobIDs: `b-production-watch-20261129a-segment` and`-pose`; ONNXexportIDs`-segment-onnx`/`-pose-onnx`. Dataset`/data/datasets/labels-corrected-wave-20261129a-first10k-b1`. Ifgatefailed/datawaitexpired itstopswithFAILED_OR_BLOCKED andlaunchesnofullGPUjobs. Thisallowsworkerslotrotation withoutstranding authority inlocalprocess.
+Original B allocation350USD total. New dedicated v0 chat owns both v0 jobs and the extra one-epoch200-real-production-image smoke, with65USD taken from B. **This lane's cumulative ceiling is now285USD including earlier work.** Local guard and ledger have been reduced accordingly. Existing v1 launches continue independently; coordinate the shared200-image proof when published, without cross-lane waiting.
+
+Current pessimistic reservations: 219.8563USD, including25USD build/storage and retained reservations for stopped/failed attempts and unused old watcher a plans. Provider billing is shared/lagged; this is a reservation, not measured spend. No implicit retries, premium region or nonpreemptible multiplier. Future launches reserve worst-case timeout +900s startup +120s drain with25% overhead. Recheck before any challenger or retry; warn lead before exceeding285USD.
+
+## Implemented, tested and blocked
+
+Implemented: production certification, explicit pilot-only smoke path, native optimizer proof hooks, per-epoch durable resume/checkpoints, explicit nonfinite-metric reporting, independent durable launcher, strict budget/deadline guards, static ONNX export.
+Tested:13 focused tests PASS, Modal wrapper import PASS, actual CPU runtime/child Volume commit PASS, actual pose H100 smoke PASS, actual CPU ONNX checker and3 held-out RGB forwards PASS.
+Not established: actual4H100 DDP execution; production freeze completion; full production models; per-class AP; matched harness improvement; larger challenger.
+
+Resolved smoke findings: Modal /data is a symlink (logical paths preserved with traversal guards); subprocess needed /pkg for Modal SDK; normal initial AMP scaled overflows must be skipped; native optimizer hooks preserve timed scheduler rebuilding; undefined early validation values must be explicitly reported. Old buggy pilotb never entered training. Earlier failed/cancelled calls remain recorded in the budget evidence.
+
+Milestone 2026-11-29T01:22:37.964315+00:00: public Modal app state confirms CPUfreeze1active container and independentwatcher1active container. Segmentation f still0containers. FullGPUstarttimes arethereforeunconfirmed, notinvented. Newshared200-imageproductionproof ispendingthe dedicatedv0owner; currentwatcher uses each f result path. Ifsharedproofarrivesfirst, verify exacttraining source/rank/batch compatibility before repointing a v1 gate; do not edit the existing immutable f results or claim its4GPUexecution.

@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "kind": "pose",
+  "smoke": true,
+  "job_id": "b-pose-pilotd-smoke-20261129f",
+  "training_source_sha256": "231a72a6ccc6dd37a052e17c9b0a4c3407a090023e010dc7111dc095c92331f6",
+  "pilot_smoke_only": true,
+  "output": "/data/training/b-pose-pilotd-smoke-20261129f",
+  "snapshot_sha256": "d89d7465ad6e20269106b6889b89f0985553f4f34a717d2d3e7f50d8982f1543",
+  "elapsed_seconds": 141.65082825599998,
+  "rank_proofs": [
+    {
+      "backward_observed": true,
+      "device": "cuda:0",
+      "elapsed_seconds": 33.075026550000004,
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "gradient_abs_max": 52224.0,
+      "local_rank": 0,
+      "loss": 288.42626953125,
+      "optimizer_updates": 1,
+      "parameter_delta_abs_max": 0.0016603469848632812,
+      "rank": 0,
+      "scaled_gradient_overflows": 10,
+      "world_size": 1
+    }
+  ],
+  "metrics": {
+    "checkpoint_sha256": "aa6085c04ea0a94281ce3deb2839f495bee7df136fab5541dd582ab8a5ca0fcb",
+    "dataset_sha256": "d89d7465ad6e20269106b6889b89f0985553f4f34a717d2d3e7f50d8982f1543",
+    "elapsed_seconds": 125.202993563,
+    "epoch": 20,
+    "epoch_seconds": 1.0480779959999893,
+    "eta_seconds": 1.8938316240000006,
+    "global_batch": 32,
+    "imgsz": 640,
+    "last": "/__modal/volumes/vo-qFLAt16eq1A3MaReNmm66K/training/b-pose-pilotd-smoke-20261129f/weights/last.pt",
+    "metrics": {
+      "metrics/mAP50(B)": 0.61165,
+      "metrics/mAP50(P)": 0.0,
+      "metrics/mAP50-95(B)": 0.26563,
+      "metrics/mAP50-95(P)": 0.0,
+      "metrics/precision(B)": 0.56656,
+      "metrics/precision(P)": 0.0,
+      "metrics/recall(B)": 0.61905,
+      "metrics/recall(P)": 0.0,
+      "val/box_loss": 2.11141,
+      "val/cls_loss": 1.71006,
+      "val/dfl_loss": 3.46201,
+      "val/kobj_loss": 0.70636,
+      "val/pose_loss": 9.89999
+    },
+    "nonfinite_metrics": {},
+    "peak_gpu_allocated_gib": 7.454411506652832,
+    "per_rank_batch": 32,
+    "workers_per_rank": 16,
+    "world_size": 1
+  }
+}
