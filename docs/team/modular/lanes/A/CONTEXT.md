@@ -21,3 +21,9 @@ Pilot d app: `ap-zkpbh4gsFNuhSDgFHTNgdM`. Remote coordinator and shard mounted a
 ## Offline verification
 `/Users/vikkash/Downloads/reality-check-practice/engine/.venv/bin/python -m unittest training.modular_perception.test_labels data_pipeline.modular_perception.test_eligibility`: 7 PASS. Python compile of CPU orchestrator and admission module: PASS.
 Runtime safeguards: two CPU and 4GiB RAM per render worker; 900s hard timeout, retries=0, scaledown=2s, max_containers=500; remote coordinator one CPU/2GiB/2400s. Actual concurrent service capacity is not assumed; observe scheduling during wave. 71 tasks ×7 shards ×25 seeds=12,425 unique parents and74,550 current+goal camera images. No new model training.
+
+## Corrected pilot PASS — 00:58 UTC
+App `ap-zkpbh4gsFNuhSDgFHTNgdM` completed:25 parents,150 images,108 train and42 val. Office7parents exclusively val; workshop10,real_cell5,industrial_bay3 all train.754 shard file hashes verified both cloud and downloaded local.20 overlay frames visually inspected: fixture masks, part overlays and landmark projection align across current/goal and all three cameras. Maximum reprojection error5.68e-14px. Render52.07s on2CPUs. Validation evidence `evidence/pilot-validation.json` and `evidence/pilot-progress.json`.
+Label writer SHA256 `88bca495bb5c63815d0932ea5275ac85b7bea18cefd7f6395cc52392c2f19b6a`; organiser engine source hash `3d0ceb2d7066a440cd552aa0897c9b84b25a1fa9472e963eb194f394b2640631`.
+
+Production submission now:run `labels-corrected-wave-20261129a`;497shards/12,425parents/74,550images,seed_base100000,25seeds/shard,7shards per71tasks. Sole allowed production root `/data/frames/labels-corrected-wave-20261129a`. Pilot d is certification evidence only and is excluded from production training.
