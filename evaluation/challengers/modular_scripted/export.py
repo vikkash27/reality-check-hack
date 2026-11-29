@@ -30,6 +30,7 @@ TRAINED_FILES = (
     "__init__.py",
     "generic_policy.py",
     "generic_skills.py",
+    "index_quality.py",
     "goal_assignment.py",
     "locked_primitives.py",
     "perception.py",
@@ -218,6 +219,59 @@ def _validation_head(kind, path, export_directory, certificate, descriptor):
     return result, {filename: raw, proof_name: proof}
 
 
+def _indexed_validation(approval_file, heads, exports):
+    from .index_quality import SCHEMA, digest, index_result, require_matching_heads
+
+    approval = Path(approval_file).read_bytes()
+    authorization = {
+        "schema": SCHEMA,
+        "file": "source-approval.json",
+        "sha256": digest(approval),
+    }
+    files = {authorization["file"]: approval}
+    results = {}
+    for kind, directory, candidate_file, run_directory in heads:
+        run = Path(run_directory)
+        descriptor, _ = exports[kind]
+        checkpoint = Path(directory) / "model.pt"
+        if _sha(checkpoint) != descriptor["source_checkpoint_sha256"]:
+            raise ValueError(f"{kind} trained checkpoint changed after export")
+        paths = {
+            "candidate": Path(candidate_file),
+            "epochs": run / "epoch_metrics.jsonl",
+            "index": run / "input-index.json",
+            "parents": run / "input-validation_parents.json",
+            "launch": run / "launch.json",
+            "training": run / "training_manifest.json",
+        }
+        for rank in range(descriptor["training_manifest"]["world_size"]):
+            paths[f"rank{rank}"] = run / f"rank{rank}_training_proof.json"
+        contents = {name: path.read_bytes() for name, path in paths.items()}
+        candidate = json.loads(contents["candidate"])
+        if candidate.get("export") != descriptor:
+            raise ValueError(
+                f"{kind} candidate does not bind the actual export descriptor"
+            )
+        result = index_result(
+            kind,
+            contents,
+            approval,
+            {
+                "sha256": descriptor["onnx_sha256"],
+                "snapshot_sha256": descriptor["snapshot_sha256"],
+                "source_checkpoint_sha256": descriptor["source_checkpoint_sha256"],
+            },
+        )
+        result["inputs"] = {}
+        for name, raw in contents.items():
+            filename = f"{kind}-{paths[name].name}"
+            result["inputs"][name] = {"file": filename, "sha256": digest(raw)}
+            files[filename] = raw
+        results[kind] = result
+    require_matching_heads(results)
+    return authorization, files, results
+
+
 def export_trained(
     output,
     *,
@@ -231,6 +285,8 @@ def export_trained(
     repo=ROOT,
     revision="HEAD",
     allow_mixed=False,
+    segment_training_run=None,
+    pose_training_run=None,
 ):
     """Freeze the exact committed entrant and its two production ONNX artifacts."""
     from .perception import CLASSES, KEYPOINT_NAMES
@@ -242,24 +298,36 @@ def export_trained(
         "segment": _verified_export(segment, "segment"),
         "pose": _verified_export(pose, "pose"),
     }
-    certificate, certificate_bytes, authorization = _validation_dataset(
-        validation_dataset
-    )
-    validation = {}
-    evidence_files = {authorization["file"]: certificate_bytes}
-    for kind, directory, path in (
-        ("segment", segment, segment_validation),
-        ("pose", pose, pose_validation),
-    ):
-        validation[kind], payloads = _validation_head(
-            kind, path, directory, certificate, exports[kind][0]
+    indexed = segment_training_run is not None or pose_training_run is not None
+    if indexed:
+        if segment_training_run is None or pose_training_run is None:
+            raise ValueError("Native proof requires both raw training-run directories")
+        heads = (
+            ("segment", segment, segment_validation, segment_training_run),
+            ("pose", pose, pose_validation, pose_training_run),
         )
-        evidence_files.update(payloads)
+        authorization, evidence_files, validation = _indexed_validation(
+            validation_dataset, heads, exports
+        )
+    else:
+        certificate, certificate_bytes, authorization = _validation_dataset(
+            validation_dataset
+        )
+        validation = {}
+        evidence_files = {authorization["file"]: certificate_bytes}
+        for kind, directory, path in (
+            ("segment", segment, segment_validation),
+            ("pose", pose, pose_validation),
+        ):
+            validation[kind], payloads = _validation_head(
+                kind, path, directory, certificate, exports[kind][0]
+            )
+            evidence_files.update(payloads)
     snapshots = {
         kind: descriptor["snapshot_sha256"] for kind, (descriptor, _) in exports.items()
     }
     matched = snapshots["segment"] == snapshots["pose"]
-    if not matched and not allow_mixed:
+    if not matched and not indexed and not allow_mixed:
         raise ValueError(
             "Mixed production exports require a separately labelled candidate"
         )
@@ -312,7 +380,9 @@ def export_trained(
             "observation_only": True,
             "snapshot_sha256": snapshots["segment"] if matched else None,
             "snapshot_sha256_by_kind": snapshots,
-            "candidate_pairing": "matched_production"
+            "candidate_pairing": "matched_certified_image_roster"
+            if indexed
+            else "matched_production"
             if matched
             else "mixed_production",
             "training": training,
@@ -446,6 +516,16 @@ def main():
         type=Path,
         help="pinned production snapshot and certificate metadata",
     )
+    p.add_argument(
+        "--segment-training-run",
+        type=Path,
+        help="original segment training-run receipts for a certified image index",
+    )
+    p.add_argument(
+        "--pose-training-run",
+        type=Path,
+        help="original pose training-run receipts for a certified image index",
+    )
     p.add_argument("--revision", default="HEAD", help="exact entrant source commit")
     p.add_argument(
         "--allow-mixed-production",
@@ -462,7 +542,12 @@ def main():
         a.validation_dataset,
     )
     if a.optical or a.optical_weights:
-        if any(trained_inputs) or a.allow_mixed_production:
+        if (
+            any(trained_inputs)
+            or a.allow_mixed_production
+            or a.segment_training_run
+            or a.pose_training_run
+        ):
             p.error("choose one optical or trained mode for each immutable export")
         if not a.locked_assets:
             p.error("optical mode requires pinned primitive --locked-assets")
@@ -474,7 +559,7 @@ def main():
         )
         print(json.dumps({"output": str(a.output), "files": len(result["files"])}))
         return
-    if any(trained_inputs):
+    if any(trained_inputs) or a.segment_training_run or a.pose_training_run:
         if not all(trained_inputs) or not a.locked_assets:
             p.error(
                 "trained export requires both heads, their validation evidence, production dataset metadata, and fixture spec"
@@ -490,6 +575,8 @@ def main():
             fixture_spec=a.fixture_spec,
             revision=a.revision,
             allow_mixed=a.allow_mixed_production,
+            segment_training_run=a.segment_training_run,
+            pose_training_run=a.pose_training_run,
         )
         print(json.dumps({"output": str(a.output), "files": len(result["files"])}))
         return

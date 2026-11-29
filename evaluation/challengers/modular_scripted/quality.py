@@ -130,6 +130,10 @@ def verify_weight_validation(root, manifest):
         raise ValueError(
             "Trained entrant requires both certified production quality proofs"
         )
+    if authorization.get("schema") == "modular-certified-image-index-v1":
+        from .index_quality import verify_mounted_index
+
+        return verify_mounted_index(root, manifest)
     certificate = _read_verified_json(
         root, authorization["file"], authorization["sha256"]
     )
