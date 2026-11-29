@@ -1,10 +1,14 @@
-## New official release verification — run205
+# New official release verification: run 205
 
-Authenticated portal confirms a NEW run205 is SCORED, submitted29Nov01:12 andfinished01:17. Exactcode753637115dd28c9a50d810723d1a7d83cf37e991;modelvikkash27/reality-check-adaptive-policy@3aa6a607cc642162ffb4c6c0946070bb4abf1fed;runtimev13. Total16.85 versusrun16617.03. Tray74.71 versus76.19;fixture60.08unchanged;hiddenallzeroandallrepetitionsreportedlyendednormally. Sourcepinchangedcorrectly,modelpinunchanged.
+The authenticated portal confirms a new SCORED run 205, submitted on 29 November at 01:12 and finished at 01:17. Exact Git commit: 753637115dd28c9a50d810723d1a7d83cf37e991. Model: vikkash27/reality-check-adaptive-policy at 3aa6a607cc642162ffb4c6c0946070bb4abf1fed. Runtime: rc-policy-v13. Total: 16.85, versus run 166's 17.03. Tray: 74.71 versus 76.19; fixture: 60.08 unchanged. All hidden task scores remain zero and hidden repetitions reportedly ended normally. The source pin changed correctly; the model pin is unchanged.
 
-All8success/failureflagsmatch166. Sevenpublicrowsmatch exactly. Trayrepetition3changed205->309steps (+104),Qremains100%,points100.49->94.57. Tray1/2remain183steps,Q1,102.13;tray4miss1200,0. Fixture rows remain666/Q.958/82.92;808/Q.656/77.03;miss1200/3.05;790/Q.664/77.33. OneaggregateTCPforce>150Nnotice(1/8),noattribution. Exactclamps/end_reason/failure_codearenotdisclosedbyUI. Evidence:`evaluation/challengers/modular_scripted/evidence/official-run-205-portal.json`.
+All eight public success/failure flags match run 166. Seven public rows match exactly. Tray repetition 3 changed from 205 to 309 steps (+104), retained 100% precision and fell from 100.49 to 94.57 points. Tray repetitions 1/2 remain 183 steps, Q=1 and 102.13 points; repetition 4 missed at 1200 steps with zero points. Fixture rows remain 666/Q=0.958/82.92, 808/Q=0.656/77.03, missed at 1200/3.05, and 790/Q=0.664/77.33.
 
-The releaseactuallyran;thisisnotunchangedsource. Gitdiffconfirmsonlywasher.pyHEIGHTS release/open .181->.220m. Affectedpath: canonicalwashertrayrequest -> WasherTray.washer_step;lines110–116targettrayXYwithTABLE_Z+height. `release`keepsgripperclosed;near transitionsinto`open`,whichcommandsgripper1andholds24steps(lines138–141). BoltTransportandfixtureinsertionroutesareunchanged,sofixtureandmostrowsstayingidenticalisexpected. Officialrowsdonotidentifythepartintrayrep3,sothatidentityisnotclaimedasobserved. Noadditionaldashboardactionperformed.
+One aggregate TCP-force-over-150-N notice covers 1/8 public repetitions without identifying the repetition. Exact clamp breakdown, `end_reason` and `failure_code` are not disclosed in the UI. Full provenance and rows: `evaluation/challengers/modular_scripted/evidence/official-run-205-portal.json`, committed at 27f8b5b.
+
+The new source actually ran. Git confirms its only participant change is washer.py's release/open height, 0.181 to 0.220 m above the tabletop. The affected branch is a canonical washer-to-tray request routed into `WasherTray.washer_step`. Lines 110–116 compute the tray XY and `TABLE_Z + HEIGHTS[stage]`. The `release` phase keeps the gripper closed; once near, it enters `open`, which commands opening 1 and holds for 24 steps (lines 138–141). BoltTransport and fixture insertion routes are unchanged, so the identical fixture rows are expected. Official rows do not identify the part in tray repetition 3; its identity is not claimed as observed. No submission or portal mutation was performed.
+
+---
 
 # C — primary scripted policy interim handoff
 
