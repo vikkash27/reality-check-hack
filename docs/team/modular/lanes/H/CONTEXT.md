@@ -8,28 +8,38 @@ B’s `b-pose-pilotf-onnx` export from `rc-data:/exports/perception/b-pose-pilot
 
 No paid jobs were launched. Gross H reservation for this check was $0. The H ceiling is $25 including earlier H spend, with the team ceiling reviewed by the integration owner before any paid run.
 
-## Run when B, C and E deliver
+## H-0223 handoff
 
-- B provides passing production segmentation and pose export receipts for immutable ONNX files trained on the certified production tranche. Stage the full C weights tree, including `modular_perception.json` and every calibration file C uses, with an independently recorded JSON mapping of snapshot-relative paths to SHA-256. Keep download caches outside the local tree.
-- C provides a separate, clean Git checkout of the release commit and its source receipt with `participant_sha256`. Keep the stock self-test and its six sample JPEGs in the source export. The instrumented probe also mounts the current pack’s six public sample JPEGs. Use organiser pack `60b22acaa2deda6b93b18d8af04e178f62a7c561`.
-- E provides the matched observation-only result directory containing `summary.json` and `episodes.jsonl`. Use the held-out 20 combinations on seeds 900000–900007. Compare to the prior entrant on matching resets before the lead uses an hourly slot.
+Human owner Vikkash. Input `e58fd9e3413802536926e0d8501835111e6de7d7`. Owned the local verifier, its focused tests and this handoff. The lease returns to the integration owner at handoff. The earlier pilot above remains a runtime-only result.
 
-Set `PACK`, `WEIGHTS`, `WEIGHT_HASHES`, `POSE_EXPORT`, `SEGMENT_EXPORT`, `ENTRANT`, `GIT_SHA`, `C_RECEIPT` and `OUT` to the pack, artifact and evidence paths or pin. On the Linux amd64 GPU host with the v13 platform image cached, run this from the integration checkout.
+The verifier accepts C's `modular-optical-candidate-v1` or `modular-trained-candidate-v1` receipt. Both bind every staged source and weight file. For an optical capsule the runtime probe verifies the registered provider and records actual RGB predictions during the entrant's action. Trained capsules retain both B export checks and the two traced ONNX forwards. The builder revision recorded by C/E and the separate source-only Git commit are bound through the exact file hashes.
+
+With a completed E run, pass the preregistered bank and harness from the independent E checkout. Include E's separate candidate pin if its runner recorded one. The verifier checks the E source revision, the actual entrant and weight bytes, the sensor mode, the runner hashes, the enforced safety setting and the frozen case membership. It counts eight E public episodes on seeds 900000–900003 and 20 held-out episodes, checks the original physics and six RGB reset hashes are present, and requires at least six and four successes respectively with zero protective stops. The bank must exclude prior confirmation seeds. E and the release owner must independently retain the training/DAgger exclusion history. The runner's JSON cannot establish the human tuning history.
+
+H's synthetic acceptance check is `python3 -m unittest tools.modular_release.test_gate`. Run from the integration checkout after merging. Use `ruff check tools/modular_release` for lint.
+
+### Runtime and practice commands
+
+On a matched Linux amd64 host, set these inputs to the qualified capsule, its clean source-only Git checkout, an independent complete HF weight hash map and the local organiser pack. The stock self-test and loader run in the policy image with read-only source and weights and networking disabled. The practice command runs the stock self-test again and independently downloads the pinned HF revision. Its public practice panel is seeds 0–3, with the team limit of 60 cumulative /act seconds. The host needs the pack's practice environment and a running public engine.
 
 ```bash
-python3 tools/modular_release/gate.py verify \
-  --pack "$PACK" --weights "$WEIGHTS" --weights-hashes "$WEIGHT_HASHES" \
-  --pose-export "$POSE_EXPORT" --segment-export "$SEGMENT_EXPORT" \
-  --repo "$ENTRANT" --commit "$GIT_SHA" --source-receipt "$C_RECEIPT" \
-  --platform linux/amd64 --gpus all --out "$OUT/verify"
+H=tools/modular_release/gate.py
+common=(--pack "$PACK" --weights "$CAPSULE/weights" --weights-hashes "$WEIGHT_HASHES"
+        --repo "$ENTRANT" --commit "$GIT_SHA" --source-receipt "$CAPSULE/receipt.json"
+        --platform linux/amd64 --gpus "$GPUS")
+# For a trained capsule, append --pose-export "$POSE_EXPORT" --segment-export "$SEGMENT_EXPORT".
+python3 "$H" verify "${common[@]}" --out "$OUT/verify"
+python3 "$H" practice "${common[@]}" --engine "$PUBLIC_ENGINE" \
+  --held-out "$E_COMPLETED" --release-bank "$E_BANK" --candidate-pin "$E_PIN" \
+  --harness-dir "$E_HARNESS" --model "$HF_MODEL" --revision "$HF_SHA" --out "$OUT/practice"
 ```
 
-The verifier archives the Git commit, compares every file to C’s receipt, runs organiser packaging checks, and checks the complete weight map and B’s model hashes. It runs both ONNX files on each of six sample JPEGs and records the entrant’s real ONNX calls during `act()`. The official loader selfcheck and `python -I /submission/scripts/selftest.py --weights /weights` both run in the pinned offline image. The latter must end with `ALL PASS`. Read `forward.log`, `selfcheck.log` and `selftest.log` in the evidence directory.
+Each output path must be new. Use the same full published HF weight tree for each new C capsule, E panel and offline mount. Only the HF client's download cache is excluded from the final downloaded-byte comparison. Leave out `--candidate-pin` only for an entrant already present in the bank. A practice run using only `--weights` can verify local public behaviour but cannot establish public snapshot identity. A complete release receipt requires the exact HF practice, completed E evidence and the amd64 platform. The release owner controls publication and the slot.
 
-With the public engine running and the pack’s practice environment synced, repeat the command using `practice` and a fresh evidence directory. Add `--held-out "$E_RESULTS"` to verify E’s 160 cases and positive completion against the same source and weights. The official runner tests both public tasks on seeds 0–3 with judged settings and a 60-second cumulative request budget. It must complete at least 6/8. Keep the public JSON and resource log. For a release already authorised for publication, add `--model "$HF_MODEL" --revision "$HF_SHA"` so the runner independently downloads the exact public snapshot and the verifier compares its bytes. The commands perform verification and practice only.
+### Tested example at 02:26 GMT
 
-Run locally where possible. For any authorised paid verification, add the worst-case job runtime at the host rate, storage and transfer to existing H costs and pass the total with `--price-estimate-usd`. The verifier refuses values above $25. Hardware timing from a different GPU remains specific to that host.
+The archived `dabd28400af0691f546f75b0effe2cf1cd3d5bd3` builder was staged privately at `/private/tmp/rc-h-dabd284-0226/entrant` as `fafce1a7121377027778245665c5113acab2358f` atop `7536371`. Its C receipt in `/private/tmp/rc-c-train03-dabd284` and independent E pin `/private/tmp/rc-e-successor-0221/core-dabd284-pin.json` agree on the full entrant source and both mounted files. The organiser source-tree digest is `sha256:aadcfc83be2c95cb932ec3f89c29c6962c9292ebdba5308e6459b4e105d4e6a8`. Packaging accepted the source and weight trees, with the stock informational numeric-format warning on calibration.npz.
 
-## Handoff status
+The pinned organiser ARM64 image returned a valid action chunk after six optical predictions, load 0.262 s and act 0.363 s, and its loader selfcheck passed. Evidence is in `/private/tmp/rc-h-dabd284-0226/probe`. The integration lead's stock self-test ended 10 passed, ALL PASS in `/private/tmp/rc-lead-dabd284-arm64-selftest.log`. No paid H job ran. The lead reported 7/8 public and 0/20 held-out. The candidate was rejected. H did not open its sealed episodes or run an official practice.
 
-Runtime-only pilot verified. A scratch fixture also verified the ORT tracing, stock loader selfcheck and stock self-test plumbing with the pilot weights. The trained candidate’s loader and public practice remain pending B’s production ONNX pair, C’s committed trained entrant and E’s matched evidence. Official Linux amd64 GPU latency and memory are pending. The release owner retains publication and submission authority. The baseline scaffold self-test reached `ALL PASS`; the repository-wide host suite had existing environment failures. The isolated v13 fixture and pilot checks are the evidence for this verifier.
+The public model `vikkash27/reality-check-adaptive-policy@3aa6a607cc642162ffb4c6c0946070bb4abf1fed` contains five files. The evaluated capsule contained calibration.npz and config.json only. .gitattributes, ATTRIBUTION.md and README.md also exist in the HF snapshot. Subsequent entrants using that snapshot must stage, evaluate and verify all five files to establish complete-tree identity.
