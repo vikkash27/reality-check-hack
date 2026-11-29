@@ -1,0 +1,952 @@
+"""Observation-only move executor for trained part masks and fixture landmarks."""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+
+import cv2
+import numpy as np
+from kinematics import TABLE_Z, arm, rx, rz, wrist_camera
+
+from .safety import LOWER, UPPER
+from .servo import RetryBudget, fixture_to_base, mask_center
+
+# Dimensions in metres from the published hardware manifest. Pose is fitted
+# for each observed instance. Bolt length includes the head.
+BOLTS = {
+    "bolt_m16x50": (0.060, 0.010, 0.008, 0.012),
+    "bolt_m24x70": (0.085, 0.015, 0.012, 0.018),
+    "bolt_m30x100": (0.1187, 0.0187, 0.015, 0.023),
+}
+FLAT_PARTS = {
+    "nut_m12": (0.0108, 0.009, 0.006),
+    "nut_m16": (0.0148, 0.012, 0.008),
+    "nut_m20": (0.0180, 0.015, 0.010),
+    "nut_m24": (0.0215, 0.018, 0.012),
+    "nut_m30": (0.0256, 0.023, 0.015),
+    "nut_m36": (0.0310, 0.0275, 0.018),
+    "washer_m12": (0.0025, 0.012, 0.0065),
+    "washer_m16": (0.0030, 0.015, 0.0085),
+    "washer_m20": (0.0030, 0.0185, 0.0105),
+    "washer_m33": (0.0050, 0.030, 0.017),
+}
+SEAT_KPT = {
+    "bore_m16": 4,
+    "bore_m24": 5,
+    "bore_m30": 6,
+    "hex_m24": 7,
+    "hex_m30": 8,
+    "hex_m36": 9,
+}
+POCKET_DEPTH = {"hex_m24": 0.010, "hex_m30": 0.013, "hex_m36": 0.015}
+BLOCK_HEIGHT = 0.115
+TRAY_WALL_HEIGHT = 0.022
+TRAY_INNER = np.array([[-0.121, -0.111], [-0.026, 0.111]])
+TRAY_CORNERS = np.column_stack(
+    (TRAY_INNER[[0, 1, 1, 0], 0], TRAY_INNER[[0, 0, 1, 1], 1])
+)
+PAD_CENTER = 0.1146
+PAD_TIP = 0.133
+UP = np.array([0.0, 0.0, 1.0])
+CENTER_PIXEL = np.array([319.5, 179.5])
+FINAL_SERVO = 0.030
+STOP_STEP = 1040
+HOLDING_STAGES = frozenset(("lift", "carry", "align", "insert", "release", "recover"))
+LIMITS = {
+    "localize": 42,
+    "approach": 100,
+    "descend": 78,
+    "close": 32,
+    "lift": 78,
+    "carry": 112,
+    "align": 96,
+    "insert": 100,
+    "release": 36,
+    "retreat": 70,
+    "verify": 48,
+    "recover": 70,
+}
+
+
+def _chunk(increment, grip, count):
+    action = {
+        "type": "joint_delta",
+        "values": increment.tolist(),
+        "gripper": float(grip),
+    }
+    return {"type": "action_chunk", "actions": [action for _ in range(count)]}
+
+
+def _unit(vector):
+    return vector / max(1e-8, np.linalg.norm(vector))
+
+
+def _angle(vector):
+    return math.atan2(vector[1], vector[0])
+
+
+def _equivalent(angle, reference, period):
+    return reference + (angle - reference + period / 2) % period - period / 2
+
+
+def _rotation(proprio):
+    w, x, y, z = proprio["ee_quat"]
+    skew = np.array([[0.0, -z, y], [z, 0.0, -x], [-y, x, 0.0]])
+    return np.eye(3) + 2 * (w * skew + skew @ skew)
+
+
+def _axis_rotation(local_axis, world_axis, preferred):
+    """Set a held part's axis and keep the closest roll to the preferred palm."""
+    reference = _unit(preferred @ local_axis)
+    cross = np.cross(reference, world_axis)
+    dot = np.clip(reference @ world_axis, -1.0, 1.0)
+    if dot < -0.999:
+        cross = _unit(np.cross(reference, preferred[:, 1]))
+        if np.linalg.norm(cross) < 0.5:
+            cross = _unit(np.cross(reference, preferred[:, 0]))
+        return cv2.Rodrigues(cross * math.pi)[0] @ preferred
+    return cv2.Rodrigues(_unit(cross) * math.acos(dot))[0] @ preferred
+
+
+@dataclass(frozen=True)
+class Camera:
+    eye: np.ndarray
+    axes: np.ndarray  # right, down, forward in base
+    focal: float
+
+    def pixels(self, xyz):
+        xyz_camera = (xyz - self.eye) @ self.axes
+        return CENTER_PIXEL + self.focal * xyz_camera[..., :2] / np.maximum(
+            xyz_camera[..., 2:3], 1e-5
+        )
+
+    def unproject(self, uv, z):
+        direction = np.r_[(uv - CENTER_PIXEL) / self.focal, 1.0] @ self.axes.T
+        if abs(direction[2]) < 1e-4:
+            return None
+        distance = (z - self.eye[2]) / direction[2]
+        return self.eye + distance * direction if distance > 0.0 else None
+
+
+def _camera(role, view, registration, proprio):
+    if role == "wrist":
+        eye, axes, focal = wrist_camera(proprio)
+        return Camera(eye, axes @ np.diag([1.0, -1.0, 1.0]), focal)
+    measured = view.get("camera_from_fixture")
+    if measured is None:
+        return None
+    rotation, translation = registration
+    axes = rotation @ np.asarray(measured["rotation"]).T
+    eye = translation - axes @ np.asarray(measured["translation"])
+    return Camera(eye, axes, measured["focal"])
+
+
+def _find(view, camera, name, prior, radius):
+    """Track a particular mask by projected identity. Reject unresolved duplicates."""
+    expected = camera.pixels(prior)
+    depth = (prior - camera.eye) @ camera.axes[:, 2]
+    if depth <= 0.05:
+        return None
+    gate = max(10.0, radius * camera.focal / depth)
+    candidates = []
+    for detection in view.get("detections", ()):
+        if detection["class_name"] != name:
+            continue
+        center = mask_center(detection)
+        if center is None:
+            continue
+        separation = np.linalg.norm(expected - center)
+        if separation < gate:
+            candidates.append((separation, center, detection))
+    candidates.sort(key=lambda entry: entry[0])
+    if not candidates or (
+        len(candidates) > 1 and candidates[1][0] - candidates[0][0] < 5.0
+    ):
+        return None
+    return candidates[0][1:]
+
+
+@dataclass(frozen=True)
+class PartPose:
+    center: np.ndarray
+    axis: np.ndarray
+    mode: str
+    yaw: float | None = None
+
+
+def _outline(mask):
+    contours, _ = cv2.findContours(
+        np.asarray(mask, dtype=np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE
+    )
+    if not contours:
+        return None
+    return max(contours, key=cv2.contourArea)[:, 0, :].astype(float)
+
+
+def _flat_pose(name, prior, matches):
+    thickness, radius, _ = FLAT_PARTS[name]
+    if abs(prior[2] - TABLE_Z) < 0.035:
+        prior = np.r_[prior[:2], TABLE_Z + thickness / 2]
+    estimates = []
+    for camera, uv, det in matches:
+        contour = _outline(det["mask"])
+        if contour is None:
+            continue
+        height = prior[2] + thickness / 2
+        projected = camera.unproject(uv, height)
+        if projected is None or np.linalg.norm(projected - prior) > 0.046:
+            continue
+        weight = max(0.1, abs(camera.axes[2, 2])) * det["confidence"]
+        yaw = None
+        if name.startswith("nut_") and abs(camera.axes[2, 2]) > 0.45:
+            points = [camera.unproject(p, height) for p in contour]
+            if all(p is not None for p in points):
+                points = np.asarray(points)[:, :2]
+                angles = np.linspace(0, math.pi / 3, 40, endpoint=False)
+                headings = angles[:, None] + np.arange(6) * math.pi / 3
+                normals = np.stack((np.cos(headings), np.sin(headings)), axis=-1)
+                support = np.einsum("nd,akd->akn", points - projected[:2], normals).max(
+                    2
+                )
+                cost = np.linalg.norm(
+                    (support[:, :3] + support[:, 3:]) / 2 - radius, axis=1
+                )
+                if cost.min() < 0.006:
+                    yaw = float(angles[cost.argmin()])
+        estimates.append((projected[:2], weight, yaw))
+    if not estimates:
+        return None
+    xy = np.average(
+        [entry[0] for entry in estimates],
+        axis=0,
+        weights=[entry[1] for entry in estimates],
+    )
+    yaw = next(
+        (
+            entry[2]
+            for entry in sorted(estimates, key=lambda e: -e[1])
+            if entry[2] is not None
+        ),
+        None,
+    )
+    return PartPose(np.r_[xy, prior[2]], UP, "flat", yaw)
+
+
+def _bolt_points(shape, axes):
+    """Sample the head and shaft rings of each posed bolt."""
+    length, head_height, shank_radius, head_radius = shape
+    guesses = np.asarray(axes).reshape(-1, 3)
+    u = np.cross(guesses, np.where(abs(guesses[:, 2:3]) > 0.85, [1.0, 0.0, 0.0], UP))
+    u /= np.linalg.norm(u, axis=1)[:, None]
+    v = np.cross(guesses, u)
+    angles = np.arange(8) * math.pi / 4
+    ring = (
+        u[:, None, :] * np.cos(angles)[None, :, None]
+        + v[:, None, :] * np.sin(angles)[None, :, None]
+    )
+    longitudinal = np.array(
+        [-length / 2, length / 2 - head_height, length / 2 - head_height, length / 2]
+    )
+    radius = np.array([shank_radius, shank_radius, head_radius, head_radius])
+    return (
+        guesses[:, None, None, :] * longitudinal[None, :, None, None]
+        + ring[:, None, :, :] * radius[None, :, None, None]
+    ).reshape(-1, 32, 3)
+
+
+def _bolt_pose(name, prior, matches):
+    shape = BOLTS[name]
+    features = []
+    for camera, uv, det in matches:
+        outline = _outline(det["mask"])
+        if (
+            outline is None
+            or len(outline) < 5
+            or np.any(outline.min(0) < 2)
+            or np.any(outline.max(0) > [637, 357])
+        ):
+            continue
+        _, basis = np.linalg.eigh(np.cov(outline.T))
+        points = (outline - uv) @ basis
+        observed = np.r_[points.min(0), points.max(0)]
+        features.append(
+            (camera, uv, basis, observed, max(12.0, np.ptp(points, axis=0).max()))
+        )
+    if len(features) < 2:
+        return None
+
+    def score(positions, axes):
+        shape_points = _bolt_points(shape, axes) + positions[:, None, :]
+        error = np.zeros(len(axes))
+        for camera, uv, basis, observed, scale in features:
+            points = (camera.pixels(shape_points) - uv) @ basis
+            spans = np.concatenate((points.min(1), points.max(1)), axis=1)
+            # Centroid/triangulation biases are largest along the long silhouette.
+            error += np.minimum(np.abs(spans - observed) / scale, 0.5).mean(1)
+        error /= len(features)
+        error += 4.0 * np.maximum(0.0, TABLE_Z - shape_points[:, :, 2].min(1))
+        error += 0.4 * np.linalg.norm(positions - prior, axis=1)
+        return error
+
+    # One signed, directed axis from shank tip toward head. Full azimuth search
+    # distinguishes up, down, horizontal and leaning starts without task IDs.
+    yaw = np.arange(24) * math.pi / 12
+    pitch = np.deg2rad(
+        [-80, -70, -60, -50, -40, -30, -20, -10, 0, 10, 20, 30, 40, 50, 60, 70, 80]
+    )
+    az, el = np.meshgrid(yaw, pitch)
+    axes = np.column_stack(
+        (
+            np.cos(az.ravel()) * np.cos(el.ravel()),
+            np.sin(az.ravel()) * np.cos(el.ravel()),
+            np.sin(el.ravel()),
+        )
+    )
+    axes = np.vstack((axes, UP, -UP))
+    positions = np.broadcast_to(prior, axes.shape)
+    initial = score(positions, axes)
+    best_axis = axes[np.argsort(initial)[:8]]
+    shift = np.array(np.meshgrid(*[[-0.015, 0.0, 0.015]] * 3)).reshape(3, -1).T
+    positions = np.tile(prior + shift, (len(best_axis), 1))
+    axes = np.repeat(best_axis, len(shift), axis=0)
+    errors = score(positions, axes)
+    i = int(errors.argmin())
+    if errors[i] > 0.17:
+        return None
+    center, axis = positions[i], axes[i]
+    mode = "side" if abs(axis[2]) < 0.32 else "leaning"
+    if abs(axis[2]) > 0.96:
+        mode = "upright"
+    return PartPose(center, axis, mode)
+
+
+def _matches(views, registration, proprio, name, prior, radius):
+    matches = []
+    for role, view in views.items():
+        camera = _camera(role, view, registration, proprio)
+        if camera is not None:
+            match = _find(view, camera, name, prior, radius)
+            if match is not None:
+                matches.append((camera, *match))
+    return matches
+
+
+def _observe(views, registration, proprio, name, prior):
+    radius = max(0.049, BOLTS[name][0] * 0.67) if name in BOLTS else 0.048
+    matches = _matches(views, registration, proprio, name, prior, radius)
+    if name in BOLTS:
+        return _bolt_pose(name, prior, matches)
+    return _flat_pose(name, prior, matches)
+
+
+def _grasp(name, pose, heading, attempt):
+    if name not in BOLTS:
+        half = FLAT_PARTS[name][0] / 2
+        if pose.yaw is not None:
+            heading = _equivalent(pose.yaw - math.pi / 2, heading, math.pi / 3)
+        return pose.center + UP * min(0.003, half), rz(heading) @ rx(math.pi)
+    length, head_height, _, _ = BOLTS[name]
+    if pose.mode == "upright":
+        # Standing on its head: grip the accessible upper shank. The subsequent
+        # lay-down and observation make a head-side grasp possible for insertion.
+        fraction = -0.25 if pose.axis[2] < 0 else 0.30
+        grasp = pose.center + pose.axis * length * fraction
+    else:
+        horizontal = _unit(pose.axis - UP * pose.axis[2])
+        heading = _equivalent(_angle(horizontal), heading, math.pi)
+        grasp = pose.center + pose.axis * (
+            length / 2 - head_height * (1.4 + 0.35 * attempt)
+        )
+    return grasp, rz(heading) @ rx(math.pi)
+
+
+def _pose_command(command, xyz, rotation, count, cap):
+    pos, actual, jacobian = arm(command)
+    residual = np.r_[xyz - pos, cv2.Rodrigues(rotation @ actual.T)[0].ravel()]
+    delta = jacobian.T @ np.linalg.solve(
+        jacobian @ jacobian.T + 0.0008 * np.eye(6), residual
+    )
+    scaled = delta / max(count, np.max(np.abs(delta)) / cap)
+    return np.clip(command + count * scaled, LOWER, UPPER)
+
+
+class GenericSkill:
+    """One assigned pick/place, with live observations and a finite retry budget."""
+
+    def __init__(self, assignment, step, commanded_q):
+        self.assignment = assignment
+        self.name = assignment.source_class
+        self.kind = self.name.split("_")[0]
+        self.seat = assignment.seat_name
+        self.support = getattr(assignment, "support_class", None)
+        if self.support is None and self.seat.startswith("on:"):
+            self.support = self.seat.split(":", 1)[1]
+        self.command = np.array(commanded_q, dtype=float)
+        self.heading = _angle(arm(self.command)[1][:2, 0])
+        self.stage = "localize"
+        self.stage_step = int(step)
+        self.done = self.failed = False
+        self.reason = None
+        self.grip = 1.0
+        self.retry = RetryBudget(attempts=1, step_limit=STOP_STEP, reserve_steps=205)
+        self.attempt = 0
+        self.last_step = -1
+        self.last_packet = None
+        self.registration = None
+        self.prior = None
+        self.pose = None
+        self.held = self.held_axis = None
+        self.grasp = self.grasp_rotation = self.place_rotation = None
+        self.place_center = self.seat_bias = None
+        self.regrasp_target = None
+        self.regrasped = False
+        self.missing = 0
+        self.confirmations = 0
+        self.last_evidence = None
+        self.last_error_m = None
+        self.last_held_error_m = None
+        self.last_insert_z = None
+        self.last_insert_progress_step = int(step)
+
+    @property
+    def needs_fresh_views(self):
+        return self.stage in ("localize", "approach", "lift", "carry", "verify")
+
+    @property
+    def needs_wrist_view(self):
+        return self.needs_fresh_views or self.stage in ("descend", "align", "insert")
+
+    def sync_command(self, target):
+        self.command = np.array(target, dtype=float, copy=True)
+
+    def _enter(self, stage, step):
+        self.stage, self.stage_step = stage, step
+        self.missing = 0
+
+    def _hold(self, grip, count=6):
+        self.grip = float(grip)
+        return _chunk(np.zeros(6), self.grip, count)
+
+    def _fail(self, reason, step):
+        self.reason = reason
+        self.failed = True
+        self._enter("failed", step)
+        return self._hold(self.grip)
+
+    def _motion(self, proprio, goal, rotation, grip, precision=False):
+        count, cap = (4, 0.009) if precision else (10, 0.024)
+        measured = np.asarray(proprio["ee_pos"])
+        if precision:
+            planned = arm(self.command)[0]
+            waypoint = goal + np.clip(planned - measured, -0.006, 0.006)
+        else:
+            waypoint = goal
+        target = _pose_command(self.command, waypoint, rotation, count, cap)
+        delta = (target - self.command) / count
+        self.command = target
+        self.grip = float(grip)
+        return _chunk(delta, self.grip, count)
+
+    def _near(self, proprio, xyz, rotation, tolerance=0.010, angular=0.15):
+        return (
+            np.linalg.norm(np.asarray(proprio["ee_pos"]) - xyz) < tolerance
+            and np.linalg.norm(cv2.Rodrigues(rotation @ _rotation(proprio).T)[0])
+            < angular
+        )
+
+    def _source(self, views, proprio):
+        pose = _observe(views, self.registration, proprio, self.name, self.prior)
+        if pose is not None:
+            self.pose = pose
+            self.prior = pose.center.copy()
+            self.grasp, self.grasp_rotation = _grasp(
+                self.name, pose, self.heading, self.attempt
+            )
+        return pose is not None
+
+    def _learn_held(self, views, proprio):
+        """Correct the palm-relative centre with the presently visible wrist mask."""
+        rotation, palm = _rotation(proprio), np.asarray(proprio["ee_pos"])
+        wrist = views.get("wrist", {})
+        camera = _camera("wrist", wrist, self.registration, proprio)
+        expected = palm + rotation @ self.held
+        match = _find(wrist, camera, self.name, expected, 0.037)
+        if match is None:
+            return False
+        uv, _ = match
+        expected_uv = camera.pixels(expected)
+        if self.kind == "bolt":
+            axis = rotation @ self.held_axis
+            points = camera.pixels(_bolt_points(BOLTS[self.name], [axis])[0] + expected)
+            expected_uv = (points.min(0) + points.max(0)) / 2
+        # Compare two points on the same plane. Perspective bias from looking
+        # obliquely at the held object cancels to first order.
+        observed = camera.unproject(uv, expected[2])
+        projected = camera.unproject(expected_uv, expected[2])
+        if observed is None or projected is None:
+            return False
+        error = observed - projected
+        if np.linalg.norm(error[:2]) > 0.035:
+            return False
+        self.last_held_error_m = float(np.linalg.norm(error[:2]))
+        local_update = rotation.T @ error
+        local_update *= min(0.65, 0.002 / max(1e-7, np.linalg.norm(local_update)))
+        self.held += local_update
+        return True
+
+    def _place_geometry(self):
+        rotation, translation = self.registration
+        target = rotation @ np.asarray(self.assignment.target_xyz) + translation
+        tray_heading = _angle(rotation[:, 1])
+        # For round parts open along the tray's long axis. A side-held
+        # bolt's long axis instead follows that axis to clear the walls.
+        base_heading = _angle(rotation[:, 0]) if self.kind != "bolt" else tray_heading
+        heading = _equivalent(base_heading, self.heading, math.pi)
+        preferred = rz(heading) @ rx(math.pi)
+        if self.support in BOLTS and self.seat.startswith("on:"):
+            # D specifies the released part centre. Enter above the observed
+            # support tip and open after gravity can finish the last few mm.
+            thickness = FLAT_PARTS[self.name][0]
+            entry = target + UP * max(0.004, thickness / 3)
+            return target, entry, preferred
+        if self.kind == "bolt":
+            length, head_height, _shank_radius, head_radius = BOLTS[self.name]
+            standing = self.assignment.target_pose == "standing_on_head"
+            if self.seat.startswith("bore_"):
+                support = (
+                    FLAT_PARTS[self.support][0] if self.support in FLAT_PARTS else 0.0
+                )
+                settled = target + UP * (head_height - length / 2 + support)
+                release = settled + UP * max(0.0, length - head_height - 0.017)
+                place_rotation = _axis_rotation(self.held_axis, UP, preferred)
+                return settled, release, place_rotation
+            elif standing:
+                settled = target + UP * (length / 2)
+                release = settled + UP * 0.007
+                return settled, release, _axis_rotation(self.held_axis, -UP, preferred)
+            bolt_axis = np.r_[np.cos(heading), np.sin(heading), 0.0]
+            if (preferred @ self.held_axis) @ bolt_axis < 0:
+                bolt_axis *= -1
+            settled = target + UP * head_radius
+            # Clear both the tray lip and the fingertip envelope before opening.
+            release = settled + UP * max(0.023, TRAY_WALL_HEIGHT + PAD_TIP - PAD_CENTER)
+            return (
+                settled,
+                release,
+                _axis_rotation(self.held_axis, bolt_axis, preferred),
+            )
+        thickness, _, _ = FLAT_PARTS[self.name]
+        if self.seat.startswith("hex_") and self.pose.yaw is not None:
+            expected_flat = _angle(rotation[:, 1])
+            heading = _equivalent(
+                _angle(self.grasp_rotation[:, 0]) + expected_flat - self.pose.yaw,
+                heading,
+                math.pi / 3,
+            )
+            preferred = rz(heading) @ rx(math.pi)
+        depth = POCKET_DEPTH.get(self.seat, 0.0)
+        settled = target + UP * (thickness / 2 - depth)
+        clearance = 0.007 + depth if depth else 0.005
+        if self.seat == "tray":
+            clearance = TRAY_WALL_HEIGHT + PAD_TIP - PAD_CENTER
+        return settled, settled + clearance * UP, preferred
+
+    def _destination_bias(self, views, proprio, target):
+        """Measure the actual seat/peg in the same wrist image as the hand."""
+        wrist = views.get("wrist", {})
+        camera = _camera("wrist", wrist, self.registration, proprio)
+        if self.seat.startswith("on:") and self.support in BOLTS:
+            length, _, _, _ = BOLTS[self.support]
+            candidates = []
+            for support_z in (0.0, 0.004, BLOCK_HEIGHT):
+                center = target.copy()
+                center[2] = self.registration[1][2] + support_z + length / 2
+                if (
+                    not center[2] - length / 2 - 0.010
+                    < target[2]
+                    < center[2] + length / 2
+                ):
+                    continue
+                match = _find(wrist, camera, self.support, center, 0.037)
+                if match is None:
+                    continue
+                observed = camera.unproject(match[0], center[2])
+                if observed is not None:
+                    # An upright post can be viewed lower or higher depending
+                    # on occlusion. Pick the height with best live reprojection.
+                    candidates.append(
+                        (
+                            np.linalg.norm(observed[:2] - target[:2]),
+                            observed[:2] - target[:2],
+                        )
+                    )
+            return min(candidates, key=lambda row: row[0])[1] if candidates else None
+        keypoints = wrist.get("fixture_keypoints")
+        if keypoints is None:
+            return None
+        keypoints = np.asarray(keypoints)
+        rotation, translation = self.registration
+        if self.seat == "tray":
+            offsets = []
+            for index, corner in enumerate(TRAY_CORNERS, 10):
+                if keypoints[index, 2] < 0.40:
+                    continue
+                physical = rotation @ np.r_[corner, TRAY_WALL_HEIGHT] + translation
+                observed = camera.unproject(keypoints[index, :2], physical[2])
+                if observed is not None and np.linalg.norm(observed - physical) < 0.030:
+                    offsets.append(observed[:2] - physical[:2])
+            if len(offsets) >= 2:
+                return np.median(offsets, axis=0)
+        elif self.seat in SEAT_KPT:
+            index = SEAT_KPT[self.seat]
+            if keypoints[index, 2] >= 0.40:
+                mouth = rotation @ np.asarray(self.assignment.target_xyz) + translation
+                seat = camera.unproject(keypoints[index, :2], mouth[2])
+                if seat is not None:
+                    return (seat - mouth)[:2]
+        # A registered wrist can still locate an occluded keypoint from the
+        # visible constellation of other fixture landmarks.
+        observed_transform = fixture_to_base(wrist, proprio)
+        if observed_transform is None:
+            return None
+        observed_r, observed_t = observed_transform
+        target_local = rotation.T @ (target - translation)
+        return (observed_r @ target_local + observed_t - target)[:2]
+
+    def _visual_align(self, views, proprio, geometric):
+        bias = self._destination_bias(views, proprio, geometric)
+        held_seen = self._learn_held(views, proprio)
+        if bias is None or not held_seen or np.linalg.norm(bias) > 0.027:
+            self.missing += 1
+            return False
+        if self.seat_bias is None:
+            self.seat_bias = np.zeros(2)
+        change = bias - self.seat_bias
+        self.seat_bias += change * min(0.65, 0.002 / max(1e-7, np.linalg.norm(change)))
+        self.last_error_m = float(np.linalg.norm(bias - self.seat_bias))
+        self.missing = 0
+        return self.last_error_m < 0.004 and self.last_held_error_m < 0.006
+
+    def _safe_laydown(self, views, proprio):
+        """Find nearby free tabletop using the registered footprint and part masks."""
+        rot, translation = self.registration
+        local = rot.T @ (self.pose.center - translation)
+        normal = np.eye(2)[np.argmax(abs(local[:2]) / [0.125, 0.115])]
+        normal *= np.sign(normal @ local[:2]) or 1.0
+        length, _, _, radius = BOLTS[self.name]
+        obstacles = []
+        for role, view in views.items():
+            camera = _camera(role, view, self.registration, proprio)
+            if camera is None:
+                continue
+            for detection in view.get("detections", ()):
+                if (
+                    detection["class_name"] == self.name
+                    or detection["class_name"] == "fixture"
+                ):
+                    continue
+                uv = mask_center(detection)
+                point = None if uv is None else camera.unproject(uv, TABLE_Z + 0.025)
+                if point is not None:
+                    obstacles.append(point[:2])
+        tangent = np.array([-normal[1], normal[0]])
+        for lateral in (0.0, -0.075, 0.075, -0.130, 0.130):
+            candidate = local.copy()
+            candidate[:2] += tangent * lateral
+            clearance = np.dot(candidate[:2], normal)
+            fixture_radius = np.dot(np.abs(normal), [0.125, 0.115])
+            required = fixture_radius + length / 2 + 0.030
+            candidate[:2] += normal * (
+                max(required, clearance + length / 2) - clearance
+            )
+            candidate[2] = radius + 0.010
+            world = rot @ candidate + translation
+            world[2] = TABLE_Z + candidate[2]
+            # Keep the release away from the documented robot safety box.
+            if not (-0.43 < world[0] < 0.88 and -0.53 < world[1] < 0.38):
+                continue
+            if all(
+                np.linalg.norm(world[:2] - point) > length / 2 + 0.035
+                for point in obstacles
+            ):
+                direction = rot @ np.r_[tangent, 0.0]
+                direction[2] = 0.0
+                return world, _unit(direction)
+        return None
+
+    def _verify(self, obs, views):
+        proprio = obs["proprio"]
+        if proprio["gripper"] < 0.80:
+            return False
+        center = self.place_center.copy()
+        if self.seat_bias is not None:
+            center[:2] += self.seat_bias
+        # A fully inserted shank is occluded. Verify the visible head at the
+        # mouth instead of comparing a raw segmentation centroid to the body.
+        if self.kind == "bolt" and self.seat.startswith("bore_"):
+            length, head, _, _ = BOLTS[self.name]
+            center[2] += (length - head) / 2
+        matches = _matches(views, self.registration, proprio, self.name, center, 0.055)
+        if len(matches) < 2:
+            self.confirmations = 0
+            return False
+        origins, normals = [], []
+        for camera, uv, _ in matches:
+            ray = _unit(np.r_[(uv - CENTER_PIXEL) / camera.focal, 1.0] @ camera.axes.T)
+            origins.append(camera.eye)
+            normals.append(np.eye(3) - np.outer(ray, ray))
+        normals = np.asarray(normals)
+        normal = normals.sum(0)
+        if np.linalg.eigvalsh(normal)[0] < 0.065:
+            self.confirmations = 0
+            return False
+        estimate = np.linalg.solve(
+            normal, (normals @ np.asarray(origins)[..., None]).sum(0).ravel()
+        )
+        residual = np.linalg.norm(
+            (normals @ (estimate - origins)[..., None]).squeeze(-1), axis=1
+        )
+        if residual.max() > 0.013 or abs(estimate[2] - center[2]) > 0.013:
+            self.confirmations = 0
+            return False
+        if self.seat == "tray":
+            rotation, translation = self.registration
+            local = rotation.T @ (estimate - translation)
+            in_seat = np.all(local[:2] > TRAY_INNER[0]) and np.all(
+                local[:2] < TRAY_INNER[1]
+            )
+            if (
+                self.kind == "bolt"
+                and self.assignment.target_pose == "standing_on_head"
+            ):
+                pose = _bolt_pose(self.name, estimate, matches)
+                in_seat = in_seat and pose is not None and pose.axis[2] < -0.90
+        else:
+            in_seat = np.linalg.norm(estimate[:2] - center[:2]) < 0.010
+        # A 1 mm change is below the uncalibrated mask/registration noise.
+        # Require a larger measured stability band before certifying release.
+        still = (
+            self.last_evidence is None
+            or np.linalg.norm(estimate - self.last_evidence) < 0.006
+        )
+        self.last_evidence = estimate
+        self.confirmations = self.confirmations + 1 if in_seat and still else 0
+        return self.confirmations >= 3
+
+    def _retry_at(self, step, act_seconds, reason, prior):
+        if not self.retry.request(step, act_seconds):
+            return self._fail(reason, step)
+        self.attempt += 1
+        self.reason = reason
+        self.prior = prior.copy()
+        self.pose = self.seat_bias = self.last_evidence = None
+        self.confirmations = 0
+        self._enter("localize", step)
+        return self._hold(1.0)
+
+    def _advance(self, obs, views, transform, act_seconds):
+        proprio, step = obs["proprio"], int(obs["step"])
+        ee = np.asarray(proprio["ee_pos"])
+        actual_rotation = _rotation(proprio)
+        age = step - self.stage_step
+        stage = self.stage
+        closed = stage in HOLDING_STAGES and self.grip < 0.5
+        if self.done or self.failed:
+            return self._hold(self.grip, 16)
+        if step >= STOP_STEP or act_seconds >= 55.0:
+            return self._fail("episode_watchdog", step)
+        if self.registration is None:
+            self.registration = transform
+            if self.registration is None and "wrist" in views:
+                self.registration = fixture_to_base(views["wrist"], proprio)
+            if self.registration is not None:
+                r, t = self.registration
+                self.prior = r @ np.asarray(self.assignment.source_xyz) + t
+        if stage == "localize":
+            if self.registration is not None and self._source(views, proprio):
+                self._enter("approach", step)
+            elif age >= LIMITS[stage]:
+                return self._fail("assigned_part_pose_unobserved", step)
+            return self._hold(1.0)
+        if (
+            stage == "approach"
+            and self.kind != "bolt"
+            and np.linalg.norm(ee[:2] - self.grasp[:2]) < 0.070
+        ):
+            self._source(views, proprio)
+        if stage == "close":
+            if age >= 22:
+                self.held = actual_rotation.T @ (self.pose.center - ee)
+                self.held_axis = actual_rotation.T @ self.pose.axis
+                self._enter("lift", step)
+            return self._hold(0.0)
+        if stage == "release":
+            if age >= 24:
+                self._enter("retreat", step)
+            return self._hold(1.0)
+        if stage == "verify":
+            if self.regrasp_target is not None:
+                self.regrasped = True
+                self.prior = self.regrasp_target[0].copy()
+                self.prior[2] -= 0.008
+                self.regrasp_target = None
+                self.pose = None
+                self._enter("localize", step)
+            elif self._verify(obs, views):
+                self.done = True
+                self.reason = "released_part_stable_at_seat"
+                self._enter("done", step)
+            elif age >= LIMITS[stage]:
+                return self._retry_at(
+                    step, act_seconds, "placement_unverified", self.place_center
+                )
+            return self._hold(1.0)
+        if age >= LIMITS[stage]:
+            if closed and stage != "recover":
+                self.reason = f"waypoint_timeout_{stage}"
+                self.recovery_goal = ee + UP * 0.060
+                self._enter("recover", step)
+                return self._hold(0.0)
+            if stage == "recover":
+                return self._fail(self.reason, step)
+            if stage in ("approach", "descend"):
+                return self._retry_at(
+                    step, act_seconds, f"waypoint_timeout_{stage}", self.prior
+                )
+            return self._fail(f"waypoint_timeout_{stage}", step)
+        if stage == "recover":
+            if self._near(proprio, self.recovery_goal, actual_rotation):
+                return self._fail(self.reason, step)
+            return self._motion(proprio, self.recovery_goal, actual_rotation, 0.0)
+        if stage in ("approach", "descend", "lift"):
+            reach = PAD_TIP - 0.002 if self.kind == "washer" else PAD_CENTER
+            goal = self.grasp - self.grasp_rotation[:, 2] * reach
+            rotation = self.grasp_rotation
+            if stage == "approach":
+                goal[2] = max(
+                    goal[2] + 0.065,
+                    self.registration[1][2] + BLOCK_HEIGHT + PAD_TIP + 0.022,
+                )
+            elif stage == "lift":
+                goal[2] = max(
+                    goal[2] + 0.110,
+                    self.registration[1][2] + BLOCK_HEIGHT + PAD_TIP + 0.045,
+                )
+                if self.pose.mode == "leaning":
+                    outward = self.pose.center - self.registration[1]
+                    goal[:2] += 0.045 * _unit(outward[:2])
+                self._learn_held(views, proprio)
+            grip = float(stage != "lift")
+            if self._near(
+                proprio, goal, rotation, 0.006 if stage == "descend" else 0.012
+            ):
+                if stage == "lift":
+                    if proprio["gripper"] < 0.036:
+                        return self._retry_at(
+                            step, act_seconds, "empty_grasp", self.prior
+                        )
+                    if (
+                        self.kind == "bolt"
+                        and self.pose.mode == "upright"
+                        and self.pose.axis[2] < 0
+                        and self.seat.startswith("bore_")
+                        and not self.regrasped
+                    ):
+                        self.regrasp_target = self._safe_laydown(views, proprio)
+                        if self.regrasp_target is None:
+                            return self._fail("no_observed_clear_regrasp_site", step)
+                    self._enter("carry", step)
+                elif stage == "descend":
+                    self._enter("close", step)
+                    return self._hold(0.0)
+                else:
+                    self._enter("descend", step)
+            return self._motion(proprio, goal, rotation, grip, stage == "descend")
+        if stage == "retreat":
+            goal = self.release_palm + UP * 0.112
+            if self._near(proprio, goal, self.place_rotation, 0.017):
+                self._enter("verify", step)
+            return self._motion(proprio, goal, self.place_rotation, 1.0)
+        if stage == "carry":
+            self._learn_held(views, proprio)
+        geometric, release, rotation = self._place_geometry()
+        if self.regrasp_target is not None:
+            geometric, axis = self.regrasp_target
+            release = geometric.copy()
+            rotation = _axis_rotation(self.held_axis, axis, self.grasp_rotation)
+        self.place_center = geometric.copy()
+        self.place_rotation = rotation
+        offset = rotation @ self.held
+        goal = release - offset
+        if stage == "carry":
+            goal[2] += 0.065
+            goal[2] = max(
+                goal[2], self.registration[1][2] + BLOCK_HEIGHT + PAD_TIP + 0.049
+            )
+            if self._near(proprio, goal, rotation, 0.013):
+                self._enter("align", step)
+        else:
+            contact = goal.copy()
+            if stage == "align":
+                goal[2] += FINAL_SERVO - 0.001
+            elif stage == "insert":
+                # No force field is exposed by the observation schema. Limit
+                # commanded lead over measured position and abort lost progress.
+                goal[2] = max(goal[2], ee[2] - 0.0035)
+                if self.last_insert_z is None or self.last_insert_z - ee[2] > 0.001:
+                    self.last_insert_z = ee[2]
+                    self.last_insert_progress_step = step
+                if step - self.last_insert_progress_step >= 30:
+                    self.reason = "insertion_kinematic_stall"
+                    self.recovery_goal = ee + UP * 0.060
+                    self._enter("recover", step)
+                    return self._hold(0.0)
+            at_servo = ee[2] - contact[2] <= FINAL_SERVO + 0.008
+            aligned = not at_servo or self.regrasp_target is not None
+            if at_servo and self.regrasp_target is None:
+                aligned = self._visual_align(views, proprio, geometric)
+                if not aligned:
+                    if self.missing >= 7:
+                        self.reason = "final_servo_evidence_lost"
+                        self.recovery_goal = ee + UP * 0.060
+                        self._enter("recover", step)
+                        return self._hold(0.0)
+                    # Only wait once at entry. Moving to the entry waypoint
+                    # makes the mask/seat visible again after a missing frame.
+                    if stage == "insert":
+                        # Freeze vertical progress while allowing bounded XY
+                        # recentring from the training mask if it is visible.
+                        goal[2] = ee[2]
+                    elif self.missing and ee[2] < goal[2] + 0.005:
+                        return self._hold(0.0, 4)
+                updated = release - rotation @ self.held
+                goal[:2] = contact[:2] = updated[:2]
+            if self.seat_bias is not None and self.regrasp_target is None:
+                goal[:2] += self.seat_bias
+                contact[:2] += self.seat_bias
+            if (
+                stage == "align"
+                and aligned
+                and self._near(proprio, goal, rotation, 0.006)
+            ):
+                self.last_insert_z = None
+                self._enter("insert", step)
+            if (
+                stage == "insert"
+                and aligned
+                and self._near(proprio, contact, rotation, 0.004)
+            ):
+                self.release_palm = contact
+                self._enter("release", step)
+                return self._hold(1.0)
+        return self._motion(proprio, goal, rotation, 0.0, stage in ("align", "insert"))
+
+    def act(self, obs, current_views, fixture_to_base_transform, act_seconds=0.0):
+        step = int(obs["step"])
+        if step != self.last_step:
+            self.last_packet = self._advance(
+                obs, current_views, fixture_to_base_transform, act_seconds
+            )
+            self.last_step = step
+        return self.last_packet
