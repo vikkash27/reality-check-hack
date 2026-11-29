@@ -214,6 +214,8 @@ def stage_compact(release_path, destination, parent_map_path, *, expected_releas
         for name, raw in metadata_files.items():
             target = partial / name; target.parent.mkdir(parents=True, exist_ok=True); target.write_bytes(raw)
             inventory[name] = sha256(raw).hexdigest()
+        rgb_sources = sorted({parent_map['parent_metadata'][row['parent_id']]['source'] for row in selected})
+        sources = [dict(path=path, manifest_sha256=parent_map['sources'][path]) for path in rgb_sources]
         index = dict(schema='modular-certified-image-index-v1', data_schema=release['schema'],
                      approval_sha256=APPROVAL_SHA256, release_sha256=expected_release_sha256,
                      parent_split_sha256=PARENT_SPLIT_SHA256, counts=dict(active_counts, test=0),
@@ -221,7 +223,7 @@ def stage_compact(release_path, destination, parent_map_path, *, expected_releas
                               if rows[0]['split'] == 'val' or parent in selected_train}, files=inventory,
                      source_counts=dict(source_counts, test=0), class_names=CLASSES, keypoint_names=KEYPOINTS,
                      validation_parent_sha256=contract['active_validation_parent_sha256'],
-                     sources=[], protected_reserve_images=parent_map['image_counts']['reserve'],
+                     sources=sources, protected_reserve_images=parent_map['image_counts']['reserve'],
                      storage_mode='original-rgb-and-compact-labels-node-local')
         (partial / 'index.json').write_bytes(canonical(index)); (partial / 'index.sha256').write_text(file_sha(partial / 'index.json') + '\n')
         receipt = dict(status='PASS', dataset=str(destination), yaml=str(destination / 'pose/data.yaml'),
