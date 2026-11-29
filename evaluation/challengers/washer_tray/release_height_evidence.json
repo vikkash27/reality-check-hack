@@ -1,0 +1,293 @@
+{
+  "task_id": "EVAL-03-MODULAR-TRAY",
+  "input_team_revision": "f9b931eecc4407231d894b8780c8025e2bca1522",
+  "baseline_executable": "7dc723c6ce81fac35d72a179f6be42bc5663d0c3",
+  "pack_revision": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+  "runtime": {
+    "engine_dir": "/Users/vikkash/Downloads/reality-check-practice 3/engine",
+    "bundle_published_from": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+    "engine_image_id": "sha256:099424b5ca365e5f197f37301ebe0935b0f8a232a02c7ec01eb13351a9b43d17",
+    "engine_uv_lock_sha256": "127c8fa9b70ff84d1aff4c0008c981c83edce80c09a38ee6774e608cbea01e2a",
+    "mujoco": "4.0.1",
+    "numpy": "2.4.6",
+    "python": "3.11.15",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "mujoco_gl": "cgl"
+  },
+  "candidate_washer_sha256": "47dd03b679e81f347d81bf63c40ea074d4387ebf48e7750a8f89367ce50fc37c",
+  "change": "release/open palm height 0.181 to 0.220 metres above table",
+  "protocol": "direct native participant class; full 1200-step limit; current/goal RGB and proprio only in policy; simulator part pose in evaluator diagnostics only",
+  "prospective_seeds_declared_before_execution": [
+    941001,
+    941003,
+    941005,
+    941007,
+    941009,
+    941011,
+    941013,
+    941015
+  ],
+  "paired": [
+    {
+      "panel": "diagnostic",
+      "seed": 10005,
+      "kind": "washer",
+      "initial_state_hash": "899a47a7d66e643300d9e5bf3d0964060c91a882eb5cc68c52ca97a210c3a576",
+      "baseline": {
+        "success": true,
+        "score": 94.66723845125702,
+        "steps": 307,
+        "action_sha256": "c15fa3313fd4e457158f62f2524f900e5ccb6cf839202084b663e29edcdbc023"
+      },
+      "candidate": {
+        "success": true,
+        "score": 100.28378972354788,
+        "steps": 208,
+        "action_sha256": "62600b0075e81c75e007f12654e733997104059e536d9199d12e32b7ad95bad1"
+      }
+    },
+    {
+      "panel": "diagnostic",
+      "seed": 10007,
+      "kind": "washer",
+      "initial_state_hash": "32d66a0bab3e9aee76dd3178b6e9b2ce00b7e8e910c9d23c43bb6661718b5300",
+      "baseline": {
+        "success": true,
+        "score": 95.04817016297775,
+        "steps": 299,
+        "action_sha256": "f8f511a134a952a92484f770036bb555f3e4f2076750d51c97ae73312c4b8301"
+      },
+      "candidate": {
+        "success": true,
+        "score": 100.28378972354788,
+        "steps": 208,
+        "action_sha256": "bb4dd3462e68772f7493d86fa4a8e48e752b58a3edc26fd179a7574c28ba09d9"
+      }
+    },
+    {
+      "panel": "diagnostic",
+      "seed": 10009,
+      "kind": "washer",
+      "initial_state_hash": "6a7f1e53572de5e01ba6be37aeb24dab0bcd49ae81a9138bed7fc0f16b09337a",
+      "baseline": {
+        "success": false,
+        "score": 4.01913783478371,
+        "steps": 1200,
+        "action_sha256": "a2e88ded93c6cdd22709d6eec2492a05c07dc1b1dae457e4ceea41f3791c0121"
+      },
+      "candidate": {
+        "success": true,
+        "score": 99.87351704094733,
+        "steps": 214,
+        "action_sha256": "3c02e925a8148f22e41ded46544201c4770564cbb83fe800183628684b209cd6"
+      }
+    },
+    {
+      "panel": "diagnostic",
+      "seed": 10011,
+      "kind": "washer",
+      "initial_state_hash": "3fef29cea6c1f929962fdfce5ccc767b9b265a1aa6f3fc95831d8115daa20308",
+      "baseline": {
+        "success": true,
+        "score": 94.76153258045632,
+        "steps": 305,
+        "action_sha256": "6009b2a5098a62f829d0fb15d9cfd11e0e7278cfd8102fd5f2c5f8ea87c3df78"
+      },
+      "candidate": {
+        "success": true,
+        "score": 99.87351704094733,
+        "steps": 214,
+        "action_sha256": "031e4f9c58ac34789276e15a2a9b386837333eca40310a6250d1ed594c81d6c0"
+      }
+    },
+    {
+      "panel": "diagnostic",
+      "seed": 4,
+      "kind": "bolt",
+      "initial_state_hash": "520989c8d7fdd6a1fc7d96b40d75f0f96362c9b35e0d730b8a552f5fb41530ce",
+      "baseline": {
+        "success": true,
+        "score": 99.54031630894707,
+        "steps": 219,
+        "action_sha256": "4e0520db32844bce2a0739a68a546c48e41921afa738c76e1dd3bea01ea0c290"
+      },
+      "candidate": {
+        "success": true,
+        "score": 99.54031630894707,
+        "steps": 219,
+        "action_sha256": "4e0520db32844bce2a0739a68a546c48e41921afa738c76e1dd3bea01ea0c290"
+      }
+    },
+    {
+      "panel": "prospective",
+      "seed": 941001,
+      "kind": "washer",
+      "initial_state_hash": "2051597a5ae730b7ba6322f5fac4dab08895a23fdb4a7f06621f85073ab44d23",
+      "baseline": {
+        "success": true,
+        "score": 94.76153258045632,
+        "steps": 305,
+        "action_sha256": "84696cd30b78097486fd6c8600dc2eecaba5811f37b3d749f771c207a95910c1"
+      },
+      "candidate": {
+        "success": true,
+        "score": 100.28378972354788,
+        "steps": 208,
+        "action_sha256": "e5760670e1eabce1bcc4aa9e9e9e5791d5501bd00b22a362f17eb5e45197078b"
+      }
+    },
+    {
+      "panel": "prospective",
+      "seed": 941003,
+      "kind": "washer",
+      "initial_state_hash": "a5ddfa2ce428b42c2bb8fe0f945c90225f96568359d93713bf9f18943197a8a5",
+      "baseline": {
+        "success": true,
+        "score": 94.76153258045632,
+        "steps": 305,
+        "action_sha256": "be72aee3391b9a1cb17a916ffbd29943e083a61f15422d08c3acc28f02808bdc"
+      },
+      "candidate": {
+        "success": true,
+        "score": 100.28378972354788,
+        "steps": 208,
+        "action_sha256": "7b9f11f4c833ba632f9212d52cbdd99eb0745c6c02ada5a2b196e1086b048f4b"
+      }
+    },
+    {
+      "panel": "prospective",
+      "seed": 941005,
+      "kind": "washer",
+      "initial_state_hash": "ec3fdf21d9e318683dcbdc4b008d69a337bd8844d6045d8b494fad7e9a724898",
+      "baseline": {
+        "success": true,
+        "score": 94.80891177052295,
+        "steps": 304,
+        "action_sha256": "8693183b87116941a0da0af5466c7ee9e6bb83302588e9d4d4669767bc6b24cb"
+      },
+      "candidate": {
+        "success": true,
+        "score": 100.28378972354788,
+        "steps": 208,
+        "action_sha256": "a337915c4c31f248cf202ca312d455c23f4109d58f78931ebf5c3aa12af534c2"
+      }
+    },
+    {
+      "panel": "prospective",
+      "seed": 941007,
+      "kind": "washer",
+      "initial_state_hash": "a46da9a4a1e8989c789795a2473cd2406ccfb1c97aa780935392f6fa1c5e8fa9",
+      "baseline": {
+        "success": true,
+        "score": 95.0965017003372,
+        "steps": 298,
+        "action_sha256": "aa8224108efe6fb0bdf07117a8f8aa16549957e18b3d5203c10980212a07dded"
+      },
+      "candidate": {
+        "success": true,
+        "score": 100.70607207744087,
+        "steps": 202,
+        "action_sha256": "dbf7f9739309dd2dc44a1aa901dc427f02ba752072d5846e6585b0d8023bdf1a"
+      }
+    },
+    {
+      "panel": "prospective",
+      "seed": 941009,
+      "kind": "washer",
+      "initial_state_hash": "dbcd49088491cb792609579d115f6a46d376367ee5651da33196b6eac30e4f59",
+      "baseline": {
+        "success": true,
+        "score": 94.7143084780323,
+        "steps": 306,
+        "action_sha256": "cd3160487316ab2001364c942eae1f68b20ba99c39466a50ffba06dd1ccaba33"
+      },
+      "candidate": {
+        "success": true,
+        "score": 100.35331732996556,
+        "steps": 207,
+        "action_sha256": "869bb545c47c186b747b6f1565bc6467b374e129e056e31e144ed8b6a9867aa0"
+      }
+    },
+    {
+      "panel": "prospective",
+      "seed": 941011,
+      "kind": "washer",
+      "initial_state_hash": "8c253fbd3c0a012666af08feb245f5dc2187b63abe644503d856ddf4dd28cfb5",
+      "baseline": {
+        "success": false,
+        "score": 3.9169227920760927,
+        "steps": 1200,
+        "action_sha256": "fdfc76829475d23bd5e58c0733042b802edee222befb0a55b5fd0332f95ef5e0"
+      },
+      "candidate": {
+        "success": true,
+        "score": 99.80625840906421,
+        "steps": 215,
+        "action_sha256": "1f7352215847da54f564ad2bd2ce3c6a5b75413d32be0a6b2eebec7bad316dcc"
+      }
+    },
+    {
+      "panel": "prospective",
+      "seed": 941013,
+      "kind": "washer",
+      "initial_state_hash": "0ff82de3ea331dfabff914f20be55419bd63eb762f242390d7484122ab9f0acc",
+      "baseline": {
+        "success": false,
+        "score": 4.052220348403709,
+        "steps": 1200,
+        "action_sha256": "7ea2e93f80c01690706fc728fd6da122f3af12302fafd661b19e4eac2c852d6b"
+      },
+      "candidate": {
+        "success": false,
+        "score": 3.703211999025111,
+        "steps": 1200,
+        "action_sha256": "1fe5d9f3ef231b0296096f96cf3cc239c40a49a9ddff91f185dd58e2102f5ca2"
+      }
+    },
+    {
+      "panel": "prospective",
+      "seed": 941015,
+      "kind": "washer",
+      "initial_state_hash": "aa066476cb59e54eb50b65a34bdee679d27fd346ef932c788ad21754497a6574",
+      "baseline": {
+        "success": true,
+        "score": 95.0965017003372,
+        "steps": 298,
+        "action_sha256": "f460544ada35a3df3af213a741a810aa9f4c21cc748fb3d4ff1331b7cb7dddca"
+      },
+      "candidate": {
+        "success": true,
+        "score": 100.70607207744087,
+        "steps": 202,
+        "action_sha256": "f31b2101e2efd0b9bbb5d6258422a83fe6b29a2cc2549ffe5ef9f56556dee45a"
+      }
+    }
+  ],
+  "summary": {
+    "all_baseline_successes": 10,
+    "all_candidate_successes": 12,
+    "paired_cases": 13,
+    "gains": [
+      10009,
+      941011
+    ],
+    "lost_successes": [],
+    "prospective_baseline_successes": 6,
+    "prospective_candidate_successes": 7,
+    "mean_baseline_score": 74.24960209915723,
+    "mean_candidate_score": 92.76778699242445
+  },
+  "limitations": [
+    "Native macOS arm64 timing excludes HTTP transport",
+    "Exact offline AMD64 release gate pending",
+    "Fixture regression unmeasured",
+    "One fresh washer failure 941013 remains after transfer; target/tray registration or descent clearance requires a separate prospective experiment",
+    "Detector composition order: install washer_geometry first, release_height second"
+  ],
+  "diagnostic_files": {
+    "/private/tmp/rc-tray-v3-baseline.json": "58dc7761853bdf27e2b752a6e33ac68b3665e9b62b8fa876dfc01b68c9e9b1a2",
+    "/private/tmp/rc-tray-release-high-v1.json": "c830c0c344171518348e235372fa8696b1ed2089075ae881930e6c6f3dfc3535",
+    "/private/tmp/rc-tray-prospective-baseline.json": "77dd46c6f57f54ecbc3d340141eb8ee6a3e75bcd525a1d0c55a1a2160cc02c48",
+    "/private/tmp/rc-tray-prospective-candidate.json": "eb208f1f4fe76c048b45f8f99490676a00333253905e27f1d1be50a0ec8c8eb4"
+  }
+}
