@@ -726,7 +726,7 @@ class TrainedGenericPolicy(Policy):
             # Locked executors also require fresh stock RGB/proprio each step.
             self._observe(obs, all_views=True)
         if self.recapture is not None and not self.archived:
-            self._refresh_pickup()
+            self._refresh_pickup(obs)
         self.proposal_snapshot = (
             self.skill,
             copy.deepcopy(self.skill.__dict__),
@@ -757,7 +757,7 @@ class TrainedGenericPolicy(Policy):
             self.recovery_reason = self.skill.reason
             return hold(self.grip)
         if (
-            self.archived
+            self.last_locked
             and previous_active is not None
             and self.active != previous_active
         ):
@@ -889,7 +889,7 @@ class TrainedGenericPolicy(Policy):
         self.free_space_obstacles = self._observed_obstacles(parts, assignment)
         return None
 
-    def _bind_archive(self, obs):
+    def _bind_archive(self, obs, *, confirmed_source=None):
         from .locked_primitives import archived_localize
 
         if not getattr(self, "locked_primitives", False) or self.grip < 0.8:
@@ -903,10 +903,24 @@ class TrainedGenericPolicy(Policy):
             or obs.get("proprio", {}).get("gripper", 0.0) < 0.8
         ):
             return False
-        result = archived_localize(obs, self.command, self.archived_done, self.active)
+        expected = self.active
+        if expected is not None and expected.source_class in self.archived_done:
+            expected = None
+        result = archived_localize(obs, self.command, self.archived_done, expected)
         if result is None:
             return False
-        self.skill, self.transform = result
+        skill, transform = result
+        if confirmed_source is not None:
+            rotation, translation = transform
+            point = rotation @ np.asarray(skill.assignment.source_xyz) + translation
+            # The archived locator returns a table reference while the trained
+            # locator returns the part centre. Verify lateral identity independently.
+            if (
+                np.linalg.norm(point[:2] - confirmed_source[:2]) > 0.015
+                or np.linalg.norm(point - confirmed_source) > self.motion_guard.jump_m
+            ):
+                return False
+        self.skill, self.transform = skill, transform
         self.skill.retry = self.retry
         self.plan = getattr(self.skill, "assignments", (self.skill.assignment,))
         self.active = self.skill.assignment
@@ -977,7 +991,7 @@ class TrainedGenericPolicy(Policy):
             >= 2
         )
 
-    def _refresh_pickup(self):
+    def _refresh_pickup(self, obs):
         # Independent, registered rays from the new observation must agree with
         # the first disputed measurement before a changed pickup can be rebound.
         if self.registration_disagrees or self.active is None or self.transform is None:
@@ -1024,6 +1038,13 @@ class TrainedGenericPolicy(Policy):
         updated = replace(
             self.active, source_xyz=tuple(part.xyz), confidence=confidence
         )
+        from .locked_primitives import FixtureSequence, LockedSkill
+
+        if isinstance(self.skill, (FixtureSequence, LockedSkill)):
+            # A locked primitive stores its own grasp coordinates. Its wrapper's
+            # assignment alone cannot change them; rebuild from this packet.
+            self._bind_archive(obs, confirmed_source=source)
+            return
         self.active = self.skill.assignment = updated
         if isinstance(self.skill, GenericSkill):
             self.skill.prior = source.copy()
@@ -1310,7 +1331,11 @@ class TrainedGenericPolicy(Policy):
                     self.recapture = None
                     self.recovery_steps = 0
                     self.recovery_origin = None
-                    if producing is not None and self.proposal_stage != "localize":
+                    if (
+                        producing is not None
+                        and self.proposal_stage != "localize"
+                        and np.any(np.abs(response["actions"][0]["values"]) > 1e-6)
+                    ):
                         self.accepted_assignment = producing
                         self.accepted_at = step
             self.command = target

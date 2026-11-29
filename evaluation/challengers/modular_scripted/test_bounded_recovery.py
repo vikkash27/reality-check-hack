@@ -12,6 +12,7 @@ from kinematics import TABLE_Z
 
 from .generic_policy import TrainedGenericPolicy
 from .goal_assignment import SEATS
+from .locked_primitives import FixtureSequence
 from .test_observable_guard import assignment, packet, proposal
 from .test_target_ambiguity import merge, scene
 
@@ -161,3 +162,29 @@ class BoundedRecoveryTests(unittest.TestCase):
         row = self.act(p, 1, (0.2, -0.12, 0.02))
         self.assertTrue(any(row["values"]))
         self.assertGreaterEqual(p.active.confidence, 0.5)
+
+    def test_confirmed_source_rebinds_the_locked_sequence_leaf(self):
+        p = self.policy()
+        p.locked_primitives = True
+        original = p.active
+        p.skill = FixtureSequence([original], p.command, p.transform)
+        p.skill.leaf = SimpleNamespace(stage="approach")
+        p.current = merge(scene("nut_m30", (0.263, -0.12, 0.02)))
+        source = p.transform[0] @ np.array([0.263, -0.12, 0.02]) + p.transform[1]
+        p.recapture = {"reason": "pickup_jump_reobserve", "source": source}
+        obs = packet(p.command, step=10)
+        obs["proprio"]["gripper"] = 1.0
+        changed = replace(original, source_xyz=(0.263, -0.12, 0.02))
+        fresh = FixtureSequence([changed], p.command, p.transform)
+        bad = FixtureSequence([original], p.command, p.transform)
+        with patch(
+            __package__ + ".locked_primitives.archived_localize",
+            side_effect=[(bad, p.transform), (fresh, p.transform)],
+        ) as locate:
+            p._refresh_pickup(obs)
+            self.assertIs(p.active, original)
+            p._refresh_pickup(obs)
+        self.assertEqual(locate.call_count, 2)
+        self.assertIs(p.active, changed)
+        self.assertIs(p.skill, fresh)
+        self.assertTrue(p.archived)
