@@ -29,12 +29,19 @@ base = (modal.Image.debian_slim(python_version='3.11')
               'OMP_NUM_THREADS': '1', 'MKL_NUM_THREADS': '1',
               'WANDB_DISABLED': 'true', 'YOLO_CONFIG_DIR': '/tmp/ultralytics'}))
 # Pretrained assets are downloaded while building the image, never implicitly in training.
-gpu_image = (base.apt_install('libgl1', 'libglib2.0-0')
+gpu_runtime = (base.apt_install('libgl1', 'libglib2.0-0')
     .pip_install('torch==2.9.1', 'torchvision==0.24.1', index_url='https://download.pytorch.org/whl/cu128')
     .pip_install('ultralytics==8.4.216', 'opencv-python-headless==4.13.0.92')
     .run_commands("mkdir -p /opt/weights && cd /opt/weights && python -c \"from ultralytics import YOLO; YOLO('yolo11s-seg.pt'); YOLO('yolo11s-pose.pt'); from ultralytics.utils.checks import check_font; check_font('Arial.ttf')\"")
-    .add_local_dir(ROOT / 'training' / 'modular_perception', '/app/training/modular_perception', ignore=['__pycache__'])
-    .add_local_dir(ROOT / 'data_pipeline' / 'modular_perception', '/app/data_pipeline/modular_perception', ignore=['__pycache__']))
+)
+
+def mounted(image):
+    return (image
+        .add_local_dir(ROOT / 'training' / 'modular_perception', '/app/training/modular_perception', ignore=['__pycache__'])
+        .add_local_dir(ROOT / 'data_pipeline' / 'modular_perception', '/app/data_pipeline/modular_perception', ignore=['__pycache__']))
+
+gpu_image = mounted(gpu_runtime)
+export_image = mounted(gpu_runtime.pip_install('onnx==1.19.1', 'onnxruntime==1.23.2'))
 cpu_image = (base
     .add_local_dir(ROOT / 'training' / 'modular_perception', '/app/training/modular_perception', ignore=['__pycache__'])
     .add_local_dir(ROOT / 'data_pipeline' / 'modular_perception', '/app/data_pipeline/modular_perception', ignore=['__pycache__']))
@@ -85,6 +92,17 @@ def runtime_preflight(job_id: str):
     result = dict(status='PASS', gpu_training=False, ultralytics=ultralytics.__version__,
                   torch=str(torch.__version__), torchvision=str(torchvision.__version__), assets=rows)
     save(safe_data('/data/training/' + job_id) / 'runtime_preflight.json', result)
+    volume.commit()
+    return result
+
+
+@app.function(image=export_image, cpu=(4,4), memory=(8192,8192),
+              volumes={'/data':volume}, timeout=600, startup_timeout=900,
+              retries=0,max_containers=1,scaledown_window=2)
+def export_onnx(checkpoint: str, dataset: str, job_id: str, kind: str):
+    from training.modular_perception.export import export_checkpoint
+    result = export_checkpoint(safe_data(checkpoint), safe_data(dataset),
+                               safe_data('/data/exports/perception/' + job_id), kind=kind)
     volume.commit()
     return result
 
@@ -228,22 +246,121 @@ def pose(dataset: str, job_id: str, smoke_output: str, resume: str, deadline_utc
     return run_training('pose', dataset, job_id, False, smoke_output, resume, deadline_utc)
 
 
+@app.function(image=cpu_image, cpu=(1,1), memory=(2048,2048),
+              volumes={'/data':volume}, timeout=10800,startup_timeout=900,
+              retries=0,max_containers=1,scaledown_window=2)
+def durable_watch(plan: dict, budget: dict):
+    """Reserve locally first; this bounded cloud manager owns every spawned handle."""
+    state_path = safe_data('/data/training-watchers/' + plan['watch_id'] + '/state.json')
+    state = dict(status='WAITING_SMOKES_AND_PRODUCTION', plan=plan, budget=budget,
+                 handles={}, started_at=datetime.now(timezone.utc).isoformat())
+    def report():
+        state['updated_at'] = datetime.now(timezone.utc).isoformat()
+        save(state_path,state); volume.commit()
+    def wait_calls(calls, stage):
+        pending = dict(calls); result = {}
+        while pending:
+            for name, call in list(pending.items()):
+                try:
+                    result[name] = call.get(timeout=0)
+                    del pending[name]
+                    state.setdefault('completed',{})[name] = result[name]
+                    report()
+                except TimeoutError:
+                    pass
+            if pending:
+                if datetime.now(timezone.utc) >= datetime.fromisoformat(plan['deadline_utc'].replace('Z','+00:00')):
+                    for call in pending.values():
+                        call.cancel()
+                    raise TimeoutError('Durable launch deadline reached')
+                time.sleep(10)
+        return result
+    try:
+        report()
+        # This manager does not retry failed smokes or reuse their data for production.
+        deadline = time.monotonic() + 1800
+        while True:
+            volume.reload()
+            smoke_results = {}
+            for kind in ('segment','pose'):
+                root = safe_data(plan[kind + '_smoke'])
+                failure = root / 'wrapper_failure.json'
+                if failure.exists():
+                    raise RuntimeError(f'{kind} smoke failed: {failure.read_text()}')
+                if (root / 'wrapper_result.json').exists():
+                    smoke_results[kind] = json.loads((root / 'wrapper_result.json').read_text())
+            ready = len(smoke_results)==2 and all(x.get('status')=='PASS' for x in smoke_results.values())
+            if ready and safe_data(plan['approval']).exists():
+                state['smokes'] = smoke_results
+                break
+            if time.monotonic() > deadline:
+                raise TimeoutError('30minute bounded data/smoke wait expired; no full GPU launch')
+            state['smokes_ready'] = list(smoke_results)
+            state['production_approval_available'] = safe_data(plan['approval']).exists()
+            report(); time.sleep(10)
+        state['status'] = 'FREEZING_PRODUCTION'; report()
+        freeze_call = freeze_snapshot.spawn(plan['approval'],plan['dataset'])
+        state['handles']['freeze'] = freeze_call.object_id; report()
+        wait_calls({'freeze':freeze_call},'freeze')
+        state['status'] = 'TRAINING_PRODUCTION'; report()
+        calls = {}
+        for kind,function in (('segment',segment),('pose',pose)):
+            call = function.spawn(plan['dataset'],plan[kind+'_job'],plan[kind+'_smoke'],'',plan['deadline_utc'])
+            calls[kind] = call
+            state['handles'][kind] = call.object_id
+            report()
+        wait_calls(calls,'train')
+        state['status'] = 'EXPORTING_ONNX'; report()
+        calls = {}
+        for kind in ('segment','pose'):
+            checkpoint = '/data/training/' + plan[kind+'_job'] + '/weights/best.pt'
+            call = export_onnx.spawn(checkpoint,plan['dataset'],plan[kind+'_export'],kind)
+            calls[kind+'_export'] = call
+            state['handles'][kind+'_export'] = call.object_id
+            report()
+        wait_calls(calls,'export')
+        state['status'] = 'COMPLETE_MODELS_AND_EXPORTS_REQUIRE_HARNESS'
+        report(); return state
+    except BaseException as error:
+        state['status'] = 'FAILED_OR_BLOCKED'
+        state['error'] = repr(error)
+        report()
+        raise
+
+
 @app.local_entrypoint()
 def main(stage: str, dataset: str, job_id: str, deadline_utc: str, kind: str = 'segment',
          approval: str = '', smoke_output: str = '', resume: str = '',
-         ledger: str = ''):
-    if stage not in ('prepare', 'freeze', 'smoke', 'train') or kind not in ('segment', 'pose'):
+         ledger: str = '', checkpoint: str = '',
+         segment_smoke_output: str = '', pose_smoke_output: str = ''):
+    if stage not in ('prepare', 'freeze', 'smoke', 'train', 'export', 'watch') or kind not in ('segment', 'pose'):
         raise ValueError('Use stage prepare/freeze/smoke/train and kind segment/pose')
     if not job_id or Path(job_id).name != job_id:
         raise ValueError('Use a unique simple job ID')
-    profile = stage if stage in ('prepare', 'freeze') else kind + ('-smoke' if stage == 'smoke' else '')
     ledger = ledger or str(ROOT / '.local/mod-training-b/budget.json')
+    if stage == 'watch':
+        # Reserve all possible downstream work before the manager receives authority.
+        plan = dict(watch_id=job_id, dataset=dataset, approval=approval,deadline_utc=deadline_utc,
+                    segment_smoke=segment_smoke_output, pose_smoke=pose_smoke_output,
+                    segment_job=job_id+'-segment', pose_job=job_id+'-pose',
+                    segment_export=job_id+'-segment-onnx',pose_export=job_id+'-pose-onnx')
+        for suffix,profile in (('', 'watch'),('-freeze','freeze'),('-segment','segment'),
+                               ('-pose','pose'),('-segment-onnx','export'),('-pose-onnx','export')):
+            # The full plan deadline covers the manager's bounded wait plus downstream work.
+            budget = reserve(ledger,job_id+suffix,profile,deadline_utc=deadline_utc)
+        save(ROOT/'.local/mod-training-b'/job_id/'plan.json',dict(plan=plan,budget=budget))
+        result = durable_watch.remote(plan,budget)
+        save(ROOT/'.local/mod-training-b'/job_id/'result.json',result)
+        return
+    profile = stage if stage in ('prepare', 'freeze', 'export') else kind + ('-smoke' if stage == 'smoke' else '')
     reservation_ledger = reserve(ledger, job_id, profile, deadline_utc=deadline_utc)
     local_output = ROOT / '.local/mod-training-b' / job_id
     save(local_output / 'launch.json', dict(job_id=job_id, stage=stage, kind=kind,
          dataset=dataset, deadline_utc=deadline_utc, ledger=reservation_ledger,
          code_revision=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()))
-    if stage == 'prepare':
+    if stage == 'export':
+        result = export_onnx.remote(checkpoint, dataset, job_id, kind)
+    elif stage == 'prepare':
         result = runtime_preflight.remote(job_id)
     elif stage == 'freeze':
         result = freeze_snapshot.remote(approval, dataset)

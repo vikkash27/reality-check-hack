@@ -10,6 +10,8 @@ H100_SECOND = .001097
 CPU_SECOND = .0000131
 GIB_SECOND = .00000222
 PROFILES = {
+    'watch': dict(gpus=0, cpus=1, gib=2, timeout=10800),
+    'export': dict(gpus=0, cpus=4, gib=8, timeout=600),
     'prepare': dict(gpus=0, cpus=2, gib=4, timeout=600),
     'freeze': dict(gpus=0, cpus=2, gib=16, timeout=1800),
     'segment-smoke': dict(gpus=4, cpus=16, gib=128, timeout=900),
