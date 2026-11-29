@@ -117,7 +117,9 @@ def prepare_base(base, processor, destination):
     tokenizers = [step for step in processor_config["steps"] if step.get("registry_name") == "tokenizer_processor"]
     if len(tokenizers) != 1:
         raise RuntimeError("Expected a single pinned SmolVLA tokenizer processor")
-    tokenizers[0]["config"]["tokenizer_name"] = str(processor)
+    tokenizers[0]["config"]["tokenizer_name"] = "tokenizer"
+    tokenizers[0]["artifacts"] = {"tokenizer_name": "tokenizer"}
+    (destination / "tokenizer").symlink_to(processor, target_is_directory=True)
     preprocessor.unlink()
     preprocessor.write_text(json.dumps(processor_config, indent=2) + "\n")
 

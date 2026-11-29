@@ -44,7 +44,18 @@ def export(checkpoint, processor, run_receipt, output):
                 if state.name != str(state):
                     raise ValueError(f"Nonlocal processor state file {state}")
                 shutil.copy2(checkpoint / state, model / state)
-            if step.get("registry_name") == "tokenizer_processor":
+            artifacts = step.get("artifacts", {})
+            for relative in artifacts.values():
+                source = checkpoint / relative
+                target = model / relative
+                if not source.resolve().is_relative_to(checkpoint) or not target.is_relative_to(model):
+                    raise ValueError(f"Nonlocal processor artifact {relative}")
+                if source.is_dir():
+                    shutil.copytree(source, target, dirs_exist_ok=True)
+                else:
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(source, target)
+            if step.get("registry_name") == "tokenizer_processor" and "tokenizer_name" not in artifacts:
                 step["config"]["tokenizer_name"] = "/weights/processor"
         config_path.write_text(json.dumps(pipeline, indent=2) + "\n")
     config["vlm_model_name"] = "/weights/processor"

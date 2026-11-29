@@ -49,6 +49,11 @@ def load_metadata(weights_dir: Path):
         for step in pipeline["steps"]:
             if step.get("state_file"):
                 local_path(root, f"policy/{step['state_file']}")
+            for artifact in step.get("artifacts", {}).values():
+                candidate = root / "policy" / artifact
+                if not candidate.is_relative_to(model):
+                    raise FileNotFoundError(f"Nonlocal SmolVLA processor artifact: {artifact}")
+                local_path(root, str(candidate.relative_to(root)), directory=candidate.is_dir())
     return model, proc
 
 
@@ -89,13 +94,15 @@ class SmolVLABackend:
         cfg.vlm_model_name = str(processor)
         cfg.load_vlm_weights = False
         self.policy = SmolVLAPolicy.from_pretrained(model, config=cfg, strict=True, local_files_only=True)
+        pipeline = json.loads((model / "policy_preprocessor.json").read_text())
+        tokenizer = next(step for step in pipeline["steps"] if step.get("registry_name") == "tokenizer_processor")
+        overrides = {"device_processor": {"device": self.device}}
+        if "tokenizer_name" not in tokenizer.get("artifacts", {}):
+            overrides["tokenizer_processor"] = {"tokenizer_name": str(processor)}
         self.preprocess, self.postprocess = make_pre_post_processors(
             cfg,
             pretrained_path=model,
-            preprocessor_overrides={
-                "device_processor": {"device": self.device},
-                "tokenizer_processor": {"tokenizer_name": str(processor)},
-            },
+            preprocessor_overrides=overrides,
             postprocessor_overrides={"device_processor": {"device": "cpu"}},
         )
         self.policy.eval()
