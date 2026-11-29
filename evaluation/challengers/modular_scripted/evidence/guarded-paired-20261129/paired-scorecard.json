@@ -1,0 +1,479 @@
+{
+  "schema": "verified-fixed-paired-summary-v1",
+  "reducer_sha256": "fc632e1242bb058b19445408165c431060998519597849c22a8766168c891d9e",
+  "coverage_bundle_sha256": {
+    "delivery_hashes.json": "d491632e5f306b120d2edb13faf13c9c08d6f6cbb4d35a03458aa42c14145c45",
+    "hashes.json": "deee4dbbf2445c3550afcf995ed10d05b974cf65eec727e2b1dc5b63b475dbeb",
+    "manifest.json": "504ee00fbab9a76861dd956774d5db77c66c2e7db16fa19d90b41ff7f5339d08",
+    "packs/coverage/ours_coverage.json": "faadf7b0b495f31727b28456375a070b76fab1bf0fab93d65ec35949d5e09aef",
+    "packs/coverage/profiles/eval.json": "f5f8b1adbc438c780d21c262eb938630605f5db8459452f5ca24a341c93201a6",
+    "packs/coverage/tasks.txt": "f20117420e1d49f642b46b5c98e46932c963477cb2f0960648a8eeae1451db73",
+    "packs/train_v1/ours_coverage.json": "7967b282e833913e137c753b6094d49acd36349218ed3a14bc43bc474448378e",
+    "packs/train_v1/profiles/eval.json": "84ef778e156f5380d4d16be8a1202f4031e36abecaff9bfb33e64698255ef234",
+    "packs/train_v1/tasks.txt": "aa00efe2961ffcd1888ad1553450ad9da6b57f8c8c13d67e29a7b2c12895248f",
+    "parents_pilot.jsonl": "c82231a8a94fd47c94b4fa15c536e01dbf2073be10b7ff1aedb61427ea87ec05",
+    "split_audit.json": "eef86ba3baef0ae1fb49865f11fa5d935360495d26a9f6390e02f0833ae82e01",
+    "structural_initial.json": "485b15abd9322e505fb9cc78f214b7aadd6aae064dc9c4346abfbcbd12e5b396",
+    "teacher_support.json": "18fd930c4d4ce1822f7834108eb4fe79259420bc8d185729fa628f5804ebcfaa",
+    "validation_harness_failure.json": "73c437733d3dcda95fcc44b1fd861091289d0071be1fa4d616c23b6eee8182c8",
+    "validation_native.json": "7d5f0db2019b4e7c89d6e62438689739f040cb18edf346a41ba589aedd5dea3b"
+  },
+  "root": "/private/tmp/rc-targeted-0226/paired84",
+  "manifest_sha256": "57a51711d3aa5b6426dfc3a4e1b06dfc7eff18819bc4b1bd9dd2a1c1d115372e",
+  "validation_errors": [],
+  "arms": {
+    "reference": {
+      "validation_errors": [],
+      "missing": [],
+      "invalid_rows": [],
+      "runtime_errors": [],
+      "case_file_sha256": {
+        "public-bolt_and_nut_to_fixture-900000.json": "bd5986ca936e6975bb178519d22dddcdf4dac17a96fdecbe843fd6df283ff5e9",
+        "public-bolt_and_nut_to_fixture-12418605.json": "ee8680bbe143430f792dc55b8b8a057172d84fa163f95a7e0a41e771cfa49a3f",
+        "public-bolt_and_nut_to_fixture-12058384.json": "d773eb68636a36c010ea97bafd46cb430cf240e470d5f54db60a8afdf19af424",
+        "public-bolt_and_nut_to_fixture-900001.json": "3c7527b46cdcee8f96235a6c0fddd7d3521084e15c987e27ca11c11632a1033d",
+        "public-bolt_and_nut_to_fixture-12676923.json": "d41168b2277f92bee998be06cfb5521d12ed1045fed41c8372b55d57902e287e",
+        "public-bolt_and_nut_to_fixture-12326148.json": "70598db48352611c6afe797b5b9688ab7d5253239b5960e8d7a18e7f2328097d",
+        "public-bolt_and_nut_to_fixture-900002.json": "abf304d58b98ca6e5823bc338f21a3ca96e9c15c199ba17f012b84d03ef37038",
+        "public-bolt_and_nut_to_fixture-12493315.json": "61c04734a423bee774515830d60319146d657e028a54c1f3a7351cbca10b35d5",
+        "public-bolt_and_nut_to_fixture-12097585.json": "eaad741059a41d1f78c0d8b5150ca720a91f9a2ec0b21b1b9157ebad5876a7ab",
+        "public-bolt_and_nut_to_fixture-900003.json": "4007b4de633dafacbc0dd82184e6ea4428cca10adf81aebfde19e727295ffc12",
+        "public-bolt_and_nut_to_fixture-12451760.json": "7e0811c8682128120458061fe2326b7ec50267602b3eb96cbaa8b7bdf9e0acaf",
+        "public-bolt_and_nut_to_fixture-12714327.json": "d1dcaddd81a08b655d2138f6aed4a630931296d6716e490e1a376bbef4cf0c2a",
+        "public-bolt_to_tray-900000.json": "e3280e1dfe998ce8f1a647fd50a5d804b938e5ef9fd87e67e15b515fdde7d80d",
+        "public-bolt_to_tray-12601617.json": "8b4e32bf785575cce8f169b6a5964c429da89caf6cd16f5780feaad9e5a2fbae",
+        "public-bolt_to_tray-12374715.json": "9f93e175badb9146b83dcd881a6eb479cf061253dfb00c9bd4ca5b942bd545cf",
+        "public-bolt_to_tray-900001.json": "52670d802021fa5ea3aaebe5b47f6fc3dbdc050b802a15bdd9db62ddf8bff178",
+        "public-bolt_to_tray-12985274.json": "b3ca27c059cac8f6ddcd4f49458a64f5331c6adddf7827456e804dda1634ef21",
+        "public-bolt_to_tray-12893555.json": "638d7e11dfedd4d9ebac9040c6e054ae5f048e0ba14f2ec38b255e8d8beaf478",
+        "public-bolt_to_tray-900002.json": "dd6ab379f0a20bb65cc39598d9accc3036e467b1b55434ee8de3a7b85d491070",
+        "public-bolt_to_tray-12204059.json": "9f05cafe5a1253cb58c3dac5a2d834540e9be2cedfd48da46d897cd0ecb8a75d",
+        "public-bolt_to_tray-12342508.json": "106266b1651593e50c9805df3ecef44978bea389b77787d09638e6fc35a6a239",
+        "public-bolt_to_tray-900003.json": "14591385b96f4a418f8a940c0d36189d8977105dcc7f1842cbf1b2b631a3f8f5",
+        "public-bolt_to_tray-12732085.json": "7797042444e00bee41a7e3fe6be5635f33ce03f9e4e29e516bbbf94939c91420",
+        "public-bolt_to_tray-12167103.json": "eac2239ac5d243ac29f329167af0406a4da5d4b7842ffb97979c32e06c519bff",
+        "held_out-ours_b16_n24_any_b-907319.json": "c7b3f6b6e5ff17e26f6ddb66924af2bc8b08ccc4241596a4f6d4d7b0247ba1c6",
+        "held_out-ours_b16_n24_any_b-12731468.json": "92eceaba66329b7a78cde83159e841c7b9c90514a9a9674243a1c146db7c1655",
+        "held_out-ours_b16_n24_any_b-12305968.json": "37bb0a78d66f3d048df8d16c056689370a6a5e68e0e9a2c2e3f31c6f21095034",
+        "held_out-ours_b16_n24_ord_b-907319.json": "0ce9a3c7bf34dd3b2f226e1a8d06dd6a3908b6221b687380fc595d3ceebd296f",
+        "held_out-ours_b16_n24_ord_b-12282170.json": "39ae8994604323a2f121ecfa10066969d519115436c6d8d0d2a78beaf8e3f2d4",
+        "held_out-ours_b16_n24_ord_b-12055745.json": "d98710e8da0e15916af18782ae8834d1edaba768c5d57882fd78c3a09c0e1b70",
+        "held_out-ours_b16_n24_ord_n-907319.json": "564bd6c55248616f6b0ed1a187bffd6e9d216c8b3c647aaf0d9e35a86bd65830",
+        "held_out-ours_b16_n24_ord_n-12098248.json": "50ddecbd9b8dffe2ed8e48ca60572e6d662134f9ed213d833fb67a1d48f3e30f",
+        "held_out-ours_b16_n24_ord_n-12653142.json": "150327ac137f36df07c03cddf855162c72989a0f941a55f613814ba5308382a3",
+        "held_out-ours_b24_n24_any_b-907319.json": "75287eac31e2adc53972384af5cd73e5bf0e0270a29135363d5238ed1587b6ca",
+        "held_out-ours_b24_n24_any_b-12304122.json": "225c4232cb8a5e6fcfd52aaafa8c2e0c45b702b8bcec6246d183c052b0672e7f",
+        "held_out-ours_b24_n24_any_b-12551027.json": "f257d3370509588068c23931b73c52fa2501e5fc96f3200fd152e0c96e05b911",
+        "held_out-ours_b24_n24_ord_b-907319.json": "4df4cb51315c2b00e0f3ee7383708465d62085c8d59c13797b3061f76e95d113",
+        "held_out-ours_b24_n24_ord_b-12762821.json": "5f61a1dcf4d7648257337449829eb961d875075a5542434a50b3a2453f5b6af0",
+        "held_out-ours_b24_n24_ord_b-12657710.json": "ff90db98780442a2cb44d2581e8f1b51e6b2436802b025a7180f4947b2c770bc",
+        "held_out-ours_b24_n24_ord_n-907319.json": "57b0c01eeff2b136c611f2ba49b076da565c558477b6120a455f2801e0934ddc",
+        "held_out-ours_b24_n24_ord_n-12690219.json": "613d17df8e7160fd8cbad255aa80437b1b7a2b7729e877f46345a340ea286c92",
+        "held_out-ours_b24_n24_ord_n-12273734.json": "664f875b2d5d83b8e262aa60fe0eb20657e38dbbb0197169f64d384f3587b869",
+        "held_out-ours_b24_n36_any_b-907319.json": "c833a235f9cc931f7266f03152a658308b7ee276ad866bfc79da42bbe01d750d",
+        "held_out-ours_b24_n36_any_b-12406093.json": "cc3942c4ca61e39ee6471e146e50aa4e86daccf7ffedbf2241437a2ebf0a0def",
+        "held_out-ours_b24_n36_any_b-12347348.json": "0e14d6f8ed300697453c3c9f9110af10de8b2b1e89d271938b30d2be5d9a406b",
+        "held_out-ours_b24_n36_ord_b-907319.json": "47393253c559ac9c0109fd28cdef682d44c9ec4dc18eec12c684e8f07c2a7043",
+        "held_out-ours_b24_n36_ord_b-12330580.json": "fbe4ffd3eac90692755ccc54e1364b052d162a98dbbe0320fa9320330b3c0993",
+        "held_out-ours_b24_n36_ord_b-12948125.json": "dd086f0c31380dab2bd593c1bdab2a4048c7adaa47687ab502f49a250f34c4ad",
+        "held_out-ours_b24_n36_ord_n-907319.json": "6c8aab1539fb029853a4de1168cc32a676b79b81c08060787bccf555d0a529e7",
+        "held_out-ours_b24_n36_ord_n-12459294.json": "b4289cb4b8174844017ef7f1af9866d780caaec83a29487825662b39663b8dc7",
+        "held_out-ours_b24_n36_ord_n-12228337.json": "702cf5b8afb2c4bd9063006a270c5078b479a0885a72acc9d8fe41ff063b34e4",
+        "held_out-ours_b30_n24_any_b-907319.json": "71e787b5c86f9139dedc6fd7f2c906d84b31dcdc98c7400d3e909ce45fd43d62",
+        "held_out-ours_b30_n24_any_b-12022772.json": "8cb85e0586880a4499a61cfb147c0733a478a054abf9b116a531df0b7139d46c",
+        "held_out-ours_b30_n24_any_b-12436230.json": "aa1f8dcc75c36c14a1009a23942c0c097fa541600601c935adcbe53e6a07c84d",
+        "held_out-ours_b30_n24_ord_b-907319.json": "9dea9a705de3b26d3f479fd3f9562b775a0c2008665f337e2c06a43b2250d682",
+        "held_out-ours_b30_n24_ord_b-12920339.json": "9d90d6fa8b0d43128cc094ab989b21f90b543c72fa4e6c5054ab6dac03702fd6",
+        "held_out-ours_b30_n24_ord_b-12796883.json": "3a052ff98eb418db103369b5448744d950c99d459e6756daac220b9e95a838ef",
+        "held_out-ours_b30_n24_ord_n-907319.json": "d8c6f05f126d0a834e190815aacbec5abfeecef611106160977b760a331271ca",
+        "held_out-ours_b30_n24_ord_n-12367312.json": "bfdc3942a320da53c000088e7e1b43346a69f914f54868dc41b1116cf4295160",
+        "held_out-ours_b30_n24_ord_n-12354369.json": "236424ca88160565af326ef2bcb43a5224c0f20b5250448cf906fd8c6dd28023",
+        "held_out-ours_b30_n36_ord_b-907319.json": "76e2cc836239a5ffdce835112e5ce98b13c5e765b2344acc5aa61fc164f80513",
+        "held_out-ours_b30_n36_ord_b-12795172.json": "af69d465725772a169ec284c7f029c8d2b891199f03addf5fcb2c7aead8947c6",
+        "held_out-ours_b30_n36_ord_b-12180134.json": "f50fc3f05f160c3cc291e7581f5a7ef2c028828429773f4c8380a3830746e262",
+        "held_out-ours_b30_n36_ord_n-907319.json": "a187849196fd2191719c43218d3f801bade35a232d7b4d7b8eb7de7ed7147659",
+        "held_out-ours_b30_n36_ord_n-12538695.json": "ed2e21fff6da0d8e1775a99da5aecc8a48d61b7d2002e9565e7b5e947cd4efc5",
+        "held_out-ours_b30_n36_ord_n-12630809.json": "ac11e5074e70b6ff4220751099a0cd2cb75071e7bda1ee3ce110a5a0a9dfc7ed",
+        "held_out-ours_n24_n30-907319.json": "cc292669e0a3b714fa0c0c7099d01ae57a7819ce0c4732422e4ed1b1b84c19f5",
+        "held_out-ours_n24_n30-12280142.json": "b9504f1764fcc5203448999109ca108e6a5dc45768538f0104a237357040096b",
+        "held_out-ours_n24_n30-12371652.json": "bea1bd5fbb9447782a62cb577487c27a204fc7c396bfad094a799b8dedfef6c7",
+        "held_out-ours_n24_n36-907319.json": "39fd108e8b6eb26478965af57baf385ba80f8c0078f6579cbaeaa3e2afbfa165",
+        "held_out-ours_n24_n36-12541745.json": "6a715abd65525c6972a309d5dc7477484a6b795eb6236f43c7ca548d1754c8d5",
+        "held_out-ours_n24_n36-12706544.json": "24c82fff11aaa752a74c28b70705db636a2ba9b1c8cd2ea7db30696133e27a9d",
+        "held_out-ours_pocket_n24-907319.json": "2fdca0d398306838d1bc66162a83e004ecb536fd8a12b22ac94917968915dffa",
+        "held_out-ours_pocket_n24-12589935.json": "e69b84fc27a4dec8acdbbdc71dcdc10a34b92fbd8312190c95060912d89f85b5",
+        "held_out-ours_pocket_n24-12284430.json": "276a5e74f75c28cb10aa441486ede2faec00a9495ec05893ae036fa0a065d50f",
+        "held_out-ours_stand_b16-907319.json": "172571def7c260b830aa3e8af03a070fd56cc39868d397ad04391610579340ba",
+        "held_out-ours_stand_b16-12167800.json": "76d30d4860ad5a576327e5144f3e7d348b07e80050fbabe88bd4b66f38173e43",
+        "held_out-ours_stand_b16-12553541.json": "b30b8054f3a1a72f53a2721910726dce0cc831f5d7caa8ca3afd48466c5306a8",
+        "held_out-ours_tray_n36_hole_b24-907319.json": "cffe38fe327b2c69d2c9231a957de4a283e2212995e4f5a0b526dfcad20d0c67",
+        "held_out-ours_tray_n36_hole_b24-12645134.json": "ebeca2a971c7534634d595590d372ab4b6e835de3f522d77498ac3e45d3f43b0",
+        "held_out-ours_tray_n36_hole_b24-12467222.json": "378d7668e4089e87ca179ff6ab7cd197cc977922c606e3ff57238241a0f22aca",
+        "held_out-ours_washer_on_b24-907319.json": "22c0640568a6a769f5c886721b6c83af6b2ca46e7d8bc57ba395b4f7c8ee619f",
+        "held_out-ours_washer_on_b24-12540271.json": "f29e17decf2f4773faa215bcaa40875c38df5c303a7e7b5bd75daf8866dbd453",
+        "held_out-ours_washer_on_b24-12971896.json": "d3c226d7a6c2dfa2216a583fea6fe1fcde49ae9be0ee4abe81615978f88df4a8"
+      },
+      "capped_speed_timeouts": {
+        "episodes_inspected": 84,
+        "speed_cap_applied_episodes": null,
+        "speed_cap_application_unknown": 84,
+        "explicit_motion_guard_recorded_episodes": 0,
+        "episodes_without_motion_guard_diagnostics": 84,
+        "explicit_motion_guard_reason_counts": {},
+        "explicit_tool_speed_proxy_braking_episodes": 0,
+        "timeouts": {
+          "cumulative_act_limit": {
+            "episodes": 0,
+            "speed_cap_applied_and_timeout": 0,
+            "speed_cap_application_unknown": 0,
+            "explicit_motion_guard_recorded": 0,
+            "explicit_tool_speed_proxy_braking": 0,
+            "command_target_braking_recorded": 0
+          },
+          "simulator_step_limit": {
+            "episodes": 65,
+            "speed_cap_applied_and_timeout": null,
+            "speed_cap_application_unknown": 65,
+            "explicit_motion_guard_recorded": 0,
+            "explicit_tool_speed_proxy_braking": 0,
+            "command_target_braking_recorded": 0
+          },
+          "unspecified_timeout": {
+            "episodes": 0,
+            "speed_cap_applied_and_timeout": 0,
+            "speed_cap_application_unknown": 0,
+            "explicit_motion_guard_recorded": 0,
+            "explicit_tool_speed_proxy_braking": 0,
+            "command_target_braking_recorded": 0
+          }
+        },
+        "interpretation": "Current guarded diagnostics expose motion_guard, command_target_braking and tracking_error_proxy_m. The speed-scaling path has no speed-cap-applied field, so cap application and capped-timeout overlap remain unknown. Tool-speed-proxy braking is a separate observation. Co-occurrence never establishes timeout cause."
+      },
+      "identity": {
+        "revision": "753637115dd28c9a50d810723d1a7d83cf37e991",
+        "weight_revision": "3aa6a607cc642162ffb4c6c0946070bb4abf1fed",
+        "entry_point": "transfer_dispatch.policy:TransferDispatchPolicy",
+        "receipt_sha256": null,
+        "source_payload_sha256": "c4b98dbbee153f61dfb080731968fe3fe7c488faecc79b33b91eeea344f25716",
+        "weights_payload_sha256": "a630ecc84f70db3853e04500ea44320bf5971e20d331f91d0197258a1d2aa931",
+        "run_sha256": "b1b6fef2724cb331b3217729c1a91f785beddf0ac9b6221232cd1a497caa77c4"
+      },
+      "selftest": {
+        "status": "unavailable",
+        "recorded_sha256": null
+      },
+      "metrics": {
+        "panels": {
+          "original": {
+            "public": {
+              "successes": 6,
+              "completed": 8,
+              "expected": 8,
+              "observed_mean_score": 67.4242791720595,
+              "protective_stops": 0,
+              "failure_histogram": {
+                "timeout": 2
+              }
+            },
+            "held_out": {
+              "successes": 0,
+              "completed": 20,
+              "expected": 20,
+              "observed_mean_score": 0.0,
+              "protective_stops": 0,
+              "failure_histogram": {
+                "timeout": 20
+              }
+            },
+            "complete_weighted_score": 16.85607
+          },
+          "all_seeds": {
+            "public": {
+              "successes": 19,
+              "completed": 24,
+              "expected": 24,
+              "observed_mean_score": 70.48109017082993,
+              "protective_stops": 0,
+              "failure_histogram": {
+                "timeout": 5
+              }
+            },
+            "held_out": {
+              "successes": 0,
+              "completed": 60,
+              "expected": 60,
+              "observed_mean_score": 0.0,
+              "protective_stops": 0,
+              "failure_histogram": {
+                "timeout": 60
+              }
+            },
+            "complete_weighted_score": 17.620273
+          }
+        },
+        "completed": 84,
+        "expected": 84,
+        "mean_score": 20.137454334522836,
+        "policy_runtime_counts": {
+          "{\"numpy\": \"2.2.6\", \"opencv-python-headless\": \"4.13.0.92\", \"platform\": \"macOS-27.0-arm64-arm-64bit\", \"python\": \"3.12.13\"}": 84
+        },
+        "mean_steps": 1047.2380952380952,
+        "protective_stops": 0,
+        "tcp_force_over_120N": 0,
+        "tcp_force_measured": 84,
+        "peak_tcp_force_N": 87.82582346411529,
+        "flange_speed_over_045_mps": null,
+        "flange_speed_measured": 0,
+        "failure_histogram": {
+          "perception": 0,
+          "grasp": 0,
+          "transport": 0,
+          "place": 0,
+          "verify": 0,
+          "timeout": 65,
+          "unknown": 0
+        }
+      }
+    },
+    "candidate": {
+      "validation_errors": [],
+      "missing": [],
+      "invalid_rows": [],
+      "runtime_errors": [],
+      "case_file_sha256": {
+        "public-bolt_and_nut_to_fixture-900000.json": "c69efeac94347a0174504d5aa62b9eacf986fc310c41fb7959f75a05f2379340",
+        "public-bolt_and_nut_to_fixture-12418605.json": "788955ff1f6df7679e87ec823c04021f0df7e93b6667b33a690014cfaa10c654",
+        "public-bolt_and_nut_to_fixture-12058384.json": "8e3293018989ddfa24f3ddff0543bb05fda7a58894534a9f6286b930a2999df6",
+        "public-bolt_and_nut_to_fixture-900001.json": "29b81bd4e754d2b777866f759e2ba2ea00510856a6b159b419c5ab59883f2ed9",
+        "public-bolt_and_nut_to_fixture-12676923.json": "23bd5077b614a2bc89f6058b26205ecbc9fae5690d73360cc2be4e105b5bdf40",
+        "public-bolt_and_nut_to_fixture-12326148.json": "54eac6575d051c555b8147aabf560958410112733023d243aa15e5a515dd253e",
+        "public-bolt_and_nut_to_fixture-900002.json": "919e7f88d1ececfd3eeaeff83f52e45b3bd5d751275822067f648b538916b03a",
+        "public-bolt_and_nut_to_fixture-12493315.json": "8ea55fb445ca5575e7c7435fac67022c9e080a66ea0e796a1ea5d81dc89644d5",
+        "public-bolt_and_nut_to_fixture-12097585.json": "a84a6e697c93aa7cbd36fac4c60c234c3c0001b0dae5d6b8fd1ecc96f65f1636",
+        "public-bolt_and_nut_to_fixture-900003.json": "3a4d843209b8d65e7da7a6e10474d4d7be1ab51feae69b9099ef599179e437b7",
+        "public-bolt_and_nut_to_fixture-12451760.json": "c5df622ff2600f056723b121d0e535a1bcb9b84d7579573a72053b2984945bef",
+        "public-bolt_and_nut_to_fixture-12714327.json": "82f8a068dda9b78a6b775eda06edb32f2ac3cc8db6fddc63bc05b7c5c949973e",
+        "public-bolt_to_tray-900000.json": "15a4f31e041bc5896425d92c78328971e3d2e7ab4d3bd84614631a13aa324079",
+        "public-bolt_to_tray-12601617.json": "93699710fbed7ae4f2517a9c381215a2a3962ffb5c9888e75c3f51fea8bcb08f",
+        "public-bolt_to_tray-12374715.json": "e05aa2d6a049f8c97040cae228978f7bd16948270db16eb406a1c912cb8152e0",
+        "public-bolt_to_tray-900001.json": "1fa61bb15f11797b76255657d430bc6add2a54598838533623a0a81b680b0285",
+        "public-bolt_to_tray-12985274.json": "463126313c724f7234dc050c4b0aef0e4b6ab388510527ea080628339f447f02",
+        "public-bolt_to_tray-12893555.json": "67baceef54801e47b659478f222b32830844b15c25c0d4ef1b56e21a4427e6c8",
+        "public-bolt_to_tray-900002.json": "c5d787eef008368cd7f4aa23098f639cf640a0317625e9e55240dcc5443a6434",
+        "public-bolt_to_tray-12204059.json": "d62a5b0800c9cb0b5921d23cee21d730cdba1624ea6c5ddd06b32694f477d63d",
+        "public-bolt_to_tray-12342508.json": "505775c0f97a3321c462f86df12945bd5f069d85757667eac08b58511ae37fbd",
+        "public-bolt_to_tray-900003.json": "0f169cebd07418a75d3bd6de6be3c9de33ff971974063bca18619c2e181d3bc2",
+        "public-bolt_to_tray-12732085.json": "ea108e74d7d4ec495237d4764af0b66e2048f1f278d6377455b559f07231ddb9",
+        "public-bolt_to_tray-12167103.json": "2c593c284cc6d204009d0809293d39981fca2f67d3f9c605bc65f5d236371962",
+        "held_out-ours_b16_n24_any_b-907319.json": "9828bdf29167b5b90c9b93cb017f45f1df77ce9535a2dada29da0e7afa7ba26e",
+        "held_out-ours_b16_n24_any_b-12731468.json": "22a236b010267c3a3388c0df6fdb41422223f49b9ac2f545115f912d4db060c7",
+        "held_out-ours_b16_n24_any_b-12305968.json": "e97e2876a3a0480d9701e40fe971febcbde61251d616b7e9597b8e207ef882b1",
+        "held_out-ours_b16_n24_ord_b-907319.json": "20dd4925aa09e84026cccffdf9c742aa14b775478e8f06115e63d4b882d7bb11",
+        "held_out-ours_b16_n24_ord_b-12282170.json": "f2bb95491b3813c6e45a289ddd6ae40ee90dec7f63376b4c3d0d967706f41da4",
+        "held_out-ours_b16_n24_ord_b-12055745.json": "c54da294f45be34abeba988569e155ad64a19945b43db2c53fb24865fb7b1871",
+        "held_out-ours_b16_n24_ord_n-907319.json": "d633a91765e068610a5f74fe872321070d1a422d86879e9803cc986c3fea3545",
+        "held_out-ours_b16_n24_ord_n-12098248.json": "c9bcc7d77a4593de19f5810fef1346c95465500f6ab6636184d74119e85cc6a2",
+        "held_out-ours_b16_n24_ord_n-12653142.json": "0f0aadef47147f4e702f9ea9957413a9a717de28f00c223bc10c5393e6f5a0b3",
+        "held_out-ours_b24_n24_any_b-907319.json": "65d6b44d9f2f3362246b13c87bc9470dc7d852d75b1ade18f276ca442fa16e24",
+        "held_out-ours_b24_n24_any_b-12304122.json": "c44314781558bad20405e9643691825e07eb3f98789a7ad8f9bc629de2d23254",
+        "held_out-ours_b24_n24_any_b-12551027.json": "3a56bfdaee51b22d87fd188ed960ae6c0c2141dde3e5aecf18fd1e7547bec597",
+        "held_out-ours_b24_n24_ord_b-907319.json": "ce71e15b2140dc2a0a0033e110d4981778a13263dfb48b80831c1b1caaee6017",
+        "held_out-ours_b24_n24_ord_b-12762821.json": "107d0e7e2a7f63e5b5199c510402d86314bcb78abdacdf31a8a0bd3aed7d3e9e",
+        "held_out-ours_b24_n24_ord_b-12657710.json": "25695020410c40eaaffe0fe2fba32e6d06c43e0c6f34e2454ba21e2548c1cb32",
+        "held_out-ours_b24_n24_ord_n-907319.json": "32b0a4ac88615ec701d3a4db8631873d8864d62fc8a7016ee2afb509350aef4b",
+        "held_out-ours_b24_n24_ord_n-12690219.json": "476e1023994d7522066317acdd4a62345443c12ce121a23fd998792762436de2",
+        "held_out-ours_b24_n24_ord_n-12273734.json": "40f5f700b06e494354cef122dc365caeab35edb20fe6260e947c53e8b6c58988",
+        "held_out-ours_b24_n36_any_b-907319.json": "4af46ac1885a87778cedf27912057a8ed277b99d23dd60ba8591f4b563e510a4",
+        "held_out-ours_b24_n36_any_b-12406093.json": "2de85eb41a85bc679643820fbe40ee5b8838e1265e979c7e9a7c5920ac7dd0fc",
+        "held_out-ours_b24_n36_any_b-12347348.json": "335c0471dace71c4f223b89a731b71ddf0722a9cea0f9c61732c54a206fb9d96",
+        "held_out-ours_b24_n36_ord_b-907319.json": "a303bd20ad806c253c987b0090d15fa637a16efa595bb9c1930f0bb735e7950d",
+        "held_out-ours_b24_n36_ord_b-12330580.json": "311036070cab481c453575486a8df77affa2310454df5e383e6019271dd9cc38",
+        "held_out-ours_b24_n36_ord_b-12948125.json": "76891db2b7058e9d20ca344227da75c847954be5e83c81950673b467cb9969e4",
+        "held_out-ours_b24_n36_ord_n-907319.json": "9416139ba70c2674945808d1153156b3238f8820ca0afb3360014547f7e7180d",
+        "held_out-ours_b24_n36_ord_n-12459294.json": "11bb24d05ee38fd7d4b2a749465d491dab3169fbfd76d70f2b17aa8bcbe039f6",
+        "held_out-ours_b24_n36_ord_n-12228337.json": "f06667ba9559d2b54ffc28c297ddc8fefda5292b995c2185879f6ed50459636e",
+        "held_out-ours_b30_n24_any_b-907319.json": "6103b00f25abbebc27219588fef02c723bf76b0663473baa86fabec9c6b90d20",
+        "held_out-ours_b30_n24_any_b-12022772.json": "235c96029a722e939130d40449e7913d34a1e0683b2b82e53c153f2c8bea839d",
+        "held_out-ours_b30_n24_any_b-12436230.json": "9f1e16195178a21e2eba329afacee6e79e985dacefb90b4e0ab065cd7506a54b",
+        "held_out-ours_b30_n24_ord_b-907319.json": "19bb659133bf4908d93064c980774e3b22aa61c4c9d4e9ceda17bf7fc31c325f",
+        "held_out-ours_b30_n24_ord_b-12920339.json": "38a319f86efa8f48161e13b58217deb7ae9240c77c1762713bd6562e59ee0d4f",
+        "held_out-ours_b30_n24_ord_b-12796883.json": "7b5f5eb899d33f56bc1eadd8ece8ac048fb5fa89a6dc3311188989f6cd170e2f",
+        "held_out-ours_b30_n24_ord_n-907319.json": "f6fe15853f48416b9d0ce7c02bf07c45298da637d0ba6750d022391f0480ea44",
+        "held_out-ours_b30_n24_ord_n-12367312.json": "2b2ab9021244bec14a6fdd569aab3d72a01089826ac0db8f7ca4ff5b2c7129f0",
+        "held_out-ours_b30_n24_ord_n-12354369.json": "9ba7cf5d31b87d471855a252f6ce2f91e789d44b9589a64a829f12fdfee5b545",
+        "held_out-ours_b30_n36_ord_b-907319.json": "2fe699ca44448298e58a0af47bc8df332f1bd4c281a9e5e7729ba98736c4e2b2",
+        "held_out-ours_b30_n36_ord_b-12795172.json": "e7a640f7639b8deeeb798fdc73ec0aaa1b855d814cf028b34d1c97643d7a6ecd",
+        "held_out-ours_b30_n36_ord_b-12180134.json": "9c7dd0db769e3015427ed43a72f10f92515408fc4245a81d8f0c1e4887032330",
+        "held_out-ours_b30_n36_ord_n-907319.json": "db6f0ff22e02aeea2d44b05756dc8306ad89cb0b8b8099237f7384a5e07aeaab",
+        "held_out-ours_b30_n36_ord_n-12538695.json": "f857ace3005e96fc7b7820e17f9589202f63e31afb9990ad09fd88426e953f20",
+        "held_out-ours_b30_n36_ord_n-12630809.json": "d6a13c06697fc230c95de35cfc3d8b195b47f79cad39c45a73b2a4cd72fb726a",
+        "held_out-ours_n24_n30-907319.json": "914300c4ce3ef2ced8f378d3cb6eecca686458228ced27fc67ac8e611ea6cdf0",
+        "held_out-ours_n24_n30-12280142.json": "677d5d50bae4871ff031ae5fe7c696ee9a07cebd324b9f6c11a2e60877265619",
+        "held_out-ours_n24_n30-12371652.json": "c66c3da9433efd92ef5285674770210a5a815d9f6b7e3aba5dcadbeabefaaa0f",
+        "held_out-ours_n24_n36-907319.json": "23ab47729dec34bf01a9d37877f6930ba7f8a2d6bbfe7b2d7ab7e1edf127d594",
+        "held_out-ours_n24_n36-12541745.json": "383db1788bd5c3cd03fabe07e7507fb22a4a60c31fabec0943000c3fb24a94fe",
+        "held_out-ours_n24_n36-12706544.json": "33e7ecb719069187e2c619c2e7783d13616ee944b6ddcde6049a7fec66e35fb6",
+        "held_out-ours_pocket_n24-907319.json": "9c8d79f156780075a50ffe017caab395a977c9d2cd3b9148cd73bc19a0f5e539",
+        "held_out-ours_pocket_n24-12589935.json": "435fb03ac7748f35a9f0b67f02ddc15bb359c73b767bdb7282d936b12037fb4d",
+        "held_out-ours_pocket_n24-12284430.json": "8d85ea018cdeafbc828326ce2ff116f3090e0d4deb737b2be9d359fa72b8a1a7",
+        "held_out-ours_stand_b16-907319.json": "b04275d8369be3b29fd6a50318c6d539456cdb72fdf233b0da3268a0a22603db",
+        "held_out-ours_stand_b16-12167800.json": "f14f74dfa02f0b9ba0c36af1292de7d72681e8ee2f7601356545c83c7d0a2ba1",
+        "held_out-ours_stand_b16-12553541.json": "5d48b136892a00a0245d855c5af3fd0fa2dd751fed1b053bb1a77072f913408b",
+        "held_out-ours_tray_n36_hole_b24-907319.json": "984d7c891726a03d97c9d81d860fbcbea927d6dd80dcd255673b6b8cba0ffd43",
+        "held_out-ours_tray_n36_hole_b24-12645134.json": "80ad60eee7c98b9d4af5459738b9f63ec3802862b2464028183a4ccfedfa9705",
+        "held_out-ours_tray_n36_hole_b24-12467222.json": "a19cc2fe4f7746e21ac0516c0a9bf40153a7b313948d38c1452503ec94a832e0",
+        "held_out-ours_washer_on_b24-907319.json": "52988dbe8d406a5839b58619fda686bc88e63e860de4ea54f1dafc36f5430b93",
+        "held_out-ours_washer_on_b24-12540271.json": "53d4cb4dad5f2d81c69074c007039d783ff6bc05890498b162a91b6bdeaba932",
+        "held_out-ours_washer_on_b24-12971896.json": "55e23096d52c318f7f929dadf35296563b747b3acb5620aa4143f735b5b85823"
+      },
+      "capped_speed_timeouts": {
+        "episodes_inspected": 84,
+        "speed_cap_applied_episodes": null,
+        "speed_cap_application_unknown": 84,
+        "explicit_motion_guard_recorded_episodes": 84,
+        "episodes_without_motion_guard_diagnostics": 0,
+        "explicit_motion_guard_reason_counts": {
+          "inconsistent_multiview_reobserve": 13,
+          "insufficient_multiview_reobserve": 2,
+          "target_workspace_reobserve": 4,
+          "unassigned_motion_reobserve": 6
+        },
+        "explicit_tool_speed_proxy_braking_episodes": 0,
+        "timeouts": {
+          "cumulative_act_limit": {
+            "episodes": 0,
+            "speed_cap_applied_and_timeout": 0,
+            "speed_cap_application_unknown": 0,
+            "explicit_motion_guard_recorded": 0,
+            "explicit_tool_speed_proxy_braking": 0,
+            "command_target_braking_recorded": 0
+          },
+          "simulator_step_limit": {
+            "episodes": 84,
+            "speed_cap_applied_and_timeout": null,
+            "speed_cap_application_unknown": 84,
+            "explicit_motion_guard_recorded": 84,
+            "explicit_tool_speed_proxy_braking": 0,
+            "command_target_braking_recorded": 23
+          },
+          "unspecified_timeout": {
+            "episodes": 0,
+            "speed_cap_applied_and_timeout": 0,
+            "speed_cap_application_unknown": 0,
+            "explicit_motion_guard_recorded": 0,
+            "explicit_tool_speed_proxy_braking": 0,
+            "command_target_braking_recorded": 0
+          }
+        },
+        "interpretation": "Current guarded diagnostics expose motion_guard, command_target_braking and tracking_error_proxy_m. The speed-scaling path has no speed-cap-applied field, so cap application and capped-timeout overlap remain unknown. Tool-speed-proxy braking is a separate observation. Co-occurrence never establishes timeout cause."
+      },
+      "identity": {
+        "revision": "e7efa6c2a00e16d425fb30e1396450e631c5c227",
+        "weight_revision": null,
+        "entry_point": "modular_scripted.generic_policy:TrainedGenericPolicy",
+        "receipt_sha256": "7d352ea7d857dd3654d10ddc2bbd64bbb9e287f52601aaa14867cb3769301469",
+        "source_payload_sha256": "fc60ffb4885e0a58519720e464b0dea19b8f161d7d45563558bd577760e46c48",
+        "weights_payload_sha256": "d20730f05daf98efb4b45d1fb34d484f73e23fe8d1d9e3acc991c9b21e2c71e9",
+        "run_sha256": "74bfe858f536f8c48f078198e575046c76242541cf4cbfb5fe54626f94ca3f6f"
+      },
+      "selftest": {
+        "status": "unavailable",
+        "recorded_sha256": null
+      },
+      "metrics": {
+        "panels": {
+          "original": {
+            "public": {
+              "successes": 0,
+              "completed": 8,
+              "expected": 8,
+              "observed_mean_score": 0.0,
+              "protective_stops": 0,
+              "failure_histogram": {
+                "timeout": 8
+              }
+            },
+            "held_out": {
+              "successes": 0,
+              "completed": 20,
+              "expected": 20,
+              "observed_mean_score": 0.0,
+              "protective_stops": 0,
+              "failure_histogram": {
+                "perception": 2,
+                "timeout": 18
+              }
+            },
+            "complete_weighted_score": 0.0
+          },
+          "all_seeds": {
+            "public": {
+              "successes": 0,
+              "completed": 24,
+              "expected": 24,
+              "observed_mean_score": 0.0,
+              "protective_stops": 0,
+              "failure_histogram": {
+                "timeout": 24
+              }
+            },
+            "held_out": {
+              "successes": 0,
+              "completed": 60,
+              "expected": 60,
+              "observed_mean_score": 0.0,
+              "protective_stops": 0,
+              "failure_histogram": {
+                "perception": 6,
+                "timeout": 54
+              }
+            },
+            "complete_weighted_score": 0.0
+          }
+        },
+        "completed": 84,
+        "expected": 84,
+        "mean_score": 0.0,
+        "policy_runtime_counts": {
+          "{\"numpy\": \"2.5.5\", \"onnxruntime\": \"1.31.0\", \"opencv-python-headless\": \"4.13.0.92\", \"platform\": \"macOS-27.0-arm64-arm-64bit\", \"python\": \"3.12.13\"}": 84
+        },
+        "mean_steps": 1200.0,
+        "protective_stops": 0,
+        "tcp_force_over_120N": 0,
+        "tcp_force_measured": 84,
+        "peak_tcp_force_N": 0.0,
+        "flange_speed_over_045_mps": null,
+        "flange_speed_measured": 0,
+        "failure_histogram": {
+          "perception": 6,
+          "grasp": 0,
+          "transport": 0,
+          "place": 0,
+          "verify": 0,
+          "timeout": 78,
+          "unknown": 0
+        }
+      }
+    }
+  },
+  "comparison": {
+    "strict_pairs": 84,
+    "mismatches": [],
+    "complete_verified_84_pair": true,
+    "transitions": {
+      "0->0": 65,
+      "1->0": 19
+    },
+    "observed_pair_mean_score_delta": -20.137454334522836,
+    "weighted_score_delta": -17.620272552083332,
+    "paired_cluster_bootstrap_95pct": [
+      -20.209800802083336,
+      -15.60938653125
+    ],
+    "bootstrap_samples": 10000,
+    "bootstrap_seed": 202611290232,
+    "bootstrap_unit": "28 original case clusters, three seeds averaged; four public repetitions resampled within each of two fixed tasks and 20 authored held-out combinations resampled",
+    "clear_improvement": false
+  },
+  "selftest_attribution": "Only per-arm run-linked selftest evidence is reported; no inherited success claim."
+}

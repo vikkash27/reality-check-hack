@@ -1,0 +1,84 @@
+{
+  "status": "PASS",
+  "device": "cpu",
+  "runtime_image_checked": true,
+  "source_commit": "56bbbeaf86a7fb87c3d1d038282810daddb4b63a",
+  "release_sha256": "f169cbee1411258804dc9252f095fffc1f817c419d6dd9b17ab69d34058e8496",
+  "dispatch_config_sha256": "1901fbf92411d5b6605a97ab8d93416d2c9973000f92d11bdb346cd53ea3c0b1",
+  "checkpoint_pin": {
+    "path": "/models/training/ssd-active2520-main-yolo11s-pose-16ep/weights/epoch6.pt",
+    "sha256": "782148fefbf6c11fd40308ff54751b4ca402b9955c418048947bbf300d8ddc62",
+    "epoch": 7
+  },
+  "train_parent": "0096970fc6f0b40b809c176f",
+  "dataset_index_sha256": "53c984c586bc95d007275f4677c83503d2e0da9ec05b033fda19ab7bceae0f87",
+  "validation_parent_sha256": "800a1e8e9d04b0979de4a5b3ab71467e45cfc4cab78ce21964f2a03aafbc9c92",
+  "batch_shape": [
+    6,
+    3,
+    640,
+    640
+  ],
+  "label_class_counts": {
+    "1": 10,
+    "0": 6,
+    "3": 4
+  },
+  "visible_expanded_keypoints": 24,
+  "loss_total": 56.928428649902344,
+  "losses": {
+    "box_loss": 0.5532073974609375,
+    "pose_loss": 6.194937705993652,
+    "kobj_loss": 0.3558121621608734,
+    "cls_loss": 1.2696046829223633,
+    "dfl_loss": 1.1145093441009521
+  },
+  "gradient_tensors": 279,
+  "gradient_abs_max": 9.190546035766602,
+  "pose_head_gradient_abs_max": 9.190546035766602,
+  "parameter_delta_abs_max": 0.0010824203491210938,
+  "optimizer_updates": 1,
+  "torch": "2.9.1+cu128",
+  "ultralytics": "8.4.216",
+  "sample_files": [
+    {
+      "name": "0096970fc6f0b40b809c176f-eval-current-left.png",
+      "rgb_sha256": "f34bef1671c376dba0ab5a95819ba38c48d8bbd092b976efe8a1cc2b8ddda2ce",
+      "label_sha256": "3bd3a901554fd22a0d90c12c143527ac4b1356dd425ec73cddbfbd61000bef06"
+    },
+    {
+      "name": "0096970fc6f0b40b809c176f-eval-current-right.png",
+      "rgb_sha256": "2cd91dcb319e02d70e54145d7b6db81582f0cfab7cc0754c68e2349050542159",
+      "label_sha256": "6246c1e003fb4473775a3ef98fe141780a1707a7681f039694c579c30628b11a"
+    },
+    {
+      "name": "0096970fc6f0b40b809c176f-eval-current-wrist.png",
+      "rgb_sha256": "46c469678248247e67fd3a9ab2286474d66d91acfbc761e9dc098107a963aa52",
+      "label_sha256": "226f5e83695edb7664001129a7e4385b969c2d74fe0184c23129c09f97b47109"
+    },
+    {
+      "name": "0096970fc6f0b40b809c176f-eval-goal-left.png",
+      "rgb_sha256": "c3318e952a5dd159250f34bc46bbde0c37a1259f67a06b72615909d069e29e4b",
+      "label_sha256": "b592fcb54a2eedc38e7a00cd3f4e8a44bc8804bf223e7cfe646e8f075860cd50"
+    },
+    {
+      "name": "0096970fc6f0b40b809c176f-eval-goal-right.png",
+      "rgb_sha256": "921b95b01799e7cb1f6fb9c1d2c1df74c61dd88c97bd4b2d51096eca59504f9c",
+      "label_sha256": "ab77e0e51b5b29ea20e8f040afc1fb5335a7d8774f812fc2f786dc10aafffb54"
+    },
+    {
+      "name": "0096970fc6f0b40b809c176f-eval-goal-wrist.png",
+      "rgb_sha256": "af5d03e405c278f9999ad31af822bf6934bf758e290186ef47a862c02c3764a5",
+      "label_sha256": "47fac1026ea6d315f958112fefd7f3bbdb166106575cdb09a7a3adcfcf93cb2b"
+    }
+  ],
+  "elapsed_seconds": 14.848395112,
+  "runtime": {
+    "sandbox_id": "sb-YMk2TlTg7RwoSDwCaumKOW",
+    "image_id": "im-jakLXNazLQH8Kr2X9WN8D4",
+    "cpu": 4,
+    "memory_mib": 12288,
+    "gpu": 0,
+    "timeout_seconds": 600
+  }
+}

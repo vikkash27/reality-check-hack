@@ -1,0 +1,70 @@
+{
+  "schema": "exact-native-versus-terminal16-comparison-v1",
+  "status": "COMPLETE",
+  "selection_rule": "Higher independently measured full-graph validation mask mAP50-95",
+  "selected": "native_best",
+  "candidates": {
+    "native_best": {
+      "receipt": "/private/tmp/rc-native-final-validation-0252/validation.json",
+      "receipt_sha256": "f5686dfdbf520eaa8eb2346896f63b15987caa4cb2c402c9ce63d46774b9153e",
+      "checkpoint_sha256": "725b45a91adbc73cf7be6d40f6f362097e3c7e8edd71fb324d7e64ee39cac5d8",
+      "onnx_sha256": "b59e2844f325247290953988e76844d6857af46698e5954aa8e2805f9b2167f9",
+      "mask_map50": 0.8972716021637435,
+      "mask_map50_95": 0.5500888142606732
+    },
+    "raw_terminal16": {
+      "receipt": "/private/tmp/rc-terminal16-validation-0300/validation.json",
+      "receipt_sha256": "82babe1822d8f21e95d9d8db82fe5fff901012038e4d28de0462b090f62e3e44",
+      "checkpoint_sha256": "67cd956e4b56b5bc76671a2a1d8fad1e181a355a3ceda5404cc2285f68779b28",
+      "onnx_sha256": "afe909c37d6cf974888580f8ffa00836e2ca192c750817087567ddd3758c21da",
+      "mask_map50": 0.9009116476571926,
+      "mask_map50_95": 0.5451129465598744
+    }
+  },
+  "mask_map50_95_margin": 0.0049758677007988306,
+  "protocol": {
+    "snapshot_sha256": "b04511f3e22781650359038ab99129f8097b8355924e8fbf5a84e740c6296a5e",
+    "counts": {
+      "test": 0,
+      "train": 36060,
+      "val": 2520
+    },
+    "source_approval_sha256": "9fbdeafd07f2a88e18de41bae24dcdf1ab910a7e922ce6f539c06f00c673c4bd",
+    "effective_validation_parent_sha256": "076f821c5ad1de114850d65633358c2146bb2c8aaab28eb39e1b8894fe09085f",
+    "validation_parent_file_sha256": "517ed610a1d8ddfbe57ca3be89d9f6404106a2b6e23c5ed4f615465276d3a63b",
+    "evaluated_images": 2520,
+    "validation_backend": "onnxruntime CPU",
+    "onnxruntime": "1.23.2",
+    "ultralytics": "8.4.216",
+    "validation_confidence": 0.001,
+    "validation_nms_iou": 0.7,
+    "imgsz": 640,
+    "batch": 1
+  },
+  "class_names": [
+    "bolt_m16x50",
+    "bolt_m24x70",
+    "bolt_m30x100",
+    "nut_m12",
+    "nut_m16",
+    "nut_m20",
+    "nut_m24",
+    "nut_m30",
+    "nut_m36",
+    "washer_m12",
+    "washer_m16",
+    "washer_m20",
+    "washer_m33",
+    "fixture"
+  ],
+  "selected_pose": {
+    "receipt": "/private/tmp/rc-pose8-validation-0300/validation.json",
+    "receipt_sha256": "ca1f3306e7250dae585260df00f24eb85d04d4361a71b7fdf9eac8ebdc5e58e0",
+    "checkpoint_sha256": "8668fc85c044188105b16852864414d54003b3687b4afdd289791742083b2256",
+    "onnx_sha256": "de66cba99dca6415e61682cb542ad5d645b0e3776039d7c3ec8d26e5b36c36d6",
+    "pose_map50": 0.995,
+    "pose_map50_95": 0.9949999999999999
+  },
+  "motion_runs": 0,
+  "gpu_jobs": 0
+}
