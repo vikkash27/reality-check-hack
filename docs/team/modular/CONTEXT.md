@@ -3,6 +3,12 @@
 ## Current decision — trained policies and held-out coverage
 
 
+### 02:45 GMT — motion benchmarks paused by Vikkash
+
+The stale main-e2/pose-e2 candidate stopped with 68 of 84 scored rows (24 public, 44 held-out). All 84 baseline rows are preserved in /private/tmp/rc-v0-fixed-paired-0232. No matching host or Docker benchmark worker remained at verification. One simulated protective stop reached 1,592.24 N at step 290. There is no final paired estimate. The earlier completed 8+20 diagnostic scored 7/8 public, 0/20 held-out, zero protective stops on its separate seeds. Keep those results separate. Baseline Git 7536371, HF 3aa6a60; best official 17.03. The actual V0 bank is 57a51711…, distinct from the unused E alternative.
+
+No replacement panel or submission while paused. Resume a replacement only after the observable motion guards clear the exact safety case and Vikkash resumes the benchmark. Submission always requires his explicit go on the actual Git and HF pair. The protected original perception trainers and stationary evidence are preserved. The 960 crop pre-stage has its original CPU-only handle. No new GPU lease was issued by integration. Resource priority on resumption: the first free eligible GPU goes to the certified expanded pose fine-tune before ACT when competing; both original physical slots were occupied at last verification. Latest live meter $68.97014 gross and $0 billed.
+
 ### 02:34 GMT — trained pair available, release held
 
 | Work | Verified state |
