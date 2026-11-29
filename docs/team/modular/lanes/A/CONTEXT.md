@@ -67,3 +67,27 @@ Live durable app `ap-hCmcQtjNzSPOdrAYctozrK` remains deployed with 51 tasks. At 
 Recent audit throughput implies audit completion around 01:28–01:29 UTC, then missing renders. This estimate is scheduling-dependent. The first10k immutable certificate is already available to training. Inclusive conservative A reservation remains $73.19 of the $100 ceiling. Shared billing cannot isolate actual A expenditure. Global $1,200 reservation coordination remains with the parent.
 
 Coverage plan is 71 tasks across 11 families, 51 training task combinations and 20 held-out combinations. Widened profile includes all four rooms, fixture XY ±0.06 m and yaw ±25°, camera jitter, lighting and up to three touching clutter objects. Final observed class/seat and image-difficulty coverage remains pending completed-shard inspection.
+
+
+## Preserved inventory PASS; missing-only renders active — 01:28 UTC
+At 01:27:57 UTC all 357 original committed shards passed independent full file checksums, yielding 53,550 images, 27,504 train and 26,046 val, with zero failures. The durable coordinator then dispatched the inventory's 140 missing shards. Live app container count was 141 at 01:28:27 UTC, consistent with 140 render workers and one coordinator; configured cap remains 500. Estimated final render-plus-audit receipt is around 01:32–01:35 UTC, subject to Volume throughput.
+
+Source coverage limits are explicit. Task targets cover bolts M16/M24/M30, nuts M24/M30/M36 and washer M33. Nuts M12/M16/M20 and washers M12/M16/M20 are distractors. Hex M24 placement goals and washer-on-M24-bolt relation are held out from training. All 14 fixture landmarks are labelled in each view. Observed final visibility counts and layout ranges will follow the final receipt.
+
+
+## Volume commit failure and immutable 68,400-image cutoff — 01:39 UTC
+Original durable root `fc-01M8JDQSM33QPH2GWM2R375KFG` ended with `modal.exception.DataLossError: failed to publish commit to server` in `publish_progress` at `vol.commit`; exact traceback is `evidence/recovery-0113-root-traceback.txt`. All 140 independently spawned render calls are terminal, 99 SUCCESS and 41 FAILURE, following 357 successful prior audits. The retained call graph is `evidence/recovery-0113-call-graph.json`.
+
+Fresh independent mount `sb-j0eJX3ATgxwO01StbFSo2B` sees 488/497 manifests, with all 357 prior certified manifest hashes unchanged. Of 131 surviving new payloads, 99 have successful full-audit child receipts and 32 await checksum audit. Nine original shards remain missing. Old recovery lock is absent. Reusable 357+99 receipts deduplicate to 456 shards, 11,400 parents and 68,400 images, 36,060 train and 32,340 val, corresponding to 6,010 train and 5,390 validation parents.
+
+Immutable all-certified cutoff is `evidence/production-approval-certified456-20261129T0139.json`, SHA256 `9fbdeafd07f2a88e18de41bae24dcdf1ab910a7e922ce6f539c06f00c673c4bd`. Cloud URI is `rc-data:/frames/labels-corrected-wave-20261129a/certifications/production-approval-certified456-20261129T0139.json`. Each shard manifest hash is independently matched against the successful audit receipt. Whole source shards preserve parent groups and the source split map. The original first10k certificate remains immutable. This cutoff is all certified at this time; final planned-wave certification will be another immutable revision.
+
+
+## Storage layer limit; independent audit continuation — 01:40 UTC
+The certificate cloud upload is PENDING. Two bounded `modal volume put` attempts returned `too many layers in volume. Please wait and retry.` The stable local 456-shard certificate above is ready for B to include in its deployment image and independently verify against rc-data. Do not report the cloud URI as published until upload and round-trip SHA256 verification pass.
+
+At 01:39:50 UTC, more than five minutes after the root failure, both old `recover_wave` and `render_shard` reported zero running inputs, zero backlog and zero runners. Receipt `evidence/recovery-root-plus5min.json` records this. The independently mounted surviving payloads remain eligible for recovery, and all 357 original audits are retained.
+
+A locked local ledger reserved an additional $6.9118 for 32 read-only checksum audits and at most nine missing renders, each with three 1,800-second attempts, plus coordinator/storage headroom. Inclusive A upper reservation is now $80.1018 of $100. The 32 previously uncertified visible shards were dispatched to independently spawned read-only audit calls, with local durable call IDs. Nine missing renders are waiting for storage publication recovery and the future repaired coordinator.
+
+Future source configuration uses `rc-modular-label-future`, render timeout 1,800 seconds, retries 2, and a 10,800-second coordinator. Metadata publication retries are bounded and batched at ten results. Old deployed recovery used 900 seconds and retries 0. Source has not been deployed yet. Scoped budget/retry regressions passed eight tests, existing label/eligibility/restyle tests passed twelve, and `make check` passed 261 tests with 30 skips using the pinned participant engine. The first default-engine check found missing SafetyBox in the older Downloads engine, then passed with explicit pinned-engine paths.
