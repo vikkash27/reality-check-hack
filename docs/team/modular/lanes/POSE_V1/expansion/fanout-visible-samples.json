@@ -1,0 +1,374 @@
+{
+  "status": "PASS",
+  "samples": [
+    {
+      "anchor": "washer_top_center",
+      "image": "/private/tmp/pose-fanout-final/washer_top_center-source.png",
+      "source_frame": {
+        "host_metadata_key": "ff83be5df87a8b5b7a60b2a3/current/wrist",
+        "host_metadata_ref": 4794,
+        "label": {
+          "path": "/pose-data/compact/support-pose-v1-expanded-fanout-20261129a/labels/train/ff83be5df87a8b5b7a60b2a3-eval-current-wrist.txt",
+          "sha256": "61db415eedb1e0243670d93fcd7665d453abe2226725807c71c3a1a66b1dd76f",
+          "volume": "rc-pose-support-v1"
+        },
+        "parent_id": "ff83be5df87a8b5b7a60b2a3",
+        "role": "current",
+        "room": "workshop",
+        "source_image": {
+          "path": "/data/frames/labels-corrected-wave-20261129a/eval/ours_washer_then_m30/0780125/segment/images/train/ff83be5df87a8b5b7a60b2a3-eval-current-wrist.png",
+          "sha256": "0e8f946938af771b2cbccb00b61b913608641fb4de6a4abb8e2c596ba87f6bc9",
+          "volume": "rc-data"
+        },
+        "source_manifest_sha256": "7076fa26cdd760c7d2801cd9430981d40432b1519160966aa35231cf584cdfdc",
+        "source_records_sha256": "f013f6cb7aa83fd8aa4312ba80df0cbba303502c5ca88c0331e46628e4542dbd",
+        "split": "train",
+        "task_id": "ours_washer_then_m30",
+        "view": "wrist"
+      },
+      "host_name": "p0_washer_m33",
+      "host_part_class": "washer_m33",
+      "orientation": "flat",
+      "goal_contact_host": true,
+      "bbox_xyxy": [
+        417,
+        15,
+        450,
+        50
+      ],
+      "xy": [
+        433.30437613528767,
+        32.49915497949974
+      ],
+      "face": {
+        "keypoint": "washer_top_center",
+        "local_m": [
+          0.0,
+          0.0,
+          0.0025
+        ],
+        "normal_world": [
+          1.030158876954137e-07,
+          -7.248421883932053e-09,
+          0.9999999999999948
+        ],
+        "probe_world_m": [
+          [
+            0.6883337871894704,
+            -0.27429261290064527,
+            0.004995902343653637
+          ],
+          [
+            0.6414445584291341,
+            -0.27106767472126503,
+            0.0049959071973648735
+          ],
+          [
+            0.6665016418989923,
+            -0.24923552943078686,
+            0.004995904774335777
+          ],
+          [
+            0.6632767037196121,
+            -0.2961247581911235,
+            0.0049959047666827345
+          ]
+        ],
+        "slot": 17,
+        "visibility": 2,
+        "visibility_proof": {
+          "center_on_host_surface": false,
+          "front_facing": true,
+          "mesh": "washer_m33.obj",
+          "method": "host mask + visual mesh first-hit depth",
+          "probes": 4,
+          "probes_visible": 4,
+          "surface_evidence": [
+            {
+              "expected_camera_depth_m": 0.5821622137144191,
+              "first_visual_mesh_depth_m": null,
+              "on_host": false,
+              "visible": false
+            },
+            {
+              "expected_camera_depth_m": 0.5730130611522131,
+              "first_visual_mesh_depth_m": 0.5732398763975596,
+              "on_host": true,
+              "visible": true
+            },
+            {
+              "expected_camera_depth_m": 0.5913113662766252,
+              "first_visual_mesh_depth_m": 0.5913693479330964,
+              "on_host": true,
+              "visible": true
+            },
+            {
+              "expected_camera_depth_m": 0.5816051451493218,
+              "first_visual_mesh_depth_m": 0.5817817628022642,
+              "on_host": true,
+              "visible": true
+            },
+            {
+              "expected_camera_depth_m": 0.5827192822795164,
+              "first_visual_mesh_depth_m": 0.5825420566242472,
+              "on_host": true,
+              "visible": true
+            }
+          ]
+        },
+        "world_m": [
+          0.6648891728093023,
+          -0.2726801438109552,
+          0.004995904770509256
+        ]
+      },
+      "visual_review": "PASS: original source RGB inspected at the recorded pixel; visible host support matches washer annulus, standing bolt tip, or upper nut annulus."
+    },
+    {
+      "anchor": "bolt_tip",
+      "image": "/private/tmp/pose-fanout-final/bolt_tip-source.png",
+      "source_frame": {
+        "host_metadata_key": "bc27b22bf3b6a21eda612975/current/right",
+        "host_metadata_ref": 4514,
+        "label": {
+          "path": "/pose-data/compact/support-pose-v1-expanded-fanout-20261129a/labels/train/bc27b22bf3b6a21eda612975-eval-current-right.txt",
+          "sha256": "ad6b2c93e36ab82fe932fb43824fa64dcb5443486f161033545e12492379288c",
+          "volume": "rc-pose-support-v1"
+        },
+        "parent_id": "bc27b22bf3b6a21eda612975",
+        "role": "current",
+        "room": "real_cell",
+        "source_image": {
+          "path": "/data/frames/labels-corrected-wave-20261129a/eval/ours_washer_on_b30/0800075/segment/images/train/bc27b22bf3b6a21eda612975-eval-current-right.png",
+          "sha256": "95fbb4d34292c34100be71bcfc80f65d2ac0431f65db8b0c5cfc014f833b51e8",
+          "volume": "rc-data"
+        },
+        "source_manifest_sha256": "f7b4c6650e4b825b4bacb80390f0f88dc681a883307c80286d6843e9d72202e7",
+        "source_records_sha256": "7322269f4b80228fa5bbf068512ad6c09d840b65e393ee108994bc39e793ef75",
+        "split": "train",
+        "task_id": "ours_washer_on_b30",
+        "view": "right"
+      },
+      "host_name": "p0_bolt_m30x100",
+      "host_part_class": "bolt_m30x100",
+      "orientation": "upright_tip_up",
+      "goal_contact_host": true,
+      "bbox_xyxy": [
+        153,
+        217,
+        197,
+        277
+      ],
+      "xy": [
+        161.2586943417675,
+        221.85493323703116
+      ],
+      "face": {
+        "keypoint": "bolt_tip",
+        "local_m": [
+          -0.05935,
+          0.0,
+          0.0
+        ],
+        "normal_world": [
+          0.0004616332349934131,
+          -0.0003376542538804095,
+          0.999999836442166
+        ],
+        "probe_world_m": [
+          [
+            0.6530724396917563,
+            -0.2740677528393977,
+            0.11863529122590516
+          ],
+          [
+            0.6465267621971377,
+            -0.2892138448026117,
+            0.11863319878545894
+          ],
+          [
+            0.6422265558482103,
+            -0.2783679610919638,
+            0.11863884606332259
+          ],
+          [
+            0.6573726460406837,
+            -0.28491363655004553,
+            0.11862964394804151
+          ]
+        ],
+        "slot": 14,
+        "visibility": 2,
+        "visibility_proof": {
+          "center_on_host_surface": true,
+          "front_facing": true,
+          "mesh": "bolt_m30x100.obj",
+          "method": "host mask + visual mesh first-hit depth",
+          "probes": 4,
+          "probes_visible": 4,
+          "surface_evidence": [
+            {
+              "expected_camera_depth_m": 0.5619376210085106,
+              "first_visual_mesh_depth_m": 0.5622238058522041,
+              "on_host": true,
+              "visible": true
+            },
+            {
+              "expected_camera_depth_m": 0.5621829099860238,
+              "first_visual_mesh_depth_m": 0.5623454510517997,
+              "on_host": true,
+              "visible": true
+            },
+            {
+              "expected_camera_depth_m": 0.5616923320309976,
+              "first_visual_mesh_depth_m": 0.5629869565987691,
+              "on_host": true,
+              "visible": true
+            },
+            {
+              "expected_camera_depth_m": 0.5681541862479994,
+              "first_visual_mesh_depth_m": 0.5692187864813923,
+              "on_host": true,
+              "visible": true
+            },
+            {
+              "expected_camera_depth_m": 0.555721055769022,
+              "first_visual_mesh_depth_m": 0.5554787638374443,
+              "on_host": true,
+              "visible": true
+            }
+          ]
+        },
+        "world_m": [
+          0.649799600944447,
+          -0.2816407988210047,
+          0.11863424500568207
+        ]
+      },
+      "visual_review": "PASS: original source RGB inspected at the recorded pixel; visible host support matches washer annulus, standing bolt tip, or upper nut annulus."
+    },
+    {
+      "anchor": "nut_top_center",
+      "image": "/private/tmp/pose-fanout-final/nut_top_center-source.png",
+      "source_frame": {
+        "host_metadata_key": "23562d7cba01a537f0b42e22/goal/left",
+        "host_metadata_ref": 4024,
+        "label": {
+          "path": "/pose-data/compact/support-pose-v1-expanded-fanout-20261129a/labels/val/23562d7cba01a537f0b42e22-eval-goal-left.txt",
+          "sha256": "6f42d51dabec4a2e1e16ba726c4a520d48e49aab120cc3cfead5061d3cebfe63",
+          "volume": "rc-pose-support-v1"
+        },
+        "parent_id": "23562d7cba01a537f0b42e22",
+        "role": "goal",
+        "room": "office",
+        "source_image": {
+          "path": "/data/frames/labels-corrected-wave-20261129a/eval/ours_tray_n36_hole_b24/0730150/segment/images/val/23562d7cba01a537f0b42e22-eval-goal-left.png",
+          "sha256": "b66670eacc5a163a0e6f16e17603f8804464e29c891785465f6fb4da3970d034",
+          "volume": "rc-data"
+        },
+        "source_manifest_sha256": "b691e7e3b1d6f8fe5dec7c959228c4bf9acd276991ddadc218c0aa8af73caca3",
+        "source_records_sha256": "75d1e824111aee3d7fe40d51dd23bf4887f5517ea5afc5c18e957e8311e939d6",
+        "split": "val",
+        "task_id": "ours_tray_n36_hole_b24",
+        "view": "left"
+      },
+      "host_name": "p0_nut_m36",
+      "host_part_class": "nut_m36",
+      "orientation": "flat",
+      "goal_contact_host": false,
+      "bbox_xyxy": [
+        375,
+        265,
+        433,
+        310
+      ],
+      "xy": [
+        403.1087469919727,
+        272.6274568969836
+      ],
+      "face": {
+        "keypoint": "nut_top_center",
+        "local_m": [
+          0.0,
+          0.0,
+          0.0155
+        ],
+        "normal_world": [
+          -4.318787260695693e-05,
+          -0.0001251910649984868,
+          0.9999999912310011
+        ],
+        "probe_world_m": [
+          [
+            0.6528495088581929,
+            0.10559987216505012,
+            0.03496948082232743
+          ],
+          [
+            0.661372353685573,
+            0.1502945148024582,
+            0.03497544427582788
+          ],
+          [
+            0.6794582527679089,
+            0.12368577097865806,
+            0.034972894190333496
+          ],
+          [
+            0.634763609775857,
+            0.13220861598885025,
+            0.03497203090782182
+          ]
+        ],
+        "slot": 16,
+        "visibility": 2,
+        "visibility_proof": {
+          "center_on_host_surface": false,
+          "front_facing": true,
+          "mesh": "nut_m36.obj",
+          "method": "host mask + visual mesh first-hit depth",
+          "probes": 4,
+          "probes_visible": 4,
+          "surface_evidence": [
+            {
+              "expected_camera_depth_m": 0.39590163679681534,
+              "first_visual_mesh_depth_m": 0.41384761791882013,
+              "on_host": true,
+              "visible": false
+            },
+            {
+              "expected_camera_depth_m": 0.41232727177432615,
+              "first_visual_mesh_depth_m": 0.41221914383007296,
+              "on_host": true,
+              "visible": true
+            },
+            {
+              "expected_camera_depth_m": 0.37947600181930474,
+              "first_visual_mesh_depth_m": 0.38028578358837506,
+              "on_host": true,
+              "visible": true
+            },
+            {
+              "expected_camera_depth_m": 0.3803106263663413,
+              "first_visual_mesh_depth_m": 0.3815016655540264,
+              "on_host": true,
+              "visible": true
+            },
+            {
+              "expected_camera_depth_m": 0.4114926472272895,
+              "first_visual_mesh_depth_m": 0.41257021683916817,
+              "on_host": true,
+              "visible": true
+            }
+          ]
+        },
+        "world_m": [
+          0.657110931271883,
+          0.12794719348375416,
+          0.034972462549077654
+        ]
+      },
+      "visual_review": "PASS: original source RGB inspected at the recorded pixel; visible host support matches washer annulus, standing bolt tip, or upper nut annulus."
+    }
+  ]
+}
