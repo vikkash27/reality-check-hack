@@ -6,7 +6,7 @@ import unittest
 
 from evaluation.modular_skills.coverage import ROOT, case_row
 from evaluation.modular_skills.coverage_batch import (
-    LEGACY_HARNESS, case_bank, case_path, import_rows, paired, save, select, summarize_directory,
+    LEGACY_HARNESS, case_bank, case_path, completeness, import_rows, paired, save, select, summarize_directory,
     trained_release, verify_resume,
 )
 from evaluation.modular_skills.coverage_policy import read_phase_trace
@@ -41,6 +41,17 @@ class CoverageBatchTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "mismatch in controller"):
                 import_rows(dict(spec, controller={"fingerprint": "candidate-b"}), [directory])
 
+    def test_completeness_distinguishes_pending_cases_from_exhausted_retries(self):
+        cases = [("coverage", "test", seed) for seed in range(900000, 900004)]
+        recorded = {cases[0]: {}}
+        finished = {"completed": 1, "infrastructure_errors": [{"case": cases[1]}]}
+        queued = {"queued_cases": [cases[2]]}
+        result = completeness(cases, recorded, [finished, queued])
+        self.assertEqual(result, {"planned": 4, "committed": 1, "missing": 3, "missing_pending": 1,
+                                  "missing_after_infrastructure_failure": 1, "other_missing_or_not_queued": 1})
+        queued["queued_cases"].append(cases[1])
+        self.assertEqual(completeness(cases, recorded, [finished, queued])["missing_pending"], 2)
+
     def test_retry_metadata_does_not_change_run_identity(self):
         spec = {"launcher_sha256": {"launcher": "original"}, "harness_sha256": {"physics": "pinned"},
                 "cases": [("public", "first", 900000), ("coverage", "second", 900001)]}
@@ -55,12 +66,18 @@ class CoverageBatchTests(unittest.TestCase):
                       "snapshot_sha256": "data"}
         controller = {"revision": "source", "files_sha256": {}, "weight_sha256": {
             "modular_perception.json": "manifest", "segment.onnx": "onnx", "pose.onnx": "onnx",
+            "validation/segment.json": "a" * 64, "validation/pose.json": "a" * 64,
+            "training/segment.json": "b" * 64, "training/pose.json": "b" * 64,
+            "validation-certificate.json": "c" * 64,
         }}
         snapshots = {"segment": "data", "pose": "data"}
         validation = {
             kind: {"schema": "modular-perception-validation-v1", "status": "PASS",
                    "task": kind, "split": "val", "production_eligible": True,
-                   "source_checkpoint_sha256": "pt", "validation_snapshot_sha256": "data",
+                   "source_checkpoint_sha256": "pt", "training_snapshot_sha256": "data",
+                   "validation_snapshot_sha256": "independent-val-data",
+                   "receipt_file": f"validation/{kind}.json", "training_proof_file": f"training/{kind}.json",
+                   "training_proof_sha256": "b" * 64,
                    "evaluated_images": 4, "certified_heldout_images": 4,
                    "metrics": {metric: score}, "receipt_sha256": "a" * 64}
             for kind, metric, score in (
@@ -71,6 +88,8 @@ class CoverageBatchTests(unittest.TestCase):
                    "snapshot_sha256": "data", "snapshot_sha256_by_kind": snapshots,
                    "challenger_revision": "source", "training": {"segment": descriptor, "pose": descriptor},
                    "validation": validation,
+                   "validation_certificate": {"snapshot_sha256": "independent-val-data", "heldout_images": 4,
+                                              "file": "validation-certificate.json", "sha256": "c" * 64},
                    "files": {f"weights/{path}": digest for path, digest in controller["weight_sha256"].items()}}
         manifest = {"schema": "modular-perception-onnx-v1", "production_eligible": True,
                     "snapshot_sha256": "data", "snapshot_sha256_by_kind": snapshots, "validation": validation,
@@ -83,6 +102,11 @@ class CoverageBatchTests(unittest.TestCase):
             save(receipt_path, receipt)
             save(manifest_path, manifest)
             self.assertEqual(trained_release(receipt_path, controller, directory)["snapshot_sha256"], "data")
+            receipt["validation_certificate"]["sha256"] = "d" * 64
+            save(receipt_path, receipt)
+            with self.assertRaisesRegex(ValueError, "Validation certificate is missing"):
+                trained_release(receipt_path, controller, directory)
+            receipt["validation_certificate"]["sha256"] = "c" * 64
             descriptor["production_eligible"] = False
             save(receipt_path, receipt)
             with self.assertRaisesRegex(ValueError, "certified frozen production checkpoint"):

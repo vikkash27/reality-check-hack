@@ -67,12 +67,20 @@ def trained_release(receipt_path, controller, weights):
     manifest = read(weights / "modular_perception.json")
     snapshots = receipt["snapshot_sha256_by_kind"]
     validation = receipt["validation"]
+    certificate = receipt["validation_certificate"]
     if (manifest["schema"] != "modular-perception-onnx-v1"
             or manifest["production_eligible"] is not True
             or manifest["snapshot_sha256"] != receipt["snapshot_sha256"]
             or manifest["snapshot_sha256_by_kind"] != snapshots
             or manifest["validation"] != validation):
         raise ValueError("Expected verified validation for both exact production snapshots")
+    def certified_asset(path, digest):
+        return (isinstance(path, str) and isinstance(digest, str)
+                and re.fullmatch(r"[0-9a-f]{64}", digest)
+                and controller["weight_sha256"].get(path.removeprefix("weights/")) == digest)
+
+    if not certified_asset(certificate["file"], certificate["sha256"]):
+        raise ValueError("Validation certificate is missing from the exact frozen weight snapshot")
     training = {}
     for kind, metric, threshold in (
         ("segment", "metrics/mAP50(M)", 0.70), ("pose", "metrics/mAP50(P)", 0.60),
@@ -91,15 +99,19 @@ def trained_release(receipt_path, controller, weights):
         if (proof["schema"] != "modular-perception-validation-v1" or proof["status"] != "PASS"
                 or proof["task"] != kind or proof["split"] != "val" or proof["production_eligible"] is not True
                 or proof["source_checkpoint_sha256"] != descriptor["source_checkpoint_sha256"]
-                or proof["validation_snapshot_sha256"] != snapshots[kind]
-                or type(images) is not int or images < 1 or proof["certified_heldout_images"] != images
-                or not re.fullmatch(r"[0-9a-f]{64}", proof["receipt_sha256"])
+                or proof["training_snapshot_sha256"] != snapshots[kind]
+                or proof["validation_snapshot_sha256"] != certificate["snapshot_sha256"]
+                or type(images) is not int or images < 1
+                or images != certificate["heldout_images"] or proof["certified_heldout_images"] != images
+                or not certified_asset(proof["receipt_file"], proof["receipt_sha256"])
+                or not certified_asset(proof["training_proof_file"], proof["training_proof_sha256"])
                 or type(score) not in (float, int) or not threshold < score <= 1):
             raise ValueError(f"{kind} lacks exact held-out {metric} strictly above {threshold:.2f}")
         training[kind] = descriptor
     return {
         "receipt_sha256": sha(receipt_path), "snapshot_sha256": receipt["snapshot_sha256"],
-        "snapshot_sha256_by_kind": snapshots, "validation": validation, "training": training,
+        "snapshot_sha256_by_kind": snapshots, "validation": validation,
+        "validation_certificate": certificate, "training": training,
     }
 
 
@@ -247,10 +259,27 @@ def metrics(rows):
     return result
 
 
+def completeness(planned, records, launches):
+    cases = {tuple(case) for case in planned}
+    missing = cases - records.keys()
+    errors = {tuple(item["case"]) for launch in launches
+              for item in launch.get("infrastructure_errors", ()) if item["case"] is not None}
+    pending = {tuple(case) for launch in launches if "completed" not in launch
+               for case in launch.get("queued_cases", ())}
+    missing_pending = missing & pending
+    missing_infrastructure = (missing & errors) - missing_pending
+    return {
+        "planned": len(cases), "committed": len(cases & records.keys()), "missing": len(missing),
+        "missing_pending": len(missing_pending), "missing_after_infrastructure_failure": len(missing_infrastructure),
+        "other_missing_or_not_queued": len(missing - missing_pending - missing_infrastructure),
+    }
+
+
 def summarize_directory(output):
     spec = read(output / "run.json")
     cases = [tuple(case) for case in spec["cases"]]
     records = {case: read(case_path(output, case)) for case in cases if case_path(output, case).is_file()}
+    launches = [read(path) for path in sorted((output / "launches").glob("*.json"))]
     panels = {
         "priority_held_out": [case for case in select(cases, spec["splits"], "priority") if case[0] == "coverage"],
         "public": [case for case in cases if case[0] == "public"],
@@ -263,6 +292,7 @@ def summarize_directory(output):
         rows = [record["row"] for record in relevant]
         result = metrics(rows)
         result["scheduled_bank"] = len(planned)
+        result["completeness"] = completeness(planned, records, launches)
         result["native_imports"] = sum(record["source"] == "imported" for record in relevant)
         result["runtime_platforms"] = dict(Counter(record["runtime"]["platform"] for record in relevant))
         result["per_task"] = reduce_rows(rows, sorted({case[1] for case in planned}))

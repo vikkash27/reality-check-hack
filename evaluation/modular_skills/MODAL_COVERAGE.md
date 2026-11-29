@@ -22,7 +22,7 @@ Record the printed app ID, function call ID and Volume prefix. The detached coor
 
 New trained jobs write exclusively to the dedicated `rc-eval-coverage` Volume. The two historical reference launches keep their existing `rc-data` records.
 
-Every case commits its own result under `rc-eval-coverage:/evaluation/modular-skills/RUN_ID/episodes/PANEL/TASK/SEED.json`. The coordinator writes its own receipt under `launches/FUNCTION_CALL_ID.json`, including infrastructure failures. An absent case file remains a missing result. For a snapshot or comparison:
+Every case commits its own result under `rc-eval-coverage:/evaluation/modular-skills/RUN_ID/episodes/PANEL/TASK/SEED.json`. The coordinator writes its own receipt under `launches/FUNCTION_CALL_ID.json`, including infrastructure failures. An absent case file remains a missing result. Panel completeness distinguishes committed rows, pending cases, exhausted infrastructure failures and cases without a known terminal receipt. For a snapshot or comparison:
 
 ```sh
 modal volume get --profile vikkash27 --env main rc-eval-coverage \

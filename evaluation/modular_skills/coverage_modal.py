@@ -161,12 +161,12 @@ def evaluate(spec, requested, imported):
             save(path, record)
     missing = [case for case in requested if not case_path(output, case).is_file()]
     launch = {"call_id": call_id, "requested": len(requested), "queued": len(missing),
-              "previously_completed": len(requested) - len(missing),
+              "previously_completed": len(requested) - len(missing), "queued_cases": missing,
               "launcher_sha256": spec["launcher_sha256"], "case_retries": CASE_RETRIES,
               "reservation_usd": round(len(missing) * CASE_RESERVATION + DRIVER_RESERVATION, 2)}
     save(receipt, launch)
     volume.commit()
-    print(json.dumps(launch), flush=True)
+    print(json.dumps({key: value for key, value in launch.items() if key != "queued_cases"}), flush=True)
     args = [(case, str(output), spec["controller"]["fingerprint_sha256"],
              spec["controller"]["revision"], spec["engine_identity"], call_id) for case in missing]
     errors = []
