@@ -66,7 +66,7 @@ def registration_quality(registration):
 
 def placement_state(assignment, current, goals):
     """Require clearly associated parts and comparable geometry before completion."""
-    if assignment.evidence == "instruction":
+    if assignment.evidence in {"instruction", "locked_rgb"}:
         return instruction_placement_state(assignment, current)
     part = current.get(assignment.source_class)
     goal = goals.get(assignment.source_class)
@@ -214,6 +214,10 @@ class TrainedGenericPolicy(Policy):
         self.last_locked = False
         self.localized_sources = []
         self.visible_seats = []
+        self.supplemented_current = {}
+        self.supplemented_goals = {}
+        self.using_fixture_supplement = False
+        self.fixture_sequence_considered = False
 
     def _observe(self, obs, *, all_views):
         set_observation = getattr(self.perception, "set_observation", None)
@@ -316,7 +320,7 @@ class TrainedGenericPolicy(Policy):
         plan = infer_assignments(obs["instruction"], self.current, self.goals, **kwargs)
         if plan or not self.current_bgr:
             return plan
-        return infer_assignments(
+        plan = infer_assignments(
             obs["instruction"],
             self.current,
             self.goals,
@@ -325,10 +329,45 @@ class TrainedGenericPolicy(Policy):
             proprio=obs["proprio"],
             **kwargs,
         )
+        if (
+            plan
+            or self.transform is None
+            or not getattr(self, "locked_primitives", False)
+        ):
+            return plan
+        from .locked_primitives import observed_fixture_parts
+
+        self.supplemented_current, self.supplemented_goals = observed_fixture_parts(
+            obs, self.transform
+        )
+        if not self.supplemented_goals:
+            return []
+        plan = infer_assignments(
+            obs["instruction"],
+            self.current,
+            self.goals,
+            supplemental_current=self.supplemented_current,
+            supplemental_goals=self.supplemented_goals,
+            **kwargs,
+        )
+        if plan:
+            self.using_fixture_supplement = True
+        return [
+            replace(assignment, evidence="locked_rgb")
+            if assignment.source_class in self.supplemented_goals
+            else assignment
+            for assignment in plan
+        ]
 
     def _choose(self, obs):
         self._observe(obs, all_views=True)
         current = _localize(self.current)
+        if self.using_fixture_supplement:
+            from .locked_primitives import observed_fixture_parts
+
+            self.supplemented_current, _ = observed_fixture_parts(obs, self.transform)
+            current = self.supplemented_current | current
+            self.goal_parts = self.supplemented_goals | self.goal_parts
         self.localized_sources = sorted(current)
         visible_seats = set()
         for view in self.current.values():
@@ -338,8 +377,28 @@ class TrainedGenericPolicy(Policy):
                     KEYPOINT_NAMES[i] for i in range(4, 14) if points[i, 2] >= 0.5
                 )
         self.visible_seats = sorted(visible_seats)
+        if (
+            self.transform is not None
+            and not self.fixture_sequence_considered
+            and getattr(self, "locked_primitives", False)
+        ):
+            from .locked_primitives import fixture_sequence
+
+            self.fixture_sequence_considered = True
+            sequence = fixture_sequence(obs, self.command, self.transform, current)
+            if sequence is not None:
+                self.plan = sequence.assignments
+                self.active = sequence.assignment
+                self.skill = sequence
+                self.skill.retry = self.retry
+                self.reason = "dispatch_observed_fixture_sequence"
+                return self._execute(obs, already_fresh=True)
         if not self.plan:
             self.plan = tuple(self._infer(obs))
+            if self.using_fixture_supplement:
+                current = self.supplemented_current | current
+                self.goal_parts = self.supplemented_goals | self.goal_parts
+                self.localized_sources = sorted(current)
         if self.transform is None:
             return self._scan(obs, "unresolved_fixture_registration")
         if not self.plan:
@@ -479,6 +538,8 @@ class TrainedGenericPolicy(Policy):
         response = self.skill.act(
             obs, self.current, self.transform, act_seconds=self.act_seconds
         )
+        if hasattr(self.skill, "assignment"):
+            self.active = self.skill.assignment
         self.reason = self.skill.reason
         if self.skill.failed:
             grip = float(self.skill.grip)

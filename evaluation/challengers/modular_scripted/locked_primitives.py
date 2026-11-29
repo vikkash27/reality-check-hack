@@ -27,6 +27,231 @@ def require_frozen_assets(root):
             raise ValueError(f"Missing or changed frozen primitive calibration {name}")
 
 
+def observed_fixture_parts(obs, transform):
+    """Supplement specific legacy fixture capabilities using paired RGB geometry."""
+    from fastener_goals.grounding import inventory
+    from fixture.perception import _project, fixture_targets
+    from kinematics import TABLE_Z, on_plane
+    from kit_choice import kit_models
+    from vision import decode
+
+    from .generic_skills import BOLTS, FLAT_PARTS
+    from .goal_assignment import SEATS, Part
+
+    rows, tripod = inventory(obs, kit_models())
+    seats = fixture_targets(obs)
+    if tripod is None or seats is None:
+        return {}, {}
+    rotation, translation = transform
+    candidates = {}
+    duplicates = set()
+    moving = set()
+    for row in rows:
+        variants = (
+            [name for name in BOLTS if name.startswith(f"bolt_m{row.size}x")]
+            if row.kind == "bolt"
+            else [f"{row.kind}_m{row.size}"]
+        )
+        if len(variants) != 1 or not np.isfinite(row.xy).all() or row.error_px > 3.0:
+            continue
+        name = variants[0]
+        if name in candidates:
+            duplicates.add(name)
+            continue
+        if name in BOLTS:
+            height = BOLTS[name][3]
+        elif name in FLAT_PARTS:
+            height = FLAT_PARTS[name][0] / 2
+        else:
+            continue
+        center = rotation.T @ (np.r_[row.xy, TABLE_Z + height] - translation)
+        candidates[name] = Part(center, 0.55, [])
+        if row.changed > 0.40:
+            moving.add(name)
+
+    current = {
+        name: part for name, part in candidates.items() if name not in duplicates
+    }
+    if not current:
+        return {}, {}
+    after = decode(obs["goal"]["right"]).astype(np.int16)
+    before = decode(obs["images"]["right"]).astype(np.int16)
+    added_metal = (
+        (np.ptp(after, axis=2) < 48)
+        & (after.mean(axis=2) > 80)
+        & (np.linalg.norm(after - before, axis=2) > 25)
+    )
+    goals = {}
+    for name, seat, target_key in (
+        ("bolt_m16x50", "bore_m16", "hole_xy"),
+        ("nut_m30", "hex_m30", "pocket_xy"),
+    ):
+        if name not in current or name not in moving:
+            continue
+        target = np.r_[seats[target_key], seats["top_z"]]
+        registered = rotation @ np.asarray(SEATS[seat]) + translation
+        if np.linalg.norm(target - registered) > 0.018:
+            continue
+        top = target[2] + 0.008
+        uv = _project(np.r_[target[:2], top], tripod)
+        if not np.isfinite(uv).all():
+            continue
+        u, v = np.rint(uv).astype(int)
+        if not (8 <= u < 632 and 8 <= v < 352):
+            continue
+        pixels = np.argwhere(added_metal[v - 7 : v + 8, u - 7 : u + 8])
+        if len(pixels) < (6 if name in BOLTS else 14):
+            continue
+        center_uv = pixels[:, ::-1].mean(axis=0) + [u - 7, v - 7]
+        center = on_plane(center_uv, tripod, top)[0]
+        if (
+            not np.isfinite(center).all()
+            or np.linalg.norm(center[:2] - target[:2]) > 0.014
+        ):
+            continue
+        goals[name] = Part(rotation.T @ (center - translation), 0.55, [])
+    return current, goals
+
+
+def _ground_archived_fixture(assignment, obs, transform, operation):
+    """Use the archived detailed shape fit when its default locator abstains."""
+    from fastener_goals.grounding import Placement, inventory
+    from fixture.perception import _fit, fixture_targets
+    from kit_choice import kit_models
+
+    rotation, translation = transform
+    live_source = rotation @ np.asarray(assignment.source_xyz) + translation
+    live_target = rotation @ np.asarray(assignment.target_xyz) + translation
+    kind, size = ("nut", 30) if operation == "pocket" else ("bolt", 16)
+    target_key = "pocket_xy" if operation == "pocket" else "hole_xy"
+    yaw_key = "pocket_yaw" if operation == "pocket" else "fixture_yaw"
+    seats = fixture_targets(obs)
+    if seats is None or np.linalg.norm(seats[target_key] - live_target[:2]) > 0.018:
+        return None
+    inventory_rows, tripod = inventory(obs, kit_models())
+    matching = [
+        row
+        for row in inventory_rows
+        if row.kind == kind
+        and row.size == size
+        and row.changed > 0.40
+        and np.linalg.norm(row.xy - live_source[:2]) <= 0.045
+    ]
+    if len(matching) != 1:
+        return None
+    source = matching[0]
+    fit = _fit(source.pixels, tripod, kind, "side", obs)
+    if fit is None or np.linalg.norm(fit["xy"] - live_source[:2]) > 0.045:
+        return None
+    return Placement(
+        kind,
+        assignment.seat_name,
+        fit,
+        source,
+        seats[target_key],
+        seats[yaw_key],
+        seats["top_z"],
+    )
+
+
+
+_FIXTURE_OPERATIONS = {
+    "bore_m16": ("bolt_m16x50", "bolt", "hole_xy"),
+    "hex_m30": ("nut_m30", "nut", "pocket_xy"),
+}
+
+
+def fixture_sequence(obs, command, transform, current):
+    """Bind two independent observed fasteners before starting their archived motions."""
+    from fixture.intent import route_instruction
+    from fixture.perception import fixture_targets, locate_part
+    from kinematics import TABLE_Z
+
+    from .goal_assignment import Assignment, SEATS, _selectors_match
+
+    plan = route_instruction(obs["instruction"])
+    if not plan.ok or plan.decoys or len(plan.steps) != 2:
+        return None
+    if {step.seat.value for step in plan.steps} != set(_FIXTURE_OPERATIONS):
+        return None
+    rotation, translation = transform
+    seats = fixture_targets(obs)
+    if seats is None:
+        return None
+    assignments = []
+    for index, step in enumerate(plan.steps):
+        seat = step.seat.value
+        name, kind, key = _FIXTURE_OPERATIONS[seat]
+        # Other source sizes, supports and qualifiers belong to the generic planner.
+        if step.part.value != kind or step.legacy_skill is None or not _selectors_match(
+            step.source_clause, name, (seat, SEATS[seat], "inserted", None)
+        ):
+            return None
+        observed = locate_part(obs, kind)
+        if observed is None:
+            return None
+        source = rotation.T @ (np.r_[observed["xy"], TABLE_Z] - translation)
+        measured_seat = rotation.T @ (np.r_[seats[key], seats["top_z"]] - translation)
+        if not np.isfinite(source).all() or np.linalg.norm(measured_seat - SEATS[seat]) > 0.018:
+            return None
+        if name in current and np.linalg.norm(current[name].xyz[:2] - source[:2]) > 0.045:
+            return None
+        assignments.append(Assignment(
+            name, tuple(source), seat, tuple(measured_seat), "inserted",
+            0.65, index, evidence="locked_rgb", instruction_clause=step.source_clause,
+        ))
+    return FixtureSequence(assignments, command, transform)
+
+
+class FixtureSequence:
+    """Hand an independent operation its predecessor's commanded joints on the next call."""
+
+    needs_fresh_views = False
+    needs_wrist_view = False
+    locked_motion = True
+
+    def __init__(self, assignments, command, transform):
+        self.assignments = tuple(assignments)
+        self.command = command.copy()
+        self.transform = transform
+        self.index = 0
+        self.leaf = None
+        self.grip = 1.0
+        self.done = self.failed = False
+        self.reason = None
+
+    @property
+    def assignment(self):
+        return self.assignments[self.index]
+
+    @property
+    def stage(self):
+        return self.leaf.stage if self.leaf else "observe"
+
+    def sync_command(self, command):
+        self.command = command.copy()
+        # The leaf already accumulated its own nominal target. Replacing it
+        # each tick introduces floating-point drift from the archived motion.
+        if self.leaf is not None:
+            previous = self.leaf.primitive.command
+            if not np.allclose(previous, command, rtol=0, atol=1e-12):
+                self.leaf.sync_command(command)
+
+    def act(self, obs, views, transform, act_seconds):
+        if self.leaf is not None and self.leaf.done:
+            self.index += 1
+            self.leaf = None
+        if self.leaf is None:
+            protect = self.index > 0 and self.assignments[self.index - 1].seat_name == "hex_m30"
+            self.leaf = locked_skill(self.assignment, self.command, obs, self.transform, protect)
+            self.leaf.retry = self.retry
+        response = self.leaf.act(obs, views, transform, act_seconds)
+        self.grip = self.leaf.grip
+        self.failed, self.reason = self.leaf.failed, self.leaf.reason
+        self.done = self.leaf.done and self.index == len(self.assignments) - 1
+        return response
+
+
 def locked_skill(assignment, command, obs, transform, protect_pocket):
     operation = _OPERATIONS.get(
         (assignment.source_class, assignment.seat_name, assignment.target_pose)
@@ -64,6 +289,21 @@ def locked_skill(assignment, command, obs, transform, protect_pocket):
         primitive.retries = 0
     else:
         primitive.reset(obs, command)
+        update_needed = primitive.failed or (
+            operation == "bore" and primitive.observe_part(obs) is None
+        )
+        if update_needed:
+            placement = _ground_archived_fixture(assignment, obs, transform, operation)
+            if placement is not None:
+                from fastener_goals.policy import GroundedBolt, GroundedNut
+
+                primitive = (
+                    GroundedBolt(protect_pocket=protect_pocket)
+                    if operation == "bore"
+                    else GroundedNut()
+                )
+                primitive.reset_constraint(obs, command, placement)
+                advance = primitive.act
     return LockedSkill(primitive, advance, assignment, transform, operation)
 
 

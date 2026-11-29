@@ -1039,6 +1039,8 @@ def infer_assignments(
     current_images=None,
     goal_images=None,
     proprio=None,
+    supplemental_current=None,
+    supplemental_goals=None,
 ) -> list[Assignment]:
     """Return a complete ordered plan; [] means abstain and reobserve.
 
@@ -1087,13 +1089,15 @@ def infer_assignments(
         if grounded is None:
             return []
         current_views, goal_views, _ = grounded
-    current, goals = _localize(current_views), _localize(goal_views)
+    current = (supplemental_current or {}) | _localize(current_views)
+    goals = (supplemental_goals or {}) | _localize(goal_views)
     observed = {
         d["class_name"]
         for view in current_views.values()
         for d in view.get("detections", ())
         if d.get("confidence", 0) >= 0.35
     }
+    observed.update(supplemental_current or {})
     moved = {
         n
         for n in current.keys() & goals.keys()
