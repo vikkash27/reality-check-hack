@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -173,17 +174,89 @@ def training_root(root, dataset, smoke):
     return overlay, conversion
 
 
+def checkpoint_details(checkpoint):
+    from safetensors import safe_open
+
+    model = checkpoint / "pretrained_model"
+    state = checkpoint / "training_state"
+    configs = [
+        model / "config.json", model / "train_config.json", model / "policy_preprocessor.json",
+        model / "policy_postprocessor.json", state / "optimizer_param_groups.json",
+        state / "scheduler_state.json", state / "training_step.json",
+    ]
+    for config in configs:
+        json.loads(config.read_text())
+    meta = json.loads((state / "training_step.json").read_text())
+    step = int(checkpoint.name)
+    if meta["step"] != step:
+        raise ValueError("Checkpoint folder differs from recorded optimizer step")
+    tensors = [model / "model.safetensors", state / "optimizer_state.safetensors", state / "rng_state.safetensors"]
+    for path in tensors:
+        with safe_open(path, framework="np") as handle:
+            if not handle.keys():
+                raise ValueError(f"Empty checkpoint artifact: {path.name}")
+    return {
+        "optimizer_step": step, "training_metadata": meta,
+        "files": {str(path.relative_to(checkpoint)): path.stat().st_size for path in [*configs, *tensors]},
+    }
+
+
+def commit_checkpoint(run, previous_step, started, planned_steps):
+    root = run / "output" / "checkpoints"
+    last = root / "last"
+    if not last.is_symlink():
+        return previous_step
+    checkpoint = last.resolve()
+    if checkpoint.parent != root.resolve() or not checkpoint.name.isdecimal():
+        raise ValueError("Latest checkpoint is not a numbered directory under this run")
+    step = int(checkpoint.name)
+    if step <= previous_step:
+        return previous_step
+    info = checkpoint_details(checkpoint)
+    elapsed = time.time() - started
+    info.update({"checkpoint": checkpoint.name, "elapsed_seconds": round(elapsed, 2),
+                 "planned_steps": planned_steps, "committed_at_unix": time.time()})
+    receipts = run / "committed-checkpoints"
+    receipts.mkdir(exist_ok=True)
+    (receipts / f"{step:08d}.json").write_text(json.dumps(info, indent=2) + "\n")
+    print(json.dumps(info), flush=True)
+    return step
+
+
+def resume_checkpoint(prior_run, dataset_path, manifest_sha, conversion_sha, batch, steps):
+    prior = json.loads((prior_run / "receipt.json").read_text())
+    if prior["mode"] != "training" or prior["state"] not in {"timeout", "failed", "completed"}:
+        raise ValueError("Resume requires a terminal production attempt with a committed checkpoint")
+    expected = (dataset_path, manifest_sha, conversion_sha, 4 * batch, POLICY_IMAGE, BASE_REVISION, PROCESSOR_REVISION)
+    keys = ("dataset", "train_manifest_sha256", "conversion_sha256", "global_batch", "runtime_image",
+            "base_revision", "processor_revision")
+    if tuple(prior[key] for key in keys) != expected:
+        raise ValueError("Resume dataset, batch, runtime or base pins changed")
+    receipts = sorted((prior_run / "committed-checkpoints").glob("*.json"))
+    if not receipts:
+        raise ValueError("No committed checkpoint is available")
+    receipt = json.loads(receipts[-1].read_text())
+    checkpoint = prior_run / "output" / "checkpoints" / receipt["checkpoint"]
+    if not checkpoint.name.isdecimal():
+        raise ValueError("Invalid committed checkpoint step")
+    details = checkpoint_details(checkpoint)
+    if not all(receipt[key] == value for key, value in details.items()) or details["optimizer_step"] >= steps:
+        raise ValueError("Checkpoint no longer matches its receipt or has reached the requested step")
+    return checkpoint / "pretrained_model" / "train_config.json", details["optimizer_step"]
+
+
 @APP.function(
     image=IMAGE,
     gpu="H100:4",
     cpu=16,
     memory=65536,
-    timeout=8100,
+    timeout=21600,
     max_containers=1,
     volumes={"/data": DATA_VOLUME, "/sources": BASE_VOLUME.read_only(), "/demos": F_VOLUME.read_only()},
     block_network=True,
 )
-def train(run_id, dataset_path, manifest_sha, code_revision, min_episodes, smoke, max_seconds, steps, batch, workers):
+def train(run_id, dataset_path, manifest_sha, code_revision, min_episodes, smoke, max_seconds, steps, batch,
+          workers, resume_run):
     import importlib.metadata as md
     import torch
 
@@ -197,12 +270,21 @@ def train(run_id, dataset_path, manifest_sha, code_revision, min_episodes, smoke
     run.mkdir(parents=True, exist_ok=False)
     base = Path("/tmp/g1-smolvla-base")
     prepare_base(SOURCES / "base", SOURCES / "processor", base)
-    argv = [
+    epoch_steps = math.ceil(info["total_frames"] / (4 * batch))
+    save_steps = steps if smoke else min(epoch_steps, 200)
+    distributed = [
         PYTHON, "-m", "torch.distributed.run", "--rdzv-backend=static", "--master-addr=127.0.0.1",
         "--master-port=29671", "--nnodes=1", "--nproc-per-node=4",
-        *cli_args(base, dataset, partition, run / "output", batch=batch, workers=workers,
-                  steps=steps, log=1 if smoke else 20, save=steps if smoke else 200),
     ]
+    first_step = 0
+    if resume_run:
+        config, first_step = resume_checkpoint(run.parent / resume_run, dataset_path, manifest_sha,
+                                               digest(root / "conversion.json"), batch, steps)
+        argv = [*distributed, "/opt/venv/bin/lerobot-train", f"--config_path={config}", "--resume=true",
+                f"--output_dir={run / 'output'}", f"--steps={steps}", f"--save_freq={save_steps}"]
+    else:
+        argv = [*distributed, *cli_args(base, dataset, partition, run / "output", batch=batch, workers=workers,
+                                      steps=steps, log=1 if smoke else 20, save=save_steps)]
     started = time.time()
     receipt = {
         "run_id": run_id, "dataset": dataset_path, "train_manifest_sha256": manifest_sha,
@@ -216,6 +298,9 @@ def train(run_id, dataset_path, manifest_sha, code_revision, min_episodes, smoke
         "mode": "pipeline_smoke_excluded_from_production" if smoke else "training",
         "episodes": info["total_episodes"], "frames": info["total_frames"], "global_batch": 4 * batch,
         "planned_steps": steps, "max_process_seconds": max_seconds, "command": argv,
+        "epoch_steps_estimate": epoch_steps, "checkpoint_interval_steps": save_steps,
+        "resume_from_run": resume_run or None, "resume_from_optimizer_step": first_step,
+        "gpu_hourly_usd": 15.80, "gpu_reservation_usd": round(max_seconds / 3600 * 15.80, 2),
         "state": "running", "started_at_unix": started,
     }
     receipt_path = run / "receipt.json"
@@ -238,6 +323,7 @@ def train(run_id, dataset_path, manifest_sha, code_revision, min_episodes, smoke
         selector = selectors.DefaultSelector()
         selector.register(process.stdout, selectors.EVENT_READ)
         timed_out = False
+        saved_step = first_step
         last_commit = time.monotonic()
         while selector.get_map():
             for key, _ in selector.select(1):
@@ -250,13 +336,20 @@ def train(run_id, dataset_path, manifest_sha, code_revision, min_episodes, smoke
                 else:
                     selector.unregister(key.fileobj)
             now = time.monotonic()
-            if not smoke and now - last_commit >= 300:
-                DATA_VOLUME.commit()
-                last_commit = now
-            if now > deadline and process.poll() is None:
+            if not timed_out and now > deadline and process.poll() is None:
                 timed_out = True
-                os.killpg(process.pid, signal.SIGKILL)
-        result = process.wait()
+                try:
+                    os.killpg(process.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+            step = commit_checkpoint(run, saved_step, started, steps)
+            if step > saved_step or now - last_commit >= 180:
+                DATA_VOLUME.commit()
+                saved_step = step
+                last_commit = now
+        result = process.wait(timeout=20)
+    saved_step = commit_checkpoint(run, saved_step, started, steps)
+    receipt["last_committed_optimizer_step"] = saved_step if saved_step > first_step else None
     receipt.update(state="completed" if result == 0 else ("timeout" if timed_out else "failed"),
                    exit_code=result, elapsed_seconds=round(time.time() - started, 2))
     receipt_path.write_text(json.dumps(receipt, indent=2) + "\n")
@@ -327,11 +420,14 @@ def smoke_cpu(run_id, manifest_sha, code_revision):
 @APP.local_entrypoint()
 def main(run_id: str, dataset_path: str, manifest_sha: str, code_revision: str, smoke: bool = False,
          min_episodes: int = 1000, max_seconds: int = 3600, steps: int = 10000, batch: int = 8, workers: int = 4,
-         prepare_only: bool = False, cpu_smoke: bool = False):
+         prepare_only: bool = False, cpu_smoke: bool = False, resume_run: str = ""):
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]+", run_id) or not re.fullmatch(r"[0-9a-f]{64}", manifest_sha):
         raise ValueError("Supply a fresh run id and the immutable train manifest SHA-256")
     if not re.fullmatch(r"[0-9a-f]{40}", code_revision):
         raise ValueError("Supply a full code commit")
+    if resume_run and (not re.fullmatch(r"[a-z0-9][a-z0-9-]+", resume_run) or run_id == resume_run
+                       or smoke or cpu_smoke or prepare_only):
+        raise ValueError("Resume only an earlier production run into a fresh run directory")
     if cpu_smoke:
         if dataset_path != PILOT or smoke or prepare_only:
             raise ValueError("Use only the isolated increment pilot for the supplemental CPU smoke")
@@ -356,7 +452,13 @@ def main(run_id: str, dataset_path: str, manifest_sha: str, code_revision: str, 
         raise ValueError("Production requires the prepared F derivative under datasets/g1-smolvla with a 1k or 3k floor")
     elif not 120 <= max_seconds <= 7200 or min(steps, batch, workers) < 1:
         raise ValueError("Training must be bounded to 120–7200 seconds with positive step and batch settings")
+    else:
+        prepared = json.loads(b"".join(DATA_VOLUME.read_file(f"{dataset_path}/conversion.json")))
+        train_partition = prepared["partitions"]["train"]
+        if (prepared["action_semantics"] != INCREMENTS or train_partition["episodes"] < min_episodes
+                or train_partition["manifest_sha256"] != manifest_sha):
+            raise ValueError("The committed action derivative does not match the requested production snapshot")
     call = train.spawn(run_id, dataset_path, manifest_sha, code_revision, min_episodes, smoke,
-                       max_seconds, steps, batch, workers)
+                       max_seconds, steps, batch, workers, resume_run)
     print(json.dumps({"app": APP.app_id, "function_call": call.object_id, "run_id": run_id,
                       "receipt": f"rc-data:/training/g1-smolvla/{run_id}/receipt.json"}), flush=True)

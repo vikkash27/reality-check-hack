@@ -1,0 +1,34 @@
+# G1 SmolVLA
+
+## Task
+
+G1 starts at integration commit `e1648d03cbc4a7f2064ee17f354805fed6b4633a`. The lane owns `training/modular_smolvla/`, `policy/backends/smolvla.py` and this handoff. The owner is Vikkash Sureshkumar, with Codex on core implementation. The lane cap is $185, inclusive of smoke runs and both training snapshots. H100 allocation is requested only for bounded smoke or eligible training. The local smoke input is excluded from all candidate initialization, production metrics, and promotion.
+
+## Verified data mapping
+
+The LeRobot 0.7.0 derivative validates every source command against a hash-pinned provenance row, reconstructs applied increments from signed target history as a cross-check, and replaces only the seven-channel `action` column and associated statistics. Joint labels are six applied commanded-target increments in rad, followed by absolute gripper opening. Normalization uses training rows only. Six RGB streams remain wrist, left, right, followed by the same three goal roles. Inputs include measured joint position and gripper plus instruction under `task`.
+
+C's 256-frame native demonstration passed the actual LeRobot v3 readback. All 256 seven-channel labels match recorded applied commands exactly as float32. At frames 0, 128 and 255, all 18 sampled camera views were pixel-identical and state and instruction were unchanged. Predict-32 action windows and episode-tail padding matched recorded actions. The maximum applied joint increment is 0.021931799 rad.
+
+- Source train manifest SHA-256 `750d1084ffa768d31a678bafb1b8f7dab27e82689080065e2798112c79e0e6b5`
+- Source conversion SHA-256 `25ef593433dd63e53b7d786414578346877fb02d8d6d7817603549411f823a20`
+- Derived action parquet SHA-256 `2dadcbb5b29a8bca40a21bbf8476752c1e5b23cc4e02e417411a40164141f364`
+- Derived stats SHA-256 `9a9fe5baf50024dbd059d0edae9098e1de6bc5d446f4485c28d8b4a26f1a52b5`
+- Derived Modal input `rc-data:/g1-smolvla-pilot-native-increment-20261129-v1`
+
+## Modal job ledger
+
+- GPU smoke v1 `ap-McaK2CrW2JCz1Ty8E4yGFQ`, call `fc-01M8JEDWBP2YKYKKYC6PMNC983`, code `b99316a102f86c9f4546eddee8843a7537f1a950`. Queued at 01:24:02 GMT and obtained four H100 80 GB GPUs at 01:26:59 GMT. CPU/GPU runtime verified LeRobot 0.7.0 and Torch 2.14.1+cu130. The initial process used the absolute source labels for pipeline shape only. The network-blocked container's standalone c10d endpoint selected hostname `modal`, which repeatedly failed DNS. No optimizer or loss observed. After the 120-second local deadline the provider call was still pending. The operator cancelled that exact call and verified zero live tasks before retry. Provider app stopped at 01:31:05. The interval from receipt start to app stop is about 4m06s or $1.08 at the H100 rate, plus CPU and memory. This is an upper-bound reservation, pending metering. The receipt and trainer log are under `rc-data:/training/g1-smolvla/native-smoke-v1-20261129-g1/`.
+- Supplemental CPU smoke `ap-ZunF5K4MDNfrpUChzq3xAR`, call `fc-01M8JEPSHK6PX6DYZ4XB88CVNT`, code `45b3e2ec4bfece58c28ddaf18232791a8ea13aba`. Queued at 01:28 GMT. One actual LeRobot step followed by export and local-weight reload, bounded to a seven-minute CPU task. Receipt under `rc-data:/training/g1-smolvla/native-smoke-cpu-v1-20261129-g1/`. This supplements four-GPU BF16 verification.
+
+- GPU smoke v2 `ap-lrgXhz4C4FkGCY9GoiLsG6`, call `fc-01M8JES6YCZRDJ9T3555Q3XQEZ`, code `45b3e2ec4bfece58c28ddaf18232791a8ea13aba`. Queued at 01:30:14 GMT. Uses the isolated increment derivative and static loopback rendezvous on one node. Four H100s, train process cap 120 seconds and 5 optimizer steps, world batch 8. Receipt under `rc-data:/training/g1-smolvla/native-smoke-v2-20261129-g1/`. Last observed state at 01:31 GMT was queued, zero running containers, no step measurements or stable ETA yet.
+
+ Both training and inference use the organiser's v13 image, digest `sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4`. Base is `lerobot/smolvla_base@5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6`. The bundled SmolVLM processor is `HuggingFaceTB/SmolVLM2-500M-Video-Instruct@4cde9d208e19519c36917aa170fffc7e381aa0ad`. Both staged source assets are Apache 2.0. Only the action expert and state projection fine-tune. Predict 32, serve 16, six views resized to 256×256 with aspect padding, BF16 on H100. Use the lane entry point `policy.backends.smolvla:SmolVLAEventPolicy` when packaging an isolated candidate for the organiser self-test.
+
+## Production prerequisites
+
+F owns the source Volume `rc-modular-demos-20261129-f1`. The launcher accepts a source Volume override through `G1_DATASET_VOLUME`. Prepare the train-only action derivative on CPUs as soon as F confirms the frozen 1,000 accepted snapshot and manifest digest. Train on the derivative with the source videos mounted read-only. Repeat from the immutable 3,000 accepted snapshot after verifying current spend. Every launch uses a distinct run directory and stores its source, dataset, base, policy image and runtime pins.
+
+Production steps and ETA depend on measured throughput. For each bounded run the GPU rate is $15.80 per hour plus CPU and memory. The hard infrastructure timeout is six hours. The default training process limit is one hour and the launcher accepts an upper limit of two hours per attempt. Checkpoint at least every estimated epoch, or every 200 steps when that is sooner. A verified numbered checkpoint includes the safetensors weights, optimizer and random-state payloads, scheduler and train configuration. Each is committed with its own receipt. A resumed production attempt uses a fresh output path and the last verified committed optimizer step, with bound dataset, model, runtime and batch pins. Closed-loop public and held-out results are pending. G1 requires positive paired held-out improvement and at least 6/8 public successes before promotion.
+
+Acceptance commands are the actual LeRobot dataset replay, detached four-H100 BF16 smoke, offline SDK smoke and organiser self-test once the intended checkpoint exists. The integrated `make check` contract portion passed. The host's unrelated baseline unit suite hit five OpenCV errors due to a missing Homebrew `libx265.215.dylib`.
