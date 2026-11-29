@@ -90,3 +90,12 @@ class ExportGuardTests(unittest.TestCase):
         self.assertEqual(json.loads((fresh / "READY.json").read_text())["state"], "READY")
         self.assertEqual((fresh / "weights/model.safetensors").read_bytes(), b"new")
         self.assertFalse(stage.exists())
+
+    def test_single_device_fallback_receipts_are_eligible(self):
+        self.ready()
+        for device in ("NVIDIA H100 80GB HBM3", "NVIDIA L4", "NVIDIA A10G", "NVIDIA A10"):
+            with self.subTest(device=device):
+                self.receipt.write_text(json.dumps({**self.receipt_metadata, "gpus": [device]}))
+                self.assertEqual(self.select()[2], self.checkpoint)
+        self.receipt.write_text(json.dumps({**self.receipt_metadata, "gpus": ["Tesla T4"]}))
+        self.assertIsNone(self.select())

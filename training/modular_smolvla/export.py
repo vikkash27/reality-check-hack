@@ -31,7 +31,8 @@ def checkpoint_name(receipt, marker, step, manifest_sha, smoke_export):
             or not isinstance(receipt.get("function_call"), str)
             or not receipt["function_call"].startswith("fc-")
             or not isinstance(receipt.get("gpus"), list) or len(receipt["gpus"]) != 1
-            or not isinstance(receipt["gpus"][0], str) or "H100" not in receipt["gpus"][0]
+            or not isinstance(receipt["gpus"][0], str)
+            or not any(device in receipt["gpus"][0].upper().split() for device in ("H100", "L4", "A10", "A10G"))
             or type(receipt.get("last_committed_optimizer_step")) is not int
             or receipt["last_committed_optimizer_step"] < step):
         return None

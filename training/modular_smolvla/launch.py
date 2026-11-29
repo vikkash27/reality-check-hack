@@ -32,6 +32,7 @@ SOURCE = Path(__file__).resolve()
 DATA_VOLUME = modal.Volume.from_name("rc-data")
 BASE_VOLUME = modal.Volume.from_name("reality-check-flux3-pilot")
 F_VOLUME_NAME = os.environ.get("G1_DATASET_VOLUME", "rc-modular-demos-20261129-f1")
+GPU_HOURLY_USD = {"H100": 3.95, "L4": 0.80, "A10": 1.10}
 F_VOLUME = modal.Volume.from_name(F_VOLUME_NAME)
 APP = modal.App("rc-modular-smolvla-g1")
 IMAGE = modal.Image.from_registry(
@@ -295,8 +296,24 @@ def train_single(*args):
     return run_training(*args, world_size=1)
 
 
+@APP.function(
+    image=IMAGE, gpu="L4", cpu=12, memory=49152, timeout=21600, max_containers=1,
+    volumes=TRAIN_VOLUMES, block_network=True,
+)
+def train_single_l4(*args):
+    return run_training(*args, world_size=1, gpu_kind="L4")
+
+
+@APP.function(
+    image=IMAGE, gpu="A10", cpu=12, memory=49152, timeout=21600, max_containers=1,
+    volumes=TRAIN_VOLUMES, block_network=True,
+)
+def train_single_a10(*args):
+    return run_training(*args, world_size=1, gpu_kind="A10")
+
+
 def run_training(run_id, dataset_path, manifest_sha, code_revision, min_episodes, smoke, max_seconds, steps,
-                 batch, workers, resume_run, stopped_call, source_volume_name, *, world_size):
+                 batch, workers, resume_run, stopped_call, source_volume_name, *, world_size, gpu_kind="H100"):
     import importlib.metadata as md
     import torch
 
@@ -336,6 +353,7 @@ def run_training(run_id, dataset_path, manifest_sha, code_revision, min_episodes
         "action_semantics": INCREMENTS, "action_provenance_counts": conversion["action_provenance_counts"],
         "source_conversion_sha256": conversion["source_conversion_sha256"],
         "source_ready_sha256": conversion.get("source_ready_sha256"),
+        "gpu_request": gpu_kind if world_size == 1 else f"{gpu_kind}:{world_size}",
         "gpus": [torch.cuda.get_device_name(index) for index in range(world_size)],
         "mode": "pipeline_smoke_excluded_from_production" if smoke else "training",
         "episodes": info["total_episodes"], "frames": info["total_frames"], "global_batch": world_size * batch,
@@ -343,8 +361,8 @@ def run_training(run_id, dataset_path, manifest_sha, code_revision, min_episodes
         "epoch_steps_estimate": epoch_steps, "checkpoint_interval_steps": save_steps,
         "resume_from_run": resume_run or None, "resume_from_optimizer_step": first_step,
         "resume_previous_call_confirmed_terminal": stopped_call or None,
-        "gpu_hourly_usd": 3.95 * world_size,
-        "gpu_reservation_usd": round(max_seconds / 3600 * 3.95 * world_size, 2),
+        "gpu_hourly_usd": GPU_HOURLY_USD[gpu_kind] * world_size,
+        "gpu_reservation_usd": round(max_seconds / 3600 * GPU_HOURLY_USD[gpu_kind] * world_size, 2),
         "state": "running", "started_at_unix": started,
     }
     receipt_path = run / "receipt.json"
@@ -570,7 +588,8 @@ def confirm_interrupted_call(prior_run):
 def main(run_id: str, dataset_path: str, manifest_sha: str, code_revision: str, smoke: bool = False,
          min_episodes: int = 1000, max_seconds: int = 3600, steps: int = 10000, batch: int = 8, workers: int = 4,
          prepare_only: bool = False, cpu_smoke: bool = False, resume_run: str = "",
-         export_run: str = "", checkpoint_step: int = 0, single_gpu: bool = False, smoke_export: bool = False):
+         export_run: str = "", checkpoint_step: int = 0, single_gpu: bool = False, smoke_export: bool = False,
+         gpu_kind: str = "H100"):
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]+", run_id) or not re.fullmatch(r"[0-9a-f]{64}", manifest_sha):
         raise ValueError("Supply a fresh run id and the immutable train manifest SHA-256")
     if not re.fullmatch(r"[0-9a-f]{40}", code_revision):
@@ -578,6 +597,11 @@ def main(run_id: str, dataset_path: str, manifest_sha: str, code_revision: str, 
     if resume_run and (not re.fullmatch(r"[a-z0-9][a-z0-9-]+", resume_run) or run_id == resume_run
                        or smoke or cpu_smoke or prepare_only):
         raise ValueError("Resume only an earlier production run into a fresh run directory")
+    gpu_kind = gpu_kind.upper()
+    if gpu_kind not in GPU_HOURLY_USD:
+        raise ValueError("GPU kind must be H100, L4, or A10")
+    if gpu_kind != "H100" and (not single_gpu or smoke or prepare_only or cpu_smoke or export_run):
+        raise ValueError("L4 and A10 are single-device production recovery options")
     if smoke_export and not export_run:
         raise ValueError("Specify the saved smoke run to verify")
     if export_run:
@@ -637,7 +661,8 @@ def main(run_id: str, dataset_path: str, manifest_sha: str, code_revision: str, 
         if (prepared["action_semantics"] != INCREMENTS or train_partition["episodes"] < min_episodes
                 or train_partition["manifest_sha256"] != manifest_sha):
             raise ValueError("The committed action derivative does not match the requested production snapshot")
-    worker = train_single if single_gpu else train
+    single_workers = {"H100": train_single, "L4": train_single_l4, "A10": train_single_a10}
+    worker = single_workers[gpu_kind] if single_gpu else train
     call = worker.spawn(run_id, dataset_path, manifest_sha, code_revision, min_episodes, smoke,
                         max_seconds, steps, batch, workers, resume_run, confirm_interrupted_call(resume_run), F_VOLUME_NAME)
     print(json.dumps({"app": APP.app_id, "function_call": call.object_id, "run_id": run_id,
