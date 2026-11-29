@@ -2,6 +2,35 @@
 
 ## Current decision — trained policies and held-out coverage
 
+
+### 01:54 GMT live checkpoint
+
+| Work | Measured result |
+|---|---|
+| GPU allocation | `rc-modular-perception-training-b`, app `ap-OhV8s4QmiVyPWblAHfGyPv`. Main seg `fc-01M8JG083R2SD599CEB02BA9R5` and main pose `fc-01M8JG07ZC0QPNWBNXSPB2PBPA` each running on a distinct H100 80 GB. Both preparing data, no production loss/checkpoint/epoch time yet. Fast segmentation has no GPU. B is implementing shared pose/fast execution and will try L4 or A10G for calls unallocated over five minutes. |
+| Execution | Generic controller `60da1e4`, exact poses expressed in robot-base coordinates, one case on each of 20 authored held-out packs, seed 900000. Success 0/20. First failures were transport 15 (all carry waypoint timeouts), placement 2, timeout 3, grasp 0, verification 0. Mean steps 1,200. Precision on successes is undefined. C and Skills own the carry/watchdog correction. |
+| Demo intake | 69 accepted at 01:52:15. Fourteen in the previous 67 seconds, or 12.54/min. At this rate 500 around 02:27, 1,000 around 03:06, before conversion. The 100-worker cap was applied and previously admitted workers are draining. At 01:54 the demo app had 142 total containers (including orchestration), down from 202. |
+| Learners and spend | No production ACT or SmolVLA GPU allocated. Single-H100 SmolVLA smoke saved checkpoint 000005. Export guard `9bc22b0`. At 01:50, $42.86 gross metered and $0 billed after credits and egress allowance. |
+| Labels | Original wave finished 497/497 shards with 12,425 scenes and 74,550 images. A reports 40,008 train / 34,542 val under original partition and zero shard failures. Existing v0 split remains pinned. New CPU physical-support label call `fc-01M8JFZQEQ63AR99B5PEHER1J3` started its 20-parent pilot. |
+
+### Starter queue and reporting
+
+Use the existing Starter plan and usage credits. Each GPU call requests one H100. Queue main 16-epoch segmentation and pose first, the eight-epoch fast model second, ACT with at least 500 accepted episodes third, and single-H100 SmolVLA fourth. Preserve checkpoints before retiring superseded jobs. SmolVLA export requires the trainer to finish and publish a nonempty, valid report naming the completed checkpoint.
+
+At 01:50 GMT the workspace billing CLI returned $42.8601 gross metered, $42.6500 in compute credits applied, $0.2101 of egress allowance and $0 billed. The CLI does not report unused credits or an account-specific GPU limit. The published Starter defaults are 250 live containers and 10 concurrent GPUs. Retain the $1,200 projected stop. No plan or billing configuration change is authorised.
+
+The 01:49 inventory showed 207 live containers across the workspace. F accounted for 202. Its live recorder was capped at 100 at 01:50. At 01:51 it was draining 198 previously admitted inputs. At 01:49:33 the last committed root count was 54 accepted episodes. SmolVLA completed a five-update single-H100 smoke; production ACT and SmolVLA have no training results. The superseded 40-epoch perception calls stopped before the first checkpoint. Updated production handles, epoch times and five-minute allocation status follow when observed.
+
+Write status every 20 minutes here. Include actual allocated GPUs, epoch/loss and checkpoint, oracle success and first-failure histogram, accepted demos and gross/billed spend. Send chat updates only for requested results, material changes or blockers.
+
+### Execution experiment and next slot
+
+Run the merged generic controller with exact poses and target assignments through the normal practice physics on a fixed 20-case authored held-out panel. Record each case’s first causal failure in grasp, transport, place, verify or timeout and report successes separately. Fix the most frequent phase, then repeat on the same seeds until at least 11/20 succeed. Substitute sensor-derived production models on that same panel and run the public gate. Oracle inputs are confined to local diagnostic evaluation.
+
+The 0/129 held-out result was recorded for the previous submitted `7536371` fallback. The older `c11228af` comparator had 0/142. The 160/160 correct goal assignments were measurements with exact image labels. There is no measured closed-loop score for the new generic controller in those figures. Keep productive demos running. Expand the repaired expert across packs after 11/20 oracle successes, preserving evaluation splits.
+
+Release the first deployable trained build whose harness estimate exceeds 17.03, public panel reaches 6/8 and at least one held-out case succeeds, at the next open team slot. Feature freeze is 11:30 GMT, final submission 12:00 GMT. Vikkash coordinates the slot. Record split success, precision and steps from the exact non-oracle candidate before submitting.
+
 Run 205 used the exact 7536371 public fallback with HF 3aa6a60. Official score 16.85, compared with 17.03 on run 166. All eight success flags and seven public rows were identical. Tray repetition 3 retained full precision but rose from 205 to 309 steps. The public means were 74.71 and 60.08. All four hidden tasks scored zero. Keep 7536371 as the public fallback. The current submission gate supersedes every earlier time-based submission proposal below: only a **trained** build with **at least one held-out harness success** and **at least 6/8 public successes** is eligible. Aim for at least 50% on held-out combinations. Show the public and held-out success, precision, step denominators and reasons first. No hidden-task or evaluation-infrastructure probing. The 4am fallback submission is superseded; run 205 already consumed its slot.
 
 The v0 source cutoff has 68,400 certified images from 456 shards. The approval SHA-256 is `9fbdeafd07f2a88e18de41bae24dcdf1ab910a7e922ce6f539c06f00c673c4bd`. The revised active split uses 36,060 training images and 2,520 validation images in complete six-view scenes. Every original validation scene belongs to the held-out office, a held-out task combination or both. The unused 29,820 validation images remain reserved. A has independently certified 73,200 images for a subsequent cutoff.
@@ -12,7 +41,7 @@ A owns fresh pose-v1 labels for observed posts, washer and nut seats. Until thos
 
 Demo recording starts now on supported public and authored scenes, with separate partitions and successful-only admission. Launch ACT and SmolVLA at 1,000 accepted training episodes, retrain at 3,000, then use DAgger policy visits. Goal matching and the generic controller proceed in parallel. Use one scene-driven loop, live perception, part-specific grasp strategies, wrist-guided final 3 cm, bounded regrasp and a phase watchdog. Unknown tasks must not fall through to a public-only controller. Untrained public precision tuning is paused.
 
-Use milestone entries only. The user cancelled 30-minute summaries. The explicitly requested near-term items are the measured five-pack audit and generic build ETA, and the training app IDs/ETAs within 15 minutes of the latest training request. A pilot validation metric is not a production validation metric. Core/harness, perception, and demonstration/learner work now have separate coordination chats with isolated worker files. The parent owns budget reconciliation and release.
+Use 20-minute entries in this file. The user cancelled 30-minute chat summaries. The explicitly requested near-term items are the measured five-pack audit and generic build ETA, and the training app IDs/ETAs within 15 minutes of the latest training request. A pilot validation metric is not a production validation metric. Core/harness, perception, and demonstration/learner work now have separate coordination chats with isolated worker files. The parent owns budget reconciliation and release.
 
 ## Score checklist — evidence required
 
