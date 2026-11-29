@@ -23,7 +23,7 @@ def content_id(rows):
 
 
 @app.function(image=image, cpu=1, memory=2048, volumes={'/data': volume}, timeout=21600, max_containers=1, retries=0)
-async def publish(run_id='f-demo-production-20261129-0139'):
+async def publish(run_id='f-demo-production-20261129-0139', recover_timeouts=False):
     root = Path('/data/demos') / run_id
     snapshot = Path('/data/snapshots') / run_id / 'accepted-500'
     manifest = root / 'accepted-500.json'
@@ -47,6 +47,8 @@ async def publish(run_id='f-demo-production-20261129-0139'):
     export_fn = modal.Function.from_name('rc-modular-f-demos', 'export_shard')
     handles = []
     handle_ids = []
+    recovery_lock = asyncio.Lock()
+    replacement_fn = export_fn.with_options(timeout=5400, retries=2, max_containers=1) if recover_timeouts else None
     for index in range(0, 500, 32):
         block = rows[index:index + 32]
         key = content_id(block)
@@ -63,11 +65,54 @@ async def publish(run_id='f-demo-production-20261129-0139'):
             call = await export_fn.spawn.aio(run_id, 'accepted-500', index // 32, block)
             write_json(record, dict(call_id=call.object_id, content_id=key, parent_ids=[row['parent_id'] for row in block], owner='accepted-500-publisher'))
             await volume.commit.aio()
-        handles.append(call)
-        handle_ids.append(json.loads(record.read_text())['call_id'])
+        saved = json.loads(record.read_text())
+        if saved['parent_ids'] != [row['parent_id'] for row in block]:
+            raise ValueError(f'Saved block membership differs: {key}')
+        handles.append((index // 32, block, key, saved['call_id'], call))
+        handle_ids.append(saved['call_id'])
     write_json(snapshot / 'export_calls.json', handle_ids)
     await volume.commit.aio()
-    shards = await asyncio.gather(*(call.get.aio() for call in handles))
+
+    async def get_shard(index, block, key, original_id, original_call):
+        try:
+            return await original_call.get.aio()
+        except modal.exception.FunctionTimeoutError as error:
+            if replacement_fn is None:
+                raise
+            terminal_error = str(error)
+
+        async with recovery_lock:
+            await volume.reload.aio()
+            output = Path('/data/v3-shards') / key
+            ready_path = output / 'READY.json'
+            if ready_path.is_file():
+                ready = json.loads(ready_path.read_text())
+                conversion_path = output / 'conversion.json'
+                conversion_bytes = conversion_path.read_bytes()
+                input_sha = hashlib.sha256(json.dumps(block, sort_keys=True).encode()).hexdigest()
+                if (ready['status'] != 'READY' or ready['input_sha256'] != input_sha
+                        or ready['files_sha256']['conversion.json'] != hashlib.sha256(conversion_bytes).hexdigest()):
+                    raise ValueError(f'Committed result differs for timed-out block {key}')
+                return dict(output=str(output), conversion=json.loads(conversion_bytes))
+
+            recovery_path = snapshot / 'recovery' / (key + '.json')
+            if recovery_path.exists():
+                previous = json.loads(recovery_path.read_text())
+                if previous['original_call_id'] != original_id or previous['content_id'] != key:
+                    raise ValueError(f'Saved recovery lineage differs for block {key}')
+                replacement_id = previous['replacement_call_id']
+            else:
+                replacement = await replacement_fn.spawn.aio(run_id, 'accepted-500-recovery', index, block)
+                replacement_id = replacement.object_id
+                receipt = dict(original_call_id=original_id, replacement_call_id=replacement_id,
+                               original_error=terminal_error, content_id=key, started_unix=time.time(),
+                               shard=index, timeout_seconds=5400)
+                write_json(recovery_path, receipt)
+                await volume.commit.aio()
+                print(json.dumps(dict(stage='recovered_converter_call', **receipt)), flush=True)
+        return await modal.FunctionCall.from_id(replacement_id).get.aio()
+
+    shards = await asyncio.gather(*(get_shard(*handle) for handle in handles))
     await volume.reload.aio()
     aggregate_record = snapshot / 'aggregate_call.json'
     if aggregate_record.exists():
