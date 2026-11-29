@@ -11,6 +11,15 @@ from .coverage_batch import read, save
 from .exact_pose_diagnostic import run_case, summarize
 
 
+def evaluate_parent(parent, source, pack, bundle, capture_contacts):
+    task, seed = parent["task_id"], parent["seed"]
+    if capture_contacts:
+        from .exact_contact_trace import run_contact_case
+
+        return run_contact_case(task, source, pack, bundle, seed)
+    return run_case(task, source, pack, bundle, False, seed, "train")
+
+
 def main():
     from data_pipeline.modular_coverage.selection import training_parents
 
@@ -23,6 +32,7 @@ def main():
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--revision", required=True)
     parser.add_argument("--workers", type=int, default=6)
+    parser.add_argument("--capture-contacts", action="store_true")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     if not 1 <= args.workers <= 8:
@@ -74,6 +84,7 @@ def main():
             "source_files_sha256": source_files,
             "manifest_sha256": coverage.sha(args.manifest),
             "planned": len(parents),
+            "capture_contacts": args.capture_contacts,
         },
     )
     rows = []
@@ -87,14 +98,12 @@ def main():
         with ProcessPoolExecutor(max_workers=args.workers) as pool:
             jobs = {
                 pool.submit(
-                    run_case,
-                    parent["task_id"],
+                    evaluate_parent,
+                    parent,
                     source,
                     pack,
                     isolated_bundle,
-                    False,
-                    parent["seed"],
-                    "train",
+                    args.capture_contacts,
                 ): parent
                 for parent in parents
             }
