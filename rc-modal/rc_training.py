@@ -71,6 +71,9 @@ def runtime_preflight(job_id: str):
     import torchvision
     import ultralytics
     from ultralytics import YOLO
+    subprocess.run([sys.executable, '-c', "import modal; v=modal.Volume.from_name('rc-data'); v.commit(); print('Child Modal commit PASS')"],
+                   env=dict(os.environ, PYTHONPATH='/pkg:/app:' + os.environ.get('PYTHONPATH', '')),
+                   check=True, timeout=60)
     rows = {}
     for name in ('yolo11s-seg.pt', 'yolo11s-pose.pt'):
         path = Path('/opt/weights') / name
@@ -80,14 +83,14 @@ def runtime_preflight(job_id: str):
     if ultralytics.__version__ != '8.4.216':
         raise RuntimeError('Pinned Ultralytics version mismatch')
     result = dict(status='PASS', gpu_training=False, ultralytics=ultralytics.__version__,
-                  torch=torch.__version__, torchvision=torchvision.__version__, assets=rows)
+                  torch=str(torch.__version__), torchvision=str(torchvision.__version__), assets=rows)
     save(safe_data('/data/training/' + job_id) / 'runtime_preflight.json', result)
     volume.commit()
     return result
 
 
 def bounded_command(command, timeout):
-    process = subprocess.Popen(command, env=dict(os.environ, PYTHONPATH='/app'),
+    process = subprocess.Popen(command, env=dict(os.environ, PYTHONPATH='/pkg:/app:' + os.environ.get('PYTHONPATH', '')),
                                cwd='/app', start_new_session=True)
     try:
         returncode = process.wait(timeout=timeout)

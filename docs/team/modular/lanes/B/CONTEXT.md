@@ -6,11 +6,10 @@ Artifact: certified immutable first-valid-10k snapshot, bounded real training sm
 Acceptance: python -m unittest discover -s training/modular_perception -p 'test_*.py'; cloud smoke must prove forward/backward on each rank and durable metrics/checkpoints. Losses are perception metrics, never harness scores.
 
 ## Current status
-Preparing isolated wrapper and snapshot approval gate. Read shared CONTEXT.md/HANDOFF_20261129.md. A lane CONTEXT.md does not exist yet (initial check); no eligible production run approved. Old label-pilot-20261129b and all earlier pilots excluded.
-No GPU jobs launched. ETA pending eligible 10k images and measured smoke throughput.
+Pinned CPU runtime and real child-process Volume commit PASS. Corrected pilot d is explicitly user-approved for separate runtime smokes only. Latest segmentation and pose smoke attempts c are submitted; actual per-rank forward/backward evidence pending. Production approval for first10k remains pending from A. Old buggy pilotb is excluded. ETA pending measured realGPU throughput.
 
 ## Budget ledger
-Additional allocation maximum: $350 total including GPU, CPU, RAM, retries, storage. Reserved $0; measured $0 (no new cloud work). No implicit retries. Guard timeout worst-case reservation before each launch and report any unexpected escalation. Coordinator tracks other lanes/workspace.
+Additional allocation maximum: $350 total including GPU, CPU, RAM, retries, storage. Pessimistically reserved about70.72USD after preparation and three smoke attempts perkind (cancelled/failed reservations retained); fullpair+freeze forecast stays below122USD. Actual cloud spend is not isolated by provider billing; successful runtimeCPU work and failed earlyGPU starts exist. No implicit retries. Guard timeout worst-case reservation before each launch and report any unexpected escalation. Coordinator tracks other lanes/workspace.
 
 ## Decisions and gates
 - Use external torchrun on 4 H100 for segment, global batch256,20 epochs,AMP,cache=ram,640px. Pose:1 H100,30 epochs. At least16CPUs.
@@ -55,3 +54,9 @@ Volume`rc-data`,cloud`/data/training/JOB/weights/{best.pt,last.pt,resume.pt,epoc
 CPUpreflight and posepilot smoke failed beforemodeltraining: safe_data incorrectly compared resolved Modal symlinkmount to literal `/data`. This is a wrapperpathguard bug, not a data/model failure. Fixed guard to validate logicalpath under/data and resolvedpath underresolved/data; snapshots preserve logical/data in YOLOyaml for crosscontainer portability. Segment a queuedcall beingstopped toavoidknownfailure; fresh Bsmokes b will retain previous reservations and each get newledgerentry. No successfulbackward hasbeenclaimed.
 
 2026-11-29T01:05:30.646069+00:00 — Mountfix retries submitted: segmentation b app`ap-xrY6KZYookYD9zRX4shBX6`,pose b app`ap-XjJGlKTIpDyOnfsI4jjvD2`; logs`/private/tmp/b-{seg,pose}-pilot-smoke-b.log`. Priorseg a explicitlystopped,priorpose a/runtimepreflight failedbeforetraining. Aactualapproval stillabsent; lastparent watermark2850 at01:04. 13focused testsPASS, including symlinkmount retainedlogicalpath,symlinkescape rejected and../traversal rejected. Fullproductiondatasetlogic nowpreserves stablelogical/data YAMLpath acrosscontainers. No fulltraining launched; actual backwardevidence stillpending. Additionalreserved inclbothretrycalls55.457USD,fullpair+freeze would remain<107USD.
+
+## Child runtime failure 2026-11-29T01:06:12.803368+00:00
+Pose b reached verified immutablepilot snapshot and real model loading, then failedbeforetraining because subprocess PYTHONPATH overrode Modal injected `/pkg`, so `import modal` was unavailable. Fixed subprocess PYTHONPATH to preserve `/pkg:/app` and inheritedpaths. Added CPUpreflight that actually imports Modal and commitsVolume from a childprocess beforeGPUscale. Segment b queuedcall stopped toavoidknownfailure; no actualbackward successclaimed. Existingpilot immutablecopies remainhashverified and reused; freshjobIDs/reservationsrequired.
+
+## CPU runtime PASS 2026-11-29T01:07:44.049177+00:00
+Durable `/data/training/b-runtime-preflight-20261129b/runtime_preflight.json`: actual childprocess importedModal and committedrc-data, then bothofficialpretrainedassets loaded. torch2.9.1+cu128,torchvision0.24.1+cu128,Ultralytics8.4.216. Segassetsha1caa81c0195412efa411b632bcfb8c184939dddb6ae41f6a80c41b211ff257c3 (20,669,228bytes),poseassetsha1060bda4a27012060eca246f9b2adeea22eabb045a1e58f8d229be29b7ebc2ba (20,373,161bytes). Remote preflightPASS; localclient reporting hitTorchVersion-deserialization becausePyTorch isabsentlocally. Converted runtimeversions toplainstrings tofix reporting. ActualGPU smokes c nowlaunched, `/private/tmp/b-{seg,pose}-pilot-smoke-c.log`; priorGPU failures allbeforebackward.
