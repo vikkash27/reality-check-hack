@@ -85,3 +85,7 @@ The integration owner added a certified 500-episode F milestone ahead of the 1,0
 ## Allocation fallback
 
 The one-GPU production deployment defaults to H100. The operator may redeploy the same stamped source with `RC_ACT_PRODUCTION_GPU=L4` or `RC_ACT_PRODUCTION_GPU=A10` when the exact qualified production call has spent over five minutes waiting for a device. Verify queue and runner counters and the same call first. Cancel the superseded call and confirm its terminal state before spawning one replacement. Use the exact numbered, committed checkpoint as the resume parent if one exists. Otherwise retain the same certified data and start a fresh run ID. The launch receipt records the requested selector, and the runtime probe records CUDA device names. No fallback work is dispatched before F data certification and perception/v0 priority clearance.
+
+## Current release gates
+
+The integration owner froze a fresh 20-case team-authored gate and the public scoring seeds. Keep those cases and seeds out of demonstrations, DAgger, learner inputs, normalization and checkpoint selection. Use the frozen cases for final candidate evidence. A trained candidate needs at least 6/8 actual public successes, zero protective stops, and at least 4/20 fresh held-out successes. Keep the earlier matched improvement against the primary where applicable. The public baseline primitive lock remains in force. These release criteria do not change the certified 500-episode production intake or the one-device resource and priority rules.
