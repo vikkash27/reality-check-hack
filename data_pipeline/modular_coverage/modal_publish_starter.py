@@ -46,6 +46,7 @@ async def publish(run_id='f-demo-production-20261129-0139'):
         await asyncio.sleep(30)
     export_fn = modal.Function.from_name('rc-modular-f-demos', 'export_shard')
     handles = []
+    handle_ids = []
     for index in range(0, 500, 32):
         block = rows[index:index + 32]
         key = content_id(block)
@@ -63,7 +64,8 @@ async def publish(run_id='f-demo-production-20261129-0139'):
             write_json(record, dict(call_id=call.object_id, content_id=key, parent_ids=[row['parent_id'] for row in block], owner='accepted-500-publisher'))
             await volume.commit.aio()
         handles.append(call)
-    write_json(snapshot / 'export_calls.json', [call.object_id for call in handles])
+        handle_ids.append(json.loads(record.read_text())['call_id'])
+    write_json(snapshot / 'export_calls.json', handle_ids)
     await volume.commit.aio()
     shards = await asyncio.gather(*(call.get.aio() for call in handles))
     await volume.reload.aio()

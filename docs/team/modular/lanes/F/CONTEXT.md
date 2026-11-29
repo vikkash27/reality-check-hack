@@ -73,3 +73,13 @@ Initial app `ap-y3LwHAudjH21A5IgPlbDoW` failed local parent selection because th
 ## Next action
 
 Keep the existing source call and converter handles under observation. Publish exact 500 membership, READY, conversion/provenance hashes and timestamp to G2 as soon as certified. Follow with immutable 1,000 and 3,000 milestones. Report the first completed 32-episode conversion timing, capped source throughput, remaining ETA and actual spend. Preserve the capacity gate and the closed real-proxy error until the parent changes them.
+
+## 500 membership and publisher recovery
+
+The exact 500-source membership froze at 02:11:40.508 GMT with 500 unique parents and 500 unique seeds. Its SHA256 is `87769a3f3c2e89780d15332f88b6326974ca6238cf10517a310f0a6ecce2b6d7`. This is the source membership receipt. Dataset READY remains pending conversion.
+
+The first publisher failed at 02:11:44 with `AttributeError` while reading `.object_id` from an unhydrated `FunctionCall.from_id` handle. It had already saved the correct 20-episode tail call `fc-01M8JH54M1T43THF2VRY5HT9G1`, content `93efe87b85d2b8cb54f7d0977a4128d2de2b1f525655b856e5628adf56831c11`. The failure was bookkeeping and preserved every source and converter.
+
+The corrected publisher retains known IDs as strings. Recovery root `fc-01M8JHD1QFVQCRMPQGNXCNJDBP` started at 02:16:03.131 GMT in the same publisher app. It independently matched the saved tail's 20 parent IDs to the frozen membership and reused that healthy call. Readback of `accepted-500/export_calls.json` confirmed 16 unique original converter IDs, including that same tail. No tail or full block was duplicated. The source root and provider cap stayed unchanged.
+
+E's complete train-only source handoff is preserved in `evidence/corrected-expert-intake.json`. It pins Core `40a145350771da3d3dfbfc56b4566348c97f80a4`, carried release kinematics and adapter fingerprint `636383a2ee46cf9555d61090b7a034a6328c3f4ae2f36b91f503cf750946588f`. A future route still needs F's integrated recorder/camera roundtrip and parent capacity clearance. The existing producer remains pinned. Fresh confirmation seeds 901107 and 903113 and public scoring seeds 900000–900003 have zero intersection with the deployed 10,000-parent plan, independently checked by the parent.

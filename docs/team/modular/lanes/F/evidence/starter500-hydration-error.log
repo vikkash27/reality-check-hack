@@ -1,0 +1,24 @@
+2026-11-29 02:08:38+00:00 fc-01M8JG5F2BFATDYHZMTG3J8GAA {"stage": "waiting_for500", "accepted": 462, "observed_unix": 1795918118.1177835}
+2026-11-29 02:09:08+00:00 fc-01M8JG5F2BFATDYHZMTG3J8GAA {"stage": "waiting_for500", "accepted": 473, "observed_unix": 1795918148.4753053}
+2026-11-29 02:09:38+00:00 fc-01M8JG5F2BFATDYHZMTG3J8GAA {"stage": "waiting_for500", "accepted": 484, "observed_unix": 1795918178.9515712}
+2026-11-29 02:10:09+00:00 fc-01M8JG5F2BFATDYHZMTG3J8GAA {"stage": "waiting_for500", "accepted": 484, "observed_unix": 1795918209.159665}
+2026-11-29 02:10:39+00:00 fc-01M8JG5F2BFATDYHZMTG3J8GAA {"stage": "waiting_for500", "accepted": 496, "observed_unix": 1795918239.7683926}
+2026-11-29 02:11:10+00:00 fc-01M8JG5F2BFATDYHZMTG3J8GAA {"stage": "waiting_for500", "accepted": 496, "observed_unix": 1795918270.0105367}
+2026-11-29 02:11:44+00:00 fc-01M8JG5F2BFATDYHZMTG3J8GAA Traceback (most recent call last):
+2026-11-29 02:11:44+00:00 fc-01M8JG5F2BFATDYHZMTG3J8GAA   File "/pkg/modal/_runtime/container_io_manager.py", line 987, in handle_input_exception
+2026-11-29 02:11:44+00:00 fc-01M8JG5F2BFATDYHZMTG3J8GAA     yield
+2026-11-29 02:11:44+00:00 fc-01M8JG5F2BFATDYHZMTG3J8GAA   File "/pkg/modal/_container_entrypoint.py", line 151, in run_input_async
+2026-11-29 02:11:44+00:00 fc-01M8JG5F2BFATDYHZMTG3J8GAA     value = await io_context.call_function_async()
+2026-11-29 02:11:44+00:00 fc-01M8JG5F2BFATDYHZMTG3J8GAA             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 02:11:44+00:00 fc-01M8JG5F2BFATDYHZMTG3J8GAA   File "/pkg/modal/_runtime/container_io_manager.py", line 292, in call_function_async
+2026-11-29 02:11:44+00:00 fc-01M8JG5F2BFATDYHZMTG3J8GAA     value = await expected_coro
+2026-11-29 02:11:44+00:00 fc-01M8JG5F2BFATDYHZMTG3J8GAA             ^^^^^^^^^^^^^^^^^^^
+2026-11-29 02:11:44+00:00 fc-01M8JG5F2BFATDYHZMTG3J8GAA   File "/root/modal_publish_starter.py", line 66, in publish
+2026-11-29 02:11:44+00:00 fc-01M8JG5F2BFATDYHZMTG3J8GAA     write_json(snapshot / 'export_calls.json', [call.object_id for call in handles])
+2026-11-29 02:11:44+00:00 fc-01M8JG5F2BFATDYHZMTG3J8GAA                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29 02:11:44+00:00 fc-01M8JG5F2BFATDYHZMTG3J8GAA   File "/root/modal_publish_starter.py", line 66, in <listcomp>
+2026-11-29 02:11:44+00:00 fc-01M8JG5F2BFATDYHZMTG3J8GAA     write_json(snapshot / 'export_calls.json', [call.object_id for call in handles])
+2026-11-29 02:11:44+00:00 fc-01M8JG5F2BFATDYHZMTG3J8GAA                                                 ^^^^^^^^^^^^^^
+2026-11-29 02:11:44+00:00 fc-01M8JG5F2BFATDYHZMTG3J8GAA   File "/pkg/modal/_object.py", line 310, in object_id
+2026-11-29 02:11:44+00:00 fc-01M8JG5F2BFATDYHZMTG3J8GAA     raise AttributeError(f"Attempting to get object_id of unhydrated {self}")
+2026-11-29 02:11:44+00:00 fc-01M8JG5F2BFATDYHZMTG3J8GAA AttributeError: Attempting to get object_id of unhydrated FunctionCall.from_id('fc-01M8JFSD1DYQAHHM7T04D17SSB')
