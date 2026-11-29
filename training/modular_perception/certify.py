@@ -14,7 +14,7 @@ def approved_shards(approval, *, volume_root=Path('/data')):
     if approval.get('schema') != 'modular-production-approval-v1' or approval.get('status') != 'APPROVED':
         raise ValueError('A must explicitly approve the corrected production run')
     run_id = approval['production_run_id']
-    if not run_id or Path(run_id).name != run_id or 'pilot' in run_id.lower():
+    if not run_id or run_id in ('.', '..') or Path(run_id).name != run_id or 'pilot' in run_id.lower():
         raise ValueError('Only a new production run is eligible, never a pilot')
     run_root = (volume_root / 'frames' / run_id).resolve()
     if Path(approval['run_root']).resolve() != run_root:

@@ -19,7 +19,7 @@ import modal
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from training.modular_perception.launch import PROFILES, reserve, reservation
+from training.modular_perception.launch import PROFILES, reserve, reservation, artifact_path
 
 app = modal.App('rc-modular-perception-training-b')
 volume = modal.Volume.from_name('rc-data', create_if_missing=False)
@@ -49,10 +49,7 @@ def save(path, row):
 
 
 def safe_data(path):
-    path = Path(path).resolve()
-    if not path.is_relative_to('/data') or path == Path('/data'):
-        raise ValueError('All immutable artifacts must live below rc-data /data')
-    return path
+    return artifact_path(path)
 
 
 @app.function(image=cpu_image, cpu=(2, 2), memory=(16384, 16384),

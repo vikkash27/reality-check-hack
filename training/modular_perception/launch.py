@@ -57,3 +57,13 @@ def reserve(path, job_id, profile, *, deadline_utc):
         return ledger
     finally:
         lock.rmdir()
+
+
+def artifact_path(path, *, root=Path('/data')):
+    """Retain stable mount spelling while rejecting traversal and symlink escape."""
+    path = Path(os.path.abspath(str(path)))
+    root = Path(root).absolute()
+    if (not path.is_relative_to(root) or path == root or
+            not path.resolve().is_relative_to(root.resolve())):
+        raise ValueError('All immutable artifacts must live below the assigned Volume root')
+    return path

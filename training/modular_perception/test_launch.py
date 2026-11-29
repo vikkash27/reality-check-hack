@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 from data_pipeline.modular_perception.capture import PACK_REVISION
 from training.modular_perception.certify import approved_shards, freeze
-from training.modular_perception.launch import PROFILES, reserve, reservation
+from training.modular_perception.launch import PROFILES, reserve, reservation, artifact_path
 
 
 class Admission(unittest.TestCase):
@@ -44,6 +44,19 @@ class Admission(unittest.TestCase):
             with patch('training.modular_perception.certify.verify_shard', return_value=({'label_writer_sha256':'c'*64}, [])):
                 with self.assertRaisesRegex(ValueError, 'unapproved writer'):
                     list(approved_shards(approval, volume_root=Path(tmp)))
+
+
+class MountPaths(unittest.TestCase):
+    def test_modal_symlink_mount_keeps_logical_path(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            actual = Path(tmp)/'actual'; actual.mkdir()
+            mount = Path(tmp)/'data'; mount.symlink_to(actual, target_is_directory=True)
+            self.assertEqual(artifact_path(mount/'datasets/v1', root=mount), mount/'datasets/v1')
+            (actual/'escape').symlink_to(Path(tmp).parent, target_is_directory=True)
+            with self.assertRaises(ValueError):
+                artifact_path(mount/'escape/other', root=mount)
+            with self.assertRaises(ValueError):
+                artifact_path(mount/'../other', root=mount)
 
 
 class Allocation(unittest.TestCase):
