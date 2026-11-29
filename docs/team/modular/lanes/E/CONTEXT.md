@@ -25,3 +25,7 @@ Setup took 9 seconds to coordinator readiness. Completed CPU cases took about 57
 ## 01:37 GMT storage isolation
 
 New trained evaluations write only to the dedicated Modal Volume `rc-eval-coverage` in `main`. Both historical applications continue writing to their original `rc-data` paths. Case and initial run identity stay immutable. A changed retry or telemetry wrapper has its own hash and call receipt and can fill missing cases when controller, engine, harness and case identity are identical. Nine focused tests pass. At the last mature-time sample the two references had 214 and 272 rows, with full-minute durable throughput varying from 17 to 46 cases per run. No shared Volume commit cause has been established.
+
+## 01:40 GMT trained admission
+
+Core and E both require exact production validation proofs before the first rollout. The frozen receipt and weight manifest must agree per head on checkpoint SHA, snapshot SHA, evaluated and certified validation counts, and finite held-out mAP50. Segmentation mask mAP50 must exceed 0.70 and fixture keypoint mAP50 must exceed 0.60. Scope remains public practice and team-authored coverage. Earliest eligible pair still pending.

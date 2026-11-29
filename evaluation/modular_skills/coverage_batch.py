@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 import json
+import re
 from pathlib import Path
 
 from .coverage import (
@@ -53,7 +54,7 @@ def controller_identity(policy, weights, sdk, revision):
 
 
 def trained_release(receipt_path, controller, weights):
-    """Require the production export receipt and the exact bytes it certifies."""
+    """Require certified production models and exact held-out validation for each head."""
     receipt = read(receipt_path)
     if (receipt["schema"] != "modular-trained-candidate-v1"
             or receipt["observation_only"] is not True
@@ -64,22 +65,42 @@ def trained_release(receipt_path, controller, weights):
     if certified != receipt["files"]:
         raise ValueError("Current source or weights differ from the frozen export receipt")
     manifest = read(weights / "modular_perception.json")
+    snapshots = receipt["snapshot_sha256_by_kind"]
+    validation = receipt["validation"]
     if (manifest["schema"] != "modular-perception-onnx-v1"
             or manifest["production_eligible"] is not True
-            or manifest["snapshot_sha256"] != receipt["snapshot_sha256"]):
-        raise ValueError("Expected the certified production snapshot for both trained models")
+            or manifest["snapshot_sha256"] != receipt["snapshot_sha256"]
+            or manifest["snapshot_sha256_by_kind"] != snapshots
+            or manifest["validation"] != validation):
+        raise ValueError("Expected verified validation for both exact production snapshots")
     training = {}
-    for kind in ("segment", "pose"):
+    for kind, metric, threshold in (
+        ("segment", "metrics/mAP50(M)", 0.70), ("pose", "metrics/mAP50(P)", 0.60),
+    ):
         descriptor = receipt["training"][kind]
         model = manifest[kind]
         if (descriptor["production_eligible"] is not True
+                or descriptor["snapshot_sha256"] != snapshots[kind]
                 or model["sha256"] != descriptor["onnx_sha256"]
                 or model["source_checkpoint_sha256"] != descriptor["source_checkpoint_sha256"]
                 or controller["weight_sha256"].get(model["file"]) != model["sha256"]):
             raise ValueError(f"{kind} is not the certified frozen production checkpoint")
+        proof = validation[kind]
+        images = proof["evaluated_images"]
+        score = proof["metrics"].get(metric)
+        if (proof["schema"] != "modular-perception-validation-v1" or proof["status"] != "PASS"
+                or proof["task"] != kind or proof["split"] != "val" or proof["production_eligible"] is not True
+                or proof["source_checkpoint_sha256"] != descriptor["source_checkpoint_sha256"]
+                or proof["validation_snapshot_sha256"] != snapshots[kind]
+                or type(images) is not int or images < 1 or proof["certified_heldout_images"] != images
+                or not re.fullmatch(r"[0-9a-f]{64}", proof["receipt_sha256"])
+                or type(score) not in (float, int) or not threshold < score <= 1):
+            raise ValueError(f"{kind} lacks exact held-out {metric} strictly above {threshold:.2f}")
         training[kind] = descriptor
-    return {"receipt_sha256": sha(receipt_path), "snapshot_sha256": receipt["snapshot_sha256"],
-            "training": training}
+    return {
+        "receipt_sha256": sha(receipt_path), "snapshot_sha256": receipt["snapshot_sha256"],
+        "snapshot_sha256_by_kind": snapshots, "validation": validation, "training": training,
+    }
 
 
 def case_bank(bundle):

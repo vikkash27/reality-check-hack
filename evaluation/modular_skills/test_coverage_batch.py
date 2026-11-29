@@ -50,28 +50,54 @@ class CoverageBatchTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "different case bank"):
             verify_resume(spec, dict(spec, cases=spec["cases"][:1]))
 
-    def test_trained_receipt_requires_both_production_artifacts(self):
-        descriptor = {"production_eligible": True, "onnx_sha256": "onnx", "source_checkpoint_sha256": "pt"}
+    def test_trained_receipt_requires_exact_validation_above_both_thresholds(self):
+        descriptor = {"production_eligible": True, "onnx_sha256": "onnx", "source_checkpoint_sha256": "pt",
+                      "snapshot_sha256": "data"}
         controller = {"revision": "source", "files_sha256": {}, "weight_sha256": {
             "modular_perception.json": "manifest", "segment.onnx": "onnx", "pose.onnx": "onnx",
         }}
-        receipt = {"schema": "modular-trained-candidate-v1", "observation_only": True, "snapshot_sha256": "data",
+        snapshots = {"segment": "data", "pose": "data"}
+        validation = {
+            kind: {"schema": "modular-perception-validation-v1", "status": "PASS",
+                   "task": kind, "split": "val", "production_eligible": True,
+                   "source_checkpoint_sha256": "pt", "validation_snapshot_sha256": "data",
+                   "evaluated_images": 4, "certified_heldout_images": 4,
+                   "metrics": {metric: score}, "receipt_sha256": "a" * 64}
+            for kind, metric, score in (
+                ("segment", "metrics/mAP50(M)", 0.71), ("pose", "metrics/mAP50(P)", 0.61),
+            )
+        }
+        receipt = {"schema": "modular-trained-candidate-v1", "observation_only": True,
+                   "snapshot_sha256": "data", "snapshot_sha256_by_kind": snapshots,
                    "challenger_revision": "source", "training": {"segment": descriptor, "pose": descriptor},
+                   "validation": validation,
                    "files": {f"weights/{path}": digest for path, digest in controller["weight_sha256"].items()}}
         manifest = {"schema": "modular-perception-onnx-v1", "production_eligible": True,
-                    "snapshot_sha256": "data", **{
-                        kind: {"file": f"{kind}.onnx", "sha256": "onnx", "source_checkpoint_sha256": "pt"}
-                        for kind in ("segment", "pose")
-                    }}
+                    "snapshot_sha256": "data", "snapshot_sha256_by_kind": snapshots, "validation": validation,
+                    **{kind: {"file": f"{kind}.onnx", "sha256": "onnx", "source_checkpoint_sha256": "pt"}
+                       for kind in ("segment", "pose")}}
         with tempfile.TemporaryDirectory() as temporary:
             directory = Path(temporary)
             receipt_path = directory / "receipt.json"
+            manifest_path = directory / "modular_perception.json"
             save(receipt_path, receipt)
-            save(directory / "modular_perception.json", manifest)
+            save(manifest_path, manifest)
             self.assertEqual(trained_release(receipt_path, controller, directory)["snapshot_sha256"], "data")
             descriptor["production_eligible"] = False
             save(receipt_path, receipt)
             with self.assertRaisesRegex(ValueError, "certified frozen production checkpoint"):
+                trained_release(receipt_path, controller, directory)
+            descriptor["production_eligible"] = True
+            validation["pose"]["metrics"]["metrics/mAP50(P)"] = 0.60
+            save(receipt_path, receipt)
+            save(manifest_path, manifest)
+            with self.assertRaisesRegex(ValueError, r"pose.*strictly above 0.60"):
+                trained_release(receipt_path, controller, directory)
+            validation["pose"]["metrics"]["metrics/mAP50(P)"] = 0.65
+            validation["pose"]["source_checkpoint_sha256"] = "wrong-checkpoint"
+            save(receipt_path, receipt)
+            save(manifest_path, manifest)
+            with self.assertRaisesRegex(ValueError, r"pose.*strictly above 0.60"):
                 trained_release(receipt_path, controller, directory)
 
     def test_parses_policy_watchdog_separately_from_physics_end(self):

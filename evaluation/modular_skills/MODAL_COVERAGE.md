@@ -14,7 +14,7 @@ modal run --detach --profile vikkash27 --env main \
   --receipt /absolute/path/to/job-receipt.json
 ```
 
-For learned builds the trained receipt checks both production descriptors and every source and weight file against the frozen export. Omit that argument for archived comparison references.
+For learned builds the trained receipt checks both production descriptors and every source and weight file against the frozen export. Both exact checkpoint proofs must cover all certified validation images. Segmentation mask mAP50 must exceed 0.70 and fixture pose keypoint mAP50 must exceed 0.60. Omit that argument for archived comparison references.
 
 Record the printed app ID, function call ID and Volume prefix. The detached coordinator schedules at most 64 concurrent two-vCPU cases. Each attempt reserves 300 seconds and 4 GiB. Each case can retry twice and returns an existing committed row unchanged. Check the current shared spend plus outstanding reservations before launching. The local cap checks the configured lane allowance and batch reservation. It does not query live account billing. The complete 576-case reservation is about $18.25 at the recorded rates before image-building and storage costs.
 
