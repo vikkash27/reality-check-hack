@@ -1,0 +1,114 @@
+{
+  "protocol": "modular-coverage-physics-v1",
+  "harness_revision": "c6fae33c0eb2edd7122ca5a9a8aa9c29744939e8",
+  "harness_sha256": {
+    "coverage.py": "8213cfa0d58f13e252b34b71af8760802d9b13218d192a6407e64980b222edcf",
+    "coverage_policy.py": "79aee9db0ab5f3c2aef373c34a9fc466ee36a11dd726bb5de4dfbc6a8f499953"
+  },
+  "runtime": {
+    "engine_dir": "/Users/vikkash/.codex/worktrees/modular-integration/reality-check-hack/.local/contestant-pack/engine",
+    "bundle_published_from": "60b22acaa2deda6b93b18d8af04e178f62a7c561",
+    "engine_image_id": "sha256:099424b5ca365e5f197f37301ebe0935b0f8a232a02c7ec01eb13351a9b43d17",
+    "engine_uv_lock_sha256": "127c8fa9b70ff84d1aff4c0008c981c83edce80c09a38ee6774e608cbea01e2a",
+    "mujoco": "4.0.1",
+    "numpy": "2.4.6",
+    "python": "3.11.15",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "mujoco_gl": "cgl",
+    "render_offsamples": 0,
+    "motion_sha256": "53c557cdd638f2874b519321acdf40037d55da2de9baeed61725c56f119c6a7e"
+  },
+  "controller": {
+    "kind": "observation_only_policy",
+    "entry_point": "transfer_dispatch.policy:TransferDispatchPolicy",
+    "revision": "753637115dd28c9a50d810723d1a7d83cf37e991",
+    "files_sha256": {
+      "ATTRIBUTION.md": "2666253b3a1e2eaf3e88f7041b89d29564fe8c363da04d7a9653010359bf1a6d",
+      "bolt_transport/__init__.py": "ff2cae12a3cab084fc784f9d8b4dc5720310c348bbdfc85d8b16cda6f350b5e8",
+      "bolt_transport/controller.py": "10d6bd43f6a73672f7d21746fba4a6f2596b07fd0f5e1bc2bbb95154b749d248",
+      "bolt_transport/entrypoint.py": "31670fee9983065dad262ae1d733f48e3d42d97646cc1ba547bc5e246d3c8594",
+      "bolt_transport/pose.py": "8efa99e096315d9304909d78b77a90e9c467b3213025de5899443dbcca643eb9",
+      "challenger.py": "06003d31a1ea0ae7b65b5827895a231f38bb34a9636d80df232fb20748b456e4",
+      "clipped_tray.py": "571381bf1ffbdd8d489b08abae9762ace509b088fab4707beeca49e6a1cd4901",
+      "combined/__init__.py": "1c5b58604c5e6e2c6899893a4a0f5179a48a894c8a054a69575475be7868e8bc",
+      "combined/policy.py": "8cc3e35bd8aa191add156b069ef17206c491ce4ab1e94ca2bb90771fa49c8be1",
+      "fastener_goals/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fastener_goals/grounding.py": "fee0e207dee02ee9f8e5d1f5b6e0d9d57ba870c834d6bd3399e2a9ef9fd1adf4",
+      "fastener_goals/policy.py": "419a3a1548424b1e9fa54ef104717ef6b46d269cb090d1cabf2093f388123575",
+      "fixture/__init__.py": "41cf7a68dd805a5d0db3494c2e295423545867ed5e346138b36383ac466bb6f1",
+      "fixture/bolt.py": "4a707c438dec16ac8352a5c195fcb11753f1bc1bad929f7265657bf0faf3cddb",
+      "fixture/bolt_identity.py": "34b2b52483f5302865021c5dbe97a547c4766d6a7820811fe453d0856a4e6fcc",
+      "fixture/clearance.py": "787534493da8f79c83cbe3d72a5d769e4c2043019f284820a2a512957a29a059",
+      "fixture/guarded.py": "a7eda9b25628414a320aef5cd9b44a850f46ab65ca5d188fe8ce405c5f8a707a",
+      "fixture/intent.py": "96220308222d43becd1b9bfb162affda103f428f8942142e9d1e80c3b6126599",
+      "fixture/nut.py": "d3d6053c9be143896aec933c7c9ba2c46be3ac7448964a1e3ff0bd070183b1b8",
+      "fixture/perception.py": "423af34469c92a7eebaceddfe57637523d97af6b799ebee2891ae118be1fc419",
+      "fixture/policy.py": "88754a0811dd8aacc7f8ce430f3240f6dbbab1662149f5071ace9ed165c903ea",
+      "hybrid/__init__.py": "89b2d99dc40d9a007ba2ddd06ba212ede9a7e49bc1dd688d11018a64c93353c6",
+      "hybrid/planner.py": "b16826da0072edaed1b394e218b6eaf3bbe6598bbcf1cfc1c7500f12105a3b07",
+      "hybrid/policy.py": "9d9beb176a15edd165b515104dd024acc4a728f73303cc8c2258305f937c4cdb",
+      "kinematics.py": "50556d2e72ec56760f7d5f016e6f9d17c334085c04c4a39fd534b6284d94ded5",
+      "kit_choice.py": "0c9b48c38e804145bd94cfe81c0f314a28183b486fcc3c99a68ab80a18f951c5",
+      "manifest.json": "c7a33c0904f8a090a51a7ba79fffaf7958c15540553550b478233e9a2b1c8590",
+      "parameters.py": "46bcd900fb9959da8637933469694ee8992967ef90dcc205c4219c8f27c9636d",
+      "registration.py": "8a7a26594394712adad6ac39fa55ae9c990fd7c928ef9a6f9b411e24abb1c836",
+      "scripts/make_example_weights.py": "4e45a043fb78e6bb1302d71a9a1c7b26cdc467b8d9a45a5abc85a00182d7623d",
+      "scripts/sample_obs/goal-left.jpg": "c7d2f1cc8901850485118a52fcbfa646f30daa6eba915896c4d051c6d2dd6729",
+      "scripts/sample_obs/goal-right.jpg": "5614c888da0bcdbba654f455f5c1675f2a0dbefff9b62435b56661043b3ee316",
+      "scripts/sample_obs/goal-wrist.jpg": "c1f576964927283877fece2f186abd979816a88d9d2f668f4f079ca203f4f8f9",
+      "scripts/sample_obs/left.jpg": "01ce1527c5614c943ee4ecafe782c14ba3350689479f11f32a2d3896951cfba2",
+      "scripts/sample_obs/right.jpg": "fe0fda38b20502cc0191b6c18a47f5a2d5f72bbf72e9451ee8e4400fee143376",
+      "scripts/sample_obs/wrist.jpg": "5d3dc7a3d2d11a9e8c94e740dd59a99edcedfdb2a3b8200a22db6e343f9f5217",
+      "scripts/selftest.py": "e079a54c1a25707cb2e4fa2048993d96959e63f47fdc3393adc4ff280785a906",
+      "spatial_tray.py": "bb7d71e8fe7fb73f0df6b3965632009e6c546a5527158238c88146385a04a124",
+      "transfer_dispatch/__init__.py": "fca08260a2f1809be9d659d37f782763bd7ac44a8ae875abadeed15a229b44df",
+      "transfer_dispatch/constraints/__init__.py": "2a064c096434d3c397f0d104f4a020542cbcf8dc33d9da5a3b0aeab3b49e61b7",
+      "transfer_dispatch/constraints/controller.py": "97e605ec218791405edf2f58bd2877111b509e021afc9a0227e6f3cd52534092",
+      "transfer_dispatch/constraints/vision.py": "a62528eab87faafe084b744497262c8f4bc0c1512f7d13c73b4619e52743a59b",
+      "transfer_dispatch/goals.py": "401383e1ee8ce3254c79f8ab830f0a286c8e95ca7d9e06d57c7056f3467808a5",
+      "transfer_dispatch/observer.py": "584faa7076c8c41735def701cbe33f4685ee3df117aca286fe260b1a0466a5f5",
+      "transfer_dispatch/policy.py": "5f4244d121efb2e61deb1e9a25e7a74f99b666153486454f7134d9eed88f84ad",
+      "tray.py": "8dfa3c187ac148cbe1f1e9b3c40b2c3fd2e7ab3a34972058d9b27658454d6f94",
+      "tray_choice.py": "e249d938fe5caffe413891bae976eea690a47fab1282958a5eb62ac70d97f7d9",
+      "vision.py": "954b554113f5b4f4a5f153f0842f3e0ea68ccd171953a075c46ed45c2d9427f3",
+      "washer.py": "47dd03b679e81f347d81bf63c40ea074d4387ebf48e7750a8f89367ce50fc37c",
+      "washer_rim.py": "c4512483e8275f2a707b89c44f1b48840fbbf1a8848c4d7c34394d1101612a25"
+    },
+    "weight_sha256": {
+      "calibration.npz": "a52fd0e9b106abe1fd365b623806644de684725c87555915fe491c435ce78060",
+      "config.json": "1b26003df8de81bf0759dc4ce33142e23464eaf5350ada084bf5274695da6ef5"
+    },
+    "sdk_sha256": {
+      "__init__.py": "720910294f5c73927a7128fa9c74ed01d9e6b321919d3158575e123292f373b8",
+      "__main__.py": "daba1edec3395726da264293ebcc49e0165a428c6547b8f3bb601f1f61c649e0",
+      "contract.py": "c54299582a540ed4eb3441a7363d7a99ee97502e5b9e7b4ab6f62da761c222b1",
+      "policy.py": "8297f5184adfb1c40b0b36711fc7fb4ce8e041197f92d8d85ca7fd0d791555f2",
+      "server.py": "28b4ba407eaf3db2615df59580f17227db45f0080dc817773ac8f3492b8a7998",
+      "transport.py": "03d36eb23a4f266872552a6a3647dd8641213b2bd548de1cc50c594bc929e968"
+    },
+    "fingerprint_sha256": "c014f9f3ab9a98d1b6f3352469876ebf434037ac710f53444d2e8bd1f70f061d"
+  },
+  "manifest_sha256": "504ee00fbab9a76861dd956774d5db77c66c2e7db16fa19d90b41ff7f5339d08",
+  "coverage_pack_sha256": {
+    "ours_coverage.json": "faadf7b0b495f31727b28456375a070b76fab1bf0fab93d65ec35949d5e09aef",
+    "profiles/eval.json": "f5f8b1adbc438c780d21c262eb938630605f5db8459452f5ca24a341c93201a6",
+    "tasks.txt": "f20117420e1d49f642b46b5c98e46932c963477cb2f0960648a8eeae1451db73"
+  },
+  "case_config": {
+    "panel": "coverage",
+    "tasks": [
+      "ours_pocket_n24",
+      "ours_b16_n24_ord_n",
+      "ours_n24_n36",
+      "ours_tray_n36_hole_b24",
+      "ours_washer_on_b24"
+    ],
+    "seeds": [
+      900000
+    ],
+    "profile": "eval",
+    "safety": "enforce",
+    "max_steps": 1200,
+    "expected": 5
+  }
+}

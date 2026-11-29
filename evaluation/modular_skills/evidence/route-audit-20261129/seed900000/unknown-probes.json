@@ -1,0 +1,247 @@
+[
+  {
+    "instruction": "Relocate the unknown sprocket to the far ledge.",
+    "initial_gripper": 0.9967845165201435,
+    "colour_grammar_matched": false,
+    "legacy_plan": {
+      "skills": []
+    },
+    "typed_status": "unsupported",
+    "typed_reason": "unrecognised_action_verb",
+    "diagnostics": {
+      "plan_source": "rules",
+      "plan": {
+        "skills": []
+      },
+      "stage": "hold",
+      "reason": "unrecognised_instruction",
+      "grasp_observed": false,
+      "release_observed": false,
+      "grounding_reason": null,
+      "inventory": [],
+      "placements": []
+    },
+    "number_of_actions": 16,
+    "first_action": {
+      "type": "joint_delta",
+      "values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gripper": 0.9967845165201435
+    },
+    "all_joint_deltas_zero": true
+  },
+  {
+    "instruction": "Put the sprocket in the tray.",
+    "initial_gripper": 0.9967845165201435,
+    "colour_grammar_matched": false,
+    "legacy_plan": {
+      "skills": []
+    },
+    "typed_status": "unsupported",
+    "typed_reason": "unsupported_part",
+    "diagnostics": {
+      "plan_source": "rules",
+      "plan": {
+        "skills": []
+      },
+      "stage": "hold",
+      "reason": "unrecognised_instruction",
+      "grasp_observed": false,
+      "release_observed": false,
+      "grounding_reason": null,
+      "inventory": [],
+      "placements": []
+    },
+    "number_of_actions": 16,
+    "first_action": {
+      "type": "joint_delta",
+      "values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gripper": 0.9967845165201435
+    },
+    "all_joint_deltas_zero": true
+  },
+  {
+    "instruction": "Seat the M42 nut in its matching hex pocket.",
+    "initial_gripper": 0.9967845165201435,
+    "colour_grammar_matched": false,
+    "legacy_plan": {
+      "skills": []
+    },
+    "typed_status": "resolved",
+    "typed_reason": null,
+    "diagnostics": {
+      "plan_source": "rules",
+      "plan": {
+        "skills": []
+      },
+      "stage": "hold",
+      "reason": "unrecognised_instruction",
+      "grasp_observed": false,
+      "release_observed": false,
+      "grounding_reason": "unresolved nut",
+      "inventory": [
+        {
+          "kind": "bolt",
+          "size": 24,
+          "xy": [
+            0.62192,
+            -0.27038
+          ],
+          "length_mm": 58.9,
+          "changed": 0.997,
+          "left_support": 0.0,
+          "error_px": 2.52
+        },
+        {
+          "kind": "nut",
+          "size": 30,
+          "xy": [
+            0.64531,
+            -0.52331
+          ],
+          "length_mm": 75.0,
+          "changed": 0.0,
+          "left_support": 0.0,
+          "error_px": 1.69
+        }
+      ],
+      "placements": []
+    },
+    "number_of_actions": 16,
+    "first_action": {
+      "type": "joint_delta",
+      "values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gripper": 0.9967845165201435
+    },
+    "all_joint_deltas_zero": true
+  },
+  {
+    "instruction": "Seat the M24 nut in its matching hex pocket.",
+    "initial_gripper": 0.9967845165201435,
+    "colour_grammar_matched": false,
+    "legacy_plan": {
+      "skills": []
+    },
+    "typed_status": "unsupported",
+    "typed_reason": "unsupported_part_selector:nut(m24)->hex_m30",
+    "diagnostics": {
+      "plan_source": "rules",
+      "plan": {
+        "skills": []
+      },
+      "stage": "hold",
+      "reason": "unrecognised_instruction",
+      "grasp_observed": false,
+      "release_observed": false,
+      "grounding_reason": "goal pocket unconfirmed",
+      "inventory": [
+        {
+          "kind": "nut",
+          "size": 24,
+          "xy": [
+            0.58662,
+            -0.27604
+          ],
+          "length_mm": 58.9,
+          "changed": 0.997,
+          "left_support": 0.0,
+          "error_px": 0.93
+        },
+        {
+          "kind": "nut",
+          "size": 30,
+          "xy": [
+            0.64531,
+            -0.52331
+          ],
+          "length_mm": 75.0,
+          "changed": 0.0,
+          "left_support": 0.0,
+          "error_px": 1.69
+        },
+        {
+          "kind": "nut",
+          "size": 12,
+          "xy": [
+            0.64059,
+            -0.48059
+          ],
+          "length_mm": 26.4,
+          "changed": 0.0,
+          "left_support": 0.0,
+          "error_px": 0.74
+        }
+      ],
+      "placements": []
+    },
+    "number_of_actions": 16,
+    "first_action": {
+      "type": "joint_delta",
+      "values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gripper": 0.9967845165201435
+    },
+    "all_joint_deltas_zero": true
+  },
+  {
+    "instruction": "Put the red block in the teal bin.",
+    "initial_gripper": 0.9967845165201435,
+    "colour_grammar_matched": true,
+    "legacy_plan": {
+      "skills": []
+    },
+    "typed_status": "unsupported",
+    "typed_reason": "unsupported_part",
+    "diagnostics": {
+      "route": "colour_relocation",
+      "goal": {
+        "colour": "red",
+        "shape": "block",
+        "relation": "inside_bin",
+        "support_colour": "teal"
+      },
+      "stage": "hold",
+      "reason": "colour_landmarks_unresolved"
+    },
+    "number_of_actions": 16,
+    "first_action": {
+      "type": "joint_delta",
+      "values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gripper": 0.9967845165201435
+    },
+    "all_joint_deltas_zero": true
+  }
+]
