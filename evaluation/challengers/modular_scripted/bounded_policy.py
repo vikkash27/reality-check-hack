@@ -1191,7 +1191,14 @@ class BoundedPolicy(TrainedGenericPolicy):
         self.act_seconds += monotonic() - start
         diag = self.diagnostics()
         signature = (self.route, self.last_phase, self.last_guard, self.fallback_count)
-        if signature != self.last_report and os.environ.get("RC_E_TRACE") == "1":
+        tracing = os.environ.get("RC_E_TRACE") == "1"
+        descent_sample = self.last_phase == "descend" and isinstance(
+            self.skill, GenericSkill
+        )
+        if tracing and descent_sample:
+            signature += (step // 32,)
+            diag["descent"] = self.skill.descent_telemetry()
+        if tracing and signature != self.last_report:
             print(
                 "RC_PHASE " + json.dumps(dict(step=step, **diag)),
                 file=sys.stderr,
