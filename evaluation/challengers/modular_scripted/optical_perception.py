@@ -97,7 +97,7 @@ def _pixels(image, cam, reference=None):
             x, y, w, h, area = stats[index].tolist()
             if not (35 <= area <= 7500 and 5 <= w <= 145 and 5 <= h <= 145):
                 continue
-            if min(x, y, 640 - x - w, 360 - y - h) <= 0:
+            if min(x, y, 640 - x - w, 360 - y - h) <= 4:
                 continue
             part = labels[y : y + h, x : x + w] == index
             ys, xs = np.nonzero(part)
@@ -182,6 +182,63 @@ def _parts(images, views, references):
             )
 
 
+@lru_cache(maxsize=1)
+def _seat_outlines():
+    shapes = []
+    for i, diameter in enumerate((0.020, 0.028, 0.035, 0.041, 0.051, 0.060)):
+        hexagon = i >= 3
+        if hexagon:
+            theta = np.arange(6) * np.pi / 3
+            corners = np.column_stack((np.cos(theta), np.sin(theta))) / np.cos(
+                np.pi / 6
+            )
+            circle = np.concatenate(
+                [
+                    a + (b - a) * np.linspace(0, 1, 8, endpoint=False)[:, None]
+                    for a, b in zip(corners, np.roll(corners, -1, axis=0))
+                ]
+            )
+        else:
+            theta = np.arange(48) * np.pi / 24
+            circle = np.column_stack((np.cos(theta), np.sin(theta)))
+        mouth = 0.004 if hexagon else 0.008
+        profiles = []
+        for radius, z in ((diameter / 2 + mouth, 0), (diameter / 2, -mouth)):
+            profiles.append(
+                ANCHORS[4 + i]
+                + np.column_stack((radius * circle, np.full(len(circle), z)))
+            )
+        shapes.append(profiles)
+    return shapes
+
+
+def _seat_center(i, uv, cam, distance, cyan):
+    # Fit the measured chamfer edge to the projected hole or hex aperture.
+    # Require support along the rim and reject a match to an unrelated line.
+    for profile in _seat_outlines()[i - 4]:
+        outline = np.rint(_project_fixture(profile, cam)).astype(int)
+        if np.any(outline.min(0) < 4) or np.any(outline.max(0) > [635, 355]):
+            continue
+        if min(np.ptp(outline, axis=0)) < 4:
+            continue
+        offsets = np.array([(x, y) for x in range(-3, 4) for y in range(-3, 4)])
+        pts = outline[None] + offsets[:, None]
+        u, v = pts[:, :, 0], pts[:, :, 1]
+        err = distance[v, u]
+        match = np.mean(err < 1.5, axis=1)
+        scores = np.mean(np.minimum(err, 5), axis=1) + 0.06 * np.linalg.norm(
+            offsets, axis=1
+        )
+        idx = scores.argmin()
+        if (
+            match[idx] >= 0.72
+            and np.mean(cyan[v[idx], u[idx]]) >= 0.70
+            and np.max(np.mean(err[idx].reshape(4, -1), axis=1)) < 2.9
+        ):
+            return uv + offsets[idx]
+    return None
+
+
 def _landmarks(image, cam):
     # Anchor projections only nominate patches. Corners and closed seat outlines
     # must each have independent local image evidence to receive confidence.
@@ -190,6 +247,7 @@ def _landmarks(image, cam):
     cyan = fixture(image)
     gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
     edges = cv2.Canny(gray, 18, 42)
+    distance = cv2.distanceTransform((edges == 0).astype(np.uint8), cv2.DIST_L2, 3)
     for i, uv in enumerate(projected):
         if not np.isfinite(uv).all() or not (10 <= uv[0] < 630 and 10 <= uv[1] < 350):
             continue
@@ -197,6 +255,10 @@ def _landmarks(image, cam):
         if cyan[y - 8 : y + 9, x - 8 : x + 9].mean() < 0.20:
             continue
         if 4 <= i < 10:
+            center = _seat_center(i, uv, cam, distance, cyan)
+            if center is not None:
+                points[i] = [*center, 0.9]
+                continue
             contours, _ = cv2.findContours(
                 edges[
                     y - 22 if y >= 22 else 0 : min(360, y + 23),
@@ -235,7 +297,7 @@ def _landmarks(image, cam):
 class OpticalPerception:
     """Call set_observation with the current wire images, goal images and proprio."""
 
-    revision = "optical-stereo-outline-v1"
+    revision = "optical-stereo-outline-v2"
 
     def __init__(self):
         self.goal_wire = None
