@@ -3,6 +3,14 @@
 ## Current decision — trained policies and held-out coverage
 
 
+### 02:22 GMT release ownership
+
+Release and budget belong to chat `01a2251b-7ca9-73c3-ad5d-f86c77297864` on the existing integration checkout at `3fa5e0c`. Its fresh Sol worker `/root/perception_b` owns the existing H100 and paired A10G calls. Training launch source is `2d2930d`, CPU export source `d4c7efe`, and prior B has relinquished at `f46476d`. First fast segmentation checkpoint exists on rc-perception-models under `training/ssd-active2520-fast-yolo11n-seg-8ep/weights/epoch0.pt`; B owns the pinned export and C owns the sensor-only experiment. Epoch 1 completed in 158 s with box/mask/cls/DFL losses 0.5855/0.8311/1.254/0.8184. First validation is due at epoch 2.
+
+A's new coordinator is `01a2251b-53b0-7780-b7de-73a89081a6be`. C/E/Skills is `01a2251b-448f-7e60-af93-d87ebadac781`. F and ACT have passed to `f_fresh` and `act_fresh`. At 02:21 F reported 679 accepted, 1,415 attempts, 100 recorders. The 500-member converted READY remains pending. D relinquished to C at `e20d4d4`. Active wrist inspection remains experimental: 36/140 valid seats and 0/292 invalid confirmed, with 36/296 XY estimates beyond the fitted bound. H is checking local release-verifier compatibility with the 20-case gate.
+
+At 02:23 the workspace meter was $59.00013 gross and $0 billed. The conservative existing allocations plus meter total $1,099.00 against $1,200. Latest public `c5ad9ea` was 4/8 with zero protective stops. Replay matched all eight initial/final states and scores, peak flange speed 0.39758 m/s. Its held-out stage remains sealed. No submission.
+
 ### 02:14 GMT status
 
 | Work | Evidence |
