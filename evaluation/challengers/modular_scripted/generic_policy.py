@@ -21,7 +21,7 @@ from .goal_assignment import (
     _standing_supported,
     infer_assignments,
 )
-from .perception import Perception
+from .perception import KEYPOINT_NAMES, Perception
 from .safety import guard
 from .servo import RetryBudget, fixture_to_base
 
@@ -168,9 +168,13 @@ class TrainedGenericPolicy(Policy):
     """Decode learned observations, execute, verify geometric progress and replan."""
 
     def load(self):
+        from .locked_primitives import require_frozen_assets
+
         weights = Path(os.environ.get("RC_WEIGHTS_DIR", "/weights"))
+        require_frozen_assets(weights)
         self.perception = self._load_perception(weights)
         self.perception.warmup()
+        self.locked_primitives = True
         self.episode = None
 
     def _load_perception(self, weights):
@@ -182,6 +186,8 @@ class TrainedGenericPolicy(Policy):
         self.grip = 1.0
         self.history = {}
         self.current = {}
+        self.current_bgr = {}
+        self.goal_bgr = {}
         self.goals = None
         self.goal_parts = None
         self.side_registrations = {}
@@ -205,6 +211,9 @@ class TrainedGenericPolicy(Policy):
         self.reason = None
         self.first_movement_step = None
         self.replans = 0
+        self.last_locked = False
+        self.localized_sources = []
+        self.visible_seats = []
 
     def _observe(self, obs, *, all_views):
         set_observation = getattr(self.perception, "set_observation", None)
@@ -216,8 +225,9 @@ class TrainedGenericPolicy(Policy):
                 }
             )
         if self.goals is None:
+            self.goal_bgr = {role: decode(obs["goal"][role]) for role in ROLES}
             self.goals = {
-                role: self.perception.predict(decode(obs["goal"][role]), role)
+                role: self.perception.predict(self.goal_bgr[role], role)
                 for role in ROLES
             }
             self.side_registrations = {
@@ -225,9 +235,8 @@ class TrainedGenericPolicy(Policy):
             }
         active_roles = ROLES if all_views else ("wrist",)
         for role in active_roles:
-            self.current[role] = self.perception.predict(
-                decode(obs["images"][role]), role
-            )
+            self.current_bgr[role] = decode(obs["images"][role])
+            self.current[role] = self.perception.predict(self.current_bgr[role], role)
             if role == "wrist":
                 continue
             # Side cameras and fixture share a fixed pose across current and goal
@@ -303,15 +312,42 @@ class TrainedGenericPolicy(Policy):
         self.scan_start = None
         self.scan_idx = 0
 
+    def _infer(self, obs, **kwargs):
+        plan = infer_assignments(obs["instruction"], self.current, self.goals, **kwargs)
+        if plan or not self.current_bgr:
+            return plan
+        return infer_assignments(
+            obs["instruction"],
+            self.current,
+            self.goals,
+            current_images=self.current_bgr,
+            goal_images=self.goal_bgr,
+            proprio=obs["proprio"],
+            **kwargs,
+        )
+
     def _choose(self, obs):
         self._observe(obs, all_views=True)
         current = _localize(self.current)
+        self.localized_sources = sorted(current)
+        visible_seats = set()
+        for view in self.current.values():
+            points = view.get("fixture_keypoints")
+            if view.get("camera_from_fixture") is not None and points is not None:
+                visible_seats.update(
+                    KEYPOINT_NAMES[i] for i in range(4, 14) if points[i, 2] >= 0.5
+                )
+        self.visible_seats = sorted(visible_seats)
         if not self.plan:
-            self.plan = tuple(
-                infer_assignments(obs["instruction"], self.current, self.goals)
-            )
-        if not self.plan or self.transform is None:
-            return self._scan(obs, "unresolved_goal_or_fixture_registration")
+            self.plan = tuple(self._infer(obs))
+        if self.transform is None:
+            return self._scan(obs, "unresolved_fixture_registration")
+        if not self.plan:
+            if not current:
+                return self._scan(obs, "unresolved_source_pose")
+            if not self.visible_seats:
+                return self._scan(obs, "unresolved_seat_evidence")
+            return self._scan(obs, "unresolved_semantic_plan")
         progress = {
             a.source_class: placement_state(a, current, self.goal_parts)
             for a in self.plan
@@ -357,9 +393,7 @@ class TrainedGenericPolicy(Policy):
                 verified = [
                     a for a in self.plan if progress[a.source_class] == "satisfied"
                 ]
-                refreshed = infer_assignments(
-                    obs["instruction"], self.current, self.goals, completed=verified
-                )
+                refreshed = self._infer(obs, completed=verified)
                 candidate = next(
                     (a for a in refreshed if a.source_class == assignment.source_class),
                     None,
@@ -416,7 +450,19 @@ class TrainedGenericPolicy(Policy):
                     for part in self.plan
                 )
             self.reason = "dispatch_observed_unsatisfied_assignment"
-            self.skill = GenericSkill(self.active, obs["step"], self.command.copy())
+            self.skill = None
+            if getattr(self, "locked_primitives", False):
+                from .locked_primitives import locked_skill
+
+                protect_pocket = any(
+                    a.seat_name == "hex_m30" and progress[a.source_class] == "satisfied"
+                    for a in self.plan
+                )
+                self.skill = locked_skill(
+                    self.active, self.command, obs, self.transform, protect_pocket
+                )
+            if self.skill is None:
+                self.skill = GenericSkill(self.active, obs["step"], self.command.copy())
             # Both the skill's immediate recovery and the episode's replan
             # spend from the same physical retry budget.
             self.skill.retry = self.retry
@@ -424,6 +470,7 @@ class TrainedGenericPolicy(Policy):
         return self._scan(obs, "unresolved_support_dependency")
 
     def _execute(self, obs, *, already_fresh=False):
+        self.last_locked = getattr(self.skill, "locked_motion", False)
         if not already_fresh:
             if self.skill.needs_fresh_views:
                 self._observe(obs, all_views=True)
@@ -456,6 +503,7 @@ class TrainedGenericPolicy(Policy):
         step = obs["step"]
         if step in self.history:
             return self.history[step]
+        self.last_locked = False
         try:
             if self.stopped:
                 proposal = hold(self.grip)
@@ -465,7 +513,11 @@ class TrainedGenericPolicy(Policy):
                 proposal = self._execute(obs)
             else:
                 proposal = self._choose(obs)
-            response, target, modified = guard(proposal, self.command)
+            response, target, modified = guard(
+                proposal,
+                self.command,
+                max_flange_speed=0.45 if self.last_locked else 0.35,
+            )
             self.command = target
             self.grip = response["actions"][-1]["gripper"]
             self.safety_modified += modified
@@ -521,6 +573,9 @@ class TrainedGenericPolicy(Policy):
             "assignments": len(self.plan),
             "goal_seats": [f"{a.source_class}:{a.seat_name}" for a in self.plan],
             "assignment_evidence": [a.evidence for a in self.plan],
+            "localized_sources": self.localized_sources,
+            "visible_seat_landmarks": self.visible_seats,
+            "locked_primitive": self.last_locked,
             "placements_verified": self.completed,
             "fixture_registered": self.transform is not None,
             "registered_views": [

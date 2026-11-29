@@ -176,7 +176,7 @@ class GenericEpisodeContract(unittest.TestCase):
         ):
             policy.act(self.obs(0))
         skill.assert_not_called()
-        self.assertEqual(policy.reason, "unresolved_goal_or_fixture_registration")
+        self.assertEqual(policy.reason, "unresolved_seat_evidence")
         self.assertIsNone(policy.stopped)
 
     def test_failure_while_holding_keeps_grip_and_stops(self):

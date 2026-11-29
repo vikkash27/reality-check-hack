@@ -15,6 +15,7 @@ from pathlib import Path
 from .quality import is_sha256, validation_result, verify_validation_certificate
 
 BASELINE = "c11228afb56e525935cc41873a57bb8172a947c1"
+LOCKED_MOTION = "753637115dd28c9a50d810723d1a7d83cf37e991"
 ROOT = Path(__file__).resolve().parents[3]
 PARTICIPANT_FILES = (
     "__init__.py",
@@ -30,6 +31,7 @@ TRAINED_FILES = (
     "generic_policy.py",
     "generic_skills.py",
     "goal_assignment.py",
+    "locked_primitives.py",
     "perception.py",
     "quality.py",
     "safety.py",
@@ -38,24 +40,6 @@ TRAINED_FILES = (
 TRAINED_ENTRY = "modular_scripted.generic_policy:TrainedGenericPolicy"
 OPTICAL_ENTRY = "modular_scripted.optical_policy:OpticalGenericPolicy"
 OPTICAL_FILES = (*TRAINED_FILES, "optical_perception.py", "optical_policy.py")
-OPTICAL_SUPPORT_FILES = (
-    "challenger.py",
-    "clipped_tray.py",
-    "fastener_goals/__init__.py",
-    "fastener_goals/grounding.py",
-    "fixture/__init__.py",
-    "fixture/bolt.py",
-    "fixture/bolt_identity.py",
-    "fixture/intent.py",
-    "fixture/perception.py",
-    "hybrid/__init__.py",
-    "hybrid/planner.py",
-    "kit_choice.py",
-    "parameters.py",
-    "registration.py",
-    "tray.py",
-    "vision.py",
-)
 
 
 def _json(path, payload):
@@ -77,19 +61,9 @@ def _source_revision(repo, revision):
     ).strip()
 
 
-def _stage_participant(participant, repo, commit, files, entry_point, support_files=()):
+def _stage_participant(participant, repo, commit, files, entry_point):
     support = subprocess.check_output(
-        [
-            "git",
-            "-C",
-            str(repo),
-            "archive",
-            BASELINE,
-            "kinematics.py",
-            "ATTRIBUTION.md",
-            "scripts",
-            *support_files,
-        ],
+        ["git", "-C", str(repo), "archive", LOCKED_MOTION]
     )
     with tarfile.open(fileobj=io.BytesIO(support)) as archive:
         archive.extractall(participant, filter="data")
@@ -118,6 +92,15 @@ def _capsule_files(stage):
         for path in sorted(stage.rglob("*"))
         if path.is_file()
     }
+
+
+def _copy_locked_assets(directory, stage):
+    from .locked_primitives import ASSET_HASHES, require_frozen_assets
+
+    directory = Path(directory)
+    require_frozen_assets(directory)
+    for filename in ASSET_HASHES:
+        shutil.copyfile(directory / filename, stage / filename)
 
 
 def _anchors(fixture_spec):
@@ -243,6 +226,7 @@ def export_trained(
     segment_validation,
     pose_validation,
     validation_dataset,
+    locked_assets,
     fixture_spec,
     repo=ROOT,
     revision="HEAD",
@@ -288,6 +272,7 @@ def export_trained(
         weights = stage / "weights"
         participant.mkdir(parents=True)
         weights.mkdir()
+        _copy_locked_assets(locked_assets, weights)
         _stage_participant(participant, repo, commit, TRAINED_FILES, TRAINED_ENTRY)
 
         model_manifest = {
@@ -322,7 +307,7 @@ def export_trained(
         receipt = {
             "schema": "modular-trained-candidate-v1",
             "challenger_revision": commit,
-            "support_source_revision": BASELINE,
+            "support_source_revision": LOCKED_MOTION,
             "fixture_spec_sha256": _sha(Path(fixture_spec)),
             "observation_only": True,
             "snapshot_sha256": snapshots["segment"] if matched else None,
@@ -340,7 +325,9 @@ def export_trained(
     return receipt
 
 
-def export_optical(output, *, optical_weights=None, repo=ROOT, revision="HEAD"):
+def export_optical(
+    output, *, locked_assets, optical_weights=None, repo=ROOT, revision="HEAD"
+):
     """Freeze a separate optical entrant and its explicit geometry assets."""
     output = Path(output).resolve()
     if output.exists():
@@ -357,25 +344,20 @@ def export_optical(output, *, optical_weights=None, repo=ROOT, revision="HEAD"):
         stage = Path(temporary) / "candidate"
         participant = stage / "participant"
         participant.mkdir(parents=True)
-        (stage / "weights").mkdir()
-        _stage_participant(
-            participant,
-            repo,
-            commit,
-            OPTICAL_FILES,
-            OPTICAL_ENTRY,
-            OPTICAL_SUPPORT_FILES,
-        )
+        weights = stage / "weights"
+        weights.mkdir()
+        _stage_participant(participant, repo, commit, OPTICAL_FILES, OPTICAL_ENTRY)
         for asset in (p for p in asset_paths if p.is_file()):
-            destination = stage / "weights" / asset.relative_to(assets)
+            destination = weights / asset.relative_to(assets)
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(asset, destination)
+        _copy_locked_assets(locked_assets, weights)
         receipt = {
             "schema": "modular-optical-candidate-v1",
             "mode": "optical",
             "observation_only": True,
             "challenger_revision": commit,
-            "support_source_revision": BASELINE,
+            "support_source_revision": LOCKED_MOTION,
             "files": _capsule_files(stage),
         }
         _json(stage / "receipt.json", receipt)
@@ -432,6 +414,11 @@ def main():
     p = argparse.ArgumentParser(__doc__)
     p.add_argument("output", type=Path)
     p.add_argument(
+        "--locked-assets",
+        type=Path,
+        help="pinned numeric calibration for frozen primitive motion",
+    )
+    p.add_argument(
         "--optical", action="store_true", help="explicit optical provider mode"
     )
     p.add_argument(
@@ -477,13 +464,18 @@ def main():
     if a.optical or a.optical_weights:
         if any(trained_inputs) or a.allow_mixed_production:
             p.error("choose one optical or trained mode for each immutable export")
+        if not a.locked_assets:
+            p.error("optical mode requires pinned primitive --locked-assets")
         result = export_optical(
-            a.output, optical_weights=a.optical_weights, revision=a.revision
+            a.output,
+            optical_weights=a.optical_weights,
+            locked_assets=a.locked_assets,
+            revision=a.revision,
         )
         print(json.dumps({"output": str(a.output), "files": len(result["files"])}))
         return
     if any(trained_inputs):
-        if not all(trained_inputs):
+        if not all(trained_inputs) or not a.locked_assets:
             p.error(
                 "trained export requires both heads, their validation evidence, production dataset metadata, and fixture spec"
             )
@@ -494,6 +486,7 @@ def main():
             segment_validation=a.segment_validation,
             pose_validation=a.pose_validation,
             validation_dataset=a.validation_dataset,
+            locked_assets=a.locked_assets,
             fixture_spec=a.fixture_spec,
             revision=a.revision,
             allow_mixed=a.allow_mixed_production,

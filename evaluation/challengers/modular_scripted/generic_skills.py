@@ -9,7 +9,7 @@ import cv2
 import numpy as np
 from kinematics import TABLE_Z, arm, rx, rz, wrist_camera
 
-from .safety import LOWER, UPPER
+from .safety import LOWER, UPPER, safe
 from .servo import RetryBudget, fixture_to_base, mask_center
 
 # Dimensions in metres from the published hardware manifest. Pose is fitted
@@ -432,6 +432,63 @@ def _pose_command(command, xyz, rotation, count, cap):
     return np.clip(command + count * scaled, LOWER, UPPER)
 
 
+def _pose_solution(start, xyz, rotation):
+    """Test one continuous IK branch with the same kinematics as the controller."""
+    q = start.copy()
+    for _ in range(30):
+        pos, actual, _ = arm(q)
+        error = np.linalg.norm(cv2.Rodrigues(rotation @ actual.T)[0])
+        if np.linalg.norm(xyz - pos) < 0.005 and error < 0.075:
+            return q if safe(q, q) else None
+        candidate = _pose_command(q, xyz, rotation, 8, 0.035)
+        if np.linalg.norm(candidate - q) < 1e-5:
+            break
+        q = candidate
+    return None
+
+
+def _insertion_yaw(command, release, held, nominal, clearance, avoid=None):
+    """Pick a reachable yaw for a vertical bolt while preserving its insertion axis."""
+    feasible = []
+    for turn in (
+        0.0,
+        math.pi / 4,
+        -math.pi / 4,
+        math.pi / 2,
+        -math.pi / 2,
+        3 * math.pi / 4,
+        -3 * math.pi / 4,
+        math.pi,
+    ):
+        if turn == avoid:
+            continue
+        rotation = rz(turn) @ nominal
+        palm = release - rotation @ held
+        high = palm.copy()
+        high[2] = max(palm[2] + 0.065, clearance)
+        q_high = _pose_solution(command, high, rotation)
+        if q_high is None:
+            continue
+        # Trace the insertion branch through the servo standoff and approach,
+        # where an equivalent endpoint can otherwise be reached via a wrist fold.
+        q_path = [q_high]
+        for distance in (0.046, 0.023, 0.0):
+            nearer = _pose_solution(q_path[-1], palm + UP * distance, rotation)
+            if nearer is None:
+                break
+            q_path.append(nearer)
+        if len(q_path) < 4:
+            continue
+        path = np.asarray(q_path)
+        travel = np.linalg.norm(q_high - command)
+        travel += 0.35 * np.linalg.norm(np.diff(path, axis=0), axis=1).sum()
+        wrist_margin = np.min(abs(np.sin(path[:, 4])))
+        elbow_margin = np.min(path[:, 2]) - LOWER[2]
+        travel += 0.55 / (wrist_margin + 0.07) + 0.14 / (elbow_margin + 0.07)
+        feasible.append((travel, turn))
+    return min(feasible)[1] if feasible else None
+
+
 class GenericSkill:
     """One assigned pick/place, with live observations and a finite retry budget."""
 
@@ -458,12 +515,16 @@ class GenericSkill:
         self.prior = None
         self.pose = None
         self.held = self.held_axis = None
+        self.held_flat_direction = None
+        self.insertion_yaw = None
+        self.transport_replanned = False
         self.grasp = self.grasp_rotation = self.place_rotation = None
         self.place_center = self.seat_bias = None
         self.regrasp_target = None
         self.regrasped = False
         self.missing = 0
         self.confirmations = 0
+        self.last_close_aperture = None
         self.last_evidence = None
         self.last_error_m = None
         self.last_held_error_m = None
@@ -484,6 +545,8 @@ class GenericSkill:
     def _enter(self, stage, step):
         self.stage, self.stage_step = stage, step
         self.missing = 0
+        if stage == "close":
+            self.last_close_aperture = None
 
     def _hold(self, grip, count=6):
         self.grip = float(grip)
@@ -607,6 +670,17 @@ class GenericSkill:
                 math.pi / 3,
             )
             preferred = rz(heading) @ rx(math.pi)
+        if self.seat.startswith("hex_") and abs((preferred @ self.held_axis)[2]) < 0.90:
+            normal = preferred @ self.held_axis
+            preferred = _axis_rotation(
+                self.held_axis, UP if normal[2] >= 0 else -UP, preferred
+            )
+            if self.held_flat_direction is not None:
+                predicted_yaw = _angle(preferred @ self.held_flat_direction)
+                face_yaw = _equivalent(
+                    _angle(rotation[:, 1]), predicted_yaw, math.pi / 3
+                )
+                preferred = rz(face_yaw - predicted_yaw) @ preferred
         depth = POCKET_DEPTH.get(self.seat, 0.0)
         settled = target + UP * (thickness / 2 - depth)
         clearance = 0.007 + depth if depth else 0.005
@@ -800,6 +874,8 @@ class GenericSkill:
         if not self.retry.request(step, act_seconds):
             return self._fail(reason, step)
         self.attempt += 1
+        self.insertion_yaw = None
+        self.transport_replanned = False
         self.reason = reason
         self.prior = prior.copy()
         self.pose = self.seat_bias = self.last_evidence = None
@@ -828,6 +904,7 @@ class GenericSkill:
         if stage == "localize":
             if self.registration is not None and self._source(views, proprio):
                 self._enter("approach", step)
+                return None
             elif age >= LIMITS[stage]:
                 return self._fail("assigned_part_pose_unobserved", step)
             return self._hold(1.0)
@@ -838,14 +915,24 @@ class GenericSkill:
         ):
             self._source(views, proprio)
         if stage == "close":
-            if age >= 22:
+            aperture = float(proprio["gripper"])
+            settled = (
+                age >= 12
+                and self.last_close_aperture is not None
+                and 0.08 < aperture < 0.65
+                and abs(aperture - self.last_close_aperture) < 0.004
+            )
+            self.last_close_aperture = aperture
+            if settled or age >= 22:
                 self.held = actual_rotation.T @ (self.pose.center - ee)
                 self.held_axis = actual_rotation.T @ self.pose.axis
                 self._enter("lift", step)
+                return self._hold(0.0, 2)
             return self._hold(0.0)
         if stage == "release":
-            if age >= 24:
+            if age >= 24 or (age >= 12 and proprio["gripper"] >= 0.95):
                 self._enter("retreat", step)
+                return None
             return self._hold(1.0)
         if stage == "verify":
             if self.regrasp_target is not None:
@@ -864,7 +951,14 @@ class GenericSkill:
                     step, act_seconds, "placement_unverified", self.place_center
                 )
             return self._hold(1.0)
-        if age >= LIMITS[stage]:
+        # Axial reorientation can take more joint travel than flat transfer.
+        # The generic carry timeout otherwise interrupts a converging wrist.
+        phase_limit = (
+            184
+            if stage == "carry" and self.insertion_yaw is not None
+            else LIMITS[stage]
+        )
+        if age >= phase_limit:
             if closed and stage != "recover":
                 self.reason = f"waypoint_timeout_{stage}"
                 self.recovery_goal = ee + UP * 0.060
@@ -919,24 +1013,63 @@ class GenericSkill:
                         if self.regrasp_target is None:
                             return self._fail("no_observed_clear_regrasp_site", step)
                     self._enter("carry", step)
+                    return None
                 elif stage == "descend":
                     self._enter("close", step)
                     return self._hold(0.0)
                 else:
                     self._enter("descend", step)
+                    return None
             return self._motion(proprio, goal, rotation, grip, stage == "descend")
         if stage == "retreat":
             goal = self.release_palm + UP * 0.112
             if self._near(proprio, goal, self.place_rotation, 0.017):
                 self._enter("verify", step)
+                return self._hold(1.0, 4)
             return self._motion(proprio, goal, self.place_rotation, 1.0)
         if stage == "carry":
             self._learn_held(views, proprio)
+            if (
+                self.held_flat_direction is None
+                and self.seat.startswith("hex_")
+                and abs(self.pose.axis[2]) < 0.90
+                and abs((actual_rotation @ self.held_axis)[2]) > 0.96
+            ):
+                estimate = _observe(
+                    views,
+                    self.registration,
+                    proprio,
+                    self.name,
+                    ee + actual_rotation @ self.held,
+                )
+                if estimate is not None and estimate.yaw is not None:
+                    self.held_flat_direction = (
+                        actual_rotation.T
+                        @ np.r_[np.cos(estimate.yaw), np.sin(estimate.yaw), 0.0]
+                    )
         geometric, release, rotation = self._place_geometry()
         if self.regrasp_target is not None:
             geometric, axis = self.regrasp_target
             release = geometric.copy()
             rotation = _axis_rotation(self.held_axis, axis, self.grasp_rotation)
+        vertical_bolt = (
+            self.kind == "bolt"
+            and self.regrasp_target is None
+            and (
+                self.seat.startswith("bore_")
+                or self.assignment.target_pose == "standing_on_head"
+            )
+        )
+        nominal = rotation
+        if vertical_bolt:
+            if self.insertion_yaw is None:
+                clearance = self.registration[1][2] + BLOCK_HEIGHT + PAD_TIP + 0.049
+                self.insertion_yaw = _insertion_yaw(
+                    self.command, release, self.held, rotation, clearance
+                )
+                if self.insertion_yaw is None:
+                    return self._fail("no_reachable_vertical_transport_pose", step)
+            rotation = rz(self.insertion_yaw) @ rotation
         self.place_center = geometric.copy()
         self.place_rotation = rotation
         offset = rotation @ self.held
@@ -948,6 +1081,32 @@ class GenericSkill:
             )
             if self._near(proprio, goal, rotation, 0.013):
                 self._enter("align", step)
+                return None
+            elif vertical_bolt and age >= 100 and not self.transport_replanned:
+                planned, planned_rotation, _ = arm(self.command)
+                tracking_gap = np.linalg.norm(ee - planned)
+                geometric_error = np.linalg.norm(planned - goal)
+                angle_error = np.linalg.norm(
+                    cv2.Rodrigues(rotation @ planned_rotation.T)[0]
+                )
+                if (
+                    tracking_gap > 0.020
+                    and geometric_error < 0.010
+                    and angle_error < 0.10
+                ):
+                    self.transport_replanned = True
+                    alternative = _insertion_yaw(
+                        self.command,
+                        release,
+                        self.held,
+                        nominal,
+                        self.registration[1][2] + BLOCK_HEIGHT + PAD_TIP + 0.049,
+                        avoid=self.insertion_yaw,
+                    )
+                    if alternative is not None:
+                        self.insertion_yaw = alternative
+                        self._enter("carry", step)
+                        return self._hold(0.0)
         else:
             contact = goal.copy()
             if stage == "align":
@@ -994,6 +1153,7 @@ class GenericSkill:
             ):
                 self.last_insert_z = None
                 self._enter("insert", step)
+                return None
             if (
                 stage == "insert"
                 and aligned
@@ -1007,8 +1167,16 @@ class GenericSkill:
     def act(self, obs, current_views, fixture_to_base_transform, act_seconds=0.0):
         step = int(obs["step"])
         if step != self.last_step:
-            self.last_packet = self._advance(
-                obs, current_views, fixture_to_base_transform, act_seconds
-            )
+            # A measured waypoint transition may use the same valid observation
+            # instead of spending a full action chunk holding the old waypoint.
+            for _ in range(4):
+                packet = self._advance(
+                    obs, current_views, fixture_to_base_transform, act_seconds
+                )
+                if packet is not None:
+                    break
+            else:
+                packet = self._hold(self.grip, 4)
+            self.last_packet = packet
             self.last_step = step
         return self.last_packet

@@ -40,7 +40,7 @@ def origins(q):
     return np.asarray(result)
 
 
-def safe(q, previous):
+def safe(q, previous, *, max_flange_speed=0.35):
     if not np.isfinite(q).all() or np.any(q < LOWER) or np.any(q > UPPER):
         return False
     points = origins(q)
@@ -50,10 +50,10 @@ def safe(q, previous):
         return False
     if np.any(points[:, 2] < -0.19):
         return False
-    return np.linalg.norm(points[-1] - origins(previous)[-1]) / 0.05 <= 0.35
+    return np.linalg.norm(points[-1] - origins(previous)[-1]) / 0.05 <= max_flange_speed
 
 
-def guard(response, initial):
+def guard(response, initial, *, max_flange_speed=0.35):
     target = np.asarray(initial, dtype=float).copy()
     rows = []
     modified = 0
@@ -71,9 +71,11 @@ def guard(response, initial):
             raise ValueError("invalid generated joint increment")
         delta = np.clip(requested, -0.04, 0.04)
         scale = 1.0
-        while scale > 1 / 1024 and not safe(target + scale * delta, target):
+        while scale > 1 / 1024 and not safe(
+            target + scale * delta, target, max_flange_speed=max_flange_speed
+        ):
             scale *= 0.5
-        if not safe(target + scale * delta, target):
+        if not safe(target + scale * delta, target, max_flange_speed=max_flange_speed):
             scale = 0.0
         modified += int(
             scale != 1.0
