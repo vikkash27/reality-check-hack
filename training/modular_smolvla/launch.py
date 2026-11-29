@@ -35,12 +35,15 @@ APP = modal.App("rc-modular-smolvla-g1")
 IMAGE = modal.Image.from_registry(
     POLICY_IMAGE, setup_dockerfile_commands=["USER root", "ENTRYPOINT []"]
 )
-REPO = SOURCE.parents[2]
-PROBE_IMAGE = (IMAGE
-    .add_local_file(SOURCE.with_name("export.py"), "/g1/export.py")
-    .add_local_file(SOURCE.with_name("runtime_check.py"), "/g1/runtime_check.py")
-    .add_local_file(REPO / "policy/actions.py", "/g1/policy/actions.py")
-    .add_local_file(REPO / "policy/backends/smolvla.py", "/g1/policy/backends/smolvla.py"))
+PREPARE_IMAGE = PROBE_IMAGE = IMAGE
+if modal.is_local():
+    repo = SOURCE.parents[2]
+    PREPARE_IMAGE = IMAGE.add_local_file(SOURCE.with_name("dataset.py"), "/g1/dataset.py")
+    PROBE_IMAGE = (IMAGE
+        .add_local_file(SOURCE.with_name("export.py"), "/g1/export.py")
+        .add_local_file(SOURCE.with_name("runtime_check.py"), "/g1/runtime_check.py")
+        .add_local_file(repo / "policy/actions.py", "/g1/policy/actions.py")
+        .add_local_file(repo / "policy/backends/smolvla.py", "/g1/policy/backends/smolvla.py"))
 
 
 def digest(path):
@@ -131,7 +134,7 @@ def cli_args(base, dataset, partition, output, *, batch, workers, steps, log, sa
 
 
 @APP.function(
-    image=IMAGE.add_local_file(SOURCE.with_name("dataset.py"), "/g1/dataset.py"),
+    image=PREPARE_IMAGE,
     cpu=8,
     memory=32768,
     timeout=1800,
@@ -447,7 +450,7 @@ def main(run_id: str, dataset_path: str, manifest_sha: str, code_revision: str, 
     if smoke:
         if dataset_path != PILOT:
             raise ValueError("The bounded pilot is restricted to the isolated pilot dataset")
-        max_seconds, steps, batch, workers = 120, 5, 2, 2
+        max_seconds, steps, batch, workers = 120, 5, 2, 0
     elif path.parts[:2] != ("datasets", "g1-smolvla") or min_episodes not in (1000, 3000):
         raise ValueError("Production requires the prepared F derivative under datasets/g1-smolvla with a 1k or 3k floor")
     elif not 120 <= max_seconds <= 7200 or min(steps, batch, workers) < 1:
