@@ -167,7 +167,7 @@ def fixture_sequence(obs, command, transform, current):
     from fixture.perception import fixture_targets, locate_part
     from kinematics import TABLE_Z
 
-    from .goal_assignment import Assignment, SEATS, _selectors_match
+    from .goal_assignment import SEATS, Assignment, _selectors_match
 
     plan = route_instruction(obs["instruction"])
     if not plan.ok or plan.decoys or len(plan.steps) != 2:
@@ -242,8 +242,19 @@ class FixtureSequence:
             self.index += 1
             self.leaf = None
         if self.leaf is None:
-            protect = self.index > 0 and self.assignments[self.index - 1].seat_name == "hex_m30"
-            self.leaf = locked_skill(self.assignment, self.command, obs, self.transform, protect)
+            protect = getattr(self, "prior_pocket", False) or (self.index > 0 and self.assignments[self.index - 1].seat_name == "hex_m30")
+            if getattr(self, "placements", None):
+                from fastener_goals.policy import GroundedBolt, GroundedNut
+
+                placement = self.placements[self.assignment.source_class]
+                if placement.kind == "bolt":
+                    primitive, operation = GroundedBolt(protect_pocket=protect), "bore"
+                else:
+                    primitive, operation = GroundedNut(), "pocket"
+                primitive.reset_constraint(obs, self.command, placement)
+                self.leaf = LockedSkill(primitive, primitive.act, self.assignment, self.transform, operation)
+            else:
+                self.leaf = locked_skill(self.assignment, self.command, obs, self.transform, protect)
             self.leaf.retry = self.retry
         response = self.leaf.act(obs, views, transform, act_seconds)
         self.grip = self.leaf.grip
@@ -252,24 +263,35 @@ class FixtureSequence:
         return response
 
 
-def locked_skill(assignment, command, obs, transform, protect_pocket):
-    operation = _OPERATIONS.get(
-        (assignment.source_class, assignment.seat_name, assignment.target_pose)
-    )
-    if operation is None or assignment.support_class is not None:
-        return None
+def _tray_leaf(operation, obs, command):
     if operation == "bolt_tray":
         from bolt_transport.controller import BoltTransport
 
         primitive = BoltTransport()
         primitive.load()
         advance = primitive.advance
-    elif operation == "washer_tray":
+    else:
         from washer import WasherTray
 
         primitive = WasherTray()
         primitive.load()
         advance = primitive.washer_step
+    primitive.command = np.array(command, dtype=float, copy=True)
+    primitive.stage = "detect"
+    primitive.stage_step = obs["step"]
+    primitive.target = None
+    primitive.retries = 0
+    return primitive, advance
+
+
+def locked_skill(assignment, command, obs, transform, protect_pocket):
+    operation = _OPERATIONS.get(
+        (assignment.source_class, assignment.seat_name, assignment.target_pose)
+    )
+    if operation is None or assignment.support_class is not None:
+        return None
+    if operation.endswith("_tray"):
+        primitive, advance = _tray_leaf(operation, obs, command)
     elif operation == "bore":
         from fixture.bolt_identity import IdentityBoltSkill
         from fixture.clearance import ClearanceBoltSkill
@@ -281,13 +303,7 @@ def locked_skill(assignment, command, obs, transform, protect_pocket):
 
         primitive = NutSkill()
         advance = primitive.act
-    if operation.endswith("_tray"):
-        primitive.command = np.array(command, dtype=float, copy=True)
-        primitive.stage = "detect"
-        primitive.stage_step = obs["step"]
-        primitive.target = None
-        primitive.retries = 0
-    else:
+    if not operation.endswith("_tray"):
         primitive.reset(obs, command)
         update_needed = primitive.failed or (
             operation == "bore" and primitive.observe_part(obs) is None
@@ -371,7 +387,10 @@ class LockedSkill:
         # part, seat and six current/goal observations supplied above.
         if self.operation == "bolt_tray":
             obs = dict(obs, instruction="Put the bolt in the tray.")
-        response = self.advance(obs)
+        if getattr(self, "first_packet", None) is not None:
+            response, self.first_packet = self.first_packet, None
+        else:
+            response = self.advance(obs)
         primitive_failed = getattr(self.primitive, "failed", False) or self.stage in {
             "failed",
             "missing",
@@ -401,3 +420,190 @@ class LockedSkill:
             getattr(self.primitive, "done", False) or self.stage == "finished"
         )
         return response
+
+
+def _grounded_sequence(obs, command, transform, completed, expected):
+    """Call the archived selector and detailed outline fit on this observation."""
+    from fastener_goals.grounding import ground
+    from fixture.intent import route_instruction
+    from kinematics import TABLE_Z
+    from kit_choice import nut_placement
+    from kit_choice import request as nut_request
+    from spatial_tray import placement as tray_placement
+    from spatial_tray import request as spatial_request
+
+    from .generic_skills import BOLTS
+    from .goal_assignment import Assignment
+    from .safety import target_in_workspace
+
+    instruction = obs["instruction"]
+    nearer = spatial_request(instruction)
+    selector = nut_request(instruction)
+    if nearer is not None:
+        placements, _, _ = tray_placement(obs, nearer)
+    elif selector:
+        placements, _, _ = nut_placement(obs, selector)
+    else:
+        plan = route_instruction(instruction)
+        if not plan.ok:
+            return None
+        placements, _, _ = ground(plan, obs)
+    r, t = transform
+    assignments, fits = [], {}
+    for placement in placements:
+        if placement.part is None or placement.kind not in {"bolt", "nut"}:
+            return None
+        size = placement.source.size
+        if placement.kind == "bolt":
+            name = next((n for n in BOLTS if n.startswith(f"bolt_m{size}x")), None)
+        else:
+            name = f"nut_m{size}"
+        if name is None:
+            return None
+        if name in completed:
+            continue
+        source = np.r_[placement.part["xy"], TABLE_Z]
+        seat = np.r_[placement.target, placement.top]
+        if not target_in_workspace(source) or not target_in_workspace(seat):
+            return None
+        pose = "any" if placement.seat == "tray" else "inserted"
+        assignment = Assignment(
+            name,
+            tuple(r.T @ (source - t)),
+            placement.seat,
+            tuple(r.T @ (seat - t)),
+            pose,
+            0.65,
+            len(assignments),
+            evidence="locked_rgb",
+        )
+        assignments.append(assignment)
+        fits[name] = placement
+    if not assignments:
+        return None
+    if expected is not None and (
+        expected.support_class is not None
+        or (expected.source_class, expected.seat_name, expected.target_pose)
+        != (
+            assignments[0].source_class,
+            assignments[0].seat_name,
+            assignments[0].target_pose,
+        )
+    ):
+        return None
+    sequence = FixtureSequence(assignments, command, transform)
+    sequence.placements = fits
+    sequence.prior_pocket = "nut_m30" in completed
+    return sequence, transform
+
+
+def archived_localize(obs, command, completed=(), expected=None):
+    """Bind the 7536371 RGB locators to the current command, including late handoff."""
+    from fixture.perception import _fixture, locate_part
+    from hybrid.planner import Skill, plan_instruction
+    from kinematics import TABLE_Z, rz
+
+    from .goal_assignment import SEATS, Assignment
+    from .safety import target_in_workspace
+
+    if "instruction" not in obs or "goal" not in obs or "images" not in obs:
+        return None
+    route = plan_instruction(obs["instruction"]).skills
+    operation = None
+    if expected is not None and expected.support_class is None:
+        operation = _OPERATIONS.get(
+            (expected.source_class, expected.seat_name, expected.target_pose)
+        )
+    fixture = _fixture(obs["goal"]["wrist"])
+    if fixture is None:
+        return None
+    origin, yaw = fixture
+    rotation, translation = rz(yaw), np.r_[origin, TABLE_Z]
+    transform = (rotation, translation)
+    if not route:
+        grounded = _grounded_sequence(obs, command, transform, completed, expected)
+        if grounded is not None or operation is None:
+            return grounded
+    if len(route) == 2:
+        sequence = fixture_sequence(obs, command, transform, {})
+        if sequence is None:
+            return _grounded_sequence(obs, command, transform, completed, expected)
+        pending = [a for a in sequence.assignments if a.source_class not in completed]
+        if not pending or (
+            expected is not None
+            and (pending[0].source_class, pending[0].seat_name, pending[0].target_pose)
+            != (expected.source_class, expected.seat_name, expected.target_pose)
+        ):
+            return None
+        sequence.assignments = tuple(pending)
+        sequence.prior_pocket = "nut_m30" in completed
+        return sequence, transform
+    if route == (Skill.BOLT_TRAY,):
+        name, operation = "bolt_m30x100", "bolt_tray"
+    elif route == (Skill.WASHER_TRAY,):
+        name, operation = "washer_m33", "washer_tray"
+    elif operation is not None:
+        name = expected.source_class
+    else:
+        return None
+    if (
+        expected is not None
+        and operation.endswith("_tray")
+        and (
+            expected.seat_name != "tray"
+            or expected.target_pose != "any"
+            or expected.support_class is not None
+        )
+    ):
+        return None
+    if name in completed or (expected is not None and expected.source_class != name):
+        return None
+    if operation in ("bore", "pocket"):
+        source = locate_part(obs, "bolt" if operation == "bore" else "nut")
+        if source is None or not target_in_workspace(np.r_[source["xy"], TABLE_Z]):
+            return None
+        seat = "bore_m16" if operation == "bore" else "hex_m30"
+        xyz = rotation.T @ (np.r_[source["xy"], TABLE_Z] - translation)
+        assignment = Assignment(
+            name,
+            tuple(xyz),
+            seat,
+            SEATS[seat],
+            "inserted",
+            0.65,
+            0,
+            evidence="locked_rgb",
+        )
+        return locked_skill(
+            assignment, command, obs, transform, "nut_m30" in completed
+        ), transform
+
+    # Startup must use the same target/refinement and first chunk as the actual
+    # tray leaf. Its command accumulator is initialized to the *live* target.
+    primitive, advance = _tray_leaf(operation, obs, command)
+    request = (
+        dict(obs, instruction="Put the bolt in the tray.")
+        if operation == "bolt_tray"
+        else obs
+    )
+    first_packet = advance(request)
+    if primitive.stage in ("detect", "missing", "failed") or primitive.target is None:
+        return None
+    source, seat = np.r_[primitive.target, TABLE_Z], np.r_[primitive.tray, TABLE_Z]
+    if not target_in_workspace(source) or not target_in_workspace(seat):
+        return None
+    assignment = Assignment(
+        name,
+        tuple(rotation.T @ (source - translation)),
+        "tray",
+        tuple(rotation.T @ (seat - translation)),
+        "any",
+        0.65,
+        0,
+        evidence="locked_rgb",
+    )
+    skill = LockedSkill(primitive, advance, assignment, transform, operation)
+    if not skill._bound_to_scene():
+        return None
+    skill.first_packet = first_packet
+    return skill, transform

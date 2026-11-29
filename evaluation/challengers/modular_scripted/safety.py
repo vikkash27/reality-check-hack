@@ -491,8 +491,9 @@ class ObservableMotionGuard:
         evidence=None,
         approach_point=None,
         free_space_evidence=None,
+        camera_retreat=False,
     ):
-        from kinematics import arm
+        from kinematics import TABLE_Z, arm
 
         self.applied_speed_limit = self.speed_m_s
         self.observed_tool_speed = None
@@ -707,7 +708,23 @@ class ObservableMotionGuard:
         result, target, modified = (
             fast if limit == self.free_speed_m_s else self._feedback(first, initial)
         )
-        if assignment is None and (moving or closing):
+        if camera_retreat and not closing:
+            travel = self._tool(target) - self._tool(initial)
+            # An unassigned recovery may only lift the entire tool slowly,
+            # without lateral travel or a new gripper command near the surface.
+            camera_retreat = (
+                np.min(travel[:, 2]) > 0
+                and np.max(np.linalg.norm(travel[:, :2], axis=1)) <= 0.0005
+                and (
+                    transform is not None
+                    or self._tool(initial)[:, 2].min() > TABLE_Z + 0.135
+                )
+            )
+        if (
+            assignment is None
+            and (moving or closing)
+            and not (camera_retreat and not closing)
+        ):
             return self._brake(
                 initial, measured, grip, "unassigned_motion_reobserve", False, transform
             )

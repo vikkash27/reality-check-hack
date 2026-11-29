@@ -16,8 +16,16 @@ import numpy as np
 from kinematics import HOME, TABLE_Z, arm, servo
 from rc_sdk.policy import Policy
 
-from .generic_skills import BOLTS, FLAT_PARTS, POCKET_DEPTH, TRAY_INNER, GenericSkill
+from .generic_skills import (
+    BOLTS,
+    FLAT_PARTS,
+    POCKET_DEPTH,
+    SEAT_KPT,
+    TRAY_INNER,
+    GenericSkill,
+)
 from .goal_assignment import (
+    SEATS,
     _ambiguous_classes,
     _fit_rays,
     _localize,
@@ -51,6 +59,7 @@ PICKUP_STAGES = frozenset(
 
 STEP_LIMIT = 1050
 ACT_LIMIT_S = 55.0
+LOCALIZE_LIMIT = 15
 MAX_SCAN_POSES = 4
 VIEW_MOTION = ((0.0, 0.0), (0.0, -0.07), (0.08, 0.0), (0.0, 0.07))
 TRANSPORT_ALLOWANCE_S = 0.023
@@ -244,6 +253,24 @@ class TrainedGenericPolicy(Policy):
         self.fresh_free_space_registration = False
         self.free_space_obstacles = None
         self.motion_guard = ObservableMotionGuard()
+        self.archived = False
+        self.archived_tried = False
+        self.archived_rows = []
+        self.archived_next = None
+        self.archived_done = set()
+        self.localize_start = None
+        self.localize_fallback_at = None
+        self.recapture = None
+        self.suspect_source = None
+        self.registration_disagrees = False
+        self.accepted_assignment = None
+        self.recovery_steps = 0
+        self.recovery_origin = None
+        self.recovery_reason = None
+        self._observed_packet = None
+        self.archive_survey_step = None
+        self.scan_remaining = 0
+        self.accepted_at = None
         self.last_pickup = None
         self.pending_pickup = None
         self.motion_guard_reason = None
@@ -252,6 +279,9 @@ class TrainedGenericPolicy(Policy):
         self.proposal_stage = ""
 
     def _observe(self, obs, *, all_views):
+        token = (obs.get("episode_id"), obs.get("step"), all_views)
+        if token == getattr(self, "_observed_packet", None):
+            return
         set_observation = getattr(self.perception, "set_observation", None)
         if set_observation is not None:
             set_observation(
@@ -271,6 +301,7 @@ class TrainedGenericPolicy(Policy):
             }
         active_roles = ROLES if all_views else ("wrist",)
         self.fresh_free_space_registration = False
+        self.registration_disagrees = False
         current_registrations = {}
         for role in active_roles:
             self.current_bgr[role] = decode(obs["images"][role])
@@ -282,6 +313,16 @@ class TrainedGenericPolicy(Policy):
             # within the same episode. Reuse the strongest registration per camera.
             candidate = self.current[role]["camera_from_fixture"]
             previous = self.side_registrations[role]
+            if (
+                candidate is not None
+                and previous is not None
+                and np.linalg.norm(candidate["translation"] - previous["translation"])
+                > self.motion_guard.jump_m
+            ):
+                self.registration_disagrees = True
+                continue
+            if self.recapture is not None and candidate is None:
+                continue
             if registration_quality(candidate) > registration_quality(previous):
                 self.side_registrations[role] = candidate
                 self.goals[role]["camera_from_fixture"] = candidate
@@ -289,6 +330,7 @@ class TrainedGenericPolicy(Policy):
             self.current[role]["camera_from_fixture"] = self.side_registrations[role]
         if self.goal_parts is None:
             self.goal_parts = _localize(self.goals)
+        self._observed_packet = token
         wrist = self.current["wrist"]
         transform = fixture_to_base(wrist, obs["proprio"])
         if transform is None:
@@ -301,6 +343,7 @@ class TrainedGenericPolicy(Policy):
         if self.transform is not None:
             _, prior_translation = self.transform
             if np.linalg.norm(prior_translation - translation) > 0.035:
+                self.registration_disagrees = True
                 return
         if self.transform_quality is None or quality > self.transform_quality:
             self.transform = transform
@@ -393,7 +436,8 @@ class TrainedGenericPolicy(Policy):
         """Move the camera a short distance relative to its current optical vantage."""
         self.reason = reason
         if self.grip < 0.8:
-            return self._stop("reobserve_while_holding")
+            self.recovery_reason = "reobserve_while_holding"
+            return hold(self.grip)
         if self.scan_origin is None:
             position, orientation, _ = arm(self.command)
             self.scan_origin = (
@@ -402,7 +446,9 @@ class TrainedGenericPolicy(Policy):
             )
             self.scan_start = obs["step"]
         if self.scan_idx >= MAX_SCAN_POSES:
-            return self._stop(reason)
+            self.recovery_reason = reason
+            self._clear_scan()
+            return hold(self.grip)
         origin, heading = self.scan_origin
         raise_by = max(0.025, TABLE_Z + 0.30 - origin[2])
         offsets = (*VIEW_MOTION[self.scan_idx], raise_by)
@@ -525,6 +571,9 @@ class TrainedGenericPolicy(Policy):
             a.source_class: placement_state(a, current, self.goal_parts)
             for a in self.plan
         }
+        self.archived_done.update(
+            name for name, state in progress.items() if state == "satisfied"
+        )
         if self.followup is not None:
             state = progress[self.followup]
             if state != "satisfied":
@@ -536,6 +585,7 @@ class TrainedGenericPolicy(Policy):
                     return self._stop("unverified_placement_retry_budget")
                 self.replans += 1
             else:
+                self.archived_done.add(self.followup)
                 self.completed += 1
             self.followup = None
             self.followup_misses = 0
@@ -644,9 +694,39 @@ class TrainedGenericPolicy(Policy):
 
     def _execute(self, obs, *, already_fresh=False):
         self.last_locked = getattr(self.skill, "locked_motion", False)
-        if not already_fresh:
+        if self.archived and self.recapture is not None:
+            self.archived_rows.clear()
+        if self.archived and self.archived_rows and obs["step"] == self.archived_next:
+            self.proposal_assignment = self.active
+            self.proposal_stage = self.skill.stage
+            self.archived_next += 1
+            return self.archived_rows.pop(0)
+        if self.archived:
+            self.archived_rows.clear()
+            self.skill.sync_command(self.command)
+            survey = (
+                self.archive_survey_step is None
+                or obs["step"] - self.archive_survey_step >= 30
+            )
+            if (survey or self.recapture is not None) and hasattr(self, "perception"):
+                # Archived leaves localize from the current raw RGB on their own
+                # chunk clock. The trained heads can certify fast free space on
+                # a fresh packet. Never carry that certificate to another tick.
+                locked_transform = self.transform
+                self._observe(obs, all_views=True)
+                seen_transform = self.transform
+                self.transform = locked_transform
+                self.archive_survey_step = obs["step"]
+                if (
+                    seen_transform is None
+                    or np.linalg.norm(seen_transform[1] - locked_transform[1]) > 0.010
+                ):
+                    self.fresh_free_space_registration = False
+        elif not already_fresh:
             # Locked executors also require fresh stock RGB/proprio each step.
             self._observe(obs, all_views=True)
+        if self.recapture is not None and not self.archived:
+            self._refresh_pickup()
         self.proposal_snapshot = (
             self.skill,
             copy.deepcopy(self.skill.__dict__),
@@ -660,6 +740,7 @@ class TrainedGenericPolicy(Policy):
         response = self.skill.act(
             obs, self.current, self.transform, act_seconds=self.act_seconds
         )
+        previous_active = self.active
         # A locked sequence may hand over to its next leaf inside this call.
         # Bind evidence to the assignment that actually produced the proposal.
         if hasattr(self.skill, "assignment"):
@@ -667,6 +748,34 @@ class TrainedGenericPolicy(Policy):
         self.proposal_assignment = self.active
         self.proposal_stage = str(getattr(self.skill, "stage", ""))
         self.reason = self.skill.reason
+        if self.skill.failed and self.skill.reason in {
+            "assigned_part_pose_unobserved",
+            "no_reachable_vertical_transport_pose",
+            "no_observed_clear_regrasp_site",
+            "final_servo_evidence_lost",
+        }:
+            self.recovery_reason = self.skill.reason
+            return hold(self.grip)
+        if (
+            self.archived
+            and previous_active is not None
+            and self.active != previous_active
+        ):
+            self.archived_done.add(previous_active.source_class)
+        if self.skill.failed and self.skill.reason in {
+            "locked_geometry_disagrees",
+            "locked_primitive_unobserved",
+            "unlocalized",
+        }:
+            self.recovery_reason = self.skill.reason
+            return hold(self.grip)
+        if self.archived and self.skill.failed:
+            self.recovery_reason = self.skill.reason or "archived_localization_failed"
+            return hold(self.grip)
+        if self.archived:
+            self.archived_rows = list(response["actions"][1:])
+            self.archived_next = obs["step"] + 1
+            return response["actions"][0]
         if self.skill.failed:
             grip = float(self.skill.grip)
             if grip < 0.8:
@@ -685,6 +794,17 @@ class TrainedGenericPolicy(Policy):
 
     def _motion_evidence(self, assignment, descending):
         """Gate only task-relevant masks; retain all clutter for collision checks."""
+        if self.archived:
+            if (
+                self.archive_survey_step == self.current_step
+                and not self.registration_disagrees
+            ):
+                self.free_space_obstacles = self._observed_obstacles(
+                    _localize(self.current), assignment
+                )
+            return self._archived_evidence(assignment)
+        if self.registration_disagrees:
+            return "registration_disagrees_reobserve"
         relevant = {assignment.source_class}
         if assignment.support_class:
             relevant.add(assignment.support_class)
@@ -723,6 +843,9 @@ class TrainedGenericPolicy(Policy):
                 and np.linalg.norm(parts[name].xyz - np.asarray(assignment.source_xyz))
                 > 0.05
             ):
+                if self.transform is not None:
+                    r, t = self.transform
+                    self.suspect_source = r @ parts[name].xyz + t
                 return "source_identity_disagrees_reobserve"
             if counts[name] < 1:
                 return "low_mask_confidence_reobserve"
@@ -755,13 +878,352 @@ class TrainedGenericPolicy(Policy):
             reference = planned
             if self.last_pickup is not None and self.last_pickup[0] == key:
                 reference = self.last_pickup[1]
-            if np.linalg.norm(observed - reference) > self.motion_guard.jump_m:
+            self.suspect_source = observed.copy()
+            if np.linalg.norm(
+                observed - reference
+            ) > self.motion_guard.jump_m and not self._confirmed("source", observed):
                 return "pickup_jump_reobserve"
             if np.linalg.norm(planned - observed) > self.motion_guard.jump_m:
                 return "pickup_identity_disagrees_reobserve"
             self.pending_pickup = (key, observed.copy())
         self.free_space_obstacles = self._observed_obstacles(parts, assignment)
         return None
+
+    def _bind_archive(self, obs):
+        from .locked_primitives import archived_localize
+
+        if not getattr(self, "locked_primitives", False) or self.grip < 0.8:
+            return False
+        # Handoff only on the acquisition side of an operation. In particular
+        # an opening command during release does not imply an empty gripper.
+        if self.skill is not None and self.skill.stage not in PICKUP_STAGES:
+            return False
+        if (
+            self.followup is not None
+            or obs.get("proprio", {}).get("gripper", 0.0) < 0.8
+        ):
+            return False
+        result = archived_localize(obs, self.command, self.archived_done, self.active)
+        if result is None:
+            return False
+        self.skill, self.transform = result
+        self.skill.retry = self.retry
+        self.plan = getattr(self.skill, "assignments", (self.skill.assignment,))
+        self.active = self.skill.assignment
+        self.archived = True
+        self.archived_rows.clear()
+        self.localize_start = self.recovery_origin = None
+        self.stopped = None
+        return True
+
+    def _archived_evidence(self, assignment):
+        leaf = getattr(self.skill, "leaf", self.skill)
+        if leaf is None or leaf.failed or leaf.bound is not True:
+            return "locked_geometry_disagrees"
+        source = (
+            leaf.primitive.xy if leaf.operation == "pocket" else leaf.primitive.target
+        )
+        if source is None:
+            return "archived_source_unobserved"
+        world = np.r_[source, TABLE_Z]
+        if not target_in_workspace(world):
+            return "pickup_workspace_reobserve"
+        if leaf.operation == "pocket":
+            xy = leaf.primitive.pocket
+        elif leaf.operation == "bore":
+            xy = leaf.primitive.hole
+        else:
+            xy = leaf.primitive.tray
+        r, t = self.transform
+        seat = r @ np.asarray(assignment.target_xyz) + t
+        if xy is None or not target_in_workspace(np.r_[xy, seat[2]]):
+            return "target_workspace_reobserve"
+        if np.linalg.norm(xy - seat[:2]) > self.motion_guard.jump_m:
+            return "locked_geometry_disagrees"
+        if self.proposal_stage in PICKUP_STAGES:
+            key = (assignment.source_class, assignment.seat_name)
+            self.suspect_source = world.copy()
+            if (
+                self.last_pickup is not None
+                and self.last_pickup[0] == key
+                and np.linalg.norm(world - self.last_pickup[1])
+                > self.motion_guard.jump_m
+                and not self._confirmed("source", world)
+            ):
+                return "pickup_jump_reobserve"
+            self.pending_pickup = (key, world.copy())
+        return None
+
+    def _confirmed(self, field, point):
+        prior = self.recapture.get(field) if self.recapture else None
+        return prior is not None and np.linalg.norm(point - prior) <= 0.010
+
+    def _seat_observed(self, assignment):
+        if self.archived:
+            # The leaf was rebound from this distinct packet's raw RGB.
+            return self.recapture is not None and self.proposal_snapshot is not None
+        index = SEAT_KPT.get(assignment.seat_name)
+        if self.registration_disagrees or index is None:
+            return False
+        local = SEATS[assignment.seat_name]
+        return (
+            np.linalg.norm(np.asarray(assignment.target_xyz) - local) <= 0.010
+            and sum(
+                view.get("camera_from_fixture") is not None
+                and view.get("fixture_keypoints") is not None
+                and view["fixture_keypoints"][index, 2] >= 0.5
+                for view in self.current.values()
+            )
+            >= 2
+        )
+
+    def _refresh_pickup(self):
+        # Independent, registered rays from the new observation must agree with
+        # the first disputed measurement before a changed pickup can be rebound.
+        if self.registration_disagrees or self.active is None or self.transform is None:
+            return
+        if self.recapture["reason"] not in {
+            "pickup_jump_reobserve",
+            "pickup_identity_disagrees_reobserve",
+            "source_identity_disagrees_reobserve",
+            "untrusted_target_reobserve",
+        }:
+            return
+        if self.skill.stage not in PICKUP_STAGES or self.grip < 0.8:
+            return
+        parts = _localize(self.current)
+        part = parts.get(self.active.source_class)
+        if part is None or part.confidence < 0.5 or len(part.views) < 2:
+            return
+        fit = _fit_rays(part.views)
+        r, t = self.transform
+        source = r @ part.xyz + t
+        if (
+            fit is None
+            or fit[1].max() > 0.010
+            or not target_in_workspace(source)
+            or source[2] < TABLE_Z
+        ):
+            return
+        prior = r @ np.asarray(self.active.source_xyz) + t
+        confirmed = self._confirmed("source", source)
+        if not confirmed and (
+            self.recapture["reason"] != "untrusted_target_reobserve"
+            or np.linalg.norm(source - prior) > self.motion_guard.jump_m
+        ):
+            return
+        confidence = self.active.confidence
+        if confidence < 0.5:
+            seat = SEATS.get(self.active.seat_name)
+            if (
+                seat is None
+                or np.linalg.norm(np.asarray(seat) - self.active.target_xyz) > 0.010
+            ):
+                return
+            confidence = part.confidence
+        updated = replace(
+            self.active, source_xyz=tuple(part.xyz), confidence=confidence
+        )
+        self.active = self.skill.assignment = updated
+        if isinstance(self.skill, GenericSkill):
+            self.skill.prior = source.copy()
+            self.skill.registration = self.transform
+            self.skill.stage = "localize"
+            self.skill.last_step = -1
+
+    def _camera_recovery(self, obs):
+        # Guard a small upward view change with the original grip. It is never
+        # converted into a grasp, a release or a move toward an invalid target.
+        self.reason = "active_view_recovery"
+        self.archived_rows.clear()
+        q = self.command
+        palm, _, jac = arm(q)
+        if self.recovery_origin is None:
+            self.recovery_origin = palm.copy()
+        goal = self.recovery_origin + np.array([0.0, 0.0, 0.045])
+        twist = np.r_[np.clip(goal - palm, -0.002, 0.002), np.zeros(3)]
+        delta = jac.T @ np.linalg.solve(jac @ jac.T + 0.0001 * np.eye(6), twist)
+        self.recovery_steps += 1
+        transform = self.motion_guard.last_transform
+        if transform is None and self.transform is not None:
+            r, t = map(np.asarray, self.transform)
+            if (
+                r.shape == (3, 3)
+                and t.shape == (3,)
+                and np.isfinite(r).all()
+                and np.isfinite(t).all()
+            ):
+                transform = self.transform
+        return self.motion_guard.apply(
+            {"type": "joint_delta", "values": delta.tolist(), "gripper": self.grip},
+            q,
+            obs,
+            grip=self.grip,
+            transform=transform,
+            camera_retreat=True,
+        )
+
+    def _propose(self, obs):
+        step = obs["step"]
+        if self.stopped:
+            return hold(self.grip)
+        if step >= STEP_LIMIT or self.act_seconds >= ACT_LIMIT_S:
+            return self._stop("episode_watchdog")
+        if (
+            self.recapture
+            and self.archived
+            and self.grip >= 0.8
+            and self.skill.stage in PICKUP_STAGES
+        ):
+            self._bind_archive(obs)
+        if self.archived and self.skill.done and not self.archived_rows:
+            self.archived_done.add(self.active.source_class)
+            return self._stop("archived_sequence_complete")
+        if self.skill is None or self.skill.stage == "localize":
+            if self.localize_start is None:
+                self.localize_start = getattr(self.skill, "stage_step", step)
+        else:
+            self.localize_start = self.localize_fallback_at = None
+        deadline = (
+            self.localize_start is not None
+            and step - self.localize_start >= LOCALIZE_LIMIT
+        )
+        if deadline or (self.skill is None and not self.archived_tried):
+            if deadline and self.localize_fallback_at is None:
+                self.localize_fallback_at = step
+            self.archived_tried = True
+            if self._bind_archive(obs):
+                return self._execute(obs)
+            if deadline:
+                self.recovery_reason = "localization_deadline"
+                return hold(self.grip)
+        proposal = self._execute(obs) if self.skill is not None else self._choose(obs)
+        if self.skill is not None and self.skill.stage == "localize":
+            self.recovery_reason = (
+                "localization_deadline" if deadline else "localization_unresolved"
+            )
+        elif deadline and self.proposal_assignment is None:
+            self.recovery_reason = "localization_deadline"
+        return proposal
+
+    def _check_proposal(self, obs, proposal, *, retained=False):
+        producing = self.proposal_assignment or self.active
+        approach_point = None
+        if producing is not None and self.transform is not None:
+            stage = self.proposal_stage
+            source_stage = stage in PICKUP_STAGES
+            point = producing.source_xyz if source_stage else producing.target_xyz
+            r, t = map(np.asarray, self.transform)
+            if (
+                r.shape == (3, 3)
+                and t.shape == (3,)
+                and np.isfinite(r).all()
+                and np.isfinite(t).all()
+            ):
+                approach_point = r @ np.asarray(point) + t
+        previous_target = None
+        rebased_key = None
+        if self.recapture is not None:
+            ee = np.asarray(obs.get("proprio", {}).get("ee_pos", ()))
+            if (
+                ee.shape == (3,)
+                and self.recapture["reason"] == "measured_pose_jump_reobserve"
+                and self._confirmed("ee", ee)
+            ):
+                self.motion_guard.last_valid_ee = ee.copy()
+            if (
+                producing is not None
+                and self.transform is not None
+                and self.recapture["reason"] == "target_jump_reobserve"
+            ):
+                r, t = self.transform
+                world = r @ np.asarray(producing.target_xyz) + t
+                if (
+                    target_in_workspace(world)
+                    and self._confirmed("seat", world)
+                    and self._seat_observed(producing)
+                ):
+                    rebased_key = (producing.source_class, producing.seat_name)
+                    previous_target = self.motion_guard.last_targets.get(rebased_key)
+                    self.motion_guard.last_targets[rebased_key] = world.copy()
+        response, target, modified, guard_reason, _ = self.motion_guard.apply(
+            proposal,
+            self.command,
+            obs,
+            grip=self.grip,
+            assignment=producing,
+            transform=self.transform,
+            evidence=(lambda *_: None) if retained else self._motion_evidence,
+            approach_point=approach_point,
+            free_space_evidence=None if retained else lambda: self.free_space_obstacles,
+        )
+        guard_reason = self.recovery_reason or guard_reason
+        if guard_reason and rebased_key is not None:
+            if previous_target is None:
+                self.motion_guard.last_targets.pop(rebased_key, None)
+            else:
+                self.motion_guard.last_targets[rebased_key] = previous_target
+        self.motion_guard_reason = guard_reason
+        if guard_reason is None:
+            if self.pending_pickup is not None:
+                self.last_pickup = self.pending_pickup
+            elif producing is not None and self.proposal_stage not in PICKUP_STAGES:
+                self.last_pickup = None
+        if guard_reason and self.proposal_snapshot is not None:
+            (
+                skill,
+                state,
+                followup,
+                misses,
+                replans,
+                stopped,
+                retry,
+                prior_active,
+            ) = self.proposal_snapshot
+            skill.__dict__.clear()
+            skill.__dict__.update(state)
+            self.skill, self.active = skill, prior_active
+            self.followup, self.followup_misses = followup, misses
+            self.replans, self.stopped = replans, stopped
+            self.retry.__dict__.clear()
+            self.retry.__dict__.update(retry)
+            self.skill.retry = self.retry
+            if getattr(self.skill, "leaf", None) is not None:
+                self.skill.leaf.retry = self.retry
+        return response, target, modified, guard_reason
+
+    def _can_use_last(self, proposal, reason, step):
+        # A recent accepted estimate may support approach or continued carry
+        # through brief occlusion. Never initiate descent, grasp, or release
+        # from stale observations, or use it to overrule an actual conflict.
+        if (
+            reason
+            not in {
+                "low_mask_confidence_reobserve",
+                "insufficient_multiview_reobserve",
+                "low_fixture_confidence_reobserve",
+            }
+            or self.registration_disagrees
+        ):
+            return False
+        if (
+            self.accepted_at is None
+            or step - self.accepted_at > 6
+            or self.active != self.accepted_assignment
+        ):
+            return False
+        if self.proposal_stage not in {
+            "approach",
+            "head_approach",
+            "carry",
+            "transfer",
+            "lift",
+        }:
+            return False
+        first = (
+            proposal["actions"][0] if proposal["type"] == "action_chunk" else proposal
+        )
+        return abs(first["gripper"] - self.grip) < 1.0e-6 and self.transform is not None
 
     def act(self, obs):
         started = monotonic()
@@ -770,74 +1232,87 @@ class TrainedGenericPolicy(Policy):
         step = obs["step"]
         if step in self.history:
             return self.history[step]
+        self.current_step = step
         self.last_locked = False
         self.proposal_assignment = None
         self.proposal_snapshot = None
         self.pending_pickup = None
         self.free_space_obstacles = None
         try:
-            if self.stopped:
-                proposal = hold(self.grip)
-            elif step >= STEP_LIMIT or self.act_seconds >= ACT_LIMIT_S:
-                proposal = self._stop("episode_watchdog")
-            elif self.skill is not None:
-                proposal = self._execute(obs)
-            else:
-                proposal = self._choose(obs)
-            producing = self.proposal_assignment or self.active
-            approach_point = None
-            if producing is not None and self.transform is not None:
-                stage = self.proposal_stage
-                source_stage = stage in PICKUP_STAGES
-                point = producing.source_xyz if source_stage else producing.target_xyz
-                r, t = map(np.asarray, self.transform)
-                if (
-                    r.shape == (3, 3)
-                    and t.shape == (3,)
-                    and np.isfinite(r).all()
-                    and np.isfinite(t).all()
-                ):
-                    approach_point = r @ np.asarray(point) + t
-            response, target, modified, guard_reason, fatal = self.motion_guard.apply(
-                proposal,
-                self.command,
-                obs,
-                grip=self.grip,
-                assignment=producing,
-                transform=self.transform,
-                evidence=self._motion_evidence,
-                approach_point=approach_point,
-                free_space_evidence=lambda: self.free_space_obstacles,
+            self.recovery_reason = None
+            self.suspect_source = None
+            deadline_due = (
+                self.localize_start is not None
+                and self.localize_fallback_at is None
+                and step - self.localize_start >= LOCALIZE_LIMIT
             )
-            self.motion_guard_reason = guard_reason
-            if guard_reason is None:
-                if self.pending_pickup is not None:
-                    self.last_pickup = self.pending_pickup
-                elif producing is not None and self.proposal_stage not in PICKUP_STAGES:
-                    self.last_pickup = None
-            if guard_reason and self.proposal_snapshot is not None:
-                (
-                    skill,
-                    state,
-                    followup,
-                    misses,
-                    replans,
-                    stopped,
-                    retry,
-                    prior_active,
-                ) = self.proposal_snapshot
-                skill.__dict__.clear()
-                skill.__dict__.update(state)
-                self.skill, self.active = skill, prior_active
-                self.followup, self.followup_misses = followup, misses
-                self.replans, self.stopped = replans, stopped
-                self.retry.__dict__.clear()
-                self.retry.__dict__.update(retry)
-                self.skill.retry = self.retry
-                if getattr(self.skill, "leaf", None) is not None:
-                    self.skill.leaf.retry = self.retry
-            if fatal:
-                self.stopped = "observable_guard:" + guard_reason
+            if (
+                self.scan_remaining
+                and not deadline_due
+                and not self.stopped
+                and step < STEP_LIMIT
+                and self.act_seconds < ACT_LIMIT_S
+            ):
+                self.scan_remaining -= 1
+                response, target, modified, self.motion_guard_reason, _ = (
+                    self._camera_recovery(obs)
+                )
+            else:
+                proposal = self._propose(obs)
+                response, target, modified, guard_reason = self._check_proposal(
+                    obs, proposal
+                )
+                producing = self.proposal_assignment or self.active
+                if guard_reason and not self.stopped:
+                    self.archived_rows.clear()
+                    if (
+                        self.recapture is None
+                        and guard_reason != "localization_deadline"
+                    ):
+                        seat = None
+                        if producing is not None and self.transform is not None:
+                            r, t = self.transform
+                            seat = r @ np.asarray(producing.target_xyz) + t
+                        self.recapture = {
+                            "reason": guard_reason,
+                            "source": self.suspect_source,
+                            "ee": np.asarray(obs.get("proprio", {}).get("ee_pos", ())),
+                            "seat": seat,
+                        }
+                    else:
+                        retained = self._can_use_last(proposal, guard_reason, step)
+                        if retained:
+                            # Replay the rolled-back leaf transaction to advance its
+                            # actual stage and command together with the admitted row.
+                            self.recovery_reason = None
+                            proposal = self._execute(obs, already_fresh=True)
+                            response, target, modified, guard_reason = (
+                                self._check_proposal(obs, proposal, retained=True)
+                            )
+                        elif (
+                            guard_reason != "localization_deadline"
+                            and not self.archived
+                            and self._bind_archive(obs)
+                        ):
+                            self.recovery_reason = None
+                            proposal = self._execute(obs)
+                            response, target, modified, guard_reason = (
+                                self._check_proposal(obs, proposal)
+                            )
+                        if guard_reason:
+                            response, target, modified, brake_reason, _ = (
+                                self._camera_recovery(obs)
+                            )
+                            self.motion_guard_reason = brake_reason or guard_reason
+                            self.scan_remaining = 2
+                        self.recapture = None
+                elif guard_reason is None:
+                    self.recapture = None
+                    self.recovery_steps = 0
+                    self.recovery_origin = None
+                    if producing is not None and self.proposal_stage != "localize":
+                        self.accepted_assignment = producing
+                        self.accepted_at = step
             self.command = target
             self.grip = response["actions"][-1]["gripper"]
             self.safety_modified += modified
@@ -855,7 +1330,11 @@ class TrainedGenericPolicy(Policy):
             cv2.error,
             np.linalg.LinAlgError,
         ) as exc:
-            self.stopped = f"observation_or_action_error:{type(exc).__name__}:{exc}"
+            invalid_reason = f"observation_or_action_error:{type(exc).__name__}:{exc}"
+            previous_recapture = self.recapture
+            self.recapture = {"reason": invalid_reason}
+            self.reason = invalid_reason
+            self.archived_rows.clear()
             measured = np.asarray(
                 obs.get("proprio", {}).get("joint_pos", []), dtype=float
             )
@@ -869,6 +1348,13 @@ class TrainedGenericPolicy(Policy):
                 True,
                 self.motion_guard.last_transform,
             )
+            if previous_recapture is not None and measured is not None:
+                response, target, modified, recovery_guard, _ = self._camera_recovery(
+                    obs
+                )
+                reason = recovery_guard or invalid_reason
+                self.scan_remaining = 2
+                self.recapture = None
             self.command = target
             self.motion_guard_reason = reason
             self.safety_modified += modified
@@ -902,7 +1388,16 @@ class TrainedGenericPolicy(Policy):
 
     def diagnostics(self):
         return {
-            "phase": str(self.skill.stage) if self.skill else "observe",
+            "phase": "view_recovery"
+            if self.reason == "active_view_recovery"
+            else str(self.skill.stage)
+            if self.skill
+            else "observe",
+            "archived_localizer": self.archived,
+            "localize_start_step": self.localize_start,
+            "localize_fallback_step": self.localize_fallback_at,
+            "recapture_pending": self.recapture is not None,
+            "view_recovery_steps": self.recovery_steps,
             "part": self.active.source_class if self.active else None,
             "reason": self.reason,
             "stop": self.stopped,
