@@ -350,8 +350,8 @@ def train(run_id: str, code_rev: str, dataset: str, manifest_sha: str, min_episo
           steps: int, batch: int, workers: int = 6, resume_run: str = ''):
     if SOURCE_REVISION and code_rev != SOURCE_REVISION:
         raise ValueError('Training launch source does not match the stamped deployment')
-    if min_episodes not in (1000, 3000):
-        raise ValueError('Launch G2 only on an authorised 1k or 3k F milestone')
+    if min_episodes not in (500, 1000, 3000):
+        raise ValueError('Launch G2 only on an authorised 500, 1k or 3k F milestone')
     if not 1 <= steps <= 30000 or not 1 <= batch <= 32 or not 1 <= workers <= 8:
         raise ValueError('Invalid G2 training dimensions')
     if re.fullmatch(r'[0-9a-f]{64}', manifest_sha) is None:
