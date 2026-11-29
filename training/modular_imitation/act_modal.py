@@ -24,6 +24,10 @@ SMOKE = Path(os.environ.get('RC_ACT_SMOKE_DATA', '/private/tmp/rc-g2-smoke-data'
 INPUT_VOLUME = os.environ.get('RC_ACT_INPUT_VOLUME', 'rc-data')
 OUTPUT_VOLUME = os.environ.get('RC_ACT_OUTPUT_VOLUME', 'rc-data')
 SOURCE_REVISION = os.environ.get('RC_ACT_SOURCE_REVISION', '')
+TRAIN_GPU = os.environ.get('RC_ACT_PRODUCTION_GPU', 'H100')
+GPU_PRICES = {'H100': 3.95, 'L4': .80, 'A10': 1.10}
+if TRAIN_GPU not in GPU_PRICES:
+    raise ValueError('RC_ACT_PRODUCTION_GPU must be H100, L4 or A10')
 SMOKE_GPUS = 2
 TRAIN_GPUS = 1
 CPUS = 16
@@ -35,8 +39,8 @@ MODAL_TRAIN_TIMEOUT = 21600
 STARTUP_TIMEOUT = 600
 EXPECTED_WEIGHT_SHA = 'f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec'
 
-def hourly_usd(gpus):
-    return gpus * 3.95 + CPUS * .0473 + MEMORY_GIB * .008
+def hourly_usd(gpus, gpu_type='H100'):
+    return gpus * GPU_PRICES[gpu_type] + CPUS * .0473 + MEMORY_GIB * .008
 
 
 app = modal.App('rc-g2-goal-act')
@@ -50,7 +54,7 @@ image = (
           'PATH': '/opt/venv/bin:/usr/local/bin:/usr/bin:/bin',
           'GLOO_SOCKET_IFNAME': 'lo', 'NCCL_SOCKET_IFNAME': 'lo',
           'RC_ACT_INPUT_VOLUME': INPUT_VOLUME, 'RC_ACT_OUTPUT_VOLUME': OUTPUT_VOLUME,
-          'RC_ACT_SOURCE_REVISION': SOURCE_REVISION})
+          'RC_ACT_SOURCE_REVISION': SOURCE_REVISION, 'RC_ACT_PRODUCTION_GPU': TRAIN_GPU})
 )
 if modal.is_local():
     image = (image.add_local_dir(ROOT / 'policy', '/g2/policy', ignore=['__pycache__'])
@@ -233,7 +237,8 @@ def train_once(run_id, code_rev, dataset, manifest_sha, min_episodes, steps, bat
 
     started = time.monotonic()
     gpus = SMOKE_GPUS if smoke else TRAIN_GPUS
-    rate = hourly_usd(gpus)
+    gpu_type = 'H100' if smoke else TRAIN_GPU
+    rate = hourly_usd(gpus, gpu_type)
     timeout = SMOKE_TIMEOUT if smoke else TRAIN_TIMEOUT
     reservation = (MODAL_SMOKE_TIMEOUT if smoke else TRAIN_TIMEOUT) + STARTUP_TIMEOUT
     dataset = Path(os.path.abspath(dataset))
@@ -266,7 +271,7 @@ def train_once(run_id, code_rev, dataset, manifest_sha, min_episodes, steps, bat
               'dataset_root': str(dataset), 'input_volume': INPUT_VOLUME, 'dataset_info': info,
               'global_batch': batch * gpus, 'workers_per_rank': workers, 'planned_steps': steps,
               'checkpoint_every_steps': frequency, 'command': command, 'smoke_only': smoke,
-              'output_volume': OUTPUT_VOLUME, 'run_path': str(run), 'gpu_count': gpus, 'gpu_hourly_usd': rate,
+              'output_volume': OUTPUT_VOLUME, 'run_path': str(run), 'gpu_count': gpus, 'modal_gpu_selector': gpu_type, 'gpu_hourly_usd': rate,
               'max_function_usd': reservation * rate / 3600,
               'started_unix': time.time(), 'backbone_sha256': EXPECTED_WEIGHT_SHA,
               'parent_resume_checkpoint': str(resume_checkpoint) if resume_checkpoint else None}
@@ -343,7 +348,7 @@ def training_budget_exhausted():
     os._exit(124)
 
 
-@app.function(image=image, gpu=f'H100:{TRAIN_GPUS}', cpu=CPUS, memory=MEMORY_GIB * 1024, volumes=mounts,
+@app.function(image=image, gpu=f'{TRAIN_GPU}:{TRAIN_GPUS}', cpu=CPUS, memory=MEMORY_GIB * 1024, volumes=mounts,
               timeout=MODAL_TRAIN_TIMEOUT, startup_timeout=STARTUP_TIMEOUT, scaledown_window=2,
               retries=0, max_containers=1, single_use_containers=True, block_network=True)
 def train(run_id: str, code_rev: str, dataset: str, manifest_sha: str, min_episodes: int,
@@ -377,7 +382,7 @@ def launch(run_id: str, code_rev: str, dataset: str, manifest_sha: str, min_epis
                       'dataset_sha256': manifest_sha, 'app_id': app.app_id,
                       'function_call_id': call.object_id, 'output_volume': OUTPUT_VOLUME,
                       'output_path': str(workspace_job(run_id)),
-                      'reservation_usd': round((TRAIN_TIMEOUT + STARTUP_TIMEOUT) * hourly_usd(TRAIN_GPUS) / 3600, 2)}))
+                      'reservation_usd': round((TRAIN_TIMEOUT + STARTUP_TIMEOUT) * hourly_usd(TRAIN_GPUS, TRAIN_GPU) / 3600, 2)}))
 
 
 @app.local_entrypoint()

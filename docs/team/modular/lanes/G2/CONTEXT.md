@@ -81,3 +81,7 @@ Verified updated deploy at 01:51 GMT. Source `1666737507f5790fbe683a8b9d096aa411
 ## First production threshold and scheduling priority
 
 The integration owner added a certified 500-episode F milestone ahead of the 1,000 and 3,000 snapshots. One-H100 production admits all three milestone sizes after the exact versioned READY and training membership checks. G2 starts only after the main YOLO11s segmentation and pose dispatch and fast v0 eight-episode priority are cleared. Production intake remains paused. No additional resources or smoke jobs were launched.
+
+## Allocation fallback
+
+The one-GPU production deployment defaults to H100. The operator may redeploy the same stamped source with `RC_ACT_PRODUCTION_GPU=L4` or `RC_ACT_PRODUCTION_GPU=A10` when the exact qualified production call has spent over five minutes waiting for a device. Verify queue and runner counters and the same call first. Cancel the superseded call and confirm its terminal state before spawning one replacement. Use the exact numbered, committed checkpoint as the resume parent if one exists. Otherwise retain the same certified data and start a fresh run ID. The launch receipt records the requested selector, and the runtime probe records CUDA device names. No fallback work is dispatched before F data certification and perception/v0 priority clearance.

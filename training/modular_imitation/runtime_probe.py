@@ -47,7 +47,8 @@ def probe(require_gpu=False, minimum_gpu_devices=2):
     if require_gpu and (devices < minimum_gpu_devices or not torch.cuda.is_bf16_supported()):
         raise RuntimeError(f'ACT recipe requires {minimum_gpu_devices} visible bf16-capable CUDA devices')
     return {'lerobot_version': version, 'expected_source_pin': PIN, 'torch': torch.__version__,
-            'cuda_devices': devices, 'train_cli': cli, 'dataset_create_signature': str(create),
+            'cuda_devices': devices, 'cuda_device_names': [torch.cuda.get_device_name(index) for index in range(devices)],
+            'train_cli': cli, 'dataset_create_signature': str(create),
             'installed_cli_sha256': __import__('hashlib').sha256(source.encode()).hexdigest()}
 
 if __name__ == '__main__':
