@@ -10,7 +10,7 @@ def convert(paths, output, repo_id, *, fixture=False):
     rows, counts = audit(paths)
     if not fixture and any(e.get('test_fixture') is True for _, e, ok in rows if ok):
         raise ValueError('Synthetic test fixtures cannot enter a real training dataset')
-    output = Path(output)
+    output = Path(output).resolve()
     if output.exists():
         raise FileExistsError(f'Immutable output already exists: {output}')
     import numpy as np

@@ -33,7 +33,7 @@ def validate_episode(path):
     episode = json.loads(path.read_text())
     if episode.get('schema_version') != 'rc-teacher-v1':
         raise ValueError(f'{path}: expected rc-teacher-v1')
-    for key in ('episode_id', 'parent_id', 'task_id', 'room_id', 'phrase_id', 'instruction'):
+    for key in ('episode_id', 'parent_id', 'task_id', 'room_id'):
         if not isinstance(episode.get(key), str) or not episode[key].strip():
             raise ValueError(f'{path}: missing {key}')
     if episode.get('source') != 'simulator_teacher':
@@ -53,8 +53,9 @@ def validate_episode(path):
     eligible = all(episode[k] for k in ('success', 'accepted', 'replay_verified')) and not bool(stop)
     if not eligible:
         return episode, False
-    if episode.get('schema_version') != 'rc-teacher-v1' or not episode.get('instruction') or not episode.get('phrase_id'):
-        raise ValueError('Accepted record requires rc-teacher-v1, instruction and phrase_id')
+    for key in ('instruction', 'phrase_id'):
+        if not isinstance(episode.get(key), str) or not episode[key].strip():
+            raise ValueError(f'Accepted record requires {key}')
     if episode.get('fps') != 20:
         raise ValueError('20 Hz required; never resample target history silently')
     for key in ('source_manifest_sha256', 'source_pack_sha256'):
@@ -72,6 +73,10 @@ def validate_episode(path):
         timestamp = frame.get('timestamp')
         if isinstance(timestamp, bool) or not isinstance(timestamp, (int, float)) or not math.isfinite(timestamp) or abs(timestamp - index / 20) > 1e-6:
             raise ValueError(f'frame {index}: expected timestamp={index / 20}')
+        if frame.get('status') != 'applied':
+            raise ValueError(f'frame {index}: accepted frames must have applied status')
+        if 'command_target_before' in frame and vector(frame['command_target_before'], 6, 'command_target_before') != previous:
+            raise ValueError(f'frame {index}: pre-action target disagrees with history')
         state = vector(frame.get('observation_state'), 7, f'frame {index} observation_state')
         target = vector(frame.get('command_target'), 7, f'frame {index} command_target')
         applied = vector(frame.get('applied_increment'), 7, f'frame {index} applied_increment')

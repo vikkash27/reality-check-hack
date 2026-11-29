@@ -49,7 +49,7 @@ def record_trace(env,raw,teacher,schema,max_steps,rows=None):
         action,=schema.parse_action({'type':'joint_delta','values':requested[:6].tolist(),'gripper':float(requested[6])})
         state=measured(raw);before=env.target.copy()
         row={'timestamp':step/20,'observation_state':state,'requested_increment':requested.tolist(),
-          'phase':phase,'status':'requested_not_applied'}
+          'command_target_before':before.tolist(),'phase':phase,'status':'requested_not_applied'}
         rows.append(row)
         result=env.step(action);target,applied=labels(before,env.target,float(action.gripper))
         row.update(command_target=target.tolist(),applied_increment=applied.tolist(),
@@ -103,7 +103,6 @@ def record_parent(bundle,engine,parent,output,max_steps=1200):
     if parent!=expected: raise ValueError('unplanned or changed parent metadata')
     if os.environ.get('RC_SAFETY_STOP')!='enforce': raise ValueError('set RC_SAFETY_STOP=enforce for collection')
     if not 1<=max_steps<=1200: raise ValueError('max_steps must be1–1200')
-    output.mkdir(parents=True,exist_ok=False)
     expected_engine=json.loads((bundle/'validation_native.json').read_text())['engine_files_sha256']
     for relative,expected_hash in expected_engine.items():
         if sha(Path(engine)/relative)!=expected_hash: raise ValueError('engine differs from validated participant pack: '+relative)
@@ -149,12 +148,14 @@ def record_parent(bundle,engine,parent,output,max_steps=1200):
             metadata['replay_verified']=True
         metadata['accepted']=admission(metadata['success'],metadata['replay_verified'],metadata['protective_stop'])
     except Exception as exc:
+        from data_pipeline.sim.teacher import UnsupportedScene
+        metadata['unsupported']=isinstance(exc,UnsupportedScene)
         metadata.update(rejection=f'{type(exc).__name__}: {exc}',traceback=traceback.format_exc(),accepted=False)
     finally:
         if env: env.close()
         metadata['elapsed_seconds']=time.time()-metadata['started_unix']
         metadata['steps']=len(metadata['frames'])
-        metadata['status']='accepted' if metadata['accepted'] else 'rejected'
+        metadata['status']='accepted' if metadata['accepted'] else ('unsupported' if metadata.get('unsupported') else 'rejected')
         dump(output/'episode.json',metadata)
     return metadata
 
@@ -163,11 +164,11 @@ def main():
     p=argparse.ArgumentParser(__doc__);p.add_argument('--bundle',type=Path,required=True)
     p.add_argument('--engine',type=Path,required=True);p.add_argument('--parents',type=Path,required=True)
     p.add_argument('--output',type=Path,required=True);p.add_argument('--max-steps',type=int,default=1200)
-    a=p.parse_args();counts={'attempted':0,'accepted':0,'rejected':0}
+    a=p.parse_args();counts={'attempted':0,'successful':0,'accepted':0,'rejected':0,'unsupported':0}
     parents=[json.loads(s) for s in a.parents.read_text().splitlines() if s.strip()]
     for parent in parents:
         result=record_parent(a.bundle,a.engine,parent,a.output/parent['parent_id'],a.max_steps)
-        counts['attempted']+=1;counts['accepted' if result['accepted'] else 'rejected']+=1
+        counts['attempted']+=1;counts['successful']+=int(result['success']);counts['unsupported']+=int(result.get('unsupported',False));counts['accepted' if result['accepted'] else 'rejected']+=1
         print(json.dumps({'parent_id':parent['parent_id'],'accepted':result['accepted'],'rejection':result.get('rejection')}),flush=True)
     dump(a.output/'attempt_summary.json',counts)
 if __name__=='__main__':main()
