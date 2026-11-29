@@ -91,10 +91,46 @@ def verify_certificate(dataset):
         raise ValueError('Production certificate mutated')
     certificate = json.loads(raw)
     snapshot_hash, snapshot = verify_snapshot(dataset)
-    if certificate['status'] != 'CERTIFIED' or certificate['snapshot_sha256'] != snapshot_hash:
+    if (certificate.get('schema') != 'modular-production-certificate-v1' or
+            certificate.get('participant_revision') != PACK_REVISION or
+            certificate['status'] != 'CERTIFIED' or certificate['snapshot_sha256'] != snapshot_hash):
         raise ValueError('Production certificate does not match immutable snapshot')
     if certificate['counts'] != snapshot['counts'] or sum(snapshot['counts'].values()) < 10000:
         raise ValueError('Production certificate counts mismatch')
     if not snapshot['counts']['train'] or not snapshot['counts']['val']:
         raise ValueError('Empty train or held-out validation')
     return certificate
+
+# Latest explicit user authorization: corrected pilot d may exercise runtime only.
+PILOT_SHARD = Path('/data/frames/labels-corrected-pilot-20261129d/eval/ours_tray_b16/0100000')
+PILOT_MANIFEST = 'c7598b09b985fd1887d71899321884d95bb937e23787731fd42299d67fc3e314'
+PILOT_WRITER = '88bca495bb5c63815d0932ea5275ac85b7bea18cefd7f6395cc52392c2f19b6a'
+
+
+def freeze_smoke_pilot(output):
+    """One exact allowlisted150-image corrected pilot, never production-certified."""
+    output = Path(output)
+    if not output.exists():
+        if sha256((PILOT_SHARD / 'manifest.json').read_bytes()).hexdigest() != PILOT_MANIFEST:
+            raise ValueError('Corrected pilot d manifest does not match reviewed evidence')
+        manifest, records = verify_shard(PILOT_SHARD)
+        if manifest['label_writer_sha256'] != PILOT_WRITER or manifest['participant_revision'] != PACK_REVISION:
+            raise ValueError('Pilot writer/participant mismatch')
+        with tempfile.TemporaryDirectory(prefix='pilot-d-smoke-audit-') as directory:
+            audit = validate(PILOT_SHARD, directory, limit=1)
+        if audit['frames'] != 150 or audit['parent_splits'] != {'train': 18, 'val': 7}:
+            raise ValueError('Expected the reviewed108train/42val corrected pilot')
+        build_snapshot([PILOT_SHARD], output)
+        snapshot_hash, snapshot = verify_snapshot(output)
+        write_json(output / 'smoke_only.json', dict(schema='modular-smoke-only-v1',
+            smoke_only=True, production_eligible=False, source=str(PILOT_SHARD),
+            source_manifest_sha256=PILOT_MANIFEST, snapshot_sha256=snapshot_hash,
+            counts=snapshot['counts'], authorization='User explicitly authorized corrected pilot d runtime smoke'))
+    marker = json.loads((output / 'smoke_only.json').read_text())
+    snapshot_hash, snapshot = verify_snapshot(output)
+    if (marker.get('source_manifest_sha256') != PILOT_MANIFEST or
+            marker.get('snapshot_sha256') != snapshot_hash or
+            marker.get('production_eligible') is not False or
+            snapshot['counts'] != {'train': 108, 'val': 42, 'test': 0}):
+        raise ValueError('Smoke-only pilot snapshot identity/count mismatch')
+    return marker

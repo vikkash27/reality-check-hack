@@ -27,11 +27,24 @@ A should publish a small production approval JSON on rc-data at `/frames/RUN/pro
 
 Baseline:4 existing label tests PASS. Modal credentials/profile verified: workspacevikkash27. No B cloud function launched. Runtime pinned Ultralytics8.4.216 wheel fetched to /private/tmp for source inspection (actual backward hook and resume allowance checked). Pricing source https://modal.com/pricing inspected2026-11-29: H100$0.001097/s,CPU$0.0000131/core/s,RAM$0.00000222/GiB/s,Volume$0.09/GiB/month. Wrapper will reserve conservative timeout cost,16physical cores and128GiB max forseg,16cores64GiB forpose; no implicit retries or premium region.
 
-## Preparation milestone — 00:59 UTC
+## Preparation milestone
 Implemented production approval certification and whole-shard >=10k immutable freeze; independent geometry/hash verification and office validation gates; isolated `rc-modal/rc_training.py` leaves A orchestrator untouched. Added per-rank real backward plus finite nonzero optimizer-update proof, preserving resumable checkpoints each epoch. SingleGPU uses direct Python; only segmentation uses torchrun. Added CPU-only pinned-runtime/assets preflight to build/check environment while A data is pending.
 Planned conservative reservations include900s startup+120s drain and25% overhead: all GPU smokes/full jobs combined well below350;25USD retained for imagebuild/storage. These are reservations, not measured spend. No GPU launch until A production certificate and real smoke pass.
 
-## Verification milestone — 01:01 UTC
+## Verification milestone
 12 focused tests PASS: original4 geometry plus8 admission/budget/deadline guards. AST compilation PASS and Modal wrapper import PASS. Reserved CPU-only runtimepreflight launched with log `/private/tmp/b-training-preflight.log`; image currentlybuilding, appID tofollow. GPU jobs0; modelmetrics unavailable; no10k snapshot yet. Full conservative envelope: prepare,freeze,bothsmokes,bothfullruns plus25USDbuild/storage is below100USD (well within350). Worst-case reservations include900sstartup+120sdrain and25%overhead; actualelapsed spendstill pending.
 
 CPU runtime preflight app `ap-Ma7auHEtUTi726W1V4qCZV` ([Modal](https://modal.com/apps/vikkash27/main/ap-Ma7auHEtUTi726W1V4qCZV)) is building pinned CUDA runtime onCPU; zeroGPU jobs. Initial implementation milestone commit2f91d72. A corrected pilotPASS and production run `labels-corrected-wave-20261129a` is active; only `/data/frames/labels-corrected-wave-20261129a/production_approval.json` may admit v1. Its approval is pending.
+
+Updated 2026-11-29T01:00:01.062352+00:00: isolated source pushed at4fc5674; runtimeCPU imagebuild has installed pinned torch/Ultralytics and is fetching packaged pretrainedassets. NoGPU has been allocated. Production remains pending A approval; next action freeze immediately when published.
+
+2026-11-29T01:00:56.099462+00:00: runtime imagebuild complete, CPUpreflight queued (Bapp tasks0; Aproduction tasks250, observed workspace container pressure). Actual localledger reserved25.071USD including25USD build/storage. Last downloaded Aprogress:600 verifiedimages,516train/84val,100parents,0failures; approvalnotyetpublished. NoGPUjob. Next freeze at Aapproved10k.
+
+## User adjustment 2026-11-29T01:02:31.632866+00:00
+Immediately smoke on the exact corrected pilot d only, while A production reaches10k. Exactpilot manifest c7598b09b985fd1887d71899321884d95bb937e23787731fd42299d67fc3e314, writer88bca495bb5c63815d0932ea5275ac85b7bea18cefd7f6395cc52392c2f19b6a,108train/42val. Eachkind gets separate immutable smoke-only snapshot `/data/datasets/pilotd-smoke-only-segment` or `-pose`. No pilot record can receive productioncertificate or enter first10k.
+Segment smoke uses globalbatch64 (16/rank,108train divided exactly27/rank, nonzero forward/backward), posebatch32. Epochcycling during120s smoke, no duplicatedimagefiles. Fulltraining remains256segment/64pose and10kproductiononly. Pilot runtime smoke is explicitly allowed to gate fullproduction launch despite different datasetsha; exactsource match and actualeveryrank updateproof stillrequired.
+
+2026-11-29T01:03:08.806179+00:00 — immediate pilot smokes submitted. Segment app `ap-QbNbXcQcYjomNBSSzFNkSf`,local session9549,log`/private/tmp/b-seg-pilot-smoke.log`; pose local session36968,log`/private/tmp/b-pose-pilot-smoke.log` (appIDpending). Bothrun with120s actual trainingbudget and900soutertimeout, noimplicitretries. Seg64global,pose32,epochcycling untilbudget; fullproduction retains256/64. Sourceproofs distinguish smoke metrics from harnessscores.
+
+## Checkpoint interface for C
+Volume`rc-data`,cloud`/data/training/JOB/weights/{best.pt,last.pt,resume.pt,epochN.pt}`. YOLO11s segment14classes (13parts+fixture), pose1fixtureclass with14keypoints. Actual durable availability requires `metrics.json` plus `wrapper_result.json` PASS andcheckpoint hash; `last.pt` may be optimizer-stripped afterfinaleval,`resume.pt` retainsoptimizer. Initialpilot paths `/data/training/b-seg-pilotd-smoke-20261129a` and `/data/training/b-pose-pilotd-smoke-20261129a`. These are runtime-smoke weights only, never promoted performance evidence. C can instantiate Ultralytics8.4.216 YOLO(path) and consume class-aware masks or fixture keypoints; same held-outRGB/pairedexecutor criteria remainmandatory. ProductionjobIDs will be published here onlaunch.

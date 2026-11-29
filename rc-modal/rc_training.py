@@ -107,7 +107,7 @@ def bounded_command(command, timeout):
 
 
 def run_training(kind, dataset, job_id, smoke, smoke_output, resume, deadline_utc):
-    from training.modular_perception.certify import verify_certificate
+    from training.modular_perception.certify import verify_certificate, freeze_smoke_pilot
     profile = kind + '-smoke' if smoke else kind
     configuration = PROFILES[profile]
     remaining = (datetime.fromisoformat(deadline_utc.replace('Z', '+00:00')) -
@@ -115,21 +115,28 @@ def run_training(kind, dataset, job_id, smoke, smoke_output, resume, deadline_ut
     if remaining < configuration['timeout'] + 30:
         raise ValueError('Deadline guard failed after container startup')
     dataset = safe_data(dataset)
-    certificate = verify_certificate(dataset)
+    if smoke and str(dataset) == f'/data/datasets/pilotd-smoke-only-{kind}':
+        certificate = freeze_smoke_pilot(dataset)
+        volume.commit()
+    else:
+        certificate = verify_certificate(dataset)
+    training_source = sha256(Path('/app/training/modular_perception/train.py').read_bytes()).hexdigest()
     output = safe_data('/data/training/' + job_id)
     if not smoke:
         smoke_root = safe_data(smoke_output)
         gate = json.loads((smoke_root / 'wrapper_result.json').read_text())
         if gate['status'] != 'PASS' or gate['kind'] != kind or not gate['smoke']:
             raise ValueError('Real bounded smoke must pass before full training')
-        if gate['snapshot_sha256'] != certificate['snapshot_sha256']:
-            raise ValueError('Smoke used a different immutable snapshot')
+        if gate['snapshot_sha256'] != certificate['snapshot_sha256'] and not gate.get('pilot_smoke_only'):
+            raise ValueError('Smoke used an unauthorized different immutable snapshot')
+        if gate['training_source_sha256'] != training_source:
+            raise ValueError('Training implementation changed after smoke; rerun the real smoke')
     if output.exists() and not resume:
         raise FileExistsError('Output exists; explicit resume or new immutable job ID required')
     output.mkdir(parents=True, exist_ok=True)
     world = 4 if kind == 'segment' else 1
-    batch = 256 if kind == 'segment' else 64
-    epochs = 20 if kind == 'segment' else 30
+    batch = (64 if kind == 'segment' else 32) if smoke else (256 if kind == 'segment' else 64)
+    epochs = 1000 if smoke else (20 if kind == 'segment' else 30)
     weights = '/opt/weights/yolo11s-seg.pt' if kind == 'segment' else '/opt/weights/yolo11s-pose.pt'
     launcher = ([sys.executable, '-m', 'torch.distributed.run', '--standalone',
                  '--nproc_per_node=4', '--max_restarts=0'] if world > 1 else [sys.executable])
@@ -145,6 +152,9 @@ def run_training(kind, dataset, job_id, smoke, smoke_output, resume, deadline_ut
     started = time.monotonic()
     save(output / 'wrapper_launch.json', dict(command=command, job_id=job_id,
          profile=profile, timeout_s=configuration['timeout'],
+         pilot_smoke_only=bool(certificate.get('smoke_only')),
+         sampling=dict(train_images=certificate['counts']['train'], global_batch=batch,
+                       repetition='Epoch cycling only; no image duplication or production mixing'),
          reservation_usd=reservation(profile), certificate=certificate,
          modal_task_id=os.environ.get('MODAL_TASK_ID'), modal_app_id=os.environ.get('MODAL_APP_ID')))
     volume.commit()
@@ -171,10 +181,15 @@ def run_training(kind, dataset, job_id, smoke, smoke_output, resume, deadline_ut
             raise RuntimeError('Actual finite forward/backward/parameter update missing on a rank')
         if not (output / 'metrics.json').exists() or not (output / 'weights' / 'last.pt').is_file():
             raise RuntimeError('Durable epoch metrics/checkpoint missing')
+        latest_metrics = json.loads((output / 'metrics.json').read_text())
+        if not smoke and latest_metrics['epoch'] < epochs:
+            raise RuntimeError(f'Incomplete run: saved epoch {latest_metrics["epoch"]} of {epochs}')
         result = dict(status='PASS', kind=kind, smoke=smoke, job_id=job_id,
+                      training_source_sha256=training_source,
+                      pilot_smoke_only=bool(certificate.get('smoke_only')),
                       output=str(output), snapshot_sha256=certificate['snapshot_sha256'],
                       elapsed_seconds=time.monotonic() - started, rank_proofs=proofs,
-                      metrics=json.loads((output / 'metrics.json').read_text()))
+                      metrics=latest_metrics)
         save(output / 'wrapper_result.json', result)
         volume.commit()
         return result
