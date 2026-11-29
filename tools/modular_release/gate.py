@@ -11,8 +11,9 @@ from pathlib import Path
 from uuid import uuid4
 
 if __package__:
-    from . import sensor_evidence
+    from . import paired_evidence, sensor_evidence
 else:
+    import paired_evidence
     import sensor_evidence
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -418,6 +419,13 @@ def main():
     parser.add_argument("--release-bank", type=Path, help="Independent preregistered E bank file")
     parser.add_argument("--candidate-pin", type=Path, help="Independent E pin for candidates added after sealing")
     parser.add_argument("--harness-dir", type=Path, help="Trusted E sensor runner directory at its evaluated commit")
+    parser.add_argument("--paired-bank", type=Path, help="E's preregistered fixed three-seed manifest")
+    parser.add_argument("--paired-baseline", type=Path, help="E's completed reference arm directory")
+    parser.add_argument("--paired-candidate", type=Path, help="E's completed candidate arm directory")
+    parser.add_argument("--paired-report", type=Path, help="E's published comparison JSON")
+    parser.add_argument(
+        "--paired-harness-dir", type=Path, help="E benchmark module directory; defaults to --harness-dir"
+    )
     parser.add_argument("--model", help="Published HF model ID for optional pinned practice download")
     parser.add_argument("--revision", help="Full HF revision")
     parser.add_argument(
@@ -455,6 +463,11 @@ def main():
         require(
             args.held_out or not any((args.release_bank, args.candidate_pin, args.harness_dir)),
             "Supply --held-out with sensor evidence inputs",
+        )
+        paired_args = (args.paired_bank, args.paired_baseline, args.paired_candidate, args.paired_report)
+        require(
+            not any((*paired_args, args.paired_harness_dir)) or (all(paired_args) and args.held_out),
+            "Paired verification requires both arms, the fixed bank, E comparison and eligible sensor evidence",
         )
         args.pack, args.weights, args.out = (path.resolve() for path in (args.pack, args.weights, args.out))
         require(args.weights.is_dir(), "Missing /weights input directory")
@@ -564,11 +577,16 @@ def main():
                     weight_hashes,
                     provider,
                 )
+            if args.paired_bank:
+                report["paired_benchmark"] = paired_evidence.verify(
+                    args, ROOT / "configs/modular_coverage/manifest.json", bundle_revision, source_hashes, weight_hashes
+                )
             if args.mode == "practice":
                 report["public"] = check_practice(args, release, expected, weight_hashes)
         report["runtime_and_sensor_checks_complete"] = bool(
             args.mode == "practice" and args.held_out and args.model and args.platform == "linux/amd64"
         )
+        report["ready_for_human_review"] = bool(report["runtime_and_sensor_checks_complete"] and args.paired_bank)
         report["release_checks_complete"] = False
         report["submission_authority"] = "Vikkash explicit go after fixed paired benchmark review"
         (args.out / "verification.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")

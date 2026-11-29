@@ -16,7 +16,7 @@ The verifier accepts C's `modular-optical-candidate-v1` or `modular-trained-cand
 
 With a completed E run, pass the preregistered bank and harness from the independent E checkout. Include E's separate candidate pin if its runner recorded one. The verifier checks the E source revision, the actual entrant and weight bytes, the sensor mode, the runner hashes, the enforced safety setting and the frozen case membership. It counts eight E public episodes on seeds 900000–900003 and 20 held-out episodes, checks the original physics and six RGB reset hashes are present, and requires at least six and four successes respectively with zero protective stops. The bank must exclude prior confirmation seeds. E and the release owner must independently retain the training/DAgger exclusion history. The runner's JSON cannot establish the human tuning history.
 
-H's synthetic acceptance check is `python3 -m unittest tools.modular_release.test_gate`. Run from the integration checkout after merging. Use `ruff check tools/modular_release` for lint.
+H's synthetic acceptance check is `python3 -m unittest tools.modular_release.test_gate tools.modular_release.test_paired_evidence`. Run from the integration checkout after merging. Use `ruff check tools/modular_release` for lint.
 
 ### Current score gate
 
@@ -27,6 +27,12 @@ The published contest averages four repetitions for each of two public and four 
 Use each repetition's engine-v2 points. A completion earns 70 + Q × (5 + 10 × log₂(1200 / steps)), with precision Q on the 0–1 scale and no upper points cap. A normal incomplete rollout keeps its engine partial score, between zero inclusive and 15 exclusive. Official aggregation retains a policy failure's engine score when present, and scores a team failure without an engine score as zero. An infrastructure failure needs a replacement for the same seed. An ordinary finished rollout missing its score is unscored. H requires a full, safety-clean, numerically scored panel and rejects runtime or infrastructure failures, so it never imputes missing E evidence. Task means and the estimate use the runner's six-decimal precision before two-decimal half-up rounding for the threshold. Sources are the published pack's `engine/rc_engine/score.py` and `runner/rc_runner/scoring.py` at revision `60b22acaa2deda6b93b18d8af04e178f62a7c561`.
 
 The 16 focused tests cover the denominator, threshold rounding, missing points, normal partial credit and completions above 100 points. A separate parity check used eight already public rows and synthetic proxy scores. The pinned organiser scorer and this estimator agreed at both six-decimal and leaderboard precision.
+
+### Fixed paired benchmark and release authority
+
+The release owner also reviews E's fixed benchmark comparing the exact candidate with source `753637115dd28c9a50d810723d1a7d83cf37e991` and its pinned calibration snapshot. Freeze the manifest before selection. Each arm uses the same eight public case specifications and at least 20 authored held-out case specifications, each on three distinct deterministic seeds. At the minimum size this gives 24 public plus 60 authored = 84 episodes per arm, 168 total. Each paired observation must have identical physics, all six RGB reset images and the same checks. The 8/20 sensor panel and this larger comparison are both required.
+
+Keep the raw per-case points and report the two arms side by side with public and authored denominators, success, Q on successes, elapsed time, control steps, count of protective stops, peak contact force and failure counts. Preserve uncertainty on the paired score difference and the method used for its calculation. Require a positive estimated improvement, a positive held-out success count and zero candidate protective stops. The release owner reviews whether the improvement is clear given the observed uncertainty. Vikkash's explicit go is required before any submission regardless of the numbers.
 
 ### Runtime and practice commands
 
@@ -41,10 +47,12 @@ common=(--pack "$PACK" --weights "$CAPSULE/weights" --weights-hashes "$WEIGHT_HA
 python3 "$H" verify "${common[@]}" --out "$OUT/verify"
 python3 "$H" practice "${common[@]}" --engine "$PUBLIC_ENGINE" \
   --held-out "$E_COMPLETED" --release-bank "$E_BANK" --candidate-pin "$E_PIN" \
-  --harness-dir "$E_HARNESS" --model "$HF_MODEL" --revision "$HF_SHA" --out "$OUT/practice"
+  --harness-dir "$E_HARNESS" --paired-harness-dir "$E_PAIRED_HARNESS" \
+  --paired-bank "$E_FIXED_BANK" --paired-baseline "$E_BASELINE" --paired-candidate "$E_CANDIDATE" \
+  --paired-report "$E_COMPARISON" --model "$HF_MODEL" --revision "$HF_SHA" --out "$OUT/practice"
 ```
 
-Each output path must be new. Use the same full published HF weight tree for each new C capsule, E panel and offline mount. Only the HF client's download cache is excluded from the final downloaded-byte comparison. Leave out `--candidate-pin` only for an entrant already present in the bank. A practice run using only `--weights` can verify local public behaviour but cannot establish public snapshot identity. A complete release receipt requires the exact HF practice, completed E evidence and the amd64 platform. The release owner controls publication and the slot.
+Each output path must be new. Use the same full published HF weight tree for each new C capsule, E panel and offline mount. Only the HF client's download cache is excluded from the final downloaded-byte comparison. Leave out `--candidate-pin` only for an entrant already present in the bank. A practice run using only `--weights` can verify local public behaviour but cannot establish public snapshot identity. A technical receipt ready for human review requires exact HF practice, the eligible 28-case gate, both frozen benchmark arms and the amd64 platform. The command writes the recomputed E comparison and hashes each raw paired episode. It reports the score delta and its uncertainty for a human decision. E preregistered this 84-case bank at SHA-256 `f41341ad31c7dd530fa7b6fae1a63d7a6e06733787af1924e3cb493fd7660217`. Its uncertainty procedure uses 10,000 paired, stratified case-group bootstrap draws at 95% confidence with seed 20261129. The release owner controls publication and the slot.
 
 ### Tested example at 02:26 GMT
 
