@@ -107,10 +107,11 @@ def record_one(parent, run_id):
 @app.function(image=export_image, cpu=8, memory=16384, volumes={'/data': vol}, timeout=3600, max_containers=16, retries=0, scaledown_window=2)
 def export_shard(run_id, snapshot_id, shard, receipts):
     vol.reload()
-    output = Path('/data/snapshots') / run_id / snapshot_id / 'shards' / f'{shard:04d}'
+    content = export_content_id(receipts)
+    output = Path('/data/v3-shards') / content
     request = Path('/tmp') / f'export-{shard}.json'
     write_json(request, receipts)
-    command = ['/opt/venv/bin/python', '-m', 'data_pipeline.modular_coverage.export_demos', '--input', str(request), '--output', str(output), '--repo-id', f'vikkash27/{run_id}-{snapshot_id}-{shard}']
+    command = ['/opt/venv/bin/python', '-m', 'data_pipeline.modular_coverage.export_demos', '--input', str(request), '--output', str(output), '--repo-id', f'vikkash27/f-demos-{content[:24]}']
     subprocess.run(command, check=True)
     result = json.loads((output / 'conversion.json').read_text())
     vol.commit()
@@ -130,15 +131,38 @@ def aggregate_snapshot(run_id, snapshot_id, shards):
     return dict(output=str(output), conversion=result)
 
 
-async def publish_snapshot(run_id, snapshot_id, receipts):
-    handles = await asyncio.gather(*(export_shard.spawn.aio(run_id, snapshot_id, index // 32, receipts[index:index + 32]) for index in range(0, len(receipts), 32)))
+def export_content_id(receipts):
+    files = [ROOT / 'data_pipeline/modular_coverage/export_demos.py', ROOT / 'data_pipeline/modular_coverage/compact.py', ROOT / 'training/modular_imitation/convert.py']
+    identity = dict(episodes=[(row['parent_id'], row['archive_sha256']) for row in receipts], exporter_files={path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in files})
+    return hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
+
+
+async def ensure_shard(run_id, snapshot_id, index, receipts, cache):
+    content = export_content_id(receipts)
+    async def invoke():
+        record = Path('/data/export-calls') / (content + '.json')
+        if record.exists():
+            call = modal.FunctionCall.from_id(json.loads(record.read_text())['call_id'])
+        else:
+            call = await export_shard.spawn.aio(run_id, snapshot_id, index, receipts)
+            write_json(record, dict(call_id=call.object_id, content_id=content, parent_ids=[row['parent_id'] for row in receipts]))
+            await vol.commit.aio()
+        return await call.get.aio()
+    if content not in cache:
+        cache[content] = asyncio.create_task(invoke())
+    return await cache[content]
+
+
+async def publish_snapshot(run_id, snapshot_id, receipts, cache):
+    shards = await asyncio.gather(*(ensure_shard(run_id, snapshot_id, index // 32, receipts[index:index + 32], cache) for index in range(0, len(receipts), 32)))
     root = Path('/data/snapshots') / run_id / snapshot_id
-    write_json(root / 'export_calls.json', [call.object_id for call in handles])
-    await vol.commit.aio()
-    shards = await asyncio.gather(*(call.get.aio() for call in handles))
-    call = await aggregate_snapshot.spawn.aio(run_id, snapshot_id, [row['output'] for row in shards])
-    write_json(root / 'aggregate_call.json', dict(call_id=call.object_id))
-    await vol.commit.aio()
+    record = root / 'aggregate_call.json'
+    if record.exists():
+        call = modal.FunctionCall.from_id(json.loads(record.read_text())['call_id'])
+    else:
+        call = await aggregate_snapshot.spawn.aio(run_id, snapshot_id, [row['output'] for row in shards])
+        write_json(record, dict(call_id=call.object_id))
+        await vol.commit.aio()
     return await call.get.aio()
 
 
@@ -204,7 +228,8 @@ async def collect(run_id, count, pilot_only=True, offset=100):
                     raise ValueError('Committed leaf archive differs')
         receipts.append(row)
         finished.add(parent['parent_id'])
-    pending, exports = {}, {}
+    pending, exports, shard_cache = {}, {}, {}
+    streamed_blocks = set()
     progress_path = output / 'progress.json'
     previous_progress = json.loads(progress_path.read_text()) if progress_path.exists() else {}
     progress = dict(run_id=run_id, receipts=receipts, errors=errors, elapsed_seconds=time.time() - started, counts=dict(attempted=len(receipts), accepted=sum(bool(row['accepted']) for row in receipts)))
@@ -253,6 +278,11 @@ async def collect(run_id, count, pilot_only=True, offset=100):
             await vol.commit.aio()
             last_commit = time.time()
             print(json.dumps({key: progress[key] for key in ('run_id', 'counts', 'elapsed_seconds', 'measured_worker_cost_usd')}), flush=True)
+        accepted_rows = [row for row in receipts if row['accepted']][:3000]
+        for block in range(len(accepted_rows) // 32):
+            if block not in streamed_blocks:
+                streamed_blocks.add(block)
+                asyncio.create_task(ensure_shard(run_id, 'stream', block, accepted_rows[block * 32:(block + 1) * 32], shard_cache))
         for threshold in (1000, 3000):
             milestone = output / f'accepted-{threshold}.json'
             if counts['accepted'] >= threshold and not milestone.exists():
@@ -262,10 +292,10 @@ async def collect(run_id, count, pilot_only=True, offset=100):
             destination = Path('/data/snapshots') / run_id / f'accepted-{threshold}/dataset/READY.json'
             if milestone.exists() and threshold not in exports and not destination.exists():
                 accepted = json.loads(milestone.read_text())['receipts']
-                exports[threshold] = asyncio.create_task(publish_snapshot(run_id, f'accepted-{threshold}', accepted))
+                exports[threshold] = asyncio.create_task(publish_snapshot(run_id, f'accepted-{threshold}', accepted, shard_cache))
         if not exported_smoke and len(parents) > 4 and len(finished) >= 32 and counts['accepted'] >= 2:
             accepted = [row for row in receipts if row['accepted']][:2]
-            await publish_snapshot(run_id, 'export-smoke', accepted)
+            await publish_snapshot(run_id, 'export-smoke', accepted, shard_cache)
             exported_smoke = True
             concurrency = 200
     if exports:
