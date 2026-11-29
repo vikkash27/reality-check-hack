@@ -68,10 +68,11 @@ def aggregate(shards, output, repo_id):
     parents, seeds = set(), set()
     for root in roots:
         for entry in json.loads((root / 'provenance/episodes.json').read_text()):
-            if entry['parent_id'] in parents or entry['seed'] in seeds:
+            if entry['parent_id'] in parents or (entry.get('seed') is not None and entry['seed'] in seeds):
                 raise ValueError('Duplicate parent or seed across shards')
             parents.add(entry['parent_id'])
-            seeds.add(entry['seed'])
+            if entry.get('seed') is not None:
+                seeds.add(entry['seed'])
             source = root / entry['raw_frames_file']
             if digest(source) != entry['raw_frames_sha256']:
                 raise ValueError('Frame provenance hash differs')
@@ -92,7 +93,7 @@ def aggregate(shards, output, repo_id):
     return result
 
 
-def publish(values, output, repo_id, aggregate_mode=False):
+def publish(values, output, repo_id, aggregate_mode=False, real_source=None):
     from lerobot.datasets.lerobot_dataset import LeRobotDataset
     import numpy as np
     output = Path(output)
@@ -110,7 +111,11 @@ def publish(values, output, repo_id, aggregate_mode=False):
         return json.loads((output / 'conversion.json').read_text())
     output.parent.mkdir(parents=True, exist_ok=True)
     staging = output.parent / ('.' + output.name + '.staging-' + uuid.uuid4().hex)
-    result = (aggregate if aggregate_mode else export)(values, staging, repo_id)
+    if real_source is not None:
+        from data_pipeline.modular_coverage.real_proxy import export as export_real
+        result = export_real(real_source, values, staging, repo_id)
+    else:
+        result = (aggregate if aggregate_mode else export)(values, staging, repo_id)
     partition = result['partitions']['train']
     root = staging / 'train'
     dataset = LeRobotDataset(partition['repo_id'], root=root, download_videos=False, video_backend='pyav')
@@ -128,7 +133,7 @@ def publish(values, output, repo_id, aggregate_mode=False):
         frame_index = index - offsets[episode_index]
         raw = json.loads((root / entry['raw_frames_file']).read_text().splitlines()[frame_index])
         row = dataset[index]
-        np.testing.assert_allclose(row['action'].numpy(), raw['command_target'], atol=3e-7)
+        np.testing.assert_allclose(row['action'].numpy(), raw.get('command_target', raw.get('action')), atol=3e-7)
         np.testing.assert_allclose(row['observation.state'].numpy(), raw['observation_state'], atol=3e-7)
         if abs(float(row['timestamp']) - raw['timestamp']) > 1e-5 or row['task'] != entry['instruction']:
             raise ValueError('Reloaded timestamp or instruction differs')
@@ -151,6 +156,7 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--repo-id', required=True)
     parser.add_argument('--aggregate', action='store_true')
+    parser.add_argument('--real-source', type=Path)
     args = parser.parse_args()
     values = json.loads(args.input.read_text())
-    print(json.dumps(publish(values, args.output, args.repo_id, args.aggregate), indent=2))
+    print(json.dumps(publish(values, args.output, args.repo_id, args.aggregate, args.real_source), indent=2))

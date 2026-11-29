@@ -53,7 +53,8 @@ def convert(paths, output, repo_id, *, fixture=False, videos=False):
         dataset = LeRobotDataset.create(repo_id=f'{repo_id}-{split}', root=root, fps=20,
                                         robot_type='ur12e_robotiq_2f140', features=features,
                                         use_videos=videos, image_writer_threads=4,
-                                        video_backend='pyav' if videos else None, rgb_encoder=encoder)
+                                        video_backend='pyav' if videos else None, rgb_encoder=encoder,
+                                        streaming_encoding=videos, encoder_threads=1 if videos else None)
         provenance = root / 'provenance'
         provenance.mkdir()
         manifest = []

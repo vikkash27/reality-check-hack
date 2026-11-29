@@ -99,7 +99,7 @@ def pilot(parent, run_id):
     return capture(parent, run_id)
 
 
-@app.function(image=image, cpu=2, memory=4096, volumes={'/data': vol}, timeout=1800, max_containers=200, retries=2, scaledown_window=2)
+@app.function(image=image, cpu=2, memory=4096, volumes={'/data': vol}, timeout=1800, max_containers=100, retries=2, scaledown_window=2)
 def record_one(parent, run_id):
     return capture(parent, run_id)
 
@@ -244,7 +244,7 @@ async def collect(run_id, count, pilot_only=True, offset=100):
         pending[asyncio.ensure_future(call.get.aio())] = parent
     queue = [parent for parent in parents if parent['parent_id'] not in finished and parent['parent_id'] not in known_calls]
     exported_smoke = (Path('/data/snapshots') / run_id / 'export-smoke/dataset/READY.json').exists()
-    concurrency = 200 if exported_smoke or len(parents) <= 4 else 64
+    concurrency = 100 if exported_smoke or len(parents) <= 4 else 64
     last_commit = 0.0
     fn = pilot if pilot_only else record_one
     while queue or pending:
@@ -297,7 +297,7 @@ async def collect(run_id, count, pilot_only=True, offset=100):
             accepted = [row for row in receipts if row['accepted']][:2]
             await publish_snapshot(run_id, 'export-smoke', accepted, shard_cache)
             exported_smoke = True
-            concurrency = 200
+            concurrency = 100
     if exports:
         progress['published_snapshots'] = await asyncio.gather(*exports.values())
     write_json(output / 'final.json', progress)
