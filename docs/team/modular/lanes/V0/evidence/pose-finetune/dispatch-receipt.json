@@ -1,0 +1,26 @@
+{
+  "state": "CPU_DEPENDENCY_SPAWNED",
+  "app_name": "rc-support-pose-finetune-v1",
+  "app_id": "ap-pAlzWtAMv1bAgkhxsZIWef",
+  "function_name": "dispatch_support_pose_v1",
+  "function_call_id": "fc-01M8JJMBRDAVMA0D6NNH5EHER3",
+  "spawned_unix": 1795919851.545931,
+  "config": {
+    "job_id": "support-pose-v1-expanded-ft-a10-20261129a",
+    "admission_owner": "01a2251b-7ca9-73c3-ad5d-f86c77297864",
+    "budget_reserved_usd": 10,
+    "epochs": 30,
+    "batch": 16,
+    "producer_call_id": "fc-01M8JJBBXGBZEA8S1QSPSKJX05",
+    "predecessor_call_id": "fc-01M8JH0KEG1TMGK4TNP91E2MSQ",
+    "predecessor_output": "/models/training/ssd-active2520-main-yolo11s-pose-16ep",
+    "release_path": "/pose-data/compact/support-pose-v1-expanded-fanout-20261129a/release.json",
+    "release_sha256": "f169cbee1411258804dc9252f095fffc1f817c419d6dd9b17ab69d34058e8496",
+    "parent_map_path": "/app/parent_split.json",
+    "resource_admission": "AFTER_EXISTING_A10G_NO_PREEMPTION",
+    "admission_queue_name": "rc-support-pose-v1-a10-admission",
+    "deadline_unix": 1795928400.0
+  },
+  "running_gpu_requested": false,
+  "lease_queue": "rc-support-pose-v1-a10-admission"
+}
