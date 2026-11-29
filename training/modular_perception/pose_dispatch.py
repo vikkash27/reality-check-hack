@@ -5,21 +5,23 @@ from hashlib import sha256
 from pathlib import Path
 import modal
 
-def execute_gpu(config,model_volume):
-    from training.modular_perception.pose_finetune import run
+def execute_gpu(config,model_volume,hardware):
+    from training.modular_perception.pose_finetune import run, validate_config
+    validate_config(config)
     registry=modal.Dict.from_name('rc-support-pose-v1-dispatch',create_if_missing=True)
     key=config['job_id']+':gpu'
     if not registry.put(key,dict(state='RUNNING',config=config,at=time.time()),skip_if_exists=True):
         raise RuntimeError('GPU lease already claimed; manual exact-checkpoint recovery only')
-    result=run(config,commit=model_volume.commit)
+    result=run(config,commit=model_volume.commit,hardware=hardware)
     registry.put(key,dict(state='COMPLETE',result=result,at=time.time()))
     return result
 
 
 def dispatch(config,model_volume,support):
-    from training.modular_perception.pose_finetune import validate_config
+    from training.modular_perception.pose_finetune import read_pinned_checkpoint, validate_config
+    validate_config(config)
     if config.get('resource_admission') != 'NEXT_FREE_GPU_POSE_BEFORE_ACT':
-        raise ValueError('Resource owner must admit the dependency-gated A10G slot')
+        raise ValueError('Resource owner must admit the dependency-gated H100 slot')
     registry=modal.Dict.from_name('rc-support-pose-v1-dispatch',create_if_missing=True)
     key=config['job_id']+':dispatch'
     if not registry.put(key,dict(state='WAITING_LABELS',config=config,at=time.time()),skip_if_exists=True):
@@ -29,6 +31,15 @@ def dispatch(config,model_volume,support):
         remaining=deadline-time.time()
         if remaining<=0:raise TimeoutError('Dispatch deadline passed; no GPU requested')
         return modal.FunctionCall.from_id(call_id).get(timeout=remaining)
+    preflight = wait(config['preflight_call_id'])
+    if (
+        preflight.get('status') != 'PASS'
+        or preflight.get('device') != 'cpu'
+        or preflight.get('job_id') != config['job_id']
+        or preflight.get('checkpoint_pin') != config['checkpoint_pin']
+        or preflight.get('release_sha256') != config['release_sha256']
+    ):
+        raise RuntimeError('Corrected image CPU preflight and pinned dispatch inputs disagree')
     release=wait(config['producer_call_id'])
     if release.get('status') != 'APPROVED' or release.get('images') != {'train':3600,'val':1200}:
         raise RuntimeError('Expected full4800-frame APPROVED expansion; do not reinterpret a partial dataset')
@@ -48,8 +59,7 @@ def dispatch(config,model_volume,support):
     registry.put(config['job_id']+':admission',admission)
     if time.time()>=deadline:raise TimeoutError('No GPU requested after dispatch deadline')
     model_volume.reload()
-    from training.modular_perception.pose_finetune import latest_immutable
-    predecessor=latest_immutable(config['predecessor_output'])
+    predecessor=read_pinned_checkpoint(config)
     # Atomic launch claim. Failed/crashed dispatch never auto-retries a GPU spawn.
     if not registry.put(config['job_id']+':spawn',dict(state='CLAIMED',at=time.time()),skip_if_exists=True):
         return registry.get(key)

@@ -71,10 +71,14 @@ class FineTuneLineageTests(unittest.TestCase):
 
     def test_dispatch_requires_lead_budget_and_release_pin(self):
         with self.assertRaises(ValueError):self.finetune.validate_config({})
-        config=dict(job_id='support-pose-v1-expanded-ft-a10-20261129a',
+        config=dict(job_id=self.finetune.RECOVERY_JOB,admission_queue_name=self.finetune.RECOVERY_QUEUE,gpu_type='H100',
                     admission_owner='01a2251b-7ca9-73c3-ad5d-f86c77297864',budget_reserved_usd=10,
-                    release_sha256='f'*64,epochs=30,batch=16)
+                    release_sha256='f'*64,epochs=30,batch=16,preflight_call_id='fc-receipt',
+                    checkpoint_pin=dict(epoch=6,path='/models/source/weights/epoch5.pt',sha256='e'*64))
         self.assertEqual(self.finetune.validate_config(config),config)
+        self.assertEqual(self.finetune.validate_config({**config, 'preflight_call_id': None}, require_preflight=False)['job_id'],self.finetune.RECOVERY_JOB)
+        with self.assertRaises(ValueError):self.finetune.validate_config({**config, 'checkpoint_pin': {}})
+        with self.assertRaises(ValueError):self.finetune.validate_config({**config, 'gpu_type': 'A10G'})
         config['budget_reserved_usd']=20
         with self.assertRaises(ValueError):self.finetune.validate_config(config)
 
