@@ -1,0 +1,3046 @@
+{
+  "schema": "physical-support-pose-pinned-scanner-v1",
+  "status": "PASS",
+  "utc": "2026-11-29T02:04:21.269432+00:00",
+  "dataset": "rc-pose-support-v1:/datasets/support-pose-v1-20261129a/data.yaml",
+  "dataset_config_sha256": "4ddf69dd9dff6b04e3a2415e0bf4e5f5bfd06d7d362e7da6024235e5d08cc90a",
+  "parser_version": "8.4.216",
+  "wheel_sha256": "0f143e9f7c35a8605be0824d8d6d090e9a74e2b667d67f099d4179c1e9d0127d",
+  "parser_module_sha256": "0f7829517458bc3af46847f94764d23d6475a453927dc0c4809ad52518921f7d",
+  "parser_functions_sha256": {
+    "verify_image_label": "8eecbca5cfe604a2e632eb42f1faf65a3b499394b18208417c7c9a4857848d1c",
+    "check_image": "133b506a309ef172ba5a20f6b2aea208ac30523300c99adc8078b212bef25286",
+    "exif_size": "e10c2e6e2c6d7466870d480bb9b7cb72bc204f9e5b1699a0d49b605ddff492e8"
+  },
+  "execution": "Local CPU. Unchanged AST function nodes verify_image_label/check_image/exif_size and format constants extracted from the pinned wheel; real NumPy/Pillow/os globals. Top-level package import requires unavailable torchvision metadata. Every examined image is PNG; JPEG repair and segment branches do not execute.",
+  "config": {
+    "keypoint": true,
+    "num_cls": 4,
+    "nkpt": 18,
+    "ndim": 3,
+    "single_cls": false
+  },
+  "pairs": 120,
+  "images_by_split": {
+    "train": 54,
+    "val": 66
+  },
+  "totals": {
+    "missing": 0,
+    "found": 120,
+    "empty": 0,
+    "corrupt": 0
+  },
+  "host_instances": {
+    "fixture": 120,
+    "bolt_post": 84,
+    "nut_support": 164,
+    "washer_support": 119
+  },
+  "failures": [],
+  "messages": [],
+  "remediation": "None required",
+  "inputs_unchanged": true,
+  "pairs_detail": [
+    {
+      "task": "ours_pocket_n30",
+      "split": "train",
+      "parent_id": "005620a97dc7ba84133d2056",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/images/train/005620a97dc7ba84133d2056-eval-current-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/labels/train/005620a97dc7ba84133d2056-eval-current-left.txt",
+      "image_sha256": "f95abd8db642383489f31fad3c3cda49e950ffd9354519da16993880d312eebd",
+      "label_sha256": "9570faff9a36f963a83da919f0bde5d71198f0e738efc9a1a03bd40a5260a6aa",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        6,
+        5
+      ],
+      "keypoints": [
+        6,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_pocket_n30",
+      "split": "train",
+      "parent_id": "005620a97dc7ba84133d2056",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/images/train/005620a97dc7ba84133d2056-eval-current-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/labels/train/005620a97dc7ba84133d2056-eval-current-right.txt",
+      "image_sha256": "26011e4527a8f2e213628b3c6a426be2395357eba5dbec5bb8054309b03f4c88",
+      "label_sha256": "ea683452fb51c093e8d569729743213af1d9304313aa36233c9a007835525809",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        5,
+        5
+      ],
+      "keypoints": [
+        5,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_pocket_n30",
+      "split": "train",
+      "parent_id": "005620a97dc7ba84133d2056",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/images/train/005620a97dc7ba84133d2056-eval-current-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/labels/train/005620a97dc7ba84133d2056-eval-current-wrist.txt",
+      "image_sha256": "3760bed9721525053e71ed3aee2a4d0beb14070d75c1aecd2e9258949bc344d3",
+      "label_sha256": "55fef30b7a2754dad56fb84a0a7f7e163237bff11fc954aaf273e7d4c9c05a95",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        5,
+        5
+      ],
+      "keypoints": [
+        5,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_pocket_n30",
+      "split": "train",
+      "parent_id": "005620a97dc7ba84133d2056",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/images/train/005620a97dc7ba84133d2056-eval-goal-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/labels/train/005620a97dc7ba84133d2056-eval-goal-left.txt",
+      "image_sha256": "5e04e0f77cb8d60a94961b107131720e7cfa02092bf37d6c65b5391a941210d9",
+      "label_sha256": "f2d677b7fc57e8f4d04108cecf05863d036e5c64a933f19b1afc916a7ddd6bad",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        6,
+        5
+      ],
+      "keypoints": [
+        6,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_pocket_n30",
+      "split": "train",
+      "parent_id": "005620a97dc7ba84133d2056",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/images/train/005620a97dc7ba84133d2056-eval-goal-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/labels/train/005620a97dc7ba84133d2056-eval-goal-right.txt",
+      "image_sha256": "e96f0e22c6881d4d6118e5f2655b07b8bab4b72a1ecf63e22e4dc0a82ff54ae5",
+      "label_sha256": "7549f0747a579b9adbba3db4718098109aa3e9abf4427e2a669d29076545f37c",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        5,
+        5
+      ],
+      "keypoints": [
+        5,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_pocket_n30",
+      "split": "train",
+      "parent_id": "005620a97dc7ba84133d2056",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/images/train/005620a97dc7ba84133d2056-eval-goal-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/labels/train/005620a97dc7ba84133d2056-eval-goal-wrist.txt",
+      "image_sha256": "edf622270dee2006c4fe2ab990bb219b2dc416237175de1906c4c20b5b5681f2",
+      "label_sha256": "936f8ff317aaecd79de29b4921d3a19427c143858a6fd81ad8e7715287787f51",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        5,
+        5
+      ],
+      "keypoints": [
+        5,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_pocket_n30",
+      "split": "train",
+      "parent_id": "03d5455dfdc02061f614fe01",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/images/train/03d5455dfdc02061f614fe01-eval-current-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/labels/train/03d5455dfdc02061f614fe01-eval-current-left.txt",
+      "image_sha256": "33282eb811f0b78b66b68519b1458838eb1367455c38af3c7a925987b0a02a25",
+      "label_sha256": "20b7f907de8559859d8350d8f5a7ab63ef3d3176fd9803e6bba253b80d15aa8a",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_pocket_n30",
+      "split": "train",
+      "parent_id": "03d5455dfdc02061f614fe01",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/images/train/03d5455dfdc02061f614fe01-eval-current-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/labels/train/03d5455dfdc02061f614fe01-eval-current-right.txt",
+      "image_sha256": "af7b758065fd669deb955ece623a30af513ceafdb474215e7f56fdd29d978385",
+      "label_sha256": "8b5f2ee145d98169803ac45ad9698dfd5a1beeb6061e8ceb0a66dc3c07a73e86",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_pocket_n30",
+      "split": "train",
+      "parent_id": "03d5455dfdc02061f614fe01",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/images/train/03d5455dfdc02061f614fe01-eval-current-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/labels/train/03d5455dfdc02061f614fe01-eval-current-wrist.txt",
+      "image_sha256": "b495b3781915732b009df7a81de864c4a8add48bc7f694340756b372c54b326c",
+      "label_sha256": "bb665bbff4a359285cdf9a88ddd0d8493c7cd542f3f51a255d50c306a840939f",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_pocket_n30",
+      "split": "train",
+      "parent_id": "03d5455dfdc02061f614fe01",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/images/train/03d5455dfdc02061f614fe01-eval-goal-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/labels/train/03d5455dfdc02061f614fe01-eval-goal-left.txt",
+      "image_sha256": "f777a5fc8d66729454ed759cb91e56de62073b6247348b7f31ba1ec1058660fd",
+      "label_sha256": "d615ff7cf69f93c76cd2382050b5ca4ef99b5874ff6a4bc398b6d71101301e21",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_pocket_n30",
+      "split": "train",
+      "parent_id": "03d5455dfdc02061f614fe01",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/images/train/03d5455dfdc02061f614fe01-eval-goal-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/labels/train/03d5455dfdc02061f614fe01-eval-goal-right.txt",
+      "image_sha256": "bfc679f7bab4aec2691fd974ed21fd4a9a0153fe33d381ddee224bfdf1e96df7",
+      "label_sha256": "aa79902e582e775db962a0f813c516045d9bac7bf1cc8d9c3bdd34ed16b83ac0",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_pocket_n30",
+      "split": "train",
+      "parent_id": "03d5455dfdc02061f614fe01",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/images/train/03d5455dfdc02061f614fe01-eval-goal-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/labels/train/03d5455dfdc02061f614fe01-eval-goal-wrist.txt",
+      "image_sha256": "ced5234c6fa0ee5bdc0dd95fe6f47a41ad977e12ab61da69199cbec878ca0619",
+      "label_sha256": "583c49c1adedf14cc27d72f4b95a3f4d841dd835dadd7a1cb65b23a7ac61516a",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_pocket_n30",
+      "split": "train",
+      "parent_id": "054f3c44369470ed7bb4c057",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/images/train/054f3c44369470ed7bb4c057-eval-current-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/labels/train/054f3c44369470ed7bb4c057-eval-current-left.txt",
+      "image_sha256": "986a00a374b8eb8d4f966c89101da2e05e21175a453bc337c874a62d49f6ea64",
+      "label_sha256": "d94d7a08b16983a4dbc1e77031bbb6f3f96b15efd04d9e40df20a85291d629d4",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        5,
+        5
+      ],
+      "keypoints": [
+        5,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_pocket_n30",
+      "split": "train",
+      "parent_id": "054f3c44369470ed7bb4c057",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/images/train/054f3c44369470ed7bb4c057-eval-current-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/labels/train/054f3c44369470ed7bb4c057-eval-current-right.txt",
+      "image_sha256": "3a32fe5c535c93732848b83f0074c24f90865bbd8aeccb3391711431196241fa",
+      "label_sha256": "3d1d8b0c8f732d003cd21c14a2d9b6538a9b4e1c3fd32f4e7420b1ffbe4e6682",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        6,
+        5
+      ],
+      "keypoints": [
+        6,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_pocket_n30",
+      "split": "train",
+      "parent_id": "054f3c44369470ed7bb4c057",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/images/train/054f3c44369470ed7bb4c057-eval-current-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/labels/train/054f3c44369470ed7bb4c057-eval-current-wrist.txt",
+      "image_sha256": "f09d7d784bf3af08b43ec7be0257c2eee228028a3ce777f2a20ebaa16b499345",
+      "label_sha256": "4241674a342947b2fe85d73c9a9eda9b67651bac8b1bf781b6dc683bfd587146",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        6,
+        5
+      ],
+      "keypoints": [
+        6,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_pocket_n30",
+      "split": "train",
+      "parent_id": "054f3c44369470ed7bb4c057",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/images/train/054f3c44369470ed7bb4c057-eval-goal-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/labels/train/054f3c44369470ed7bb4c057-eval-goal-left.txt",
+      "image_sha256": "b392cc95ab4a34f4e5b7983cd409c8bf841f6570199a13d93ec2087d9efb2feb",
+      "label_sha256": "e72dd555eb014851aa1c89a243b206493d4206951e5677d789ac1ecb5eb77671",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        5,
+        5
+      ],
+      "keypoints": [
+        5,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_pocket_n30",
+      "split": "train",
+      "parent_id": "054f3c44369470ed7bb4c057",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/images/train/054f3c44369470ed7bb4c057-eval-goal-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/labels/train/054f3c44369470ed7bb4c057-eval-goal-right.txt",
+      "image_sha256": "46e803b04b3df96ccf4f6479cc599341bc027abc19b795ab2b57e477111f5413",
+      "label_sha256": "e182303db02597995be90164c6004003aabe1fab06a71ce786fb50189cbb52d4",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        6,
+        5
+      ],
+      "keypoints": [
+        6,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_pocket_n30",
+      "split": "train",
+      "parent_id": "054f3c44369470ed7bb4c057",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/images/train/054f3c44369470ed7bb4c057-eval-goal-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/labels/train/054f3c44369470ed7bb4c057-eval-goal-wrist.txt",
+      "image_sha256": "1534c54af12bc9338afd57b7deda0ac337ebbdd5f3085cbec42a504a50cf59d9",
+      "label_sha256": "4f28ecc064782724562f035e1cfab2fc83330e6a4350650f39f814520d3535b4",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        6,
+        5
+      ],
+      "keypoints": [
+        6,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_pocket_n30",
+      "split": "val",
+      "parent_id": "55b05304ca4604ce898b2033",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/images/val/55b05304ca4604ce898b2033-eval-current-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/labels/val/55b05304ca4604ce898b2033-eval-current-left.txt",
+      "image_sha256": "5ad42bad1f6859f448b74026db7634cff26986fe45cf71169c050bc1b32392d9",
+      "label_sha256": "077ea70b31fad5694a5ca955bf0bd2bb1b3167a77bb25f092ec0776121c338f3",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_pocket_n30",
+      "split": "val",
+      "parent_id": "55b05304ca4604ce898b2033",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/images/val/55b05304ca4604ce898b2033-eval-current-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/labels/val/55b05304ca4604ce898b2033-eval-current-right.txt",
+      "image_sha256": "0a53d022503e4b85e4a4ff1ce2b16ebba0acf3bdbdab7f93eba0435519b1f49f",
+      "label_sha256": "f10332863b8c0e4945a9b1c6282e3fb96cb2c4909bd64e39c526179789c4700b",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_pocket_n30",
+      "split": "val",
+      "parent_id": "55b05304ca4604ce898b2033",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/images/val/55b05304ca4604ce898b2033-eval-current-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/labels/val/55b05304ca4604ce898b2033-eval-current-wrist.txt",
+      "image_sha256": "0532fc09569b9fceb87187203dbbbe9dfd4f2c8b5fbc5fd7ce77ab14ab8f9d67",
+      "label_sha256": "6efea88cea333e6c04c4252c4c8de61a4442334d36264c3612680287742e212f",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_pocket_n30",
+      "split": "val",
+      "parent_id": "55b05304ca4604ce898b2033",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/images/val/55b05304ca4604ce898b2033-eval-goal-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/labels/val/55b05304ca4604ce898b2033-eval-goal-left.txt",
+      "image_sha256": "8fe033887d17cc50e188e3152bf9ff436c22ef1ee188f2fb2f689b23bc46575a",
+      "label_sha256": "4f300ce86dee8a47d9736834f58fc5f790110cea80b8beeb47caa5f3fb42a122",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_pocket_n30",
+      "split": "val",
+      "parent_id": "55b05304ca4604ce898b2033",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/images/val/55b05304ca4604ce898b2033-eval-goal-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/labels/val/55b05304ca4604ce898b2033-eval-goal-right.txt",
+      "image_sha256": "db2e398610dc32a02c89235d55b5499c44abf6031497268f0a854b1b25e899c7",
+      "label_sha256": "e7e2ea699756dadfdeb913c31f2e48bae5da60624785a18f43de63c23c8a33f3",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_pocket_n30",
+      "split": "val",
+      "parent_id": "55b05304ca4604ce898b2033",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/images/val/55b05304ca4604ce898b2033-eval-goal-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/labels/val/55b05304ca4604ce898b2033-eval-goal-wrist.txt",
+      "image_sha256": "f3fd70ef406c7b59e42a4cc2b1b5269ed0279c8d71bffaeb939dbe0b34011d42",
+      "label_sha256": "c7cd3950e0156b07ccff310675caa59945d0ea6d6b221bd22d2f1d06ff984c87",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_pocket_n30",
+      "split": "val",
+      "parent_id": "670b2f1bf02bcaad030c8897",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/images/val/670b2f1bf02bcaad030c8897-eval-current-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/labels/val/670b2f1bf02bcaad030c8897-eval-current-left.txt",
+      "image_sha256": "2adac0ffaad86a93aee0e13e2b038252d8ed24778ecb41bec21c8fe361605833",
+      "label_sha256": "7cc5cdfc0de857d8c5d5bdc06e0be3b818bce354c85dca22365d898ff172bad5",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_pocket_n30",
+      "split": "val",
+      "parent_id": "670b2f1bf02bcaad030c8897",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/images/val/670b2f1bf02bcaad030c8897-eval-current-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/labels/val/670b2f1bf02bcaad030c8897-eval-current-right.txt",
+      "image_sha256": "f29b8f2f657415803f60f34a6fe2755994ad9318928d19086078f07dac2ce2e3",
+      "label_sha256": "30d01f18d7b63e5ea2fab5507f38b4996479081d76343ab8ef76057778406a8f",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_pocket_n30",
+      "split": "val",
+      "parent_id": "670b2f1bf02bcaad030c8897",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/images/val/670b2f1bf02bcaad030c8897-eval-current-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/labels/val/670b2f1bf02bcaad030c8897-eval-current-wrist.txt",
+      "image_sha256": "0596c077b69f93ed75fbe84c10da1cf4581e5046099cf66c2715e1b2e8b80bc2",
+      "label_sha256": "282b096305af9d51d9ed2e87bceed9f7170035837e3cff6492afb4332fc30b83",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_pocket_n30",
+      "split": "val",
+      "parent_id": "670b2f1bf02bcaad030c8897",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/images/val/670b2f1bf02bcaad030c8897-eval-goal-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/labels/val/670b2f1bf02bcaad030c8897-eval-goal-left.txt",
+      "image_sha256": "ecbbb5cd22a0c3b99f386b653d9cda06225c3a8f11cfcea266679e15afc5237e",
+      "label_sha256": "a1550967f4887beb6bb0507349fc805c05d70435e378deb5b3bcbe20695c13c0",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_pocket_n30",
+      "split": "val",
+      "parent_id": "670b2f1bf02bcaad030c8897",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/images/val/670b2f1bf02bcaad030c8897-eval-goal-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/labels/val/670b2f1bf02bcaad030c8897-eval-goal-right.txt",
+      "image_sha256": "2ffb6686fc519ff0908d8158fa2a8517146686a8590fa06267ba2e02db9a2b98",
+      "label_sha256": "a07ea6c9825acdc683c60fc816eabf2c4d93148ad1347fa443ef141ad3f550d7",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_pocket_n30",
+      "split": "val",
+      "parent_id": "670b2f1bf02bcaad030c8897",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/images/val/670b2f1bf02bcaad030c8897-eval-goal-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/labels/val/670b2f1bf02bcaad030c8897-eval-goal-wrist.txt",
+      "image_sha256": "03f1f89337348655e0e9100e5991eb059b3c04bb40d4c661b68dc03698d0ae39",
+      "label_sha256": "288d9264af7340c16d19663a0d564d7669b6176ae2934bcab3ff0381cb14d12e",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_pocket_n30",
+      "split": "val",
+      "parent_id": "d5117f0b7bd1f1003a398b8c",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/images/val/d5117f0b7bd1f1003a398b8c-eval-current-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/labels/val/d5117f0b7bd1f1003a398b8c-eval-current-left.txt",
+      "image_sha256": "65d8c2205e647006fe5070eecbeb860c9a8076386aaa7d924ec5e8fd3a7f37ad",
+      "label_sha256": "e1ee95ebafa2b8930b64959804785c26a6e6eccb30258324ef5d50559b28e89e",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_pocket_n30",
+      "split": "val",
+      "parent_id": "d5117f0b7bd1f1003a398b8c",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/images/val/d5117f0b7bd1f1003a398b8c-eval-current-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/labels/val/d5117f0b7bd1f1003a398b8c-eval-current-right.txt",
+      "image_sha256": "6d3f3f98d0247c5ab9f1b132ec30bc859fad770bed6e70f6ce649604ce1ee045",
+      "label_sha256": "01e4496ade13f11c6a65d86057646fc3dfa510da59a5f11d8e10b7d744458a51",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_pocket_n30",
+      "split": "val",
+      "parent_id": "d5117f0b7bd1f1003a398b8c",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/images/val/d5117f0b7bd1f1003a398b8c-eval-current-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/labels/val/d5117f0b7bd1f1003a398b8c-eval-current-wrist.txt",
+      "image_sha256": "3d75410fc33c96d05b681336c500b639c2dcc37d37d4ed658c33f123fd04f140",
+      "label_sha256": "5445978e98026dc467cc5e57c71380c7f354eef74855bd2dc0726294961f5e76",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_pocket_n30",
+      "split": "val",
+      "parent_id": "d5117f0b7bd1f1003a398b8c",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/images/val/d5117f0b7bd1f1003a398b8c-eval-goal-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/labels/val/d5117f0b7bd1f1003a398b8c-eval-goal-left.txt",
+      "image_sha256": "580bf6941794a7146e21d94e02d80ec19fdf45192ac078c7db4174aea79d946c",
+      "label_sha256": "2530ca2f36d24202be536bf9b44bf23bcffbae25ca29917e8d4e8b709f278370",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_pocket_n30",
+      "split": "val",
+      "parent_id": "d5117f0b7bd1f1003a398b8c",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/images/val/d5117f0b7bd1f1003a398b8c-eval-goal-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/labels/val/d5117f0b7bd1f1003a398b8c-eval-goal-right.txt",
+      "image_sha256": "3fa933c92783c922365542bdfcee899cb0018b7a4f155ba219f5c908a047e802",
+      "label_sha256": "441ddf8fdbb9aa914501c3a05542e415b24b8c05d075a0f819caa485ba1aec78",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_pocket_n30",
+      "split": "val",
+      "parent_id": "d5117f0b7bd1f1003a398b8c",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/images/val/d5117f0b7bd1f1003a398b8c-eval-goal-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_pocket_n30/pose_support/labels/val/d5117f0b7bd1f1003a398b8c-eval-goal-wrist.txt",
+      "image_sha256": "fe8d89770455c92e39745600e4104adfe5282f6e15a5eb0f7441f5e870b3c470",
+      "label_sha256": "63ee78154f9e87c1c5692976edc428d9c2cdff0f50a490324d4925c52b8bfef0",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b24",
+      "split": "val",
+      "parent_id": "02f002cac22c2148480b8676",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b24/pose_support/images/val/02f002cac22c2148480b8676-eval-current-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b24/pose_support/labels/val/02f002cac22c2148480b8676-eval-current-left.txt",
+      "image_sha256": "f10b0faf4af2b0c6c3db9163d1cc77b55eabf47dfcc054c40436a3a13265ddcc",
+      "label_sha256": "b0a57c614c52b4ae1dbd8ff17ed28176067b10e9343c9243d0b3dacd93aa4756",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b24",
+      "split": "val",
+      "parent_id": "02f002cac22c2148480b8676",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b24/pose_support/images/val/02f002cac22c2148480b8676-eval-current-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b24/pose_support/labels/val/02f002cac22c2148480b8676-eval-current-right.txt",
+      "image_sha256": "a13ffce1d48fa44d25cc1d080ab466bc8172cbb5e8bafb72194d33285597cfd4",
+      "label_sha256": "5e9ee14a48aafecdd30dd055bd21b626b56a5711187685c7a3c1701321aec801",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b24",
+      "split": "val",
+      "parent_id": "02f002cac22c2148480b8676",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b24/pose_support/images/val/02f002cac22c2148480b8676-eval-current-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b24/pose_support/labels/val/02f002cac22c2148480b8676-eval-current-wrist.txt",
+      "image_sha256": "ce61e7ccacd3c8ad9966e66cd21831fe8199c9f7433e20342ea2acd2a8423c0c",
+      "label_sha256": "558cf9753ee93674f44f9a0812c8867af474feb2d349ceef4b29cd6db8b807f2",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b24",
+      "split": "val",
+      "parent_id": "02f002cac22c2148480b8676",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b24/pose_support/images/val/02f002cac22c2148480b8676-eval-goal-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b24/pose_support/labels/val/02f002cac22c2148480b8676-eval-goal-left.txt",
+      "image_sha256": "bd947469fdb4d3599d1f13f1581bfb92c8bb0330c2979135647303ecfe096917",
+      "label_sha256": "a7a75cf67d3af4ed8d3a16741a08f734635711ab8e6cdc04cad3592ab8779117",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b24",
+      "split": "val",
+      "parent_id": "02f002cac22c2148480b8676",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b24/pose_support/images/val/02f002cac22c2148480b8676-eval-goal-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b24/pose_support/labels/val/02f002cac22c2148480b8676-eval-goal-right.txt",
+      "image_sha256": "9e81f87012d62d653a7c60f871b0951a33671b7172f83491943df35ab35f408b",
+      "label_sha256": "cc1641eb295eec52159f9b6cf46a3a1aa76d7c1c994baaaf849bdf22dfa89250",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b24",
+      "split": "val",
+      "parent_id": "02f002cac22c2148480b8676",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b24/pose_support/images/val/02f002cac22c2148480b8676-eval-goal-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b24/pose_support/labels/val/02f002cac22c2148480b8676-eval-goal-wrist.txt",
+      "image_sha256": "f6dd156a607d9f4ddcddfb2d94450c7b5ca5b49f847c25ab895ba29e295e278d",
+      "label_sha256": "f82b74fa8a56d3687222f8fc7a1aba205abf1f75771a24ce2d14ea89bac7f485",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b24",
+      "split": "val",
+      "parent_id": "12d4c75a711bb36b80abb5c7",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b24/pose_support/images/val/12d4c75a711bb36b80abb5c7-eval-current-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b24/pose_support/labels/val/12d4c75a711bb36b80abb5c7-eval-current-left.txt",
+      "image_sha256": "4a0791ec18eea7f725be7a4920e450c8c7a050ed2e1f3040b6d1d4f2ad02d249",
+      "label_sha256": "4d4291b137a628633f52e3b82b2d58a78574a532a44e8b5e1acfa7c28a33b4cb",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b24",
+      "split": "val",
+      "parent_id": "12d4c75a711bb36b80abb5c7",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b24/pose_support/images/val/12d4c75a711bb36b80abb5c7-eval-current-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b24/pose_support/labels/val/12d4c75a711bb36b80abb5c7-eval-current-right.txt",
+      "image_sha256": "b82ef4526b4d6aab1f7da6bb3cabc768aa9ebe3d8215b450b83382bb7a45d0d8",
+      "label_sha256": "5dff14374fb9f5afb91e0bb5e3a9e7514f0551344306fc76f64b1d48f0097e28",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        5,
+        5
+      ],
+      "keypoints": [
+        5,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b24",
+      "split": "val",
+      "parent_id": "12d4c75a711bb36b80abb5c7",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b24/pose_support/images/val/12d4c75a711bb36b80abb5c7-eval-current-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b24/pose_support/labels/val/12d4c75a711bb36b80abb5c7-eval-current-wrist.txt",
+      "image_sha256": "ae592710f1ff561b393aee0662f5c655cbfbb0b211a066fec16397d34e85ea41",
+      "label_sha256": "7794ebaa6f6b15872b0ec6df3998279838c8a514f9713c5fc51f8dc19a49fa35",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b24",
+      "split": "val",
+      "parent_id": "12d4c75a711bb36b80abb5c7",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b24/pose_support/images/val/12d4c75a711bb36b80abb5c7-eval-goal-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b24/pose_support/labels/val/12d4c75a711bb36b80abb5c7-eval-goal-left.txt",
+      "image_sha256": "e791294fd4f408e59306fcd1cf59af93f033a2724ed4d96edb956684f0ad20a7",
+      "label_sha256": "5cc50111b055aa28a433211e334fdbea9de0c05f05c5bcaf20ddbb707d1bc3e1",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b24",
+      "split": "val",
+      "parent_id": "12d4c75a711bb36b80abb5c7",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b24/pose_support/images/val/12d4c75a711bb36b80abb5c7-eval-goal-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b24/pose_support/labels/val/12d4c75a711bb36b80abb5c7-eval-goal-right.txt",
+      "image_sha256": "067dfb0b14b8aa2803e929d1e7beda90716f374971a01e431198b91873211466",
+      "label_sha256": "53b119d05de44486d62a9dd06023c982a29d0b98acb776d2d15ef3ccdef70bd7",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        5,
+        5
+      ],
+      "keypoints": [
+        5,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b24",
+      "split": "val",
+      "parent_id": "12d4c75a711bb36b80abb5c7",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b24/pose_support/images/val/12d4c75a711bb36b80abb5c7-eval-goal-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b24/pose_support/labels/val/12d4c75a711bb36b80abb5c7-eval-goal-wrist.txt",
+      "image_sha256": "906144c2af1a79ab0bfa7b30f9e049925108eda3fc39e3ffc4304919e63c1e5e",
+      "label_sha256": "3a3607a3105e4a53b8af7c100965a7cedbd850ddaa0570d9709fa37620d4c8f6",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b24",
+      "split": "val",
+      "parent_id": "143187b67349e0a81c167127",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b24/pose_support/images/val/143187b67349e0a81c167127-eval-current-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b24/pose_support/labels/val/143187b67349e0a81c167127-eval-current-left.txt",
+      "image_sha256": "1df403259ff4b8c820565f9ab8f2a1999cc148745472e2c1c713200733f7285c",
+      "label_sha256": "45003789b2f92dbdd889be040f844dd37a30aa7497d2e22724c1d9c2168b5d3e",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b24",
+      "split": "val",
+      "parent_id": "143187b67349e0a81c167127",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b24/pose_support/images/val/143187b67349e0a81c167127-eval-current-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b24/pose_support/labels/val/143187b67349e0a81c167127-eval-current-right.txt",
+      "image_sha256": "cf38bc294a8a3fd1f3fec69564d34fae70101a6a0686f69b705a1bad79f25553",
+      "label_sha256": "7015d5749d494e507516b689017caca7df9e0a4c19d3a94b377abfd375187c71",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b24",
+      "split": "val",
+      "parent_id": "143187b67349e0a81c167127",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b24/pose_support/images/val/143187b67349e0a81c167127-eval-current-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b24/pose_support/labels/val/143187b67349e0a81c167127-eval-current-wrist.txt",
+      "image_sha256": "73d0da3e560a1d4fcb0e88cd5d09598a5e8c4542d13f6b3f5eb0cad3180b7169",
+      "label_sha256": "9baf3f7458bad4c080ecf844c57586ddb78bebf2844fe77d68e1e82742e13d0f",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b24",
+      "split": "val",
+      "parent_id": "143187b67349e0a81c167127",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b24/pose_support/images/val/143187b67349e0a81c167127-eval-goal-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b24/pose_support/labels/val/143187b67349e0a81c167127-eval-goal-left.txt",
+      "image_sha256": "e6c66a42fbb3eba0ec6017648e5083138b7e54eb791d45ceeecded975b416bd7",
+      "label_sha256": "a9508712c1473aa4f0f096ef012efbd18ff000c7c54da0ee00a88ed048c63c95",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b24",
+      "split": "val",
+      "parent_id": "143187b67349e0a81c167127",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b24/pose_support/images/val/143187b67349e0a81c167127-eval-goal-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b24/pose_support/labels/val/143187b67349e0a81c167127-eval-goal-right.txt",
+      "image_sha256": "f9112c3fea976d025b9eac1e396f97202b11cfefc61420877914471a00c2bbea",
+      "label_sha256": "9d73ecaef6550354831deca6880dbf8eee87be279fd29d191f3324dfc381abae",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b24",
+      "split": "val",
+      "parent_id": "143187b67349e0a81c167127",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b24/pose_support/images/val/143187b67349e0a81c167127-eval-goal-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b24/pose_support/labels/val/143187b67349e0a81c167127-eval-goal-wrist.txt",
+      "image_sha256": "0c5077d979f1a84a5c55dca54414b7130a9a3486adeefcfe58d6082d4c627a4c",
+      "label_sha256": "081b7270a31be7bc05eb10fb65955e3cc588003541c2ed768292e5d8746968da",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b30",
+      "split": "train",
+      "parent_id": "03b63eebe6675a2aeba8e525",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/images/train/03b63eebe6675a2aeba8e525-eval-current-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/labels/train/03b63eebe6675a2aeba8e525-eval-current-left.txt",
+      "image_sha256": "3c89e85fd257357c65ddc1663813339b58a91a9f00d86aae355cfc77adad653a",
+      "label_sha256": "a07afc12a15d32b058e534d097b8c40b0f9069ecbce61cc027340e4cc52612fb",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        6,
+        5
+      ],
+      "keypoints": [
+        6,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b30",
+      "split": "train",
+      "parent_id": "03b63eebe6675a2aeba8e525",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/images/train/03b63eebe6675a2aeba8e525-eval-current-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/labels/train/03b63eebe6675a2aeba8e525-eval-current-right.txt",
+      "image_sha256": "7070a1865425fb588e695042f5f7f6175543da1f6d0521e5092dbb90c031a765",
+      "label_sha256": "2a4f9fdd07f0f625f3f957161b92a82b58df572c08842ab004f288c7516fef0f",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        6,
+        5
+      ],
+      "keypoints": [
+        6,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b30",
+      "split": "train",
+      "parent_id": "03b63eebe6675a2aeba8e525",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/images/train/03b63eebe6675a2aeba8e525-eval-current-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/labels/train/03b63eebe6675a2aeba8e525-eval-current-wrist.txt",
+      "image_sha256": "a9647fa899984f134834f2233d3b7df9ae76e91deda6cbfd3ace577dc9ba5d9b",
+      "label_sha256": "ba5b83e8bcca264f292c0d680c07f874fde6d64fa4de8dadd081f6b63ed58886",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b30",
+      "split": "train",
+      "parent_id": "03b63eebe6675a2aeba8e525",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/images/train/03b63eebe6675a2aeba8e525-eval-goal-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/labels/train/03b63eebe6675a2aeba8e525-eval-goal-left.txt",
+      "image_sha256": "7a9d93ef902ab6670259a864638c94090d0322afec821ff798d59fed63fc50dc",
+      "label_sha256": "8e75a831b3c1f63330a959692d42ae16635281f1bd378ed008ae338207301055",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        6,
+        5
+      ],
+      "keypoints": [
+        6,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b30",
+      "split": "train",
+      "parent_id": "03b63eebe6675a2aeba8e525",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/images/train/03b63eebe6675a2aeba8e525-eval-goal-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/labels/train/03b63eebe6675a2aeba8e525-eval-goal-right.txt",
+      "image_sha256": "c706c45c8042edae1d07331915c7594e99ea2c68120a48bb4f915bbe9099bb89",
+      "label_sha256": "195a0970665f9e5276ee1ec5e2547887c47eb308b30c0ecad34e42314ee32fff",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        6,
+        5
+      ],
+      "keypoints": [
+        6,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b30",
+      "split": "train",
+      "parent_id": "03b63eebe6675a2aeba8e525",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/images/train/03b63eebe6675a2aeba8e525-eval-goal-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/labels/train/03b63eebe6675a2aeba8e525-eval-goal-wrist.txt",
+      "image_sha256": "b589ec591ae7d3add9b69d48cd31db9a130760a3cffa2acca80419ac4622d174",
+      "label_sha256": "2d0fb7cfc74d2ce75bfd38641c6d715d969fa693d9924d826439469ad6691272",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b30",
+      "split": "train",
+      "parent_id": "0c42c6535cf0fcf29fd8ec2f",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/images/train/0c42c6535cf0fcf29fd8ec2f-eval-current-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/labels/train/0c42c6535cf0fcf29fd8ec2f-eval-current-left.txt",
+      "image_sha256": "7b16d1d5f701a856a424b7de6bf5855b78913ea56b031c739d744a7b36631bb6",
+      "label_sha256": "6ae11e3a29e978771ac8dd1f2ce5dc31c35c1555bc6e1eb351a9a35e8e71612b",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b30",
+      "split": "train",
+      "parent_id": "0c42c6535cf0fcf29fd8ec2f",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/images/train/0c42c6535cf0fcf29fd8ec2f-eval-current-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/labels/train/0c42c6535cf0fcf29fd8ec2f-eval-current-right.txt",
+      "image_sha256": "f5b1bb414e160e7efe1eb52a5106e1158e6f8daf267f31ab0638b496725d6f47",
+      "label_sha256": "899523ceb630a49dc0db74c00ba8ae7e17e8c48e9da674a9039a32b9a3d14ef7",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b30",
+      "split": "train",
+      "parent_id": "0c42c6535cf0fcf29fd8ec2f",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/images/train/0c42c6535cf0fcf29fd8ec2f-eval-current-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/labels/train/0c42c6535cf0fcf29fd8ec2f-eval-current-wrist.txt",
+      "image_sha256": "dbfc2de0d35e785d39d62fac355bd6b58f93674d86b4e9de8e30ccdf78ae656e",
+      "label_sha256": "0c1033b63370707eb47ab21b6b8698a734d552c15484a8658c2f4dfdb9bd56ca",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b30",
+      "split": "train",
+      "parent_id": "0c42c6535cf0fcf29fd8ec2f",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/images/train/0c42c6535cf0fcf29fd8ec2f-eval-goal-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/labels/train/0c42c6535cf0fcf29fd8ec2f-eval-goal-left.txt",
+      "image_sha256": "c25ebdcc640b91eb2fd8676ed5f2cc83658158632c98d25f36f3ba856faaa40e",
+      "label_sha256": "dadac1d3e459252ce1c35b92e1c18ba4c133ceb17ac0c11267cdee13d37bde2a",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b30",
+      "split": "train",
+      "parent_id": "0c42c6535cf0fcf29fd8ec2f",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/images/train/0c42c6535cf0fcf29fd8ec2f-eval-goal-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/labels/train/0c42c6535cf0fcf29fd8ec2f-eval-goal-right.txt",
+      "image_sha256": "23ceb647848037f76798b7968a01e8d3c0a1cf9ea1a8bfaab1a05f2c7e2b2d3f",
+      "label_sha256": "7b19df618703e81836fa7a5269a5b78555e56381112e2e1655f23e814fbbe60e",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b30",
+      "split": "train",
+      "parent_id": "0c42c6535cf0fcf29fd8ec2f",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/images/train/0c42c6535cf0fcf29fd8ec2f-eval-goal-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/labels/train/0c42c6535cf0fcf29fd8ec2f-eval-goal-wrist.txt",
+      "image_sha256": "41615c5b8b77789852dfe957b1b32041f9c69ac7a72129afa273e2cc78fcc459",
+      "label_sha256": "5fa24dc6f3f594a65906bd213675c4b5eb6b03f17f9e9579d56e3bd9e7b94e10",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b30",
+      "split": "train",
+      "parent_id": "0d80df0c0d064bb974e50168",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/images/train/0d80df0c0d064bb974e50168-eval-current-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/labels/train/0d80df0c0d064bb974e50168-eval-current-left.txt",
+      "image_sha256": "c6ee68ef4d94bd1c9fa57dda6c2945304822ade5347b18730ae6336ffa99d6ad",
+      "label_sha256": "00109eb167b4f403fa19ec1b48a12f44bad2493d84b2b9c307d640747a6c2350",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b30",
+      "split": "train",
+      "parent_id": "0d80df0c0d064bb974e50168",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/images/train/0d80df0c0d064bb974e50168-eval-current-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/labels/train/0d80df0c0d064bb974e50168-eval-current-right.txt",
+      "image_sha256": "1b8509e9913c00de59f04f7b8d3df3975c402e16864dce214824a71f47e1c14c",
+      "label_sha256": "ff0c0eaf1ac7741151426d1fdad95a21482783e784bca569a104a03eb975030a",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b30",
+      "split": "train",
+      "parent_id": "0d80df0c0d064bb974e50168",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/images/train/0d80df0c0d064bb974e50168-eval-current-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/labels/train/0d80df0c0d064bb974e50168-eval-current-wrist.txt",
+      "image_sha256": "fd0e7dbc942e461401e3978722ecdcd2385c1ba0f6ddaad5509ddeba6116f49c",
+      "label_sha256": "de6a33b07a9179a7e06f83ddba24f0231ae96784b6cbf4d96b053c2d0dd022be",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b30",
+      "split": "train",
+      "parent_id": "0d80df0c0d064bb974e50168",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/images/train/0d80df0c0d064bb974e50168-eval-goal-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/labels/train/0d80df0c0d064bb974e50168-eval-goal-left.txt",
+      "image_sha256": "1dae7f79f07f9278f9ef9184d285b562d4dc0cd4ff7ecd7ab29d105555695931",
+      "label_sha256": "6b59af73039ce8d4a0b25bf4b65ef4a4605fdce847a3017f780737f852ef074a",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b30",
+      "split": "train",
+      "parent_id": "0d80df0c0d064bb974e50168",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/images/train/0d80df0c0d064bb974e50168-eval-goal-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/labels/train/0d80df0c0d064bb974e50168-eval-goal-right.txt",
+      "image_sha256": "52aa51e42bdb427260f4e96690fd409b67d70b74817607e014518b3c3437c573",
+      "label_sha256": "13015e85ffe8daf9a43d237f9790704a8961fdace0815d7799b33850332de30e",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b30",
+      "split": "train",
+      "parent_id": "0d80df0c0d064bb974e50168",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/images/train/0d80df0c0d064bb974e50168-eval-goal-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/labels/train/0d80df0c0d064bb974e50168-eval-goal-wrist.txt",
+      "image_sha256": "fe85bf1f2918008e57aba5147ef75b4932b6d7db8ef0649ccd21d1ed52172d3b",
+      "label_sha256": "5fd713cfb1ff93d988be6bd33354dade766de1130cc32983e75d6e2b7937ec1f",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b30",
+      "split": "val",
+      "parent_id": "8b2cadb6c1eb33afba0505ea",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/images/val/8b2cadb6c1eb33afba0505ea-eval-current-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/labels/val/8b2cadb6c1eb33afba0505ea-eval-current-left.txt",
+      "image_sha256": "fa273b94872a8211ea3c5042df681710ace962fb546113f039709424b8dcae2c",
+      "label_sha256": "c8c46e9ce028e62a784c162570ee8530b35fe5cc6cf4594786d0bc0b8b04b86d",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b30",
+      "split": "val",
+      "parent_id": "8b2cadb6c1eb33afba0505ea",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/images/val/8b2cadb6c1eb33afba0505ea-eval-current-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/labels/val/8b2cadb6c1eb33afba0505ea-eval-current-right.txt",
+      "image_sha256": "50dc7dac124efed50a1ad44edcb7d1ca294800486109704a00c4a1f7ae0328e0",
+      "label_sha256": "fa058aebbd11539f54f6b1bd2a61285fd26cfd274445cbe90bb801fdd30009bf",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b30",
+      "split": "val",
+      "parent_id": "8b2cadb6c1eb33afba0505ea",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/images/val/8b2cadb6c1eb33afba0505ea-eval-current-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/labels/val/8b2cadb6c1eb33afba0505ea-eval-current-wrist.txt",
+      "image_sha256": "280f11b8550ea8d3a6e504853fd72659e1063e30c4b27983ff537e7193e1e733",
+      "label_sha256": "15a648d1ebc5d73c6ab9ee75b5b6523033f073ca2b88e4450d3c99e655e01df7",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b30",
+      "split": "val",
+      "parent_id": "8b2cadb6c1eb33afba0505ea",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/images/val/8b2cadb6c1eb33afba0505ea-eval-goal-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/labels/val/8b2cadb6c1eb33afba0505ea-eval-goal-left.txt",
+      "image_sha256": "72dd2caf7d19491168e8be36f6f32eb6947328fc86700951b8f912c3311e7842",
+      "label_sha256": "d7e2b53efed2c81f2e04ff70cc06d4364c6af9e684eaa4c844582473078fcec5",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b30",
+      "split": "val",
+      "parent_id": "8b2cadb6c1eb33afba0505ea",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/images/val/8b2cadb6c1eb33afba0505ea-eval-goal-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/labels/val/8b2cadb6c1eb33afba0505ea-eval-goal-right.txt",
+      "image_sha256": "4b288d7e9d97cdc20237f977a4e7881a86625b631c698f6afee63c530efe5b6c",
+      "label_sha256": "12ce7e6fc2fec705ed402c70c85c52143978b0da6d3f539a3900ed5fefbb862f",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b30",
+      "split": "val",
+      "parent_id": "8b2cadb6c1eb33afba0505ea",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/images/val/8b2cadb6c1eb33afba0505ea-eval-goal-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/labels/val/8b2cadb6c1eb33afba0505ea-eval-goal-wrist.txt",
+      "image_sha256": "8ac5d753287245fb9b093162f0bd8441953c8f295247d16f38baf387ed0fe1b4",
+      "label_sha256": "1f85b9377e607ffab0471fb43e3c48f1c19f4bc3c8456871f36987d3cee81f5f",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b30",
+      "split": "val",
+      "parent_id": "b9a3d39b62c5dcb83b0483e6",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/images/val/b9a3d39b62c5dcb83b0483e6-eval-current-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/labels/val/b9a3d39b62c5dcb83b0483e6-eval-current-left.txt",
+      "image_sha256": "bf2a36a8aa6a61a95c05b61e9573619fdda09c28d2fc9d283f2dc576786af853",
+      "label_sha256": "e1e259264dd40dcf1a8c004845d081c29ce7f610a42602133ac798b367b48ab5",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        5,
+        5
+      ],
+      "keypoints": [
+        5,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b30",
+      "split": "val",
+      "parent_id": "b9a3d39b62c5dcb83b0483e6",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/images/val/b9a3d39b62c5dcb83b0483e6-eval-current-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/labels/val/b9a3d39b62c5dcb83b0483e6-eval-current-right.txt",
+      "image_sha256": "aa6c2fc09bffc9d06ce74ab17e944749c1163c9f322a29b4a6fa4db8adf72f4b",
+      "label_sha256": "784fb77ee06c1361f03f1d222676b33ce8cd6a1b97e231e848a2e9c962a1a0ba",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        5,
+        5
+      ],
+      "keypoints": [
+        5,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b30",
+      "split": "val",
+      "parent_id": "b9a3d39b62c5dcb83b0483e6",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/images/val/b9a3d39b62c5dcb83b0483e6-eval-current-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/labels/val/b9a3d39b62c5dcb83b0483e6-eval-current-wrist.txt",
+      "image_sha256": "879618f84a7d722c9ebbb530f160ddd0019ede9b5f6087964d19adc6f5ba880d",
+      "label_sha256": "0b22ba8317e2645bb721b99468688a1b4d27aafd40c1d0753b26f785ab9b6cdc",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b30",
+      "split": "val",
+      "parent_id": "b9a3d39b62c5dcb83b0483e6",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/images/val/b9a3d39b62c5dcb83b0483e6-eval-goal-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/labels/val/b9a3d39b62c5dcb83b0483e6-eval-goal-left.txt",
+      "image_sha256": "e1d5681e73c0f07570bac9c8ffcd97b2ddcb69f2f82d2ba7529bc6a94022224a",
+      "label_sha256": "ff838e76db4a0bf252a6b68361971278af718debae33b963ee4679fa6a7b607b",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        5,
+        5
+      ],
+      "keypoints": [
+        5,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b30",
+      "split": "val",
+      "parent_id": "b9a3d39b62c5dcb83b0483e6",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/images/val/b9a3d39b62c5dcb83b0483e6-eval-goal-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/labels/val/b9a3d39b62c5dcb83b0483e6-eval-goal-right.txt",
+      "image_sha256": "5112170bcb7c06747170f8122bab875573f4ff1aeee78e6b8ef0bc24513cf448",
+      "label_sha256": "88957d6ed9da31f4e300fe82712c0702ce65d36f4557799c65dc4141b5844be8",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        5,
+        5
+      ],
+      "keypoints": [
+        5,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_on_b30",
+      "split": "val",
+      "parent_id": "b9a3d39b62c5dcb83b0483e6",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/images/val/b9a3d39b62c5dcb83b0483e6-eval-goal-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_on_b30/pose_support/labels/val/b9a3d39b62c5dcb83b0483e6-eval-goal-wrist.txt",
+      "image_sha256": "b7c33ab6325343b64500dd99ae6bab1052621faa4feaffe09f6e057decca0f2d",
+      "label_sha256": "0306afd11e26e3bed21bf8f0eb4abb3cfa38393d8553bc31703e75766394df86",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_then_m30",
+      "split": "train",
+      "parent_id": "07d10a0024ccdc3dcb73cd84",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/images/train/07d10a0024ccdc3dcb73cd84-eval-current-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/labels/train/07d10a0024ccdc3dcb73cd84-eval-current-left.txt",
+      "image_sha256": "1cd065392e9afd6a0fb2f5ace04d407ab06c83772e246a92801da0bc5108e3ca",
+      "label_sha256": "cacda0372a3b812b32141e576313bd6fc6351b4e0c4283bb19cec312408f3a52",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_then_m30",
+      "split": "train",
+      "parent_id": "07d10a0024ccdc3dcb73cd84",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/images/train/07d10a0024ccdc3dcb73cd84-eval-current-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/labels/train/07d10a0024ccdc3dcb73cd84-eval-current-right.txt",
+      "image_sha256": "29c12a4835225346b4fd44093faf55b266a4e2833577e316a28cee238ab4d813",
+      "label_sha256": "19d99ea3921105d4ef2c87e7881251a699d57c878db4a99ed78cb4cde7ba99ca",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        5,
+        5
+      ],
+      "keypoints": [
+        5,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_then_m30",
+      "split": "train",
+      "parent_id": "07d10a0024ccdc3dcb73cd84",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/images/train/07d10a0024ccdc3dcb73cd84-eval-current-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/labels/train/07d10a0024ccdc3dcb73cd84-eval-current-wrist.txt",
+      "image_sha256": "f1d42ac3fb158d875ee85d2236d57375aa0645df00bb1ed5775ddae8c9da44ad",
+      "label_sha256": "96c8049fa8996a83f2bc0d23b59a7fcc174ef33c55d89affb7e6eb80d0ee384b",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        5,
+        5
+      ],
+      "keypoints": [
+        5,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_then_m30",
+      "split": "train",
+      "parent_id": "07d10a0024ccdc3dcb73cd84",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/images/train/07d10a0024ccdc3dcb73cd84-eval-goal-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/labels/train/07d10a0024ccdc3dcb73cd84-eval-goal-left.txt",
+      "image_sha256": "a1114f9da68089ed62e22a37e883defcdf28c8792e7cf6a0b34ec90a79b0125e",
+      "label_sha256": "cf6c8464b4a25357510791ecf40ffbf6b93077b5ccb56980878e9fa27486ab0a",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_then_m30",
+      "split": "train",
+      "parent_id": "07d10a0024ccdc3dcb73cd84",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/images/train/07d10a0024ccdc3dcb73cd84-eval-goal-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/labels/train/07d10a0024ccdc3dcb73cd84-eval-goal-right.txt",
+      "image_sha256": "2687e7131b1ed263f9941bf04d778a380e0cc9ee04e060e8e9a4d4675ba2b277",
+      "label_sha256": "4b7c5bbe15b5cf6f54b0af57b8ab8c6970fda801bbb1f0e227b33338a261ee4f",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        5,
+        5
+      ],
+      "keypoints": [
+        5,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_then_m30",
+      "split": "train",
+      "parent_id": "07d10a0024ccdc3dcb73cd84",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/images/train/07d10a0024ccdc3dcb73cd84-eval-goal-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/labels/train/07d10a0024ccdc3dcb73cd84-eval-goal-wrist.txt",
+      "image_sha256": "0543cba58f343d8e9964bfca99b52ca8b1c408e6e422dee32f73efdaf69a8edc",
+      "label_sha256": "adb5c50e0bc83f3838211ae76442f9505aabf3f50722c23063e9163fc2b7f3cd",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        5,
+        5
+      ],
+      "keypoints": [
+        5,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_then_m30",
+      "split": "train",
+      "parent_id": "0dda314015801395f7e2861e",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/images/train/0dda314015801395f7e2861e-eval-current-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/labels/train/0dda314015801395f7e2861e-eval-current-left.txt",
+      "image_sha256": "2de7ef95bac37bf8e50aead08ecce5c9c24980cd312648608e663bb11edd8550",
+      "label_sha256": "e43891eb3afe3814c230f7b96f53af6498986cf2707708ec7dbce7362dc2fe64",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_then_m30",
+      "split": "train",
+      "parent_id": "0dda314015801395f7e2861e",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/images/train/0dda314015801395f7e2861e-eval-current-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/labels/train/0dda314015801395f7e2861e-eval-current-right.txt",
+      "image_sha256": "14cd8b4c385777d44952aa7e5934f260ccedfeb3499092a4c609a1b2d4941a12",
+      "label_sha256": "249272e2ac918258dd851b738acaf9b41b014ad8c67864036dfc1e8e1c23f5e2",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_then_m30",
+      "split": "train",
+      "parent_id": "0dda314015801395f7e2861e",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/images/train/0dda314015801395f7e2861e-eval-current-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/labels/train/0dda314015801395f7e2861e-eval-current-wrist.txt",
+      "image_sha256": "619206f8c690f78a1283a4625dd8bc8e065db92f0ed66568e6a0c3d57fb2fa14",
+      "label_sha256": "d5d8689806434b2a09ba14793d7a653febed4e708a3c366a463003374892e4b2",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_then_m30",
+      "split": "train",
+      "parent_id": "0dda314015801395f7e2861e",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/images/train/0dda314015801395f7e2861e-eval-goal-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/labels/train/0dda314015801395f7e2861e-eval-goal-left.txt",
+      "image_sha256": "2c299b623023f10d943aa18f9b6acf17288bd88f12f9311c16d5d55110a3f067",
+      "label_sha256": "40964b40cbc58af2bbdd38c359d1dc5237a73b90e32fc55f75a2785c1ca54861",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_then_m30",
+      "split": "train",
+      "parent_id": "0dda314015801395f7e2861e",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/images/train/0dda314015801395f7e2861e-eval-goal-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/labels/train/0dda314015801395f7e2861e-eval-goal-right.txt",
+      "image_sha256": "e72d99a42d3333917458caee2546bd7c92aa8cd896d850563a35657e5adb4686",
+      "label_sha256": "4952faef151fba2300f577b81692c56bd75c973b33c2e1da74212ff20f62afcf",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_then_m30",
+      "split": "train",
+      "parent_id": "0dda314015801395f7e2861e",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/images/train/0dda314015801395f7e2861e-eval-goal-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/labels/train/0dda314015801395f7e2861e-eval-goal-wrist.txt",
+      "image_sha256": "1ef67c53e04059ed70b0579b766cc015a96a9d285e77bd7506836302570d0bc3",
+      "label_sha256": "78e78f4d7fd5d893cea7f2ebaa30e8a40f302539d5e6b0c006a9e3a7758960dd",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_then_m30",
+      "split": "train",
+      "parent_id": "11588f09840ccf77818ed76a",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/images/train/11588f09840ccf77818ed76a-eval-current-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/labels/train/11588f09840ccf77818ed76a-eval-current-left.txt",
+      "image_sha256": "bd8fc42878a86965a50085edab9214f7a3f2697fd1382e46c16b6206fd4dfff2",
+      "label_sha256": "48c12f99b2cb8275f717c4f88a9c9a1e54cde0cf9fa6e7462218d476839f6855",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        5,
+        5
+      ],
+      "keypoints": [
+        5,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_then_m30",
+      "split": "train",
+      "parent_id": "11588f09840ccf77818ed76a",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/images/train/11588f09840ccf77818ed76a-eval-current-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/labels/train/11588f09840ccf77818ed76a-eval-current-right.txt",
+      "image_sha256": "b0e13e6d9baf9b6b2229fe5a192261641a2af17c275310c2e4f788e44b263469",
+      "label_sha256": "04fa2c564fc3f77cad730a74d2cc1a6ccc3b87bf17397a561ee407d2571489bb",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        6,
+        5
+      ],
+      "keypoints": [
+        6,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_then_m30",
+      "split": "train",
+      "parent_id": "11588f09840ccf77818ed76a",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/images/train/11588f09840ccf77818ed76a-eval-current-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/labels/train/11588f09840ccf77818ed76a-eval-current-wrist.txt",
+      "image_sha256": "bcac4b8d4f93f66b11a428b287e58482f0801664274286927feb701c248dfafc",
+      "label_sha256": "c90172175012469900a0607e4cfcab379def1359fb60d8fd7cfc66b408257a94",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_then_m30",
+      "split": "train",
+      "parent_id": "11588f09840ccf77818ed76a",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/images/train/11588f09840ccf77818ed76a-eval-goal-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/labels/train/11588f09840ccf77818ed76a-eval-goal-left.txt",
+      "image_sha256": "33ace6817464e2180f8a4956c895d99f24516e0499ee4006608f978b399713c6",
+      "label_sha256": "fccb934264b44f888e6c6420a5e6d565f18d3420bc4d8c78dd4cf2a46e2a1db5",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        5,
+        5
+      ],
+      "keypoints": [
+        5,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_then_m30",
+      "split": "train",
+      "parent_id": "11588f09840ccf77818ed76a",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/images/train/11588f09840ccf77818ed76a-eval-goal-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/labels/train/11588f09840ccf77818ed76a-eval-goal-right.txt",
+      "image_sha256": "37557457d3715aa2d12ad64f376e0ffc06a3920c3f36fedbc3c3222a2e0fe692",
+      "label_sha256": "390ca58d9d98088c553a10a3735c09cc156c8975aa90fc70e36b8807def62ac4",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        6,
+        5
+      ],
+      "keypoints": [
+        6,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_then_m30",
+      "split": "train",
+      "parent_id": "11588f09840ccf77818ed76a",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/images/train/11588f09840ccf77818ed76a-eval-goal-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/labels/train/11588f09840ccf77818ed76a-eval-goal-wrist.txt",
+      "image_sha256": "efda72815223b05620505be06e46f4be0686a54e28d7db5df172151ed02dc3bf",
+      "label_sha256": "e7e18805daf580efafca47a553c74ecf3d17302749cd5e42d8a0c6cbf7df5844",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_then_m30",
+      "split": "val",
+      "parent_id": "2b7f5a8aeb3b8dbf68244b71",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/images/val/2b7f5a8aeb3b8dbf68244b71-eval-current-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/labels/val/2b7f5a8aeb3b8dbf68244b71-eval-current-left.txt",
+      "image_sha256": "a7fc05a9f8f981369f9e9f4936bfc8f69589a52e35ffdd37b90808d4e23afd29",
+      "label_sha256": "fc6384aec1187d5f0b3b395f97cac311c4522c5c80e8f4bd01c3d988b0b7e5bd",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        5,
+        5
+      ],
+      "keypoints": [
+        5,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_then_m30",
+      "split": "val",
+      "parent_id": "2b7f5a8aeb3b8dbf68244b71",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/images/val/2b7f5a8aeb3b8dbf68244b71-eval-current-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/labels/val/2b7f5a8aeb3b8dbf68244b71-eval-current-right.txt",
+      "image_sha256": "7b4616b7a2e9d5092867436d84f74a0bb22215c55cce7008224ff1c5a3ade32e",
+      "label_sha256": "60626fce80d0ae7f8f3dec401ff1e0cc560180eed38b84551af8f3cfb5c086aa",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        6,
+        5
+      ],
+      "keypoints": [
+        6,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_then_m30",
+      "split": "val",
+      "parent_id": "2b7f5a8aeb3b8dbf68244b71",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/images/val/2b7f5a8aeb3b8dbf68244b71-eval-current-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/labels/val/2b7f5a8aeb3b8dbf68244b71-eval-current-wrist.txt",
+      "image_sha256": "ab32fb993e821817cd6dd0af09177807b9feaa94e2395b7731d5fc6cbff92a1e",
+      "label_sha256": "e7937cec0a58d3b2f99cab3bdeb8c585242e76b1c29a02ef0c3bd15f93d93b4c",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        6,
+        5
+      ],
+      "keypoints": [
+        6,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_then_m30",
+      "split": "val",
+      "parent_id": "2b7f5a8aeb3b8dbf68244b71",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/images/val/2b7f5a8aeb3b8dbf68244b71-eval-goal-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/labels/val/2b7f5a8aeb3b8dbf68244b71-eval-goal-left.txt",
+      "image_sha256": "d29d905f16d94941bc1814e9ad2c309632e6dadc5b20400bef513a8d37479fa3",
+      "label_sha256": "d5282ab9bd039f59feae6a3ac8cf5c8955135d5299c7ff6433bff2d39d5b6a17",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        5,
+        5
+      ],
+      "keypoints": [
+        5,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_then_m30",
+      "split": "val",
+      "parent_id": "2b7f5a8aeb3b8dbf68244b71",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/images/val/2b7f5a8aeb3b8dbf68244b71-eval-goal-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/labels/val/2b7f5a8aeb3b8dbf68244b71-eval-goal-right.txt",
+      "image_sha256": "095e9412a77c1d9387c04656acf5e9e53b8ee6a870fb4725d2ee06b7ee617a48",
+      "label_sha256": "1b625b97b29bfdbe910fff64c24257ee464b3e06432fd581004abf72bf4e86d1",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        6,
+        5
+      ],
+      "keypoints": [
+        6,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_then_m30",
+      "split": "val",
+      "parent_id": "2b7f5a8aeb3b8dbf68244b71",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/images/val/2b7f5a8aeb3b8dbf68244b71-eval-goal-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/labels/val/2b7f5a8aeb3b8dbf68244b71-eval-goal-wrist.txt",
+      "image_sha256": "68983552cef9e9faeaea9ec366182bce7e7078d2e0547ab95a3155fb9f6c50a1",
+      "label_sha256": "a821d03713d10d47f74e547f36d4e44b69fea8cbbd7bd8fad0fc459c40ff8b0e",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        6,
+        5
+      ],
+      "keypoints": [
+        6,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_then_m30",
+      "split": "val",
+      "parent_id": "b203e86071f8eb5f168cc57e",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/images/val/b203e86071f8eb5f168cc57e-eval-current-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/labels/val/b203e86071f8eb5f168cc57e-eval-current-left.txt",
+      "image_sha256": "266cf2d305bad5b987cf94c5ccc19e6774f6f575476947948dc517968e6f9623",
+      "label_sha256": "5cafd1eebe01d753501ccfcb6f539f89b5f81f0f9f4f9928d3a1c7d315d64f7f",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        2,
+        5
+      ],
+      "keypoints": [
+        2,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_then_m30",
+      "split": "val",
+      "parent_id": "b203e86071f8eb5f168cc57e",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/images/val/b203e86071f8eb5f168cc57e-eval-current-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/labels/val/b203e86071f8eb5f168cc57e-eval-current-right.txt",
+      "image_sha256": "18961d3f8d5481a176898d2205e4b2525574a6c9b65b8b4cab1c5c8288108a86",
+      "label_sha256": "97036fd402af416f83ae8b97740d5a4162bcdfd988ee9f0831abbf4214b7d892",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_then_m30",
+      "split": "val",
+      "parent_id": "b203e86071f8eb5f168cc57e",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/images/val/b203e86071f8eb5f168cc57e-eval-current-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/labels/val/b203e86071f8eb5f168cc57e-eval-current-wrist.txt",
+      "image_sha256": "5281db4423bd642046e345d4c167d74f63c901c1b788da81ded1ca93e4992012",
+      "label_sha256": "f5ef817acbc4e14178a15cdeb0b4c7b0c8b2cea07e9cb70d03f5dbdfc64f706a",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_then_m30",
+      "split": "val",
+      "parent_id": "b203e86071f8eb5f168cc57e",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/images/val/b203e86071f8eb5f168cc57e-eval-goal-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/labels/val/b203e86071f8eb5f168cc57e-eval-goal-left.txt",
+      "image_sha256": "0edc11abf7e15d838212be8dd2c5c2d536efddec4d0304bd753d7f7914575c1c",
+      "label_sha256": "cfb4e969649c159868f018b881d8daa82712fe1015d282d4785a64bb3776330e",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_then_m30",
+      "split": "val",
+      "parent_id": "b203e86071f8eb5f168cc57e",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/images/val/b203e86071f8eb5f168cc57e-eval-goal-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/labels/val/b203e86071f8eb5f168cc57e-eval-goal-right.txt",
+      "image_sha256": "8fd449364f9c975a6d4b850dea6224b105fb7a99cb115a9ddc02126d508d119d",
+      "label_sha256": "715ec2dafd449d4b1cc250754e87d5f9e112ab264b1e7235618af0738acf8b05",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_then_m30",
+      "split": "val",
+      "parent_id": "b203e86071f8eb5f168cc57e",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/images/val/b203e86071f8eb5f168cc57e-eval-goal-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/labels/val/b203e86071f8eb5f168cc57e-eval-goal-wrist.txt",
+      "image_sha256": "baf2b76aaadce4293459cb5c8b3378f96cf48095e6c5a231b24cf62877977653",
+      "label_sha256": "8e26a0707c75fdad58633372715bcc6fb79b7999aac315e6eb0c2e912b32324e",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_then_m30",
+      "split": "val",
+      "parent_id": "c0a2a2f3e2a7baac4d962976",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/images/val/c0a2a2f3e2a7baac4d962976-eval-current-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/labels/val/c0a2a2f3e2a7baac4d962976-eval-current-left.txt",
+      "image_sha256": "92a2d802ae3d93d1509b70fcbf4e553de85e7abd57aa30b6b6d9f6b568d41649",
+      "label_sha256": "11892de436446082ff34c4daa0f7e2915e692c2a010a7c1c978a48952d96b837",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_then_m30",
+      "split": "val",
+      "parent_id": "c0a2a2f3e2a7baac4d962976",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/images/val/c0a2a2f3e2a7baac4d962976-eval-current-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/labels/val/c0a2a2f3e2a7baac4d962976-eval-current-right.txt",
+      "image_sha256": "bf0a4e560c1e256ae6bb6311178bb55e19b8e751f657b3c80caae940313c1d33",
+      "label_sha256": "c64e5f99bff388c5b083e05149aa05e853c8814e07b6e6f71d6839fc0bf2dbd4",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_then_m30",
+      "split": "val",
+      "parent_id": "c0a2a2f3e2a7baac4d962976",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/images/val/c0a2a2f3e2a7baac4d962976-eval-current-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/labels/val/c0a2a2f3e2a7baac4d962976-eval-current-wrist.txt",
+      "image_sha256": "1add04fbff6ef1ffc0f8c4be3d5122b01afd95e95e20d5d3756c71669d246719",
+      "label_sha256": "38d6b2299f008e703ccbe1722acb992d988eb10372d6c610d441147a2c9b854c",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_then_m30",
+      "split": "val",
+      "parent_id": "c0a2a2f3e2a7baac4d962976",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/images/val/c0a2a2f3e2a7baac4d962976-eval-goal-left.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/labels/val/c0a2a2f3e2a7baac4d962976-eval-goal-left.txt",
+      "image_sha256": "9f39e0df17a3f7f87c52e8a9e35bc291a6c645c8da8532f2b29c7b1d845e4267",
+      "label_sha256": "85b91b41d98228a3dcf53800034c66485569813d403b47000f50b2d2ab762f1c",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_then_m30",
+      "split": "val",
+      "parent_id": "c0a2a2f3e2a7baac4d962976",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/images/val/c0a2a2f3e2a7baac4d962976-eval-goal-right.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/labels/val/c0a2a2f3e2a7baac4d962976-eval-goal-right.txt",
+      "image_sha256": "93ddb9e3b5b08dd3174fa0576feac1f1df6f412a1cd1772b7d516ee437cee6af",
+      "label_sha256": "98501e5e505f98cf404d0699d5ee77fdc78b585f8de7c1432201591b7d3060ce",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        4,
+        5
+      ],
+      "keypoints": [
+        4,
+        18,
+        3
+      ]
+    },
+    {
+      "task": "ours_washer_then_m30",
+      "split": "val",
+      "parent_id": "c0a2a2f3e2a7baac4d962976",
+      "source_image": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/images/val/c0a2a2f3e2a7baac4d962976-eval-goal-wrist.png",
+      "source_label": "/pose-data/frames/support-pose-v1-20261129a/ours_washer_then_m30/pose_support/labels/val/c0a2a2f3e2a7baac4d962976-eval-goal-wrist.txt",
+      "image_sha256": "213817ceb7da1e1da8f8c5c7f8e78e9c4c1ddeca1e26fa03111f0bb530384111",
+      "label_sha256": "22f3f6105e3f2d12b5318ad32b1152621fe687feb30525059336719b4266ac2d",
+      "parser": {
+        "missing": 0,
+        "found": 1,
+        "empty": 0,
+        "corrupt": 0,
+        "message": ""
+      },
+      "boxes": [
+        3,
+        5
+      ],
+      "keypoints": [
+        3,
+        18,
+        3
+      ]
+    }
+  ]
+}
