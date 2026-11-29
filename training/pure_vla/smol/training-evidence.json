@@ -1,0 +1,444 @@
+{
+  "training": {
+    "format": "smolvla-ur-v1",
+    "gpu": "NVIDIA B200",
+    "torch": "2.14.1+cu130",
+    "precision": "Mixed BF16/FP32 parameter storage, BF16 CUDA autocast. The base visual connector loads and trains as FP32. See the numerical comparison of local tensors.",
+    "steps": 1400,
+    "batch": 16,
+    "train": {
+      "windows": 17715,
+      "valid_rows": 105904,
+      "partial_windows": 122,
+      "last16_windows": 541,
+      "strata": {
+        "approach": 3637,
+        "closing": 411,
+        "carry": 6126,
+        "opening": 394,
+        "after_open": 3260,
+        "late_closed": 1766,
+        "other": 2121
+      },
+      "trajectories": 238,
+      "physical_parents": 234
+    },
+    "validation": {
+      "parents": 8,
+      "windows": 698,
+      "valid_rows": 4179,
+      "partial_windows": 3,
+      "last16_windows": 19,
+      "strata": {
+        "approach": 150,
+        "closing": 14,
+        "carry": 251,
+        "opening": 14,
+        "after_open": 130,
+        "late_closed": 65,
+        "other": 74
+      }
+    },
+    "physical_train_parents": 234,
+    "physical_validation_parents": 8,
+    "train_tracks": 238,
+    "state_mean": [
+      -3.176046133041382,
+      -1.8926399946212769,
+      -2.1099541187286377,
+      -0.8541497588157654,
+      1.730932354927063,
+      -0.6642312407493591,
+      0.5471569299697876
+    ],
+    "state_std": [
+      0.2305586338043213,
+      0.2563122808933258,
+      0.18082349002361298,
+      0.3918730318546295,
+      0.46615540981292725,
+      2.3817224502563477,
+      0.3676711618900299
+    ],
+    "camera_size": 384,
+    "base_revision": "5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6",
+    "processor_revision": "4cde9d208e19519c36917aa170fffc7e381aa0ad",
+    "loader_sha256": "9bb00e295e5607bc20396757cab33fa7917319f4fcf498c531663b6182246842",
+    "input_action_dim": 32,
+    "output_command_dim": 7,
+    "trainable": 37993632,
+    "total": 450046176,
+    "image_projected_grid": [
+      6,
+      6
+    ],
+    "valid_action_rows": 105904,
+    "actual_opening_windows": 394,
+    "actual_closing_windows": 411,
+    "trainable_groups": {
+      "expert_last_four": 24562000,
+      "vision_connector": 11796480,
+      "state_projection": 31680,
+      "motor_projections": 1603472
+    },
+    "sample_report": {
+      "by_source": {
+        "original": {
+          "draws": 21065,
+          "unique_groups": 201,
+          "min": 34,
+          "median": 88.0,
+          "max": 236
+        },
+        "expansion": {
+          "draws": 1335,
+          "unique_groups": 33,
+          "min": 25,
+          "median": 36.0,
+          "max": 74
+        }
+      },
+      "by_source_family": {
+        "expansion": {
+          "nut_pocket": 699,
+          "bolt_bore": 337,
+          "bolt_tray_standing": 125,
+          "nut_size_selection": 174
+        },
+        "original": {
+          "bolt": 5072,
+          "fixture": 15993
+        }
+      },
+      "by_source_phase": {
+        "expansion": {
+          "approach": 385,
+          "closing": 110,
+          "carry": 431,
+          "opening": 62,
+          "after_open": 47,
+          "late_closed": 199,
+          "other": 101
+        },
+        "original": {
+          "approach": 3943,
+          "closing": 984,
+          "carry": 6332,
+          "opening": 1018,
+          "after_open": 3903,
+          "late_closed": 2246,
+          "other": 2639
+        }
+      },
+      "definition": "One full permutation of all windows plus equal-probability phase-category draws, globally shuffled."
+    },
+    "sampler_sha256": "165d60a1472efc245b05da70c9716dc0e0b2868cf007926b33a7993026b3951d",
+    "validations": [
+      {
+        "score": 0.6069239968700069,
+        "parent_mean": 0.5979675129055977,
+        "phase_scores": {
+          "approach": 0.8537629246711731,
+          "closing": 0.4527706801891327,
+          "carry": 0.38335996866226196,
+          "opening": 0.9750661253929138,
+          "after_open": 0.9249776005744934,
+          "late_closed": 0.38694310188293457,
+          "other": 0.3342829644680023
+        },
+        "joint_mae_rad": 0.010153427720069885,
+        "aperture_mae": 0.3906461298465729,
+        "step": 100,
+        "train_loss": 0.5091525316238403,
+        "seen_windows": 1573,
+        "fit_seconds": 27.468948257000008,
+        "folder": "step-00100",
+        "sha256": "0b88a73281c22a400890c3ba68495c8e1dde1f0a5c5da45edb8b2f07ab08312e"
+      },
+      {
+        "score": 0.4097281548061541,
+        "parent_mean": 0.3518907241523266,
+        "phase_scores": {
+          "approach": 0.4164697527885437,
+          "closing": 0.6994786858558655,
+          "carry": 0.22803710401058197,
+          "opening": 0.894494354724884,
+          "after_open": 0.516995370388031,
+          "late_closed": 0.2726813852787018,
+          "other": 0.24480244517326355
+        },
+        "joint_mae_rad": 0.008979188278317451,
+        "aperture_mae": 0.17152291536331177,
+        "step": 350,
+        "train_loss": 0.27696919441223145,
+        "seen_windows": 5244,
+        "fit_seconds": 50.677521049000006,
+        "folder": "step-00350",
+        "sha256": "19d4023a95772bd4a0d29347131558a1a70d129e676738bd13d7975479f81e50"
+      },
+      {
+        "score": 0.39450451066451414,
+        "parent_mean": 0.3529166616499424,
+        "phase_scores": {
+          "approach": 0.5035437941551208,
+          "closing": 0.41773509979248047,
+          "carry": 0.18547150492668152,
+          "opening": 0.9706048965454102,
+          "after_open": 0.6219057440757751,
+          "late_closed": 0.1806107461452484,
+          "other": 0.17277473211288452
+        },
+        "joint_mae_rad": 0.008077164180576801,
+        "aperture_mae": 0.19217368960380554,
+        "step": 700,
+        "train_loss": 0.19223222136497498,
+        "seen_windows": 9851,
+        "fit_seconds": 82.056525396,
+        "folder": "step-00700",
+        "sha256": "034c07b6a889ef11605dfb82864cf37b742bbc10a7309c52077d84a992de2857"
+      },
+      {
+        "score": 0.34539772703179294,
+        "parent_mean": 0.29821963235735893,
+        "phase_scores": {
+          "approach": 0.37699010968208313,
+          "closing": 0.46493667364120483,
+          "carry": 0.18080516159534454,
+          "opening": 0.9095596075057983,
+          "after_open": 0.4741670489311218,
+          "late_closed": 0.17020629346370697,
+          "other": 0.1713658571243286
+        },
+        "joint_mae_rad": 0.007763296831399202,
+        "aperture_mae": 0.1406649351119995,
+        "step": 1050,
+        "train_loss": 0.20829157531261444,
+        "seen_windows": 13982,
+        "fit_seconds": 113.105307282,
+        "folder": "step-01050",
+        "sha256": "fb207f170a6ba6499bc1ae5c3c1e96a4451cf437cb23580e1ee24d2306969d4f"
+      },
+      {
+        "score": 0.34410018234380657,
+        "parent_mean": 0.30781296268105507,
+        "phase_scores": {
+          "approach": 0.42379456758499146,
+          "closing": 0.2806583344936371,
+          "carry": 0.1656426638364792,
+          "opening": 0.9521185755729675,
+          "after_open": 0.5573449730873108,
+          "late_closed": 0.1415843963623047,
+          "other": 0.14156830310821533
+        },
+        "joint_mae_rad": 0.007197360973805189,
+        "aperture_mae": 0.16341418027877808,
+        "step": 1400,
+        "train_loss": 0.16442282497882843,
+        "seen_windows": 17715,
+        "fit_seconds": 144.10480163900002,
+        "folder": "step-01400",
+        "sha256": "a52922c65b3aeccfa6aab7bea13de7ebdf16546bc6a0bad8240f2d96370be320"
+      }
+    ],
+    "optimizer": "AdamW; LR 4e-5, weight decay .01, 50-step linear warmup and cosine decay to 0.25x",
+    "first_update": {
+      "step": 1,
+      "loss": 1.9344298839569092,
+      "gradient": 11.364370346069336,
+      "seventh_output_gradient": 1.1417685747146606,
+      "group_gradient": {
+        "expert_last_four": 0.935731785350902,
+        "vision_connector": 0.4466560907974125,
+        "state_projection": 0.22807942230711264,
+        "motor_projections": 1.694458102932596
+      },
+      "changes": {
+        "expert_last_four": {
+          "name": "vlm_with_expert.lm_expert.layers.12.self_attn.q_proj.weight",
+          "max_abs_delta": 9.5367431640625e-07
+        },
+        "vision_connector": {
+          "name": "vlm_with_expert.vlm.model.connector.modality_projection.proj.weight",
+          "max_abs_delta": 8.046627044677734e-07
+        },
+        "state_projection": {
+          "name": "state_proj.weight",
+          "max_abs_delta": 8.046627044677734e-07
+        },
+        "motor_projections": {
+          "name": "action_in_proj.weight",
+          "max_abs_delta": 8.046627044677734e-07
+        }
+      },
+      "batch_valid_rows": 96
+    },
+    "selected_folder": "step-01400",
+    "selected_sha256": "a52922c65b3aeccfa6aab7bea13de7ebdf16546bc6a0bad8240f2d96370be320",
+    "selected_step": 1400,
+    "fit_seconds": 144.369840872,
+    "worker_seconds": 195.06711431,
+    "examples_per_second": 155.1570575206626,
+    "seen_windows": 17715,
+    "peak_gpu_bytes": 5319543808
+  },
+  "adapter": {
+    "format": "smolvla-ur-v1",
+    "base": "lerobot/smolvla_base",
+    "base_revision": "5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6",
+    "processor_revision": "4cde9d208e19519c36917aa170fffc7e381aa0ad",
+    "strict_loader_sha256": "9bb00e295e5607bc20396757cab33fa7917319f4fcf498c531663b6182246842",
+    "file": "tuned.safetensors",
+    "sha256": "a52922c65b3aeccfa6aab7bea13de7ebdf16546bc6a0bad8240f2d96370be320",
+    "state_mean": [
+      -3.176046133041382,
+      -1.8926399946212769,
+      -2.1099541187286377,
+      -0.8541497588157654,
+      1.730932354927063,
+      -0.6642312407493591,
+      0.5471569299697876
+    ],
+    "state_std": [
+      0.2305586338043213,
+      0.2563122808933258,
+      0.18082349002361298,
+      0.3918730318546295,
+      0.46615540981292725,
+      2.3817224502563477,
+      0.3676711618900299
+    ],
+    "command": "6 commanded-target increments in radians and one absolute opening; six rows",
+    "image_size": 384,
+    "denoising_steps": 4,
+    "initial_noise_seed": 63171,
+    "step": 1400,
+    "selection_score": 0.34410018234380657
+  },
+  "launch": {
+    "app": "ap-P6bD9uNZbN99VQww7siUvH",
+    "sandbox": "sb-MKbHk6LFZdnjoK81Tvim9s",
+    "volume": "reality-check-flux3-pilot",
+    "base": "pretrained/smolvla/5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6",
+    "base_inventory_sha256": "e6f48f10b6eafc1a9d595d46cb9b068708fdc944508a1e6d111a1c98d69cf504",
+    "data": {
+      "original": "runs/pure-spatial-24395d6b7fef/data",
+      "extra": "runs/pure-expanded-data-a11a6b3cd0b7/data",
+      "extra_sha256": "a4ff90c7abc6c7c26104c7a57f786ff740d89e28bf6ca1920ced56c3f0e0c07d",
+      "membership": "runs/pure-washer-holdout-ffdfbfd83f5d/membership/membership.json"
+    },
+    "original_weight_sha256": "7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb",
+    "remote": "runs/smolvla-ur-72579c8600/trained",
+    "image": "ghcr.io/lucasucal/rc-policy@sha256:35798e9e7beb1bad67e375b3b8b6ad4173672dd4bd72c33e182bfba9ea3850f4",
+    "requested_gpu": "B200",
+    "network": false,
+    "sources": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "model.py": "639560b9d642771848c41385d3e6aecc2ce49b6721d8bcb753bdfe98ba9e52aa",
+      "spatial/__init__.py": "8e16cc65308223ae5ebf464316ca1a4276a2db5d3b3ca80b9a541cb7814b7726",
+      "spatial/model.py": "99cd653d7287ed662744d04d7b7e67544d02ea49c9941145c94e6061c4c1c23b",
+      "spatial/fit.py": "ff16efa051c6116a6bef3e3f916554b192c10d1b698c517b95b02ce093dec393",
+      "spatial/broader/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "spatial/broader/fit.py": "9defd5da8b032e35398719a225abf641be24daff6f614ca8cafb6d718f674a1c",
+      "spatial/broader/future.py": "0aab01f19dff4a15f146b7922d26b4d346169a9e1715a820818125927cd116d7",
+      "smol/__init__.py": "9942067790fd9d9a2449a7209e276fd863f38e2835b5b0cf63d99bc1ab93c7f1",
+      "smol/model.py": "08cd0e6641835a238f54c5448ea9821c102d6d208982d2abd17b786958f399ad",
+      "smol/fit.py": "27a01979c34b6e8dda481f6ed042aa379dd26d20ef2117b3df911a925294f18a"
+    },
+    "loader_sha256": "9bb00e295e5607bc20396757cab33fa7917319f4fcf498c531663b6182246842",
+    "commit": "300317b66cfc06d9f79434788e24d1e0e44342f4",
+    "fit_wall_s": 261.91106108299937
+  },
+  "provider_task": "ta-01M8J9K82ZMQMEH17P1318T0MS",
+  "measured_available_gpu_mib": 183359,
+  "adapter_bytes": 103675568,
+  "raw_fit_report_sha256": "fb72cafb6d79ccf861156687609182c8b4b9e65a206dad2faa905553c36e6460",
+  "parameter_audit": {
+    "trainable_tensors": 48,
+    "dtypes": {
+      "F32": 13841232,
+      "BF16": 24152400
+    },
+    "storage_changes_from_base": {
+      "vlm_with_expert.vlm.model.connector.modality_projection.proj.weight": [
+        "BF16",
+        "F32"
+      ]
+    },
+    "groups": {
+      "motor_projections": {
+        "tensors": 8,
+        "tensors_changed": 8,
+        "scalars": 1603472,
+        "scalars_changed": 1603471,
+        "max_abs_delta": 0.013940433040261269
+      },
+      "state_projection": {
+        "tensors": 2,
+        "tensors_changed": 2,
+        "scalars": 31680,
+        "scalars_changed": 31680,
+        "max_abs_delta": 0.01529744639992714
+      },
+      "expert_last_four": {
+        "tensors": 37,
+        "tensors_changed": 28,
+        "scalars": 24562000,
+        "scalars_changed": 8581148,
+        "max_abs_delta": 0.016693115234375
+      },
+      "vision_connector": {
+        "tensors": 1,
+        "tensors_changed": 1,
+        "scalars": 11796480,
+        "scalars_changed": 11796477,
+        "max_abs_delta": 0.009311648085713387
+      }
+    },
+    "output_rows": {
+      "1": {
+        "changed": 720,
+        "total": 720,
+        "max_abs_delta": 0.0034206025302410126
+      },
+      "2": {
+        "changed": 720,
+        "total": 720,
+        "max_abs_delta": 0.0034828903153538704
+      },
+      "3": {
+        "changed": 720,
+        "total": 720,
+        "max_abs_delta": 0.0039539337158203125
+      },
+      "4": {
+        "changed": 720,
+        "total": 720,
+        "max_abs_delta": 0.004394646733999252
+      },
+      "5": {
+        "changed": 720,
+        "total": 720,
+        "max_abs_delta": 0.004394508898258209
+      },
+      "6": {
+        "changed": 720,
+        "total": 720,
+        "max_abs_delta": 0.0035778935998678207
+      },
+      "7": {
+        "changed": 720,
+        "total": 720,
+        "max_abs_delta": 0.005361570045351982
+      }
+    }
+  },
+  "training_source": "All action targets are successful simulation demonstrations.",
+  "validation_population": "Eight train-disjoint bolt and fixture parents, 698 observed calls, 4179 valid command rows. All washer-target parents excluded from statistics, training and selection.",
+  "training_observations": "Three synchronized camera pairs, wrist/left/right. Each uses current above goal, a 96x54 view on each side, and padding to a square before resizing to 384x384. Actual language tokens and measured joints/aperture condition the policy.",
+  "cost": "Provider run receipt supplied wall time and peak GPU use without a billed dollar amount.",
+  "verification": {
+    "adapter_regression_tests": 2,
+    "scaffold_tests": 261,
+    "scaffold_skips": 40
+  }
+}
