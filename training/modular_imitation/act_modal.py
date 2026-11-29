@@ -1,5 +1,6 @@
 """Run an isolated, bounded G2 ACT job on two H100s via Modal."""
 
+from collections import deque
 import hashlib
 import json
 import os
@@ -7,6 +8,7 @@ import re
 import signal
 import subprocess
 import sys
+from threading import Timer
 import time
 from pathlib import Path
 
@@ -26,6 +28,7 @@ MEMORY_GIB = 64
 GPU_HOURLY_USD = GPU_COUNT * 3.95 + CPUS * .0473 + MEMORY_GIB * .008
 SMOKE_TIMEOUT = 120
 TRAIN_TIMEOUT = 5700
+MODAL_TRAIN_TIMEOUT = 21600
 STARTUP_TIMEOUT = 600
 EXPECTED_WEIGHT_SHA = 'f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec'
 
@@ -38,6 +41,7 @@ image = (
           'PYTHONDONTWRITEBYTECODE': '1', 'PYTHONUNBUFFERED': '1', 'OMP_NUM_THREADS': '1',
           'PYTHONPATH': '/g2', 'RC_ACT_BACKBONE': '/g2/backbone', 'HF_HOME': '/tmp/g2-hf',
           'PATH': '/opt/venv/bin:/usr/local/bin:/usr/bin:/bin',
+          'GLOO_SOCKET_IFNAME': 'lo', 'NCCL_SOCKET_IFNAME': 'lo',
           'RC_ACT_INPUT_VOLUME': INPUT_VOLUME, 'RC_ACT_OUTPUT_VOLUME': OUTPUT_VOLUME})
 )
 if modal.is_local():
@@ -68,18 +72,21 @@ def workspace_job(run_id):
     return Path('/artifacts/g2-act') / run_id
 
 
-def launch_command(dataset, repo, output, steps, batch, workers, save_freq, *, resume=None):
-    command = ['/opt/venv/bin/python', '-m', 'torch.distributed.run', '--standalone',
-               '--nnodes=1', '--nproc-per-node=2', '--module',
+def launch_command(dataset, repo, output, steps, batch, workers, save_freq, *, resume=None, smoke=False):
+    command = ['/opt/venv/bin/python', '-m', 'torch.distributed.run',
+               '--nnodes=1', '--nproc-per-node=2', '--node-rank=0',
+               '--master-addr=127.0.0.1', '--master-port=29500', '--module',
                'training.modular_imitation.goal_act_cli']
     if resume is not None:
-        return command + [f'--config_path={resume}', '--resume=true', f'--steps={steps}']
+        return command + [f'--config_path={resume}', '--resume=true', f'--steps={steps}',
+                          f'--output_dir={output}']
     return command + [
         f'--dataset.repo_id={repo}', f'--dataset.root={dataset}', '--dataset.eval_split=0',
         '--policy.type=goal_act', '--policy.device=cuda', '--policy.push_to_hub=false',
         '--policy.initialize_imagenet_backbone=true', '--accelerator.mixed_precision=bf16',
+        '--accelerator.find_unused_parameters=false',
         f'--batch_size={batch}', f'--num_workers={workers}', '--prefetch_factor=2',
-        f'--steps={steps}', f'--save_freq={save_freq}', f'--log_freq={min(100, save_freq)}',
+        f'--steps={steps}', f'--save_freq={save_freq}', f'--log_freq={1 if smoke else min(100, save_freq)}',
         '--env_eval_freq=0', '--eval_steps=0', '--trackio.enable=false',
         f'--output_dir={output}', '--job_name=rc-g2-goal-act', '--seed=20261129',
     ]
@@ -140,13 +147,31 @@ def train_input(dataset, manifest_sha, min_episodes, *, smoke):
         raise ValueError('Train partition counts differ from F conversion')
     if part['episodes'] < min_episodes:
         raise ValueError(f'Need at least {min_episodes} certified training episodes')
-    episodes = dataset / 'provenance/episodes.json'
-    if sha256(episodes) != part['manifest_sha256']:
-        raise ValueError('Episode provenance hash did not match the F conversion')
+    declared = conversion['partitions']
+    parents, seeds = set(), set()
+    for name in ('train', 'val', 'test'):
+        if name not in declared:
+            continue
+        partition = declared[name]
+        episodes = dataset.parent / name / 'provenance/episodes.json'
+        if sha256(episodes) != partition['manifest_sha256']:
+            raise ValueError(f'{name} episode provenance hash did not match the F conversion')
+        entries = json.loads(episodes.read_text())
+        part_parents = {entry['parent_id'] for entry in entries}
+        part_seeds = {entry['seed'] for entry in entries if type(entry.get('seed')) is int}
+        if len(entries) != partition['episodes'] or len(entries) != len(part_parents):
+            raise ValueError(f'{name} count or parent identity differs from the conversion')
+        if any(entry.get('split') != name for entry in entries):
+            raise ValueError(f'{name} contains episodes declared in another split')
+        if parents & part_parents or seeds & part_seeds:
+            raise ValueError(f'{name} overlaps previously read F parents or simulator seeds')
+        parents.update(part_parents)
+        seeds.update(part_seeds)
     return part['repo_id'], info, part
 
 
-def train_once(run_id, code_rev, dataset, manifest_sha, min_episodes, steps, batch, workers, *, smoke):
+def train_once(run_id, code_rev, dataset, manifest_sha, min_episodes, steps, batch, workers, *,
+               smoke, resume_run=''):
     from training.modular_imitation.runtime_probe import probe
 
     started = time.monotonic()
@@ -163,7 +188,20 @@ def train_once(run_id, code_rev, dataset, manifest_sha, min_episodes, steps, bat
     log = run / 'train.log'
     epoch_steps = (info['total_frames'] + batch * GPU_COUNT - 1) // (batch * GPU_COUNT)
     frequency = 2 if smoke else min(epoch_steps, 1000)
-    command = launch_command(dataset, repo, output, steps, batch, workers, frequency)
+    resume_checkpoint = None
+    if resume_run:
+        prior = workspace_job(resume_run)
+        receipt = json.loads((prior / 'launch.json').read_text())
+        required = {'code_revision': code_rev, 'dataset_sha256': manifest_sha,
+                    'global_batch': batch * GPU_COUNT, 'workers_per_rank': workers, 'smoke_only': False}
+        if any(receipt[name] != value for name, value in required.items()):
+            raise ValueError('Resume requires the same production code, dataset and data-loader topology')
+        resume_checkpoint = (prior / 'fit/checkpoints/last/pretrained_model/train_config.json').resolve(strict=True)
+        if not (resume_checkpoint.parents[1] / 'training_state').is_dir():
+            raise ValueError('Prior ACT checkpoint has no optimizer/sampler state')
+        if int(resume_checkpoint.parents[1].name) >= steps:
+            raise ValueError('Resume must advance beyond the saved optimizer step')
+    command = launch_command(dataset, repo, output, steps, batch, workers, frequency, resume=resume_checkpoint, smoke=smoke)
     record = {'run_id': run_id, 'code_revision': code_rev, 'runtime': probe(require_gpu=True),
               'image': IMAGE, 'dataset_sha256': manifest_sha, 'dataset_provenance': provenance,
               'dataset_root': str(dataset), 'input_volume': INPUT_VOLUME, 'dataset_info': info,
@@ -171,7 +209,8 @@ def train_once(run_id, code_rev, dataset, manifest_sha, min_episodes, steps, bat
               'checkpoint_every_steps': frequency, 'command': command, 'smoke_only': smoke,
               'output_volume': OUTPUT_VOLUME, 'run_path': str(run), 'gpu_hourly_usd': GPU_HOURLY_USD,
               'max_function_usd': (timeout + STARTUP_TIMEOUT) * GPU_HOURLY_USD / 3600,
-              'started_unix': time.time(), 'backbone_sha256': EXPECTED_WEIGHT_SHA}
+              'started_unix': time.time(), 'backbone_sha256': EXPECTED_WEIGHT_SHA,
+              'parent_resume_checkpoint': str(resume_checkpoint) if resume_checkpoint else None}
     save(run / 'launch.json', record)
     artifacts.commit()
     last_checkpoint = None
@@ -184,7 +223,17 @@ def train_once(run_id, code_rev, dataset, manifest_sha, min_episodes, steps, bat
             artifacts.commit()
 
     try:
-        first = run_process(command, log, timeout - (time.monotonic() - started) - 10, persist_checkpoints)
+        fit_started = time.monotonic()
+        timed_out = False
+        try:
+            buffer = 10 if smoke else 240
+            first = run_process(command, log, timeout - (time.monotonic() - started) - buffer,
+                                persist_checkpoints)
+        except TimeoutError:
+            if smoke or not (output / 'checkpoints/last/pretrained_model/train_config.json').is_file():
+                raise
+            timed_out = True
+            first = round(time.monotonic() - fit_started, 2)
         if smoke:
             checkpoint = output / 'checkpoints/last/pretrained_model/train_config.json'
             next_command = launch_command(dataset, repo, output, steps + 1, batch, workers, frequency,
@@ -194,20 +243,23 @@ def train_once(run_id, code_rev, dataset, manifest_sha, min_episodes, steps, bat
             resume = None
         from training.modular_imitation.act_export import export_checkpoint, validate_partition
         deployed = export_checkpoint(output / 'checkpoints/last/pretrained_model', run / 'weights', record)
-        validation = (validate_partition(run / 'weights', dataset.parent / 'val', device='cuda', max_windows=8)
-                      if smoke else None)
+        val = dataset.parent / 'val'
+        validation = (validate_partition(run / 'weights', val, device='cuda', max_windows=8 if smoke else 32)
+                      if (val / 'meta/info.json').is_file() else None)
         elapsed = time.monotonic() - started
-        result = {'status': 'passed', 'fit_seconds': first, 'resume_seconds': resume,
-                  'elapsed_seconds': elapsed, 'fit_steps_per_second': steps / first,
+        fit_steps = int(deployed['checkpoint'])
+        original_step = int(resume_checkpoint.parents[1].name) if resume_checkpoint else 0
+        result = {'status': 'partial_checkpoint' if timed_out else 'passed',
+                  'fit_seconds': first, 'resume_seconds': resume, 'elapsed_seconds': elapsed,
+                  'fit_steps_per_second': (steps if smoke else fit_steps - original_step) / first,
                   'spent_function_estimate_usd': GPU_HOURLY_USD * elapsed / 3600,
-                  'deployed': deployed, 'holdout_plumbing': validation}
+                  'deployed': deployed, 'frozen_validation': validation}
         save(run / 'result.json', result)
         return result
     except Exception as error:
         save(run / 'failure.json', {'error': str(error), 'elapsed_seconds': time.monotonic() - started})
         raise
     finally:
-        from collections import deque
         if log.is_file():
             with log.open() as stream:
                 (run / 'tail-20.log').write_text(''.join(deque(stream, maxlen=20)))
@@ -216,20 +268,58 @@ def train_once(run_id, code_rev, dataset, manifest_sha, min_episodes, steps, bat
 
 @app.function(image=smoke_image, gpu='H100:2', cpu=CPUS, memory=MEMORY_GIB * 1024,
               volumes={'/artifacts': artifacts}, timeout=SMOKE_TIMEOUT + 30,
-              startup_timeout=STARTUP_TIMEOUT, scaledown_window=2, retries=0, max_containers=1)
-def smoke(run_id: str, code_rev: str, batch: int = 4, workers: int = 2):
+              startup_timeout=STARTUP_TIMEOUT, scaledown_window=2, retries=0, max_containers=1,
+              block_network=True)
+def smoke(run_id: str, code_rev: str, batch: int = 4, workers: int = 0):
     return train_once(run_id, code_rev, '/g2/smoke/train', None, 0, 2, batch, workers, smoke=True)
 
 
+def training_budget_exhausted():
+    print('G2 ACT hard runtime cap reached. Prior committed checkpoints are durable.', flush=True)
+    os._exit(124)
+
+
 @app.function(image=image, gpu='H100:2', cpu=CPUS, memory=MEMORY_GIB * 1024, volumes=mounts,
-              timeout=TRAIN_TIMEOUT, startup_timeout=STARTUP_TIMEOUT, scaledown_window=2,
-              retries=0, max_containers=1)
+              timeout=MODAL_TRAIN_TIMEOUT, startup_timeout=STARTUP_TIMEOUT, scaledown_window=2,
+              retries=0, max_containers=1, single_use_containers=True, block_network=True)
 def train(run_id: str, code_rev: str, dataset: str, manifest_sha: str, min_episodes: int,
-          steps: int, batch: int, workers: int = 6):
+          steps: int, batch: int, workers: int = 6, resume_run: str = ''):
     if min_episodes not in (1000, 3000):
         raise ValueError('Launch G2 only on an authorised 1k or 3k F milestone')
     if not 1 <= steps <= 30000 or not 1 <= batch <= 32 or not 1 <= workers <= 8:
         raise ValueError('Invalid G2 training dimensions')
     if re.fullmatch(r'[0-9a-f]{64}', manifest_sha) is None:
         raise ValueError('F immutable manifest SHA-256 must be supplied')
-    return train_once(run_id, code_rev, dataset, manifest_sha, min_episodes, steps, batch, workers, smoke=False)
+    budget = Timer(TRAIN_TIMEOUT, training_budget_exhausted)
+    budget.daemon = True
+    budget.start()
+    try:
+        return train_once(run_id, code_rev, dataset, manifest_sha, min_episodes, steps, batch, workers,
+                          smoke=False, resume_run=resume_run)
+    finally:
+        budget.cancel()
+
+
+@app.local_entrypoint()
+def launch(run_id: str, code_rev: str, dataset: str, manifest_sha: str, min_episodes: int,
+           steps: int, batch: int, workers: int = 6, resume_run: str = ''):
+    workspace_job(run_id)
+    if re.fullmatch(r'[0-9a-f]{40}', code_rev) is None:
+        raise ValueError('Pin the complete G2 source commit')
+    call = train.spawn(run_id, code_rev, dataset, manifest_sha, min_episodes, steps, batch, workers, resume_run)
+    print(json.dumps({'run_id': run_id, 'code_revision': code_rev, 'dataset': dataset,
+                      'dataset_sha256': manifest_sha, 'app_id': app.app_id,
+                      'function_call_id': call.object_id, 'output_volume': OUTPUT_VOLUME,
+                      'output_path': str(workspace_job(run_id)),
+                      'reservation_usd': round((TRAIN_TIMEOUT + STARTUP_TIMEOUT) * GPU_HOURLY_USD / 3600, 2)}))
+
+
+@app.local_entrypoint()
+def launch_smoke(run_id: str, code_rev: str, batch: int = 4):
+    workspace_job(run_id)
+    if not SMOKE.is_dir():
+        raise ValueError('Set RC_ACT_SMOKE_DATA to the two-partition smoke fixture')
+    call = smoke.spawn(run_id, code_rev, batch, 0)
+    print(json.dumps({'run_id': run_id, 'code_revision': code_rev, 'app_id': app.app_id,
+                      'function_call_id': call.object_id, 'volume': OUTPUT_VOLUME,
+                      'output_path': str(workspace_job(run_id))}))
