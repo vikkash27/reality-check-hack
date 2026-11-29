@@ -120,6 +120,50 @@ class GenericEpisodeContract(unittest.TestCase):
             module.placement_state(self.plan[1], current, self.goals), "unsatisfied"
         )
 
+    def test_grounded_instruction_can_place_and_verify_without_goal_detection(self):
+        owner = self
+        self.goals = {}
+        assignment = Assignment(
+            "washer_m16",
+            tuple(self.current["washer_m16"].xyz),
+            "tray",
+            (-0.0735, 0.0, 0.004),
+            "any",
+            0.68,
+            0,
+            evidence="instruction",
+            instruction_clause="place the m16 washer in the tray",
+        )
+
+        class Skill:
+            def __init__(self, target, step, commanded_q):
+                owner.assertEqual(target, assignment)
+                self.failed = False
+                self.done = False
+                self.reason = "release"
+
+            def act(self, obs, views, transform, act_seconds):
+                owner.current["washer_m16"] = owner.part([-0.0735, 0.0, 0.0055])
+                self.done = True
+                return module.hold(1.0, 4)
+
+        policy = self.policy()
+        with (
+            patch.object(module, "_localize", side_effect=lambda _: self.current),
+            patch.object(
+                module, "infer_assignments", return_value=[assignment]
+            ) as infer,
+            patch.object(module, "GenericSkill", Skill),
+            redirect_stdout(io.StringIO()),
+        ):
+            policy.act(self.obs(0))
+            policy.act(self.obs(4))
+            policy.act(self.obs(8))
+        self.assertEqual(infer.call_count, 2)
+        infer.assert_called_with(self.obs(0)["instruction"], {}, None, completed=[])
+        self.assertEqual(policy.completed, 1)
+        self.assertEqual(policy.stopped, "observed_scene_match")
+
     def test_ambiguous_empty_plan_reobserves_without_dispatch(self):
         policy = self.policy()
         with (

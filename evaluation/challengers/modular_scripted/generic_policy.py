@@ -15,8 +15,12 @@ import numpy as np
 from kinematics import HOME, TABLE_Z, arm, servo
 from rc_sdk.policy import Policy
 
-from .generic_skills import GenericSkill
-from .goal_assignment import _localize, _standing_supported, infer_assignments
+from .generic_skills import BOLTS, FLAT_PARTS, POCKET_DEPTH, TRAY_INNER, GenericSkill
+from .goal_assignment import (
+    _localize,
+    _standing_supported,
+    infer_assignments,
+)
 from .perception import Perception
 from .safety import guard
 from .servo import RetryBudget, fixture_to_base
@@ -62,6 +66,8 @@ def registration_quality(registration):
 
 def placement_state(assignment, current, goals):
     """Require clearly associated parts and comparable geometry before completion."""
+    if assignment.evidence == "instruction":
+        return instruction_placement_state(assignment, current)
     part = current.get(assignment.source_class)
     goal = goals.get(assignment.source_class)
     if part is None or goal is None or min(part.confidence, goal.confidence) < 0.4:
@@ -94,6 +100,64 @@ def placement_state(assignment, current, goals):
         ):
             return "uncertain"
     return "satisfied"
+
+
+def instruction_placement_state(assignment, current):
+    """Verify a grounded instruction target using observed settled part geometry."""
+    name = assignment.source_class
+    part = current.get(name)
+    if part is None or part.confidence < 0.55:
+        return "uncertain"
+    target = np.asarray(assignment.target_xyz)
+    seat = assignment.seat_name
+    expected_z = target[2]
+    tolerance_z = 0.010
+    if seat == "tray":
+        if not np.all(part.xyz[:2] > TRAY_INNER[0]) or not np.all(
+            part.xyz[:2] < TRAY_INNER[1]
+        ):
+            return "unsatisfied"
+        if name in BOLTS:
+            length, _, _, head_radius = BOLTS[name]
+            if assignment.target_pose == "standing_on_head":
+                if not _standing(part, name):
+                    return "unsatisfied"
+                expected_z += length / 2
+                tolerance_z = 0.025
+            else:
+                expected_z += head_radius
+                tolerance_z = 0.016
+        else:
+            expected_z += FLAT_PARTS[name][0] / 2
+        return (
+            "satisfied"
+            if abs(part.xyz[2] - expected_z) <= tolerance_z
+            else "unsatisfied"
+        )
+    if np.linalg.norm(part.xyz[:2] - target[:2]) > 0.010:
+        return "unsatisfied"
+
+    support_name = assignment.support_class
+    if support_name is not None:
+        support = current.get(support_name)
+        if support is None or support.confidence < 0.55:
+            return "uncertain"
+        if np.linalg.norm(support.xyz[:2] - target[:2]) > 0.012:
+            return "unsatisfied"
+        if seat.startswith("on:"):
+            if not _standing(support, support_name):
+                return "unsatisfied"
+        elif abs(support.xyz[2] - target[2]) > 0.016:
+            return "unsatisfied"
+    if seat.startswith("bore_") and name in BOLTS:
+        expected_z += BOLTS[name][1] / 2
+        if support_name in FLAT_PARTS:
+            expected_z += FLAT_PARTS[support_name][0]
+    elif not seat.startswith("on:"):
+        expected_z += FLAT_PARTS[name][0] / 2 - POCKET_DEPTH.get(seat, 0.0)
+    return (
+        "satisfied" if abs(part.xyz[2] - expected_z) <= tolerance_z else "unsatisfied"
+    )
 
 
 class TrainedGenericPolicy(Policy):
@@ -268,9 +332,40 @@ class TrainedGenericPolicy(Policy):
                 return self._scan(obs, "unresolved_part_pose")
             support = assignment.support_class
             target_xyz = assignment.target_xyz
-            if support is not None:
-                if progress.get(support, "satisfied") != "satisfied":
-                    continue
+            refreshed_assignment = assignment
+            if (
+                support is not None
+                and progress.get(support, "satisfied") != "satisfied"
+            ):
+                continue
+            if assignment.evidence == "instruction":
+                verified = [
+                    a for a in self.plan if progress[a.source_class] == "satisfied"
+                ]
+                refreshed = infer_assignments(
+                    obs["instruction"], self.current, self.goals, completed=verified
+                )
+                candidate = next(
+                    (a for a in refreshed if a.source_class == assignment.source_class),
+                    None,
+                )
+                if candidate is None:
+                    return self._scan(
+                        obs, "instruction_landmarks_or_source_unconfirmed"
+                    )
+                if (
+                    candidate.seat_name,
+                    candidate.target_pose,
+                    candidate.support_class,
+                ) != (
+                    assignment.seat_name,
+                    assignment.target_pose,
+                    assignment.support_class,
+                ):
+                    return self._scan(obs, "instruction_relation_changed")
+                refreshed_assignment = candidate
+                target_xyz = candidate.target_xyz
+            elif support is not None:
                 observed_support, goal_support = (
                     current.get(support),
                     self.goal_parts.get(support),
@@ -293,11 +388,18 @@ class TrainedGenericPolicy(Policy):
                     target_xyz = tuple(np.asarray(target_xyz) + displacement)
             self._clear_scan()
             self.active = replace(
-                assignment,
+                refreshed_assignment,
                 source_xyz=tuple(source.xyz),
                 target_xyz=target_xyz,
-                confidence=min(assignment.confidence, source.confidence),
+                confidence=min(refreshed_assignment.confidence, source.confidence),
             )
+            if assignment.evidence == "instruction":
+                self.plan = tuple(
+                    self.active
+                    if part.source_class == self.active.source_class
+                    else part
+                    for part in self.plan
+                )
             self.reason = "dispatch_observed_unsatisfied_assignment"
             self.skill = GenericSkill(self.active, obs["step"], self.command.copy())
             return self._execute(obs, already_fresh=True)
@@ -400,6 +502,7 @@ class TrainedGenericPolicy(Policy):
             "stop": self.stopped,
             "assignments": len(self.plan),
             "goal_seats": [f"{a.source_class}:{a.seat_name}" for a in self.plan],
+            "assignment_evidence": [a.evidence for a in self.plan],
             "placements_verified": self.completed,
             "fixture_registered": self.transform is not None,
             "registered_views": [

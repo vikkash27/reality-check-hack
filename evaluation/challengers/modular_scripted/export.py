@@ -114,7 +114,16 @@ def _verified_export(directory, kind):
     return descriptor, model
 
 
-def export_trained(output, *, segment, pose, fixture_spec, repo=ROOT, revision="HEAD"):
+def export_trained(
+    output,
+    *,
+    segment,
+    pose,
+    fixture_spec,
+    repo=ROOT,
+    revision="HEAD",
+    allow_mixed=False,
+):
     """Freeze the exact committed entrant and its two production ONNX artifacts."""
     from .perception import CLASSES, KEYPOINT_NAMES
 
@@ -125,10 +134,13 @@ def export_trained(output, *, segment, pose, fixture_spec, repo=ROOT, revision="
         "segment": _verified_export(segment, "segment"),
         "pose": _verified_export(pose, "pose"),
     }
-    snapshot = exports["segment"][0]["snapshot_sha256"]
-    if snapshot != exports["pose"][0]["snapshot_sha256"]:
+    snapshots = {
+        kind: descriptor["snapshot_sha256"] for kind, (descriptor, _) in exports.items()
+    }
+    matched = snapshots["segment"] == snapshots["pose"]
+    if not matched and not allow_mixed:
         raise ValueError(
-            "Segment and pose exports require the same production snapshot"
+            "Mixed production exports require a separately labelled candidate"
         )
 
     commit = subprocess.check_output(
@@ -178,7 +190,8 @@ def export_trained(output, *, segment, pose, fixture_spec, repo=ROOT, revision="
         model_manifest = {
             "schema": "modular-perception-onnx-v1",
             "production_eligible": True,
-            "snapshot_sha256": snapshot,
+            "snapshot_sha256": snapshots["segment"] if matched else None,
+            "snapshot_sha256_by_kind": snapshots,
             "classes": list(CLASSES),
             "keypoint_names": list(KEYPOINT_NAMES),
             "fixture_anchors_m": _anchors(fixture_spec),
@@ -204,7 +217,11 @@ def export_trained(output, *, segment, pose, fixture_spec, repo=ROOT, revision="
             "support_source_revision": BASELINE,
             "fixture_spec_sha256": _sha(Path(fixture_spec)),
             "observation_only": True,
-            "snapshot_sha256": snapshot,
+            "snapshot_sha256": snapshots["segment"] if matched else None,
+            "snapshot_sha256_by_kind": snapshots,
+            "candidate_pairing": "matched_production"
+            if matched
+            else "mixed_production",
             "training": training,
             "files": {
                 path.relative_to(stage).as_posix(): _sha(path)
@@ -275,6 +292,11 @@ def main():
     p.add_argument(
         "--revision", default="HEAD", help="exact trained entrant source commit"
     )
+    p.add_argument(
+        "--allow-mixed-production",
+        action="store_true",
+        help="label a separate mixed-snapshot candidate",
+    )
     a = p.parse_args()
     if a.segment or a.pose or a.fixture_spec:
         if not all((a.segment, a.pose, a.fixture_spec)):
@@ -285,6 +307,7 @@ def main():
             pose=a.pose,
             fixture_spec=a.fixture_spec,
             revision=a.revision,
+            allow_mixed=a.allow_mixed_production,
         )
         print(json.dumps({"output": str(a.output), "files": len(result["files"])}))
         return
