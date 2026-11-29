@@ -60,7 +60,7 @@ def safe_data(path):
 
 
 @app.function(image=cpu_image, cpu=(2, 2), memory=(16384, 16384),
-              volumes={'/data': volume}, timeout=1800, retries=0, max_containers=1,
+              volumes={'/data': volume}, timeout=1800, retries=0, max_containers=2,
               scaledown_window=2)
 def freeze_snapshot(approval: str, dataset: str, minimum_images: int = 3000):
     from training.modular_perception.v0_certify import freeze
@@ -325,7 +325,8 @@ def durable_v0(plan: dict, budget: dict):
     calls={};early_exports=set()
     report()
     try:
-        for label,minimum in [('dataset',3000),('smoke_dataset',300)]:
+        existing_freeze = plan.get('existing_freeze_call_id')
+        for label,minimum in ([('smoke_dataset',300)] if existing_freeze else [('dataset',3000),('smoke_dataset',300)]):
             call=freeze_snapshot.spawn(plan['approval'],plan[label],minimum)
             state['handles'][label+'_freeze']=call.object_id;report()
             state['completed'][label+'_freeze']=call.get();report()
@@ -333,6 +334,9 @@ def durable_v0(plan: dict, budget: dict):
             call=function.spawn(plan['smoke_dataset'],plan[kind+'_smoke_job'],plan['deadline_utc'])
             calls[kind+'_smoke']=call;state['handles'][kind+'_smoke']=call.object_id
             state['kinds'][kind]='SMOKE_RUNNING';report()
+        if existing_freeze:
+            state['handles']['dataset_freeze']=existing_freeze;report()
+            state['completed']['dataset_freeze']=modal.FunctionCall.from_id(existing_freeze).get();report()
         while calls:
             volume.reload()
             for kind in ('segment','pose'):
@@ -379,7 +383,7 @@ def durable_v0(plan: dict, budget: dict):
 
 
 @app.local_entrypoint()
-def main(job_id: str='v0-20261129a', deadline_utc: str='2026-11-29T05:00:00Z'):
+def main(job_id: str='v0-20261129a', deadline_utc: str='2026-11-29T05:00:00Z', reuse_freeze_call: str='', original_job: str=''):
     plan=dict(watch_id=job_id,deadline_utc=deadline_utc,
         approval='/data/frames/labels-corrected-wave-20261129a/production_approval.json',
         dataset='/data/datasets/labels-corrected-wave-20261129a-v0-3000a',
@@ -387,10 +391,16 @@ def main(job_id: str='v0-20261129a', deadline_utc: str='2026-11-29T05:00:00Z'):
         segment_smoke_job=job_id+'-segment-smoke',pose_smoke_job=job_id+'-pose-smoke',
         segment_job=job_id+'-segment',pose_job=job_id+'-pose')
     ledger=str(ROOT/'.local/mod-training-v0/budget.json')
-    for suffix,profile in [('', 'watch'),('-freeze','freeze'),('-smoke-freeze','freeze'),
+    profiles = [('', 'watch'),('-freeze','freeze'),('-smoke-freeze','freeze'),
             ('-segment-smoke','segment-smoke'),('-pose-smoke','pose-smoke'),
             ('-segment','segment'),('-pose','pose'),('-segment-early','export'),
-            ('-pose-early','export'),('-segment-final','export'),('-pose-final','export')]:
+            ('-pose-early','export'),('-segment-final','export'),('-pose-final','export')]
+    if reuse_freeze_call:
+        plan['existing_freeze_call_id']=reuse_freeze_call
+        for key in ('segment_smoke_job','pose_smoke_job','segment_job','pose_job'):
+            plan[key]=plan[key].replace(job_id,original_job)
+        profiles=[('', 'watch')]
+    for suffix,profile in profiles:
         budget=reserve(ledger,job_id+suffix,profile,deadline_utc=deadline_utc)
     # Persist a deployed FunctionCall. Its lifetime does not depend on this client.
     function=modal.Function.from_name('rc-modular-perception-training-v0','durable_v0')

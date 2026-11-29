@@ -79,7 +79,9 @@ def freeze(approval_path, output, *, minimum_images=3000, volume_root=Path('/dat
                     and visible_fixture['train'] and visible_fixture['val']
                     and task_kinds == {'tray','fixture'}):
                 break
-    if sum(counts.values()) < minimum_images or not counts['train'] or not counts['val']:
+    if (sum(counts.values()) < minimum_images or not counts['train'] or not counts['val']
+            or not visible_fixture['train'] or not visible_fixture['val']
+            or task_kinds != {'tray','fixture'}):
         raise ValueError(f'Not ready: first valid production tranche has {counts}')
     snapshot = build_snapshot(selected, output)
     snapshot_hash, _ = verify_snapshot(output)
