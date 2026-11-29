@@ -39,12 +39,14 @@ image = (
           'PYTHONPATH': '/g2', 'RC_ACT_BACKBONE': '/g2/backbone', 'HF_HOME': '/tmp/g2-hf',
           'PATH': '/opt/venv/bin:/usr/local/bin:/usr/bin:/bin'})
     .add_local_dir(ROOT / 'policy', '/g2/policy', ignore=['__pycache__'])
-    .add_local_dir(ROOT / 'rc_sdk', '/g2/team_sdk', ignore=['__pycache__'])
     .add_local_dir(ROOT / 'training/modular_imitation', '/g2/training/modular_imitation', ignore=['__pycache__'])
     .add_local_file(BACKBONE, '/g2/backbone/resnet18-f37072fd.pth')
 )
 smoke_image = image.add_local_dir(SMOKE, '/g2/smoke') if SMOKE.is_dir() else image
-mounts = {'/artifacts': artifacts, '/datasets': dataset_volume.with_mount_options(read_only=True)}
+DATASET_MOUNT = '/artifacts' if INPUT_VOLUME == OUTPUT_VOLUME else '/datasets'
+mounts = {'/artifacts': artifacts}
+if INPUT_VOLUME != OUTPUT_VOLUME:
+    mounts[DATASET_MOUNT] = dataset_volume.with_mount_options(read_only=True)
 
 
 def sha256(path):
@@ -148,7 +150,7 @@ def train_once(run_id, code_rev, dataset, manifest_sha, min_episodes, steps, bat
     started = time.monotonic()
     timeout = SMOKE_TIMEOUT if smoke else TRAIN_TIMEOUT
     dataset = Path(dataset).resolve()
-    if not smoke and (not dataset.is_relative_to('/datasets') or dataset.name != 'train'):
+    if not smoke and (not dataset.is_relative_to(DATASET_MOUNT) or dataset.name != 'train'):
         raise ValueError('Pick the immutable F train partition on the configured dataset Volume')
     repo, info, provenance = train_input(dataset, manifest_sha, min_episodes, smoke=smoke)
     if sha256(Path(os.environ['RC_ACT_BACKBONE']) / 'resnet18-f37072fd.pth') != EXPECTED_WEIGHT_SHA:
@@ -203,9 +205,10 @@ def train_once(run_id, code_rev, dataset, manifest_sha, min_episodes, steps, bat
         save(run / 'failure.json', {'error': str(error), 'elapsed_seconds': time.monotonic() - started})
         raise
     finally:
-        with log.open() as stream:
-            from collections import deque
-            (run / 'tail-20.log').write_text(''.join(deque(stream, maxlen=20)))
+        from collections import deque
+        if log.is_file():
+            with log.open() as stream:
+                (run / 'tail-20.log').write_text(''.join(deque(stream, maxlen=20)))
         artifacts.commit()
 
 

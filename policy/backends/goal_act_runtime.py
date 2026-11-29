@@ -42,7 +42,6 @@ class GoalACTSnapshot:
     def __init__(self, root: Path, *, device: str) -> None:
         import torch
         from lerobot.policies.factory import make_pre_post_processors
-        from lerobot.processor.pipeline import PolicyProcessorPipeline
 
         from .configuration_goal_act import ACTION_SEMANTICS, SERVE_STEPS, GoalACTConfig
         from .modeling_goal_act import GoalACTPolicy
@@ -64,8 +63,6 @@ class GoalACTSnapshot:
             policy_cfg=cfg, pretrained_path=model_dir,
             preprocessor_overrides={'device_processor': {'device': device}},
         )
-        if not isinstance(self.preprocessor, PolicyProcessorPipeline):
-            raise TypeError('ACT preprocessor did not load its training statistics')
         self.model.eval()
         self.torch = torch
         self.device = device
