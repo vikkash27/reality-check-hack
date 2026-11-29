@@ -1,0 +1,450 @@
+{
+  "classes_defined": [
+    "bolt_m16x50",
+    "bolt_m24x70",
+    "bolt_m30x100",
+    "nut_m12",
+    "nut_m16",
+    "nut_m20",
+    "nut_m24",
+    "nut_m30",
+    "nut_m36",
+    "washer_m12",
+    "washer_m16",
+    "washer_m20",
+    "washer_m33",
+    "fixture"
+  ],
+  "classes_only_distractors_in_train": [
+    "nut_m12",
+    "nut_m16",
+    "nut_m20",
+    "washer_m12",
+    "washer_m16",
+    "washer_m20"
+  ],
+  "difficulty_proxies": {
+    "frames_with_occluded_landmarks": 64755,
+    "frames_with_offframe_landmarks": 16360,
+    "invisible_task_instances": 4671,
+    "tiny_task_instances_lt16px": 489
+  },
+  "fixture_observed_ranges": {
+    "fixture_x_m": [
+      0.5340030321640846,
+      0.6539983687006902
+    ],
+    "fixture_y_m": [
+      -0.05099834492327939,
+      0.06899989353343552
+    ],
+    "fixture_yaw_rad": [
+      -2.0071262776796823,
+      -1.134468764273291
+    ]
+  },
+  "keypoint_visibility_by_split": {
+    "train": {
+      "0": 27996,
+      "1": 72956,
+      "2": 459160
+    },
+    "val": {
+      "0": 24626,
+      "1": 68113,
+      "2": 390849
+    }
+  },
+  "landmark_names": [
+    "block_top_0",
+    "block_top_1",
+    "block_top_2",
+    "block_top_3",
+    "bore_m16",
+    "bore_m24",
+    "bore_m30",
+    "hex_m24",
+    "hex_m30",
+    "hex_m36",
+    "tray_inner_0",
+    "tray_inner_1",
+    "tray_inner_2",
+    "tray_inner_3"
+  ],
+  "landmark_visibility_by_split": {
+    "train": {
+      "block_top_0": {
+        "1": 810,
+        "2": 39198
+      },
+      "block_top_1": {
+        "1": 4023,
+        "2": 35985
+      },
+      "block_top_2": {
+        "0": 6528,
+        "2": 33480
+      },
+      "block_top_3": {
+        "0": 6370,
+        "2": 33638
+      },
+      "bore_m16": {
+        "1": 5920,
+        "2": 34088
+      },
+      "bore_m24": {
+        "0": 3258,
+        "1": 3926,
+        "2": 32824
+      },
+      "bore_m30": {
+        "1": 5649,
+        "2": 34359
+      },
+      "hex_m24": {
+        "1": 170,
+        "2": 39838
+      },
+      "hex_m30": {
+        "0": 2558,
+        "1": 1837,
+        "2": 35613
+      },
+      "hex_m36": {
+        "1": 1805,
+        "2": 38203
+      },
+      "tray_inner_0": {
+        "1": 423,
+        "2": 39585
+      },
+      "tray_inner_1": {
+        "1": 27097,
+        "2": 12911
+      },
+      "tray_inner_2": {
+        "0": 4538,
+        "1": 21296,
+        "2": 14174
+      },
+      "tray_inner_3": {
+        "0": 4744,
+        "2": 35264
+      }
+    },
+    "val": {
+      "block_top_0": {
+        "1": 631,
+        "2": 33911
+      },
+      "block_top_1": {
+        "1": 4400,
+        "2": 30142
+      },
+      "block_top_2": {
+        "0": 5646,
+        "2": 28896
+      },
+      "block_top_3": {
+        "0": 5502,
+        "2": 29040
+      },
+      "bore_m16": {
+        "1": 3697,
+        "2": 30845
+      },
+      "bore_m24": {
+        "0": 2976,
+        "1": 4765,
+        "2": 26801
+      },
+      "bore_m30": {
+        "1": 4504,
+        "2": 30038
+      },
+      "hex_m24": {
+        "1": 4398,
+        "2": 30144
+      },
+      "hex_m30": {
+        "0": 2258,
+        "1": 964,
+        "2": 31320
+      },
+      "hex_m36": {
+        "1": 2673,
+        "2": 31869
+      },
+      "tray_inner_0": {
+        "1": 344,
+        "2": 34198
+      },
+      "tray_inner_1": {
+        "1": 23391,
+        "2": 11151
+      },
+      "tray_inner_2": {
+        "0": 4048,
+        "1": 18346,
+        "2": 12148
+      },
+      "tray_inner_3": {
+        "0": 4196,
+        "2": 30346
+      }
+    }
+  },
+  "landmarks_without_visible_train": [],
+  "limitations": [
+    "Visible-instance counts are per image and do not establish closed-loop manipulation coverage.",
+    "Tiny, invisible and occluded labels are difficulty proxies pending measured model error.",
+    "Coverage consists of representative combinations and current plus settled goal states. Intermediate manipulation states require additional data."
+  ],
+  "metadata_download_bytes": 535439378,
+  "missing_visible_classes_by_split": {
+    "train": [],
+    "val": []
+  },
+  "parent_counts_by_split": {
+    "train": 6668,
+    "val": 5757
+  },
+  "participant_revision": [
+    "60b22acaa2deda6b93b18d8af04e178f62a7c561"
+  ],
+  "receipt_images": 74550,
+  "rooms_by_split": {
+    "train": {
+      "industrial_bay": 2228,
+      "real_cell": 2244,
+      "workshop": 2196
+    },
+    "val": {
+      "industrial_bay": 937,
+      "office": 3107,
+      "real_cell": 825,
+      "workshop": 888
+    }
+  },
+  "run_id": "labels-corrected-wave-20261129a",
+  "schema": "modular-observed-coverage-v1",
+  "seat_goal_parent_occurrences": {
+    "bore_m16": 3150,
+    "bore_m24": 3150,
+    "bore_m30": 3675,
+    "hex_m24": 2100,
+    "hex_m30": 2100,
+    "hex_m36": 2100,
+    "on:p0_bolt_m24x70": 175,
+    "on:p0_bolt_m30x100": 175,
+    "tray": 4900
+  },
+  "seat_goal_parent_occurrences_by_split": {
+    "train": {
+      "bore_m16": 1948,
+      "bore_m24": 1421,
+      "bore_m30": 2098,
+      "hex_m30": 1423,
+      "hex_m36": 801,
+      "on:p0_bolt_m30x100": 131,
+      "tray": 3378
+    },
+    "val": {
+      "bore_m16": 1202,
+      "bore_m24": 1729,
+      "bore_m30": 1577,
+      "hex_m24": 2100,
+      "hex_m30": 677,
+      "hex_m36": 1299,
+      "on:p0_bolt_m24x70": 175,
+      "on:p0_bolt_m30x100": 44,
+      "tray": 1522
+    }
+  },
+  "shard_count": 497,
+  "source_receipt_sha256": "c43b8785b5c118ee6412cdd1132ced65f84a6dd89801e24e6551db9bd62c3c8e",
+  "status": "PASS",
+  "task_parent_counts": {
+    "ours_b16_b24": 175,
+    "ours_b16_b30": 175,
+    "ours_b16_n24_any_b": 175,
+    "ours_b16_n24_ord_b": 175,
+    "ours_b16_n24_ord_n": 175,
+    "ours_b16_n30_any_b": 175,
+    "ours_b16_n30_ord_b": 175,
+    "ours_b16_n30_ord_n": 175,
+    "ours_b16_n36_any_b": 175,
+    "ours_b16_n36_ord_b": 175,
+    "ours_b16_n36_ord_n": 175,
+    "ours_b24_b30": 175,
+    "ours_b24_n24_any_b": 175,
+    "ours_b24_n24_ord_b": 175,
+    "ours_b24_n24_ord_n": 175,
+    "ours_b24_n30_any_b": 175,
+    "ours_b24_n30_ord_b": 175,
+    "ours_b24_n30_ord_n": 175,
+    "ours_b24_n36_any_b": 175,
+    "ours_b24_n36_ord_b": 175,
+    "ours_b24_n36_ord_n": 175,
+    "ours_b30_n24_any_b": 175,
+    "ours_b30_n24_ord_b": 175,
+    "ours_b30_n24_ord_n": 175,
+    "ours_b30_n30_any_b": 175,
+    "ours_b30_n30_ord_b": 175,
+    "ours_b30_n30_ord_n": 175,
+    "ours_b30_n36_any_b": 175,
+    "ours_b30_n36_ord_b": 175,
+    "ours_b30_n36_ord_n": 175,
+    "ours_hole_b16": 175,
+    "ours_hole_b24": 175,
+    "ours_hole_b30": 175,
+    "ours_n24_n30": 175,
+    "ours_n24_n36": 175,
+    "ours_n30_n36": 175,
+    "ours_pocket_n24": 175,
+    "ours_pocket_n30": 175,
+    "ours_pocket_n36": 175,
+    "ours_stand_b16": 175,
+    "ours_stand_b24": 175,
+    "ours_stand_b30": 175,
+    "ours_tray_b16": 175,
+    "ours_tray_b16_hole_b24": 175,
+    "ours_tray_b16_hole_b30": 175,
+    "ours_tray_b24": 175,
+    "ours_tray_b24_hole_b16": 175,
+    "ours_tray_b24_hole_b30": 175,
+    "ours_tray_b30": 175,
+    "ours_tray_b30_hole_b16": 175,
+    "ours_tray_b30_hole_b24": 175,
+    "ours_tray_n24": 175,
+    "ours_tray_n24_hole_b16": 175,
+    "ours_tray_n24_hole_b24": 175,
+    "ours_tray_n24_hole_b30": 175,
+    "ours_tray_n30": 175,
+    "ours_tray_n30_hole_b16": 175,
+    "ours_tray_n30_hole_b24": 175,
+    "ours_tray_n30_hole_b30": 175,
+    "ours_tray_n36": 175,
+    "ours_tray_n36_hole_b16": 175,
+    "ours_tray_n36_hole_b24": 175,
+    "ours_tray_n36_hole_b30": 175,
+    "ours_tray_w33": 175,
+    "ours_tray_w33_hole_b16": 175,
+    "ours_tray_w33_hole_b24": 175,
+    "ours_tray_w33_hole_b30": 175,
+    "ours_washer_hole": 175,
+    "ours_washer_on_b24": 175,
+    "ours_washer_on_b30": 175,
+    "ours_washer_then_m30": 175
+  },
+  "task_part_parent_occurrences": {
+    "bolt_m16x50": 4200,
+    "bolt_m24x70": 4200,
+    "bolt_m30x100": 4200,
+    "nut_m24": 3150,
+    "nut_m30": 2975,
+    "nut_m36": 2800,
+    "washer_m33": 1400
+  },
+  "task_part_parent_occurrences_by_split": {
+    "train": {
+      "bolt_m16x50": 2607,
+      "bolt_m24x70": 2108,
+      "bolt_m30x100": 2492,
+      "nut_m24": 798,
+      "nut_m30": 1943,
+      "nut_m36": 1186,
+      "washer_m33": 893
+    },
+    "val": {
+      "bolt_m16x50": 1593,
+      "bolt_m24x70": 2092,
+      "bolt_m30x100": 1708,
+      "nut_m24": 2352,
+      "nut_m30": 1032,
+      "nut_m36": 1614,
+      "washer_m33": 507
+    }
+  },
+  "unique_parents": 12425,
+  "unique_profile_documents": 1,
+  "verification": "All 497 source manifest hashes and records/task hashes independently matched after root terminal success. Full file bytes were checked by the retained per-shard source audits.",
+  "visible_instance_frames_by_split": {
+    "train": {
+      "bolt_m16x50": 14554,
+      "bolt_m24x70": 11845,
+      "bolt_m30x100": 14903,
+      "fixture": 40008,
+      "nut_m12": 1706,
+      "nut_m16": 1857,
+      "nut_m20": 1900,
+      "nut_m24": 4564,
+      "nut_m30": 11396,
+      "nut_m36": 7033,
+      "washer_m12": 12487,
+      "washer_m16": 12870,
+      "washer_m20": 12587,
+      "washer_m33": 5102
+    },
+    "val": {
+      "bolt_m16x50": 8920,
+      "bolt_m24x70": 11761,
+      "bolt_m30x100": 10214,
+      "fixture": 34542,
+      "nut_m12": 1008,
+      "nut_m16": 1098,
+      "nut_m20": 994,
+      "nut_m24": 13949,
+      "nut_m30": 6098,
+      "nut_m36": 9621,
+      "washer_m12": 10774,
+      "washer_m16": 11142,
+      "washer_m20": 11252,
+      "washer_m33": 2919
+    }
+  },
+  "visible_other_instance_frames_by_split": {
+    "train": {
+      "fixture": 40008,
+      "nut_m12": 1706,
+      "nut_m16": 1857,
+      "nut_m20": 1900,
+      "washer_m12": 12487,
+      "washer_m16": 12870,
+      "washer_m20": 12587
+    },
+    "val": {
+      "fixture": 34542,
+      "nut_m12": 1008,
+      "nut_m16": 1098,
+      "nut_m20": 994,
+      "washer_m12": 10774,
+      "washer_m16": 11142,
+      "washer_m20": 11252
+    }
+  },
+  "visible_task_instance_frames_by_split": {
+    "train": {
+      "bolt_m16x50": 14554,
+      "bolt_m24x70": 11845,
+      "bolt_m30x100": 14903,
+      "nut_m24": 4564,
+      "nut_m30": 11396,
+      "nut_m36": 7033,
+      "washer_m33": 5102
+    },
+    "val": {
+      "bolt_m16x50": 8920,
+      "bolt_m24x70": 11761,
+      "bolt_m30x100": 10214,
+      "nut_m24": 13949,
+      "nut_m30": 6098,
+      "nut_m36": 9621,
+      "washer_m33": 2919
+    }
+  },
+  "writer_sha256": [
+    "88bca495bb5c63815d0932ea5275ac85b7bea18cefd7f6395cc52392c2f19b6a"
+  ]
+}
