@@ -1,9 +1,11 @@
 """Kinematic command guard using public UR geometry and measured-state margin."""
 
 from __future__ import annotations
+
 import math
+
 import numpy as np
-from kinematics import LINKS, X_TURNS, arm, rx, rz
+from kinematics import LINKS, X_TURNS, rx, rz
 
 LOWER = np.array(
     [
@@ -69,12 +71,12 @@ def guard(response, initial):
         applied = scale * delta
         target += applied
         rows.append(
-            dict(
-                type="joint_delta",
-                values=applied.tolist(),
-                gripper=float(np.clip(action["gripper"], 0, 1)),
-            )
+            {
+                "type": "joint_delta",
+                "values": applied.tolist(),
+                "gripper": float(np.clip(action["gripper"], 0, 1)),
+            }
         )
     if not 1 <= len(rows) <= 16:
         raise ValueError("invalid generated chunk size")
-    return dict(type="action_chunk", actions=rows), target, modified
+    return {"type": "action_chunk", "actions": rows}, target, modified

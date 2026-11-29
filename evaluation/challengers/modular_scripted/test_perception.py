@@ -1,8 +1,10 @@
 """CPU checks of the deployment adapter's numerical boundaries and registration."""
 
 import unittest
+
 import cv2
 import numpy as np
+
 from .perception import (
     CLASSES,
     decode_pose,

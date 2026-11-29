@@ -1,7 +1,9 @@
 """Bounded wrist feedback and released-placement evidence from contestant pixels."""
 
 from __future__ import annotations
+
 from collections import deque
+
 import cv2
 import numpy as np
 from kinematics import on_plane, wrist_camera
@@ -54,12 +56,12 @@ class WristServo:
         distance_to_contact,
     ):
         if distance_to_contact > 0.030:
-            return dict(
-                active=False,
-                correction=np.zeros(2),
-                blocked=False,
-                reason="outside_final30mm",
-            )
+            return {
+                "active": False,
+                "correction": np.zeros(2),
+                "blocked": False,
+                "reason": "outside_final30mm",
+            }
         choices = [d for d in prediction["detections"] if d["class_name"] == class_name]
         positions = [part_position(d, proprio, object_height_base) for d in choices]
         positions = [
@@ -69,12 +71,12 @@ class WristServo:
         ]
         if not positions or prediction.get("camera_from_fixture") is None:
             self.missing += 1
-            return dict(
-                active=True,
-                correction=np.zeros(2),
-                blocked=self.missing >= self.max_missing_calls,
-                reason="wrist_part_or_fixture_unobserved",
-            )
+            return {
+                "active": True,
+                "correction": np.zeros(2),
+                "blocked": self.missing >= self.max_missing_calls,
+                "reason": "wrist_part_or_fixture_unobserved",
+            }
         self.missing = 0
         point = min(positions, key=lambda p: np.linalg.norm(p[:2] - target_xy))
         error = np.asarray(target_xy) - point[:2]
@@ -83,13 +85,13 @@ class WristServo:
             1.0, self.max_correction_m / max(1e-9, np.linalg.norm(error))
         )
         self.corrections += 1
-        return dict(
-            active=True,
-            correction=correction,
-            blocked=False,
-            reason="wrist_visual_feedback",
-            error_m=self.last_error_m,
-        )
+        return {
+            "active": True,
+            "correction": correction,
+            "blocked": False,
+            "reason": "wrist_visual_feedback",
+            "error_m": self.last_error_m,
+        }
 
 
 class PlacementEvidence:

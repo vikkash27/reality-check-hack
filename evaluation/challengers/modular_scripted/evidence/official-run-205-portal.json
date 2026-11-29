@@ -1,0 +1,183 @@
+{
+  "code": "753637115dd28c9a50d810723d1a7d83cf37e991",
+  "model": "vikkash27/reality-check-adaptive-policy",
+  "revision": "3aa6a607cc642162ffb4c6c0946070bb4abf1fed",
+  "original_total": 16.85,
+  "body_total": 16.85,
+  "public_scores": {
+    "bolt_to_tray": 74.71,
+    "bolt_and_nut_to_fixture": 60.08
+  },
+  "force_notice": 1,
+  "run_id": 205,
+  "url": "https://aiengine.exchange/sessions/045d4495-f69a-4c4a-bd6c-91b3394e84c3/policy/205",
+  "source": "Authenticated existing Google Chrome portal accessibility state read2026-11-29 after01:17GMT",
+  "runtime": "rc-policy-v13",
+  "public": [
+    {
+      "task": "bolt_to_tray",
+      "repetition": 1,
+      "success": true,
+      "steps": 183,
+      "quality": 1,
+      "quality_limit": null,
+      "score": 102.13,
+      "end_reason": null,
+      "failure_code": null,
+      "diagnosis": "Completed with full precision",
+      "diagnosis_limit": "End reason/failure code and exact physical cause are not exposed in this portal UI;1200 steps suggests horizon, not a certified API field."
+    },
+    {
+      "task": "bolt_to_tray",
+      "repetition": 2,
+      "success": true,
+      "steps": 183,
+      "quality": 1,
+      "quality_limit": null,
+      "score": 102.13,
+      "end_reason": null,
+      "failure_code": null,
+      "diagnosis": "Completed with full precision",
+      "diagnosis_limit": "End reason/failure code and exact physical cause are not exposed in this portal UI;1200 steps suggests horizon, not a certified API field."
+    },
+    {
+      "task": "bolt_to_tray",
+      "repetition": 3,
+      "success": true,
+      "steps": 309,
+      "quality": 1,
+      "quality_limit": null,
+      "score": 94.57,
+      "end_reason": null,
+      "failure_code": null,
+      "diagnosis": "Completed with full precision",
+      "diagnosis_limit": "End reason/failure code and exact physical cause are not exposed in this portal UI;1200 steps suggests horizon, not a certified API field."
+    },
+    {
+      "task": "bolt_to_tray",
+      "repetition": 4,
+      "success": false,
+      "steps": 1200,
+      "quality": null,
+      "quality_limit": null,
+      "score": 0,
+      "end_reason": null,
+      "failure_code": null,
+      "diagnosis": "No completed placement before full horizon; policy log exposes no case-level perception/grasp error",
+      "diagnosis_limit": "End reason/failure code and exact physical cause are not exposed in this portal UI;1200 steps suggests horizon, not a certified API field."
+    },
+    {
+      "task": "bolt_and_nut_to_fixture",
+      "repetition": 1,
+      "success": true,
+      "steps": 666,
+      "quality": 0.958,
+      "quality_limit": "nut_m30 position",
+      "score": 82.92,
+      "end_reason": null,
+      "failure_code": null,
+      "diagnosis": "Placement precision limited by nut_m30 position",
+      "diagnosis_limit": "End reason/failure code and exact physical cause are not exposed in this portal UI;1200 steps suggests horizon, not a certified API field."
+    },
+    {
+      "task": "bolt_and_nut_to_fixture",
+      "repetition": 2,
+      "success": true,
+      "steps": 808,
+      "quality": 0.656,
+      "quality_limit": "bolt_m16x50 position",
+      "score": 77.03,
+      "end_reason": null,
+      "failure_code": null,
+      "diagnosis": "Placement precision limited by bolt_m16x50 position",
+      "diagnosis_limit": "End reason/failure code and exact physical cause are not exposed in this portal UI;1200 steps suggests horizon, not a certified API field."
+    },
+    {
+      "task": "bolt_and_nut_to_fixture",
+      "repetition": 3,
+      "success": false,
+      "steps": 1200,
+      "quality": null,
+      "quality_limit": null,
+      "score": 3.05,
+      "end_reason": null,
+      "failure_code": null,
+      "diagnosis": "Partial placement progress at full horizon; policy log exposes no case-level failed skill",
+      "diagnosis_limit": "End reason/failure code and exact physical cause are not exposed in this portal UI;1200 steps suggests horizon, not a certified API field."
+    },
+    {
+      "task": "bolt_and_nut_to_fixture",
+      "repetition": 4,
+      "success": true,
+      "steps": 790,
+      "quality": 0.664,
+      "quality_limit": "nut_m30 position",
+      "score": 77.33,
+      "end_reason": null,
+      "failure_code": null,
+      "diagnosis": "Placement precision limited by nut_m30 position",
+      "diagnosis_limit": "End reason/failure code and exact physical cause are not exposed in this portal UI;1200 steps suggests horizon, not a certified API field."
+    }
+  ],
+  "clamp_notes": null,
+  "hidden_outcome_text": "All repetitions ended normally",
+  "policy_log": "rc_runtime serving schema3; ready; request lines omitted; no participant diagnostics",
+  "force_notice_scope": "aggregate public8; no repetition attribution",
+  "provenance_warning": null,
+  "status": "scored",
+  "submitted_at": "2026-11-29T01:12:00+00:00",
+  "finished_at": "2026-11-29T01:17:00+00:00",
+  "timestamp_precision": "minute",
+  "hidden_task_scores": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "peak_memory_gib": 0.5,
+  "latency_ms": {
+    "p50": 3,
+    "p95": 23
+  },
+  "comparison_to_166": {
+    "all_eight_success_flags_identical": true,
+    "all_fixture_rows_identical": true,
+    "changed_public_rows": [
+      {
+        "task": "bolt_to_tray",
+        "repetition": 3,
+        "old_steps": 205,
+        "new_steps": 309,
+        "delta_steps": 104,
+        "old_score": 100.49,
+        "new_score": 94.57,
+        "delta_score": -5.92,
+        "old_quality": 1.0,
+        "new_quality": 1.0
+      }
+    ],
+    "total_delta_displayed": -0.18,
+    "tray_score_delta_displayed": -1.48,
+    "model_pin_unchanged": true,
+    "source_pin_changed": true,
+    "interpretation": "The new source actually ran. Success/failure coverage did not improve; the third tray success slowed. Exact part identity/action-phase trace is not exposed in official rows."
+  },
+  "affected_source_branch": {
+    "source_revision": "753637115dd28c9a50d810723d1a7d83cf37e991",
+    "parent_revision": "c11228afb56e525935cc41873a57bb8172a947c1",
+    "changed_file": "washer.py",
+    "changed_lines": [
+      17
+    ],
+    "change": "HEIGHTS release/open .181 -> .220m above tabletop",
+    "unchanged": "Other49 participant files, modelpin, stage route/gripperlogic",
+    "route": "WasherTray.advance -> job==washer -> washer_step; HybridPolicy supplies canonical Put the washer in the tray; TrayExecutors dispatches bolt to separate BoltTransport",
+    "action_phase": "washer_step lines110-116 computes trayxy and TABLE_Z+HEIGHTS[stage]. release keeps gripper closed(default0); at near it enters open(lines138-139), which commands gripper1 and holds24steps(lines140-141).",
+    "unaffected_routes": [
+      "bolt tray BoltTransport",
+      "fixture nut/bolt skills",
+      "unsupported hidden goal routing"
+    ],
+    "causal_limit": "This route analysis identifies which code can change; the official UI does not identify the part in repetition3, so do not assert its identity as observed."
+  }
+}

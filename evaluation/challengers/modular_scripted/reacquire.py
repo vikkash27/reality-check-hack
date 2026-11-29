@@ -1,10 +1,12 @@
 """Recover a locally split bolt silhouette using metric kit dimensions."""
 
 from __future__ import annotations
+
 import itertools
+
 import numpy as np
-from fixture.perception import _components, _fit
 from fixture.bolt_identity import footprint
+from fixture.perception import _components, _fit
 from kinematics import TABLE_Z, on_plane, wrist_camera
 from vision import decode
 
