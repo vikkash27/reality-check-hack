@@ -1,0 +1,140 @@
+{
+  "bank_sha256": "69bd50ca59ca2cab3bb808f9e6f554787fca105a8d87dcb63ee13ad56e9adeb6",
+  "both_success": 15,
+  "first_failure_transitions": {
+    "grasp->grasp": 6,
+    "grasp->place": 2,
+    "grasp->success": 1,
+    "place->place": 18,
+    "success->place": 2,
+    "success->success": 15,
+    "success->transport": 2,
+    "transport->place": 3,
+    "transport->transport": 11
+  },
+  "paired_initial_states": 60,
+  "paired_on_both_success": {
+    "precision_delta_joint_minus_control": 0.004164809025937144,
+    "steps_delta_joint_minus_control": -2.7333333333333334
+  },
+  "sources": {
+    "control": {
+      "case_guard_modified_rows": 594,
+      "completed_wall_seconds_total": 148.2539,
+      "median_final_policy_act_estimate_seconds": 1.4035,
+      "median_wall_seconds": 2.6967,
+      "phase_physics_steps": {
+        "after_policy_stop": 30092,
+        "align": 2268,
+        "approach": 3814,
+        "before_first_skill": 0,
+        "carry": 5374,
+        "close": 1046,
+        "descend": 3553,
+        "insert": 1838,
+        "lift": 2300,
+        "localize": 952,
+        "recover": 390,
+        "release": 535,
+        "retreat": 280,
+        "verify": 450
+      },
+      "summary": {
+        "clamp_counts": {},
+        "complete": 60,
+        "first_failure_categories": {
+          "grasp": 9,
+          "place": 18,
+          "success": 19,
+          "transport": 14
+        },
+        "mean_precision_successes": 0.7777542344895003,
+        "mean_steps_all_cases": 881.5333333333333,
+        "mean_steps_successes": 475.10526315789474,
+        "planned": 60,
+        "policy_stop_reasons": {
+          "skill_failed_holding:final_servo_evidence_lost": 1,
+          "skill_failed_holding:insertion_kinematic_stall": 6,
+          "skill_failed_holding:no_observed_clear_regrasp_site": 2,
+          "skill_failed_holding:no_reachable_vertical_transport_pose": 6,
+          "skill_failed_holding:waypoint_timeout_align": 11,
+          "skill_failed_holding:waypoint_timeout_carry": 4,
+          "skill_failed_holding:waypoint_timeout_insert": 1,
+          "skill_retry_budget:waypoint_timeout_descend": 4
+        },
+        "precision_denominator": 19,
+        "steps_all_denominator": 60,
+        "steps_success_denominator": 19,
+        "successes": 19,
+        "tcp_force_above_120n": {
+          "denominator": 60,
+          "numerator": 8
+        },
+        "terminal_reasons": {
+          "done": 19,
+          "protective_stop": 6,
+          "step_limit": 35
+        }
+      }
+    },
+    "joint": {
+      "case_guard_modified_rows": 486,
+      "completed_wall_seconds_total": 165.8235,
+      "median_final_policy_act_estimate_seconds": 1.705,
+      "median_wall_seconds": 2.9645,
+      "phase_physics_steps": {
+        "after_policy_stop": 31000,
+        "align": 2702,
+        "approach": 3614,
+        "before_first_skill": 0,
+        "carry": 5980,
+        "close": 1064,
+        "descend": 3620,
+        "insert": 1828,
+        "lift": 2360,
+        "localize": 930,
+        "recover": 520,
+        "release": 507,
+        "retreat": 276,
+        "verify": 432
+      },
+      "summary": {
+        "clamp_counts": {},
+        "complete": 60,
+        "first_failure_categories": {
+          "grasp": 6,
+          "place": 25,
+          "success": 16,
+          "transport": 13
+        },
+        "mean_precision_successes": 0.7858561474226539,
+        "mean_steps_all_cases": 913.8833333333333,
+        "mean_steps_successes": 444.6875,
+        "planned": 60,
+        "policy_stop_reasons": {
+          "skill_failed_holding:final_servo_evidence_lost": 2,
+          "skill_failed_holding:insertion_kinematic_stall": 6,
+          "skill_failed_holding:no_observed_clear_regrasp_site": 1,
+          "skill_failed_holding:no_reachable_vertical_transport_pose": 4,
+          "skill_failed_holding:waypoint_timeout_align": 15,
+          "skill_failed_holding:waypoint_timeout_carry": 4,
+          "skill_failed_holding:waypoint_timeout_insert": 2,
+          "skill_retry_budget:waypoint_timeout_descend": 4
+        },
+        "precision_denominator": 16,
+        "steps_all_denominator": 60,
+        "steps_success_denominator": 16,
+        "successes": 16,
+        "tcp_force_above_120n": {
+          "denominator": 60,
+          "numerator": 9
+        },
+        "terminal_reasons": {
+          "done": 16,
+          "protective_stop": 6,
+          "step_limit": 38
+        }
+      }
+    }
+  }
+}

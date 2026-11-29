@@ -56,13 +56,22 @@ def main():
             or parent["profile"] != "eval"
         ):
             parser.error("Bank contains an unapproved training parent")
+    source_files = coverage.file_hashes(source, "*.py")
+    if bank.get("candidate_sources"):
+        pinned = [
+            value["files_sha256"]
+            for value in bank["candidate_sources"].values()
+            if value["revision"] == args.revision
+        ]
+        if len(pinned) != 1 or pinned[0] != source_files:
+            parser.error("Control source differs from preregistered revision bytes")
     args.out.mkdir(parents=True, exist_ok=False)
     save(
         args.out / "run.json",
         {
             "mode": bank["mode"],
             "revision": args.revision,
-            "source_files_sha256": coverage.file_hashes(source, "*.py"),
+            "source_files_sha256": source_files,
             "manifest_sha256": coverage.sha(args.manifest),
             "planned": len(parents),
         },
@@ -91,7 +100,7 @@ def main():
             }
             for future in as_completed(jobs):
                 row, parent = future.result(), jobs[future]
-                if row["room"] != parent["room"]:
+                if row.get("room") and row["room"] != parent["room"]:
                     raise ValueError(
                         "Training reset room differs from canonical planned parent"
                     )

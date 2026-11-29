@@ -30,7 +30,10 @@ def main():
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--candidate", required=True)
     parser.add_argument("--candidate-pin", type=Path)
-    parser.add_argument("--stage", choices=("full", "public"), default="full")
+    parser.add_argument(
+        "--stage", choices=("full", "public", "held-out"), default="full"
+    )
+    parser.add_argument("--public-evidence", type=Path)
     parser.add_argument("--source", type=Path)
     parser.add_argument("--weights", type=Path)
     parser.add_argument("--workers", type=int, default=4)
@@ -82,10 +85,49 @@ def main():
         (row["panel"], row["task"], row["seed"], row["profile"])
         for row in gate["cases"]
     ]
-    if len(cases) != 28 or len(set(cases)) != 28:
-        parser.error("Expected exactly 20 held-out and eight public cases")
+    public_cases = {
+        ("public", task, seed, "public")
+        for task in coverage.PUBLIC_TASKS
+        for seed in coverage.PUBLIC_SEEDS
+    }
+    coverage_manifest = read(bundle / "manifest.json")
+    held_out_cases = {
+        ("held_out", task["task_id"], gate["held_out_only_seed"], "eval")
+        for task in coverage_manifest["tasks"]
+        if task["v1_split"] == "held_out"
+    }
+    if len(cases) != 28 or set(cases) != public_cases | held_out_cases:
+        parser.error("Expected the sealed 20 authored held-out and eight public cases")
     cases.sort(key=lambda case: case[0] != "public")
-    selected = [case for case in cases if args.stage == "full" or case[0] == "public"]
+    selected = [
+        case
+        for case in cases
+        if args.stage == "full"
+        or case[0] == ("public" if args.stage == "public" else "held_out")
+    ]
+    rows = []
+    if args.stage == "held-out":
+        if not args.public_evidence:
+            parser.error("--stage held-out requires completed --public-evidence")
+        prior_run = read(args.public_evidence / "run.json")
+        if (
+            prior_run["release_bank_sha256"] != coverage.sha(args.manifest)
+            or prior_run["source"] != candidate
+            or prior_run["harness_sha256"]["coverage.py"]
+            != coverage.sha(Path(coverage.__file__))
+        ):
+            parser.error("Public evidence does not match this source and sealed bank")
+        rows = [
+            read(args.public_evidence / f"public-{task}-{seed}.json")
+            for _, task, seed, _ in sorted(public_cases)
+        ]
+        if sum(row["success"] for row in rows) < gate["release_thresholds"][
+            "public_successes"
+        ] or any(row["protective_stop"] for row in rows):
+            parser.error("Public evidence does not pass the release admission gate")
+    elif args.public_evidence:
+        parser.error("--public-evidence applies only to the held-out continuation")
+    reused = len(rows)
     options = {
         "expert": None,
         "policy": source,
@@ -119,7 +161,8 @@ def main():
             },
         },
     )
-    rows = []
+    for row in rows:
+        save(args.out / f"public-{row['task']}-{row['seed']}.json", row)
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         jobs = {pool.submit(run_case, case, options): case for case in selected}
         for future in as_completed(jobs):
@@ -167,6 +210,7 @@ def main():
             summary = {
                 "complete": len(rows),
                 "scheduled": len(selected),
+                "reused_public": reused,
                 "release_bank_cases": len(cases),
                 "stage": args.stage,
                 "public_admission": public_admission,
