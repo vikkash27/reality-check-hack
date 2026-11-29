@@ -10,7 +10,7 @@ import math
 from itertools import pairwise
 
 import numpy as np
-from kinematics import HOME, LINKS
+from kinematics import HOME, LINKS, arm
 
 from .safety import LOWER, UPPER, origins, safe
 
@@ -19,6 +19,9 @@ SPEED = 0.45
 MAX_INCREMENT = 0.05
 LOOKAHEAD = 0.10
 SAMPLES = 8
+GRASP_DESCENT_SPEED = 0.02
+GRASP_DESCENT_MEASURED_SPEED = 0.03
+GRASP_DESCENT_LEAD = 0.002
 
 # Exact public forearm/tool clearance construction from safety.py at e1b46be.
 FOREARM_SPINE = np.column_stack(
@@ -119,6 +122,51 @@ def _measured_reason(command, measured, velocity):
     return None
 
 
+def _grasp_points(q):
+    palm, rotation, _ = arm(q)
+    # Published open-gripper envelope. Include palm and both fingertip edges so
+    # wrist rotation cannot bypass a vertical-only flange displacement check.
+    return np.array(
+        [
+            palm,
+            palm + rotation @ [0.0, -0.07, 0.133],
+            palm + rotation @ [0.0, 0.07, 0.133],
+        ]
+    )
+
+
+def _descent_path_reason(start, target, measured):
+    previous = _grasp_points(start)
+    measured_heights = _grasp_points(measured)[:, 2]
+    for fraction in np.linspace(0.0, 1.0, SAMPLES + 1)[1:]:
+        current = _grasp_points(start + fraction * (target - start))
+        if (
+            np.max(previous[:, 2] - current[:, 2]) / (DT / SAMPLES)
+            > GRASP_DESCENT_SPEED + 1e-9
+        ):
+            return "grasp_descent_speed"
+        if np.max(measured_heights - current[:, 2]) > GRASP_DESCENT_LEAD + 1e-9:
+            return "grasp_descent_target_lead"
+        previous = current
+    return None
+
+
+def _descent_measured_reason(command, measured, velocity):
+    epsilon = 1e-5
+    vertical_velocity = (
+        _grasp_points(measured + velocity * epsilon)[:, 2]
+        - _grasp_points(measured - velocity * epsilon)[:, 2]
+    ) / (2 * epsilon)
+    if -vertical_velocity.min() > GRASP_DESCENT_MEASURED_SPEED:
+        return "grasp_descent_measured_speed"
+    if (
+        np.max(_grasp_points(measured)[:, 2] - _grasp_points(command)[:, 2])
+        > GRASP_DESCENT_LEAD + 1e-9
+    ):
+        return "grasp_descent_target_lead"
+    return None
+
+
 def _row(delta, grip):
     return {"type": "joint_delta", "values": delta.tolist(), "gripper": float(grip)}
 
@@ -132,13 +180,20 @@ def _response(original, rows):
     return result
 
 
-def _active_retreat(command, measured, velocity, grip, reason):
+def _active_retreat(command, measured, velocity, grip, reason, *, grasp_descent=False):
     directions = [
         measured - command,
         -velocity * DT,
         measured - velocity * DT - command,
         HOME - command,
     ]
+    if grasp_descent:
+        jacobian = arm(command)[2]
+        upward = jacobian.T @ np.linalg.solve(
+            jacobian @ jacobian.T + 0.001 * np.eye(6),
+            np.array([0.0, 0.0, 0.003, 0.0, 0.0, 0.0]),
+        )
+        directions.insert(0, upward)
     directions.extend(np.eye(6) * 0.02)
     directions.extend(-np.eye(6) * 0.02)
     initial_depth = _geometry_depth(command)
@@ -153,6 +208,10 @@ def _active_retreat(command, measured, velocity, grip, reason):
         for factor in (1.0, 0.5, 0.25, 0.125):
             applied = delta * factor
             target = command + applied
+            if grasp_descent and np.any(
+                _grasp_points(target)[:, 2] < _grasp_points(command)[:, 2] - 1e-9
+            ):
+                continue
             if initial_depth <= 1e-9:
                 if _path_reason(command, target) is not None:
                     continue
@@ -202,11 +261,13 @@ def _active_retreat(command, measured, velocity, grip, reason):
     )
 
 
-def guard_chunk(response, initial_command, obs, grip):
+def guard_chunk(response, initial_command, obs, grip, *, grasp_descent=False):
     """Return (action, resulting commanded joints, reason), with exact passthrough.
 
     A corrected chunk ends at its first changed row so subsequent movement gets
-    a fresh observation. Runtime errors identify invalid input or an infeasible
+    a fresh observation. grasp_descent additionally bounds downward fingertip
+    speed and measured vertical target lead, including a stalled palm. Its
+    default preserves archived motion. Runtime errors identify invalid input or an infeasible
     active escape. The caller must report these instead of inventing a safe pose.
     """
     command = _vector(initial_command, "initial_command").copy()
@@ -238,13 +299,19 @@ def guard_chunk(response, initial_command, obs, grip):
         if not math.isfinite(opening) or not 0 <= opening <= 1:
             raise ValueError("Action gripper must be finite and within [0,1]")
     reason = _measured_reason(command, measured, velocity)
+    if reason is None and grasp_descent:
+        reason = _descent_measured_reason(command, measured, velocity)
     if reason:
-        return _active_retreat(command, measured, velocity, grip, reason)
+        return _active_retreat(
+            command, measured, velocity, grip, reason, grasp_descent=grasp_descent
+        )
     prefix = []
     for action in source:
         delta = np.asarray(action["values"], dtype=float)
         target = command + delta
         reason = _path_reason(command, target)
+        if reason is None and grasp_descent:
+            reason = _descent_path_reason(command, target, measured)
         if reason is None:
             prefix.append(action)
             command = target
@@ -256,13 +323,17 @@ def guard_chunk(response, initial_command, obs, grip):
             if (
                 np.linalg.norm(applied) >= 1e-6
                 and _path_reason(command, target) is None
+                and (
+                    not grasp_descent
+                    or _descent_path_reason(command, target, measured) is None
+                )
             ):
                 prefix.append(dict(action, values=applied.tolist()))
                 return _response(response, prefix), target, f"bounded:{reason}"
         if prefix:
             return _response(response, prefix), command, f"bounded_prefix:{reason}"
         retreat, target, reason = _active_retreat(
-            command, measured, velocity, grip, reason
+            command, measured, velocity, grip, reason, grasp_descent=grasp_descent
         )
         prefix.extend(retreat["actions"])
         return _response(response, prefix), target, reason

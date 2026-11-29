@@ -3,6 +3,7 @@
 import copy
 import json
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import numpy as np
@@ -202,6 +203,141 @@ class BoundedMotionTests(unittest.TestCase):
         del obs["proprio"]["joint_vel"]
         with self.assertRaisesRegex(ValueError, "joint_vel"):
             motion.guard_chunk(chunk([action([0] * 6)]), HOME, obs, 0.28)
+
+
+class GraspDescentTests(unittest.TestCase):
+    def descent(self, distance):
+        jacobian = motion.arm(HOME)[2]
+        return jacobian.T @ np.linalg.solve(
+            jacobian @ jacobian.T + 0.001 * np.eye(6),
+            np.array([0.0, 0.0, -distance, 0.0, 0.0, 0.0]),
+        )
+
+    def check_slow(self, response, initial, measured):
+        rows = response["actions"] if response["type"] == "action_chunk" else [response]
+        q = initial.copy()
+        for row in rows:
+            target = q + row["values"]
+            self.assertIsNone(motion._path_reason(q, target))
+            self.assertIsNone(motion._descent_path_reason(q, target, measured))
+            q = target
+        return q
+
+    def test_fast_descent_is_unchanged_without_phase_flag(self):
+        original = chunk([action(self.descent(0.004))])
+        result, _, reason = motion.guard_chunk(original, HOME, packet(), 0.28)
+        self.assertIs(result, original)
+        self.assertIsNone(reason)
+
+    def test_phase_flag_bounds_actual_emitted_grasp_descent(self):
+        original = chunk([action(self.descent(0.004)) for _ in range(4)])
+        result, target, reason = motion.guard_chunk(
+            original, HOME, packet(), 0.28, grasp_descent=True
+        )
+        self.assertIn("grasp_descent_speed", reason)
+        self.assertEqual(len(result["actions"]), 1)
+        np.testing.assert_allclose(self.check_slow(result, HOME, HOME), target)
+        self.assertGreater(np.linalg.norm(target - HOME), 0)
+        self.assertEqual(result["actions"][0]["gripper"], 0.28)
+
+    def test_already_slow_descent_is_exact_passthrough(self):
+        original = chunk([action(self.descent(0.0003))])
+        result, _, reason = motion.guard_chunk(
+            original, HOME, packet(), 0.28, grasp_descent=True
+        )
+        self.assertIs(result, original)
+        self.assertIsNone(reason)
+
+    def test_measured_fast_descent_brakes_upward(self):
+        velocity = self.descent(0.004) / motion.DT
+        result, target, reason = motion.guard_chunk(
+            chunk([action(self.descent(0.004))]),
+            HOME,
+            packet(velocity=velocity),
+            0.28,
+            grasp_descent=True,
+        )
+        self.assertEqual(reason, "active_retreat:grasp_descent_measured_speed")
+        self.assertTrue(
+            np.all(
+                motion._grasp_points(target)[:, 2]
+                >= motion._grasp_points(HOME)[:, 2] - 1e-9
+            )
+        )
+        self.assertGreater(np.linalg.norm(target - HOME), 0)
+        self.assertEqual(result["actions"][0]["gripper"], 0.28)
+
+    def test_stalled_palm_cannot_accumulate_downward_targets(self):
+        command = HOME + self.descent(0.0035)
+        original_lead = np.max(
+            motion._grasp_points(HOME)[:, 2] - motion._grasp_points(command)[:, 2]
+        )
+        self.assertGreater(original_lead, motion.GRASP_DESCENT_LEAD)
+        for _ in range(8):
+            response, command, reason = motion.guard_chunk(
+                chunk([action(self.descent(0.004))]),
+                command,
+                packet(),
+                0.28,
+                grasp_descent=True,
+            )
+            lead = np.max(
+                motion._grasp_points(HOME)[:, 2] - motion._grasp_points(command)[:, 2]
+            )
+            self.assertLessEqual(lead, motion.GRASP_DESCENT_LEAD + 1e-8)
+            self.assertIsNotNone(reason)
+            self.assertTrue(response["actions"])
+
+    def test_unchanged_lift_is_not_slowed(self):
+        original = chunk([action(-self.descent(0.004))])
+        result, _, reason = motion.guard_chunk(
+            original, HOME, packet(), 0.28, grasp_descent=True
+        )
+        self.assertIs(result, original)
+        self.assertIsNone(reason)
+
+    def test_slow_descent_can_continue_after_old_78_step_deadline(self):
+        from . import generic_skills
+
+        assignment = SimpleNamespace(
+            source_class="nut_m36", seat_name="tray", support_class=None
+        )
+        skill = generic_skills.GenericSkill(assignment, 0, HOME)
+        ee, rotation, _ = motion.arm(HOME)
+        skill.registration = (np.eye(3), np.zeros(3))
+        skill.stage = "descend"
+        skill.grasp_rotation = rotation
+        skill.grasp = ee + rotation[:, 2] * generic_skills.PAD_CENTER - [0.0, 0.0, 0.04]
+        skill.prior = skill.grasp.copy()
+        obs = {
+            "step": 80,
+            "proprio": dict(packet()["proprio"], ee_pos=ee.tolist(), gripper=1.0),
+        }
+        with (
+            patch.object(generic_skills, "_rotation", return_value=rotation),
+            patch.object(skill, "_near", return_value=False),
+            patch.object(skill, "_motion", return_value="slow descent") as move,
+        ):
+            result = skill._advance(obs, {}, skill.registration, 0.0)
+        self.assertEqual(result, "slow descent")
+        move.assert_called_once()
+        self.assertEqual(skill.stage, "descend")
+
+    def test_fingertip_rotation_is_checked_with_stationary_palm(self):
+        q = HOME.copy()
+        target = HOME.copy()
+        target[5] += 0.02
+        with patch.object(motion, "_grasp_points") as points:
+
+            def rotating(value):
+                out = np.zeros((3, 3))
+                out[1, 2] = -0.1 * (value[5] - HOME[5])
+                return out
+
+            points.side_effect = rotating
+            self.assertEqual(
+                motion._descent_path_reason(q, target, q), "grasp_descent_speed"
+            )
 
 
 if __name__ == "__main__":

@@ -56,7 +56,7 @@ HOLDING_STAGES = frozenset(("lift", "carry", "align", "insert", "release", "reco
 LIMITS = {
     "localize": 42,
     "approach": 100,
-    "descend": 78,
+    "descend": 180,
     "close": 32,
     "lift": 78,
     "carry": 112,
