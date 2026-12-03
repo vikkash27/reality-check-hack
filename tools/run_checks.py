@@ -21,6 +21,11 @@ else:
 
 def is_full_pass(returncode: int, output: str) -> bool:
     lines = [line.strip() for line in output.splitlines() if line.strip()]
+    # FailedLoadPolicy's background thread can print this SDK header on stdout
+    # after the organiser writes its verdict. Leave all other trailers intact.
+    if (lines[-1:] == ["[rc_sdk] load() FAILED; full diagnostic follows:"]
+            and "PASS a failed load() stays not-ready and exposes only a bounded error" in lines):
+        lines.pop()
     return returncode == 0 and bool(lines) and lines[-1] == "ALL PASS"
 
 
@@ -44,7 +49,7 @@ def check_default_fixture_entry(root: Path) -> None:
                          "For a different entry point, pass --weights DIR with its actual snapshot.")
 
 
-def smoke(weights: Path) -> bool:
+def smoke(weights: Path) -> int:
     # Upstream selftest stages the source tree itself, but does not exclude .local.
     # Avoid copying simulator assets and training outputs into that temporary tree.
     with tempfile.TemporaryDirectory(prefix="rc-check-source-") as temporary:
@@ -52,14 +57,14 @@ def smoke(weights: Path) -> bool:
         stage_sources(ROOT, source)
         result = subprocess.run([sys.executable, "scripts/selftest.py", "--weights", str(weights)],
                                 cwd=source, text=True, capture_output=True)
-    # The deliberate failed-load probe logs to stderr, sometimes after the stdout verdict.
+    # Keep both streams visible. Only stdout carries the organiser's verdict.
     print(result.stderr, end="", file=sys.stderr, flush=True)
     print(result.stdout, end="", flush=True)
     if not is_full_pass(result.returncode, result.stdout):
-        print("CHECK FAILED: actual load()/act() must run and the self-test must end with ALL PASS.",
+        print("CHECK FAILED: actual load()/act() must run and the self-test verdict must be ALL PASS.",
               file=sys.stderr)
-        return False
-    return True
+        return result.returncode or 1
+    return 0
 
 
 def main() -> int:
@@ -76,8 +81,9 @@ def main() -> int:
         weights = args.weights.expanduser().resolve()
         if not weights.is_dir():
             parser.error(f"Weights directory does not exist: {weights}")
-        if not smoke(weights):
-            return 1
+        status = smoke(weights)
+        if status:
+            return status
     else:
         try:
             check_default_fixture_entry(ROOT)
@@ -86,8 +92,11 @@ def main() -> int:
         with tempfile.TemporaryDirectory(prefix="rc-hold-smoke-") as temporary:
             weights = Path(temporary)
             generated = subprocess.run([sys.executable, "scripts/make_smoke_weights.py", str(weights)], cwd=ROOT)
-            if generated.returncode or not smoke(weights):
-                return 1
+            if generated.returncode:
+                return generated.returncode
+            status = smoke(weights)
+            if status:
+                return status
         print("Default check supplied the HOLD smoke fixture: contract plumbing only; "
               "this does not establish learned-model loading or task success.", flush=True)
     if args.smoke_only:

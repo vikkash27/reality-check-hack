@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 from pathlib import Path
 import shutil
@@ -10,10 +11,12 @@ import sys
 import tempfile
 import unittest
 import zipfile
+from contextlib import redirect_stderr, redirect_stdout
+from unittest.mock import patch
 
 from tools.import_participant_pack import import_pack
 from tools.preflight import inspect, source_files
-from tools.run_checks import check_default_fixture_entry, is_full_pass, stage_sources
+from tools.run_checks import check_default_fixture_entry, is_full_pass, smoke, stage_sources
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -30,6 +33,27 @@ class CheckGateTests(unittest.TestCase):
             (root / "manifest.json").write_text(json.dumps({"entry_point": "policy.other:OtherPolicy"}))
             with self.assertRaisesRegex(ValueError, "pass --weights"):
                 check_default_fixture_entry(root)
+
+    def test_late_sdk_header_preserves_only_the_successful_probe_verdict(self):
+        probe = "PASS a failed load() stays not-ready and exposes only a bounded error\n"
+        trailer = "[rc_sdk] load() FAILED; full diagnostic follows:\n"
+        self.assertTrue(is_full_pass(0, probe + "ALL PASS\n" + trailer))
+        self.assertFalse(is_full_pass(2, probe + "ALL PASS\n" + trailer))
+        self.assertFalse(is_full_pass(0, probe + "CONTRACT ONLY: load skipped\n" + trailer))
+        self.assertFalse(is_full_pass(0, probe + "ALL PASS\nFAILED: other error\n" + trailer))
+        self.assertFalse(is_full_pass(0, "ALL PASS\n" + trailer))
+
+    def test_smoke_uses_only_stdout_and_preserves_selftest_exit(self):
+        for returncode, stdout, stderr, expected in (
+            (0, "ALL PASS\n", "diagnostic\n", 0),
+            (0, "CONTRACT ONLY: load skipped\n", "ALL PASS\n", 1),
+            (2, "ALL PASS\n", "", 2),
+        ):
+            result = subprocess.CompletedProcess([], returncode, stdout, stderr)
+            with self.subTest(result=result), patch("tools.run_checks.stage_sources"), \
+                    patch("tools.run_checks.subprocess.run", return_value=result), \
+                    redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+                self.assertEqual(smoke(Path("/unused")), expected)
 
     def test_practice_rejects_invalid_budget_even_for_dry_run(self):
         for option in (["--act-budget", "nan"], ["--act-budget", "-1"], ["--max-steps", "0"]):
